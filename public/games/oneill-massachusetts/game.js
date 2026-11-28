@@ -17792,15 +17792,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var LETTER = {
     title: "The Watch Book",
     text: `<p>Keeper,</p>
-<p>If you're reading this, the Island woke you, and I'm asleep in my own bed in Webster with everyone else. My name is Rose Nowak. I kept the watch for forty-one years. I was twenty-nine when it woke me and I'm seventy now, so be kind about the handwriting.</p>
-<p>You're the last keeper. We're close. I've said close for forty years, but this time the numbers in the summit tower agree with me.</p>
-<p>The makers hid the Island's machinery inside the state's monuments. Nobody in Massachusetts is allowed to knock down anything old, so they built where nothing would ever be moved. The stations have been going quiet one by one, faster than one old woman could drive round to them. Wake them, from the stern to the bow. Greylock first, Provincetown last.</p>
-<p>There's no traffic. There's nobody. The radio is static. The lamp keeps its hours, and you can move it an hour at a time with the brackets, the way keepers always have. Don't try to fly. The jets won't light while the Island sleeps.</p>
-<p>Drive carefully. I mean it. I'll see you at landfall.</p>
+<p>My name is Rose Nowak and I kept the watch for forty-one years, from when I was twenty-nine until now. If you're reading this, the Island has put me to sleep in my house in Webster with everybody else and woken you up instead. Sorry about the handwriting, my hands aren't what they were.</p>
+<p>The figures in the summit tower say we're close to landfall. I've thought we were close before and been wrong, but the tower has never said so until now.</p>
+<p>The machinery that runs the Island is built into the state's monuments. The makers put it there because nobody in Massachusetts ever tears down anything old. Lately the stations have been shutting down faster than I could drive around to them, so you'll need to start them up again in order, from the stern to the bow, Greylock first and Provincetown last. This book has a page for each one.</p>
+<p>The roads will be empty, and the radio won't get anything but static until the stations are running again. You can move the lamp an hour at a time with the bracket keys, like I always did. The jets won't light while the Island is asleep, so you'll be driving. You can get out and walk when you need to.</p>
+<p>Please drive carefully. I'd like to meet you at landfall.</p>
 <p>1-4-3,<br>Rose</p>`
   };
-  var KEYS_NOTE = "K opens the Watch Book. Enter does what the panel at the top says. M shows the map, with the next station marked.";
-  var COMPACT = `<p>We who have come a long way in this Island, to a place where others may already live, agree to come ashore as guests. We will deal honestly with whoever is there and keep the peace we make with them. We will remember the people of Patuxet. We will look after one another and the Island that carried us, and we will make together whatever laws we need, and keep them.</p>
+  var KEYS_NOTE = "K opens the Watch Book. Enter does what the panel at the top says. X gets you out of the car to walk, and back in. M shows the map, with the next station marked.";
+  var COMPACT = `<p>We who have come a long way in this Island, to a place where other people may already be living, agree to come ashore as their guests, to deal honestly with whoever we find there and keep whatever peace we make with them, to remember the people of Patuxet, and to look after one another and the Island that carried us, making together the laws we need and keeping them.</p>
 <p>Signed at the bow, at landfall.</p>`;
   var CHAPTERS = [
     {
@@ -17808,9 +17808,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "The stern light",
       place: "Mount Greylock",
       start: { at: P.greylock, hdg: 90, hours: 3.5 },
-      page: `<p>Greylock is the highest ground in Massachusetts, 3,491 feet, and the tower on the summit is the Veterans War Memorial Tower, 93 feet of granite, dedicated in 1933. Its beacon could be seen seventy miles off.</p>
-<p>Look at the weight on the dash. Up here you weigh a little less than you do in Webster. The Island's spin is what holds you down, and on Greylock you're a kilometre nearer the middle of it.</p>
-<p>The tower is the stern light. It lights the filament, the thin line down the middle of the sky that runs from this end of the Island to the other. To light it, look the way the Island is going: east, toward the bow, and up along the axis. It takes a minute to come on. It always did.</p>`,
+      page: `<p>Greylock is the highest point in Massachusetts at 3,491 feet. The tower on top is the Veterans War Memorial Tower, 93 feet of granite, dedicated in 1933, and its beacon can be seen about seventy miles away when it's lit, which it isn't tonight.</p>
+<p>Check the weight on the dash. You weigh a bit less up here than down in Webster, because the spin is what holds you down and the summit is a kilometre closer to the middle of the Island, where the spin does less.</p>
+<p>The tower is the stern light, and it lights the filament, the thin line down the middle of the sky that runs the whole length of the Island. To start it, face the way the Island is going, which is east toward the bow, and look up along the axis. It usually takes a minute to come on.</p>`,
       steps: [
         { k: "card", title: LETTER.title, text: LETTER.text },
         { k: "page" },
@@ -17823,7 +17823,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           text: "Look east along the axis, toward the bow, and up.",
           hint: "Drag to look. The axis is the line down the middle of the sky, overhead.",
           fx: "axis",
-          after: { title: "The filament", text: `<p>A line of light runs out from over your head and away east down the middle of the sky, 178 miles to the bow. Under it the Island is dark from end to end, every town, all seven million people asleep.</p><p>Somewhere ahead, at the end of the line, is Provincetown.</p>` }
+          after: { title: "The filament", text: `<p>A line of light comes on over your head and runs east down the middle of the sky for 178 miles, to the bow. The tower's beacon is lit again. Under the line the towns are still dark, with all seven million people asleep, and Provincetown is at the far end of it.</p>` }
         },
         { k: "go", at: P.crane, r: 250, name: "Crane's mill, Dalton", text: "Drive down off the mountain to Crane's paper mill in Dalton." }
       ]
@@ -17832,9 +17832,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "dalton",
       title: "Rag paper",
       place: "Dalton",
-      page: `<p>Zenas Crane, Henry Wiswall and John Willard started a paper mill on the Housatonic here in 1801, making paper out of cotton and linen rags. In 1844 Crane's began putting silk threads in its paper so it could be told from forgeries. Since 1879 it has made the paper for the country's money.</p>
-<p>The new compact gets signed at landfall, at the bow, the way the old one was signed in Provincetown Harbor in 1620. The makers left the paper for it here. They said it had to be paper, because nothing else lasts.</p>
-<p>There's a watermark in the sheet that tells you where to go next. You only see a watermark with light coming through the paper. That's all I remember. I'm seventy.</p>`,
+      page: `<p>Zenas Crane, Henry Wiswall and John Willard started a paper mill on the Housatonic here in 1801, making paper from cotton and linen rags. In 1844 Crane's started putting silk threads in its paper so it could be told from forgeries, and since 1879 it has made the paper for the country's money.</p>
+<p>At landfall a new compact gets signed at the bow, like the one signed in Provincetown Harbor in 1620, and the makers left the paper for it here. They wanted it on paper because paper keeps.</p>
+<p>There's a watermark in the sheet that says where to go next. You can only see a watermark with light behind the paper. I don't remember any more than that.</p>`,
       steps: [
         { k: "page" },
         {
@@ -17844,7 +17844,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "the paper",
           text: "Find the watermark in the paper.",
           con: { type: "watermark" },
-          after: { title: "Hail to the sunrise", text: `<p>Against the lamp the sheet shows a man with his arms raised to the east, and under him, in the paper itself: HAIL TO THE SUNRISE.</p><p>There's a statue by that name at Charlemont, on the Mohawk Trail. You put the sheet in the glovebox. It's going to Provincetown.</p>` }
+          after: { title: "Hail to the sunrise", text: `<p>Held up to the lamp, the sheet shows a man with his arms raised to the east and the words HAIL TO THE SUNRISE under him. There's a statue with that name at Charlemont, on the Mohawk Trail. You put the sheet in the glovebox for Provincetown.</p>` }
         },
         { k: "go", at: P.sunrise, r: 250, name: "Hail to the Sunrise, Charlemont", text: "Take the Mohawk Trail to Charlemont: Route 8 north to North Adams, then Route 2 east over the Hairpin Turn." }
       ]
@@ -17853,9 +17853,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "charlemont",
       title: "Hail to the sunrise",
       place: "Charlemont",
-      page: `<p>The Mohawk Trail opened to cars on October 22, 1914, New England's first official scenic tourist route. The Hairpin Turn is at about 1,700 feet, on the climb out of North Adams.</p>
-<p>The statue is Hail to the Sunrise, by Joseph Pollia, unveiled in 1932. The Improved Order of Red Men put it up, a fraternal club of white men who dressed up as Indians, which tells you something. The people who actually lived in this valley were Mohican and Pocumtuck. The statue faces east, down the Deerfield.</p>
-<p>The lamp runs along the axis every day, off the bow cap at six in the morning and into the stern cap at six at night. For a few years now it has run at half strength, because nobody has come to meet it. Meet it. Be at the statue when it comes off the bow, and face the way he does.</p>`,
+      page: `<p>The Mohawk Trail opened to cars on October 22, 1914, as New England's first official scenic tourist route. The Hairpin Turn is at about 1,700 feet, on the climb out of North Adams.</p>
+<p>The statue is Hail to the Sunrise, by Joseph Pollia, unveiled in 1932. It was put up by the Improved Order of Red Men, a fraternal club of white men who dressed up as Indians. The people who actually lived in this valley were Mohican and Pocumtuck. The statue faces east, down the Deerfield.</p>
+<p>Every day the lamp comes off the bow cap at six in the morning and runs along the axis into the stern cap at six at night. For a few years it's been running at half strength because nobody has been out to meet it. Be at the statue when it comes off the bow, facing east like he is.</p>`,
       steps: [
         { k: "page" },
         {
@@ -17866,7 +17866,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           text: "Be at the statue when the lamp comes off the bow cap at 6 AM, facing east.",
           hint: "The clock is on the dash. [ and ] move the lamp an hour.",
           fx: "lamp",
-          after: { title: "The lamp", text: `<p>The lamp comes off the bow cap brighter than you've seen it, and keeps getting brighter, until the whole valley of the Deerfield is lit gold and the hills across the sky overhead are green.</p><p>It's running at full strength again. It'll do its own hours from here.</p>` }
+          after: { title: "The lamp", text: `<p>The lamp comes off the bow cap and keeps getting brighter until the Deerfield valley is lit and you can see green on the hills overhead. It's back at full strength and will keep its own hours from now on.</p>` }
         },
         { k: "go", at: P.cemetery, r: 300, name: "Quabbin Park Cemetery, Ware", text: "Drive to the Quabbin Park Cemetery in Ware, at the south end of the Quabbin Reservoir." }
       ]
@@ -17875,9 +17875,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "quabbin",
       title: "The lost towns",
       place: "The Quabbin",
-      page: `<p>To give Boston water the state took four towns in the Swift River valley: Dana, Enfield, Greenwich and Prescott. They stopped being towns at 12:01 in the morning on April 28, 1938. The night before, about 2,500 people came to the farewell ball in the Enfield town hall, and at midnight the bell tolled. 7,613 graves were moved, most of them to this cemetery. The reservoir started filling in August 1939. Quabbin is a Nipmuc name, the meeting of the waters.</p>
-<p>On the Island the Quabbin is ballast as well as Boston's water. There's a valve at each of the four towns, and while they aren't set the Island wobbles. You can see it in the stars through the windows. They have to be opened in the order the towns were made. I've never been sure of the order. The plaques are.</p>
-<p>The car floats. Two of the towns are under the water.</p>`,
+      page: `<p>To get Boston its water, the state took four towns in the Swift River valley, Dana, Enfield, Greenwich and Prescott. They stopped being towns at 12:01 in the morning on April 28, 1938. The night before, about 2,500 people came to a farewell ball in the Enfield town hall, and the bell rang at midnight. 7,613 graves were moved, most of them to this cemetery, and the reservoir started filling in August 1939. Quabbin is a Nipmuc name, usually given as the meeting of the waters.</p>
+<p>On the Island the Quabbin is ballast as well as Boston's water supply. There's a valve at each of the four towns, and until they're set the Island wobbles, which you can see in how the stars move past the windows. They have to be opened in the order the towns were incorporated. I could never keep the order straight, but it's on the plaques.</p>
+<p>Two of the towns are under the water now. The car will float if you drive in.</p>`,
       steps: [
         { k: "page" },
         {
@@ -17890,7 +17890,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
             { id: "prescott", name: "Prescott", at: P.prescott, year: 1822, text: `<p><b>Prescott, incorporated 1822.</b> Disincorporated April 28, 1938. The ridge it stood on is a peninsula now, Prescott Peninsula, closed to the public.</p>` }
           ],
           fx: "steady",
-          after: { title: "The stars hold still", text: `<p>The last valve turns. Through the window glass the stars stop swimming and wheel round smooth and slow, the way they're meant to.</p>` }
+          after: { title: "The stars hold still", text: `<p>When the last valve opens, the stars in the windows stop wobbling and go back to turning smoothly.</p>` }
         },
         { k: "go", at: P.clark, r: 300, name: "Goddard Library, Clark University", text: "Drive to the Goddard Library at Clark University in Worcester." }
       ]
@@ -17900,10 +17900,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "The cabbage patch",
       place: "Worcester and Auburn",
       page: `<p>Robert Goddard was born in Worcester in 1882. On October 19, 1899, he climbed a cherry tree behind his house to prune it and imagined a machine that could go to Mars. He kept October 19 as his own anniversary for the rest of his life. He taught physics at Clark. On March 16, 1926, on his Aunt Effie Ward's farm in Auburn, he flew the first rocket that burned liquid fuel, liquid oxygen and gasoline. It flew for 2.5 seconds, rose 41 feet and came down 184 feet away in the cabbage patch. The farm is a golf course now.</p>
-<p>The engines at the Island's two caps are Goddard engines. They slow us down at landfall. The makers start them from the field where his first one flew, and the starting card asks for that flight. The oxygen is kept at the library.</p>`,
+<p>The engines at the Island's two caps are Goddard engines, and they're what slow us down for landfall. They're started from the field where his first rocket flew, and the starting card there asks for the numbers from that flight. The liquid oxygen for it is kept at the library.</p>`,
       steps: [
         { k: "page" },
-        { k: "card", title: "Goddard's notebook", text: `<p>In the library, in a case the makers left open, is a notebook in Goddard's hand. The page for March 16, 1926 says the rocket rose 41 feet, came down 184 feet away, and was in the air 2.5 seconds.</p><p>Beside it is a steel dewar of liquid oxygen, frosted white, with a tag in Rose's writing: FOR AUBURN. GENTLY.</p>` },
+        { k: "card", title: "Goddard's notebook", text: `<p>In the library there's a case the makers left open, with one of Goddard's notebooks in it. The page for March 16, 1926 says the rocket rose 41 feet, came down 184 feet away and was in the air 2.5 seconds.</p><p>Next to the case is a steel dewar of liquid oxygen, frosted over, with a tag in Rose's writing that says FOR AUBURN, GENTLY.</p>` },
         {
           k: "haul",
           at: P.clark,
@@ -17913,7 +17913,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "Goddard's field, Auburn",
           text: "Haul the liquid oxygen to Goddard's field in Auburn, on the golf course. Keep it under 45 mph and brake gently.",
           cargo: { name: "Liquid oxygen, one dewar", kg: 180, vmax: 20, acc: 0.75, brk: 0.55, care: 1, look: "lox" },
-          after: { title: "The field", text: `<p>A stone marker on the fairway says this is where the first liquid-fueled rocket flew. Beside it a hatch has opened in the turf, with a starting card on a brass plate.</p>` }
+          after: { title: "The field", text: `<p>A stone marker on the fairway shows where the first liquid-fueled rocket flew. A hatch has opened in the grass next to it, with a starting card on a brass plate.</p>` }
         },
         {
           k: "console",
@@ -17921,9 +17921,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           r: 300,
           name: "the starting card",
           text: "Fill in the starting card.",
-          con: { type: "code", intro: "The card asks for the first flight, as it flew.", fields: [["Seconds in the air", 2.5, 0.05], ["Height it rose, in feet", 41, 0.5], ["Distance it came down, in feet", 184, 0.5]] },
+          con: { type: "code", intro: "The card asks for the numbers from the first flight.", fields: [["Seconds in the air", 2.5, 0.05], ["Height it rose, in feet", 41, 0.5], ["Distance it came down, in feet", 184, 0.5]] },
           fx: "engines",
-          after: { title: "The engines", text: `<p>Far off, at both ends of the Island, something deep starts up. You feel it in the steering wheel more than you hear it. It doesn't stop.</p>` }
+          after: { title: "The engines", text: `<p>At both ends of the Island the engines start up, a low rumble you feel through the ground more than you hear, and it keeps going.</p>` }
         },
         { k: "go", at: P.webster, r: 650, name: "Webster Lake", text: "Drive south to Webster, where Rose lives, and down to the lake." }
       ]
@@ -17932,8 +17932,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "webster",
       title: "The long name",
       place: "Webster",
-      page: `<p>I live on the lake, the one with the long name: Lake Chargoggagoggmanchauggagoggchaubunagungamaugg, 45 letters, though nobody can agree how many g's. The long name grew out of a joke, and the town kept it. The short name is Chaubunagungamaug, which is Nipmuc. Everybody calls it Webster Lake.</p>
-<p>I'm asleep in my house and you can't wake me yet, so don't knock. Do something for me instead. Drive south to the state line. Where Connecticut would be, the land stops at a quay and the hull turns to glass. Go out onto the glass and look down past your feet, toward the bow. Once every time the Island turns you'll see the star we're going to, under you. I used to bring a thermos.</p>`,
+      page: `<p>I live on the lake with the long name, Lake Chargoggagoggmanchauggagoggchaubunagungamaugg. That's 45 letters, though people argue about how many g's there are. The long version started as a joke and the town kept it. The shorter name, Chaubunagungamaug, is Nipmuc, and everybody just calls it Webster Lake.</p>
+<p>I'm asleep in my house and you can't wake me yet, so don't bother knocking. I'd like you to do something for me instead. Go south to the state line, where Connecticut would be. The land ends there at a quay and the hull is glass. Go out on the glass and look down toward the bow, and once each time the Island turns you'll see the star we're headed for go by under you. I used to bring a thermos out there.</p>`,
       steps: [
         { k: "page" },
         { k: "go", at: P.glass, r: 700, glass: true, name: "The Connecticut Window", text: "Drive south over the state line and across the border sea, up onto the glass of the Connecticut Window." },
@@ -17943,7 +17943,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           hold: 0.8,
           text: "Look down through the glass toward the bow, and wait for the star to come round.",
           hint: "Look east and a little down. The Island turns once every 5 minutes 47 seconds.",
-          after: { title: "The star", text: `<p>There. Under the glass, past the edge of the hull, a steady yellow-white star slides along the bottom of the sky toward the bow, and goes. Everything else out there wheels by. That one is where we're going.</p><p>Rose's thermos would have gone cold out here. You wait for it to come round again anyway.</p>` }
+          after: { title: "The star", text: `<p>Under the glass a steady yellowish star slides along toward the bow and out of sight, with the rest of the stars wheeling past around it. That's the one the Island is headed for. You wait for it to come around once more before you go.</p>` }
         },
         { k: "go", at: P.gate, r: 300, name: "The Great Gate, Lowell", text: "Drive to the Guard Locks on the Pawtucket Canal in Lowell." }
       ]
@@ -17952,8 +17952,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "lowell",
       title: "The Great Gate",
       place: "Lowell",
-      page: `<p>Lowell was built to run on water. The Merrimack falls about thirty feet at Pawtucket Falls, and by the 1850s almost six miles of canals on two levels carried it to ten big mill complexes and more than 10,000 workers. In 1847 the engineer James B. Francis opened the Northern Canal, from the head of the falls to the Western Canal, which then ran backwards to the Swamp Locks and fed the rest. In 1850 he hung a 20-ton wooden gate on an iron shackle over the Pawtucket Canal at the Guard Locks, to drop if the river ever came up into the city. People called it Francis's Folly. On April 22, 1852, the river rose, and before dawn they dropped it. It saved the city. They dropped it again in 1936.</p>
-<p>The Island's spin runs off these canals, and it has been running slow. The dash says 0.97 g at sea level, where it should say 1. There's a freshet coming down the river, so set the gates the way Francis would.</p>`,
+      page: `<p>Lowell's mills ran on water power. The Merrimack drops about thirty feet at Pawtucket Falls, and by the 1850s almost six miles of canals on two levels carried that water to ten big mill complexes with more than 10,000 workers. In 1847 the engineer James B. Francis opened the Northern Canal, from the head of the falls to the Western Canal, which then ran backwards to the Swamp Locks and fed the rest. In 1850 he hung a 20-ton wooden gate on an iron shackle over the Pawtucket Canal at the Guard Locks, to be dropped if the river ever came up into the city. People called it Francis's Folly until April 22, 1852, when the river rose and they dropped it before dawn and kept the flood out of the city. It was dropped again in 1936.</p>
+<p>The Island's spin runs off these canals, and it's been running slow. The dash says 0.97 g at sea level when it should say 1. There's a freshet (a spring flood) coming down the river, so set the gates the way Francis would have.</p>`,
       steps: [
         { k: "page" },
         {
@@ -17974,7 +17974,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "One if by land",
       place: "Boston to Concord",
       page: `<p>On the night of April 18, 1775, two lanterns were hung in the steeple of the Old North Church to tell Charlestown the regulars were crossing the Charles by boat: one if by land, two if by sea. Paul Revere was rowed across and rode out from Charlestown about eleven, through Medford, and reached the Hancock-Clarke House in Lexington around midnight to warn Samuel Adams and John Hancock. William Dawes got there by another road about half an hour later. In the morning the fighting started at Lexington and at the North Bridge in Concord.</p>
-<p>The North Bridge is the Island's bell. Every steeple in Massachusetts is wired to it, and at landfall it rings them all at once, and the sound goes all the way round. Emerson called it the shot heard round the world. For us it will be true.</p>`,
+<p>The North Bridge is the Island's bell. Every steeple in Massachusetts is wired to it, and at landfall it rings all of them at once. Emerson wrote about the shot heard round the world, and on the Island you really will hear it all the way round.</p>`,
       steps: [
         { k: "page" },
         {
@@ -17985,7 +17985,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           text: "Hang the lanterns in the steeple.",
           con: { type: "choice", intro: "Two lanterns are ready by the steeple window. The regulars are crossing the Charles by boat tonight.", ask: "How many do you hang?", options: [["One", false, "One means by land. They went by water."], ["Two", true]] },
           fx: "lanterns",
-          after: { title: "Two if by sea", text: `<p>Two lights burn in the steeple over the dark North End. Across the water in Charlestown there's nobody to see them but you.</p>` }
+          after: { title: "Two if by sea", text: `<p>The two lanterns are lit in the steeple over the dark North End. Nobody in Charlestown is awake to see them, so you'll have to go over and look for yourself.</p>` }
         },
         { k: "go", at: P.charlestown, r: 300, name: "City Square, Charlestown", text: "Cross to Charlestown, where Revere's horse was waiting." },
         {
@@ -17997,8 +17997,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           secs: 900,
           name: "Hancock-Clarke House, Lexington",
           text: "Ride to the Hancock-Clarke House in Lexington by midnight. Revere went by way of Medford.",
-          late: "Midnight came and went. Dawes made it by half past twelve, but you are not Dawes. Back to Charlestown.",
-          after: { title: "Lexington", text: `<p>The house is dark. Inside, two chairs are pulled up to a cold fireplace, the way they might have been when Revere knocked. You made it before midnight.</p>` }
+          late: "It's past midnight. Dawes got there around half past twelve, but Revere was there by midnight, and that's the time to beat. Back to Charlestown to try again.",
+          after: { title: "Lexington", text: `<p>You make it before midnight. The house is dark, and inside two chairs are pulled up to a cold fireplace.</p>` }
         },
         { k: "go", at: P.bridge, r: 300, name: "The North Bridge, Concord", text: "Go on to the North Bridge in Concord." },
         {
@@ -18008,7 +18008,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "the bell",
           text: "Test the bell.",
           con: { type: "bell" },
-          after: { title: "Heard round the world", text: `<p>One stroke, and from every steeple in sight a single note answers, and then from the towns across the sky overhead, faint and late, the same note coming round the hull.</p><p>It's armed. At landfall it rings them all.</p>` }
+          after: { title: "Heard round the world", text: `<p>You pull the rope once. Every steeple you can see answers with one note, and a few seconds later you hear it again, fainter, from the towns overhead as the sound comes around the hull. At landfall it will ring all of them together.</p>` }
         },
         { k: "go", at: P.lampoon, r: 200, name: "The Harvard Lampoon, Cambridge", text: "Drive to Cambridge, to the Harvard Lampoon building on Mount Auburn Street." }
       ]
@@ -18017,8 +18017,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       id: "cod",
       title: "The Sacred Cod",
       place: "Cambridge and Beacon Hill",
-      page: `<p>The Sacred Cod is a four-foot-eleven carving of a codfish in pine that has hung over the Massachusetts House of Representatives since 1784, and moved up to the new State House in 1798. It's there to remember what the state was built on. On April 26, 1933, some editors of the Harvard Lampoon walked out with it, and it came back about two days later.</p>
-<p>On the Island the cod is the compass. If it doesn't point down the axis to the bow, the Island doesn't know which way it's going. The Lampoon has it again. Of course they do. Bring it back carefully. It's old, and it's pine.</p>`,
+      page: `<p>The Sacred Cod is a pine carving of a codfish, four feet eleven inches long, that has hung over the Massachusetts House of Representatives since 1784. It moved up to the new State House in 1798. It's there as a reminder of the fishing the state was built on. On April 26, 1933, some editors of the Harvard Lampoon walked off with it, and it came back about two days later.</p>
+<p>On the Island the cod is the compass. If it isn't pointing down the axis to the bow, the Island loses track of which way it's going. The Lampoon has taken it again, so you'll have to go and get it. Bring it back carefully, it's old pine and doesn't take bumps well.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18038,7 +18038,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "the cod",
           text: "Hang the cod so it points to the bow.",
           con: { type: "compass" },
-          after: { title: "The heading", text: `<p>You hang it facing east, down the axis toward the bow, and through the dome's lantern the filament overhead seems to steady on it.</p>` }
+          after: { title: "The heading", text: `<p>You hang it facing east, down the axis toward the bow. Through the windows of the dome you can see the filament overhead, lined up with it.</p>` }
         },
         { k: "go", at: P.incline, r: 300, name: "The Granite Railway, Quincy", text: "Drive to Quincy, to the incline of the Granite Railway." }
       ]
@@ -18048,7 +18048,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "The Granite Railway",
       place: "Quincy to Charlestown",
       page: `<p>The Granite Railway was chartered on March 4, 1826, and started hauling on October 7 that year, three miles from the quarries in Quincy to a wharf on the Neponset River. Gridley Bryant built it to carry the granite for the Bunker Hill Monument, and it was the first commercial railroad in the country. From the Neponset the stone went to Charlestown by barge. The monument is 221 feet tall, with 294 steps, and was dedicated on June 17, 1843.</p>
-<p>Every tower on the Island points at the axis, because up is the axis. The monument is the Island's mast, and it needs its capstone back. It's twenty tonnes. Go easy, and take it the way they did if you like. The car floats.</p>`,
+<p>Every tower on the Island points at the axis, since up is toward the axis. The monument works as the Island's mast, and its capstone needs to go back on. It weighs twenty tonnes, so go slowly. You can take it part of the way by water like they did if you want, since the car floats.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18069,7 +18069,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           hold: 1,
           text: "Stand at the monument and look straight up it.",
           fx: "mast",
-          after: { title: "The mast", text: `<p>The capstone settles, and a line of light goes up off the top of the obelisk, straight up through thirty kilometres of air to the filament, and holds there.</p>` }
+          after: { title: "The mast", text: `<p>The capstone settles into place and a beam of light goes straight up from the top of the obelisk, through thirty kilometres of air, to the filament.</p>` }
         },
         { k: "go", at: P.govIsland, r: 250, name: "Government Island, Cohasset", text: "Drive to Government Island in Cohasset, where Minot's Light was cut." }
       ]
@@ -18079,7 +18079,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "One four three",
       place: "Cohasset and the harbor",
       page: `<p>The first lighthouse on Minot's Ledge was an iron tower lit on January 1, 1850. In the storm of April 1851 it went down with its two assistant keepers, Joseph Antoine and Joseph Wilson. The granite tower out there now was finished in 1860, 1,079 blocks cut and fitted here on Government Island and set on a ledge that's under water at high tide. Since 1894 its light has flashed one, then four, then three, and people in Cohasset say it spells I love you.</p>
-<p>I flashed it at the star every night for forty-one years. I know that's foolish. Some nights I'd swear it blinked back. It's a long way to see your own light come back off something. Count Minot's for yourself, then take it out to Boston Light and send it on.</p>`,
+<p>I flashed it at the star every night for forty-one years. I know that sounds silly. I never saw anything come back, though a few nights I thought I did. Count Minot's flashes for yourself, then take the count out to Boston Light and send it on toward the bow.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18089,7 +18089,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "Minot's Light",
           text: "Count the flashes of Minot's Ledge Light, out past the shore.",
           con: { type: "code", intro: "Watch the light on the ledge offshore. It lights at dusk. How many flashes are there in each group, in order?", fields: [["First group", 1, 0], ["Second group", 4, 0], ["Third group", 3, 0]] },
-          after: { title: "I love you", text: `<p>One, four, three. Rose wrote it on every page, under her name.</p>` }
+          after: { title: "I love you", text: `<p>One, four, three. Rose signed every page of the book with it.</p>` }
         },
         { k: "go", at: P.bostonLight, r: 300, name: "Boston Light, Little Brewster", text: "Drive out over the water to Boston Light on Little Brewster Island." },
         {
@@ -18100,7 +18100,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           text: "Send one, four, three on toward the bow.",
           con: { type: "telegraph" },
           fx: "sent",
-          after: { title: "Boston Light", text: `<p>Boston Light was first lit on September 14, 1716, the first lighthouse in the country. The British blew it up in 1776 and it was rebuilt in 1783. Sally Snowman kept it from 2003 until the end of 2023, the first woman to, and the last of the official keepers.</p><p>Your one-four-three goes out off the bow. You watch the star for a long time. If anything answers, it's too far away to tell.</p>` }
+          after: { title: "Boston Light", text: `<p>Boston Light was first lit on September 14, 1716, the first lighthouse in the country. The British blew it up in 1776 and it was rebuilt in 1783. Sally Snowman kept it from 2003 until the end of 2023, the first woman to keep it and the last official keeper.</p><p>The light sends one-four-three out past the bow toward the star. You watch for a while, but nothing comes back that you can see.</p>` }
         },
         { k: "go", at: P.coles, r: 250, name: "Cole's Hill, Plymouth", text: "Drive to Plymouth, to the statue of Massasoit on Cole's Hill." }
       ]
@@ -18111,7 +18111,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       place: "Plymouth",
       page: `<p>Before Plymouth this was Patuxet, a Wampanoag town of about two thousand people. Between 1616 and 1619 an epidemic brought by European sailors killed nearly all of them, and when the Mayflower people came in December 1620 they built on its cleared fields. Tisquantum, the man they called Squanto, was from Patuxet. He had been kidnapped and taken to Spain, and when he found his way home his town was gone. On March 22, 1621, Massasoit, the sachem of the Pokanoket, and Governor John Carver made a treaty of peace and mutual defense, and it held for more than fifty years.</p>
 <p>The statue of Massasoit on Cole's Hill is by Cyrus Dallin, 1921. Since 1970 Native people have gathered on this hill on Thanksgiving for a National Day of Mourning.</p>
-<p>The lock here opens only while the lamp is straight overhead in Plymouth. When we get where we're going, I hope there's somebody there. And I hope we make better guests than we did last time.</p>`,
+<p>The lock here only opens while the lamp is straight overhead in Plymouth. I've always hoped there would be somebody there when we arrive, and that we'd treat them better than the people here were treated.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18122,7 +18122,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           text: "Wait at the statue for the lamp to stand straight overhead.",
           hint: "The dash says when the lamp is overhead. Plymouth is near the bow, so it's early in the day. [ and ] move the lamp an hour.",
           fx: "lock",
-          after: { title: "The lock", text: `<p>With the lamp straight overhead the statue's shadow shrinks to nothing round its feet, and somewhere under the hill something heavy turns over and settles.</p>` }
+          after: { title: "The lock", text: `<p>With the lamp straight overhead, the statue's shadow shrinks to a small patch around its feet, and you hear something heavy shift under the hill.</p>` }
         },
         { k: "go", at: P.hyannis, r: 250, name: "The ferry terminal, Hyannis", text: "Drive to the Steamship Authority terminal in Hyannis." }
       ]
@@ -18132,7 +18132,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "Miss Mitchell's roof",
       place: "Nantucket",
       page: `<p>Maria Mitchell was born on Nantucket at 1 Vestal Street on August 1, 1818, and was the first librarian of the Atheneum. On the night of October 1, 1847, she slipped out of a party and went up on the roof of the Pacific National Bank on Main Street, where her father was the cashier, and found a comet nobody had seen. The King of Denmark sent her a gold medal for it. She was the country's first professional woman astronomer.</p>
-<p>The star we're heading for has a name, and I could never find it on my charts. Go up on her roof and find it. It's in the Whale. On the old maps the Whale has legs, and our star is in one of its feet. Its letter is tau.</p>`,
+<p>The star we're headed for has a name, but I could never find it on my charts. Go up on her roof and look for it. It's in the constellation of the Whale, which has legs on the old maps, and our star is in one of the feet. Its letter is tau.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18144,7 +18144,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           hours: 2.25,
           name: "the ferry to Nantucket",
           text: "Drive aboard the ferry to Nantucket.",
-          card: { title: "Nantucket Sound", text: `<p>Two hours and fifteen minutes across the Sound. The Steamship Authority's are the only ferries that take cars. There's nobody aboard but you, and the boat knows the way.</p>` }
+          card: { title: "Nantucket Sound", text: `<p>It's two hours and fifteen minutes across the Sound. The Steamship Authority runs the only ferries that take cars. You're the only one aboard, and the boat runs itself.</p>` }
         },
         {
           k: "console",
@@ -18153,7 +18153,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "the roof",
           text: "Go up on the roof of the Pacific National Bank on Main Street and find the star.",
           con: { type: "chart" },
-          after: { title: "Tau Ceti", text: `<p>Tau Ceti is just under twelve light-years from the Sun, a single yellow star a little smaller than the Sun, with more than ten times as much dust and rock round it as the Sun has. In 1960 Frank Drake's Project Ozma pointed a radio telescope at it, listening for anyone, and heard nothing.</p><p>Four hundred years ago the Island set out for it.</p>` }
+          after: { title: "Tau Ceti", text: `<p>Tau Ceti is just under twelve light-years from the Sun, a single yellow star a little smaller than the Sun, with more than ten times as much dust and rock round it as the Sun has. In 1960 Frank Drake's Project Ozma listened to it with a radio telescope for signs of anyone and heard nothing.</p><p>The Island set out for it four hundred years ago.</p>` }
         },
         {
           k: "ferry",
@@ -18175,7 +18175,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "CQ",
       place: "Wellfleet",
       page: `<p>On January 18, 1903, from four wooden towers on the cliff here, Marconi's station sent a message from President Theodore Roosevelt to King Edward VII, the first two-way radio message across the Atlantic between the United States and Britain. The station's call letters were CC. The cliff has worn away since, and the towers are long gone.</p>
-<p>This is the Island's ear. Since the stations went to sleep there's been nothing on the radio but static. Turn on the radio here and go down to the very bottom of the AM dial, and listen. I heard something there once and wrote it down, and then I lost the paper.</p>`,
+<p>The Island listens from here. Since the stations shut down there's been nothing on the radio but static. Turn the radio on here, tune all the way down to the bottom of the AM dial and listen. I heard something there once and wrote it down, and then I lost the paper.</p>`,
       steps: [
         { k: "page" },
         {
@@ -18185,7 +18185,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           name: "the receiver",
           text: "Turn on the radio (O), tune to the bottom of the AM dial, and write down what you hear.",
           con: { type: "morse" },
-          after: { title: "CC", text: `<p>Somebody out ahead of us is calling Marconi's station by its call letters, over and over, the way you call a ship. Nobody on the Island has used those letters in three hundred years.</p><p>Whoever it is knew to call.</p>` }
+          after: { title: "CC", text: `<p>Somebody ahead of the Island is sending Marconi's call letters over and over, which is how you'd call a ship. Nobody on the Island has used those letters in three hundred years, so whoever it is must have picked them up from us.</p>` }
         },
         { k: "go", at: P.monument, r: 200, name: "The Pilgrim Monument, Provincetown", text: "Drive to the end of the Cape, to the Pilgrim Monument in Provincetown." }
       ]
@@ -18195,8 +18195,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       title: "Landfall",
       place: "Provincetown",
       page: `<p>The Mayflower came to anchor in Provincetown Harbor on November 11, 1620, and before anyone went ashore, 41 of the men signed the Mayflower Compact, agreeing to "covenant and combine ourselves together into a civil body politic." Then they went looking for somewhere to live, and found Patuxet.</p>
-<p>The Pilgrim Monument was begun in 1907, when Theodore Roosevelt laid its cornerstone, and dedicated in 1910 by William Howard Taft. It's 252 feet 7\xBD inches tall, the tallest all-granite structure in the country, after the Torre del Mangia in Siena. You climb 116 steps and 60 ramps.</p>
-<p>The bow is the last station. Sign the compact at the top, on the Dalton paper, and the Island makes landfall. I'll be asleep for it. Tell me everything.</p>`,
+<p>The Pilgrim Monument was begun in 1907, when Theodore Roosevelt laid its cornerstone, and dedicated in 1910 by William Howard Taft. It's 252 feet 7\xBD inches tall, the tallest all-granite structure in the country, and it was modeled on the Torre del Mangia in Siena. You climb 116 steps and 60 ramps to the top.</p>
+<p>The bow is the last station. Sign the compact at the top, on the Dalton paper, and the Island makes landfall. I'll sleep through it, so you'll have to tell me about it.</p>`,
       steps: [
         { k: "page" },
         { k: "console", at: P.monument, r: 250, name: "the compact", text: "Climb the monument and sign the compact.", con: { type: "sign" } },
@@ -18209,25 +18209,25 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     [9, "At the caps the Goddard engines finish the last of a year of braking."],
     [15, "The bow opens."],
     [33, "Ahead is Tau Ceti."],
-    [45, "It isn't alone."],
-    [55, "Ships that left Earth after the Island were faster. They got here first."],
-    [65, "In the time since, they've built billions of homes round the star, on rings, a shell of light wider than Earth's orbit."],
-    [104, "One, four, three. They've been answering Rose for forty-one years."],
-    [113, "Minot's answers."],
-    [120, "Then every lighthouse in the state."],
-    [128, "Then every house, from the bow to the stern."],
-    [142, "The bells ring all the way round."],
-    [188, "The neighbours are coming alongside: New Hampshire, Vermont, New York, Connecticut and Rhode Island."],
+    [45, "Something has been built all around it."],
+    [55, "Ships that left Earth after the Island were faster, and got here first."],
+    [65, "Since then they've built billions of homes on rings around the star, wider across than Earth's orbit."],
+    [104, "One, four, three. They've been sending it back to Rose for forty-one years."],
+    [113, "Minot's Light answers."],
+    [120, "Then every lighthouse in the state comes on."],
+    [128, "Then the houses, from the bow back to the stern."],
+    [142, "Every steeple rings, all the way round the hull."],
+    [188, "New Hampshire, Vermont, New York, Connecticut and Rhode Island are coming alongside."],
     [200, "Vermont left forty years after us and still beat us here by a century."],
-    [213, "Their radios come in with ours."],
+    [213, "Their radio stations come in along with ours."],
     [228, "The watch is over."]
   ];
   var ROSE_RADIO = [
     "Is this thing on.",
     "This is Rose Nowak, in Webster, on the kitchen radio.",
     "I woke up and the whole lake was lit and I knew it was you.",
-    "I can see the bow from the porch. I've never seen anything like it, and I've seen everything on this Island twice.",
-    "They flashed it back. Forty-one years, and they were flashing it back.",
+    "I can see the bow from my porch. I've never seen anything like it.",
+    "All those years I thought nobody was flashing back, and they were.",
     "Come for supper when you're done. You know where the lake is.",
     "One four three, keeper."
   ];
@@ -27990,6 +27990,10 @@ void main() {
   var CAR_HL = 2.3;
   var CAR_HW = 0.95;
   var _push = [0, 0];
+  var WALK_R = 0.3;
+  var EYE = 1.62;
+  var WALK_V = 1.8;
+  var RUN_V = 5.4;
   function footprintPolygon(reg, l, k) {
     const real = reg.real, id2 = l[k + 14];
     let pts = null, rings = null;
@@ -28100,6 +28104,33 @@ void main() {
     });
     return inside;
   }
+  function circleOutOfPolygon(x, y, r, P3, out) {
+    const p = P3.pts;
+    let bd2 = 1e9, bx2 = 0, by2 = 0;
+    eachEdge(P3, (i, j) => {
+      const ax2 = p[i * 2], ay2 = p[i * 2 + 1], dx2 = p[j * 2] - ax2, dy2 = p[j * 2 + 1] - ay2, l2 = dx2 * dx2 + dy2 * dy2;
+      let t = l2 > 0 ? ((x - ax2) * dx2 + (y - ay2) * dy2) / l2 : 0;
+      t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const qx2 = ax2 + dx2 * t - x, qy2 = ay2 + dy2 * t - y, d = Math.hypot(qx2, qy2);
+      if (d < bd2) {
+        bd2 = d;
+        bx2 = qx2;
+        by2 = qy2;
+      }
+    });
+    if (bd2 >= 1e9) return 0;
+    if (inPolygon(x, y, P3)) {
+      const k2 = (bd2 + r + 0.01) / Math.max(bd2, 1e-6);
+      out[0] = bx2 * k2;
+      out[1] = by2 * k2;
+      return bd2 + r;
+    }
+    if (bd2 >= r) return 0;
+    const k = -(r - bd2 + 0.01) / Math.max(bd2, 1e-6);
+    out[0] = bx2 * k;
+    out[1] = by2 * k;
+    return r - bd2;
+  }
   function boxOutOfPolygon(cx2, cy2, fx2, fy2, P3, out) {
     const rx2 = fy2, ry2 = -fx2, p = P3.pts, n = P3.n;
     let best = 0;
@@ -28204,6 +28235,8 @@ void main() {
       this.mode = "drive";
       this.car = { mx: 0, my: 0, h: 0, hdg: 0, v: 0, steer: 0, water: false, road: -1, pitch: 0, roll: 0, odo: 0 };
       this.fly = { mx: 0, my: 0, alt: 0, yaw: 0, pitch: -0.1, mul: 1, vx: 0, vy: 0, vz: 0 };
+      this.walk = { mx: 0, my: 0, h: 0, yaw: 0, pitch: 0, ve: 0, vn: 0, deck: false, tun: false, wayReg: null, wayRoad: -1, step: 0 };
+      this._here = { mx: 0, my: 0, h: 0, hdg: 0 };
       this.cam = { yaw: 0, pitch: -0.07, dist: 8.5, kind: 0, idle: 0 };
       this.camC = new Float64Array(3);
       this.camMap = [0, 0, 0];
@@ -28352,10 +28385,232 @@ void main() {
       c.hdg = h02;
       return false;
     }
+    // Where you are: on foot, in the air or in the car (map metres, the height of what you stand on, the way you face)
+    here() {
+      const o = this._here;
+      if (this.mode === "walk") {
+        const k = this.walk;
+        o.mx = k.mx;
+        o.my = k.my;
+        o.h = k.h;
+        o.hdg = k.yaw;
+      } else if (this.mode === "fly") {
+        const f = this.fly;
+        o.mx = f.mx;
+        o.my = f.my;
+        o.h = f.alt;
+        o.hdg = f.yaw;
+      } else {
+        const c = this.car;
+        o.mx = c.mx;
+        o.my = c.my;
+        o.h = c.h;
+        o.hdg = c.hdg;
+      }
+      return o;
+    }
+    // Out of the car (key X): on the driver's side if there is room, or the other side, or behind or ahead of it.  The
+    // car stays where it is.  Returns '' or why not: 'moving' or 'afloat'.
+    getOut() {
+      const c = this.car, k = this.walk;
+      if (Math.abs(c.v) > 1.5) return "moving";
+      if (c.water) return "afloat";
+      const fx2 = Math.sin(c.hdg), fy2 = Math.cos(c.hdg);
+      const tries = [[-fy2 * 1.7, fx2 * 1.7], [fy2 * 1.7, -fx2 * 1.7], [-fx2 * 3.6, -fy2 * 3.6], [fx2 * 3.6, fy2 * 3.6]];
+      let at = null;
+      for (const [dx2, dy2] of tries) {
+        const x = clamp2(c.mx + dx2, 250, L - 250), y = wrapY(c.my + dy2);
+        if (this.footClear(x, y, c.h, c.deck ? "deck" : c.tun ? "tunnel" : "ground")) {
+          at = [x, y];
+          break;
+        }
+      }
+      if (!at) at = [clamp2(c.mx + tries[0][0], 250, L - 250), wrapY(c.my + tries[0][1])];
+      k.mx = at[0];
+      k.my = at[1];
+      k.h = c.h;
+      k.ve = k.vn = 0;
+      k.step = 0;
+      k.deck = !!c.deck;
+      k.tun = !!c.tun;
+      k.wayReg = c.wayReg;
+      k.wayRoad = c.wayRoad;
+      k.yaw = c.hdg + this.cam.yaw;
+      k.pitch = clamp2(this.cam.pitch + 0.07, -0.5, 0.5);
+      c.v = 0;
+      c.steer = 0;
+      this.mode = "walk";
+      this.footSettle();
+      return "";
+    }
+    // Back in (key X again), if the car is within reach; returns 0, or how far off it is
+    getIn() {
+      const c = this.car, k = this.walk;
+      let dy2 = k.my - c.my;
+      if (dy2 > C2 / 2) dy2 -= C2;
+      else if (dy2 < -C2 / 2) dy2 += C2;
+      const d = Math.hypot(k.mx - c.mx, dy2);
+      if (d > 6 || Math.abs(k.h - c.h) > 3) return Math.max(d, 6.1);
+      this.mode = "drive";
+      let y = (k.yaw - c.hdg) % (2 * Math.PI);
+      if (y > Math.PI) y -= 2 * Math.PI;
+      if (y < -Math.PI) y += 2 * Math.PI;
+      this.cam.yaw = y;
+      this.cam.pitch = -0.07;
+      this.cam.idle = 0;
+      return 0;
+    }
+    // Whether someone could stand at (mx, my) coming from a surface at height h: not in the water, not up or down a wall,
+    // and clear of the buildings, walls and fences
+    footClear(mx2, my2, h, from) {
+      const w = this.game.world, z = w.driveH(mx2, my2, h, from), g = w.g;
+      if (!g.onDeck && !g.onTunnel && g.water || Math.abs(z - h) > 1.1) return false;
+      if (g.onDeck || g.onTunnel) return true;
+      for (const P3 of this.footPolys(mx2, my2, z)) {
+        let dx2 = mx2 - P3.cx, dy2 = my2 - P3.cy;
+        if (dy2 > C2 / 2) dy2 -= C2;
+        else if (dy2 < -C2 / 2) dy2 += C2;
+        if (dx2 * dx2 + dy2 * dy2 > (P3.rad + 1) * (P3.rad + 1)) continue;
+        if (circleOutOfPolygon(P3.cx + dx2, P3.cy + dy2, WALK_R, P3, _push) > 0) return false;
+      }
+      return true;
+    }
+    // what is solid to someone on foot at (mx, my): the buildings, walls, fences and piers round them, and the parked car
+    footPolys(mx2, my2, h) {
+      const bld = this.buildingsNear(mx2, my2), bars = this.barriersNear(mx2, my2), out = this._fp || (this._fp = []);
+      out.length = 0;
+      if (bld) for (const P3 of bld) out.push(P3);
+      for (const P3 of bars) if (!((P3.what === "pier" || P3.what === "seat") && h > P3.z - DECK_T - 0.5)) out.push(P3);
+      const c = this.car;
+      if (Math.abs(c.h - h) < 2) {
+        const fx2 = Math.sin(c.hdg), fy2 = Math.cos(c.hdg), rx2 = fy2, ry2 = -fx2, a = CAR_HL - 0.1, b = CAR_HW - 0.05;
+        const q = this._carPoly || (this._carPoly = { pts: new Float64Array(8), n: 4, cx: 0, cy: 0, rad: Math.hypot(CAR_HL, CAR_HW) + 0.1, rings: null });
+        const P3 = q.pts;
+        P3[0] = c.mx - fx2 * a + rx2 * b;
+        P3[1] = c.my - fy2 * a + ry2 * b;
+        P3[2] = c.mx + fx2 * a + rx2 * b;
+        P3[3] = c.my + fy2 * a + ry2 * b;
+        P3[4] = c.mx + fx2 * a - rx2 * b;
+        P3[5] = c.my + fy2 * a - ry2 * b;
+        P3[6] = c.mx - fx2 * a - rx2 * b;
+        P3[7] = c.my - fy2 * a - ry2 * b;
+        q.cx = c.mx;
+        q.cy = c.my;
+        out.push(q);
+      }
+      return out;
+    }
+    // stand on whatever is under the walker now (after getting out, or a jump)
+    footSettle() {
+      const w = this.game.world, k = this.walk;
+      const from = k.deck ? "deck" : k.tun ? "tunnel" : "ground";
+      k.h = w.driveH(k.mx, k.my, k.h, from);
+      k.deck = w.g.onDeck;
+      k.tun = w.g.onTunnel;
+      k.wayRoad = k.deck ? w.g.deckRoad : k.tun ? w.g.road : -1;
+      k.wayReg = k.deck ? w.g.deckReg : k.tun ? w.g.reg : null;
+    }
+    // On foot: the same surfaces the car drives on (the ground, a bridge's deck, a tunnel's floor), at a person's pace.  You
+    // stop at the water's edge, at a step of more than a metre up or down, at a bridge's parapets and a tunnel's walls, and
+    // at buildings, walls, fences and the car; along any of them you slide rather than stick.
+    updateWalk(dt, inp) {
+      const w = this.game.world, k = this.walk;
+      this.footStep(k.mx, k.my, k.deck ? "deck" : k.tun ? "tunnel" : "ground", true);
+      const spd = inp.boost ? RUN_V : WALK_V, cy2 = Math.cos(k.yaw), sy2 = Math.sin(k.yaw);
+      let ve2 = sy2 * inp.fwd + cy2 * inp.strafe, vn2 = cy2 * inp.fwd - sy2 * inp.strafe;
+      const l = Math.hypot(ve2, vn2);
+      if (l > 1) {
+        ve2 /= l;
+        vn2 /= l;
+      }
+      const a = Math.min(1, dt * 9);
+      k.ve += (ve2 * spd - k.ve) * a;
+      k.vn += (vn2 * spd - k.vn) * a;
+      if (!l && Math.hypot(k.ve, k.vn) < 0.05) k.ve = k.vn = 0;
+      const sp = Math.hypot(k.ve, k.vn), n = Math.max(1, Math.min(24, Math.ceil(sp * dt / 0.2))), dts = dt / n;
+      for (let i = 0; i < n; i++) {
+        const from = k.deck ? "deck" : k.tun ? "tunnel" : "ground";
+        const ox2 = k.mx, oy2 = k.my, dx2 = k.ve * dts, dy2 = k.vn * dts * R / (R - k.h);
+        let moved = false;
+        for (const [mx2, my2] of [[dx2, dy2], [dx2, 0], [0, dy2]]) {
+          if (!mx2 && !my2) continue;
+          if (this.footStep(ox2 + mx2, oy2 + my2, from)) {
+            moved = true;
+            break;
+          }
+        }
+        if (!moved) {
+          k.mx = ox2;
+          k.my = oy2;
+          break;
+        }
+        if (!k.deck && !k.tun) {
+          for (let it = 0; it < 3; it++) {
+            let best = null, bl = 0;
+            for (const P3 of this.footPolys(k.mx, k.my, k.h)) {
+              let ex2 = k.mx - P3.cx, ey2 = k.my - P3.cy;
+              if (ey2 > C2 / 2) ey2 -= C2;
+              else if (ey2 < -C2 / 2) ey2 += C2;
+              if (ex2 * ex2 + ey2 * ey2 > (P3.rad + 1) * (P3.rad + 1)) continue;
+              const v = circleOutOfPolygon(P3.cx + ex2, P3.cy + ey2, WALK_R, P3, _push);
+              if (v > bl) {
+                bl = v;
+                best = [_push[0], _push[1]];
+              }
+            }
+            if (!best) break;
+            k.mx = clamp2(k.mx + best[0], 250, L - 250);
+            k.my = wrapY(k.my + best[1]);
+          }
+          if (!this.footStep(k.mx, k.my, from, true)) {
+            k.mx = ox2;
+            k.my = oy2;
+            this.footStep(ox2, oy2, from, true);
+          }
+        }
+      }
+      k.step += sp * dt / 0.75;
+      const r = R - k.h, vt = OMEGA * r + k.vn;
+      this.weight = vt * vt / r / G02;
+    }
+    // Try to stand at (mx, my), from the surface named `from`: true, with the walker moved there and on the surface found,
+    // or false (the water, a wall up or down, over a parapet or through a tunnel's wall), with the walker left as it was
+    footStep(mx2, my2, from, settle) {
+      const w = this.game.world, k = this.walk;
+      mx2 = clamp2(mx2, 250, L - 250);
+      my2 = wrapY(my2);
+      const keep = (from === "deck" || from === "tunnel") && k.wayReg ? this._wkeep || (this._wkeep = { reg: null, road: -1 }) : void 0;
+      if (keep) {
+        keep.reg = k.wayReg;
+        keep.road = k.wayRoad;
+      }
+      const z = w.driveH(mx2, my2, k.h, from, keep), g = w.g;
+      const onDeck = g.onDeck, onTun = g.onTunnel, water = g.water;
+      const deckRoad = g.deckRoad, deckReg = g.deckReg, tRoad = g.road, tReg = g.reg;
+      if (!onDeck && !onTun && water) return false;
+      if (Math.abs(z - k.h) > (settle ? 1.6 : 1.1)) return false;
+      if (from === "deck" && !onDeck && w.nearestDeck(mx2, my2, k.h + 1.7) < 3 && w._nd.road === k.wayRoad && w._nd.reg === k.wayReg && Math.abs(w._nd.z - k.h) < 1.5) return false;
+      if (from === "tunnel" && !onTun && w.nearestTunnel(mx2, my2, k.h + 1.7) < 3 && w._nt.road === k.wayRoad && w._nt.reg === k.wayReg && Math.abs(w._nt.z - k.h) < 1.5) return false;
+      k.mx = mx2;
+      k.my = my2;
+      k.h = z;
+      k.deck = onDeck;
+      k.tun = onTun;
+      k.wayRoad = onDeck ? deckRoad : onTun ? tRoad : -1;
+      k.wayReg = onDeck ? deckReg : onTun ? tReg : null;
+      return true;
+    }
     toggleFly() {
-      const c = this.car, f = this.fly;
+      const c = this.car, f = this.fly, k = this.walk;
       f.vx = f.vy = f.vz = 0;
-      if (this.mode === "drive") {
+      if (this.mode === "walk") {
+        this.mode = "fly";
+        f.mx = k.mx;
+        f.my = k.my;
+        f.alt = k.h + 4;
+        f.yaw = k.yaw;
+        f.pitch = Math.min(k.pitch, 0.1);
+      } else if (this.mode === "drive") {
         this.mode = "fly";
         f.mx = c.mx - Math.sin(c.hdg) * 10;
         f.my = wrapY(c.my - Math.cos(c.hdg) * 10);
@@ -28404,6 +28659,13 @@ void main() {
     }
     look(dx2, dy2) {
       const s30 = 42e-4;
+      if (this.mode === "walk") {
+        const k = this.walk;
+        k.yaw += dx2 * s30;
+        k.pitch = clamp2(k.pitch - dy2 * s30, -1.45, 1.45);
+        this.cam.idle = 0;
+        return;
+      }
       if (this.mode === "fly" || this.cam.kind === 1) {
         if (this.mode === "fly") {
           this.fly.yaw += dx2 * s30;
@@ -28421,8 +28683,8 @@ void main() {
     // The buildings near the car as polygons in map metres, counter-clockwise: a measured building's own outline, an
     // estimated one's rectangle.  Kept for the nine 368 m cells around the car (a big building's centre can be in the next
     // cell) and refreshed when the car moves to another cell.
-    buildingsNear() {
-      const w = this.game.world, c = this.car, cs2 = RS3 / 32;
+    buildingsNear(mx2 = this.car.mx, my2 = this.car.my) {
+      const w = this.game.world, c = { mx: mx2, my: my2 }, cs2 = RS3 / 32;
       const reg = w.regionAt(c.mx, c.my);
       if (!reg || !reg.nBld) return null;
       const cx2 = Math.floor((c.mx - reg.x0) / cs2), cy2 = Math.floor((c.my - reg.y0) / cs2);
@@ -28473,8 +28735,8 @@ void main() {
     // The walls, fences and hedges within 64 m of the car (feat.js barrierStretches: the stretches drawn), and the
     // barriers down the medians of divided roads (railStretches), each a thin box along its line as wide as it is drawn,
     // and the bridges' piers there (pierPolys).  Kept until the car moves to another 32 m square.
-    barriersNear() {
-      const w = this.game.world, c = this.car, gx2 = Math.floor(c.mx / 32), gy2 = Math.floor(c.my / 32);
+    barriersNear(mx2 = this.car.mx, my2 = this.car.my) {
+      const w = this.game.world, gx2 = Math.floor(mx2 / 32), gy2 = Math.floor(my2 / 32);
       if (this.barCache && this.barCache.gx === gx2 && this.barCache.gy === gy2) return this.barCache.polys;
       const polys = [], x02 = gx2 * 32 - 64, y02 = gy2 * 32 - 64, x1 = x02 + 160, y1 = y02 + 160, seen = /* @__PURE__ */ new Set();
       for (const [qx2, qy2] of [[x02, y02], [x1, y02], [x02, y1], [x1, y1]]) {
@@ -28636,6 +28898,8 @@ void main() {
           if (y < -Math.PI) y += 2 * Math.PI;
           this.cam.yaw = y * Math.max(0, 1 - dt * 1.5);
         }
+      } else if (this.mode === "walk") {
+        this.updateWalk(dt, inp);
       } else {
         const sp = 45 * f.mul * (inp.boost ? 10 : 1);
         const cy2 = Math.cos(f.yaw), sy2 = Math.sin(f.yaw), cp2 = Math.cos(f.pitch), sp_ = Math.sin(f.pitch);
@@ -28665,6 +28929,14 @@ void main() {
         cm2[2] = f.alt;
         yaw = f.yaw;
         pitch = f.pitch;
+      } else if (this.mode === "walk") {
+        const k = this.walk, sp2 = Math.hypot(k.ve, k.vn);
+        cm2[0] = k.mx;
+        cm2[1] = k.my;
+        cm2[2] = k.h + EYE - Math.abs(Math.sin(k.step * Math.PI)) * 0.03 * Math.min(1, sp2 / WALK_V);
+        yaw = k.yaw;
+        pitch = k.pitch;
+        this.camInTunnel = k.tun;
       } else if (this.cam.kind === 1) {
         yaw = c.hdg + this.cam.yaw;
         pitch = this.cam.pitch + c.pitch * 0.6;
@@ -28935,32 +29207,36 @@ void main() {
       this.hudT -= dt;
       if (this.hudT > 0 || !g.started) return;
       this.hudT = 0.12;
-      const p = g.player, w = g.world, fly = p.mode === "fly";
-      const mx2 = fly ? p.fly.mx : p.car.mx, my2 = fly ? p.fly.my : p.car.my;
+      const p = g.player, w = g.world, fly = p.mode === "fly", walk = p.mode === "walk", here = p.here();
+      const mx2 = here.mx, my2 = here.my;
       const ti2 = w.townAt(mx2, my2);
       const t = ti2 ? g.meta.towns[ti2 - 1] : null;
       const glass = !t && w.zoneAt(mx2, my2) > -70;
       $("h-town").textContent = t ? t.n : this.seaName(mx2, my2, glass);
       $("h-county").textContent = t ? t.c + " County" : glass ? "Hull glass" : "Open water";
       let road = "";
-      if (!fly && p.car.road >= 0 && p.car.reg) {
+      if (walk) {
+        const k = p.walk, d = w.nearestRoad(k.mx, k.my), nr2 = w._nr;
+        const nm2 = d < nr2.hw + 4 && nr2.road >= 0 && nr2.reg.rCls[nr2.road] < 14 && g.names ? g.names[nr2.reg.rName[nr2.road]] : "";
+        road = "On foot" + (k.deck ? ", on a bridge" : k.tun ? ", in a tunnel" : "") + (nm2 ? "  \xB7  " + nm2 : "");
+      } else if (!fly && p.car.road >= 0 && p.car.reg) {
         const reg = p.car.reg, ri2 = p.car.road, nm2 = g.names ? g.names[reg.rName[ri2]] : "";
         const cls = reg.rCls[ri2];
         road = cls >= 14 ? ["Railway", "Railway siding", "Runway", "Taxiway"][cls - 14] || "" : (nm2 || (cls >= 13 ? "Service road" : "Unnamed road")) + "  \xB7  limit " + limitMph(reg, ri2);
       } else if (!fly && p.car.water) road = "Afloat";
       else if (fly) road = "Jetpack \xD7" + p.fly.mul + (g.inp.boost ? " boosted" : "");
       $("h-road").textContent = road;
-      const sp = fly ? Math.hypot(p.fly.vx, p.fly.vy, p.fly.vz) : Math.abs(p.car.v);
+      const sp = fly ? Math.hypot(p.fly.vx, p.fly.vy, p.fly.vz) : walk ? Math.hypot(p.walk.ve, p.walk.vn) : Math.abs(p.car.v);
       $("h-speed").textContent = String(Math.round(sp * 2.23694));
-      const cr2 = !!(g.cruise && !fly);
+      const cr2 = !!(g.cruise && p.mode === "drive");
       $("h-unit").textContent = cr2 ? "mph  \xB7  cruise " + Math.round(g.cruise * 2.23694) : "mph";
       if (cr2 !== this.cruiseShown) {
         this.cruiseShown = cr2;
         $("t-up").setAttribute("aria-pressed", String(cr2));
       }
-      const hd = ((p.viewYaw !== void 0 && fly ? p.fly.yaw : p.car.hdg) * 180 / Math.PI % 360 + 360) % 360;
+      const hd = ((p.viewYaw !== void 0 && (fly || walk) ? here.hdg : p.car.hdg) * 180 / Math.PI % 360 + 360) % 360;
       $("h-hdg").textContent = DIRS[Math.round(hd / 45) % 8] + " " + Math.round(hd) + "\xB0";
-      const el = fly ? p.fly.alt : p.car.h;
+      const el = here.h;
       $("h-elev").textContent = Math.round(el * 3.28084).toLocaleString() + " ft";
       const hrs = g.sky.hours, hh = Math.floor(hrs), mm = Math.floor((hrs - hh) * 60);
       const lf2 = g.sky.lampFrom(mx2, el);
@@ -29035,6 +29311,9 @@ void main() {
             break;
           case "KeyE":
             this.toggleCruise();
+            break;
+          case "KeyX":
+            this.toggleWalk();
             break;
           case "KeyI":
             this.perfOn = !this.perfOn;
@@ -29146,8 +29425,8 @@ void main() {
     // time, what is here (the road and the region file's way, a deck or a tunnel), the detail and the build, copied as
     // text, and a picture of the frame saved beside it, so "that bridge looks broken" comes with all it takes to see it
     report() {
-      const g = this.g, p = g.player, c = p.car, f = p.fly, m = g.meta, fly = p.mode === "fly", w = g.world;
-      const mx2 = fly ? f.mx : c.mx, my2 = fly ? f.my : c.my, deg = 180 / Math.PI, r1 = (v) => v.toFixed(1), d1 = (v) => (v * deg).toFixed(1);
+      const g = this.g, p = g.player, c = p.car, f = p.fly, m = g.meta, fly = p.mode === "fly", walk = p.mode === "walk", w = g.world;
+      const here = p.here(), mx2 = here.mx, my2 = here.my, deg = 180 / Math.PI, r1 = (v) => v.toFixed(1), d1 = (v) => (v * deg).toFixed(1);
       const hdg = (c.hdg * deg % 360 + 360) % 360;
       let q = "?at=" + r1(c.mx) + "," + r1(c.my) + "," + Math.round(hdg) + "&h=" + c.h.toFixed(2);
       if (fly) q += "&fly=" + [r1(f.mx), r1(f.my), r1(f.alt), d1(f.yaw), d1(f.pitch)].join(",");
@@ -29156,7 +29435,7 @@ void main() {
       const url = location.origin + location.pathname + q;
       const ti2 = w.townAt(mx2, my2), t = ti2 ? m.towns[ti2 - 1] : null;
       const [lon, lat] = lonLat(mx2 + m.E0, my2 + m.N0);
-      const el = fly ? f.alt : c.h;
+      const el = here.h;
       let reg = null, ri2 = -1, on2 = "";
       if (!fly && c.road >= 0 && c.reg) {
         reg = c.reg;
@@ -29174,7 +29453,7 @@ void main() {
       const text = [
         "Massachusetts, inside out: " + (t ? t.n + ", " + t.c + " County" : this.seaName(mx2, my2)),
         url,
-        "Place: map " + r1(mx2) + ", " + r1(my2) + " (" + lat.toFixed(5) + " N, " + (-lon).toFixed(5) + " W), " + (fly ? "flying at " : "at ") + el.toFixed(1) + " m",
+        "Place: map " + r1(mx2) + ", " + r1(my2) + " (" + lat.toFixed(5) + " N, " + (-lon).toFixed(5) + " W), " + (fly ? "flying at " : walk ? "on foot at " : "at ") + el.toFixed(1) + " m" + (walk ? " (the car is at map " + r1(c.mx) + ", " + r1(c.my) + ")" : ""),
         (fly ? "Flying over " : "Driving on ") + way + (fly ? "" : ", heading " + Math.round(hdg) + "\xB0"),
         "View: " + (fly ? "jetpack, turned " + Math.round((f.yaw * deg % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f.pitch * deg) + "\xB0" : ["chase", "hood", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg) + "\xB0"),
         "Time: " + ((hh + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM") + (g.sky.running ? "" : ", the sun held still") + "; detail " + g.qualityName + "; " + Math.round(1e3 / g.rawMs) + " fps; build " + (build ? build[1].slice(0, 10) : "local"),
@@ -29202,6 +29481,35 @@ void main() {
       const h = Math.floor(this.g.sky.hours);
       this.toast((h + 11) % 12 + 1 + (h < 12 ? " AM" : " PM") + (h >= 18 || h < 6 ? ", the moon is on the rail" : ""));
     }
+    // Out of the car and back in (X, or the touch pad's Walk button)
+    toggleWalk() {
+      const g = this.g, p = g.player;
+      if (p.mode === "fly") {
+        this.toast("Land first (J), then X gets you out.");
+        return;
+      }
+      if (p.mode === "drive") {
+        const why = p.getOut();
+        if (why === "moving") {
+          this.toast("Stop the car first.");
+          return;
+        }
+        if (why === "afloat") {
+          this.toast("You can't get out on the water.");
+          return;
+        }
+        g.cruise = 0;
+        this.toast(g.touch ? "On foot. The stick walks, Boost runs, and Car gets you back in beside it." : "On foot. W A S D to walk, Shift to run, X beside the car to get back in.");
+      } else {
+        const d = p.getIn();
+        if (d) {
+          this.toast("The car is " + Math.round(d) + " m away. Walk back to it to get in.");
+          return;
+        }
+        this.toast("Back in the car");
+      }
+      $("t-walk").textContent = p.mode === "walk" ? "Car" : "Walk";
+    }
     toggleFly() {
       const p = this.g.player;
       this.g.cruise = 0;
@@ -29209,6 +29517,7 @@ void main() {
       $("t-up").textContent = p.mode === "fly" ? "Up" : "Cruise";
       $("b-fly").setAttribute("aria-pressed", String(p.mode === "fly"));
       $("b-fly").textContent = p.mode === "fly" ? "Drive" : "Fly";
+      $("t-walk").textContent = p.mode === "walk" ? "Car" : "Walk";
       this.toast(p.mode === "fly" ? "Jetpack. Space and Q rise and sink, Shift boosts, the wheel sets speed." : "Back in the car");
     }
     // Cruise control: hold the speed the car is doing, or from a stop the limit of the road it is on.
@@ -29421,6 +29730,10 @@ void main() {
       hold("t-down", "tDown");
       hold("t-boost", "tBoost");
       hold("t-brake", "tBrake");
+      $("t-walk").addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        this.toggleWalk();
+      });
       $("t-up").addEventListener("pointerdown", () => {
         if (g.player.mode === "drive") this.toggleCruise();
       });
@@ -29500,7 +29813,7 @@ void main() {
         c.fillText("\u25B2 " + p2.n, X(p2.x) + 3 * dpr, Y(p2.y) + 3 * dpr);
       }
       if (g.story) g.story.drawMap(c, X, Y, dpr);
-      const p = g.player, fly = p.mode === "fly", mx2 = fly ? p.fly.mx : p.car.mx, my2 = fly ? p.fly.my : p.car.my, hd = fly ? p.fly.yaw : p.car.hdg;
+      const p = g.player, here = p.here(), mx2 = here.mx, my2 = here.my, hd = here.hdg;
       c.save();
       c.translate(X(mx2), Y(my2));
       c.rotate(hd);
@@ -29736,8 +30049,9 @@ void main() {
         const along = Math.abs(dx2 * c.tx + dy2 * c.ty), side = Math.abs(dx2 * c.ty - dy2 * c.tx);
         if (along < 7 && side < 3 || side < 1.9 && o.tx * c.tx + o.ty * c.ty > 0.3) return;
       }
-      const pc2 = this.game.player.car;
+      const pc2 = this.game.player.car, pw = this.game.player;
       if (Math.abs(pc2.mx - c.gx) < 60 && Math.abs(wrapD(pc2.my - c.gy)) < 60) return;
+      if (pw.mode === "walk" && Math.abs(pw.walk.mx - c.gx) < 60 && Math.abs(wrapD(pw.walk.my - c.gy)) < 60) return;
       c.vmax = limit(reg, ri2) * MPH * c.keen;
       c.v = c.vmax * 0.9;
       c.mx = c.gx;
@@ -29858,6 +30172,8 @@ void main() {
         if (o !== c && dx2 < look && dx2 > -look && Math.abs(o.h - c.h) < 3) ahead(o.mx, o.my);
       }
       if (Math.abs(pc2.h - c.h) < 3) ahead(pc2.mx, pc2.my);
+      const pw = this.game.player;
+      if (pw.mode === "walk" && Math.abs(pw.walk.h - c.h) < 3) ahead(pw.walk.mx, pw.walk.my);
       const T = this.game.trains;
       if (T) {
         const S2 = T.pts;
@@ -33305,7 +33621,7 @@ void main() {
   if (uCut.y < 0.5 ? vD > uCut.x : vD < uCut.x) discard;
   float a = (1.0 - vS * vS) * mix(0.35, 1.0, vK) * (0.3 + 0.7 * (1.0 - vT) + 0.4 * exp(-vT * 60.0));
   // a faint haze close by, so standing at a station is not standing in a wall of light; a line from a few km off
-  a *= 0.015 * smoothstep(10.0, 80.0, vD) + 0.06 * smoothstep(150.0, 2500.0, vD);
+  a *= 0.008 * smoothstep(20.0, 120.0, vD) + 0.06 * smoothstep(300.0, 3000.0, vD);
   vec3 T, S;
   atmosphere(uCam + vP, T, S);
   gl_FragColor = vec4(uCol * uI * a * T, 1.0);
@@ -33685,7 +34001,7 @@ void main() {
     teleport(x, y, hdgDeg, snap = true, h) {
       const g = this.g, p = g.player, w = g.world;
       g.cruise = 0;
-      if (p.mode === "fly") {
+      if (p.mode === "fly" || p.mode === "walk") {
         p.mode = "drive";
       }
       x = clamp2(x, 300, L - 300);
@@ -33805,7 +34121,7 @@ void main() {
     updateObj() {
       const el = $2("s-obj");
       if (el.classList.contains("hidden")) return;
-      const p = this.g.player, c = p.car, at = this.navAt;
+      const p = this.g.player, c = p.here(), at = this.navAt;
       const nav = el.querySelector(".s-nav");
       let line = "";
       if (this.step && this.step.k === "timed") line = Math.floor(this.timer / 60) + ":" + String(Math.floor(this.timer % 60)).padStart(2, "0") + " left";
@@ -33813,7 +34129,7 @@ void main() {
       if (at) {
         const dx2 = at[0] - c.mx, dy2 = dyw(c.my, at[1]), d = Math.hypot(dx2, dy2), b = Math.atan2(dx2, dy2);
         const mi2 = d / MILE, ds2 = mi2 < 0.1 ? "here" : (mi2 < 10 ? mi2.toFixed(1) : Math.round(mi2)) + " mi " + COMPASS[Math.round((b / DEG % 360 + 360) % 360 / 45) % 8];
-        el.querySelector(".s-arrow").style.transform = "rotate(" + (b - (p.mode === "fly" ? p.fly.yaw : c.hdg)).toFixed(3) + "rad)";
+        el.querySelector(".s-arrow").style.transform = "rotate(" + (b - c.hdg).toFixed(3) + "rad)";
         el.querySelector(".s-arrow").style.visibility = mi2 < 0.1 ? "hidden" : "visible";
         line = (this.step.name ? this.step.name + " \xB7 " : "") + ds2 + (line ? "  \xB7  " + line : "");
       } else el.querySelector(".s-arrow").style.visibility = "hidden";
@@ -33821,6 +34137,10 @@ void main() {
       nav.style.display = line ? "" : "none";
     }
     near(at, r) {
+      const c = this.g.player.here();
+      return Math.hypot(at[0] - c.mx, dyw(c.my, at[1])) < r;
+    }
+    nearCar(at, r) {
       const c = this.g.player.car;
       return Math.hypot(at[0] - c.mx, dyw(c.my, at[1])) < r;
     }
@@ -33848,7 +34168,7 @@ void main() {
       if (paused || this.dialog || this.cine || !this.step) return;
       this.stT += dt;
       this.cargoWear(dt);
-      const st = this.step, c = g.player.car;
+      const st = this.step, c = g.player.here();
       switch (st.k) {
         case "go":
           if (this.near(st.at, st.r) && (!st.glass || g.world.zoneAt(c.mx, c.my) > -70)) this.done();
@@ -33866,12 +34186,12 @@ void main() {
           break;
         case "haul":
           if (!this.load) {
-            if (this.near(st.at, st.r)) this.setAct("Load the cargo", () => {
+            if (this.nearCar(st.at, st.r)) this.setAct("Load the cargo", () => {
               this.loadCargo(st.cargo, 100);
               this.showObj();
             });
             else this.hideAct();
-          } else if (this.near(st.to, st.tr)) this.setAct("Unload", () => this.unload(st));
+          } else if (this.nearCar(st.to, st.tr)) this.setAct("Unload", () => this.unload(st));
           else this.hideAct();
           break;
         case "timed": {
@@ -33888,7 +34208,7 @@ void main() {
           break;
         }
         case "ferry":
-          if (this.near(st.at, st.r)) this.setAct("Drive aboard " + st.name, () => this.ferry(st));
+          if (this.near(st.at, st.r)) this.setAct((g.player.mode === "walk" ? "Go aboard " : "Drive aboard ") + st.name, () => this.ferry(st));
           else this.hideAct();
           break;
         case "order": {
@@ -33915,9 +34235,13 @@ void main() {
       if (k === "axisEast") return east && p.viewPitch > 0.2;
       if (k === "up") return p.viewPitch > 1.05;
       if (k === "sunrise") return sky.hours > 5.9 && sky.hours < 7.25 && Math.abs(yaw - 90) < 45;
-      if (k === "overhead") return !sky.isNight && sky.lampFrom(p.car.mx, p.car.h).km < 4;
+      if (k === "overhead") {
+        const c = p.here();
+        return !sky.isNight && sky.lampFrom(c.mx, c.h).km < 4;
+      }
       if (k === "star") {
-        if (g.world.zoneAt(p.car.mx, p.car.my) <= -70) return false;
+        const c = p.here();
+        if (g.world.zoneAt(c.mx, c.my) <= -70) return false;
         const sp = g.U.uSpin.value, d = [DEST[0], DEST[1] * Math.cos(sp), -DEST[1] * Math.sin(sp)];
         const cc2 = p.camC, rr2 = Math.hypot(cc2[1], cc2[2]) || 1, up2 = [0, -cc2[1] / rr2, -cc2[2] / rr2];
         const f = p.fwd, cosA = f[0] * d[0] + f[1] * d[1] + f[2] * d[2], below = d[1] * up2[1] + d[2] * up2[2];
@@ -34041,13 +34365,13 @@ void main() {
     }
     openValve(st, site) {
       const ui2 = this.console_(site.name, "The Quabbin");
-      ui2.body.innerHTML = site.text + "<p>Beside the plaque, a brass wheel on a pipe that goes down into the dark.</p>";
+      ui2.body.innerHTML = site.text + "<p>Next to the plaque there is a brass wheel on a pipe that goes down into the ground.</p>";
       ui2.btn("Open the valve", () => {
         const left = st.sites.filter((x) => !this.s.opened.includes(x.id)), next = left.reduce((a, b) => b.year < a.year ? b : a, left[0]);
         if (site.id !== next.id) {
           this.s.opened = [];
           this.snd.rumble(0, 3, 0.5, 60);
-          ui2.msg("The Island lurches under you, and somewhere across the water every valve you opened slams shut. Not that one, not yet.");
+          ui2.msg("The Island lurches, and every valve you had opened shuts again. That town was incorporated later than one you have left. Start over from the oldest.");
           return;
         }
         this.s.opened.push(site.id);
@@ -34073,7 +34397,7 @@ void main() {
       this.load = null;
       this.g.player.load = null;
       if (this.tMesh) this.tMesh.visible = false;
-      const how = cond >= 95 ? "It arrives without a mark on it." : cond >= 75 ? "It arrives a little knocked about, but whole." : cond >= 45 ? "It arrives scraped and dented. It'll do." : "It arrives in a state. The makers built things to be forgiven, which is lucky.";
+      const how = cond >= 95 ? "Delivered without a mark on it." : cond >= 75 ? "Delivered a little knocked about, but in one piece." : cond >= 45 ? "Delivered scraped and dented, but it still works." : "Delivered in rough shape. It still works, luckily.";
       this.g.ui.toast(name + ": " + cond + "% \xB7 " + how);
       this.done();
     }
@@ -34115,7 +34439,7 @@ void main() {
       if (this.snapWas && !g.snapPending) this.trailer = null;
       this.snapWas = !!g.snapPending;
       if (!m) return;
-      m.visible = !!this.load && p.mode === "drive";
+      m.visible = !!this.load && p.mode !== "fly";
       if (!m.visible) return;
       const fx2 = Math.sin(c.hdg), fy2 = Math.cos(c.hdg);
       const hx2 = c.mx - fx2 * 2.3, hy2 = c.my - fy2 * 2.3;
@@ -34155,7 +34479,7 @@ void main() {
       };
       if (!st.pennies) return go();
       const ui2 = this.console_("Brant Point", "Nantucket Harbor");
-      ui2.body.innerHTML = st.card.text + "<p>You have two pennies in the cup holder.</p>";
+      ui2.body.innerHTML = st.card.text + "<p>There are two pennies in the cup holder.</p>";
       ui2.btn("Throw a penny over", () => {
         this.s.penny = true;
         this.snd.click(1400, 0.08);
@@ -34216,11 +34540,11 @@ void main() {
         return false;
       }
       if (k === "KeyJ" && !this.s.landed) {
-        this.g.ui.toast("The jets won't light while the Island sleeps.");
+        this.g.ui.toast("The jets won't light while the Island is asleep. You can drive, or get out and walk (X).");
         return true;
       }
       if (/^Digit[1-9]$/.test(k) && !this.s.landed) {
-        this.g.ui.toast("On the watch you drive.");
+        this.g.ui.toast("There's no jumping around on the watch. You have to drive there.");
         return true;
       }
       return false;
@@ -34312,7 +34636,7 @@ void main() {
       }
     }
     mapClick() {
-      this.g.ui.toast("On the watch you drive. The red ring is where you are going.");
+      this.g.ui.toast("There's no jumping around on the watch. The red ring is where you're going.");
     }
     // ---- the radio: nothing while the Island sleeps; the story's own signals
     signal(band3, f) {
@@ -34369,8 +34693,9 @@ void main() {
       const g = this.g, s30 = this.s, want = [];
       const ids = Object.keys(STATION);
       const awakeN = s30.landed ? ids.length : s30.ch;
-      for (let i = 0; i < Math.min(awakeN, ids.length); i++) want.push({ at: STATION[ids[i]], col: [0.45, 0.7, 1], w: ids[i] === "granite" ? 18 : 7, k: 0.8 });
-      if (!s30.landed && this.navAt && !this.cine) want.push({ at: this.navAt, col: [1, 0.62, 0.25], w: 12, k: 1.4 });
+      for (let i = 0; i < Math.min(awakeN, ids.length); i++) want.push({ at: STATION[ids[i]], col: [0.45, 0.7, 1], w: ids[i] === "granite" ? 4 : 2.5, k: 0.8 });
+      const me2 = g.player.here();
+      if (!s30.landed && this.navAt && !this.cine && Math.hypot(this.navAt[0] - me2.mx, dyw(me2.my, this.navAt[1])) > 1200) want.push({ at: this.navAt, col: [1, 0.62, 0.25], w: 3.5, k: 1.4 });
       const dark = g.sky.isNight ? 1 : 1 - smoothstep(0.03, 0.4, g.sky.dayness);
       const glow = this.fin ? this.fin.beamK || 0 : 1;
       while (this.beams.length < want.length) this.beams.push(this.newBeam());
@@ -34676,7 +35001,7 @@ void main() {
       const pl = $2("places");
       if (pl) pl.classList.remove("hidden");
       const name = this.s.name ? this.s.name : "the last keeper";
-      this.card("The watch is over", `<p>Signed at the bow by ${name.replace(/[<>&]/g, "")}, and by Rose Nowak, who kept it forty-one years.</p><p>The traffic is moving again under the lights. The radio has the real stations on it, and the neighbours'. The bow stays open on Tau Ceti and the swarm round it, and the five Islands that came out to meet us.</p>${this.s.penny ? "<p>And you threw your penny at Brant Point, so you'll be back.</p>" : ""}<p>You're flying, at the axis. You can go anywhere now, the way you could before the watch: J to land and drive, M for the map.</p>`, "Landfall", () => this.afterLanding(), "Go");
+      this.card("The watch is over", `<p>Signed at the bow by ${name.replace(/[<>&]/g, "")}, and by Rose Nowak, who kept the watch for forty-one years.</p><p>There's traffic on the streets again, and the radio has the real stations on it, plus the neighbours'. The bow stays open, so you can see Tau Ceti, the rings around it and the five Islands that came out to meet us.</p>${this.s.penny ? "<p>You threw a penny at Brant Point, so you'll be back.</p>" : ""}<p>You're flying at the axis now and can go anywhere, like before the watch. J lands you in the car, X gets you out to walk, and M opens the map.</p>`, "Landfall", () => this.afterLanding(), "Go");
       this.save();
     }
     afterLanding() {
@@ -34685,7 +35010,7 @@ void main() {
       this.navAt = null;
       el.classList.remove("hidden");
       el.querySelector(".s-ch").textContent = "Landfall";
-      el.querySelector(".s-txt").textContent = "The watch is over. Drive anywhere, or fly.";
+      el.querySelector(".s-txt").textContent = "The watch is over. Drive, walk or fly anywhere.";
       el.querySelector(".s-hint").textContent = "The Watch Book (K) has every page.";
       el.querySelector(".s-nav").style.display = "none";
       setTimeout(() => {
@@ -34706,11 +35031,11 @@ void main() {
   var CONSOLES = {
     watermark(st, ui2) {
       ui2.el.classList.add("s-thru");
-      ui2.body.innerHTML = `<p>A single sheet of Crane's rag paper, heavy and soft. Against the dashboard it looks blank.</p><div class="s-paper"></div>`;
+      ui2.body.innerHTML = `<p>A single sheet of Crane's rag paper, heavy and soft. It looks blank.</p><div class="s-paper"></div>`;
       ui2.btn("Hold it up to the lamp", () => {
         const sky = this.g.sky;
-        if (sky.isNight || sky.dayness < 0.3) return ui2.msg("It's too dark to see through it, and the moon is no good for this. Bring the lamp round with ] or wait for morning.");
-        if (this.lampAngle() > 32) return ui2.msg("There is no light behind it. Turn so the lamp is in front of you (drag to look), then hold it up.");
+        if (sky.isNight || sky.dayness < 0.3) return ui2.msg("It's too dark to see through it, and the moon isn't bright enough. Move the lamp forward with ] or wait for morning.");
+        if (this.lampAngle() > 32) return ui2.msg("There's no light behind it. Turn so the lamp is in front of you (drag to look), then hold it up.");
         ui2.el.querySelector(".s-paper").innerHTML = WATERMARK;
         ui2.msg("");
         setTimeout(() => ui2.solved(), 2600);
@@ -34747,7 +35072,7 @@ void main() {
       });
     },
     bell(st, ui2) {
-      ui2.body.innerHTML = "<p>Under the bridge, where the battle was, a bell rope hangs out of the planking, and a brass plate: TEST ONCE. AT LANDFALL ALL.</p>";
+      ui2.body.innerHTML = "<p>Under the bridge, where the fight was, a bell rope hangs down through the planks next to a brass plate that says TEST ONCE, AT LANDFALL ALL.</p>";
       ui2.btn("Ring it once", () => {
         this.snd.bell(196, 0, 0.3);
         this.snd.bell(392, 1.2, 0.08, -0.6);
@@ -34760,7 +35085,7 @@ void main() {
     canal(st, ui2) {
       const S2 = { north: false, gate: false, west: false };
       const draw = () => {
-        ui2.body.innerHTML = `<p>A brass board of the canals, with three levers. A freshet is coming down the Merrimack.</p>${canalSvg(S2)}`;
+        ui2.body.innerHTML = `<p>A brass board showing the canals, with three levers. A freshet (a spring flood) is coming down the Merrimack.</p>${canalSvg(S2)}`;
         for (const k of Object.keys(S2)) {
           const b = ui2.body.querySelector('[data-k="' + k + '"]');
           if (b) b.onclick = () => {
@@ -34787,9 +35112,9 @@ void main() {
         draw();
       }, true);
       ui2.btn("Let the water in", () => {
-        if (!S2.gate) return ui2.msg("The freshet comes straight down the Pawtucket Canal through the Guard Locks and into the city. Water is in the streets by the Swamp Locks before the board shuts itself. Drop the Great Gate first.");
-        if (!S2.north) return ui2.msg("The city is safe behind the Great Gate, and nothing is coming in at all. The mills are still.");
-        if (!S2.west) return ui2.msg("Water comes down the Northern Canal and stops at the Western Canal gate. Only the mills at its far end turn.");
+        if (!S2.gate) return ui2.msg("The flood comes straight down the Pawtucket Canal through the Guard Locks and into the city, and the streets by the Swamp Locks are under water before the board shuts itself off. Drop the Great Gate first.");
+        if (!S2.north) return ui2.msg("The city is safe behind the Great Gate, but no water is coming in at all, so the mills are stopped.");
+        if (!S2.west) return ui2.msg("Water comes down the Northern Canal and stops at the Western Canal gate, so only the mills at its far end are running.");
         this.snd.rumble(0, 4, 0.4, 120);
         ui2.solved();
       });
@@ -34803,13 +35128,13 @@ void main() {
             ui2.solved();
           } else {
             this.snd.rumble(0, 1.5, 0.3, 80);
-            ui2.msg("Through the dome the filament seems to slide off it. The axis runs east and west here, and the bow is east.");
+            ui2.msg("That's off the axis. The axis runs east and west here, and the bow is to the east.");
           }
         }, !ok);
       }
     },
     telegraph(st, ui2) {
-      ui2.body.innerHTML = `<p>In the lantern room, a brass key wired to the light. Key one flash, wait, then four, wait, then three.</p><p class="s-keyed" style="font-size:22px;letter-spacing:.2em;min-height:1.4em"></p>`;
+      ui2.body.innerHTML = `<p>In the lantern room there's a brass telegraph key wired to the light. Key one flash, pause, four flashes, pause, then three.</p><p class="s-keyed" style="font-size:22px;letter-spacing:.2em;min-height:1.4em"></p>`;
       const keyed = ui2.body.querySelector(".s-keyed");
       let groups = [], last = 0, timer = null;
       const finish = () => {
@@ -34834,7 +35159,7 @@ void main() {
       });
     },
     chart(st, ui2) {
-      ui2.body.innerHTML = `<p>Her telescope is still on the roof. Beside it, a chart of the Whale with every star lettered. Click the one we are sailing for.</p>${cetusSvg()}`;
+      ui2.body.innerHTML = `<p>Her telescope is still up on the roof, and next to it is a chart of the Whale with every star lettered. Click the one the Island is headed for.</p>${cetusSvg()}`;
       for (const el of ui2.body.querySelectorAll("[data-s]")) el.onclick = () => {
         const s30 = el.getAttribute("data-s");
         if (s30 === "\u03C4") {
@@ -34842,11 +35167,11 @@ void main() {
           ui2.solved();
           return;
         }
-        ui2.msg(CETUS_NAMES[s30] ? "That is " + CETUS_NAMES[s30] + "." : "That is " + s30 + " Ceti. Not that one.");
+        ui2.msg(CETUS_NAMES[s30] ? "That's " + CETUS_NAMES[s30] + "." : "That's " + s30 + " Ceti, which isn't the one.");
       };
     },
     morse(st, ui2) {
-      ui2.body.innerHTML = `<p>Marconi's towers are gone, but there's a receiver here in a weatherproof box, with a card pinned inside the lid: the Morse alphabet, and THE BOTTOM OF THE AM DIAL.</p><p class="s-stat" style="color:#1f5a7a"></p><div class="s-row"><label for="s-mo">What it says</label><input id="s-mo" autocomplete="off" style="width:10em"></div><p style="font-size:14px">C is dash dot dash dot. Q is dash dash dot dash.</p>`;
+      ui2.body.innerHTML = `<p>Marconi's towers are gone, but there's a receiver here in a weatherproof box. A card pinned inside the lid has the Morse alphabet on it and says THE BOTTOM OF THE AM DIAL.</p><p class="s-stat" style="color:#1f5a7a"></p><div class="s-row"><label for="s-mo">What it says</label><input id="s-mo" autocomplete="off" style="width:10em"></div><p style="font-size:14px">C is dash dot dash dot. Q is dash dash dot dash.</p>`;
       const stat = ui2.body.querySelector(".s-stat"), r = this.g.radio;
       const tick = () => {
         if (!ui2.el.isConnected || ui2.el.classList.contains("hidden")) return;
@@ -34860,7 +35185,7 @@ void main() {
           this.snd.click(1200, 0.1);
           return ui2.solved();
         }
-        ui2.msg(v ? "That isn't what it's sending. Listen again: each letter is the same." : "Listen first.");
+        ui2.msg(v ? "That isn't what it's sending. Listen again, it's the same letter each time." : "Listen first.");
       });
       ui2.el.classList.add("s-thru");
       this.dialog.keys = true;
@@ -34868,7 +35193,7 @@ void main() {
       this.g.ui.applyPause();
     },
     sign(st, ui2) {
-      ui2.body.innerHTML = `<p>At the top of the monument, under the lantern, a lectern. You smooth the Dalton sheet out on it. The words are already there, in a hand like Rose's.</p><div style="border-left:3px solid #1f5a7a;padding-left:12px;margin:8px 0 12px">${COMPACT}</div><div class="s-row"><label for="s-nm">Your name (it can stay blank)</label><input id="s-nm" autocomplete="off" maxlength="40" style="width:12em"></div>`;
+      ui2.body.innerHTML = `<p>At the top of the monument there's a lectern under the lantern. You smooth the Dalton sheet out on it, and the words are already written there in handwriting like Rose's.</p><div style="border-left:3px solid #1f5a7a;padding-left:12px;margin:8px 0 12px">${COMPACT}</div><div class="s-row"><label for="s-nm">Your name (it can stay blank)</label><input id="s-nm" autocomplete="off" maxlength="40" style="width:12em"></div>`;
       ui2.btn("Sign it", () => {
         this.s.name = (ui2.body.querySelector("#s-nm").value || "").trim().slice(0, 40);
         this.snd.click(300, 0.1);
@@ -35736,7 +36061,16 @@ void main() {
           const sp = this.snapPending;
           if (sp && Math.floor(sp.x / RS3) === rx2 && Math.floor(wrapY(sp.y) / RS3) === ry2 && w.regions.has(k)) {
             this.snapPending = null;
-            if (this.player.mode === "drive" && Math.hypot(this.player.car.mx - sp.x, this.player.car.my - sp.y) < 60 && Math.abs(this.player.car.v) < 3) this.player.place(sp.x, sp.y, sp.hdg, !!sp.snap, sp.level);
+            const pl = this.player, pc2 = pl.car;
+            if (pl.mode === "drive" && Math.hypot(pc2.mx - sp.x, pc2.my - sp.y) < 60 && Math.abs(pc2.v) < 3) pl.place(sp.x, sp.y, sp.hdg, !!sp.snap, sp.level);
+            else if (pl.mode === "walk" && Math.hypot(pc2.mx - sp.x, pc2.my - sp.y) < 60) {
+              const yw = pl.walk.yaw, pt = pl.walk.pitch;
+              pl.mode = "drive";
+              pl.place(sp.x, sp.y, sp.hdg, !!sp.snap, sp.level);
+              pl.getOut();
+              pl.walk.yaw = yw;
+              pl.walk.pitch = pt;
+            }
           }
         })();
         this.regionLoads.set(k, pr2);
@@ -35797,7 +36131,14 @@ void main() {
       }
       const p = this.player, f = p.fly;
       this.cruise = 0;
-      if (o.drive) {
+      if (o.walk) {
+        p.mode = "drive";
+        if (!this.world.regionAt(o.mx, wrapY(o.my))) this.snapPending = { x: o.mx, y: wrapY(o.my), hdg: o.hdg || 0, snap: !!o.snap };
+        p.place(o.mx, o.my, o.hdg || 0, !!o.snap);
+        p.getOut();
+        if (o.yaw !== void 0) p.walk.yaw = o.yaw * Math.PI / 180;
+        if (o.pitch !== void 0) p.walk.pitch = o.pitch * Math.PI / 180;
+      } else if (o.drive) {
         p.mode = "drive";
         if (!this.world.regionAt(o.mx, wrapY(o.my))) this.snapPending = { x: o.mx, y: wrapY(o.my), hdg: o.hdg || 0, snap: !!o.snap };
         p.place(o.mx, o.my, o.hdg || 0, !!o.snap);
@@ -35905,6 +36246,7 @@ void main() {
     goto(mx2, my2, hdg) {
       const p = this.player;
       this.cruise = 0;
+      if (p.mode === "walk") p.mode = "drive";
       if (p.mode === "drive") {
         const hd = hdg === void 0 ? p.car.hdg * 180 / Math.PI : hdg;
         if (!this.world.regionAt(clamp2(mx2, 300, L - 300), wrapY(my2))) this.snapPending = { x: clamp2(mx2, 300, L - 300), y: wrapY(my2), hdg: hd, snap: true };
@@ -36013,11 +36355,12 @@ void main() {
           it.mesh.matrixWorld.copy(it.mesh.matrix);
         }
         if (it.beacon) {
-          const on2 = this.sky.isNight || this.sky.dayness < 0.5 || this.sky.lampFrom(it.lm.x, 0).elev < 9;
+          const st = this.story, asleep = st && st.active && st.s && !st.s.landed && !(st.s.flags && st.s.flags.axis);
+          const on2 = !asleep && (this.sky.isNight || this.sky.dayness < 0.5 || this.sky.lampFrom(it.lm.x, 0).elev < 9);
           const flash = it.lm.k === "light" ? Math.max(0, Math.sin(this.time * 1.3 + it.phase)) ** 6 : 0.6 + 0.4 * Math.sin(this.time * 2);
           it.beacon.visible = vis && on2 && flash > 0.02;
           if (it.beacon.visible) {
-            const sc2 = (1 + 14 * flash) * Math.max(1, d / 900);
+            const sc2 = (1 + 0.25 * flash) * Math.max(1, d / 900);
             it.beacon.matrix.copy(it.basis).scale(new C(sc2, sc2, sc2));
             const el = it.beacon.matrix.elements, H = it.lm.h + 1.2, b = it.basis.elements;
             el[12] = dx2 + b[4] * H * (1 - sc2);
@@ -36120,6 +36463,16 @@ void main() {
           i.fwd = -ui2.stickY;
           i.strafe = ui2.stickX;
         }
+      } else if (p.mode === "walk") {
+        i.strafe = lr2;
+        i.steer = 0;
+        i.rise = 0;
+        i.brake = false;
+        if (alr) p.walk.yaw += alr * 1.7 * this.dt;
+        if (ui2.stickOn) {
+          i.fwd = Math.abs(ui2.stickY) > 0.12 ? -ui2.stickY : 0;
+          i.strafe = Math.abs(ui2.stickX) > 0.12 ? ui2.stickX : 0;
+        }
       } else {
         i.steer = clamp2(lr2 + alr, -1, 1);
         i.strafe = 0;
@@ -36190,7 +36543,7 @@ void main() {
       p.placeCamera(this.camera);
       const camC = p.camC;
       this.camMap = p.camMap;
-      this.groundUnderCam = p.mode === "drive" && p.car.tun ? p.car.h : this.world.groundH(p.camMap[0], p.camMap[1], false);
+      this.groundUnderCam = p.mode === "drive" && p.car.tun ? p.car.h : p.mode === "walk" && p.walk.tun ? p.walk.h : this.world.groundH(p.camMap[0], p.camMap[1], false);
       U.uCam.value.set(camC[0], camC[1], camC[2]);
       if (!this.paused || this.title) {
         this.time += dt;
