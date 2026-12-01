@@ -3106,7 +3106,9 @@
         }
         const h0 = [xo, yc + rh * s0, zc + rh * c0], h12 = [xo, yc + rh * s1, zc + rh * c1];
         flat2([o0, o1, h12, h0], [sx, 0, 0], CM.TYRE);
-        flat2([[xh, yc, zc], [xh, yc + rh * s0, zc + rh * c0], [xh, yc + rh * s1, zc + rh * c1]], [sx, 0, 0], CM.HUB);
+        const rc = rh * 0.3, spoke = Math.floor(k * 10 / seg) % 2 === 0;
+        flat2([[xh, yc, zc], [xh, yc + rc * s0, zc + rc * c0], [xh, yc + rc * s1, zc + rc * c1]], [sx, 0, 0], CM.HUB);
+        flat2([[xh, yc + rc * s0, zc + rc * c0], [xh, yc + rh * s0, zc + rh * c0], [xh, yc + rh * s1, zc + rh * c1], [xh, yc + rc * s1, zc + rc * c1]], [sx, 0, 0], spoke ? CM.HUB : CM.DARK);
         flat2([[xi, yc, zc], i0, i1], [-sx, 0, 0], CM.TYRE);
       }
     }
@@ -7703,7 +7705,7 @@
     }, WHITE);
     const dt = f.dt;
     if (dt) {
-      const GRATE = [0.035, 0.034, 0.033], COVER = [0.075, 0.07, 0.065];
+      const COVER = [0.075, 0.07, 0.065];
       zD = null;
       for (let i = 0; i < dt.n; i++) {
         const x = dt.x[i], y = dt.y[i];
@@ -7725,7 +7727,7 @@
         hNode = world2.groundH(mx, my, true);
         if (world2.g.water) continue;
         if (kind === 1) {
-          quad5(mx, my, dx, dy, -0.45, 0.45, -0.3, 0.3, GRATE, 0.045);
+          grate(quad5, mx, my, dx, dy);
           continue;
         }
         const h0 = surfaceH(world2, mx, my, zD), gx = (surfaceH(world2, mx + 0.35, my, zD) - h0) / 0.35, gy = (surfaceH(world2, mx, my + 0.35, zD) - h0) / 0.35;
@@ -7751,9 +7753,20 @@
     });
     return new Float32Array(out);
   }
+  var G_FRAME = [0.052, 0.049, 0.046];
+  var G_HOLE = [7e-3, 7e-3, 7e-3];
+  var G_BAR = [0.046, 0.044, 0.042];
+  function grate(quad5, mx, my, tx, ty) {
+    quad5(mx, my, tx, ty, -0.45, 0.45, -0.3, 0.3, G_FRAME, 0.045);
+    quad5(mx, my, tx, ty, -0.39, 0.39, -0.24, 0.24, G_HOLE, 0.048);
+    for (let b = 0; b < 7; b++) {
+      const a = -0.33 + b * 0.11;
+      quad5(mx, my, tx, ty, a - 0.024, a + 0.024, -0.24, 0.24, G_BAR, 0.051);
+    }
+  }
   function ruleDrains(world2, reg, f, lx0, ly0, s, quad5, cx, cy, cz, out, p32, u3, setH) {
     if (!reg.nRoads || !reg.gstart) return;
-    const GRATE = [0.035, 0.034, 0.033], COVER = [0.075, 0.07, 0.065];
+    const COVER = [0.075, 0.07, 0.065];
     const px = reg.px, py = reg.py, cum = reg.cum, gw = reg.gw, gs = reg.gstart, gi = reg.gitems, segR = reg.segR;
     const cov = f && f.mp && f.mp.cov;
     const shot = (ri, sv) => {
@@ -7828,7 +7841,7 @@
           const h0 = world2.groundH(mx, my, true);
           if (world2.g.water || world2.g.deck > -1e8) continue;
           setH(h0);
-          quad5(mx, my, tx, ty, -0.45, 0.45, -0.3, 0.3, GRATE, 0.045);
+          grate(quad5, mx, my, tx, ty);
         }
       }
     }

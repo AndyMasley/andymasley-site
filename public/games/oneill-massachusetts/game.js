@@ -18976,6 +18976,35 @@ float streetPaint(int kd, float nlf, float nbf, float ccf, int bR, int bL, float
   yellow = (yl > wl && yl > dl && yl > bike) ? 1.0 : 0.0;
   return m;
 }
+// The middle of the travel lane nearest the point, with the lanes laid out as streetPaint lays them (keep the two the
+// same); on a street without lines, one lane down the middle of a narrow one, else one each way, their middles at most
+// 1.9 m out (cars parked along the kerbs).  Returns the point's metres right of that middle, and the lane's width in w.
+float laneMid(int kd, float nlf, float nbf, float ccf, int bR, int bL, float rS, float lS, float ts, float hw, out float w) {
+  int style = kd & 3;
+  bool known = rS + lS > 0.01;
+  float cap = known ? 3.7 : 3.5;
+  float nF = nlf > 0.01 ? nlf : float((kd >> 2) & 7), nB = nbf > 0.01 ? nbf : nF;
+  float rT = float(bR & 3), rW = 1.0 + float((bR >> 2) & 15) * 0.1, rZ = rT > 0.5 ? rW + float((bR >> 6) & 3) * 0.3 : 0.0;
+  float lT = float(bL & 3), lW = 1.0 + float((bL >> 2) & 15) * 0.1, lZ = lT > 0.5 ? lW + float((bL >> 6) & 3) * 0.3 : 0.0;
+  if (style == 1) {
+    float eR = hw - (rZ > 0.0 ? rZ : max(rS, 0.25)), eL = -(hw - (lZ > 0.0 ? lZ : max(lS, 0.25)));
+    w = min(cap, (eR - eL) / max(nF + nB + ccf, 0.001));
+    float y = clamp(0.0, eL + nB * w + ccf * w * 0.5, eR - nF * w - ccf * w * 0.5);
+    float cR = y + ccf * w * 0.5, cL = y - ccf * w * 0.5;
+    if (ts >= y) return ts - (cR + w * (clamp(floor((ts - cR) / w), 0.0, max(nF - 1.0, 0.0)) + 0.5));
+    return ts - (cL - w * (clamp(floor((cL - ts) / w), 0.0, max(nB - 1.0, 0.0)) + 0.5));
+  }
+  if (style == 2) {
+    float sh = clamp(hw - nF * 1.75, 0.25, 3.0);
+    float re = rZ > 0.0 ? hw - rZ : (known ? hw - max(rS, 0.25) : hw - sh);
+    float le = lZ > 0.0 ? -(hw - lZ) : known ? -(hw - max(lS, 0.25)) : (rZ > 0.0 ? -(hw - clamp(2.0 * hw - rZ - nF * 3.5, 0.25, 3.0)) : -(hw - sh));
+    w = min(cap, (re - le) / max(nF, 0.001));
+    return ts - (le + w * (clamp(floor((ts - le) / w), 0.0, max(nF - 1.0, 0.0)) + 0.5));
+  }
+  float c = hw < 2.6 ? 0.0 : min(hw * 0.5, 1.9);
+  w = hw < 2.6 ? 2.0 * hw : min(hw, 3.4);
+  return ts - (ts >= 0.0 ? c : -c);
+}
 `
   );
   var TERRAIN_VS = (
@@ -19422,7 +19451,10 @@ void main() {
           float e = max(abs(wal - pa - 0.5 * pl) - 0.5 * pl, abs(ts - pt) - 0.5 * pw);
           float pin = 1.0 - smoothstep(-wa, wa, e);
           wearMul = mix(1.0, h3 > 0.45 ? 0.74 : 1.16, pin * wk);
-          wearSeal = max(wearSeal, (1.0 - smoothstep(0.035 - wa, 0.035 + wa, abs(e))) * 0.8 * wk);
+          // its saw-cut seam poured with sealant on about three patches in five, a hand's width or less and wavering
+          // (no longer a 7 cm black frame round every one)
+          float h6 = hash2(wkey + ivec2(29, 13)), sw = mix(0.012, 0.03, h6) + 0.01 * (vnoise(vec2(wal + ts, wal - ts) * 2.3 + h5 * 17.0) - 0.5);
+          wearSeal = max(wearSeal, (1.0 - smoothstep(sw - wa, sw + wa, abs(e))) * step(h6, 0.6) * mix(0.45, 0.7, h2) * wk);
         }
         // a trench across the road (a pipe or a service line laid under it), one stretch in twenty
         else if (h1 > 1.0 - mix(0.03, 0.06, age)) {
@@ -19534,6 +19566,21 @@ void main() {
         float keepJ = keepEdge * (1.0 - smoothstep(-aa, aa, jEdge));
         mark = streetPaint(kd & ~32, nlf, nbf, ccf, int(bk.x), int(bk.y), rsf, lsf, ts, hw, ang / 6.2831853 * 12.192, lw, la, dash, int(W4.r * 255.0 + 0.5) & 3, pdash, keepJ, keepJ, yel) * vis * paved * (1.0 - smoothstep(-aa, aa, jAll));
         markCol = yel > 0.5 ? yellow : white;
+        // ---- the lanes' wear, by rule (as the Webster drive's road-wear.ts has it): the wheel paths polished a little
+        // darker, a patchy band of oil drips down the middle of each lane, the margins the tyres miss paler, grime in
+        // the gutter by a kerb; a little more on a road the photographs show pale (worn).  Out in the junctions, and
+        // gone by the time a pixel is 0.45 m across
+        if (surf == 0 && dirt < 0.5 && fp < 0.45 && dc < hw) {
+          float lwd, lm = laneMid(kd & ~32, nlf, nbf, ccf, int(bk.x), int(bk.y), rsf, lsf, ts, hw, lwd), fl = abs(lm);
+          float alg = phs * 12.192, age2 = toneKnown > 0.5 ? smoothstep(0.80, 1.30, roadTone) : 0.45;
+          float wkL = (1.0 - smoothstep(0.12, 0.45, fp)) * (1.0 - smoothstep(-1.5, 1.5, jAll)) * step(2.0, lwd);
+          float brk = vnoise(vec2(alg * 0.55, ts * 2.3)), wp = min(0.82, lwd * 0.25);
+          float wheel = exp(-pow((fl - wp) / 0.30, 2.0)), travelled = 1.0 - smoothstep(1.2, 1.8, fl);
+          float drip = exp(-pow(fl / 0.28, 2.0)) * smoothstep(0.35, 0.85, vnoise(vec2(alg * 2.1, ts * 6.0 + 3.7)));
+          float gut = smoothstep(hw - 0.55, hw - 0.05, dc) * townK, marg = smoothstep(1.3, 2.0, fl) * (1.0 - gut);
+          float lwear = (1.0 - wheel * mix(0.06, 0.11, age2) * mix(0.55, 1.0, brk) - travelled * 0.03) * (1.0 - drip * 0.14) * (1.0 + 0.05 * marg) * (1.0 - gut * 0.10 * mix(0.5, 1.0, brk));
+          wearMul *= mix(1.0, lwear, wkL);
+        }
       } else if (style == 3) {
         // not a street.  nl says what: 1 a main line, 2 a siding or yard track, 3 a runway, 4 a taxiway, 5 a river too
         // narrow for the water map, 6 a stream
@@ -23983,7 +24030,9 @@ void main() {
         }
         const h02 = [xo2, yc2 + rh * s0, zc2 + rh * c02], h1 = [xo2, yc2 + rh * s1, zc2 + rh * c1];
         flat([o02, o1, h1, h02], [sx2, 0, 0], CM.TYRE);
-        flat([[xh, yc2, zc2], [xh, yc2 + rh * s0, zc2 + rh * c02], [xh, yc2 + rh * s1, zc2 + rh * c1]], [sx2, 0, 0], CM.HUB);
+        const rc2 = rh * 0.3, spoke = Math.floor(k * 10 / seg) % 2 === 0;
+        flat([[xh, yc2, zc2], [xh, yc2 + rc2 * s0, zc2 + rc2 * c02], [xh, yc2 + rc2 * s1, zc2 + rc2 * c1]], [sx2, 0, 0], CM.HUB);
+        flat([[xh, yc2 + rc2 * s0, zc2 + rc2 * c02], [xh, yc2 + rh * s0, zc2 + rh * c02], [xh, yc2 + rh * s1, zc2 + rh * c1], [xh, yc2 + rc2 * s1, zc2 + rc2 * c1]], [sx2, 0, 0], spoke ? CM.HUB : CM.DARK);
         flat([[xi2, yc2, zc2], i0, i1], [-sx2, 0, 0], CM.TYRE);
       }
     }
@@ -25480,6 +25529,16 @@ void main() {
         g.setAttribute("aPart", new me(a, 1));
         return g;
       };
+      const byPart = (list) => list.map((g, i) => [g.attributes.aPart.array[0], i, g]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((e) => e[2]);
+      const partRanges = (g) => {
+        const ix2 = g.index.array, pa = g.attributes.aPart.array, R2 = /* @__PURE__ */ new Map();
+        for (let i = 0; i < ix2.length; i++) {
+          const p = pa[ix2[i]], r = R2.get(p);
+          if (!r) R2.set(p, [i, 1]);
+          else r[1] = i - r[0] + 1;
+        }
+        return R2;
+      };
       const merge = (list) => {
         let nv2 = 0, ni2 = 0;
         for (const g of list) {
@@ -26056,8 +26115,9 @@ void main() {
           f.translate(0, 2.4, 0.042);
           add2(f.toNonIndexed(), [-23, 0, 0], 37);
         }
-        this.signGeo = merge(P3);
+        this.signGeo = merge(byPart(P3));
         this.signGeo.computeVertexNormals();
+        this.signRanges = partRanges(this.signGeo);
         this.signMat = mk(0, [this.signR * 0.85, this.signR * 0.98], [-2, -1], { CAR: 1, LAMPS: 1, PARTS: 1, SIGNS: 1, COVER: 1 });
         this.signMat.alphaToCoverage = true;
         this.signMat.uniforms.uNameTex = { value: new an(new Uint8Array(4), 1, 1) };
@@ -26112,7 +26172,8 @@ void main() {
         tAdd(box2(2.4, 0.1, 0.12, 0, 10.2, 0.12), wood, 2);
         for (const x of [-1, 1]) tAdd(box2(0.07, 0.18, 0.07, x, 10.3, 0.12), insul, 2);
         tAdd(box2(0.08, 0.3, 0.08, 0, 11.4, 0), insul, 2);
-        this.towerGeo = merge(T);
+        this.towerGeo = merge(byPart(T));
+        this.towerRanges = partRanges(this.towerGeo);
         this.towerGeo.computeVertexNormals();
         this.towerMat = mk(0, [this.powerR * 0.85, this.powerR * 0.98], [-2, -1], { PARTS: 1, COVER: 1 });
         this.towerMat.alphaToCoverage = true;
@@ -26452,7 +26513,7 @@ void main() {
               t.nameTex.dispose();
               t.nameMat = t.nameTex = null;
             }
-            for (const m of [t.mesh].concat(t.nm || [], t.far || [])) {
+            for (const m of [t.mesh].concat(t.nm || [], t.far || [], t.parts || [])) {
               this.scene.remove(m);
               if (m.dispose) m.dispose();
               if (t.own) {
@@ -26471,6 +26532,7 @@ void main() {
         if (t.mesh) {
           t.show = this.frame - t.cur < 3;
           t.mesh.visible = t.show;
+          if (t.parts) for (const pm of t.parts) pm.visible = t.show;
           if (t.show) {
             t.d = Math.hypot(t.mid[0] - camC[0], t.mid[1] - camC[1], t.mid[2] - camC[2]);
             vis.push(t);
@@ -26518,8 +26580,52 @@ void main() {
             t.far.matrix.copy(t.mesh.matrix);
             t.far.matrixWorld.copy(t.mesh.matrix);
           }
+          if (t.parts) for (const pm of t.parts) {
+            pm.matrix.copy(t.mesh.matrix);
+            pm.matrixWorld.copy(t.mesh.matrix);
+          }
         }
       }
+    }
+    // A tile of signs or towers is one instanced mesh over a geometry holding every part, and each instance's vertex
+    // shader drops the vertices of the parts that are not its own (SCATTER_VS PARTS): every sign, post and hydrant ran
+    // through all 5,760 triangles of the signs' geometry, 15 million a frame on a Back Bay street.  Each part's instances
+    // are drawn instead as a mesh of their own over that part's span of the geometry (partRanges), sharing the tile's
+    // vertex buffers and material; the tile's own mesh draws nothing and stays for its bookkeeping (updateScatter,
+    // passVisibility).  Neither kind casts shadows (main.js shadowPass), so the parts are not in that pass.
+    splitParts(t, mesh, inst, n, ranges) {
+      if (!ranges) return;
+      const by2 = /* @__PURE__ */ new Map();
+      for (let i = 0; i < n; i++) {
+        const p = inst[i * 4 + 1];
+        if (!ranges.has(p)) return;
+        let a = by2.get(p);
+        if (!a) by2.set(p, a = []);
+        a.push(i);
+      }
+      const src = mesh.instanceMatrix.array, base = mesh.geometry, parts = [];
+      for (const [p, list] of by2) {
+        const r = ranges.get(p), k = list.length, g = new Yt();
+        g.setIndex(base.index);
+        for (const name of t.shared) g.setAttribute(name, base.attributes[name]);
+        const ia2 = new Float32Array(k * 4), pm = new bo(g, mesh.material, k), dst = pm.instanceMatrix.array;
+        for (let j = 0; j < k; j++) {
+          const i = list[j];
+          for (let c = 0; c < 4; c++) ia2[j * 4 + c] = inst[i * 4 + c];
+          for (let c = 0; c < 16; c++) dst[j * 16 + c] = src[i * 16 + c];
+        }
+        g.setAttribute("aInst", new vi(ia2, 4));
+        g.setDrawRange(r[0], r[1]);
+        g.boundingSphere = base.boundingSphere;
+        pm.boundingSphere = mesh.boundingSphere;
+        pm.frustumCulled = true;
+        pm.matrixAutoUpdate = false;
+        pm.visible = false;
+        this.scene.add(pm);
+        parts.push(pm);
+      }
+      base.setDrawRange(0, 0);
+      t.parts = parts;
     }
     // The frame is drawn in two depth ranges that overlap between the split and nearFar.  A tile of trees or buildings
     // lying wholly inside the near range is left out of the far pass, so it is drawn once and not twice.
@@ -26528,6 +26634,7 @@ void main() {
         const on2 = nearPass ? t.d - t.rad < nearFar : t.d + t.rad > nearFar;
         t.mesh.visible = on2 && t.plain !== false;
         if (t.far) t.far.visible = t.mesh.visible;
+        if (t.parts) for (const pm of t.parts) pm.visible = t.mesh.visible;
         if (t.near && t.nm) for (const m of t.nm) m.visible = on2 && m.userData.want;
       }
     }
@@ -26935,6 +27042,7 @@ void main() {
       t.rad = rad + pad;
       t.kind = m.kind;
       this.scene.add(mesh);
+      if (m.kind === "signs" || m.kind === "power") this.splitParts(t, mesh, inst, n, m.kind === "signs" ? this.signRanges : this.towerRanges);
       if (m.kind === "cars" && this.carFarMat) {
         const gf = new Yt();
         gf.setIndex(this.carFarGeo.index);
@@ -29525,8 +29633,17 @@ void main() {
       cand.sort((a, b) => b.score - a.score);
       const used = [];
       let k = 0;
+      const agl = g.camMap[2] - g.groundUnderCam, G = agl < 150 ? this.blockedGrid() : null, fr2 = this.lblTick;
       for (const c of cand) {
         if (k >= pool.length) break;
+        if (G) {
+          const it = c.it;
+          if (it.occF === void 0 || fr2 - it.occF > 6) {
+            it.occ = this.blocked(it, G, agl < 25);
+            it.occF = fr2;
+          }
+          if (it.occ) continue;
+        }
         const wpx = c.it.n.length * (c.it.cls === "big" ? 13 : 8.2) + 16, hpx = 22;
         const x02 = c.sx - wpx / 2, y02 = c.sy - hpx / 2;
         let hit = false;
@@ -29551,6 +29668,78 @@ void main() {
         s30.el.style.transform = "translate(" + Math.round(c.sx) + "px," + Math.round(c.sy) + "px) translate(-50%,-50%)";
       }
       for (; k < pool.length; k++) if (pool[k].el.style.display !== "none") pool[k].el.style.display = "none";
+    }
+    // The buildings round the camera, for the names behind them: the highest building top (its record's height over the
+    // ground at its middle) on each 3 m square of a 384 m square centred where the grid was made, from the records of
+    // the 368 m cells round it.  Made again when the camera is 32 m from there, and every 4 s as tiles come in.
+    blockedGrid() {
+      const g = this.g, cm2 = g.camMap, now = performance.now();
+      const G = this.og || (this.og = { top: new Float32Array(128 * 128), x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
+      let dyc = cm2[1] - G.cy;
+      if (dyc > C2 / 2) dyc -= C2;
+      else if (dyc < -C2 / 2) dyc += C2;
+      if (Math.hypot(cm2[0] - G.cx, dyc) < 32 && now - G.t < 4e3) return G;
+      G.cx = cm2[0];
+      G.cy = cm2[1];
+      G.t = now;
+      G.x0 = cm2[0] - 192;
+      G.y0 = cm2[1] - 192;
+      const top = G.top, w = g.world, cs2 = RS3 / 32;
+      top.fill(-1e9);
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+        const qx2 = clamp2(cm2[0] + i * cs2, 300, L - 300), qy2 = wrapY(cm2[1] + j * cs2), reg = w.regionAt(qx2, qy2);
+        if (!reg || !reg.nBld) continue;
+        const l = cellBuildings(reg, Math.floor((qx2 - reg.x0) / cs2), Math.floor((qy2 - reg.y0) / cs2));
+        if (!l) continue;
+        for (let k = 0; k < l.length; k += 16) {
+          if (l[k + 6] === CLS.CANOPY) continue;
+          const bx2 = l[k], hw = l[k + 2] / 2, hd = l[k + 3] / 2, a = l[k + 4], r = Math.hypot(hw, hd);
+          let by2 = l[k + 1] - cm2[1];
+          if (by2 > C2 / 2) by2 -= C2;
+          else if (by2 < -C2 / 2) by2 += C2;
+          by2 += cm2[1];
+          if (Math.abs(bx2 - cm2[0]) > 192 + r || Math.abs(by2 - cm2[1]) > 192 + r) continue;
+          const tp2 = w.groundH(bx2, l[k + 1], false) + l[k + 5], ca2 = Math.cos(a), sa2 = Math.sin(a);
+          const gx0 = Math.max(0, Math.floor((bx2 - r - G.x0) / 3)), gx1 = Math.min(127, Math.floor((bx2 + r - G.x0) / 3));
+          const gy0 = Math.max(0, Math.floor((by2 - r - G.y0) / 3)), gy1 = Math.min(127, Math.floor((by2 + r - G.y0) / 3));
+          for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
+            const px2 = G.x0 + gx2 * 3 + 1.5 - bx2, py2 = G.y0 + gy2 * 3 + 1.5 - by2, u = px2 * ca2 + py2 * sa2, v = -px2 * sa2 + py2 * ca2;
+            if (Math.abs(u) <= hw && Math.abs(v) <= hd && tp2 > top[gy2 * 128 + gx2]) top[gy2 * 128 + gx2] = tp2;
+          }
+        }
+      }
+      return G;
+    }
+    // Whether something stands in a name's line of sight: at street level (low) the name is under 6 degrees over the
+    // horizon; that grid's buildings, walked from 3 m out to 150 m in 2 m steps; or past them the land (the 46 m
+    // elevation grid), at 20 points spaced wider and wider out to the name or 40 km.
+    blocked(it, G, low) {
+      const camC = this.g.player.camC, q = this._q || (this._q = [0, 0, 0]), P3 = this._P || (this._P = [0, 0, 0]);
+      const dx2 = it.p[0] - camC[0], dy2 = it.p[1] - camC[1], dz = it.p[2] - camC[2], d = Math.hypot(dx2, dy2, dz);
+      if (low && -(dy2 * camC[1] + dz * camC[2]) / (Math.hypot(camC[1], camC[2]) * d) < 0.105) return true;
+      for (let s30 = 3; s30 <= 150 && s30 < d; s30 += 2) {
+        P3[0] = camC[0] + dx2 / d * s30;
+        P3[1] = camC[1] + dy2 / d * s30;
+        P3[2] = camC[2] + dz / d * s30;
+        uncyl(P3, q);
+        let ry2 = q[1] - G.y0;
+        if (ry2 > C2 / 2) ry2 -= C2;
+        else if (ry2 < -C2 / 2) ry2 += C2;
+        const ix2 = Math.floor((q[0] - G.x0) / 3), iy2 = Math.floor(ry2 / 3);
+        if (ix2 < 0 || iy2 < 0 || ix2 > 127 || iy2 > 127) break;
+        if (G.top[iy2 * 128 + ix2] > q[2]) return true;
+      }
+      const w = this.g.world, far = Math.min(d, 4e4);
+      if (far > 160) for (let i = 1; i <= 20; i++) {
+        const s30 = 150 * Math.pow(far / 150, i / 20);
+        if (s30 > d - 60) break;
+        P3[0] = camC[0] + dx2 / d * s30;
+        P3[1] = camC[1] + dy2 / d * s30;
+        P3[2] = camC[2] + dz / d * s30;
+        uncyl(P3, q);
+        if (q[0] > 0 && q[0] < L && q[2] < w.baseH(q[0], q[1])) return true;
+      }
+      return false;
     }
     // ------------------------------------------------------------------ HUD
     update(dt) {
