@@ -19644,12 +19644,29 @@ void main() {
   // 16 and 17 lawn under a yard's broadleaf trees or conifers
   float kLc = uHasLc * (1.0 - smoothstep(1500.0, 2600.0, dist));
   int lc = 0, fcode = -1;
+  float lcPaveS = -1.0;                 // the paving's share where squares of it are near (below), else -1
   if (kLc > 0.0) {
     // a nudge of up to half a metre breaks the square metres into ragged edges close up
     vec2 jit = (vec2(vnoise(m * 0.83 + 17.3), vnoise(m * 0.83 + 71.1)) - 0.5) * 1.1 * (1.0 - smoothstep(0.8, 2.5, fp));
     int lc0 = int(texture2D(uLc, vLoc / uSize).r * 255.0 + 0.5);
     lc = int(texture2D(uLc, (vLoc + jit) / uSize).r * 255.0 + 0.5);
     if ((lc0 >= 20 && lc0 < 64) || (lc >= 20 && lc < 64)) lc = lc0;          // a mapped court or field keeps its straight edges
+    // paving (lots, drives, paths) keeps an edge that follows its square metres smoothly, from the four round the point
+    // blended, a little wavy: jittered like the softer kinds' it broke into blobs, a lot's edge on a lawn like an amoeba's
+    {
+      ivec2 lsz = textureSize(uLc, 0), lhi = lsz - 1;
+      vec2 ltq = vLoc / uSize * vec2(lsz) - 0.5, lf = fract(ltq);
+      ivec2 liq = ivec2(floor(ltq));
+      int c00 = int(texelFetch(uLc, clamp(liq, ivec2(0), lhi), 0).r * 255.0 + 0.5), c10 = int(texelFetch(uLc, clamp(liq + ivec2(1, 0), ivec2(0), lhi), 0).r * 255.0 + 0.5);
+      int c01 = int(texelFetch(uLc, clamp(liq + ivec2(0, 1), ivec2(0), lhi), 0).r * 255.0 + 0.5), c11 = int(texelFetch(uLc, clamp(liq + ivec2(1, 1), ivec2(0), lhi), 0).r * 255.0 + 0.5);
+      float q00 = c00 == 1 ? 1.0 : 0.0, q10 = c10 == 1 ? 1.0 : 0.0, q01 = c01 == 1 ? 1.0 : 0.0, q11 = c11 == 1 ? 1.0 : 0.0;
+      if (q00 + q10 + q01 + q11 > 0.0 && lc < 20) {
+        float pav = mix(mix(q00, q10, lf.x), mix(q01, q11, lf.x), lf.y), thr = 0.5 + (vnoise(m / 2.7 + 3.3) - 0.5) * 0.22;
+        lcPaveS = smoothstep(thr - max(fp, 0.02), thr + max(fp, 0.02), pav);
+        int other = c00 != 1 ? c00 : c10 != 1 ? c10 : c01 != 1 ? c01 : c11 != 1 ? c11 : 1;
+        lc = other >= 20 && other < 64 ? lc0 : other;
+      }
+    }
     // a field whose crop the Cropland Data Layer gives (64 and over: worker.js, bake/c75_fields.py) is the land cover's
     // hay and pasture or cropland, with its crop drawn over it (fieldPattern)
     if (lc >= 64) { fcode = lc - 64; lc = (fcode >> 4) <= 1 ? 4 : 3; }
@@ -19659,13 +19676,14 @@ void main() {
     // down medians), so within a few metres of the paving the ground goes back to the 30 m cover
     kLc *= smoothstep(2.4, 3.8, streetEdge);
   }
-  float lcPave = 0.0, lcSoil = 0.0, lcWater = 0.0, lcConc = 0.0;
+  float lcPave = 0.0, lcSoil = 0.0, lcWater = 0.0, lcConc = 0.0, lcLawn = 0.0;
   if (kLc > 0.0) {
+    lcLawn = (lc == 2 || lc == 16 || lc == 17) ? kLc * (lcPaveS >= 0.0 ? 1.0 - lcPaveS : 1.0) : 0.0;
     float fF = (lc >= 6 && lc <= 8) || lc == 10 ? 1.0 : (lc == 9 || lc == 11) ? 0.55 : 0.0;
     forest = mix(forest, fF, kLc);
     sand = mix(sand, lc == 13 ? 1.0 : 0.0, kLc);
     marsh = mix(marsh, (lc == 11 || lc == 12) ? 1.0 : 0.0, kLc);
-    lcPave = lc == 1 ? kLc : 0.0;
+    lcPave = lcPaveS >= 0.0 ? lcPaveS * kLc : lc == 1 ? kLc : 0.0;
     lcSoil = (lc == 14 ? 1.0 : 0.0) * kLc;
     lcWater = lc == 15 ? kLc : 0.0;
     lcConc = smoothstep(0.42, 0.62, vnoise(m / 9.0 + 5.1)) * 0.6;          // some lots and walks are concrete
@@ -19871,6 +19889,16 @@ void main() {
     det = mix(det, dC, max(walk, kerb));
     det = mix(det, vec3(1.0), mark);
     land *= mix(vec3(1.0), clamp(det, 0.0, 3.0), kT);
+    // a lawn up close is patchy, as the yards here are: greener and yellower stretches a few metres across, clumps of a
+    // metre, and here and there a thin or dry patch of straw-coloured grass.  By rule (the photographs colour the lawn
+    // from farther out); the same at every visit, fixed to the ground
+    if (lcLawn > 0.0) {
+      float p1 = fbm3(m / 5.5 + 3.7), p2 = vnoise(m / 1.1 + 9.2), p3 = vnoise(m / 0.33 + 1.3);
+      vec3 lawnMod = mix(vec3(1.16, 1.02, 0.80), vec3(0.84, 1.0, 1.10), p1) * (0.8 + 0.4 * p2) * mix(1.0, 0.88 + 0.24 * p3, 1.0 - smoothstep(0.02, 0.08, fp));
+      float dry = smoothstep(0.6, 0.78, fbm3(m / 3.3 + 17.0));
+      lawnMod = mix(lawnMod, vec3(1.6, 1.22, 1.4), dry * 0.65);
+      land *= mix(vec3(1.0), lawnMod, lcLawn * kT * (1.0 - uWinter));
+    }
     // The same ground classes and samples give a shallow relief. Separate this
     // from colour so the recorded palette, road paint and aerials stay unchanged.
     float hg = surfaceHeight(dG, 0.014), hf = surfaceHeight(dF, 0.010), hs = surfaceHeight(dS, 0.004);
@@ -20152,6 +20180,10 @@ void main() {
 #ifdef USE_INSTANCING_COLOR
 #endif
 attribute vec3 aCol;
+#ifdef KERBS
+attribute vec4 aWalk;      // kerbs.js: along, across, the band's width, the band (LIT_FS walkSurface)
+varying vec4 vWalk;
+#endif
 #ifdef SCATTER
 attribute vec4 aInst;      // per-instance: tint, type, fade-near, fade-far handled by uniforms
 uniform vec2 uFade;        // start, end (m) of distance fade-out
@@ -20171,6 +20203,9 @@ void main() {
   vCol2 = vec3(0.0);
   vAux = 0.0;
   vStyle = -1.0;
+  #ifdef KERBS
+    vWalk = aWalk;
+  #endif
   #ifdef GLOSS
     if (aCol.r < -8.5) vStyle = 9.0;          // the car's number plate (cars.js plateUV; LIT_FS maPlate)
   #endif
@@ -20255,6 +20290,128 @@ vec3 fBump(vec3 pos, vec3 N, float h) {
 #ifdef DECAL_FADE
 uniform vec2 uCoverR;        // where it fades out (terrain.js decalMat), in a share of its coverage
 float decalIgn(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+#endif
+#ifdef KERBS
+// ---- the raised kerbs and sidewalks near the camera (kerbs.js): vWalk is the point's place, metres along its street
+// (below -9000 where the triangle spans two streets, at a corner), metres across its band from the band's front, the
+// band's width, and the band: 0 the kerb's top, 1 the strip behind it, 2 the sidewalk, 3 the kerb's face, 4 the
+// sidewalk's back.  The plain colours they had (vCol: granite, grass or paving, concrete or asphalt) read as painted
+// planes from a car or on foot; here they get what a Massachusetts sidewalk has: concrete in slabs about 1.5 m long
+// with tooled joints, each slab its own age and tone, a broom finish, cracks, stains and, in the cities, gum spots; an
+// asphalt walk's aggregate, cracks and patches; granite kerbstones of 1.8 to 2.7 m, flecked; a strip's grass in
+// patches with bare earth near the kerb.  All of it is by rule.
+varying vec4 vWalk;
+vec2 bCellsK(vec2 x, out vec2 id) {
+  vec2 i = floor(x), f = x - i;
+  float d1 = 8.0, d2 = 8.0;
+  id = i;
+  for (int yy = -1; yy <= 1; yy++) for (int xx = -1; xx <= 1; xx++) {
+    vec2 g = vec2(float(xx), float(yy));
+    ivec2 c = ivec2(i + g);
+    vec2 r = g + 0.15 + 0.7 * vec2(hash2(c), hash2(c + ivec2(57, 113))) - f;
+    float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; id = i + g; } else if (d < d2) d2 = d;
+  }
+  return vec2(sqrt(d1), sqrt(d2));
+}
+vec3 kBump(vec3 pos, vec3 N, float h) {
+  vec3 dpx = dFdx(pos), dpy = dFdy(pos);
+  float dhx = dFdx(h), dhy = dFdy(h);
+  vec3 r1 = cross(dpy, N), r2 = cross(N, dpx);
+  float det = dot(dpx, r1);
+  vec3 grad = sign(det) * (dhx * r1 + dhy * r2);
+  return normalize(abs(det) * N - grad);
+}
+float kLine(float jm, float hw, float px) {
+  float w = max(hw, 0.5 * px);
+  return (1.0 - smoothstep(w - 0.5 * px, w + 0.5 * px, jm)) * min(1.0, hw / (0.5 * px));
+}
+vec3 walkSurface(vec3 alb, vec3 P, inout vec3 N, vec3 vRelK) {
+  float s = vWalk.x, a = vWalk.y, wd = max(vWalk.z, 0.3), kind = floor(vWalk.w + 0.5);
+  if (kind < -0.5) return alb;                              // (paint, ramps, grates: as they were)
+  bool noJ = s < -9000.0;
+  // where along the surface: metres along the street and across, or (at a corner) the ground's own place
+  vec2 q = noJ ? vec2(P.x, atan(P.z, P.y) * length(P.yz)) : vec2(s, a);
+  vec2 fq = fwidth(q);
+  float px = max(max(fq.x, fq.y), 1e-5);
+  float fine = 1.0 - smoothstep(0.004, 0.02, px), mid = 1.0 - smoothstep(0.02, 0.09, px);
+  float lum = dot(alb, vec3(0.333));
+  float h = 0.0;                                            // a groove or a crack's depth, for the bump
+  if (kind == 0.0 || kind == 3.0) {
+    // granite: stones 1.8 to 2.7 m along the street, each a shade of its own, flecked black and white
+    float st = noJ ? 0.0 : floor(s / 2.25), sl = noJ ? 1.0 : 2.25;
+    float f = noJ ? 1.0 : fract(s / 2.25) * 2.25;
+    float jm = min(f, sl - f);
+    float r = hash2(ivec2(int(st), 91));
+    float grain = mix(1.0, 0.82 + 0.36 * vnoise(q * vec2(140.0, 140.0) + r * 31.0), fine);
+    float fleck = fine * step(0.86, hash2(ivec2(floor(q * 55.0)) + ivec2(int(st) * 7, 3)));
+    alb *= (0.9 + 0.2 * r) * grain * (1.0 - 0.45 * fleck);
+    float j = noJ ? 0.0 : kLine(jm, 0.005, px) * mid;
+    alb *= 1.0 - 0.55 * j;
+    h = -0.006 * j;
+    // a kerb's face is darkened by the street's grime toward the gutter
+    if (kind == 3.0) alb *= 0.82 + 0.18 * vnoise(q * vec2(3.0, 8.0));
+  } else if (kind == 1.0 && alb.g > alb.r * 1.3) {
+    // the grass strip: patchy, browner and thinner by the kerb and where feet cut across it
+    float n1 = fbm3(q * 1.6 + 3.1), n2 = vnoise(q * 9.0);
+    vec3 dry = vec3(0.105, 0.115, 0.045), earth = vec3(0.095, 0.075, 0.055);
+    alb = mix(alb * (0.78 + 0.44 * n1), dry, smoothstep(0.55, 0.85, n1) * 0.55);
+    float bare = smoothstep(0.62, 0.82, fbm3(q * 0.9 + 11.0) + 0.35 * (1.0 - smoothstep(0.0, 0.35, a)));
+    alb = mix(alb, earth * (0.8 + 0.4 * n2), bare * 0.8);
+    alb *= mix(1.0, 0.85 + 0.3 * n2, fine);
+  } else if (kind == 6.0) {
+    // brick (a city's surveyed sidewalks, streets.js): pavers 20 by 10 cm in running bond along the street, each its own
+    // shade of the weathered red-brown, in sand joints, some sunk and darker; past where a brick is seen, their mean
+    vec2 bq = noJ ? q : vec2(s, a);
+    float row = floor(bq.y / 0.1016), bx = bq.x / 0.2032 + 0.5 * mod(row, 2.0), bc = floor(bx);
+    vec2 bf = vec2(fract(bx) * 0.2032, fract(bq.y / 0.1016) * 0.1016);
+    float bjm = min(min(bf.x, 0.2032 - bf.x), min(bf.y, 0.1016 - bf.y));
+    float r = hash2(ivec2(int(bc), int(row) + 7)), r2 = hash2(ivec2(int(bc) + 3, int(row) * 5 + 1));
+    float bfar = smoothstep(0.012, 0.03, px);
+    vec3 brick = alb * (0.72 + 0.56 * r) * mix(vec3(1.0), vec3(0.9, 1.02, 1.08), step(0.85, r2));
+    brick *= 1.0 - 0.25 * smoothstep(0.62, 0.85, fbm3(bq * 0.9 + 4.0));                        // stains, moss in the low spots
+    float bj = kLine(bjm, 0.004, px) * (1.0 - bfar);
+    alb = mix(mix(brick, vec3(0.16, 0.14, 0.12), bj * 0.8), alb * (0.92 + 0.1 * vnoise(q * 1.7)), bfar);
+    h = -0.004 * bj - 0.006 * step(0.93, r2) * (1.0 - bfar);
+  } else {
+    // a sidewalk (or a paved strip): concrete slabs, or bituminous paving in the suburbs and the country towns; a city's
+    // surveyed concrete (5) in square slabs both ways from the kerb
+    float conc = smoothstep(0.15, 0.23, lum);
+    // -- concrete: slabs about 1.5 m along, split down the middle on a walk wider than 2.4 m
+    float L = 1.52, si = noJ ? 0.0 : floor(s / L), f = noJ ? 0.5 * L : fract(s / L) * L;
+    float half_ = wd > 2.4 ? wd * 0.5 : 1e4, sj = a > half_ ? 1.0 : 0.0;
+    float jm = min(min(f, L - f), wd > 2.4 ? abs(a - half_) : 1e4);
+    if (kind == 5.0) { float fa = fract(a / L) * L; sj = floor(a / L); jm = min(min(f, L - f), min(fa, L - fa)); }
+    float r = hash2(ivec2(int(si), int(sj) + 17)), r2 = hash2(ivec2(int(si) + 5, int(sj) + 41));
+    vec3 slab = alb * (0.80 + 0.32 * r) * mix(vec3(1.0), vec3(1.07, 1.05, 0.99), step(0.72, r2));     // some poured later, paler
+    slab *= mix(1.0, 0.95 + 0.05 * vnoise(vec2(s * 55.0, a * 2.5)), fine);                      // the broom's streaks across it
+    slab *= mix(1.0, 0.93 + 0.1 * vnoise(q * 70.0), fine);                                       // its aggregate
+    slab *= 1.0 - 0.28 * smoothstep(0.58, 0.85, fbm3(q * 0.7 + r * 13.0));                      // stains
+    slab *= 1.0 - 0.14 * (1.0 - smoothstep(0.0, 0.08, jm));                                     // dirt along the joints
+    // a crack across some slabs, wandering
+    float cr = 0.0;
+    if (r2 < 0.32 && !noJ) {
+      vec2 c0 = vec2(si * L + L * (0.25 + 0.5 * r), wd * (0.2 + 0.6 * r2));
+      float an = r * 6.2832, d = abs(dot(q - c0, vec2(-sin(an), cos(an)))) + (vnoise(q * 9.0 + r * 7.0) - 0.5) * 0.05;
+      cr = kLine(d, 0.003, px) * mid * (1.0 - smoothstep(0.4, 0.9, length(q - c0)));
+    }
+    // gum, in the cities
+    float gum = fine * smoothstep(0.75, 0.95, conc) * (1.0 - smoothstep(0.012, 0.018, length(fract(q / 0.31) - 0.5) * 0.31)) * step(0.82, hash2(ivec2(floor(q / 0.31)) + ivec2(3, 9)));
+    float j = noJ ? 0.0 : kLine(jm, 0.006, px) * mid;
+    vec3 concC = slab * (1.0 - 0.62 * j) * (1.0 - 0.5 * cr) * (1.0 - 0.55 * gum);
+    // -- asphalt: its stones, a network of cracks, and patches of newer and older paving
+    vec2 id; vec2 cd = bCellsK(q / 0.9, id);
+    float net = kLine(cd.y - cd.x, 0.004, px * 1.1) * mid * step(0.45, hash2(ivec2(id) + ivec2(13, 5)));
+    vec2 pid = floor(q / vec2(2.7, 1.3));
+    float pat = step(0.8, hash2(ivec2(pid) + ivec2(71, 29)));
+    vec3 asphC = alb * (0.86 + 0.28 * vnoise(q * 1.3 + 4.0)) * mix(1.0, 0.9 + 0.2 * vnoise(q * 45.0), fine) * (1.0 - 0.4 * net) * mix(1.0, 0.8 + 0.25 * hash2(ivec2(pid) + ivec2(5, 3)), pat);
+    alb = mix(asphC, concC, conc);
+    h = -0.005 * max(j, cr) * conc - 0.004 * net * (1.0 - conc);
+    if (kind == 4.0) alb *= 0.85;
+  }
+  N = normalize(mix(N, kBump(vRelK, N, h), 0.6 * mid));
+  return alb;
+}
 #endif
 #ifdef BARRIERS
 // ---- walls, fences and hedges (feat.js barrierTris): a vertex colour's red is -(64 T + P + 0.5) for pattern T in
@@ -20474,6 +20631,9 @@ void main() {
     alb = barrier(bT, bn - bT * 64.0, vCol.gb, N, cut);
     if (cut > 0.5) discard;
   }
+  #endif
+  #ifdef KERBS
+    alb = walkSurface(alb, P, N, vRel);
   #endif
   vec3 emis = vec3(0.0);
   vec3 col;
@@ -21275,6 +21435,7 @@ uniform float uLights;
 uniform vec3 uSkyRefl;
 uniform float uWinter;           // January after snow (main.js)
 const vec3 SNOW = vec3(0.62, 0.64, 0.68);
+uniform float uAutumn;           // October (main.js): the hydrangeas' flowers going over
 uniform float uWet;              // after rain (main.js)
 #ifdef DECKS
 uniform float uHouseR;               // the houses' reach (terrain.js deckMat): past it only the decks' tiles draw in this shader
@@ -21770,6 +21931,69 @@ void main() {
       float inkK = mix(ink, (lu > 0.0 && lu < tw && lv > 0.0 && lv < ch) ? 0.42 : 0.0, far);
       alb = mix(bg, fg, max(inkK, frame * 0.75));
     }
+  } else if (mat == 31) {
+    // a shrub along a home's front (houses.js shrub): its leaves in clumps, darker in the hollows, the outline broken where
+    // it turns away from the eye, and a hydrangea's flower heads.  vW: its own number, height, depth, kind (0 yew, 1
+    // boxwood, 2 rhododendron, 3 juniper, 4 and 5 hydrangeas, blue and pale)
+    int kind = int(vW.w + 0.5);
+    float sid = vW.x;
+    vec3 base = kind == 0 ? vec3(0.020, 0.044, 0.018) : kind == 1 ? vec3(0.036, 0.074, 0.024) : kind == 2 ? vec3(0.024, 0.052, 0.022)
+              : kind == 3 ? vec3(0.030, 0.054, 0.042) : vec3(0.036, 0.070, 0.028);
+    base *= 0.82 + 0.36 * sid;
+    float cs = kind == 2 ? 0.17 : kind == 1 ? 0.055 : kind == 3 ? 0.07 : 0.1;       // a clump's size
+    float c1 = vnoise(uv / cs + sid * 37.0), c2 = vnoise(uv / cs * 2.3 + 11.0 + sid * 13.0);
+    float cl = mix(c1 * 0.65 + c2 * 0.35, 0.5, smoothstep(0.35, 0.9, max(px.x, px.y) / cs));
+    alb = base * (0.5 + 0.85 * smoothstep(0.18, 0.82, cl));
+    if (kind >= 4) {
+      float fl = smoothstep(0.6, 0.7, vnoise(uv / 0.24 + sid * 5.0)) * smoothstep(0.2, 0.55, uv.y / max(vW.y, 0.1));
+      vec3 bloom = kind == 4 ? vec3(0.10, 0.17, 0.42) : vec3(0.52, 0.47, 0.50);
+      alb = mix(alb, bloom * (0.8 + 0.3 * c2), fl * (1.0 - uAutumn * 0.6));
+    }
+    alb = mix(alb, SNOW * (0.85 + 0.25 * c1), uWinter * smoothstep(0.45, 0.75, dot(N, up)) * smoothstep(0.3, 0.6, cl));
+    float edgeV = abs(dot(N, V));
+    if (edgeV < 0.42 && cl < 0.38 + (0.42 - edgeV) * 1.6) discard;
+    relief = (cl - 0.5) * cs * 1.2; reliefMask = 1.0; finishMask = 0.0; roughness = kind == 2 ? 0.6 : 0.8;
+  } else if (mat == 33 || mat == 34) {
+    // a front fence (houses.js fence): uv along it and up it, metres; vW: its kind (0 chain link, 1 white pickets, 2
+    // wrought iron, 3 split rails) and height.  Its panel is cut out where the wire, pickets, bars or rails are not, and
+    // past where they can be seen keeps as much of the panel as they cover; its posts (34) solid
+    int kind = int(vW.x + 0.5);
+    float fh = vW.y, cov = 1.0, far = 0.0;
+    alb = kind == 0 ? vec3(0.30, 0.31, 0.32) : kind == 1 ? vec3(0.62, 0.62, 0.59) : kind == 2 ? vec3(0.022, 0.023, 0.024) : vec3(0.16, 0.14, 0.115);
+    roughness = kind == 0 ? 0.5 : kind == 2 ? 0.55 : 0.85;
+    if (mat == 33) {
+      if (kind == 0) {
+        vec2 d = vec2(uv.x + uv.y, uv.x - uv.y) / 0.0707;
+        vec2 fw2 = fwidth(d);
+        float fd = max(fw2.x, fw2.y);
+        float dA = 0.5 - abs(fract(d.x) - 0.5), dB = 0.5 - abs(fract(d.y) - 0.5), w = 0.06;
+        cov = max(1.0 - smoothstep(w - fd, w + fd, dA), 1.0 - smoothstep(w - fd, w + fd, dB));
+        cov = mix(cov, 0.2, smoothstep(0.3, 0.7, fd));
+        cov = max(cov, seg(uv.y, fh - 0.045, fh + 0.01, px.y));                       // the top rail
+      } else if (kind == 1) {
+        float fx = fract(uv.x / 0.15) * 0.15, pk = abs(fx - 0.0745);
+        cov = seg(pk, -1.0, 0.0445, px.x) * step(uv.y, fh - pk / 0.0445 * 0.07);
+        far = smoothstep(0.03, 0.07, px.x);
+        cov = mix(cov, 0.55 * step(uv.y, fh - 0.03), far);
+        alb *= 0.8 + 0.2 * smoothstep(0.0, 0.35, uv.y);                             // splashed and greened at its foot
+      } else if (kind == 2) {
+        float fx = abs(fract(uv.x / 0.12) * 0.12 - 0.06);
+        cov = max(seg(fx, -1.0, 0.009, px.x), max(seg(uv.y, fh - 0.13, fh - 0.09, px.y), seg(uv.y, 0.07, 0.11, px.y)));
+        cov *= step(uv.y, fh - fx * 4.0);                                           // the bars' points
+        far = smoothstep(0.012, 0.035, px.x);
+        cov = mix(cov, 0.3, far);
+      } else {
+        cov = max(seg(uv.y, 0.32, 0.43, px.y), seg(uv.y, 0.74, 0.85, px.y));
+        alb *= 0.8 + 0.35 * vnoise(vec2(uv.x * 3.0, uv.y * 20.0));
+      }
+      if (cov < houseIgn(gl_FragCoord.xy)) discard;
+    } else if (kind == 3) alb *= 0.85 + 0.3 * vnoise(uv * vec2(9.0, 2.0));
+  } else if (mat == 32) {
+    // the bark mulch of a bed along a home's front (houses.js site): shredded bark, dark and brown, in chips
+    float m1 = vnoise(uv * 14.0), m2 = vnoise(uv * 3.1 + 7.0);
+    alb = vec3(0.050, 0.032, 0.021) * (0.7 + 0.45 * mix(m1, 0.5, smoothstep(0.02, 0.06, max(px.x, px.y)))) * (0.85 + 0.3 * m2);
+    alb = mix(alb, SNOW * (0.9 + 0.2 * m2), uWinter);
+    relief = (m1 - 0.5) * 0.01; reliefMask = 1.0; finishMask = 0.0; roughness = 0.95;
   } else if (mat >= 20) {
     alb = coastSurface(mat, uv, RC - r, vW, seed, vRel, N, roughness);
   } else if (mat >= 11) {
@@ -24935,7 +25159,7 @@ void main() {
     pump() {
       if (!this.queue.length && !this.scatterQueue.length) return;
       if (this.look && this.ranked !== this.frame) {
-        for (const q of this.queue) q.prio = this.rank(q.level, q.ix, q.iy);
+        for (const q of this.queue) q.prio = q.level > 0 ? this.rank(q.level - 1, q.ix >> 1, q.iy >> 1) : this.rank(q.level, q.ix, q.iy);
         for (const q of this.scatterQueue) q.prio = this.rank(q.level, q.ix, q.iy) - (DETAIL.has(q.kind) ? 80 : 0);
         this.ranked = this.frame;
         this.dirty = true;
@@ -25963,14 +26187,14 @@ void main() {
           polygonOffsetFactor: -2,
           polygonOffsetUnits: -4
         });
-        const decal = (R2) => {
+        const decal = (R2, extra) => {
           const m = this.paintMat.clone();
-          m.defines = Object.assign({ DECAL_FADE: 1 }, m.defines);
+          m.defines = Object.assign({ DECAL_FADE: 1 }, extra || {}, m.defines);
           m.uniforms = Object.assign({}, this.U, { uKind: { value: 0 }, uCoverR: { value: new et(R2 * 0.82, R2 * 0.97) } });
           m.alphaToCoverage = true;
           return m;
         };
-        this.decalMat = { paint: decal(Math.min(this.signR, 260)), gpaint: decal(this.signR * 2), streets: decal(Math.min(this.signR * 1.6, 420)), kerbs: decal(Math.min(this.signR, 160)) };
+        this.decalMat = { paint: decal(Math.min(this.signR, 260)), gpaint: decal(this.signR * 2), streets: decal(Math.min(this.signR * 1.6, 420), { KERBS: 1 }), kerbs: decal(Math.min(this.signR, 160), { KERBS: 1 }) };
         this.railMat = new Rn({ vertexShader: LIT_VS, fragmentShader: LIT_FS, defines: Object.assign({}, this.defines, { BARRIERS: 1, DECAL_FADE: 1 }), uniforms: Object.assign({}, this.U, { uKind: { value: 0 }, uCoverR: { value: new et(Math.min(this.signR * 1.6, 520) * 0.82, Math.min(this.signR * 1.6, 520) * 0.97) } }), alphaToCoverage: true });
       }
       this.leafR = this.game.software && !this.game.forceLeaves ? 0 : q.leafR || 0;
@@ -26326,19 +26550,27 @@ void main() {
       const n = m.data.length / m.stride;
       if (!n) return;
       if (m.kind === "paint" || m.kind === "gpaint" || m.kind === "streets" || m.kind === "kerbs" || m.kind === "rails") {
-        const nv2 = m.data.length / 9, pos = new Float32Array(nv2 * 3), nor = new Float32Array(nv2 * 3), colr = new Float32Array(nv2 * 3);
+        const st2 = m.stride || 9, nv2 = m.data.length / st2, pos = new Float32Array(nv2 * 3), nor = new Float32Array(nv2 * 3), colr = new Float32Array(nv2 * 3);
+        const wk = st2 >= 13 ? new Float32Array(nv2 * 4) : null;
         const mid2 = new C();
         let rad2 = 0;
         for (let i = 0; i < nv2; i++) {
-          pos[i * 3] = m.data[i * 9];
-          pos[i * 3 + 1] = m.data[i * 9 + 1];
-          pos[i * 3 + 2] = m.data[i * 9 + 2];
-          nor[i * 3] = m.data[i * 9 + 3];
-          nor[i * 3 + 1] = m.data[i * 9 + 4];
-          nor[i * 3 + 2] = m.data[i * 9 + 5];
-          colr[i * 3] = m.data[i * 9 + 6];
-          colr[i * 3 + 1] = m.data[i * 9 + 7];
-          colr[i * 3 + 2] = m.data[i * 9 + 8];
+          const o = i * st2;
+          pos[i * 3] = m.data[o];
+          pos[i * 3 + 1] = m.data[o + 1];
+          pos[i * 3 + 2] = m.data[o + 2];
+          nor[i * 3] = m.data[o + 3];
+          nor[i * 3 + 1] = m.data[o + 4];
+          nor[i * 3 + 2] = m.data[o + 5];
+          colr[i * 3] = m.data[o + 6];
+          colr[i * 3 + 1] = m.data[o + 7];
+          colr[i * 3 + 2] = m.data[o + 8];
+          if (wk) {
+            wk[i * 4] = m.data[o + 9];
+            wk[i * 4 + 1] = m.data[o + 10];
+            wk[i * 4 + 2] = m.data[o + 11];
+            wk[i * 4 + 3] = m.data[o + 12];
+          }
           mid2.x += pos[i * 3];
           mid2.y += pos[i * 3 + 1];
           mid2.z += pos[i * 3 + 2];
@@ -26349,6 +26581,7 @@ void main() {
         g.setAttribute("position", new me(pos, 3));
         g.setAttribute("normal", new me(nor, 3));
         g.setAttribute("aCol", new me(colr, 3));
+        if (wk) g.setAttribute("aWalk", new me(wk, 4));
         g.boundingSphere = new Ie(mid2.clone(), rad2 + 1);
         const mesh2 = new Ce(g, m.kind === "rails" ? this.railMat : this.decalMat && this.decalMat[m.kind] || this.paintMat);
         mesh2.matrixAutoUpdate = false;
@@ -27163,8 +27396,13 @@ void main() {
     FALLS: 27,
     SOLAR: 28,
     STEEPLE: 29,
-    // a shop's sign (shopSigns, HOUSE_FS)
-    SIGN: 30
+    // a shop's sign (shopSigns, HOUSE_FS); a shrub planted along a home's front (site, HOUSE_FS)
+    SIGN: 30,
+    SHRUB: 31,
+    MULCH: 32,
+    // a front fence's panel and its posts (site, fence; HOUSE_FS)
+    FENCE: 33,
+    FENCEPOST: 34
   };
   var BREC = 12;
   function cellBuildings(reg, cx2, cy2) {
@@ -27199,6 +27437,7 @@ void main() {
   var SIGNED = new Uint8Array(16);
   for (const c of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c] = 1;
   var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015], [CLS.MULTI]: [0.72, 0.08], [CLS.TRIPLE]: [0.74, 0.36] };
+  var PLANT = { [CLS.HOUSE]: 0.85, [CLS.CAPE]: 0.85, [CLS.RANCH]: 0.9, [CLS.TRIPLE]: 0.4, [CLS.ROW]: 0.3, [CLS.MULTI]: 0.6 };
   function parseReal(buf) {
     const dv2 = new DataView(buf);
     if (dv2.getUint32(0, true) !== 860113986) throw new Error("bad building file");
