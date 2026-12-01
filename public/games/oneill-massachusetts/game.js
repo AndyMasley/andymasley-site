@@ -37234,7 +37234,7 @@ void main() {
     adaptQuality(dt, rawMs) {
       if (!this.started || this.software || params.get("res")) return;
       const raw = rawMs === void 0 ? dt * 1e3 : rawMs, A = this.aq || (this.aq = { t: 0, sum: 0, n: 0, good: 0, hold: 0, wait: 10, probe: 0 });
-      if (raw > 3 && raw < 1e3 && !document.hidden) {
+      if (A.t >= 0 && raw > 3 && raw < 1e3 && !document.hidden) {
         A.sum += raw;
         A.n++;
       }
@@ -37266,6 +37266,7 @@ void main() {
         this.pixelRatio = floor;
         A.hold = A.wait;
         this.resize();
+        A.t = -0.5;
         return;
       }
       A.hold = Math.max(0, A.hold - 2);
@@ -37277,6 +37278,7 @@ void main() {
           A.wait = Math.min(A.wait * 2, 120);
           A.hold = A.wait;
           this.resize();
+          A.t = -0.5;
           return;
         }
         if (this.pixelRatio > floor) {
@@ -37284,6 +37286,7 @@ void main() {
           this.pixelRatio = Math.max(floor, this.pixelRatio * Math.max(0.8, Math.sqrt(target / avg) * 0.98));
           A.hold = A.wait;
           this.resize();
+          A.t = -0.5;
         }
       } else if (avg < target * 1.07) {
         if (A.probe && ++A.good >= 2) {
@@ -37294,6 +37297,7 @@ void main() {
           A.good = 0;
           this.pixelRatio = Math.min(base, this.pixelRatio * 1.08);
           this.resize();
+          A.t = -0.5;
         }
       } else A.good = 0;
     }
