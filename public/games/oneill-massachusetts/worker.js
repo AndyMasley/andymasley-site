@@ -3468,13 +3468,20 @@
     M2.W[1] = 0;
     M2.W[2] = 0;
     M2.W[3] = -1;
+    let lo = Infinity, hi = -Infinity;
     for (const pc of pieces) {
+      lo = Math.min(lo, pc.a0);
+      hi = Math.max(hi, pc.a1);
+    }
+    for (let bi = 0; bi < nb; bi++) {
+      const a0 = bi * bw + 0.15, a1 = (bi + 1) * bw - 0.15, am = (a0 + a1) / 2;
+      if (a0 < lo - 0.01 || a1 > hi + 0.01) continue;
+      const pc = pieces.find((q) => am >= q.a0 && am <= q.a1);
+      if (!pc) continue;
       const fh = Math.max((pc.eave - found) / pc.lev, 2.2), head = Math.min(fh - 0.75, 2.9);
       if (head < 2.2 || pc.eave < found + head + 1) continue;
       const yt = pc.y0 + found + head + 0.5, yf = yt - 0.75, yv = yf - 0.22;
-      for (let bi = 0; bi < nb; bi++) {
-        const a0 = bi * bw + 0.15, a1 = (bi + 1) * bw - 0.15;
-        if (a0 < pc.a0 - 0.01 || a1 > pc.a1 + 0.01) continue;
+      {
         const P2 = (a, o, y) => [p0u + tu * a + nu * o, y, p0v + tv * a + nv * o];
         const w0 = P2(a0, 0.02, yt), w1 = P2(a1, 0.02, yt), f0 = P2(a0, 1.1, yf), f1 = P2(a1, 1.1, yf), v0 = P2(a0, 1.1, yv), v1 = P2(a1, 1.1, yv);
         const sl = Math.hypot(1.08, 0.75), ny = 1.08 / sl, nn = 0.75 / sl, wdt = a1 - a0;
@@ -3764,6 +3771,26 @@
       } else rail(P2(a0, dep), P2(a1, dep), [nu, nv]);
       rail(P2(a0, 0), P2(a0, dep), [-tu, -tv]);
       rail(P2(a1, 0), P2(a1, dep), [tu, tv]);
+      const hk = h1(Math.round(p0u * 10) * 31 + lv * 7, Math.round(p0v * 10) + Math.round(a0 * 10));
+      if (hk < 0.4 && pw > 2.2 && dep > 1.5) {
+        const n2 = hk < 0.16 ? 2 : 1, kind = h1(Math.round(a1 * 10), Math.round(p0u * 10)) < 0.6 ? 4 : 5;
+        M2.M[0] = MAT.CART;
+        M2.W[0] = kind;
+        M2.W[1] = 0;
+        M2.W[2] = 0;
+        M2.W[3] = -1;
+        for (let c = 0; c < n2; c++) {
+          let ac = a0 + 0.6 + (pw - 1.2) * h1(Math.round(p0v * 10) + c * 13, lv * 17 + 5);
+          if (lv === 0 && steps && Math.abs(ac - stepAl) < 1) ac = stepAl + (ac < stepAl ? -1 : 1);
+          if (ac < a0 + 0.4 || ac > a1 - 0.4) continue;
+          const oc = dep * 0.5;
+          wbox(ac - 0.25, ac + 0.25, oc - 0.24, oc + 0.24, fy + 0.4, fy + 0.45, 63);
+          wbox(ac - 0.25, ac + 0.25, oc - 0.28, oc - 0.23, fy + 0.45, fy + 0.92, 63);
+          wbox(ac - 0.27, ac - 0.23, oc - 0.24, oc + 0.24, fy, fy + 0.64, 63);
+          wbox(ac + 0.23, ac + 0.27, oc - 0.24, oc + 0.24, fy, fy + 0.64, 63);
+        }
+        M2.W[0] = pw;
+      }
     }
     setM(MAT.TRIM);
     const np = Math.max(2, Math.round(pw / 2.6) + 1);

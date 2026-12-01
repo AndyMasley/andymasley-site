@@ -22050,10 +22050,13 @@ void main() {
         alb *= 0.8 + 0.2 * smoothstep(0.0, 0.35, uv.y);                             // splashed and greened at its foot
       } else if (kind == 2) {
         float fx = abs(fract(uv.x / 0.12) * 0.12 - 0.06);
-        cov = max(seg(fx, -1.0, 0.009, px.x), max(seg(uv.y, fh - 0.13, fh - 0.09, px.y), seg(uv.y, 0.07, 0.11, px.y)));
+        float rails = max(seg(uv.y, fh - 0.13, fh - 0.09, px.y), seg(uv.y, 0.07, 0.11, px.y));
+        cov = max(seg(fx, -1.0, 0.009, px.x), rails);
         cov *= step(uv.y, fh - fx * 4.0);                                           // the bars' points
         far = smoothstep(0.012, 0.035, px.x);
-        cov = mix(cov, 0.3, far);
+        // too far for its bars to show, its rails between the posts stay and the bars fade to a little of their share
+        // of the panel (dithered at their full share it had read as chain link from across the street)
+        cov = mix(cov, max(rails, 0.1), far);
       } else {
         cov = max(seg(uv.y, 0.32, 0.43, px.y), seg(uv.y, 0.74, 0.85, px.y));
         alb *= 0.8 + 0.35 * vnoise(vec2(uv.x * 3.0, uv.y * 20.0));
@@ -22080,9 +22083,11 @@ void main() {
     alb = vW.x < 0.5 ? vec3(0.55, 0.55, 0.53) : vec3(0.10, 0.10, 0.11);
     relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.45;
   } else if (mat == 37) {
-    // a trash or recycling cart (houses.js carts): moulded plastic, ribbed; dark green, black, blue or grey
+    // a trash or recycling cart (houses.js carts): moulded plastic, ribbed; dark green, black, blue or grey; or a porch
+    // chair (porchAt), white resin or green-painted wood
     int ck = int(vW.x + 0.5);
-    alb = ck == 0 ? vec3(0.04, 0.12, 0.06) : (ck == 1 ? vec3(0.025, 0.025, 0.028) : (ck == 2 ? vec3(0.03, 0.09, 0.26) : vec3(0.16, 0.16, 0.16)));
+    alb = ck == 0 ? vec3(0.04, 0.12, 0.06) : (ck == 1 ? vec3(0.025, 0.025, 0.028) : (ck == 2 ? vec3(0.03, 0.09, 0.26) : (ck == 3 ? vec3(0.16, 0.16, 0.16) :
+          (ck == 4 ? vec3(0.56, 0.56, 0.53) : vec3(0.05, 0.11, 0.06)))));                      // (4, 5: a porch's chairs)
     alb *= 0.9 + 0.1 * smoothstep(0.3, 0.7, abs(fract(uv.x / 0.12) - 0.5) * 2.0) * (1.0 - abs(dot(N, up)));
     alb = mix(alb, SNOW, uWinter * step(0.9, dot(N, up)));
     relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.6;
