@@ -29669,9 +29669,10 @@ void main() {
       }
       for (; k < pool.length; k++) if (pool[k].el.style.display !== "none") pool[k].el.style.display = "none";
     }
-    // The buildings round the camera, for the names behind them: the highest building top (its record's height over the
-    // ground at its middle) on each 3 m square of a 384 m square centred where the grid was made, from the records of
-    // the 368 m cells round it.  Made again when the camera is 32 m from there, and every 4 s as tiles come in.
+    // The buildings and trees round the camera, for the names behind them: the highest top (a building record's height
+    // over the ground at its middle, a tree's crown) on each 3 m square of a 384 m square centred where the grid was made,
+    // the buildings from the records of the 368 m cells round it.  Made again when the camera is 32 m from there, and
+    // every 4 s as tiles come in.
     blockedGrid() {
       const g = this.g, cm2 = g.camMap, now = performance.now();
       const G = this.og || (this.og = { top: new Float32Array(128 * 128), x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
@@ -29708,10 +29709,41 @@ void main() {
           }
         }
       }
+      const T = g.terrain, tg = T && T.treeGeo, P3 = this._P || (this._P = [0, 0, 0]), q = this._q || (this._q = [0, 0, 0]);
+      if (tg && T.scatter) {
+        if (!tg.boundingBox) tg.computeBoundingBox();
+        const bb = tg.boundingBox, H02 = bb.max.y, R02 = Math.max(-bb.min.x, bb.max.x, -bb.min.z, bb.max.z);
+        for (const t of T.scatter.values()) {
+          if (t.kind !== "trees" || !t.mesh || !t.inst || t.d === void 0 || t.d > 192 * 1.42 + t.rad) continue;
+          const e = t.mesh.instanceMatrix.array, b = t.basis.elements, ce2 = t.center, ins = t.inst;
+          for (let i = 0; i < t.n; i++) {
+            if (ins[i * 4 + 3] > 0.5) continue;
+            const o = i * 16, lx2 = e[o + 12], ly2 = e[o + 13], lz = e[o + 14];
+            P3[0] = ce2[0] + b[0] * lx2 + b[4] * ly2 + b[8] * lz;
+            P3[1] = ce2[1] + b[1] * lx2 + b[5] * ly2 + b[9] * lz;
+            P3[2] = ce2[2] + b[2] * lx2 + b[6] * ly2 + b[10] * lz;
+            uncyl(P3, q);
+            let ty2 = q[1] - cm2[1];
+            if (ty2 > C2 / 2) ty2 -= C2;
+            else if (ty2 < -C2 / 2) ty2 += C2;
+            const tx2 = q[0] - cm2[0];
+            if (Math.abs(tx2) > 196 || Math.abs(ty2) > 196) continue;
+            const k = ins[i * 4 + 2] - 1, f = k >= 0 && T.spFit ? T.spFit[k] : null;
+            const tp2 = q[2] + H02 * Math.hypot(e[o + 4], e[o + 5], e[o + 6]) * (f ? f.y : 1), r = 0.6 * R02 * Math.hypot(e[o], e[o + 1], e[o + 2]) * (f ? f.x : 1);
+            const cx2 = cm2[0] + tx2 - G.x0, cy2 = cm2[1] + ty2 - G.y0;
+            const gx0 = Math.max(0, Math.floor((cx2 - r) / 3)), gx1 = Math.min(127, Math.floor((cx2 + r) / 3));
+            const gy0 = Math.max(0, Math.floor((cy2 - r) / 3)), gy1 = Math.min(127, Math.floor((cy2 + r) / 3));
+            for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
+              const px2 = gx2 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
+              if (px2 * px2 + py2 * py2 <= r * r && tp2 > top[gy2 * 128 + gx2]) top[gy2 * 128 + gx2] = tp2;
+            }
+          }
+        }
+      }
       return G;
     }
     // Whether something stands in a name's line of sight: at street level (low) the name is under 6 degrees over the
-    // horizon; that grid's buildings, walked from 3 m out to 150 m in 2 m steps; or past them the land (the 46 m
+    // horizon; that grid's buildings and trees, walked from 3 m out to 150 m in 2 m steps; or past them the land (the 46 m
     // elevation grid), at 20 points spaced wider and wider out to the name or 40 km.
     blocked(it, G, low) {
       const camC = this.g.player.camC, q = this._q || (this._q = [0, 0, 0]), P3 = this._P || (this._P = [0, 0, 0]);
@@ -37219,7 +37251,23 @@ void main() {
       A.sum = 0;
       A.n = 0;
       const target = 16.7;
-      const base = Math.min(window.devicePixelRatio || 1, this.quality.pr), floor = Math.max(0.6, base * 0.55);
+      const base = Math.min(window.devicePixelRatio || 1, this.quality.pr);
+      if (A.step) {
+        const s30 = A.step, k = 1 - (this.pixelRatio / s30.pr) ** 2;
+        A.step = null;
+        if (k > 0.05) {
+          const f = clamp2((s30.avg - avg) / (s30.avg * k), 0, 1);
+          A.fill = A.nf ? (A.fill * A.nf + f) / (A.nf + 1) : f;
+          A.nf = (A.nf || 0) + 1;
+        }
+      }
+      const floor = Math.max(0.6, base * (A.nf >= 2 && A.fill < 0.5 ? 0.8 : 0.55));
+      if (this.pixelRatio < floor - 1e-6) {
+        this.pixelRatio = floor;
+        A.hold = A.wait;
+        this.resize();
+        return;
+      }
       A.hold = Math.max(0, A.hold - 2);
       if (avg > target * 1.18) {
         A.good = 0;
@@ -37232,6 +37280,7 @@ void main() {
           return;
         }
         if (this.pixelRatio > floor) {
+          A.step = { pr: this.pixelRatio, avg };
           this.pixelRatio = Math.max(floor, this.pixelRatio * Math.max(0.8, Math.sqrt(target / avg) * 0.98));
           A.hold = A.wait;
           this.resize();
