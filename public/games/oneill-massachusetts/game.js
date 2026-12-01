@@ -16341,6 +16341,7 @@ void main() {
       this.zpx = this.zw ? L / this.zw : 1;
       this.regions = /* @__PURE__ */ new Map();
       this.have = new Set(meta.tiles ? meta.tiles.have : []);
+      this.alleys = meta.alleys && meta.alleys.length ? new Set(meta.alleys) : null;
       this.onMissingRegion = null;
       this.pinned = null;
       this.tick = 0;
@@ -21586,9 +21587,12 @@ void main() {
     float du = u - doorU;
     if (lay && vD.x > 32767.5) { float u2 = (vD.x - 32768.0) * 0.1; if (abs(u - u2) < abs(du)) du = u - u2; }      // the photo's second door
     bool doorBay = !plain && doorU >= 0.0 && fl < (split ? 1.5 : 0.5) && abs(du) < (lay ? dw + 0.45 : bw * 0.5) && v > found - 0.05;
-    if (!plain && doorU >= 0.0 && v < doorBase + dh + 0.3) {
+    // a transom light over the door of a row house, a two- or multi-family house or a triple-decker, in the same frame
+    float transom = 0.0, tr = (!bigDoor && (cls == 3 || cls == 14 || cls == 15)) ? 0.42 : 0.0;
+    if (!plain && doorU >= 0.0 && v < doorBase + dh + 0.3 + tr) {
       door = box2(vec2(du, v - doorBase), vec2(-dw, -0.5), vec2(dw, dh), px);
-      doorFrame = box2(vec2(du, v - doorBase), vec2(-dw - 0.11, -0.5), vec2(dw + 0.11, dh + 0.13), px) - door;
+      if (tr > 0.0) transom = box2(vec2(du, v - doorBase), vec2(-dw, dh + 0.08), vec2(dw, dh + 0.04 + tr), px);
+      doorFrame = box2(vec2(du, v - doorBase), vec2(-dw - 0.11, -0.5), vec2(dw + 0.11, dh + 0.13 + tr), px) - door - transom;
     }
     if (doorBay && !store) hasWin = false;
     if (doorBay && store && abs(du) < dw + 0.3) hasWin = false;
@@ -21758,15 +21762,34 @@ void main() {
       paneTilt = fract(wh * 7.31 + wh2 * 3.17) - 0.5;
     }
     // door leaf with panels, and the big doors of garages, barns and loading bays
-    if (door > 0.0 || doorFrame > 0.0) {
+    if (door > 0.0 || doorFrame > 0.0 || transom > 0.0) {
       vec3 dc = bigDoor ? ((cls == 5) ? vColA * 0.8 : vec3(0.72, 0.72, 0.70)) : ((cls >= 6 && cls <= 13) ? vec3(0.05, 0.06, 0.07) : vColC);
       float pv = v - doorBase;
       if (bigDoor) dc *= 0.86 + 0.14 * step(0.06, fract(pv / 0.53));
       else if (cls >= 6 && cls <= 13) { glass = max(glass, door * seg(pv, 0.25, dh - 0.1, px.y) * 0.8); }
-      else dc *= 0.82 + 0.18 * (1.0 - box2(vec2(abs(du), fract(pv / 0.95)), vec2(0.10, 0.12), vec2(0.36, 0.86), px));
+      else {
+        // a house's door: painted (one read as near black is dark paint, not a hole), its raised panels in a bevel, a
+        // knob, and on about half the two-family houses and triple-deckers, glass in its upper half
+        dc = max(dc, vec3(0.03));
+        vec2 pq = vec2(abs(du), fract(pv / 0.95) * 0.95);
+        float pf = box2(pq, vec2(0.10, 0.11), vec2(0.36, 0.84), px), pr = box2(pq, vec2(0.13, 0.14), vec2(0.33, 0.81), px);
+        dc *= 1.0 - 0.2 * pf + 0.1 * pr;
+        if ((cls == 3 || cls == 15) && hash2(ivec2(int(seed) + 501, 3)) < 0.45) {
+          float lite = box2(vec2(du, pv), vec2(-dw + 0.11, 1.18), vec2(dw - 0.11, dh - 0.16), px);
+          dc = mix(dc, vec3(0.025, 0.03, 0.035), lite); glass = max(glass, door * lite * 0.8);
+        }
+        float ks = hash2(ivec2(int(seed) + 913, 7)) < 0.5 ? -1.0 : 1.0;
+        dc = mix(dc, vec3(0.50, 0.38, 0.14), box2(vec2(du * ks, pv), vec2(dw - 0.12, 0.94), vec2(dw - 0.06, 1.0), px));
+      }
       alb = mix(alb, trim, clamp(doorFrame, 0.0, 1.0) * step(doorBase - 0.02, v));
       alb = mix(alb, dc, door * step(doorBase - 0.02, v));
-      if (!bigDoor && house) emis += vec3(1.0, 0.78, 0.5) * dark * 0.25 * box2(vec2(abs(du), pv), vec2(0.0, dh + 0.25), vec2(0.22, dh + 0.5), px);   // porch light
+      if (transom > 0.0) {
+        // the transom: dark glass in two muntins
+        float mun = seg(abs(du), dw / 3.0 - 0.016, dw / 3.0 + 0.016, px.x);
+        alb = mix(alb, mix(vec3(0.02, 0.025, 0.03), trim, mun), transom);
+        glass = max(glass, transom * (1.0 - mun) * 0.8);
+      }
+      if (!bigDoor && house && tr == 0.0) emis += vec3(1.0, 0.78, 0.5) * dark * 0.25 * box2(vec2(abs(du), pv), vec2(0.0, dh + 0.25), vec2(0.22, dh + 0.5), px);   // porch light (none in a transom: the night look is as it was)
     }
     if (gdoor > 0.0 || gframe > 0.0) {
       vec3 gc = max(vColG, vec3(0.05));                  // (a door read as near black is dark paint, not a hole)
@@ -21791,7 +21814,7 @@ void main() {
     // Fine cladding relief belongs only to exposed cladding, not painted window
     // bars, shutters, trim or the opening. Keep those original masks in place.
     float trimMask = clamp(max(max(boards, lintel), max(frame, max(shut, band))), 0.0, 1.0);
-    reliefMask *= (1.0 - trimMask) * (1.0 - gw) * (1.0 - door) * (1.0 - clamp(doorFrame, 0.0, 1.0));
+    reliefMask *= (1.0 - trimMask) * (1.0 - gw) * (1.0 - door) * (1.0 - clamp(doorFrame, 0.0, 1.0)) * (1.0 - transom);
   } else if (mat == 1) {
     vec3 tex = surf(1, uv);
     alb = vColA * tex;
@@ -21803,6 +21826,7 @@ void main() {
   } else if (mat == 4) {
     vec3 tex = surf(7, uv);
     alb = vColA * tex;
+    if (vW.x < -1.5) alb = mix(vec3(dot(alb, vec3(0.333))), alb, 0.7) * 0.6;        // brick laid flat (houses.js site): worn and duller
     relief = surfaceHeight(tex, 0.008); reliefMask = 1.0; finishMask = 1.0; roughness = 0.88;
   } else if (mat == 5) {
     vec3 tex = surf(3, uv);
@@ -21994,6 +22018,26 @@ void main() {
     alb = vec3(0.050, 0.032, 0.021) * (0.7 + 0.45 * mix(m1, 0.5, smoothstep(0.02, 0.06, max(px.x, px.y)))) * (0.85 + 0.3 * m2);
     alb = mix(alb, SNOW * (0.9 + 0.2 * m2), uWinter);
     relief = (m1 - 0.5) * 0.01; reliefMask = 1.0; finishMask = 0.0; roughness = 0.95;
+  } else if (mat == 35) {
+    // a window air conditioner (houses.js windowACs): white, beige or grey sheet metal, louvres on its sides and face
+    int ak = int(vW.x + 0.5);
+    alb = ak == 0 ? vec3(0.52, 0.52, 0.49) : (ak == 1 ? vec3(0.45, 0.41, 0.33) : vec3(0.30, 0.31, 0.31));
+    float aside = 1.0 - abs(dot(N, up));
+    float alv = smoothstep(0.3, 0.7, abs(fract(uv.y / 0.028) - 0.5) * 2.0);
+    alb *= mix(1.0, mix(0.78 + 0.22 * alv, 0.89, smoothstep(0.004, 0.012, px.y)), aside * step(0.06, uv.y));
+    alb = mix(alb, SNOW, uWinter * step(0.9, dot(N, up)));
+    relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.5;
+  } else if (mat == 36) {
+    // a satellite dish (houses.js dish): white or dark grey
+    alb = vW.x < 0.5 ? vec3(0.55, 0.55, 0.53) : vec3(0.10, 0.10, 0.11);
+    relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.45;
+  } else if (mat == 37) {
+    // a trash or recycling cart (houses.js carts): moulded plastic, ribbed; dark green, black, blue or grey
+    int ck = int(vW.x + 0.5);
+    alb = ck == 0 ? vec3(0.04, 0.12, 0.06) : (ck == 1 ? vec3(0.025, 0.025, 0.028) : (ck == 2 ? vec3(0.03, 0.09, 0.26) : vec3(0.16, 0.16, 0.16)));
+    alb *= 0.9 + 0.1 * smoothstep(0.3, 0.7, abs(fract(uv.x / 0.12) - 0.5) * 2.0) * (1.0 - abs(dot(N, up)));
+    alb = mix(alb, SNOW, uWinter * step(0.9, dot(N, up)));
+    relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.6;
   } else if (mat >= 20) {
     alb = coastSurface(mat, uv, RC - r, vW, seed, vRel, N, roughness);
   } else if (mat >= 11) {
@@ -27402,7 +27446,11 @@ void main() {
     MULCH: 32,
     // a front fence's panel and its posts (site, fence; HOUSE_FS)
     FENCE: 33,
-    FENCEPOST: 34
+    FENCEPOST: 34,
+    // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
+    AC: 35,
+    DISH: 36,
+    CART: 37
   };
   var BREC = 12;
   function cellBuildings(reg, cx2, cy2) {
@@ -27436,7 +27484,11 @@ void main() {
   var CAR_MAT = [MAT.CAR, MAT.CARGLASS, MAT.CARDARK, MAT.CARDARK, MAT.CARPALE, MAT.CARPALE, MAT.CARTAIL, MAT.CARPALE, MAT.CARDARK];
   var SIGNED = new Uint8Array(16);
   for (const c of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c] = 1;
-  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015], [CLS.MULTI]: [0.72, 0.08], [CLS.TRIPLE]: [0.74, 0.36] };
+  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
+  var AC_SHARE = { [CLS.TRIPLE]: 0.18, [CLS.MULTI]: 0.13, [CLS.APART]: 0.1, [CLS.ROW]: 0.06, [CLS.HOUSE]: 0.04, [CLS.CAPE]: 0.03, [CLS.RANCH]: 0.03 };
+  var DISH_SHARE = { [CLS.TRIPLE]: 0.14, [CLS.MULTI]: 0.09, [CLS.APART]: 0.06, [CLS.HOUSE]: 0.05, [CLS.CAPE]: 0.04, [CLS.RANCH]: 0.04, [CLS.ROW]: 0.03 };
+  var DISH_AZ = 220 * Math.PI / 180;
+  var DISH_EL = 36 * Math.PI / 180;
   var PLANT = { [CLS.HOUSE]: 0.85, [CLS.CAPE]: 0.85, [CLS.RANCH]: 0.9, [CLS.TRIPLE]: 0.4, [CLS.ROW]: 0.3, [CLS.MULTI]: 0.6 };
   function parseReal(buf) {
     const dv2 = new DataView(buf);

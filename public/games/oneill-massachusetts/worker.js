@@ -1690,6 +1690,7 @@
       this.zpx = this.zw ? L / this.zw : 1;
       this.regions = /* @__PURE__ */ new Map();
       this.have = new Set(meta.tiles ? meta.tiles.have : []);
+      this.alleys = meta.alleys && meta.alleys.length ? new Set(meta.alleys) : null;
       this.onMissingRegion = null;
       this.pinned = null;
       this.tick = 0;
@@ -3155,7 +3156,11 @@
     MULCH: 32,
     // a front fence's panel and its posts (site, fence; HOUSE_FS)
     FENCE: 33,
-    FENCEPOST: 34
+    FENCEPOST: 34,
+    // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
+    AC: 35,
+    DISH: 36,
+    CART: 37
   };
   var FLOOR = [2.75, 2.6, 2.7, 3, 2.6, 5, 3, 3.7, 7, 8, 3.9, 3.9, 4.6, 6, 3.1, 2.8];
   var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
@@ -3448,7 +3453,7 @@
   function building(M2, B, k, g, gmin, gmax, env) {
     const w = B[k + 2], d = B[k + 3], wallH = B[k + 5], cls = B[k + 6], roof = B[k + 7], side = B[k + 8], levels = Math.max(1, B[k + 9]);
     const mat = B[k + 12], seed = B[k + 13], id = B[k + 14], chimney = B[k + 11] > 0;
-    const porch = M2.T[3] & 2 ? B[k + 10] > 0 : rulePorch(B[k + 6], id, seed, M2.T[3]) >= 0;
+    const porch = !brickCore(cls, mat, env) && (M2.T[3] & 2 ? B[k + 10] > 0 : rulePorch(B[k + 6], id, seed, M2.T[3], mat) >= 0);
     const r1 = h1(id, seed * 7 + 1), r2 = h1(id * 3 + 5, seed + 11), r3 = h1(id + 77, seed * 3 + 2);
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
     const y0 = clamp2(gmax - g, 0, 2.5);
@@ -3648,7 +3653,14 @@
         M2.tri(i0, i1, i2);
       }
     }
-    if (!LF && !env.raised) site(M2, setM, W4[side], side === 0 || side === 2 ? w : d, cls, levels, seed, porch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, lays && lays.get(side));
+    if (!LF && !env.raised) {
+      if (!split && !(lays && lays.get(side))) {
+        const fw = W4[side], lv = levels;
+        windowACs(M2, cls, seed, id, M2.T[3], mat, fw, doorAt(fw[6], cls, seed, M2.T[3]), [{ a0: 0, a1: fw[6], eave: He - y0, lev: lv, y0 }]);
+      }
+      dish(M2, cls, seed, id, W4.map((q) => [...q, He]), env);
+      site(M2, setM, W4[side], side === 0 || side === 2 ? w : d, cls, levels, seed, porch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, lays && lays.get(side), mat);
+    }
   }
   function porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, roofY, yb, stepAl, decks, fh) {
     const pw = a1 - a0;
@@ -3858,14 +3870,15 @@
     return 0;
   }
   var SPLIT_FLOOR = 1.25;
-  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015], [CLS.MULTI]: [0.72, 0.08], [CLS.TRIPLE]: [0.74, 0.36] };
-  function rulePorch(cls, id, seed, tb) {
+  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
+  function rulePorch(cls, id, seed, tb, mat) {
     if ((tb | 0) & 2) return -1;
     const r = RULE_PORCH[cls];
-    if (!r || h1(id * 13 + 7, seed + 41) >= r[0]) return -1;
+    if (!r || h1(id * 13 + 7, seed + 41) >= (mat === 1 ? r[2] : r[0])) return -1;
     return h1(id * 17 + 3, seed + 59) < r[1] ? 2 : 0;
   }
-  function porchesOf(reg, id, P2, nv, front, cls, seed, tb, lay) {
+  var brickCore = (cls, mat, env) => mat === 1 && (cls === CLS.ROW || cls === CLS.MULTI) && !!env && env.core(0, 0) >= 0.6;
+  function porchesOf(reg, id, P2, nv, front, cls, seed, tb, lay, mat) {
     if (front < 0) return null;
     let type = -1;
     const fs = featsOf(reg, id);
@@ -3875,7 +3888,7 @@
         break;
       }
     }
-    if (type < 0) type = rulePorch(cls, id, seed, tb);
+    if (type < 0) type = rulePorch(cls, id, seed, tb, mat);
     if (type < 0) return null;
     const j = (front + 1) % nv, len = Math.hypot(P2[j * 3] - P2[front * 3], P2[j * 3 + 1] - P2[front * 3 + 1]);
     if (len < 3) return null;
@@ -3888,7 +3901,7 @@
     }
     return [{ edge: front, a0, a1, dep: type === 2 ? 2.1 : 1.9, decks: type === 2 ? 3 : 1, type, door: NaN }];
   }
-  function site(M2, setM, wall2, depth, cls, levels, seed, porch, found, y0, yb, r1, r2, r3, env, lay) {
+  function site(M2, setM, wall2, depth, cls, levels, seed, porch, found, y0, yb, r1, r2, r3, env, lay, mat) {
     if (!(cls <= CLS.TRIPLE || cls === CLS.ROW || cls === CLS.MULTI)) return;
     const [p0u, p0v, p1u, p1v, nu, nv, len] = wall2;
     const tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
@@ -3986,7 +3999,29 @@
       M2.W[1] = 0;
       M2.W[2] = 0;
       M2.W[3] = -1;
-      if (walkFrom >= 0) {
+      let bricked = false;
+      if (brickCore(cls, mat, env) && len > 3) {
+        const Y = env.roadEdge(p0u + tu * len / 2 + nu * 0.5, p0v + tv * len / 2 + nv * 0.5, nu, nv, 30);
+        const bk = Y > 0 ? env.back(...at(len / 2, 0.2 + Y)) : -1;
+        const fo = bk >= 0 ? 0.5 + Y - (bk > 0 ? bk : 1.2) - 0.05 : -1;
+        if (fo > 0.8 && fo < 9) {
+          let n = 0, pav = 0;
+          for (let a = 0.5; a < len; a += 1) for (let o = 0.5; o < fo; o += 0.8) {
+            const S = at(a, o), k = env.lc(S[0], S[1]);
+            if (k < 0) continue;
+            n++;
+            if (k === 1) pav++;
+          }
+          if (n >= 3 && pav >= 0.6 * n) {
+            setM(MAT.BRICK);
+            M2.W[0] = -2;
+            strip(len / 2, len, 0.02, fo, 0.05);
+            M2.W[0] = 0;
+            bricked = true;
+          }
+        }
+      }
+      if (walkFrom >= 0 && !bricked) {
         const P2 = at(walkAl, walkFrom + 0.3);
         const reach = env.roadEdge(P2[0], P2[1], nu, nv, 30);
         if (reach > 0.5) {
@@ -4009,7 +4044,7 @@
       }
       if (Number.isNaN(al) && cls !== CLS.ROW && len > 4) {
         const cands = [-1.85, len + 1.85, -3.6, len + 3.6];
-        for (const f of [0.2, 0.5, 0.8]) if (Math.abs(len * f - du) > 2.4 && !(porch && typeof porch === "object" && len * f > porch.a0 - 1.6 && len * f < porch.a1 + 1.6)) cands.push(len * f);
+        for (const f of [0.2, 0.5, 0.8]) if (Math.abs(len * f - du) > 2.4 && !(pSpan && len * f > pSpan[0] - 1.6 && len * f < pSpan[1] + 1.6)) cands.push(len * f);
         for (const c of cands) {
           const Q = at(c, 0.4);
           const r = env.roadEdge(Q[0], Q[1], nu, nv, 32);
@@ -4058,6 +4093,7 @@
             const oc = -back + 2.6 + r1 * Math.min(run + back - 6, 6), Cc = at(al, oc), gy = env.groundAt(Cc[0], Cc[1]) + 0.07;
             putCar(M2, setM, r3 * 7.3 % 1 > 0.55 ? 1 : 0, Cc[0], gy, Cc[1], seed & 16 ? nu : -nu, seed & 16 ? nv : -nv);
           }
+          if (beside && cls !== CLS.ROW) carts(M2, at, env, al < 0 ? -1 : 1, len, seed, Math.floor(r1 * 65536));
         }
       }
       if (!Number.isNaN(mbAl) && cls <= CLS.RANCH) {
@@ -4115,7 +4151,7 @@
         const core = env.core(E[0], E[1]), cape = mxE > 262e3 && myE < 95e3;
         const pr = h1(seed * 19 + 5, 733);
         let fk = -1;
-        if (cls === CLS.ROW) fk = core > 0.5 && pr < 0.55 ? 2 : -1;
+        if (cls === CLS.ROW || brickCore(cls, mat, env)) fk = core > 0.5 && pr < 0.55 ? 2 : -1;
         else if (core > 0.6) fk = pr < (cls === CLS.TRIPLE || cls === CLS.MULTI ? 0.42 : 0.3) ? 0 : pr < 0.36 ? 2 : -1;
         else if (core > 0.25) fk = pr < 0.12 ? 0 : pr < 0.18 ? 1 : -1;
         else if (cape) fk = pr < 0.22 ? 1 : pr < 0.32 ? 3 : -1;
@@ -4176,6 +4212,132 @@
     for (let i = 0; i <= n; i++) {
       const [, x, v, g] = pts[i], w = (i === 0 || i === n) && gates ? pw * 1.3 : pw;
       obox(M2, x, v, tu, tv, w, w, g - 0.3, g + fh + up);
+    }
+    M2.W[0] = 0;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+  }
+  function beam(M2, a, b, r) {
+    const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], dl = Math.hypot(d[0], d[1], d[2]) || 1;
+    d[0] /= dl;
+    d[1] /= dl;
+    d[2] /= dl;
+    const h = Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    let p = [d[1] * h[2] - d[2] * h[1], d[2] * h[0] - d[0] * h[2], d[0] * h[1] - d[1] * h[0]];
+    const pl = Math.hypot(p[0], p[1], p[2]) || 1;
+    p = [p[0] / pl, p[1] / pl, p[2] / pl];
+    const q = [d[1] * p[2] - d[2] * p[1], d[2] * p[0] - d[0] * p[2], d[0] * p[1] - d[1] * p[0]];
+    const sides = [[p, q], [q, [-p[0], -p[1], -p[2]]], [[-p[0], -p[1], -p[2]], [-q[0], -q[1], -q[2]]], [[-q[0], -q[1], -q[2]], p]];
+    for (const [e, f] of sides) {
+      const n = [e[0] + f[0], e[1] + f[1], e[2] + f[2]], nl = Math.hypot(n[0], n[1], n[2]) || 1;
+      const v = (o, w) => M2.v(o[0] + w[0] * r, o[1] + w[1] * r, o[2] + w[2] * r, n[0] / nl, n[1] / nl, n[2] / nl, 0, 0);
+      M2.quad(v(a, e), v(b, e), v(b, f), v(a, f));
+    }
+  }
+  function box6(M2, cu, cv, eu, ew, a, b, y0, y1) {
+    obox(M2, cu, cv, eu, ew, a, b, y0, y1);
+    const nu = ew, nw = -eu;
+    for (const [y, ny] of [[y1, 1], [y0, -1]]) {
+      const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([su, sn]) => M2.v(cu + eu * su * a + nu * sn * b, y, cv + ew * su * a + nw * sn * b, 0, ny, 0, 0, 0));
+      M2.quad(q[0], q[1], q[2], q[3]);
+    }
+  }
+  var AC_SHARE = { [CLS.TRIPLE]: 0.18, [CLS.MULTI]: 0.13, [CLS.APART]: 0.1, [CLS.ROW]: 0.06, [CLS.HOUSE]: 0.04, [CLS.CAPE]: 0.03, [CLS.RANCH]: 0.03 };
+  function windowACs(M2, cls, seed, id, tb, mat, wall2, door, pieces) {
+    const share = AC_SHARE[cls];
+    if (!share || mat === 4 || !pieces.length) return;
+    const [p0u, p0v, p1u, p1v, nu, nv, len] = wall2, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
+    const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb;
+    const sill = cls === CLS.CAPE || cls === CLS.RANCH ? 0.9 : cls === CLS.APART || cls === CLS.ROW ? 0.85 : 0.82;
+    const found = FOUND[cls], knee = cls === CLS.CAPE ? 0.7 : cls === CLS.MULTI ? 0.6 : 0;
+    for (const pc of pieces) {
+      const fh = Math.max((pc.eave - found - knee) / pc.lev, 2.2);
+      for (let bi = 0; bi < nb; bi++) {
+        const uc = (bi + 0.5) * bw;
+        if (uc < pc.a0 + 0.45 || uc > pc.a1 - 0.45) continue;
+        for (let fl = 0; fl < pc.lev; fl++) {
+          if (fl === 0 && door >= 0 && Math.abs(uc - door) < bw * 0.5) continue;
+          const vs = found + fl * fh + sill;
+          if (vs + 1 > pc.eave) continue;
+          const r = h1(id * 31 + bi * 7 + fl * 131, seed * 3 + 17);
+          if (r >= share) continue;
+          M2.M[0] = MAT.AC;
+          M2.W[0] = r < share * 0.55 ? 0 : r < share * 0.85 ? 1 : 2;
+          M2.W[1] = 0;
+          M2.W[2] = 0;
+          M2.W[3] = -1;
+          const y = pc.y0 + vs - 0.07;
+          box6(M2, p0u + tu * uc + nu * 0.15, p0v + tv * uc + nv * 0.15, tu, tv, 0.29, 0.21, y, y + 0.38);
+        }
+      }
+    }
+    M2.W[0] = 0;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+  }
+  var DISH_SHARE = { [CLS.TRIPLE]: 0.14, [CLS.MULTI]: 0.09, [CLS.APART]: 0.06, [CLS.HOUSE]: 0.05, [CLS.CAPE]: 0.04, [CLS.RANCH]: 0.04, [CLS.ROW]: 0.03 };
+  var DISH_AZ = 220 * Math.PI / 180;
+  var DISH_EL = 36 * Math.PI / 180;
+  function dish(M2, cls, seed, id, walls, env) {
+    const share = DISH_SHARE[cls];
+    if (!share || h1(id * 7 + 3, seed * 11 + 5) >= share) return;
+    const dx = Math.sin(DISH_AZ), dy = Math.cos(DISH_AZ), hu = dx * env.ca + dy * env.sa, hv = -dx * env.sa + dy * env.ca;
+    let best = null, bd = Math.cos(70 * Math.PI / 180), at = 0;
+    for (const W of walls) {
+      if (!(W[6] > 3 && W[7] > 2.5 && W[4] * hu + W[5] * hv > bd)) continue;
+      const l = W[6], eu = (W[2] - W[0]) / l, ew = (W[3] - W[1]) / l, a = eu * hu + ew * hv > 0 ? l - 0.9 : 0.9;
+      if (env.occupied && env.occupied(W[0] + eu * a + W[4] * 0.7, W[1] + ew * a + W[5] * 0.7)) continue;
+      bd = W[4] * hu + W[5] * hv;
+      best = W;
+      at = a;
+    }
+    if (!best) return;
+    const [p0u, p0v, p1u, p1v, nu, nv, len, eave] = best, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
+    const wu = p0u + tu * at, wv = p0v + tv * at, y = eave - Math.min(0.9, eave * 0.2);
+    M2.M[0] = MAT.DISH;
+    M2.W[0] = h1(id, seed + 3) < 0.6 ? 0 : 1;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+    const cu = wu + nu * 0.42, cv = wv + nv * 0.42, cy = y + 0.12;
+    beam(M2, [wu, y, wv], [cu, cy, cv], 0.025);
+    const ce = Math.cos(DISH_EL), se = Math.sin(DISH_EL), ax = [hu * ce, se, hv * ce];
+    const sx = [-hv, 0, hu], sl = Math.hypot(sx[0], sx[2]) || 1;
+    sx[0] /= sl;
+    sx[2] /= sl;
+    const sy = [ax[1] * sx[2] - ax[2] * sx[1], ax[2] * sx[0] - ax[0] * sx[2], ax[0] * sx[1] - ax[1] * sx[0]];
+    const R3 = 0.3, D2 = 0.07, S = 10, back = M2.v(cu - ax[0] * D2, cy - ax[1] * D2, cv - ax[2] * D2, ax[0], ax[1], ax[2], 0, 0), rim = [];
+    for (let i = 0; i <= S; i++) {
+      const t = i * 2 * Math.PI / S, c = Math.cos(t), s = Math.sin(t);
+      const ox = sx[0] * c + sy[0] * s, oy = sx[1] * c + sy[1] * s, oz = sx[2] * c + sy[2] * s;
+      const nx = ax[0] - ox * 0.45, ny = ax[1] - oy * 0.45, nz = ax[2] - oz * 0.45, nl = Math.hypot(nx, ny, nz);
+      rim.push(M2.v(cu + ox * R3, cy + oy * R3, cv + oz * R3, nx / nl, ny / nl, nz / nl, t * R3, R3));
+    }
+    for (let i = 0; i < S; i++) M2.tri(back, rim[i], rim[i + 1]);
+    const fu = cu + ax[0] * 0.32, fy = cy + ax[1] * 0.32, fv = cv + ax[2] * 0.32;
+    const lu = cu - sy[0] * R3 * 0.95, ly = cy - sy[1] * R3 * 0.95, lv = cv - sy[2] * R3 * 0.95;
+    beam(M2, [lu, ly, lv], [fu, fy, fv], 0.012);
+    box6(M2, fu, fv, tu, tv, 0.04, 0.04, fy - 0.04, fy + 0.04);
+    M2.W[0] = 0;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+  }
+  function carts(M2, at, env, side, len, seed, id) {
+    if (h1(id * 5 + 1, seed + 23) >= 0.45) return;
+    const a = side < 0 ? -0.45 : len + 0.45;
+    const kinds = [h1(id, seed + 31) < 0.45 ? 0 : h1(id, seed + 31) < 0.8 ? 1 : 3, 2];
+    for (let i = 0; i < 2; i++) {
+      const o = 0.55 + i * 0.8, Q = at(a, o), [tu, tv] = [at(a + 1, o)[0] - Q[0], at(a + 1, o)[1] - Q[1]], g = env.groundAt(Q[0], Q[1]);
+      M2.M[0] = MAT.CART;
+      M2.W[0] = kinds[i];
+      M2.W[1] = 0;
+      M2.W[2] = 0;
+      M2.W[3] = -1;
+      box6(M2, Q[0], Q[1], tv, -tu, 0.36, 0.29, g, g + 0.98);
+      box6(M2, Q[0], Q[1], tv, -tu, 0.39, 0.31, g + 0.98, g + 1.06);
     }
     M2.W[0] = 0;
     M2.W[1] = 0;
@@ -5023,7 +5185,7 @@
       }
     }
     const frontLay = lays && front >= 0 ? lays.get(front) || null : null;
-    const porches = isHome(cls) && !LF ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay) : null;
+    const porches = isHome(cls) && !LF && !brickCore(cls, mat, env) ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay, mat) : null;
     const edgeDoor = /* @__PURE__ */ new Map();
     if (porches) for (const pc of porches) {
       const i = pc.edge, j = (i + 1) % nv, len = Math.hypot(P2[j * 3] - P2[i * 3], P2[j * 3 + 1] - P2[i * 3 + 1]);
@@ -5034,6 +5196,8 @@
     const cuts = [];
     let frontWall = null;
     const EV = LF ? null : EAVE[cls], evPieces = [];
+    const acPieces = [], edgeEave = new Float64Array(nv).fill(Infinity);
+    let frontDoor = -1;
     const ringWalls = (R3, front2) => {
       const nr = R3.length / 3;
       for (let i = 0; i < nr; i++) {
@@ -5057,7 +5221,10 @@
         cuts.sort((x, y) => x - y);
         const lay = R3 === P2 && lays ? lays.get(i) || null : null;
         const isFront = i === front2, door = R3 === P2 && edgeDoor.has(i) ? edgeDoor.get(i) : lay ? lay.doors.length ? lay.doors[0] : -1 : isFront ? doorAt(len, cls, seed, M2.T[3]) : -1;
-        if (isFront) frontWall = [u0, v0, u1, v1, (v1 - v0) / len, -(u1 - u0) / len, len];
+        if (isFront) {
+          frontWall = [u0, v0, u1, v1, (v1 - v0) / len, -(u1 - u0) / len, len];
+          frontDoor = door;
+        }
         setM(MAT.WALL);
         layoutAttrs(M2, lay, len);
         for (let c = 0; c + 1 < cuts.length; c++) {
@@ -5088,7 +5255,12 @@
             if (plainRec) flags |= 16;
             if (lay) flags |= 64;
             if (split) return [eave, clamp2(Math.round((eave - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) + 64 * (flags | 32), door, y0];
-            return [eave, clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60) + 64 * flags, door, y0];
+            const lev = clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60);
+            if (R3 === P2) {
+              if (y0 + eave < edgeEave[i]) edgeEave[i] = y0 + eave;
+              if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave, lev, y0 });
+            }
+            return [eave, lev + 64 * flags, door, y0];
           });
         }
       }
@@ -5100,6 +5272,16 @@
     M2.W[2] = 0;
     M2.W[3] = -1;
     if (evPieces.length) eaves(M2, setM, P2, nv, evPieces, EV, lift, isHome(cls) && cls !== CLS.GARAGE, seed, env);
+    if (!LF && !split) {
+      if (frontWall && !frontLay) windowACs(M2, cls, seed, id, M2.T[3], mat, frontWall, frontDoor, acPieces);
+      const Wd = [];
+      for (let i = 0; i < nv; i++) {
+        if (!(edgeEave[i] < Infinity)) continue;
+        const j = (i + 1) % nv, u0 = P2[i * 3], v0 = P2[i * 3 + 1], u1 = P2[j * 3], v1 = P2[j * 3 + 1], l = Math.hypot(u1 - u0, v1 - v0);
+        if (l > 0.05) Wd.push([u0, v0, u1, v1, (v1 - v0) / l, -(u1 - u0) / l, l, edgeEave[i]]);
+      }
+      dish(M2, cls, seed, id, Wd, env);
+    }
     for (const H of holes) ringWalls(H, -1);
     layoutAttrs(M2, null);
     M2.W[0] = 0;
@@ -5251,7 +5433,7 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
     }
-    if (frontWall && !LF) site(M2, setM, frontWall, Math.min(maxu - minu, maxv - minv), cls, 1, seed, frontPorch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, frontLay);
+    if (frontWall && !LF) site(M2, setM, frontWall, Math.min(maxu - minu, maxv - minv), cls, 1, seed, frontPorch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, frontLay, mat);
     return true;
   }
   var D_HE = 1.6;
@@ -5558,6 +5740,15 @@
       let mx = list[k], my = list[k + 1], a = list[k + 4];
       const w = list[k + 2], d = list[k + 3], id = list[k + 14];
       if (world2.isHidden && world2.isHidden(reg, id)) continue;
+      const c0 = list[k + 6];
+      if (world2.alleys && c0 !== CLS.GARAGE && c0 !== CLS.BARN && c0 !== CLS.INDUS && c0 !== CLS.TOWER && c0 !== CLS.CANOPY) {
+        const o = world2._nr, sd = list[k + 8], f = a + sd * Math.PI / 2, ex = (sd & 1 ? d : w) / 2 + 4;
+        if (world2._near(mx + Math.cos(f) * ex, my + Math.sin(f) * ex, false, o, 1e9, false, 13) < 1e8 && o.d < 10 && o.road >= 0 && o.reg.rCls[o.road] === 13 && world2.alleys.has(o.reg.rName[o.road]) && world2._near(mx, my, false, o, 1e9, false, 12) < 1e8 && o.d < 60) {
+          const rx = -o.side * o.ty * o.d, ry = o.side * o.tx * o.d, ca2 = Math.cos(a), sa2 = Math.sin(a);
+          const ru = rx * ca2 + ry * sa2, rv = -rx * sa2 + ry * ca2;
+          list[k + 8] = Math.abs(ru) > Math.abs(rv) ? ru > 0 ? 0 : 2 : rv > 0 ? 1 : 3;
+        }
+      }
       let measured2 = false;
       if (real && id < real.n && real.off[id + 1] > real.off[id]) {
         const o = real.base + real.off[id];
@@ -10113,7 +10304,7 @@
   var UNDER_CLEAR = 4.5;
   var _e1 = [0, 0, 0];
   var _e2 = [0, 0, 0];
-  function beam(M2, a, b, w, h, up) {
+  function beam2(M2, a, b, w, h, up) {
     const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], L2 = Math.hypot(dx, dy, dz);
     if (L2 < 0.05) return;
     const d0 = dx / L2, d1 = dy / L2, d2 = dz / L2;
@@ -10207,7 +10398,7 @@
       return [c, cuts[k + 1], Math.max(2, Math.round(L2 / panel))];
     });
   }
-  function wayStructure(M2, P2, world2, reg, ri, rec, segs, setM, cls, PW, DT, bm = beam) {
+  function wayStructure(M2, P2, world2, reg, ri, rec, segs, setM, cls, PW, DT, bm = beam2) {
     const des = rec[1], mat = rec[2];
     const a0 = reg.rStart[ri], n = reg.rCount[ri], len = reg.cum[a0 + n - 1] - reg.cum[a0];
     if (len < 4) return;
@@ -10337,7 +10528,7 @@
     return out;
   }
   var _wz = [0, 0];
-  function bigStructure(M2, P2, world2, st2, setM, PW, reg, bm = beam) {
+  function bigStructure(M2, P2, world2, st2, setM, PW, reg, bm = beam2) {
     const des = st2[0], Ls = clamp2(st2[3] / 10, 12, 400), W = Math.max(st2[6] / 10, 7), cx = st2[7] / 10, cy = st2[8] / 10;
     let tx = st2[9] / 1e3, ty = st2[10] / 1e3;
     const tl = Math.hypot(tx, ty) || 1;
