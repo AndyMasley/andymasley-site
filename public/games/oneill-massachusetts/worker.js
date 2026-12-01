@@ -3160,7 +3160,9 @@
     // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
     AC: 35,
     DISH: 36,
-    CART: 37
+    CART: 37,
+    // a shop's awning (awnings; HOUSE_FS)
+    AWNING: 38
   };
   var FLOOR = [2.75, 2.6, 2.7, 3, 2.6, 5, 3, 3.7, 7, 8, 3.9, 3.9, 4.6, 6, 3.1, 2.8];
   var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
@@ -3368,7 +3370,7 @@
   var SIGNED = new Uint8Array(16);
   for (const c of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c] = 1;
   function shopSigns(M2, setM, walls, front, env, cls, found, y0, wallTop, id) {
-    if (!STORES || !SIGNED[cls]) return;
+    if (!STORES || !SIGNED[cls]) return null;
     let R3 = 0;
     for (const q of walls) R3 = Math.max(R3, Math.hypot(q[0], q[1]));
     const { X, Y, cells } = STORES, mx = env.mx, my = env.my, r = R3 + 8;
@@ -3379,7 +3381,7 @@
           const dx = X[i] / 10 - mx, dy = Y[i] / 10 - my;
           if (dx * dx + dy * dy < r * r) near.push(i, env.ca * dx + env.sa * dy, -env.sa * dx + env.ca * dy);
         }
-    if (!near.length) return;
+    if (!near.length) return null;
     const fh = FLOOR[cls], placed = [], faces = /* @__PURE__ */ new Map();
     const shopWall = (wi) => (cls === CLS.COMM || cls === CLS.RETAIL) && wi === front && walls[wi][6] > 5;
     for (let j = 0; j < near.length; j += 3) {
@@ -3444,6 +3446,47 @@
       };
       lid(yb1, 1);
       lid(yb0, -1);
+    }
+    M2.W[0] = 0;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+    const out = /* @__PURE__ */ new Set();
+    for (let q = 0; q < placed.length; q += 3) out.add(placed[q]);
+    return out;
+  }
+  function awnings(M2, cls, seed, id, tb, wall2, pieces, env) {
+    if (cls !== CLS.COMM || !pieces.length) return;
+    const [p0u, p0v, p1u, p1v, nu, nv, len] = wall2, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
+    if (len <= 5) return;
+    const core = env.core(p0u + tu * len / 2, p0v + tv * len / 2);
+    if (h1(id * 3 + 11, seed + 61) >= (core >= 0.3 ? 0.45 : 0.15)) return;
+    const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb, found = FOUND[cls];
+    const kind = Math.floor(h1(id, seed + 67) * 9) % 9;
+    M2.M[0] = MAT.AWNING;
+    M2.W[0] = kind;
+    M2.W[1] = 0;
+    M2.W[2] = 0;
+    M2.W[3] = -1;
+    for (const pc of pieces) {
+      const fh = Math.max((pc.eave - found) / pc.lev, 2.2), head = Math.min(fh - 0.75, 2.9);
+      if (head < 2.2 || pc.eave < found + head + 1) continue;
+      const yt = pc.y0 + found + head + 0.5, yf = yt - 0.75, yv = yf - 0.22;
+      for (let bi = 0; bi < nb; bi++) {
+        const a0 = bi * bw + 0.15, a1 = (bi + 1) * bw - 0.15;
+        if (a0 < pc.a0 - 0.01 || a1 > pc.a1 + 0.01) continue;
+        const P2 = (a, o, y) => [p0u + tu * a + nu * o, y, p0v + tv * a + nv * o];
+        const w0 = P2(a0, 0.02, yt), w1 = P2(a1, 0.02, yt), f0 = P2(a0, 1.1, yf), f1 = P2(a1, 1.1, yf), v0 = P2(a0, 1.1, yv), v1 = P2(a1, 1.1, yv);
+        const sl = Math.hypot(1.08, 0.75), ny = 1.08 / sl, nn = 0.75 / sl, wdt = a1 - a0;
+        const q = (A, n, uu, vv) => M2.v(A[0], A[1], A[2], n[0], n[1], n[2], uu, vv);
+        const ns = [nu * nn, ny, nv * nn], nf = [nu, 0, nv];
+        M2.quad(q(w0, ns, 0, 0), q(w1, ns, wdt, 0), q(f1, ns, wdt, sl), q(f0, ns, 0, sl));
+        M2.quad(q(f0, nf, 0, sl), q(f1, nf, wdt, sl), q(v1, nf, wdt, sl + 0.22), q(v0, nf, 0, sl + 0.22));
+        for (const [A, sg] of [[[w0, f0, P2(a0, 0.02, yf)], -1], [[w1, f1, P2(a1, 0.02, yf)], 1]]) {
+          const n = [tu * sg, 0, tv * sg];
+          M2.tri(q(A[0], n, 0, 0), q(A[1], n, 1.1, 0.75), q(A[2], n, 0, 0.75));
+        }
+      }
     }
     M2.W[0] = 0;
     M2.W[1] = 0;
@@ -3569,7 +3612,8 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
     }
-    shopSigns(M2, setM, W4, side, env, cls, found, y0, He - y0, id);
+    const signs = shopSigns(M2, setM, W4, side, env, cls, found, y0, He - y0, id);
+    if (!LF && !(signs && signs.has(side))) awnings(M2, cls, seed, id, M2.T[3], W4[side], [{ a0: 0, a1: W4[side][6], eave: He - y0, lev: levels, y0 }], env);
     const ov = cls === CLS.GARAGE ? 0.2 : cls === CLS.RANCH ? 0.5 : 0.36, rk = cls === CLS.GARAGE ? 0.15 : 0.26, th = 0.17;
     if (flat2) {
       setM(MAT.FLATROOF);
@@ -3936,7 +3980,7 @@
       const land = turn ? 1.5 : 1;
       pSpan = turn > 0 ? [du - 0.8, du + 0.8 + run] : turn < 0 ? [du - 0.8 - run, du + 0.8] : [du - 0.8, du + 0.8];
       setM(MAT.CONCRETE);
-      M2.W[0] = 1.6;
+      M2.W[0] = brickCore(cls, mat, env) ? -3 : 1.6;
       M2.W[1] = 0;
       M2.W[2] = 0;
       M2.W[3] = -1;
@@ -5288,14 +5332,16 @@
     M2.W[1] = 0;
     M2.W[2] = 0;
     M2.W[3] = -1;
+    let signs = null;
     if (SIGNED[cls] && STORES) {
       const nP = P2.length / 3, Wl = [];
       for (let i = 0; i < nP; i++) {
         const j = (i + 1) % nP, u0 = P2[i * 3], v0 = P2[i * 3 + 1], u1 = P2[j * 3], v1 = P2[j * 3 + 1], len = Math.hypot(u1 - u0, v1 - v0);
         Wl.push([u0, v0, u1, v1, len > 0 ? (v1 - v0) / len : 0, len > 0 ? -(u1 - u0) / len : 0, len]);
       }
-      shopSigns(M2, setM, Wl, front, env, cls, found, y0, B[k + 5], id);
+      signs = shopSigns(M2, setM, Wl, front, env, cls, found, y0, B[k + 5], id);
     }
+    if (!LF && frontWall && cls === CLS.COMM && !(signs && signs.has(front))) awnings(M2, cls, seed, id, M2.T[3], frontWall, acPieces, env);
     if (LF) {
       if (!LF.R) underside(M2, setM, P2, T, [], LF.soff);
       else {

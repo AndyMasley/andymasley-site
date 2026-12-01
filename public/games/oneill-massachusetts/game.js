@@ -21679,11 +21679,40 @@ void main() {
     float fnd = 1.0 - seg(v, found, 1e3, px.y);
     if (deep) fnd *= seg(v, found - 0.7, found + 1.0, px.y);
     if (fnd > 0.0 && found > 0.05) {
-      vec3 foundation = surf(5, uv);
-      alb = mix(alb, vec3(0.33, 0.325, 0.31) * foundation, fnd);
+      // a brick row or multi-family house stands on a base of brownstone, granite or its own brick (by its seed: half,
+      // three in ten, the rest), every other building on poured concrete
+      bool rowB = house && (cls == 14 || cls == 15) && clad == 1;
+      float sk = hash2(ivec2(int(seed) + 77, 11));
+      vec3 foundation = !rowB ? surf(5, uv) : sk < 0.5 ? surf(3, uv) : sk < 0.8 ? surf(4, uv) : surf(7, uv);
+      vec3 fcol = !rowB ? vec3(0.33, 0.325, 0.31) : sk < 0.5 ? vec3(0.27, 0.17, 0.13) : sk < 0.8 ? vec3(0.40, 0.395, 0.385) : vColA;
+      if (rowB && sk < 0.8) {
+        // cut stone in courses 0.35 m high, blocks 0.9 m long, each course's joints halfway along the last's
+        vec2 aq = vec2(u / 0.9 + 0.5 * floor(v / 0.35), v / 0.35);
+        float jt = max(1.0 - seg(fract(aq.x), 0.015, 0.985, px.x / 0.9), 1.0 - seg(fract(aq.y), 0.03, 0.97, px.y / 0.35));
+        foundation *= 1.0 - 0.38 * jt * (1.0 - smoothstep(0.012, 0.035, max(px.x, px.y)));
+      }
+      alb = mix(alb, fcol * foundation, fnd);
       relief = mix(relief, surfaceHeight(foundation, 0.008), fnd);
       reliefMask = mix(reliefMask, 1.0, fnd);
       roughness = mix(roughness, 0.91, fnd);
+      // basement windows: under every window bay on the front of such a row or multi-family house (its garden level:
+      // dark glass behind iron bars), and small ones in about half the bays of other houses' walls (a third on the
+      // front); none under a door or a garage door, nor where less than 0.3 m of the base shows
+      if (house && cls != 4 && cls != 5 && !plain && !split && found > 0.3) {
+        bool dBay = doorU >= 0.0 && abs(u - doorU) < bw * 0.5;
+        float bh = hash2(ivec2(int(bi) * 7 + int(seed) * 3, 131 + int(len * 5.0)));
+        if (bu < 1e2 && !dBay && gdoor <= 0.0 && gframe <= 0.0 && (rowB ? front : bh < (front ? 0.3 : 0.5))) {
+          float hw = rowB ? ww : 0.38, b0 = rowB ? 0.08 : max(found - 0.4, 0.05), b1 = found - 0.07;
+          vec2 bp = vec2(bu, v);
+          float bg = box2(bp, vec2(-hw, b0), vec2(hw, b1), px);
+          float bf = box2(bp, vec2(-hw - 0.05, b0 - 0.04), vec2(hw + 0.05, b1 + 0.03), px) - bg;
+          float bars = rowB ? seg(abs(fract((bu + hw) / 0.12) - 0.5), -1.0, 0.09, px.x / 0.12) * (1.0 - smoothstep(0.012, 0.03, px.x)) : 0.0;
+          alb = mix(alb, rowB ? fcol * 0.8 : trim, clamp(bf, 0.0, 1.0) * fnd);
+          alb = mix(alb, mix(vec3(0.02, 0.022, 0.025), vec3(0.012), bars), bg * fnd);
+          glass = max(glass, bg * (1.0 - bars) * 0.6 * fnd);
+          reliefMask *= clamp(1.0 - bg - bf, 0.0, 1.0);
+        }
+      }
     }
     if (found <= 0.05) fnd = 0.0;
     // far off, where a storey's windows are under a few pixels (a landmark drawn in the bridge decks' tiles, which reach
@@ -21727,7 +21756,18 @@ void main() {
       else if (ww < 0.75) bars = max(1.0 - seg(abs(g.y - 0.5), 0.02, 1.0, px.y), (cls == 1 || sr1(seed) < 0.55) ? (1.0 - seg(abs(g.x), 0.035, 1.0, px.x / ww)) : 0.0);
       else bars = 1.0 - seg(abs(fract(gp.x / 0.95) - 0.5), 0.03, 1.0, px.x / 0.95);
       float blind = (store || clad == 3 || clad == 7) ? 0.0 : step(g.y, 1.0) * step(1.0 - 0.75 * wh2 * wh2, g.y);
-      vec3 room = mix(vec3(0.022, 0.026, 0.030), vec3(0.42, 0.40, 0.35), blind * 0.8);
+      // what shows of the room by day: the blind, white, cream or grey by the window, and in the windows whose light is
+      // dimmer at the sides after dark (below), curtains there, in one of six fabrics, with their folds up close
+      vec3 blindC = wh < 0.3 ? vec3(0.55, 0.54, 0.50) : (wh < 0.75 ? vec3(0.42, 0.40, 0.35) : vec3(0.33, 0.33, 0.32));
+      vec3 room = mix(vec3(0.022, 0.026, 0.030), blindC, blind * 0.8);
+      if (!store && clad != 3 && clad != 7 && wh2 > 0.35) {
+        float cf = fract(wh * 13.7 + wh2 * 5.3);
+        vec3 cc = cf < 0.3 ? vec3(0.50, 0.49, 0.45) : (cf < 0.5 ? vec3(0.36, 0.30, 0.22) : (cf < 0.65 ? vec3(0.22, 0.06, 0.05) : (cf < 0.8 ? vec3(0.06, 0.08, 0.16) : (cf < 0.9 ? vec3(0.10, 0.16, 0.09) : vec3(0.45, 0.42, 0.36)))));
+        float cw = 0.25 + 0.2 * fract(cf * 7.0);
+        float curt = smoothstep(1.0 - cw - 0.04, 1.0 - cw + 0.04, abs(g.x)) * step(g.y, 1.0);
+        cc *= mix(0.84 + 0.16 * smoothstep(-1.0, 1.0, sin(g.x * 52.0)), 0.92, smoothstep(0.008, 0.025, px.x));
+        room = mix(room, cc, curt * (1.0 - blind * 0.5));
+      }
       // through a station's clear glass the daylit hall and the far side show, tinted by the glass, not a dark room
       if (clad == 7) room = mix(vec3(0.19, 0.23, 0.22), vColA, 0.3);
       room *= 0.75 + 0.25 * seg(g.y, 0.0, 0.93, 0.03);                            // the head of the opening shades the top of the pane
@@ -21832,6 +21872,14 @@ void main() {
     vec3 tex = surf(3, uv);
     alb = vColA * tex;
     relief = surfaceHeight(tex, 0.004); reliefMask = 1.0; finishMask = 1.0; roughness = 0.86;
+    if (vW.x < -2.5) {
+      // the stoop of a brick row or multi-family house in a city's core (houses.js site): brownstone or granite, as
+      // the base of its walls (the same hash of its seed)
+      bool brown = hash2(ivec2(int(seed) + 77, 11)) < 0.5;
+      vec3 st = brown ? surf(3, uv) : surf(4, uv);
+      alb = (brown ? vec3(0.27, 0.17, 0.13) : vec3(0.40, 0.395, 0.385)) * st;
+      relief = surfaceHeight(st, 0.006); roughness = 0.9;
+    }
   } else if (mat == 6) {
     alb = vColA * (0.85 + 0.15 * step(0.08, fract(uv.x / 0.14)));
   } else if (mat == 7) {
@@ -22038,6 +22086,16 @@ void main() {
     alb *= 0.9 + 0.1 * smoothstep(0.3, 0.7, abs(fract(uv.x / 0.12) - 0.5) * 2.0) * (1.0 - abs(dot(N, up)));
     alb = mix(alb, SNOW, uWinter * step(0.9, dot(N, up)));
     relief = 0.0; reliefMask = 0.0; finishMask = 1.0; roughness = 0.6;
+  } else if (mat == 38) {
+    // a shop's canvas awning (houses.js awnings): plain dark green, maroon, navy, black, red, hunter green or tan, or
+    // green or red striped with cream; its texture runs along the wall (uv.x) and down the slope
+    int wk = int(vW.x + 0.5);
+    vec3 ac = wk == 0 ? vec3(0.025, 0.09, 0.045) : (wk == 1 ? vec3(0.16, 0.025, 0.03) : (wk == 2 ? vec3(0.018, 0.03, 0.09) : (wk == 3 ? vec3(0.018, 0.018, 0.02) :
+              (wk == 4 ? vec3(0.30, 0.035, 0.025) : (wk == 5 ? vec3(0.04, 0.07, 0.05) : (wk == 8 ? vec3(0.30, 0.24, 0.15) : (wk == 6 ? vec3(0.025, 0.09, 0.045) : vec3(0.25, 0.03, 0.025))))))));
+    if (wk == 6 || wk == 7) ac = mix(ac, vec3(0.55, 0.52, 0.44), mix(step(0.5, fract(uv.x / 0.32)), 0.5, smoothstep(0.04, 0.12, px.x)));
+    alb = ac * (0.9 + 0.1 * vnoise(uv * vec2(3.0, 9.0)));
+    alb = mix(alb, SNOW, uWinter * step(0.6, dot(N, up)));
+    relief = 0.0; reliefMask = 0.0; finishMask = 0.4; roughness = 0.85;
   } else if (mat >= 20) {
     alb = coastSurface(mat, uv, RC - r, vW, seed, vRel, N, roughness);
   } else if (mat >= 11) {
@@ -27450,7 +27508,9 @@ void main() {
     // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
     AC: 35,
     DISH: 36,
-    CART: 37
+    CART: 37,
+    // a shop's awning (awnings; HOUSE_FS)
+    AWNING: 38
   };
   var BREC = 12;
   function cellBuildings(reg, cx2, cy2) {
