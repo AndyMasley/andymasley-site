@@ -1,6 +1,36 @@
 {
-  "timestamp": 1794965233536,
+  "timestamp": 1796490484819,
   "posts": [
+    {
+      "title": "The unlearned lessons of evolution",
+      "slug": "the-unlearned-lessons-of-evolution",
+      "date": "2026-12-04T13:04:45.750Z",
+      "description": "It’s uncool to be a creationist, but the deeper implications of evolution remain wildly unpopular",
+      "url": "https://blog.andymasley.com/p/the-unlearned-lessons-of-evolution",
+      "category": "Artificial Intelligence",
+      "source": "substack",
+      "cover_image": "https://substack-post-media.s3.amazonaws.com/public/images/651f9441-100c-4275-92b9-50113f23363c_1456x816.png"
+    },
+    {
+      "title": "AI safety “isn’t scientific” but that doesn’t matter much",
+      "slug": "ai-safety-isnt-scientific-but-that",
+      "date": "2026-11-28T21:24:34.208Z",
+      "description": "There’s a common shell game with this term",
+      "url": "https://blog.andymasley.com/p/ai-safety-isnt-scientific-but-that",
+      "category": "Artificial Intelligence",
+      "source": "substack",
+      "cover_image": "https://substack-post-media.s3.amazonaws.com/public/images/9f779001-d6ed-429c-b7f0-bec1d597361c_2944x1648.png"
+    },
+    {
+      "title": "You should maybe try writing a thorough deep dive overview of the current AI safety situation aimed at a smart general audience",
+      "slug": "you-should-maybe-try-typing-up-a",
+      "date": "2026-11-25T05:04:18.655Z",
+      "description": "You could write the canonical text on the subject",
+      "url": "https://blog.andymasley.com/p/you-should-maybe-try-typing-up-a",
+      "category": "Artificial Intelligence",
+      "source": "substack",
+      "cover_image": "https://substackcdn.com/image/fetch/$s_!ydPl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4019556e-97a3-4d93-8b15-7f454a313ccf_597x335.png"
+    },
     {
       "title": "Some favorite lesser-known books",
       "slug": "some-favorite-lesser-known-books",
