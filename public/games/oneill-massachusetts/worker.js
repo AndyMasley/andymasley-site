@@ -1651,10 +1651,11 @@
     const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
     const cell = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
     const end = gstart[cell + 1], ids = scratch.ids, ds = scratch.ds, zs = scratch.zs;
-    let count = 0;
+    const caps = scratch.caps;
+    let count = 0, lo = Infinity, hi = -Infinity;
     for (let k = gstart[cell]; k < end; k++) {
       const j = gitems[k], i = segR[j];
-      if (rCls[i] > 3 || rEnd[i] || rTun[i]) continue;
+      if (rCls[i] > 9 || rEnd[i] || rTun[i]) continue;
       const hw = rHw[i], dx = px[j + 1] - px[j], dy = py[j + 1] - py[j];
       const x = lx - px[j], y = ly - py[j];
       if (x < Math.min(0, dx) - hw || x > Math.max(0, dx) + hw || y < Math.min(0, dy) - hw || y > Math.max(0, dy) + hw) continue;
@@ -1662,11 +1663,10 @@
       if (dd < 1e-4) continue;
       const u = (x * dx + y * dy) / dd, t = clamp2(u, 0, 1);
       const ex = x - t * dx, ey = y - t * dy;
-      let d2 = ex * ex + ey * ey;
+      const d2 = ex * ex + ey * ey;
       if (d2 >= hw * hw) continue;
-      if (t !== u) d2 += Math.min(hw * hw, 8 * (u - t) * (u - t) * dd);
-      const f = Math.max(0, 1 - Math.sqrt(d2) / hw);
-      if (f <= 0) continue;
+      const cap2 = t !== u && (t === 0 && j === reg.rStart[i] || t === 1 && j + 2 === reg.rStart[i] + reg.rCount[i]);
+      const f = 1 - Math.sqrt(d2) / hw;
       let b = 0;
       while (b < count && ids[b] !== i) b++;
       if (b === count) {
@@ -1675,15 +1675,24 @@
       } else if (f <= ds[b]) continue;
       ds[b] = f;
       zs[b] = pz[j] + (pz[j + 1] - pz[j]) * t;
+      caps[b] = cap2 ? Math.abs(u - t) * Math.sqrt(dd) : 0;
     }
-    if (count < 2) return count ? zs[0] : main.z;
-    let weight = 0, height = 0, nearest = 0;
-    for (let j = 0; j < count; j++) if (ds[j] > ds[nearest]) nearest = j;
+    if (count < 2) return main.z;
+    let dominant = 0, through = 0;
     for (let j = 0; j < count; j++) {
-      const z = zs[j], f = ds[j], f2 = f * f;
-      const split = smoothstep(0.6, 2.4, Math.abs(z - zs[nearest]));
-      const w = f2 * (0.3 + 0.7 * f) * (1 - split * smoothstep(0.015, 0.26, ds[nearest] - f));
-      height += w * z;
+      if (ids[j] === main.road) dominant = j;
+      if (ds[j] - caps[j] * 2 > ds[through] - caps[through] * 2) through = j;
+      lo = Math.min(lo, zs[j]);
+      hi = Math.max(hi, zs[j]);
+    }
+    if (hi - lo < 0.08) return main.z;
+    if (hi - lo > 1.3) return caps[dominant] > 0.05 || ds[dominant] < 0.31 ? zs[through] : main.z;
+    let weight = 0, height = 0;
+    for (let j = 0; j < count; j++) {
+      const f = ds[j], cl = rCls[ids[j]];
+      const bias = cl === 0 || cl === 2 ? 6 : 1;
+      const w = bias * f * f;
+      height += w * zs[j];
       weight += w;
     }
     return weight > 1e-8 ? height / weight : main.z;
@@ -1691,7 +1700,7 @@
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
-      this._bed = { ids: [], ds: [], zs: [] };
+      this._bed = { ids: [], ds: [], zs: [], caps: [] };
       this.meta = meta;
       this.hScale = 1 / meta.height.scale;
       this.hOff = meta.height.offset;
@@ -2195,7 +2204,7 @@
       const cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
       if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return 1e9;
       const c = cy * gw + cx, e = li ? ln : reg.gstart[c + 1], px = reg.px, py = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
-      let best = 1e9, bi = -1, bt = 0, bd = 0, bside = 1, bon = false, bz = -1e9, bpr = 99, umin = 1e9, bcls = 99;
+      let best = 1e9, bi = -1, bt = 0, bd = 0, bside = 1, bon = false, bz = -1e9, bpr = 99, umin = 1e9, bcls = 99, firstRoad = -1, shared = false, highway = false;
       const rCls = reg.rCls;
       for (let q = li ? 0 : reg.gstart[c]; q < e; q++) {
         const pi = items[q], ri2 = segR[pi], en = rEnd[ri2];
@@ -2210,6 +2219,11 @@
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex = ux - dx2 * t, ey = uy - dy2 * t;
         const d = Math.sqrt(ex * ex + ey * ey), edge = d - rHw[ri2] - (tun ? WALL_GAP : 0);
+        if (!deck && edge < 0 && rCls[ri2] <= 9) {
+          if (rCls[ri2] <= 3) highway = true;
+          if (firstRoad < 0) firstRoad = ri2;
+          else if (firstRoad !== ri2) shared = true;
+        }
         if (!deck && edge < umin && rCls[ri2] < 14) umin = edge;
         if (deck) {
           const zz = reg.pz[pi] + (reg.pz[pi + 1] - reg.pz[pi]) * t;
@@ -2230,6 +2244,7 @@
         bd = d;
         bside = ux * dy2 - uy * dx2 >= 0 ? 1 : -1;
       }
+      o.hwOverlap = shared && highway;
       o.u = umin;
       if (bi < 0) return 1e9;
       const dx = px[bi + 1] - px[bi], dy = py[bi + 1] - py[bi], len = Math.hypot(dx, dy), il = len > 0 ? 1 / len : 0, ri = segR[bi];
@@ -2696,7 +2711,7 @@
               if (edge < 0) water = true;
             }
           } else if (wgt > 0) {
-            let zr = cls <= 3 && edge < 0 ? highwayBed(nr.reg, mx - nr.reg.x0, my - nr.reg.y0, nr, this._bed) : nr.z;
+            let zr = nr.hwOverlap && edge < 0 ? highwayBed(nr.reg, mx - nr.reg.x0, my - nr.reg.y0, nr, this._bed) : nr.z;
             if (water) {
               const z0 = Math.max(zr, lev + 0.3);
               const raised = z0 + Math.max(0, lev + 3.5 - z0) * smoothstep(4, 30, -s);
