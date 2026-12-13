@@ -1,11 +1,11 @@
-name: Verify highway grades and street rendering
+name: Check original bridge approaches and night scene
 on:
   push:
     branches: [codex/oneill-street-review]
 permissions:
   contents: read
 jobs:
-  profiles:
+  approaches:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -23,9 +23,10 @@ jobs:
       - name: Prepare the published game data
         run: |
           node scripts/prepare-oneill-assets.mjs
+          for name in game.js worker.js; do curl --fail --silent --show-error --retry 2 https://raw.githubusercontent.com/AndyMasley/andymasley-site/19fa76d9bdcc479855cf58c8f7802b44215ffb82/public/games/oneill-massachusetts/$name -o public/games/oneill-massachusetts/$name; done
       - name: Measure roads and joints
         run: node --max-old-space-size=5200 .github/profiles.mjs
-  render:
+  original:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -44,7 +45,8 @@ jobs:
         run: |
           npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
           node scripts/prepare-oneill-assets.mjs
+          for name in game.js worker.js; do curl --fail --silent --show-error --retry 2 https://raw.githubusercontent.com/AndyMasley/andymasley-site/19fa76d9bdcc479855cf58c8f7802b44215ffb82/public/games/oneill-massachusetts/$name -o public/games/oneill-massachusetts/$name; done
       - name: Exercise the public bundles
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+          node .github/original.mjs
