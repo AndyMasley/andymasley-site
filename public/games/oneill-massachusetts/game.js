@@ -34798,7 +34798,16 @@ void main() {
     const y = new Uint8Array(65536);
     for (let i = 0, j = 0; i < y.length; i++, j += 4)
       y[i] = p[j] * 54 + p[j + 1] * 183 + p[j + 2] * 19 >> 8;
-    const dirs = [[3, 768], [258, 511], [514, 510], [513, 254]];
+    const dirs = [
+      [3, 768],
+      [259, 767],
+      [514, 510],
+      [769, 253],
+      [768, 3],
+      [767, 259],
+      [510, 514],
+      [253, 769]
+    ];
     for (let i = 0, j = 0; i < y.length; i++, j += 4) {
       const v = y[i], x = i & 255;
       let paint = 0;
@@ -34817,6 +34826,22 @@ void main() {
       p[j + 3] = 255;
     }
     return p;
+  }
+  function tileLevels(p) {
+    const levels = [new Uint8Array(p.buffer, p.byteOffset, p.byteLength)];
+    for (let size = 256; size > 16; size /= 2) {
+      const last = levels[levels.length - 1], out = new Uint8Array(size * size);
+      for (let j = 0, k = 0; j < size; j += 2) for (let i = 0; i < size; i += 2) {
+        const a = 4 * (j * size + i), b = a + size * 4;
+        for (let c = 0; c < 3; c++) {
+          const x = last[a + c], y = last[a + c + 4], u = last[b + c], v = last[b + c + 4];
+          out[k++] = Math.round(0.5 * Math.sqrt(x * x + y * y + u * u + v * v));
+        }
+        out[k++] = 255;
+      }
+      levels.push(out);
+    }
+    return levels;
   }
   var Ortho = class {
     constructor(g) {
@@ -34882,10 +34907,20 @@ void main() {
         this.ctx.drawImage(bmp, 0, 0);
         const data = this.ctx.getImageData(0, 0, 256, 256);
         groundSignal(data.data);
-        this.ctx.putImageData(data, 0, 0);
-        const src = new Ae(this.canvas);
-        src.flipY = false;
-        this.g.renderer.copyTextureToTexture(src, this.U.uMatTex.value, null, new C(s30.k % 4 * 256, (s30.k >> 2) * 256, 8));
+        const t = this.U.uMatTex.value, r = this.g.renderer;
+        const levels = tileLevels(data.data), auto = t.mipmapsAutoUpdate;
+        r.initTexture(t);
+        try {
+          t.mipmapsAutoUpdate = false;
+          levels.forEach((pixels, mip) => {
+            const size = 256 >> mip;
+            const src = new an(pixels, size, size);
+            const offset = new C(s30.k % 4 * size, (s30.k >> 2) * size, 8);
+            r.copyTextureToTexture(src, t, null, offset, 0, mip);
+          });
+        } finally {
+          t.mipmapsAutoUpdate = auto;
+        }
         s30.ready = true;
         this.fail = 0;
       } catch {
@@ -36950,6 +36985,9 @@ void main() {
       this.regionFails = /* @__PURE__ */ new Map();
       if (params.get("decks") === "0" && meta.tiles) delete meta.tiles.decks;
       setDecks(meta.tiles && meta.tiles.decks);
+      const home = meta.starts[0];
+      if (home?.n === "Webster, Main Street" && Math.abs(home.x - 148006.2) < 0.1)
+        Object.assign(home, { x: 148480, y: 92275.5, hdg: 57.65625 });
       this.meta = meta;
       const F = meta.files;
       const hk = F[this.quality.height] ? this.quality.height : "heightLo";
@@ -37777,7 +37815,7 @@ void main() {
         pc2.yaw = rc2.yaw;
         pc2.pitch = rc2.pitch;
       }
-      if (!this.story.active) this.ui.toast(this.exactStart ? "The spot from the report." : rs2 ? "Back where you left off. 1 goes home to Webster." : "Drive anywhere. Drag to look up at the rest of the state.");
+      if (!this.story.active) this.ui.toast(this.exactStart ? "The spot from the report." : rs2 ? "Back where you left off. 1 goes home to Webster." : this.touch ? "Drag to look up at the rest of the state." : "C for the driver\u2019s seat. Drag to look up at the rest of the state.");
     }
     // Where this browser last left the game.  Storage can be missing, empty or refused: then there is nothing to resume.
     loadSaved() {
