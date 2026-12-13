@@ -16341,9 +16341,51 @@ void main() {
     }
     return { n, m, d, inv: 1 / steps, off };
   }
+  function highwayBed(reg, lx2, ly2, main, scratch) {
+    const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
+    const cell = Math.floor((ly2 + RM) / RCELL) * gw + Math.floor((lx2 + RM) / RCELL);
+    const end = gstart[cell + 1], ids = scratch.ids, ds2 = scratch.ds, zs = scratch.zs;
+    let count = 0;
+    for (let k = gstart[cell]; k < end; k++) {
+      const j = gitems[k], i = segR[j];
+      if (rCls[i] > 3 || rEnd[i] || rTun[i]) continue;
+      const hw = rHw[i], dx2 = px2[j + 1] - px2[j], dy2 = py2[j + 1] - py2[j];
+      const x = lx2 - px2[j], y = ly2 - py2[j];
+      if (x < Math.min(0, dx2) - hw || x > Math.max(0, dx2) + hw || y < Math.min(0, dy2) - hw || y > Math.max(0, dy2) + hw) continue;
+      const dd = dx2 * dx2 + dy2 * dy2;
+      if (dd < 1e-4) continue;
+      const u = (x * dx2 + y * dy2) / dd, t = clamp2(u, 0, 1);
+      const ex2 = x - t * dx2, ey2 = y - t * dy2;
+      let d2 = ex2 * ex2 + ey2 * ey2;
+      if (d2 >= hw * hw) continue;
+      if (t !== u) d2 += Math.min(hw * hw, 8 * (u - t) * (u - t) * dd);
+      const f = Math.max(0, 1 - Math.sqrt(d2) / hw);
+      if (f <= 0) continue;
+      let b = 0;
+      while (b < count && ids[b] !== i) b++;
+      if (b === count) {
+        ids[b] = i;
+        count++;
+      } else if (f <= ds2[b]) continue;
+      ds2[b] = f;
+      zs[b] = pz[j] + (pz[j + 1] - pz[j]) * t;
+    }
+    if (count < 2) return count ? zs[0] : main.z;
+    let weight = 0, height = 0, nearest = 0;
+    for (let j = 0; j < count; j++) if (ds2[j] > ds2[nearest]) nearest = j;
+    for (let j = 0; j < count; j++) {
+      const z = zs[j], f = ds2[j], f2 = f * f;
+      const split = smoothstep(0.6, 2.4, Math.abs(z - zs[nearest]));
+      const w = f2 * (0.3 + 0.7 * f) * (1 - split * smoothstep(0.015, 0.26, ds2[nearest] - f));
+      height += w * z;
+      weight += w;
+    }
+    return weight > 1e-8 ? height / weight : main.z;
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
+      this._bed = { ids: [], ds: [], zs: [] };
       this.meta = meta;
       this.hScale = 1 / meta.height.scale;
       this.hOff = meta.height.offset;
@@ -17348,10 +17390,11 @@ void main() {
               if (edge < 0) water = true;
             }
           } else if (wgt > 0) {
-            let zr2 = nr2.z;
+            let zr2 = cls <= 3 && edge < 0 ? highwayBed(nr2.reg, mx2 - nr2.reg.x0, my2 - nr2.reg.y0, nr2, this._bed) : nr2.z;
             if (water) {
-              const z02 = Math.max(nr2.z, lev + 0.3);
-              zr2 = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s30);
+              const z02 = Math.max(zr2, lev + 0.3);
+              const raised = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s30);
+              zr2 += (raised - zr2) * (cls <= 3 ? smoothstep(2, 22, -s30) : 1);
             }
             h = h + (zr2 - h) * wgt;
             if (wgt > 0.5) water = false;
@@ -17458,7 +17501,8 @@ void main() {
       }
       if (this.nearestTunnel(mx2, my2, href + 1.7) < 0) {
         const nt = this._nt;
-        if (nt.z > href - 1.2) {
+        const beside = from === "ground" && g.edge < 0 && g.reg && g.reg.rCls[g.road] <= 3 && Math.abs(h - href) < 0.35 && Math.abs(nt.z - h) > 0.24;
+        if (!beside && nt.z > href - 1.2) {
           g.onTunnel = true;
           g.water = false;
           g.road = nt.road;
@@ -29991,8 +30035,9 @@ void main() {
     const r = await fetch(url);
     if (!r.ok) throw Error("Street index " + r.status);
     const buf = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    if (!getNames()) throw Error("Waiting for street names");
-    return readAtlas(buf, towns, getNames());
+    const names = await getNames();
+    if (!names) throw Error("Waiting for street names");
+    return readAtlas(buf, towns, names);
   }
 
   // src/ui.js
@@ -30906,10 +30951,12 @@ void main() {
       search.value = "";
       if (!locked && !this.atlas && !this.loadingAtlas) {
         this.loadingAtlas = true;
-        fetchAtlas(vurl("data/atlas.bin"), g.meta.towns, () => g.names).then((a) => {
+        fetchAtlas(vurl("data/atlas.bin"), g.meta.towns, async () => {
+          await g.namesReady;
+          return g.names;
+        }).then((a) => {
           this.atlas = a;
-        }).catch(() => {
-        }).finally(() => {
+        }).catch((e) => console.warn("Street search unavailable", e.message)).finally(() => {
           this.loadingAtlas = false;
           if (this.modal === "map") this.listPlaces();
         });
@@ -36653,7 +36700,7 @@ void main() {
       }).catch(() => {
       });
       this.names = null;
-      if (F.names) fetchRetry(vurl("data/" + F.names.file)).then((r) => r.json()).then((j) => {
+      if (F.names) this.namesReady = fetchRetry(vurl("data/" + F.names.file)).then((r) => r.json()).then((j) => {
         this.names = j;
       }).catch(() => {
       });

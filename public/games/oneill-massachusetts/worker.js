@@ -1647,9 +1647,51 @@
     }
     return { n, m, d, inv: 1 / steps, off: off2 };
   }
+  function highwayBed(reg, lx, ly, main, scratch) {
+    const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
+    const cell = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
+    const end = gstart[cell + 1], ids = scratch.ids, ds = scratch.ds, zs = scratch.zs;
+    let count = 0;
+    for (let k = gstart[cell]; k < end; k++) {
+      const j = gitems[k], i = segR[j];
+      if (rCls[i] > 3 || rEnd[i] || rTun[i]) continue;
+      const hw = rHw[i], dx = px[j + 1] - px[j], dy = py[j + 1] - py[j];
+      const x = lx - px[j], y = ly - py[j];
+      if (x < Math.min(0, dx) - hw || x > Math.max(0, dx) + hw || y < Math.min(0, dy) - hw || y > Math.max(0, dy) + hw) continue;
+      const dd = dx * dx + dy * dy;
+      if (dd < 1e-4) continue;
+      const u = (x * dx + y * dy) / dd, t = clamp2(u, 0, 1);
+      const ex = x - t * dx, ey = y - t * dy;
+      let d2 = ex * ex + ey * ey;
+      if (d2 >= hw * hw) continue;
+      if (t !== u) d2 += Math.min(hw * hw, 8 * (u - t) * (u - t) * dd);
+      const f = Math.max(0, 1 - Math.sqrt(d2) / hw);
+      if (f <= 0) continue;
+      let b = 0;
+      while (b < count && ids[b] !== i) b++;
+      if (b === count) {
+        ids[b] = i;
+        count++;
+      } else if (f <= ds[b]) continue;
+      ds[b] = f;
+      zs[b] = pz[j] + (pz[j + 1] - pz[j]) * t;
+    }
+    if (count < 2) return count ? zs[0] : main.z;
+    let weight = 0, height = 0, nearest = 0;
+    for (let j = 0; j < count; j++) if (ds[j] > ds[nearest]) nearest = j;
+    for (let j = 0; j < count; j++) {
+      const z = zs[j], f = ds[j], f2 = f * f;
+      const split = smoothstep(0.6, 2.4, Math.abs(z - zs[nearest]));
+      const w = f2 * (0.3 + 0.7 * f) * (1 - split * smoothstep(0.015, 0.26, ds[nearest] - f));
+      height += w * z;
+      weight += w;
+    }
+    return weight > 1e-8 ? height / weight : main.z;
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
+      this._bed = { ids: [], ds: [], zs: [] };
       this.meta = meta;
       this.hScale = 1 / meta.height.scale;
       this.hOff = meta.height.offset;
@@ -2654,10 +2696,11 @@
               if (edge < 0) water = true;
             }
           } else if (wgt > 0) {
-            let zr = nr.z;
+            let zr = cls <= 3 && edge < 0 ? highwayBed(nr.reg, mx - nr.reg.x0, my - nr.reg.y0, nr, this._bed) : nr.z;
             if (water) {
-              const z0 = Math.max(nr.z, lev + 0.3);
-              zr = z0 + Math.max(0, lev + 3.5 - z0) * smoothstep(4, 30, -s);
+              const z0 = Math.max(zr, lev + 0.3);
+              const raised = z0 + Math.max(0, lev + 3.5 - z0) * smoothstep(4, 30, -s);
+              zr += (raised - zr) * (cls <= 3 ? smoothstep(2, 22, -s) : 1);
             }
             h = h + (zr - h) * wgt;
             if (wgt > 0.5) water = false;
@@ -2764,7 +2807,8 @@
       }
       if (this.nearestTunnel(mx, my, href + 1.7) < 0) {
         const nt = this._nt;
-        if (nt.z > href - 1.2) {
+        const beside = from === "ground" && g.edge < 0 && g.reg && g.reg.rCls[g.road] <= 3 && Math.abs(h - href) < 0.35 && Math.abs(nt.z - h) > 0.24;
+        if (!beside && nt.z > href - 1.2) {
           g.onTunnel = true;
           g.water = false;
           g.road = nt.road;
@@ -3788,7 +3832,7 @@
     }
     return plan;
   }
-  function porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, roofY, yb, stepAl, decks, fh, yd) {
+  function porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, roofY, yb, stepAl, decks, fh, yd, env) {
     const pw = a1 - a0, rl = yd && yd.railing !== 255 ? yd.railing : -1, metalPosts = !!yd && yd.posts === 4;
     const wbox = wallBox(M2, p0u, p0v, tu, tv, nu, nv);
     const steps = stepAl === stepAl;
@@ -3909,11 +3953,25 @@
     M2.face(q(a0 - 0.2, o1, roofY - 0.08), q(a1 + 0.2, o1, roofY - 0.08), q(a1 + 0.2, o1, roofY + 0.12), q(a0 - 0.2, o1, roofY + 0.12), [nu, 0, nv], [tu, 0, tv], [0, 1, 0]);
     M2.face(q(a0 - 0.2, 0, roofY - 0.08), q(a1 + 0.2, 0, roofY - 0.08), q(a1 + 0.2, o1, roofY - 0.08), q(a0 - 0.2, o1, roofY - 0.08), [0, -1, 0], [tu, 0, tv], [nu, 0, nv]);
     if (!steps) return dep;
+    const u = p0u + tu * stepAl, v = p0v + tv * stepAl;
+    const edge = env.roadEdge(u, v, nu, nv, dep + 5);
+    const reach = edge < 0 ? 4.2 : Math.max(0, edge - dep - 0.45);
+    let run = Math.min(1, reach), st2, rise;
+    for (let pass = 0; pass < 3; pass++) {
+      const foot = env.groundAt(u + nu * (dep + run), v + nv * (dep + run));
+      const h = Math.max(0, floorY - foot);
+      st2 = Math.min(15, Math.max(0, Math.round(h / 0.177) - 1));
+      rise = h / (st2 + 1);
+      run = Math.min(reach, st2 * 0.28);
+    }
+    if (!st2 || run < 0.08) return dep;
     setM(MAT.CONCRETE);
-    const st2 = Math.min(10, Math.max(1, Math.ceil((floorY - yb - 0.6) / 0.19)));
     const s0 = clamp2(stepAl - 0.7, a0, a1 - 1.4), s1 = clamp2(stepAl + 0.7, a0 + 1.4, a1);
-    for (let i = 0; i < st2; i++) wbox(s0, s1, dep + i * 0.28, dep + (i + 1) * 0.28, yb, floorY - 0.19 * (i + 1), 55);
-    return dep + st2 * 0.28;
+    for (let i = 0; i < st2; i++) {
+      const y = floorY - rise * (i + 1);
+      wbox(s0, s1, dep + i * run / st2, dep + (i + 1) * run / st2, st2 > 6 && i < st2 - 1 ? y - rise - 0.14 : Math.min(y - rise - 0.15, yb), y, 63);
+    }
+    return dep + run;
   }
   function frontOf(reg, id, B, k) {
     const fs = featsOf(reg, id);
@@ -4128,7 +4186,7 @@
       const a0 = full ? 0 : clamp2(du - pw / 2, 0, len - pw), a1 = a0 + pw, dep = cls === CLS.TRIPLE ? 2.1 : 1.9;
       const decks = cls === CLS.TRIPLE ? Math.min(levels, 3) : cls === CLS.MULTI && seed & 4 ? 2 : 1;
       const fh = FLOOR[cls];
-      walkFrom = porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, floorY + decks * fh - 0.25, yb, du, decks, fh, yd);
+      walkFrom = porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, floorY + decks * fh - 0.25, yb, du, decks, fh, yd, env);
       pSpan = [a0, a1];
     } else if (found > 0.2 && len > 2.5) {
       const ground = (al, o) => env ? env.groundAt(p0u + tu * al + nu * o, p0v + tv * al + nv * o) : yb + 0.6;
@@ -5706,7 +5764,7 @@
       for (const pc of porches) {
         const i = pc.edge, j = (i + 1) % nv, du = P2[j * 3] - P2[i * 3], dw = P2[j * 3 + 1] - P2[i * 3 + 1], len = Math.hypot(du, dw);
         const decks = Math.max(1, Math.min(pc.decks, B[k + 9] || 1));
-        const wf = porchAt(M2, setM, P2[i * 3], P2[i * 3 + 1], du / len, dw / len, dw / len, -du / len, pc.a0, pc.a1, pc.dep, floorY, floorY + decks * fh - 0.25, yb, pc.door, decks, fh, i === front ? yd : null);
+        const wf = porchAt(M2, setM, P2[i * 3], P2[i * 3 + 1], du / len, dw / len, dw / len, -du / len, pc.a0, pc.a1, pc.dep, floorY, floorY + decks * fh - 0.25, yb, pc.door, decks, fh, i === front ? yd : null, env);
         if (i === front) frontPorch = { walkFrom: wf, door: pc.door, a0: pc.a0, a1: pc.a1 };
       }
       M2.W[0] = 0;
