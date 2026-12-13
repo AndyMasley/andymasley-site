@@ -487,6 +487,7 @@
       }
       reg.hf = { n: nF, b: fb, p: fp, k: fk, len: fl, dv };
     }
+    clearLawrenceRamp(reg);
     const gw = reg.gw = Math.ceil((RS2 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
     const visit = (fill) => {
@@ -1646,6 +1647,31 @@
       }
     }
     return { n, m, d, inv: 1 / steps, off: off2 };
+  }
+  function clearLawrenceRamp(reg) {
+    const { px, py, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
+    const x = 209646.8 - reg.x0, y = 165371.4 - reg.y0;
+    if (x < -RM || y < -RM || x > RS2 + RM || y > RS2 + RM) return false;
+    let deck = -1, approach = -1;
+    for (let i = 0; i < reg.nRoads; i++) {
+      if (rCls[i] !== 0 || rCount[i] < 2 || rTun[i]) continue;
+      const a2 = rStart[i], b2 = a2 + rCount[i] - 1, q = rEnd[i] ? b2 : a2;
+      if (Math.hypot(px[q] - x, py[q] - y) > 0.25 || Math.abs(pz[q] - 24.4) > 0.3) continue;
+      if (rEnd[i]) deck = b2;
+      else approach = a2;
+    }
+    if (deck < 0 || approach < 0) return false;
+    const a = approach, b = a + 1, dx = px[b] - px[a], dy = py[b] - py[a], d = Math.hypot(dx, dy);
+    const u = px[deck] - px[deck - 1], v = py[deck] - py[deck - 1];
+    if (d < 30 || dy < 28 || Math.abs(dx / d - 0.244) > 0.03 || u * dx + v * dy < 0.998 * Math.hypot(u, v) * d || Math.abs(pz[b] - pz[a]) > 0.8) return false;
+    const t = 26 / d;
+    const X = px[a] + t * dx, Y = py[a] + t * dy, Z = pz[a] + t * (pz[b] - pz[a]);
+    px[deck] = px[a] = X;
+    py[deck] = py[a] = Y;
+    pz[deck] = pz[a] = Z;
+    cum[deck] = cum[deck - 1] + Math.hypot(X - px[deck - 1], Y - py[deck - 1]);
+    cum[a] = cum[b] - Math.hypot(X - px[b], Y - py[b]);
+    return true;
   }
   function highwayBed(reg, lx, ly, main, scratch) {
     const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;

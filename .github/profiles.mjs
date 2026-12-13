@@ -27,19 +27,80 @@ for(const k of fs.readdirSync(root+'data/r2').filter(x=>x.endsWith('.png')).sort
  if(fs.existsSync(root+'data/g3/'+k))r.ground=parseGround((await decode('g3/'+k)).data);
  world.addRegion(x,y,r);
 }
-const r=world.regionAt(209650,165368);const z=x=>Math.round(x*10)/10;
-const x0=209650,y0=165368;
-for(let i=0;i<r.nRoads;i++){
- const o={};if(r.rCls[i]>13||world.wayAt(r,i,x0,y0,o)>36)continue;
- let points=[];
- for(let j=r.rStart[i];j<r.rStart[i]+r.rCount[i];j++){
- const x=r.x0+r.px[j]-x0,y=r.y0+r.py[j]-y0;
- if(Math.hypot(x,y)<68||r.rCount[i]===2)points.push([z(x),z(y),z(r.pz[j])]);}
- console.log('LINK',i,names[r.rName[i]],'class',r.rCls[i],'hw',r.rHw[i],'end',r.rEnd[i],'tun',r.rTun[i],JSON.stringify(points))
+const reg=world.regionAt(209650,165368),pos=reg.rStart[1769];console.log('JOINT',reg.px[pos]+reg.x0,reg.py[pos]+reg.y0,world.driveH(209650,165368,16.9,'ground'));// Probe each paved highway along three tracks at intervals of at most one metre.
+const counts={},first=[],worst={},traces=[];
+const rnd=x=>Math.round(x*100)/100;
+for(const r of world.regions.values())for(let i=0;i<r.nRoads;i++){
+ const type=r.rCls[i];if(type>3)continue;
+ const a=r.rStart[i], end=a+r.rCount[i]-1, kind=r.rEnd[i]?'deck':r.rTun[i]?'tunnel':'ground';
+ const group=type+' '+kind, stat=counts[group]??={n:0,ways:0,steep:0,rawJumps:0,steps:0,large:0,wrong:0,biggest:0};
+ const road=names[r.rName[i]],tag=r.rx+'_'+r.ry+'/'+i;
+ for(const side of [0,.62,-.62]){
+  let prev=null,seen=false;const shift=side*r.rHw[i];
+  for(let j=a;j<end;j++){
+   const dx=r.px[j+1]-r.px[j],dy=r.py[j+1]-r.py[j],d=Math.hypot(dx,dy);
+   if(d<.05)continue;
+   const n=Math.ceil(d),dz=r.pz[j+1]-r.pz[j];
+   for(let u=0;u<n;u++){
+    const t=(u+.5)/n,X=r.px[j]+t*dx+dy/d*shift,Y=r.py[j]+t*dy-dx/d*shift,x=X+r.x0,y=Y+r.y0;
+    if(X<0||Y<0||X>=RS||Y>=RS)continue;
+    if(!seen) {seen=true;stat.ways++}
+    const z=r.pz[j]+t*dz,h=world.driveH(x,y,z,kind,{reg:r,road:i}),g=world.g;
+    const actual=g.onDeck?'deck':g.onTunnel?'tunnel':'ground',b=g.onDeck?g.deckRoad:g.road;
+    stat.n++;if(Math.abs(h-z)>.6)stat.wrong++;
+    if(Math.abs(dz/d)>.12)stat.steep++;
+    if(Math.abs(dz/d)>.25)stat.rawJumps++;
+    if(prev){
+      const dist=Math.hypot(prev.x-x,prev.y-y),step=Math.abs(h-prev.h);
+      if(dist<1.6 && step>Math.max(.2,.25*dist)){
+       stat.steps++;if(step>.5)stat.large++;
+       stat.biggest=Math.max(stat.biggest,rnd(step));
+       const category=group+' '+(Math.abs(z-prev.z)>.2?'raw':actual!==prev.actual?prev.actual+' to '+actual:b!==prev.b?'way change':'same way');
+       const entry={tag,road,side,x:rnd(x),y:rnd(y),z:rnd(z),h:rnd(h),b,actual,step:rnd(step),before:[rnd(prev.h),rnd(prev.z),prev.b,prev.actual],other:b>=0?[r.rCls[b],names[r.rName[b]]]:null};
+       const flag=worst[category]??={count:0,examples:[]};flag.count++;
+       const ex=flag.examples;
+       if(ex.length<7||ex.at(-1).step<step){ex.push(entry);ex.sort((a,b)=>b.step-a.step);ex.length=Math.min(ex.length,7);}
+       if(first.length<15 && type===0 && side===0)first.push(entry);
+      }
+    }
+    prev={x,y,h,z,b,actual};
+   }
+  }
+ }
 }
-let o={};world.wayAt(r,1779,x0,y0,o);console.log('LOCATION',o.d,o.side,o.tx,o.ty,o.hw);
-for(let i=-20;i<=22;i+=2){
- let arr=[];
- for(let j=-10;j<=10;j++){let x=x0+i*o.tx+j*o.ty,y=y0+i*o.ty-j*o.tx,h=world.groundH(x,y);arr.push(z(h)+'/'+world.g.road+(world.g.deckRoad>=0?'d':'_'))}
- console.log('GRID',i,arr.join(' '))
+console.log('TOTALS',JSON.stringify(counts));
+console.log('EXAMPLES',JSON.stringify(first));
+for(const [k,v] of Object.entries(worst)) console.log('ISSUE',k,JSON.stringify(v));
+// Roll across the ends of decks and tunnels in both directions, carrying
+// forward the layer actually chosen with no knowledge of the next one.
+const rims={};
+for (const r of world.regions.values()) for (let i=0;i<r.nRoads;++i) {
+ if (r.rCls[i]>3 || !(r.rEnd[i] || r.rTun[i])) continue;
+ const a=r.rStart[i], b=a+r.rCount[i]-1;
+ const kind=r.rTun[i]?'tunnel':'deck';
+ for (const [q,j] of [[a,a+1],[b,b-1]]) {
+  if(q===j || r.px[q]<10 || r.py[q]<10 || r.px[q]>=RS-10 || r.py[q]>=RS-10)continue;
+  const x=r.x0+r.px[q],y=r.y0+r.py[q],dx=r.px[j]-r.px[q],dy=r.py[j]-r.py[q],d=Math.hypot(dx,dy);
+  if (d<.4)continue;
+  for(const side of [0,.58,-.58]){
+   const stat=rims[kind+(side?' outside':' centre')]??={runs:0,jumps:0,large:0,worst:[]};
+   let bad=0,h=r.pz[q],from=kind,keep={reg:r,road:i};
+   for(let v=2;v>=-3;v-=.25){
+    const mx=x+(dx*v+dy*r.rHw[i]*side)/d,my=y+(dy*v-dx*r.rHw[i]*side)/d;
+    const z=world.driveH(mx,my,h,from,keep),g=world.g;
+    if(v<2)bad=Math.max(bad,Math.abs(z-h));
+    h=z;from=g.onDeck?'deck':g.onTunnel?'tunnel':'ground';
+    keep.reg=g.onDeck?g.deckReg:g.reg;
+    keep.road=g.onDeck?g.deckRoad:g.road;
+   }
+   stat.runs++;
+   if(bad>.3) stat.jumps++;
+   if(bad>.8){
+    stat.large++;
+    stat.worst.push([rnd(bad),r.rx,r.ry,i,rnd(x),rnd(y),side,names[r.rName[i]]]);
+    stat.worst.sort((a,b)=>b[0]-a[0]);stat.worst.length=Math.min(5,stat.worst.length);
+   }
+  }
+ }
 }
+console.log('RIMS',JSON.stringify(rims));

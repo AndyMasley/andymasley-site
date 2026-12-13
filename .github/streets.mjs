@@ -12,7 +12,7 @@ async function boot(extra=''){
  await p.goto('http://127.0.0.1:8765/index.html?res=0.4'+extra,{timeout:60000});
  await p.waitForFunction(()=>window.__oneill?.loadStart,{timeout:180000,polling:500});
  console.log('booted',extra);
- await pause(9500);
+ await pause(40000);
  console.log('after 40s', await p.evaluate(()=>[window.__oneill.terrain.frame, document.querySelector('#fatal').textContent]));
  return p;
 }
@@ -28,15 +28,18 @@ async function view(p,name,o,ms=140000){
   const done=await p.evaluate(()=>{const t=window.__oneill.terrain;return t.settled()&&!t.scatterQueue.length&&t.inflight.every(x=>!x)});
   n=done?n+1:0;
  }
- await pause(22000);
+ await pause(12000);
  console.log('scene',name,Date.now()-t,'ms',n,await p.evaluate(()=>[window.__oneill.terrain.drawn.length,window.__oneill.terrain.scatter.size,document.getElementById('fatal').textContent]));
  await pic(p,name);
 }
 try{
-
+ const a=await boot(); await a.close();
  const p=await boot('&q=med&leaves=1&shadow=2048&at=209650,165368,36&h=16.9');
  await p.setViewport({width:1060,height:600});
  await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.65;g.resize()});
- await view(p,'ramp',{mx:209650,my:165368,hdg:36,h:16.9,drive:true,snap:true,hours:13.7,run:false},140000);
- await pause(24000);await pic(p,'loaded');assert.deepEqual(errors,[]);
+ await view(p,'ramp',{mx:209650,my:165368,hdg:36,h:16.9,drive:true,snap:true,hours:13.7,run:false},136000);
+ console.log('joint',await p.evaluate(()=>{let w=window.__oneill.world,r=w.regionAt(209650,165368),a=r.rStart[1769];return [r.px[a]+r.x0,r.py[a]+r.y0,w.driveH(209650,165368,16.9,'ground')]}));
+ await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false},112000);
+ console.log('post',await p.evaluate(()=>!!window.__oneill.dayPass));
+ assert.deepEqual(errors,[]);
 }finally{await browser.close()}

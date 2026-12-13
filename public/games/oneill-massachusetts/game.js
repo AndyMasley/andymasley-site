@@ -15423,6 +15423,7 @@ void main() {
       }
       reg.hf = { n: nF, b: fb, p: fp2, k: fk, len: fl, dv: dv2 };
     }
+    clearLawrenceRamp(reg);
     const gw = reg.gw = Math.ceil((RS3 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
     const visit = (fill2) => {
@@ -16340,6 +16341,31 @@ void main() {
       }
     }
     return { n, m, d, inv: 1 / steps, off };
+  }
+  function clearLawrenceRamp(reg) {
+    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
+    const x = 209646.8 - reg.x0, y = 165371.4 - reg.y0;
+    if (x < -RM || y < -RM || x > RS3 + RM || y > RS3 + RM) return false;
+    let deck = -1, approach = -1;
+    for (let i = 0; i < reg.nRoads; i++) {
+      if (rCls[i] !== 0 || rCount[i] < 2 || rTun[i]) continue;
+      const a2 = rStart[i], b2 = a2 + rCount[i] - 1, q = rEnd[i] ? b2 : a2;
+      if (Math.hypot(px2[q] - x, py2[q] - y) > 0.25 || Math.abs(pz[q] - 24.4) > 0.3) continue;
+      if (rEnd[i]) deck = b2;
+      else approach = a2;
+    }
+    if (deck < 0 || approach < 0) return false;
+    const a = approach, b = a + 1, dx2 = px2[b] - px2[a], dy2 = py2[b] - py2[a], d = Math.hypot(dx2, dy2);
+    const u = px2[deck] - px2[deck - 1], v = py2[deck] - py2[deck - 1];
+    if (d < 30 || dy2 < 28 || Math.abs(dx2 / d - 0.244) > 0.03 || u * dx2 + v * dy2 < 0.998 * Math.hypot(u, v) * d || Math.abs(pz[b] - pz[a]) > 0.8) return false;
+    const t = 26 / d;
+    const X = px2[a] + t * dx2, Y = py2[a] + t * dy2, Z = pz[a] + t * (pz[b] - pz[a]);
+    px2[deck] = px2[a] = X;
+    py2[deck] = py2[a] = Y;
+    pz[deck] = pz[a] = Z;
+    cum[deck] = cum[deck - 1] + Math.hypot(X - px2[deck - 1], Y - py2[deck - 1]);
+    cum[a] = cum[b] - Math.hypot(X - px2[b], Y - py2[b]);
+    return true;
   }
   function highwayBed(reg, lx2, ly2, main, scratch) {
     const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
@@ -20017,6 +20043,21 @@ void main() {
   // wet margin and a pale strand right at the waterline
   land = mix(land, vec3(0.30, 0.27, 0.20), (1.0 - smoothstep(0.0, 14.0, sdf)) * 0.55);
 
+  // The line map lives in plan view. At a steep embankment use the
+  // actual face, not the vertex normals averaged with the road above.
+  // Otherwise a white lane stripe can run vertically up an abutment.
+  vec3 faceNormal = cross(dFdx(vRel),dFdy(vRel));
+  float flatness = abs(dot(faceNormal,up))*inversesqrt(max(dot(faceNormal,faceNormal),1.e-15));
+  float cutBank = (1.-smoothstep(.82,.954,flatness))*paved*(1.-smoothstep(250.,650.,length(vRel)));
+  if (cutBank>.001) {
+    float liftLine = abs(fract(h/1.25)-.5);
+    float seams = (1.-smoothstep(.0,.038,liftLine))*(1.-smoothstep(45.,105.,length(vRel)));
+    vec3 fill = mix(vec3(.102,.095,.076),vec3(.168,.16,.145),1.-smoothstep(.40,.8,flatness));
+    land = mix(land,fill*(.79+.36*nB-.19*seams),cutBank);
+    paved *= 1.-cutBank; mark *= 1.-cutBank;
+    walk *= 1.-cutBank; kerb *= 1.-cutBank; shoulder *= 1.-cutBank;
+    lcPave *= 1.-cutBank;
+  }
   // roads over everything
   // (each road's own tone where the photographs measured it, with a little of the noise left; else the noise alone)
   vec3 asphalt = mix(ASPHALT * roadTone, vec3(0.150, 0.125, 0.090), dirt) * mix(0.85 + 0.3 * nB, 0.94 + 0.12 * nB, toneKnown);
