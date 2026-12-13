@@ -1,4 +1,4 @@
-name: Compare road grades and baseline lighting
+name: Measure elevated road approaches and compare night lighting
 on:
   push:
     branches: [codex/oneill-street-review]
@@ -49,4 +49,5 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
           mkdir public/games/oneill-massachusetts/old
           for name in game.js worker.js; do curl --fail --silent --show-error --retry 2 https://raw.githubusercontent.com/AndyMasley/andymasley-site/19fa76d9bdcc479855cf58c8f7802b44215ffb82/public/games/oneill-massachusetts/$name -o public/games/oneill-massachusetts/old/$name; done
+          ln -s ../data public/games/oneill-massachusetts/old/data
           node .github/baseline.mjs
