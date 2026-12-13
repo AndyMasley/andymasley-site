@@ -28813,7 +28813,7 @@ void main() {
     }
   }
 
-  // src/square.js
+  // src/green.js
   function squarePoint(x, y) {
     const dx2 = x - 272.6065, dy2 = y - 492.64076;
     return [148480 + 0.22204 * dx2 - 987e-6 * dy2, 92275.5 - 991e-6 * dx2 - 0.22122 * dy2];
@@ -28826,6 +28826,8 @@ void main() {
     site("column", 469, 495, 12.192),
     site("honor", 533, 483, 3.65)
   ];
+
+  // src/square.js
   function squareModel(lm2) {
     const p = [], n = [], c = [];
     const stone = [0.34, 0.318, 0.281], white = [0.53, 0.499, 0.46], edge = [0.205, 0.199, 0.183], bronze = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron = [0.013, 0.017, 0.018], slate = [0.032, 0.036, 0.041];
