@@ -28,18 +28,24 @@ async function view(p,name,o,ms=140000){
   const done=await p.evaluate(()=>{const t=window.__oneill.terrain;return t.settled()&&!t.scatterQueue.length&&t.inflight.every(x=>!x)});
   n=done?n+1:0;
  }
- await pause(12000);
+ await pause(18000);
  console.log('scene',name,Date.now()-t,'ms',n,await p.evaluate(()=>[window.__oneill.terrain.drawn.length,window.__oneill.terrain.scatter.size,document.getElementById('fatal').textContent]));
  await pic(p,name);
 }
 try{
- const a=await boot(); await a.close();
- const p=await boot('&q=med&leaves=1&shadow=2048&at=209650,165368,36&h=16.9');
+
+ const p=await boot('&q=med&leaves=1&shadow=2048&at=148480,92275.5,57.65625');
  await p.setViewport({width:1060,height:600});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.65;g.resize()});
- await view(p,'ramp',{mx:209650,my:165368,hdg:36,h:16.9,drive:true,snap:true,hours:13.7,run:false},136000);
- console.log('joint',await p.evaluate(()=>{let w=window.__oneill.world,r=w.regionAt(209650,165368),a=r.rStart[1769];return [r.px[a]+r.x0,r.py[a]+r.y0,w.driveH(209650,165368,16.9,'ground')]}));
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.94;g.resize()});
+
+ await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,drive:true,snap:true,hours:14.5,run:false},95000);
+ const check=async()=>{const a=await p.evaluate(()=>{const g=window.__oneill;return [g.ortho?.slots.filter(s=>s.ready).length,g.ortho?.fail,g.U.uSurvey.value.toArray(),g.U.uMatTex.value.image.depth,g.renderer.getContext().getError()]}); console.log("ORTHO",JSON.stringify(a)); return a};
+ const c=await check();
+ await view(p,'above',{mx:148479,my:92273,agl:40,yaw:60,pitch:-44,hours:14.5,run:false},54000);
+ await check();
+ await p.evaluate(()=>{const g=window.__oneill;g.ortho=null;g.U.uSurvey.value.w=0;});
+ await pause(3500);await pic(p,'aboveOff');
  await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false},112000);
  console.log('post',await p.evaluate(()=>!!window.__oneill.dayPass));
- assert.deepEqual(errors,[]);
+ assert.ok(c[0]>2);assert.equal(c[4],0);assert.deepEqual(errors,[]);
 }finally{await browser.close()}

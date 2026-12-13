@@ -19213,6 +19213,9 @@ ${PAVEMENT}
 uniform sampler2D uZone;          // metres into the hull's glass, on a square-root scale
 uniform float uZoneRange;
 uniform sampler2DArray uGndTex;   // grass, forest floor, soil (the Webster drive's ground tiles)
+uniform vec4 uSurvey;
+uniform vec3 uSurveyA, uSurveyB;
+uniform float uSurveyOk[16];
 uniform sampler2DArray uMatTex;   // the surface set: asphalt is layer 2, concrete 3, granite 4
 uniform vec2 uTex0;               // this chunk's corner, modulo 48 m, so texture coordinates stay small and exact
 uniform vec2 uUvScale;            // 1 / the map's size: a map point's place on the whole-map textures (cover, sdf)
@@ -20038,6 +20041,43 @@ void main() {
       float green = smoothstep(0.0, 0.25, (land.g - max(land.r, land.b)) / max(land.g, 1e-4));
       float woods = forest * (1.0 - conif) * green * kAer;
       if (woods > 0.0) land = mix(land, autumnWoods(land, m, h, fp), woods);
+    }
+  }
+  // Street level, 2025 MassGIS. Project in a frame near the camera.
+  // Use relative contrast to keep parked cars and the original sun's
+  // shadows subdued. Do this before road paint, curbs, wear and snow.
+  if (uSurvey.w > .5 && dist < 133. && kLc > 0. && lc < 20 && paved < .99) {
+    vec3 relG = vec3(m-uSurvey.xy,1.);
+    vec2 box = vec2(dot(relG,uSurveyA),dot(relG,uSurveyB));
+    vec2 limitG = min(box,4.-box);
+    float amount = smoothstep(.06,.46,min(limitG.x,limitG.y)) *
+        smoothstep(.06,.22,uSunCol.r)*(1.-uWinter)*(1.-smoothstep(90.,133.,dist));
+    if (amount > .001) {
+      vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
+      vec2 side = fract(cell)-.5;
+      ivec2 indexG = ivec2(cell);
+      int k = indexG.x+indexG.y*4;
+      float have = uSurveyOk[k];
+      int kx = (indexG.x+(side.x<0.?3:1))%4, ky = (indexG.y+(side.y<0.?3:1))%4;
+      vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
+      have = min(have, mix(1.,uSurveyOk[kx+4*indexG.y],seam.x));
+      have = min(have, mix(1.,uSurveyOk[indexG.x+4*ky],seam.y));
+      amount *= have;
+      // This texture uses the material set's existing sRGB decode.
+      vec3 sampleG = vec3(cell*.25,8.);
+      float lodG = clamp(log2(max(.22,fp)/.22),0.,3.);
+      vec3 sig = textureLod(uMatTex,sampleG,lodG).rgb;
+      float avgG = textureLod(uMatTex,sampleG,4.).r;
+      float contrastG = clamp((sig.r+.082)/(avgG+.082),.55,1.65);
+      float toneG = clamp(.71+1.65*avgG,.83,1.28);
+      float grassG = smoothstep(.24,.49,sig.g);
+      float fieldG = max(lcLawn,lc>=3 && lc<=5 ? kLc : 0.);
+      float strengthG = max(lcPave,max(lcSoil,fieldG*.8));
+      vec3 tintG = mix(vec3(1.05,.98,.91),vec3(.87,1.07,.89),grassG)*(.84+.16*contrastG);
+      vec3 fineG = land*mix(1.,toneG*contrastG,.68)*mix(vec3(1.),tintG,fieldG);
+      float paintG = min(1.,sig.b*1.6)*lcPave*(1.-grassG);
+      fineG = mix(fineG,vec3(.54,.53,.48),.76*paintG);
+      land = mix(land,fineG,amount*strengthG*(1.-water));
     }
   }
   // wet margin and a pale strand right at the waterline
@@ -30058,6 +30098,22 @@ void main() {
     };
   }
 
+  // src/projection.js
+  function lonLat(e, n) {
+    const A = 6378137, F = 1 / 298.257222101, E2 = 2 * F - F * F, E = Math.sqrt(E2), rad = Math.PI / 180;
+    const m = (p4) => Math.cos(p4) / Math.sqrt(1 - E2 * Math.sin(p4) ** 2);
+    const t = (p4) => Math.tan(Math.PI / 4 - p4 / 2) / ((1 - E * Math.sin(p4)) / (1 + E * Math.sin(p4))) ** (E / 2);
+    const p1 = (41 + 43 / 60) * rad, p2 = (42 + 41 / 60) * rad, p02 = 41 * rad, l02 = -71.5 * rad;
+    const N = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N * t(p1) ** N), R02 = A * Fc2 * t(p02) ** N;
+    const x = e - 2e5, y = R02 - (n - 75e4), r = Math.sign(N) * Math.hypot(x, y), tt = (r / (A * Fc2)) ** (1 / N);
+    let p = Math.PI / 2 - 2 * Math.atan(tt);
+    for (let k = 0; k < 8; k++) {
+      const sp = Math.sin(p);
+      p = Math.PI / 2 - 2 * Math.atan(tt * ((1 - E * sp) / (1 + E * sp)) ** (E / 2));
+    }
+    return [(Math.atan2(x, y) / N + l02) / rad, p / rad];
+  }
+
   // src/atlas.js
   function key2(s30) {
     return s30.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/borough\b/g, "boro").replace(/\bstreet\b/g, "st").replace(/\bavenue\b/g, "ave").replace(/\bdrive\b/g, "dr").replace(/\broad\b/g, "rd").replace(/\blane\b/g, "ln").replace(/\bboulevard\b/g, "blvd");
@@ -30139,20 +30195,6 @@ void main() {
     "river",
     "stream"
   ];
-  function lonLat(e, n) {
-    const A = 6378137, F = 1 / 298.257222101, E2 = 2 * F - F * F, E = Math.sqrt(E2), rad = Math.PI / 180;
-    const m = (p4) => Math.cos(p4) / Math.sqrt(1 - E2 * Math.sin(p4) ** 2);
-    const t = (p4) => Math.tan(Math.PI / 4 - p4 / 2) / ((1 - E * Math.sin(p4)) / (1 + E * Math.sin(p4))) ** (E / 2);
-    const p1 = (41 + 43 / 60) * rad, p2 = (42 + 41 / 60) * rad, p02 = 41 * rad, l02 = -71.5 * rad;
-    const N = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N * t(p1) ** N), R02 = A * Fc2 * t(p02) ** N;
-    const x = e - 2e5, y = R02 - (n - 75e4), r = Math.sign(N) * Math.hypot(x, y), tt = (r / (A * Fc2)) ** (1 / N);
-    let p = Math.PI / 2 - 2 * Math.atan(tt);
-    for (let k = 0; k < 8; k++) {
-      const sp = Math.sin(p);
-      p = Math.PI / 2 - 2 * Math.atan(tt * ((1 - E * sp) / (1 + E * sp)) ** (E / 2));
-    }
-    return [(Math.atan2(x, y) / N + l02) / rad, p / rad];
-  }
   var UI = class {
     constructor(game2) {
       this.g = game2;
@@ -34641,6 +34683,119 @@ void main() {
     }
   };
 
+  // src/ortho.js
+  var BASE = "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer/tile/19/";
+  var HALF = 2 ** 18;
+  function tilePoint(e, n) {
+    const [lon, lat] = lonLat(e, n);
+    return [HALF * (1 + lon / 180), HALF * (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI)];
+  }
+  function groundSignal(p) {
+    const y = new Uint8Array(65536);
+    for (let i = 0, j = 0; i < y.length; i++, j += 4)
+      y[i] = p[j] * 54 + p[j + 1] * 183 + p[j + 2] * 19 >> 8;
+    const dirs = [[3, 768], [258, 511], [514, 510], [513, 254]];
+    for (let i = 0, j = 0; i < y.length; i++, j += 4) {
+      const v = y[i], x = i & 255;
+      let paint = 0;
+      if (v > 103 && x >= 5 && x < 251 && i >= 1280 && i < 64256) {
+        for (const [d, w] of dirs) {
+          const floor = Math.max(y[i - w], y[i + w]);
+          if (v - floor < 13) continue;
+          const ridge = Math.min(v, (y[i - d] + y[i + d]) * 0.5);
+          paint = Math.max(paint, ridge - floor - 9);
+        }
+      }
+      const green = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
+      p[j] = Math.min(182, Math.max(60, v));
+      p[j + 1] = 125 + 2 * green;
+      p[j + 2] = Math.min(255, paint * 5);
+      p[j + 3] = 255;
+    }
+    return p;
+  }
+  var Ortho = class {
+    constructor(g) {
+      this.g = g;
+      this.U = g.U;
+      this.slots = Array.from({ length: 16 }, () => ({}));
+      this.next = this.retry = this.fail = this.busy = 0;
+      this.last = 0;
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.canvas.height = 256;
+      this.ctx = this.canvas.getContext("2d", { willReadFrequently: true });
+    }
+    update(cam) {
+      const g = this.g, u = this.U, now = performance.now();
+      if (!g.matReady || g.title || cam[2] - g.groundUnderCam > 145 || u.uSunCol.value.x < 0.06 || u.uWinter.value >= 1 || g.player.camInTunnel) {
+        u.uSurvey.value.w = 0;
+        this.centre = null;
+        return;
+      }
+      const x = cam[0], y = cam[1];
+      if (!this.centre || Math.hypot(x - this.centre[0], y - this.centre[1]) > 12) {
+        this.centre = [x, y];
+        const e = x + g.meta.E0, n = y + g.meta.N0;
+        const [a, b] = tilePoint(e, n), [ax2, bx2] = tilePoint(e + 50, n), [ay2, by2] = tilePoint(e, n + 50);
+        const left = Math.round(a) - 2, top = Math.round(b) - 2;
+        u.uSurvey.value.set(x, y, left % 4, top % 4 + 1);
+        u.uSurveyA.value.set((ax2 - a) / 50, (ay2 - a) / 50, a - left);
+        u.uSurveyB.value.set((bx2 - b) / 50, (by2 - b) / 50, b - top);
+        const targets = [];
+        for (let r = top; r < top + 4; r++) for (let c = left; c < left + 4; c++) {
+          const k = r % 4 * 4 + c % 4, key3 = r + "/" + c;
+          if (this.slots[k].key !== key3) {
+            this.slots[k] = { key: key3, k };
+            u.uSurveyOk.value[k] = 0;
+          }
+          targets.push({ slot: this.slots[k], d: (r + 0.5 - b) ** 2 + (c + 0.5 - a) ** 2 });
+        }
+        this.order = targets.sort((a2, b2) => a2.d - b2.d).map((t) => t.slot);
+      }
+      const step = Math.min(0.12, (now - this.last) / 1100);
+      this.last = now;
+      for (const s30 of this.slots) if (s30.ready) {
+        const f = u.uSurveyOk.value;
+        f[s30.k] = Math.min(1, f[s30.k] + step);
+      }
+      if (now < this.next || now < this.retry || this.busy >= 3 || g.paused) return;
+      const slot = this.order.find((s30) => !s30.ready && !s30.busy && (!s30.retry || s30.retry < now));
+      if (!slot) return;
+      this.next = now + 170;
+      this.get(slot);
+    }
+    async get(s30) {
+      const ac2 = new AbortController(), timeout = setTimeout(() => ac2.abort(), 8500);
+      this.busy++;
+      s30.busy = true;
+      let bmp;
+      try {
+        const res = await fetch(BASE + s30.key, { signal: ac2.signal, credentials: "omit", referrerPolicy: "no-referrer", priority: "low" });
+        if (!res.ok || res.headers.get("blank-tile") === "true") throw Error("No coverage");
+        bmp = await createImageBitmap(await res.blob());
+        if (this.slots[s30.k] !== s30) return;
+        if (bmp.width !== 256 || bmp.height !== 256) throw Error("Tile size");
+        this.ctx.drawImage(bmp, 0, 0);
+        const data = this.ctx.getImageData(0, 0, 256, 256);
+        groundSignal(data.data);
+        this.ctx.putImageData(data, 0, 0);
+        const src = new Ae(this.canvas);
+        src.flipY = false;
+        this.g.renderer.copyTextureToTexture(src, this.U.uMatTex.value, null, new C(s30.k % 4 * 256, (s30.k >> 2) * 256, 8));
+        s30.ready = true;
+        this.fail = 0;
+      } catch {
+        s30.retry = performance.now() + 9e4;
+        if (++this.fail >= 4) this.retry = performance.now() + 18e4;
+      } finally {
+        clearTimeout(timeout);
+        bmp?.close();
+        s30.busy = false;
+        this.busy--;
+      }
+    }
+  };
+
   // src/aerial.js
   var S = 4096;
   var FADE_IN = 1.2;
@@ -36863,10 +37018,15 @@ void main() {
         uAer0Block: { value: new et(-99, -99) },
         uAer0Ok: { value: new Float32Array(16) },
         uAerFar: { value: new et(5e3, 1e4) },
+        uSurvey: { value: new de(0, 0, 0, 0) },
+        uSurveyA: { value: new C() },
+        uSurveyB: { value: new C() },
+        uSurveyOk: { value: new Float32Array(16) },
         uPhotoMean: { value: Array.from({ length: 18 }, () => new C(0.05, 0.07, 0.03)) }
       };
       this.aerial = new Aerial(this);
       this.aerial.load(params);
+      if (this.aerial.near && this.quality.matSize === 1024 && !this.touch && !navigator.connection?.saveData && params.get("ortho") !== "0") this.ortho = new Ortho(this);
       this.loadMaterials();
       this.initShadow();
       setLoad("Waking the terrain crew", 0.66);
@@ -37212,8 +37372,9 @@ void main() {
     loadMaterials() {
       const names = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
       const mean = [[0.884, 0.884, 0.884], [0.059, 0.059, 0.06], [0.128, 0.128, 0.129], [0.387, 0.383, 0.37], [0.268, 0.263, 0.253], [0.295, 0.289, 0.274], [0.827, 0.823, 0.815], [0.517, 0.5, 0.483]];
+      const layers = names.length + (this.ortho ? 1 : 0);
       const mk = (data, S3) => {
-        const t = new Rs(data, S3, S3, names.length);
+        const t = new Rs(data, S3, S3, layers);
         t.format = on;
         t.type = cn;
         t.colorSpace = sn;
@@ -37227,7 +37388,7 @@ void main() {
         return t;
       };
       const enc = (v) => Math.round(255 * (v <= 31308e-7 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
-      const ph2 = new Uint8Array(4 * names.length);
+      const ph2 = new Uint8Array(4 * layers);
       mean.forEach((m, i) => {
         ph2[i * 4] = enc(m[0]);
         ph2[i * 4 + 1] = enc(m[1]);
@@ -37240,7 +37401,7 @@ void main() {
         const cv2 = document.createElement("canvas");
         cv2.width = cv2.height = S2;
         const ctx = cv2.getContext("2d", { willReadFrequently: true });
-        const data = new Uint8Array(S2 * S2 * 4 * names.length);
+        const data = new Uint8Array(S2 * S2 * 4 * layers);
         for (let i = 0; i < names.length; i++) {
           const res = await fetchRetry(vurl("data/mat/" + names[i] + ".webp"));
           if (!res.ok) throw new Error(names[i] + " " + res.status);
@@ -37893,6 +38054,7 @@ void main() {
       if (this.farDecks) this.farDecks.update(camC);
       if (this.structures) this.structures.update(camC);
       if (this.aerial) this.aerial.update(p.camMap);
+      if (this.ortho) this.ortho.update(p.camMap);
       if (this.nightLights) this.nightLights.update(camC);
       const r = this.renderer, cam = this.camera;
       const agl = p.camMap[2] - this.groundUnderCam;
