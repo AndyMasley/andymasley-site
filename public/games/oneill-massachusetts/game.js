@@ -19210,6 +19210,46 @@ ${SPACE}
 ${SURFACE_SHADING}
 ${STREET_PAINT}
 ${PAVEMENT}
+
+// Main Street by the Webster town hall. Source coordinates in square.js.
+float pathTo(vec2 p,vec2 a,vec2 b) {
+  vec2 d=b-a;
+  return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));
+}
+void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,inout float lawn) {
+  vec2 off=m-vec2(148480.,92275.5);
+  vec2 p=vec2(272.6065,492.64076)+mat2(4.50360,-.02018,-.02010,-4.52033)*off;
+  float aa=clamp(fp*4.5,.35,4.);
+  vec2 plaza=p-vec2(533.,483.);
+  float col=length(p-vec2(469.,495.)),court=length(plaza);
+  float path=min(pathTo(p,vec2(402.,455.),vec2(635.,637.))-4.3,
+                 pathTo(p,vec2(573.,619.),vec2(666.,588.))-4.);
+  path=min(path,pathTo(p,vec2(585.,391.),vec2(652.,620.))-5.7);
+  path=min(path,pathTo(p,vec2(508.,404.),vec2(528.,461.))-5.3);
+  path=min(path,pathTo(p,vec2(444.,433.),vec2(467.,488.))-3.);
+  path=min(path,pathTo(p,vec2(490.,491.),vec2(511.,485.))-4.);
+  float walkG=1.-smoothstep(-aa,aa,min(path,min(col-26.,court-27.)));
+  vec3 stone=vec3(.335,.316,.268)*(.85+.3*grain);
+  vec3 surfaceG=mix(stone,vec3(.13,.115,.09),1.-smoothstep(18.-aa,18.+aa,col));
+  vec2 brickG=vec2(dot(plaza,vec2(.92,.39)),dot(plaza,vec2(.39,-.92)));
+  float joints=smoothstep(.39,.5,abs(fract(brickG.x*2.)-.5))*(1.-smoothstep(.025,.12,fp));
+  float red=max(1.-smoothstep(20.-aa,20.+aa,court),1.-smoothstep(5.-aa,5.+aa,pathTo(p,vec2(509.,405.),vec2(528.,461.))));
+  surfaceG=mix(surfaceG,vec3(.25,.108,.067)*(.85+.3*grain+.15*joints),red);
+  surfaceG=mix(surfaceG,stone,1.-smoothstep(5.-aa,5.+aa,court));
+  // Painted bays across Main Street. Align both rows to the aisle.
+  vec2 a=p-vec2(294.,302.);
+  vec2 lot=vec2(dot(a,vec2(.819,-.574)),dot(a,vec2(.574,.819)));
+  float span=min(min(lot.x,197.-lot.x),min(lot.y,78.-lot.y));
+  float lots=smoothstep(-aa,aa,span);
+  float edge=min(lot.y,78.-lot.y);
+  float stripe=abs(fract((lot.x+1.)/11.6)-.5)*11.6;
+  float paint=(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
+  vec3 bay=mix(vec3(.116,.114,.11)*(.91+.18*grain),vec3(.68,.65,.56),paint);
+  float k=max(walkG,lots);
+  land=mix(land,mix(surfaceG,bay,lots),k);
+  paving=mix(paving,1.,k);lawn*=1.-k;
+}
+
 uniform sampler2D uZone;          // metres into the hull's glass, on a square-root scale
 uniform float uZoneRange;
 uniform sampler2DArray uGndTex;   // grass, forest floor, soil (the Webster drive's ground tiles)
@@ -20067,7 +20107,15 @@ void main() {
       vec3 sampleG = vec3(cell*.25,8.);
       float lodG = clamp(log2(max(.22,fp)/.22),0.,3.);
       vec3 sig = textureLod(uMatTex,sampleG,lodG).rgb;
-      float avgG = textureLod(uMatTex,sampleG,4.).r;
+      vec4 contextG = textureLod(uMatTex,sampleG,4.);
+      float avgG = contextG.r;
+      if (lcLawn>.0 && amount>.01) {
+        float groundG=textureLod(uMatTex,sampleG,max(lodG,1.35)).a;
+        float hard=amount*lcLawn*smoothstep(.55,.84,.63*groundG+.37*contextG.a);
+        land=mix(land,vec3(.126,.123,.12),hard);
+        lcPave=mix(lcPave,1.,hard);
+        lcLawn*=1.-hard;
+      }
       float contrastG = clamp((sig.r+.082)/(avgG+.082),.55,1.65);
       float toneG = clamp(.71+1.65*avgG,.83,1.28);
       float grassG = smoothstep(.24,.49,sig.g);
@@ -20080,6 +20128,8 @@ void main() {
       land = mix(land,fineG,amount*strengthG*(1.-water));
     }
   }
+  if (dist<800. && abs(m.x-148520.)<55. && abs(m.y-92290.)<55. && paved<.99)
+    townGreen(m,fp,nC,land,lcPave,lcLawn);
   // wet margin and a pale strand right at the waterline
   land = mix(land, vec3(0.30, 0.27, 0.20), (1.0 - smoothstep(0.0, 14.0, sdf)) * 0.55);
 
@@ -28763,6 +28813,138 @@ void main() {
     }
   }
 
+  // src/square.js
+  function squarePoint(x, y) {
+    const dx2 = x - 272.6065, dy2 = y - 492.64076;
+    return [148480 + 0.22204 * dx2 - 987e-6 * dy2, 92275.5 - 991e-6 * dx2 - 0.22122 * dy2];
+  }
+  var site = (k, x, y, h) => {
+    const [e, n] = squarePoint(x, y);
+    return { k, x: e, y: n, h, square: true };
+  };
+  var squareSites = [
+    site("column", 469, 495, 12.192),
+    site("honor", 533, 483, 3.65)
+  ];
+  function squareModel(lm2) {
+    const p = [], n = [], c = [];
+    const stone = [0.34, 0.318, 0.281], white = [0.53, 0.499, 0.46], edge = [0.205, 0.199, 0.183], bronze = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron = [0.013, 0.017, 0.018], slate = [0.032, 0.036, 0.041];
+    function add2(g2, x, y, z, col, ry2 = 0, rz = 0) {
+      g2.rotateZ(rz);
+      g2.rotateY(ry2);
+      g2.translate(x, 0.5 + y, z);
+      const a = g2.attributes.position.array, b = g2.attributes.normal.array, ix2 = g2.index?.array;
+      for (let j = 0; j < (ix2 ? ix2.length : a.length / 3); j++) {
+        const i = (ix2 ? ix2[j] : j) * 3;
+        p.push(a[i], a[i + 1], a[i + 2]);
+        n.push(b[i], b[i + 1], b[i + 2]);
+        c.push(...col);
+      }
+    }
+    const box = (x, y, z, w, h, d, col, rot = 0) => add2(new qi(w, h, d), x, y, z, col, rot);
+    const taper2 = (x, y, z, r, t, h, col, sides2 = 16, rot = 0) => add2(new Rr(t, r, h, sides2), x, y, z, col, rot);
+    const form = (x, y, z, rx2, ry2, rz, col, angle = 0, lean = 0) => add2(new zr(1, 10, 8).scale(rx2, ry2, rz), x, y, z, col, angle, lean);
+    const front = Math.PI + 0.5;
+    function statue(x, y, z, angle, pose) {
+      const ca2 = Math.cos(angle), sa2 = Math.sin(angle);
+      const local = (u, v, d) => [x + u * ca2 + d * sa2, y + v, z - u * sa2 + d * ca2];
+      const ell = (u, v, d, a, b, h, col, tilt = 0) => form(...local(u, v, d), a, b, h, col, angle, tilt);
+      for (const j of [-1, 1]) {
+        const dz = pose % 2 ? j * 0.066 : -j * 0.046;
+        ell(j * 0.128, 0.07, dz + 0.04, 0.086, 0.071, 0.159, bronze);
+        ell(j * 0.115, 0.45, dz, 0.092, 0.41, 0.116, bronze, 0.04 * j);
+        const lifted = j === 1 && (pose === 0 || pose === 2);
+        ell(j * 0.238, 1.24, 0.018, 0.091, 0.24, 0.106, bronze, 0.21 * j);
+        ell(j * 0.245, lifted ? 1.16 : 1.01, 0.128, 0.072, 0.184, 0.082, patina, lifted ? -0.46 : 0.63 * j);
+        ell(j * (lifted ? 0.322 : 0.155), lifted ? 1.3 : 0.9, 0.16, 0.066, 0.077, 0.068, bronze);
+      }
+      taper2(x, y + 0.92, z, 0.271, 0.196, 0.42, bronze, 12);
+      ell(0, 1.25, 0, 0.242, 0.27, 0.157, bronze);
+      taper2(x, y + 1.06, z, 0.221, 0.218, 0.056, patina, 12);
+      ell(0, 1.485, 0.011, 0.084, 0.119, 0.087, bronze);
+      ell(0, 1.644, 0.016, 0.113, 0.156, 0.129, patina);
+      ell(0, 1.631, 0.14, 0.03, 0.044, 0.037, bronze);
+      ell(0, 1.743, 0.07, 0.149, 0.024, 0.166, bronze);
+      ell(0, 1.778, 0, 0.128, 0.056, 0.126, bronze);
+      if (!pose) {
+        taper2(...local(0.337, 1.096, 0.16), 0.024, 0.024, 2.18, patina, 8);
+        for (let i = 0; i < 8; i++) box(
+          ...local(0.395 + i * 0.092, 1.78 - i * 0.031, 0.16 + Math.sin(i * 1.3) * 0.068),
+          0.119,
+          0.73 + i * 0.028,
+          0.046,
+          i % 2 ? bronze : patina,
+          angle + 0.44 * Math.cos(i * 1.3)
+        );
+      }
+    }
+    if (lm2.k === "column") {
+      for (const [y, w, h, col] of [
+        [-0.19, 4.98, 0.92, edge],
+        [0.39, 4.56, 0.25, stone],
+        [0.625, 4.09, 0.22, white],
+        [1.42, 3.39, 1.38, stone],
+        [2.19, 3.56, 0.18, white],
+        [2.38, 2.95, 0.21, edge],
+        [2.92, 2.32, 0.94, stone],
+        [3.48, 2.48, 0.19, white],
+        [3.68, 2.11, 0.21, edge],
+        [3.9, 1.94, 0.24, white],
+        [9.57, 1.62, 0.16, stone],
+        [9.725, 1.84, 0.15, white],
+        [9.86, 1.58, 0.12, edge],
+        [9.96, 1.46, 0.09, stone]
+      ]) box(0, y, 0, w, h, w, col, front);
+      taper2(0, 6.755, 0, 1.16, 0.912, 5.486, stone, 4, front + Math.PI / 4);
+      for (let j = 0; j < 4; j++) {
+        const a = front + j * Math.PI / 2, b = a + Math.PI / 4, x = 2.15 * Math.sin(b), z = 2.15 * Math.cos(b);
+        box(x, 1.52, z, 0.99, 1.84, 0.99, stone, front);
+        box(x, 2.425, z, 1.13, 0.19, 1.13, white, front);
+        statue(x, 2.52, z, b, j + 1);
+        box(1.7 * Math.sin(a), 1.41, 1.7 * Math.cos(a), 1.65, 1.06, 0.064, bronze, a);
+        box(1.74 * Math.sin(a), 1.82, 1.74 * Math.cos(a), 1.3, 0.035, 0.017, patina, a);
+        for (let k = -2; k <= 2; k++) box(
+          0.68 * Math.sin(a) + k * 0.251 * Math.cos(a),
+          9.31,
+          0.68 * Math.cos(a) - k * 0.251 * Math.sin(a),
+          0.136,
+          0.39,
+          0.2,
+          white,
+          a
+        );
+      }
+      statue(0, 10.005, 0, front, 0);
+      for (let j = 0; j < 96; j++) {
+        const a = j * Math.PI / 48, x = 4.52 * Math.sin(a), z = 4.52 * Math.cos(a), post = j % 8 === 0;
+        taper2(x, 0.298, z, post ? 0.062 : 0.018, post ? 0.062 : 0.018, post ? 1.84 : 1.64, iron, 6);
+        taper2(x, post ? 1.28 : 1.155, z, post ? 0.111 : 0.039, 4e-3, post ? 0.151 : 0.079, iron, 6);
+        for (const h of [0.18, 1.03]) box(x, h, z, 0.302, 0.04, 0.04, iron, a);
+      }
+    } else {
+      const a02 = -0.4;
+      for (let i = 0; i < 32; i++) {
+        const a = a02 + Math.PI * ((i + 0.5) / 32 - 0.5), x = 6.78 * Math.sin(a), z = 6.78 * Math.cos(a);
+        box(x, 0.24, z, 0.675, 1.21, 0.4, edge, a);
+        box(x, 0.89, z, 0.69, 0.13, 0.48, white, a);
+      }
+      for (let j = -3; j <= 3; j++) {
+        const a = a02 + j * 0.423, x = 5.11 * Math.sin(a), z = 5.11 * Math.cos(a);
+        box(x, 0.05, z, 1.54, 0.58, 0.83, edge, a);
+        box(x, 0.76, z, 1.18, 1.08, 0.35, j === 2 ? slate : stone, a);
+        box(x, 0.91, z, 1.01, 0.56, 0.377, bronze, a);
+        if (!j) {
+          box(x, 1.42, z, 1.29, 0.28, 0.76, white, a);
+          statue(x, 1.56, z, a + Math.PI, 2);
+        }
+      }
+    }
+    const g = new Yt();
+    for (const [key3, data] of [["position", p], ["normal", n], ["aCol", c]])
+      g.setAttribute(key3, new At(data, 3));
+    return g;
+  }
+
   // src/cabin.js
   function cabinGeometry() {
     const pos = [], color = [], wheel = [], ids = [];
@@ -29702,6 +29884,25 @@ void main() {
           else {
             poly.cameraHeight = l[k + 5];
             polys.push(poly);
+          }
+        }
+      }
+      for (const site2 of squareSites) {
+        if (Math.abs(site2.x - mx2) > 2 * cs2 || Math.abs(site2.y - my2) > 2 * cs2) continue;
+        if (site2.k === "column") {
+          add(polys, Array.from({ length: 24 }, (_, i) => [site2.x + 4.54 * Math.cos(i * Math.PI / 12), site2.y + 4.54 * Math.sin(i * Math.PI / 12)]), "memorial", 0);
+          polys[polys.length - 1].cameraHeight = site2.h;
+        } else {
+          const pt = (a, r) => [site2.x + Math.sin(a) * r, site2.y - Math.cos(a) * r];
+          for (let i = -8; i < 8; i++) {
+            const a = -0.4 + i * Math.PI / 16, b = a + Math.PI / 16;
+            add(polys, [pt(a, 6.58), pt(a, 7), pt(b, 7), pt(b, 6.58)], "memorial", 0);
+            polys[polys.length - 1].cameraHeight = 0.95;
+          }
+          for (let j = -3; j <= 3; j++) {
+            const a = -0.4 + j * 0.423;
+            add(polys, [pt(a - 0.15, 4.7), pt(a - 0.15, 5.53), pt(a + 0.15, 5.53), pt(a + 0.15, 4.7)], "memorial", 0);
+            polys[polys.length - 1].cameraHeight = j === 0 ? 3.4 : 1.3;
           }
         }
       }
@@ -34820,10 +35021,12 @@ void main() {
         }
       }
       const green = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
+      const range = Math.max(p[j], p[j + 1], p[j + 2]) - Math.min(p[j], p[j + 1], p[j + 2]);
+      const neutral = Math.max(0, Math.min(1, (21 - range) / 11, (v - 83) / 48, (246 - v) / 30));
       p[j] = Math.min(182, Math.max(60, v));
       p[j + 1] = 125 + 2 * green;
       p[j + 2] = Math.min(255, paint * 5);
-      p[j + 3] = 255;
+      p[j + 3] = Math.round(255 * neutral);
     }
     return p;
   }
@@ -34837,7 +35040,7 @@ void main() {
           const x = last[a + c], y = last[a + c + 4], u = last[b + c], v = last[b + c + 4];
           out[k++] = Math.round(0.5 * Math.sqrt(x * x + y * y + u * u + v * v));
         }
-        out[k++] = 255;
+        out[k++] = last[a + 3] + last[a + 7] + last[b + 3] + last[b + 7] + 2 >> 2;
       }
       levels.push(out);
     }
@@ -35809,12 +36012,12 @@ void main() {
           break;
         case "order": {
           let best = null, bd2 = 1e9;
-          for (const site of st.sites) {
-            if (this.s.opened.includes(site.id)) continue;
-            const d = Math.hypot(site.at[0] - c.mx, dyw(c.my, site.at[1]));
+          for (const site2 of st.sites) {
+            if (this.s.opened.includes(site2.id)) continue;
+            const d = Math.hypot(site2.at[0] - c.mx, dyw(c.my, site2.at[1]));
             if (d < bd2) {
               bd2 = d;
-              best = site;
+              best = site2;
             }
           }
           this.navAt = best ? best.at : null;
@@ -35959,22 +36162,22 @@ void main() {
         if (f) f.focus();
       }
     }
-    openValve(st, site) {
-      const ui2 = this.console_(site.name, "The Quabbin");
-      ui2.body.innerHTML = site.text + "<p>Next to the plaque there is a brass wheel on a pipe that goes down into the ground.</p>";
+    openValve(st, site2) {
+      const ui2 = this.console_(site2.name, "The Quabbin");
+      ui2.body.innerHTML = site2.text + "<p>Next to the plaque there is a brass wheel on a pipe that goes down into the ground.</p>";
       ui2.btn("Open the valve", () => {
         const left = st.sites.filter((x) => !this.s.opened.includes(x.id)), next = left.reduce((a, b) => b.year < a.year ? b : a, left[0]);
-        if (site.id !== next.id) {
+        if (site2.id !== next.id) {
           this.s.opened = [];
           this.snd.rumble(0, 3, 0.5, 60);
           ui2.msg("The Island lurches, and every valve you had opened shuts again. That town was incorporated later than one you have left. Start over from the oldest.");
           return;
         }
-        this.s.opened.push(site.id);
+        this.s.opened.push(site2.id);
         this.snd.bell(196 * Math.pow(2, this.s.opened.length / 4), 0, 0.12);
         ui2.close();
         if (this.s.opened.length === 4) this.done();
-        else this.g.ui.toast(site.name + "'s valve is open: " + this.s.opened.length + " of 4");
+        else this.g.ui.toast(site2.name + "'s valve is open: " + this.s.opened.length + " of 4");
       });
       ui2.btn("Not yet", ui2.close, true);
     }
@@ -37474,6 +37677,14 @@ void main() {
           m.geometry = t.geoShadow;
         }
       }
+      for (const it of this.landmarks) if (it.lm.square) {
+        const m = it.mesh;
+        if (!k && m.visible) {
+          m.layers.enable(1);
+          sw.push(m, m.material);
+          m.material = this.depthMat.plain;
+        } else m.layers.disable(1);
+      }
       const car = p.mesh, tm2 = this.traffic && this.traffic.mesh;
       if (car.visible && !k) {
         car.layers.enable(1);
@@ -37898,13 +38109,14 @@ void main() {
         return g;
       };
       const e = [0, 0, 0], n = [0, 0, 0], u = [0, 0, 0], p = new Float64Array(3);
-      for (const lm2 of this.meta.landmarks) {
+      for (const lm2 of [...this.meta.landmarks, ...squareSites]) {
         if (lm2.k === "light") continue;
         if (lm2.model && !lm2.far) continue;
         const gh = this.world.groundH(lm2.x, lm2.y, false);
         let geo, kind = 0, beacon = null;
         const H = lm2.h;
-        if (lm2.k === "tower") {
+        if (lm2.square) geo = squareModel(lm2);
+        else if (lm2.k === "tower") {
           geo = new qi(lm2.w, H, lm2.d);
           geo.translate(0, H / 2, 0);
           geo.rotateY(lm2.rot || 0);
@@ -37959,7 +38171,7 @@ void main() {
           }
         }
         const dx2 = it.pos[0] - camC[0], dy2 = it.pos[1] - camC[1], dz = it.pos[2] - camC[2];
-        const d = Math.hypot(dx2, dy2, dz), vis = d < 9e4 && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
+        const d = Math.hypot(dx2, dy2, dz), vis = d < (it.lm.square ? 1800 : 9e4) && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
         it.mesh.visible = vis;
         if (vis) {
           it.mesh.matrix.copy(it.basis);

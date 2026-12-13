@@ -36,9 +36,9 @@ try{
 
  const p=await boot('&q=med&leaves=1&shadow=2048&fresh=1');
  p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,140),r.failure().errorText));
- await p.setViewport({width:1080,height:608});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.77;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;});
- await pause(29500);
+ await p.setViewport({width:1000,height:560});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.64;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;});
+ await pause(44000);
  await pic(p,'default');
  await p.keyboard.press('KeyC');
  await pause(16500);
@@ -48,11 +48,12 @@ try{
  await p.keyboard.press('KeyC'); await p.keyboard.press('KeyC');
  await pause(2900);
  const chase=await check();
- await view(p,'above',{mx:148479,my:92273,agl:40,yaw:60,pitch:-44,hours:14.5,run:false},32000);
+ await view(p,'above',{mx:148479,my:92273,agl:40,yaw:60,pitch:-44,hours:14.5,run:false},16000);
+ await view(p,'square',{mx:148511,my:92295,agl:3.5,yaw:146,pitch:7,hours:14.5,run:false},12000);
  const high=await check();
  await p.evaluate(()=>{const g=window.__oneill;g.ortho=null;g.U.uSurvey.value.w=0;});
- await pause(5000);await pic(p,'aboveOff');
- await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false},60000);
+
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.56;g.resize()}); await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false},31000);
  console.log('post',await p.evaluate(()=>!!window.__oneill.dayPass));
  assert.ok(c[0]>2 && high[0]>2); assert.equal(c[4],0);assert.equal(high[4],0);
  assert.ok(c[5]&&c[6]&&!chase[5]&&!chase[6]&&Math.abs(c[7]-148480)<12);
