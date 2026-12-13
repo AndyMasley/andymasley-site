@@ -20494,6 +20494,14 @@ void main() {
   vec3 pos = position;
   vec3 nrm = normal;
   #ifdef DRIVER_BODY
+    #ifdef CABIN
+    if (aWheel>.5) {
+      mat2 grip = rotateWheel(-uRolling.y*12.0), rake = rotateWheel(-.31);
+      pos.xy = grip*pos.xy; nrm.xy = grip*nrm.xy;
+      pos.yz = rake*pos.yz; nrm.yz = rake*nrm.yz;
+      pos += vec3(-.31,.865,-.522);
+    }
+    #else
     if (abs(aWheel)>.5) {
       vec3 hub=vec3(sign(pos.x)*.775,.33,aWheel<0.?-1.4:1.36);
       pos -= hub;
@@ -20502,6 +20510,7 @@ void main() {
       pos.xz = steer*pos.xz; nrm.xz = steer*nrm.xz;
       pos += hub;
     }
+    #endif
   #endif
   vCol = aCol;
   vCol2 = vec3(0.0);
@@ -21181,6 +21190,9 @@ void main() {
       vec3 Hh = normalize(Ld + V);
       float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
       float shiny = vStyle > 0.5 || alb.b > alb.r * 1.4 || max(alb.r, alb.g) > 0.3 ? 1.0 : 0.25;          // paint, lamps and glass; not tyres or trim
+      #ifdef CABIN
+        if(alb.r<.28) shiny=.035;
+      #endif
       col += shiny * (sunE * shG * pow(max(dot(N, Hh), 0.0), 220.0) * 1.6 * step(0.0, dot(N, Ld)) + uSkyRefl * fres * 0.55);
       float daylight = smoothstep(.06,.22,uSunCol.r);
       if (daylight>0. && dot(vRel,vRel)<6400. && vStyle < 8.5) {
@@ -21201,6 +21213,11 @@ void main() {
         #endif
       }
     }
+    #endif
+    #ifdef CABIN
+      // The dash is inside the car. The hood sees the same light as the
+      // other vehicles. Keep the driver's side of the glass clear.
+      if (alb.r<.28) col *= .48+.28*max(N.y,0.);
     #endif
     #ifdef DRIVER_LAMPS
       if(vObj.z>0.0) {
@@ -28746,6 +28763,65 @@ void main() {
     }
   }
 
+  // src/cabin.js
+  function cabinGeometry() {
+    const pos = [], color = [], wheel = [], ids = [];
+    const rubber = [5e-3, 6e-3, 7e-3], pad = [0.018, 0.019, 0.021], trim = [0.04, 0.042, 0.043];
+    function sheet(nx2, ny2, point, paint, spins = false) {
+      const first = pos.length / 3;
+      for (let j = 0; j <= ny2; j++) for (let i = 0; i <= nx2; i++) {
+        const u = i / nx2, v = j / ny2;
+        pos.push(...point(u, v));
+        color.push(...typeof paint === "function" ? paint(u, v) : paint);
+        wheel.push(spins ? 1 : 0);
+        if (i && j) {
+          const k = first + j * (nx2 + 1) + i;
+          ids.push(k - nx2 - 2, k - nx2 - 1, k, k - nx2 - 2, k, k - 1);
+        }
+      }
+    }
+    const bump = (x) => Math.exp(-x * x);
+    sheet(76, 22, (u, v) => {
+      const a = u * 2 - 1, s30 = Math.abs(a);
+      const f = 0.929 + v * 1.34;
+      const y = 0.956 - 0.089 * v - 0.064 * Math.max(0, (v - 0.78) / 0.22) ** 1.6 - 0.035 * a * a - 0.053 * s30 ** 10 + 0.019 * bump((s30 - 0.68 - 0.075 * v) / 0.105) - 9e-3 * bump((s30 - 0.84) / 0.043);
+      return [a * (0.902 - 0.056 * v * v * v), y, -f];
+    }, (u, v) => [0.48, 0.057, 0.042].map((x) => x * (0.55 + 0.45 * Math.min(1, v * 6))));
+    const dash = (x, f) => 0.931 - 0.036 * x * x + 0.08 * bump((x + 0.31) / 0.225) * bump((f - 0.6) / 0.185);
+    sheet(64, 16, (u, v) => {
+      const x = u * 1.79 - 0.895, f = 0.27 + v * 0.704;
+      return [x, dash(x, f) - 0.083 * (1 - v) ** 6, -f];
+    }, (u, v) => v > 0.93 ? rubber : pad);
+    const strip = (l, r, f, w, z, col) => sheet(18, 1, (u, v) => {
+      const x = l + (r - l) * u, d = f + v * w;
+      return [x, dash(x, d) + z, -d];
+    }, col);
+    for (let i = 0; i < 2; i++) {
+      const x = -0.66 + i * 0.695;
+      strip(x, x + 0.625, 0.785, 0.057, 3e-3, rubber);
+      for (let j = 0; j < 3; j++) strip(x, x + 0.625, 0.79 + j * 0.018, 5e-3, 4e-3, trim);
+    }
+    strip(-0.84, 0.84, 0.88, 0.045, 5e-3, rubber);
+    strip(-0.84, 0.84, 0.89, 6e-3, 6e-3, trim);
+    for (const x of [-0.724, 0.015]) {
+      sheet(16, 5, (u, v) => [x + u * 0.694, 0.946 + 0.015 * Math.sin(u * 3.14) + 0.01 * Math.sin(v * 3.14), -0.91 + 0.08 * (1 - u) ** 2 - 0.022 * v], rubber);
+      sheet(1, 2, (u, v) => [x + 0.315 + u * 0.401, 0.965 - 0.021 * u + 5e-3 * (v === 0.5 ? 1 : 0), -0.915 - 0.031 * v + 0.019 * u], trim);
+      sheet(1, 1, (u, v) => [x + 0.285 + 0.105 * u, 0.972, -0.9 - v * 0.039], rubber);
+    }
+    sheet(192, 18, (u, v) => {
+      const t = u * Math.PI * 2, a = v * Math.PI * 2;
+      const r = 0.176 + 0.0178 * Math.cos(a);
+      return [r * Math.sin(t), r * Math.cos(t), 0.019 * Math.sin(a)];
+    }, (u, v) => u < 9e-3 || u > 0.991 ? [0.21, 0.178, 0.124] : v > 0.35 && v < 0.42 && Math.floor(192 * u) % 2 === 0 ? [0.12, 0.087, 0.052] : [8e-3, 8e-3, 9e-3], true);
+    const geo = new Yt();
+    geo.setAttribute("position", new At(pos, 3));
+    geo.setAttribute("aCol", new At(color, 3));
+    geo.setAttribute("aWheel", new At(wheel, 1));
+    geo.setIndex(ids);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
   // src/player.js
   var e3 = [0, 0, 0];
   var n3 = [0, 0, 0];
@@ -29153,8 +29229,12 @@ void main() {
       const [body2, lamps] = carGeometries();
       this.mesh = new Ce(body2, mat(0, { GLOSS: 1, DRIVER_BODY: 1 }));
       this.mesh.material.uniforms.uRolling = { value: new et() };
+      this.cabin = new Ce(cabinGeometry(), mat(0, { GLOSS: 1, DRIVER_BODY: 1, CABIN: 1 }));
+      this.cabin.material.uniforms.uRolling = this.mesh.material.uniforms.uRolling;
+      this.cabin.material.side = Bn;
+      this.cabin.visible = false;
       this.lamps = new Ce(lamps, mat(4, { DRIVER_LAMPS: 1 }));
-      for (const m of [this.mesh, this.lamps]) {
+      for (const m of [this.mesh, this.lamps, this.cabin]) {
         m.matrixAutoUpdate = false;
         m.frustumCulled = false;
         game2.scene.add(m);
@@ -29869,10 +29949,13 @@ void main() {
         this.camInTunnel = k.tun;
       } else if (this.cam.kind === 1) {
         yaw = c.hdg + this.cam.yaw;
-        pitch = this.cam.pitch + c.pitch * 0.6;
-        cm2[0] = c.mx + Math.sin(c.hdg) * 0.2;
-        cm2[1] = c.my + Math.cos(c.hdg) * 0.2;
-        cm2[2] = c.h + 1.28;
+        pitch = this.cam.pitch + c.pitch * Math.cos(this.cam.yaw);
+        const x = -0.31 * Math.cos(c.roll) + 1.27 * Math.sin(c.roll);
+        const y = 0.31 * Math.sin(c.roll) + 1.27 * Math.cos(c.roll);
+        const f2 = 0.155 * Math.cos(c.pitch) - y * Math.sin(c.pitch);
+        cm2[0] = c.mx + Math.sin(c.hdg) * f2 + Math.cos(c.hdg) * x;
+        cm2[1] = c.my + Math.cos(c.hdg) * f2 - Math.sin(c.hdg) * x;
+        cm2[2] = c.h + y * Math.cos(c.pitch) + 0.155 * Math.sin(c.pitch);
       } else {
         let D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H = this.cam.kind === 2 ? 9 : 2.5;
         yaw = c.hdg + this.cam.yaw;
@@ -29932,6 +30015,7 @@ void main() {
       const c = this.car, camC = this.camC;
       const show = !(this.mode === "drive" && (this.cam.kind === 1 || this.tightCam));
       this.mesh.visible = this.lamps.visible = show;
+      this.cabin.visible = this.mode === "drive" && this.cam.kind === 1 && !c.water;
       cyl(c.mx, c.my, c.h + (c.water ? -0.25 : 0), p3);
       frame(c.my, e3, n3, u3);
       const sy2 = Math.sin(c.hdg), cy2 = Math.cos(c.hdg);
@@ -29942,7 +30026,7 @@ void main() {
       const u0x = r0y * fz - r0z * fy2, u0y = r0z * fx2 - r0x * fz, u0z = r0x * fy2 - r0y * fx2;
       const rx2 = cr2 * r0x - sr2 * u0x, ry2 = cr2 * r0y - sr2 * u0y, rz = cr2 * r0z - sr2 * u0z;
       const ux2 = cr2 * u0x + sr2 * r0x, uy2 = cr2 * u0y + sr2 * r0y, uz = cr2 * u0z + sr2 * r0z;
-      for (const m of [this.mesh, this.lamps]) {
+      for (const m of [this.mesh, this.lamps, this.cabin]) {
         m.matrix.set(rx2, ux2, -fx2, p3[0] - camC[0], ry2, uy2, -fy2, p3[1] - camC[1], rz, uz, -fz, p3[2] - camC[2], 0, 0, 0, 1);
         m.matrixWorld.copy(m.matrix);
       }
@@ -30203,6 +30287,11 @@ void main() {
       this.stickX = 0;
       this.stickY = 0;
       this.labelsOn = true;
+      this.seatLabels = false;
+      this.showToolsUntil = 0;
+      window.addEventListener("pointermove", () => {
+        this.showToolsUntil = performance.now() + 2400;
+      }, { passive: true });
       this.hudT = 0;
       this.toastT = 0;
       this.perfOn = false;
@@ -30280,7 +30369,7 @@ void main() {
           }
         }
       }
-      if (!this.labelsOn || !g.started || g.player.camInTunnel) {
+      if (!this.namesVisible() || !g.started || g.player.camInTunnel) {
         for (const s30 of pool) if (s30.el.style.display !== "none") s30.el.style.display = "none";
         return;
       }
@@ -30480,6 +30569,13 @@ void main() {
       this.hudT -= dt;
       if (this.hudT > 0 || !g.started) return;
       this.hudT = 0.12;
+      const seat = this.inSeat();
+      $("hud").classList.toggle("seat", seat);
+      $("tools").classList.toggle("stowed", seat && performance.now() > this.showToolsUntil);
+      if (seat !== this.seated) {
+        this.seated = seat;
+        $("b-labels").setAttribute("aria-pressed", String(this.namesVisible()));
+      }
       this.avoid = ["place", "tools", "dash", "radio", ...this.toastT > 0 ? ["toast"] : []].map((id2) => {
         const r = $(id2).getBoundingClientRect();
         return [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4];
@@ -30747,7 +30843,7 @@ void main() {
         url,
         "Place: map " + r1(mx2) + ", " + r1(my2) + " (" + lat.toFixed(5) + " N, " + (-lon).toFixed(5) + " W), " + (fly ? "flying at " : walk ? "on foot at " : "at ") + el.toFixed(1) + " m" + (walk ? " (the car is at map " + r1(c.mx) + ", " + r1(c.my) + ")" : ""),
         (fly ? "Flying over " : "Driving on ") + way + (fly ? "" : ", heading " + Math.round(hdg) + "\xB0"),
-        "View: " + (fly ? "jetpack, turned " + Math.round((f.yaw * deg % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f.pitch * deg) + "\xB0" : ["chase", "hood", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg) + "\xB0"),
+        "View: " + (fly ? "jetpack, turned " + Math.round((f.yaw * deg % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f.pitch * deg) + "\xB0" : ["chase", "driver", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg) + "\xB0"),
         "Time: " + ((hh + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM") + (g.sky.running ? "" : ", the sun held still") + "; detail " + g.qualityName + "; " + Math.round(1e3 / g.rawMs) + " fps; build " + (build ? build[1].slice(0, 10) : "local"),
         "Picture: " + file
       ].join("\n");
@@ -30831,11 +30927,19 @@ void main() {
       c.kind = (c.kind + 1) % 3;
       c.yaw = 0;
       c.pitch = c.kind === 1 ? 0 : -0.07;
-      this.toast(["Chase camera", "Hood camera", "Wide camera"][c.kind]);
+      this.toast(["Chase camera", "Driver\u2019s seat", "Wide camera"][c.kind]);
+    }
+    inSeat() {
+      const p = this.g.player;
+      return p.mode === "drive" && p.cam.kind === 1;
+    }
+    namesVisible() {
+      return this.inSeat() ? this.seatLabels : this.labelsOn;
     }
     toggleLabels() {
-      this.labelsOn = !this.labelsOn;
-      $("b-labels").setAttribute("aria-pressed", String(this.labelsOn));
+      if (this.inSeat()) this.seatLabels = !this.seatLabels;
+      else this.labelsOn = !this.labelsOn;
+      $("b-labels").setAttribute("aria-pressed", String(this.namesVisible()));
     }
     async toggleDunkin() {
       const d = this.g.dunkin, on2 = await d.toggle();
@@ -38078,7 +38182,7 @@ void main() {
         r.render(this.scene, cam);
         const calls = r.info.render.calls, tris = r.info.render.triangles;
         r.clearDepth();
-        cam.near = clamp2(agl * 0.02, 0.5, 40);
+        cam.near = p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5, 40);
         cam.far = nearFar;
         cam.updateProjectionMatrix();
         this.terrain.passVisibility(true, nearFar);

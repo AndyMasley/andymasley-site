@@ -169,6 +169,18 @@
     #tools:not(:hover):not(:focus-within) { opacity:.82; }
     #tools.cruising:not(:hover):not(:focus-within) { opacity:.18; }
     #tools:hover { opacity:1; }
+    #hud.seat #tools.stowed:not(:hover):not(:focus-within) { opacity:0; }
+    #hud.seat #dash, #hud.seat #place {
+      background:none; border:0; box-shadow:none; color:#fffefa; text-shadow:0 1px 4px #000,0 0 10px #0008;
+      padding:5px 8px; min-width:0; pointer-events:none; font-family:system-ui,sans-serif;
+    }
+    #hud.seat #dash { display:block; }
+    #hud.seat #dash .big { font-size:25px; font-weight:500; }
+    #hud.seat #dash .big small { font-size:12px; letter-spacing:.05em; }
+    #hud.seat #dash > div:not(.big), #hud.seat #place .sub { display:none; }
+    #hud.seat #place { inset:auto 14px 14px auto; text-align:right; max-width:55vw; }
+    #hud.seat #place .town { font-size:15px; font-weight:600; }
+    #hud.seat #place .road { margin-top:2px; font-size:13px; }
   }
   @media (max-width:760px) { #tools { max-width:49vw; gap:2px; } #tools button { padding:4px 6px; } #place { min-width:0; max-width:42vw; } }
   @media (max-height:640px) { #cover { align-items:flex-start; } }
@@ -305,13 +317,13 @@
       <b>J</b><span>jetpack on and off; Space and Q rise and sink, Shift boosts, wheel sets speed</span>
       <b>M</b><span>map and street search. Click anywhere to travel</span>
       <b>[ ] T</b><span>move the sun an hour, or stop it</span>
-      <b>C L B G H I</b><span>camera, names in the sky, town lines, every Dunkin' lit pink, air clarity, frame rate</span>
+      <b>C L B G H I</b><span>camera (press C once for the driver’s seat, move the pointer to show controls), names in the sky, town lines, every Dunkin' lit pink, air clarity, frame rate</span>
       <b>O , . /</b><span>radio on and off, tune down and up (with Shift, seek), FM or AM</span>
       <b>V</b><span>copy a report of this spot (a link back to it, what is here, the time) and save a picture of it</span>
     </div>
   </div>
 </div>
 <div id="runerr" class="hidden" role="alertdialog" aria-modal="true" aria-labelledby="runerr-title" aria-describedby="runerr-msg"><div class="sheet"><h2 id="runerr-title">Something went wrong</h2><p id="runerr-msg"></p><p>The game is paused. Reloading the page starts it again where you were.</p><button id="runerr-reload">Reload</button><button id="runerr-go">Keep going</button></div></div>
-<script src="game.js?h=386c623fc1"></script>
+<script src="game.js?h=8f1a3e7e84"></script>
 </body>
 </html>
