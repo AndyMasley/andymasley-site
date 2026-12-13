@@ -1,4 +1,23 @@
 (() => {
+  // src/green.js
+  function squarePoint(x, y) {
+    const dx = x - 272.6065, dy = y - 492.64076;
+    return [148480 + 0.22204 * dx - 987e-6 * dy, 92275.5 - 991e-6 * dx - 0.22122 * dy];
+  }
+  var site = (k, x, y, h) => {
+    const [e, n] = squarePoint(x, y);
+    return { k, x: e, y: n, h, square: true };
+  };
+  var squareSites = [
+    site("column", 469, 495, 12.192),
+    site("honor", 533, 483, 3.65)
+  ];
+  function inMemorial(x, y) {
+    if (x < 148517 || x > 148546 || y < 92268 || y > 92286) return false;
+    const [m, c] = squareSites;
+    return (x - m.x) ** 2 + (y - m.y) ** 2 < 5.8 ** 2 || (x - c.x) ** 2 + (y - c.y) ** 2 < 6.55 ** 2;
+  }
+
   // src/streets_data.js
   var RS = 2 * Math.PI * 3e4 / 16;
   var MARGIN = 64;
@@ -3834,7 +3853,7 @@
         windowACs(M2, cls, seed, id, M2.T[3], mat, fw, doorAt(fw[6], cls, seed, M2.T[3]), [{ a0: 0, a1: fw[6], eave: He - y0, lev: lv, y0 }]);
       }
       dish(M2, cls, seed, id, W4.map((q) => [...q, He]), env);
-      site(M2, setM, W4[side], side === 0 || side === 2 ? w : d, cls, levels, seed, porch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, lays && lays.get(side), mat, yardOf(env.reg, id));
+      site2(M2, setM, W4[side], side === 0 || side === 2 ? w : d, cls, levels, seed, porch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, lays && lays.get(side), mat, yardOf(env.reg, id));
     }
   }
   function wallBox(M2, u, v, tu, tv, nu, nv) {
@@ -4205,7 +4224,7 @@
     }
     return [{ edge: front, a0, a1, dep: type === 2 ? 2.1 : 1.9, decks: type === 2 ? 3 : 1, type, door: NaN }];
   }
-  function site(M2, setM, wall2, depth, cls, levels, seed, porch, found, y0, yb, r1, r2, r3, env, lay, mat, yd) {
+  function site2(M2, setM, wall2, depth, cls, levels, seed, porch, found, y0, yb, r1, r2, r3, env, lay, mat, yd) {
     if (!(cls <= CLS.TRIPLE || cls === CLS.ROW || cls === CLS.MULTI)) return;
     const [p0u, p0v, p1u, p1v, nu, nv, len] = wall2;
     const tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
@@ -5813,7 +5832,7 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
     }
-    if (frontWall && !LF) site(M2, setM, frontWall, Math.min(maxu - minu, maxv - minv), cls, 1, seed, frontPorch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, frontLay, mat, yd);
+    if (frontWall && !LF) site2(M2, setM, frontWall, Math.min(maxu - minu, maxv - minv), cls, 1, seed, frontPorch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, frontLay, mat, yd);
     return true;
   }
   function bayWindow(M2, setM, p0u, p0v, tu, tv, nu, nv, a, b, st2, y0, yb, found, fh, cls, gw) {
@@ -15545,7 +15564,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (lcv >= 0) {
         p = lcv >= 6 && lcv <= 8 || lcv === 10 ? 0.92 : lcv === 9 || lcv === 11 || lcv === 16 || lcv === 17 ? 0.45 : 0;
       }
-      if (r3 > p) continue;
+      if (r3 > p || inMemorial(mx, my)) continue;
       if (seen && tall < 2.5) continue;
       if (world.sdfAt(mx, my) < (kind === "trees" ? 5 : 22)) continue;
       const h = world.groundH(mx, my, true);
@@ -15628,6 +15647,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       for (let q = tr.off[tI]; q < tr.off[tI + 1]; q++) {
         let mx = mx0 + (tr.rec[q * 4] + 0.5) * s / 256, my = my0 + (tr.rec[q * 4 + 1] + 0.5) * s / 256;
+        if (inMemorial(mx, my)) continue;
         const tall = tr.rec[q * 4 + 2] * 0.25;
         const e = world.nearestRoad(mx, my);
         if (e < 1.5 && world._nr.reg.rCls[world._nr.road] >= 14 && world._nr.reg.rCls[world._nr.road] <= 15) continue;

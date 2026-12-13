@@ -19210,9 +19210,52 @@ ${SPACE}
 ${SURFACE_SHADING}
 ${STREET_PAINT}
 ${PAVEMENT}
+
+// Main Street by the Webster town hall. Source coordinates in square.js.
+float pathTo(vec2 p,vec2 a,vec2 b) {
+  vec2 d=b-a;
+  return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));
+}
+void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,inout float lawn) {
+  vec2 off=m-vec2(148480.,92275.5);
+  vec2 p=vec2(272.6065,492.64076)+mat2(4.50360,-.02018,-.02010,-4.52033)*off;
+  float aa=clamp(fp*4.5,.35,4.);
+  vec2 plaza=p-vec2(533.,483.);
+  float col=length(p-vec2(469.,495.)),court=length(plaza);
+  float path=min(pathTo(p,vec2(402.,455.),vec2(635.,637.))-4.3,
+                 pathTo(p,vec2(573.,619.),vec2(666.,588.))-4.);
+  path=min(path,pathTo(p,vec2(585.,391.),vec2(652.,620.))-5.7);
+  path=min(path,pathTo(p,vec2(508.,404.),vec2(528.,461.))-5.3);
+  path=min(path,pathTo(p,vec2(444.,433.),vec2(467.,488.))-3.);
+  path=min(path,pathTo(p,vec2(490.,491.),vec2(511.,485.))-4.);
+  float walkG=1.-smoothstep(-aa,aa,min(path,min(col-26.,court-27.)));
+  vec3 stone=vec3(.335,.316,.268)*(.85+.3*grain);
+  vec3 surfaceG=mix(stone,vec3(.13,.115,.09),1.-smoothstep(18.-aa,18.+aa,col));
+  vec2 brickG=vec2(dot(plaza,vec2(.92,.39)),dot(plaza,vec2(.39,-.92)));
+  float joints=smoothstep(.39,.5,abs(fract(brickG.x*2.)-.5))*(1.-smoothstep(.025,.12,fp));
+  float red=max(1.-smoothstep(20.-aa,20.+aa,court),1.-smoothstep(5.-aa,5.+aa,pathTo(p,vec2(509.,405.),vec2(528.,461.))));
+  surfaceG=mix(surfaceG,vec3(.25,.108,.067)*(.85+.3*grain+.15*joints),red);
+  surfaceG=mix(surfaceG,stone,1.-smoothstep(5.-aa,5.+aa,court));
+  // Painted bays across Main Street. Align both rows to the aisle.
+  vec2 a=p-vec2(294.,302.);
+  vec2 lot=vec2(dot(a,vec2(.819,-.574)),dot(a,vec2(.574,.819)));
+  float span=min(min(lot.x,197.-lot.x),min(lot.y,78.-lot.y));
+  float lots=smoothstep(-aa,aa,span);
+  float edge=min(lot.y,78.-lot.y);
+  float stripe=abs(fract((lot.x+1.)/11.6)-.5)*11.6;
+  float paint=(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
+  vec3 bay=mix(vec3(.116,.114,.11)*(.91+.18*grain),vec3(.68,.65,.56),paint);
+  float k=max(walkG,lots);
+  land=mix(land,mix(surfaceG,bay,lots),k);
+  paving=mix(paving,1.,k);lawn*=1.-k;
+}
+
 uniform sampler2D uZone;          // metres into the hull's glass, on a square-root scale
 uniform float uZoneRange;
 uniform sampler2DArray uGndTex;   // grass, forest floor, soil (the Webster drive's ground tiles)
+uniform vec4 uSurvey;
+uniform vec3 uSurveyA, uSurveyB;
+uniform float uSurveyOk[16];
 uniform sampler2DArray uMatTex;   // the surface set: asphalt is layer 2, concrete 3, granite 4
 uniform vec2 uTex0;               // this chunk's corner, modulo 48 m, so texture coordinates stay small and exact
 uniform vec2 uUvScale;            // 1 / the map's size: a map point's place on the whole-map textures (cover, sdf)
@@ -20040,6 +20083,53 @@ void main() {
       if (woods > 0.0) land = mix(land, autumnWoods(land, m, h, fp), woods);
     }
   }
+  // Street level, 2025 MassGIS. Project in a frame near the camera.
+  // Use relative contrast to keep parked cars and the original sun's
+  // shadows subdued. Do this before road paint, curbs, wear and snow.
+  if (uSurvey.w > .5 && dist < 133. && kLc > 0. && lc < 20 && paved < .99) {
+    vec3 relG = vec3(m-uSurvey.xy,1.);
+    vec2 box = vec2(dot(relG,uSurveyA),dot(relG,uSurveyB));
+    vec2 limitG = min(box,4.-box);
+    float amount = smoothstep(.06,.46,min(limitG.x,limitG.y)) *
+        smoothstep(.06,.22,uSunCol.r)*(1.-uWinter)*(1.-smoothstep(90.,133.,dist));
+    if (amount > .001) {
+      vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
+      vec2 side = fract(cell)-.5;
+      ivec2 indexG = ivec2(cell);
+      int k = indexG.x+indexG.y*4;
+      float have = uSurveyOk[k];
+      int kx = (indexG.x+(side.x<0.?3:1))%4, ky = (indexG.y+(side.y<0.?3:1))%4;
+      vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
+      have = min(have, mix(1.,uSurveyOk[kx+4*indexG.y],seam.x));
+      have = min(have, mix(1.,uSurveyOk[indexG.x+4*ky],seam.y));
+      amount *= have;
+      // This texture uses the material set's existing sRGB decode.
+      vec3 sampleG = vec3(cell*.25,8.);
+      float lodG = clamp(log2(max(.22,fp)/.22),0.,3.);
+      vec3 sig = textureLod(uMatTex,sampleG,lodG).rgb;
+      vec4 contextG = textureLod(uMatTex,sampleG,4.);
+      float avgG = contextG.r;
+      if (lcLawn>.0 && amount>.01) {
+        float groundG=textureLod(uMatTex,sampleG,max(lodG,1.35)).a;
+        float hard=amount*lcLawn*smoothstep(.55,.84,.63*groundG+.37*contextG.a);
+        land=mix(land,vec3(.126,.123,.12),hard);
+        lcPave=mix(lcPave,1.,hard);
+        lcLawn*=1.-hard;
+      }
+      float contrastG = clamp((sig.r+.082)/(avgG+.082),.55,1.65);
+      float toneG = clamp(.71+1.65*avgG,.83,1.28);
+      float grassG = smoothstep(.24,.49,sig.g);
+      float fieldG = max(lcLawn,lc>=3 && lc<=5 ? kLc : 0.);
+      float strengthG = max(lcPave,max(lcSoil,fieldG*.8));
+      vec3 tintG = mix(vec3(1.05,.98,.91),vec3(.87,1.07,.89),grassG)*(.84+.16*contrastG);
+      vec3 fineG = land*mix(1.,toneG*contrastG,.68)*mix(vec3(1.),tintG,fieldG);
+      float paintG = min(1.,sig.b*1.6)*lcPave*(1.-grassG);
+      fineG = mix(fineG,vec3(.54,.53,.48),.76*paintG);
+      land = mix(land,fineG,amount*strengthG*(1.-water));
+    }
+  }
+  if (dist<800. && abs(m.x-148520.)<55. && abs(m.y-92290.)<55. && paved<.99)
+    townGreen(m,fp,nC,land,lcPave,lcLawn);
   // wet margin and a pale strand right at the waterline
   land = mix(land, vec3(0.30, 0.27, 0.20), (1.0 - smoothstep(0.0, 14.0, sdf)) * 0.55);
 
@@ -20454,6 +20544,14 @@ void main() {
   vec3 pos = position;
   vec3 nrm = normal;
   #ifdef DRIVER_BODY
+    #ifdef CABIN
+    if (aWheel>.5) {
+      mat2 grip = rotateWheel(-uRolling.y*12.0), rake = rotateWheel(-.31);
+      pos.xy = grip*pos.xy; nrm.xy = grip*nrm.xy;
+      pos.yz = rake*pos.yz; nrm.yz = rake*nrm.yz;
+      pos += vec3(-.31,.865,-.522);
+    }
+    #else
     if (abs(aWheel)>.5) {
       vec3 hub=vec3(sign(pos.x)*.775,.33,aWheel<0.?-1.4:1.36);
       pos -= hub;
@@ -20462,6 +20560,7 @@ void main() {
       pos.xz = steer*pos.xz; nrm.xz = steer*nrm.xz;
       pos += hub;
     }
+    #endif
   #endif
   vCol = aCol;
   vCol2 = vec3(0.0);
@@ -21141,6 +21240,9 @@ void main() {
       vec3 Hh = normalize(Ld + V);
       float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
       float shiny = vStyle > 0.5 || alb.b > alb.r * 1.4 || max(alb.r, alb.g) > 0.3 ? 1.0 : 0.25;          // paint, lamps and glass; not tyres or trim
+      #ifdef CABIN
+        if(alb.r<.28) shiny=.035;
+      #endif
       col += shiny * (sunE * shG * pow(max(dot(N, Hh), 0.0), 220.0) * 1.6 * step(0.0, dot(N, Ld)) + uSkyRefl * fres * 0.55);
       float daylight = smoothstep(.06,.22,uSunCol.r);
       if (daylight>0. && dot(vRel,vRel)<6400. && vStyle < 8.5) {
@@ -21161,6 +21263,11 @@ void main() {
         #endif
       }
     }
+    #endif
+    #ifdef CABIN
+      // The dash is inside the car. The hood sees the same light as the
+      // other vehicles. Keep the driver's side of the glass clear.
+      if (alb.r<.28) col *= .48+.28*max(N.y,0.);
     #endif
     #ifdef DRIVER_LAMPS
       if(vObj.z>0.0) {
@@ -28706,6 +28813,199 @@ void main() {
     }
   }
 
+  // src/green.js
+  function squarePoint(x, y) {
+    const dx2 = x - 272.6065, dy2 = y - 492.64076;
+    return [148480 + 0.22204 * dx2 - 987e-6 * dy2, 92275.5 - 991e-6 * dx2 - 0.22122 * dy2];
+  }
+  var site = (k, x, y, h) => {
+    const [e, n] = squarePoint(x, y);
+    return { k, x: e, y: n, h, square: true };
+  };
+  var squareSites = [
+    site("column", 469, 495, 12.192),
+    site("honor", 533, 483, 3.65)
+  ];
+
+  // src/square.js
+  function squareModel(lm2) {
+    const p = [], n = [], c = [];
+    const stone = [0.34, 0.318, 0.281], white = [0.53, 0.499, 0.46], edge = [0.205, 0.199, 0.183], bronze = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron = [0.013, 0.017, 0.018], slate = [0.032, 0.036, 0.041];
+    function add2(g2, x, y, z, col, ry2 = 0, rz = 0) {
+      g2.rotateZ(rz);
+      g2.rotateY(ry2);
+      g2.translate(x, 0.5 + y, z);
+      const a = g2.attributes.position.array, b = g2.attributes.normal.array, ix2 = g2.index?.array;
+      for (let j = 0; j < (ix2 ? ix2.length : a.length / 3); j++) {
+        const i = (ix2 ? ix2[j] : j) * 3;
+        p.push(a[i], a[i + 1], a[i + 2]);
+        n.push(b[i], b[i + 1], b[i + 2]);
+        c.push(...col);
+      }
+    }
+    const box = (x, y, z, w, h, d, col, rot = 0) => add2(new qi(w, h, d), x, y, z, col, rot);
+    const taper2 = (x, y, z, r, t, h, col, sides2 = 16, rot = 0) => add2(new Rr(t, r, h, sides2), x, y, z, col, rot);
+    const form = (x, y, z, rx2, ry2, rz, col, angle = 0, lean = 0) => add2(new zr(1, 10, 8).scale(rx2, ry2, rz), x, y, z, col, angle, lean);
+    const front = Math.PI + 0.5;
+    function statue(x, y, z, angle, pose) {
+      const ca2 = Math.cos(angle), sa2 = Math.sin(angle);
+      const local = (u, v, d) => [x + u * ca2 + d * sa2, y + v, z - u * sa2 + d * ca2];
+      const ell = (u, v, d, a, b, h, col, tilt = 0) => form(...local(u, v, d), a, b, h, col, angle, tilt);
+      for (const j of [-1, 1]) {
+        const dz = pose % 2 ? j * 0.066 : -j * 0.046;
+        ell(j * 0.128, 0.07, dz + 0.04, 0.086, 0.071, 0.159, bronze);
+        ell(j * 0.115, 0.45, dz, 0.092, 0.41, 0.116, bronze, 0.04 * j);
+        const lifted = j === 1 && (pose === 0 || pose === 2);
+        ell(j * 0.238, 1.24, 0.018, 0.091, 0.24, 0.106, bronze, 0.21 * j);
+        ell(j * 0.245, lifted ? 1.16 : 1.01, 0.128, 0.072, 0.184, 0.082, patina, lifted ? -0.46 : 0.63 * j);
+        ell(j * (lifted ? 0.322 : 0.155), lifted ? 1.3 : 0.9, 0.16, 0.066, 0.077, 0.068, bronze);
+      }
+      taper2(x, y + 0.92, z, 0.271, 0.196, 0.42, bronze, 12);
+      ell(0, 1.25, 0, 0.242, 0.27, 0.157, bronze);
+      taper2(x, y + 1.06, z, 0.221, 0.218, 0.056, patina, 12);
+      ell(0, 1.485, 0.011, 0.084, 0.119, 0.087, bronze);
+      ell(0, 1.644, 0.016, 0.113, 0.156, 0.129, patina);
+      ell(0, 1.631, 0.14, 0.03, 0.044, 0.037, bronze);
+      ell(0, 1.743, 0.07, 0.149, 0.024, 0.166, bronze);
+      ell(0, 1.778, 0, 0.128, 0.056, 0.126, bronze);
+      if (!pose) {
+        taper2(...local(0.337, 1.096, 0.16), 0.024, 0.024, 2.18, patina, 8);
+        for (let i = 0; i < 8; i++) box(
+          ...local(0.395 + i * 0.092, 1.78 - i * 0.031, 0.16 + Math.sin(i * 1.3) * 0.068),
+          0.119,
+          0.73 + i * 0.028,
+          0.046,
+          i % 2 ? bronze : patina,
+          angle + 0.44 * Math.cos(i * 1.3)
+        );
+      }
+    }
+    if (lm2.k === "column") {
+      for (const [y, w, h, col] of [
+        [-0.19, 4.98, 0.92, edge],
+        [0.39, 4.56, 0.25, stone],
+        [0.625, 4.09, 0.22, white],
+        [1.42, 3.39, 1.38, stone],
+        [2.19, 3.56, 0.18, white],
+        [2.38, 2.95, 0.21, edge],
+        [2.92, 2.32, 0.94, stone],
+        [3.48, 2.48, 0.19, white],
+        [3.68, 2.11, 0.21, edge],
+        [3.9, 1.94, 0.24, white],
+        [9.57, 1.62, 0.16, stone],
+        [9.725, 1.84, 0.15, white],
+        [9.86, 1.58, 0.12, edge],
+        [9.96, 1.46, 0.09, stone]
+      ]) box(0, y, 0, w, h, w, col, front);
+      taper2(0, 6.755, 0, 1.16, 0.912, 5.486, stone, 4, front + Math.PI / 4);
+      for (let j = 0; j < 4; j++) {
+        const a = front + j * Math.PI / 2, b = a + Math.PI / 4, x = 2.15 * Math.sin(b), z = 2.15 * Math.cos(b);
+        box(x, 1.52, z, 0.99, 1.84, 0.99, stone, front);
+        box(x, 2.425, z, 1.13, 0.19, 1.13, white, front);
+        statue(x, 2.52, z, b, j + 1);
+        box(1.7 * Math.sin(a), 1.41, 1.7 * Math.cos(a), 1.65, 1.06, 0.064, bronze, a);
+        box(1.74 * Math.sin(a), 1.82, 1.74 * Math.cos(a), 1.3, 0.035, 0.017, patina, a);
+        for (let k = -2; k <= 2; k++) box(
+          0.68 * Math.sin(a) + k * 0.251 * Math.cos(a),
+          9.31,
+          0.68 * Math.cos(a) - k * 0.251 * Math.sin(a),
+          0.136,
+          0.39,
+          0.2,
+          white,
+          a
+        );
+      }
+      statue(0, 10.005, 0, front, 0);
+      for (let j = 0; j < 96; j++) {
+        const a = j * Math.PI / 48, x = 4.52 * Math.sin(a), z = 4.52 * Math.cos(a), post = j % 8 === 0;
+        taper2(x, 0.298, z, post ? 0.062 : 0.018, post ? 0.062 : 0.018, post ? 1.84 : 1.64, iron, 6);
+        taper2(x, post ? 1.28 : 1.155, z, post ? 0.111 : 0.039, 4e-3, post ? 0.151 : 0.079, iron, 6);
+        for (const h of [0.18, 1.03]) box(x, h, z, 0.302, 0.04, 0.04, iron, a);
+      }
+    } else {
+      const a02 = -0.4;
+      for (let i = 0; i < 32; i++) {
+        const a = a02 + Math.PI * ((i + 0.5) / 32 - 0.5), x = 6.78 * Math.sin(a), z = 6.78 * Math.cos(a);
+        box(x, 0.24, z, 0.675, 1.21, 0.4, edge, a);
+        box(x, 0.89, z, 0.69, 0.13, 0.48, white, a);
+      }
+      for (let j = -3; j <= 3; j++) {
+        const a = a02 + j * 0.423, x = 5.11 * Math.sin(a), z = 5.11 * Math.cos(a);
+        box(x, 0.05, z, 1.54, 0.58, 0.83, edge, a);
+        box(x, 0.76, z, 1.18, 1.08, 0.35, j === 2 ? slate : stone, a);
+        box(x, 0.91, z, 1.01, 0.56, 0.377, bronze, a);
+        if (!j) {
+          box(x, 1.42, z, 1.29, 0.28, 0.76, white, a);
+          statue(x, 1.56, z, a + Math.PI, 2);
+        }
+      }
+    }
+    const g = new Yt();
+    for (const [key3, data] of [["position", p], ["normal", n], ["aCol", c]])
+      g.setAttribute(key3, new At(data, 3));
+    return g;
+  }
+
+  // src/cabin.js
+  function cabinGeometry() {
+    const pos = [], color = [], wheel = [], ids = [];
+    const rubber = [5e-3, 6e-3, 7e-3], pad = [0.018, 0.019, 0.021], trim = [0.04, 0.042, 0.043];
+    function sheet(nx2, ny2, point, paint, spins = false) {
+      const first = pos.length / 3;
+      for (let j = 0; j <= ny2; j++) for (let i = 0; i <= nx2; i++) {
+        const u = i / nx2, v = j / ny2;
+        pos.push(...point(u, v));
+        color.push(...typeof paint === "function" ? paint(u, v) : paint);
+        wheel.push(spins ? 1 : 0);
+        if (i && j) {
+          const k = first + j * (nx2 + 1) + i;
+          ids.push(k - nx2 - 2, k - nx2 - 1, k, k - nx2 - 2, k, k - 1);
+        }
+      }
+    }
+    const bump = (x) => Math.exp(-x * x);
+    sheet(76, 22, (u, v) => {
+      const a = u * 2 - 1, s30 = Math.abs(a);
+      const f = 0.929 + v * 1.34;
+      const y = 0.956 - 0.089 * v - 0.064 * Math.max(0, (v - 0.78) / 0.22) ** 1.6 - 0.035 * a * a - 0.053 * s30 ** 10 + 0.019 * bump((s30 - 0.68 - 0.075 * v) / 0.105) - 9e-3 * bump((s30 - 0.84) / 0.043);
+      return [a * (0.902 - 0.056 * v * v * v), y, -f];
+    }, (u, v) => [0.48, 0.057, 0.042].map((x) => x * (0.55 + 0.45 * Math.min(1, v * 6))));
+    const dash = (x, f) => 0.931 - 0.036 * x * x + 0.08 * bump((x + 0.31) / 0.225) * bump((f - 0.6) / 0.185);
+    sheet(64, 16, (u, v) => {
+      const x = u * 1.79 - 0.895, f = 0.27 + v * 0.704;
+      return [x, dash(x, f) - 0.083 * (1 - v) ** 6, -f];
+    }, (u, v) => v > 0.93 ? rubber : pad);
+    const strip = (l, r, f, w, z, col) => sheet(18, 1, (u, v) => {
+      const x = l + (r - l) * u, d = f + v * w;
+      return [x, dash(x, d) + z, -d];
+    }, col);
+    for (let i = 0; i < 2; i++) {
+      const x = -0.66 + i * 0.695;
+      strip(x, x + 0.625, 0.785, 0.057, 3e-3, rubber);
+      for (let j = 0; j < 3; j++) strip(x, x + 0.625, 0.79 + j * 0.018, 5e-3, 4e-3, trim);
+    }
+    strip(-0.84, 0.84, 0.88, 0.045, 5e-3, rubber);
+    strip(-0.84, 0.84, 0.89, 6e-3, 6e-3, trim);
+    for (const x of [-0.724, 0.015]) {
+      sheet(16, 5, (u, v) => [x + u * 0.694, 0.946 + 0.015 * Math.sin(u * 3.14) + 0.01 * Math.sin(v * 3.14), -0.91 + 0.08 * (1 - u) ** 2 - 0.022 * v], rubber);
+      sheet(1, 2, (u, v) => [x + 0.315 + u * 0.401, 0.965 - 0.021 * u + 5e-3 * (v === 0.5 ? 1 : 0), -0.915 - 0.031 * v + 0.019 * u], trim);
+      sheet(1, 1, (u, v) => [x + 0.285 + 0.105 * u, 0.972, -0.9 - v * 0.039], rubber);
+    }
+    sheet(192, 18, (u, v) => {
+      const t = u * Math.PI * 2, a = v * Math.PI * 2;
+      const r = 0.176 + 0.0178 * Math.cos(a);
+      return [r * Math.sin(t), r * Math.cos(t), 0.019 * Math.sin(a)];
+    }, (u, v) => u < 9e-3 || u > 0.991 ? [0.21, 0.178, 0.124] : v > 0.35 && v < 0.42 && Math.floor(192 * u) % 2 === 0 ? [0.12, 0.087, 0.052] : [8e-3, 8e-3, 9e-3], true);
+    const geo = new Yt();
+    geo.setAttribute("position", new At(pos, 3));
+    geo.setAttribute("aCol", new At(color, 3));
+    geo.setAttribute("aWheel", new At(wheel, 1));
+    geo.setIndex(ids);
+    geo.computeVertexNormals();
+    return geo;
+  }
+
   // src/player.js
   var e3 = [0, 0, 0];
   var n3 = [0, 0, 0];
@@ -29113,8 +29413,12 @@ void main() {
       const [body2, lamps] = carGeometries();
       this.mesh = new Ce(body2, mat(0, { GLOSS: 1, DRIVER_BODY: 1 }));
       this.mesh.material.uniforms.uRolling = { value: new et() };
+      this.cabin = new Ce(cabinGeometry(), mat(0, { GLOSS: 1, DRIVER_BODY: 1, CABIN: 1 }));
+      this.cabin.material.uniforms.uRolling = this.mesh.material.uniforms.uRolling;
+      this.cabin.material.side = Bn;
+      this.cabin.visible = false;
       this.lamps = new Ce(lamps, mat(4, { DRIVER_LAMPS: 1 }));
-      for (const m of [this.mesh, this.lamps]) {
+      for (const m of [this.mesh, this.lamps, this.cabin]) {
         m.matrixAutoUpdate = false;
         m.frustumCulled = false;
         game2.scene.add(m);
@@ -29585,6 +29889,25 @@ void main() {
           }
         }
       }
+      for (const site2 of squareSites) {
+        if (Math.abs(site2.x - mx2) > 2 * cs2 || Math.abs(site2.y - my2) > 2 * cs2) continue;
+        if (site2.k === "column") {
+          add(polys, Array.from({ length: 24 }, (_, i) => [site2.x + 4.54 * Math.cos(i * Math.PI / 12), site2.y + 4.54 * Math.sin(i * Math.PI / 12)]), "memorial", 0);
+          polys[polys.length - 1].cameraHeight = site2.h;
+        } else {
+          const pt = (a, r) => [site2.x + Math.sin(a) * r, site2.y - Math.cos(a) * r];
+          for (let i = -8; i < 8; i++) {
+            const a = -0.4 + i * Math.PI / 16, b = a + Math.PI / 16;
+            add(polys, [pt(a, 6.58), pt(a, 7), pt(b, 7), pt(b, 6.58)], "memorial", 0);
+            polys[polys.length - 1].cameraHeight = 0.95;
+          }
+          for (let j = -3; j <= 3; j++) {
+            const a = -0.4 + j * 0.423;
+            add(polys, [pt(a - 0.15, 4.7), pt(a - 0.15, 5.53), pt(a + 0.15, 5.53), pt(a + 0.15, 4.7)], "memorial", 0);
+            polys[polys.length - 1].cameraHeight = j === 0 ? 3.4 : 1.3;
+          }
+        }
+      }
       const W = w.walls;
       if (W) {
         const seen = /* @__PURE__ */ new Set();
@@ -29829,10 +30152,13 @@ void main() {
         this.camInTunnel = k.tun;
       } else if (this.cam.kind === 1) {
         yaw = c.hdg + this.cam.yaw;
-        pitch = this.cam.pitch + c.pitch * 0.6;
-        cm2[0] = c.mx + Math.sin(c.hdg) * 0.2;
-        cm2[1] = c.my + Math.cos(c.hdg) * 0.2;
-        cm2[2] = c.h + 1.28;
+        pitch = this.cam.pitch + c.pitch * Math.cos(this.cam.yaw);
+        const x = -0.31 * Math.cos(c.roll) + 1.27 * Math.sin(c.roll);
+        const y = 0.31 * Math.sin(c.roll) + 1.27 * Math.cos(c.roll);
+        const f2 = 0.155 * Math.cos(c.pitch) - y * Math.sin(c.pitch);
+        cm2[0] = c.mx + Math.sin(c.hdg) * f2 + Math.cos(c.hdg) * x;
+        cm2[1] = c.my + Math.cos(c.hdg) * f2 - Math.sin(c.hdg) * x;
+        cm2[2] = c.h + y * Math.cos(c.pitch) + 0.155 * Math.sin(c.pitch);
       } else {
         let D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H = this.cam.kind === 2 ? 9 : 2.5;
         yaw = c.hdg + this.cam.yaw;
@@ -29892,6 +30218,7 @@ void main() {
       const c = this.car, camC = this.camC;
       const show = !(this.mode === "drive" && (this.cam.kind === 1 || this.tightCam));
       this.mesh.visible = this.lamps.visible = show;
+      this.cabin.visible = this.mode === "drive" && this.cam.kind === 1 && !c.water;
       cyl(c.mx, c.my, c.h + (c.water ? -0.25 : 0), p3);
       frame(c.my, e3, n3, u3);
       const sy2 = Math.sin(c.hdg), cy2 = Math.cos(c.hdg);
@@ -29902,7 +30229,7 @@ void main() {
       const u0x = r0y * fz - r0z * fy2, u0y = r0z * fx2 - r0x * fz, u0z = r0x * fy2 - r0y * fx2;
       const rx2 = cr2 * r0x - sr2 * u0x, ry2 = cr2 * r0y - sr2 * u0y, rz = cr2 * r0z - sr2 * u0z;
       const ux2 = cr2 * u0x + sr2 * r0x, uy2 = cr2 * u0y + sr2 * r0y, uz = cr2 * u0z + sr2 * r0z;
-      for (const m of [this.mesh, this.lamps]) {
+      for (const m of [this.mesh, this.lamps, this.cabin]) {
         m.matrix.set(rx2, ux2, -fx2, p3[0] - camC[0], ry2, uy2, -fy2, p3[1] - camC[1], rz, uz, -fz, p3[2] - camC[2], 0, 0, 0, 1);
         m.matrixWorld.copy(m.matrix);
       }
@@ -30058,6 +30385,22 @@ void main() {
     };
   }
 
+  // src/projection.js
+  function lonLat(e, n) {
+    const A = 6378137, F = 1 / 298.257222101, E2 = 2 * F - F * F, E = Math.sqrt(E2), rad = Math.PI / 180;
+    const m = (p4) => Math.cos(p4) / Math.sqrt(1 - E2 * Math.sin(p4) ** 2);
+    const t = (p4) => Math.tan(Math.PI / 4 - p4 / 2) / ((1 - E * Math.sin(p4)) / (1 + E * Math.sin(p4))) ** (E / 2);
+    const p1 = (41 + 43 / 60) * rad, p2 = (42 + 41 / 60) * rad, p02 = 41 * rad, l02 = -71.5 * rad;
+    const N = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N * t(p1) ** N), R02 = A * Fc2 * t(p02) ** N;
+    const x = e - 2e5, y = R02 - (n - 75e4), r = Math.sign(N) * Math.hypot(x, y), tt = (r / (A * Fc2)) ** (1 / N);
+    let p = Math.PI / 2 - 2 * Math.atan(tt);
+    for (let k = 0; k < 8; k++) {
+      const sp = Math.sin(p);
+      p = Math.PI / 2 - 2 * Math.atan(tt * ((1 - E * sp) / (1 + E * sp)) ** (E / 2));
+    }
+    return [(Math.atan2(x, y) / N + l02) / rad, p / rad];
+  }
+
   // src/atlas.js
   function key2(s30) {
     return s30.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/borough\b/g, "boro").replace(/\bstreet\b/g, "st").replace(/\bavenue\b/g, "ave").replace(/\bdrive\b/g, "dr").replace(/\broad\b/g, "rd").replace(/\blane\b/g, "ln").replace(/\bboulevard\b/g, "blvd");
@@ -30139,20 +30482,6 @@ void main() {
     "river",
     "stream"
   ];
-  function lonLat(e, n) {
-    const A = 6378137, F = 1 / 298.257222101, E2 = 2 * F - F * F, E = Math.sqrt(E2), rad = Math.PI / 180;
-    const m = (p4) => Math.cos(p4) / Math.sqrt(1 - E2 * Math.sin(p4) ** 2);
-    const t = (p4) => Math.tan(Math.PI / 4 - p4 / 2) / ((1 - E * Math.sin(p4)) / (1 + E * Math.sin(p4))) ** (E / 2);
-    const p1 = (41 + 43 / 60) * rad, p2 = (42 + 41 / 60) * rad, p02 = 41 * rad, l02 = -71.5 * rad;
-    const N = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N * t(p1) ** N), R02 = A * Fc2 * t(p02) ** N;
-    const x = e - 2e5, y = R02 - (n - 75e4), r = Math.sign(N) * Math.hypot(x, y), tt = (r / (A * Fc2)) ** (1 / N);
-    let p = Math.PI / 2 - 2 * Math.atan(tt);
-    for (let k = 0; k < 8; k++) {
-      const sp = Math.sin(p);
-      p = Math.PI / 2 - 2 * Math.atan(tt * ((1 - E * sp) / (1 + E * sp)) ** (E / 2));
-    }
-    return [(Math.atan2(x, y) / N + l02) / rad, p / rad];
-  }
   var UI = class {
     constructor(game2) {
       this.g = game2;
@@ -30161,6 +30490,11 @@ void main() {
       this.stickX = 0;
       this.stickY = 0;
       this.labelsOn = true;
+      this.seatLabels = false;
+      this.showToolsUntil = 0;
+      window.addEventListener("pointermove", () => {
+        this.showToolsUntil = performance.now() + 2400;
+      }, { passive: true });
       this.hudT = 0;
       this.toastT = 0;
       this.perfOn = false;
@@ -30238,7 +30572,7 @@ void main() {
           }
         }
       }
-      if (!this.labelsOn || !g.started || g.player.camInTunnel) {
+      if (!this.namesVisible() || !g.started || g.player.camInTunnel) {
         for (const s30 of pool) if (s30.el.style.display !== "none") s30.el.style.display = "none";
         return;
       }
@@ -30438,6 +30772,13 @@ void main() {
       this.hudT -= dt;
       if (this.hudT > 0 || !g.started) return;
       this.hudT = 0.12;
+      const seat = this.inSeat();
+      $("hud").classList.toggle("seat", seat);
+      $("tools").classList.toggle("stowed", seat && performance.now() > this.showToolsUntil);
+      if (seat !== this.seated) {
+        this.seated = seat;
+        $("b-labels").setAttribute("aria-pressed", String(this.namesVisible()));
+      }
       this.avoid = ["place", "tools", "dash", "radio", ...this.toastT > 0 ? ["toast"] : []].map((id2) => {
         const r = $(id2).getBoundingClientRect();
         return [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4];
@@ -30705,7 +31046,7 @@ void main() {
         url,
         "Place: map " + r1(mx2) + ", " + r1(my2) + " (" + lat.toFixed(5) + " N, " + (-lon).toFixed(5) + " W), " + (fly ? "flying at " : walk ? "on foot at " : "at ") + el.toFixed(1) + " m" + (walk ? " (the car is at map " + r1(c.mx) + ", " + r1(c.my) + ")" : ""),
         (fly ? "Flying over " : "Driving on ") + way + (fly ? "" : ", heading " + Math.round(hdg) + "\xB0"),
-        "View: " + (fly ? "jetpack, turned " + Math.round((f.yaw * deg % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f.pitch * deg) + "\xB0" : ["chase", "hood", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg) + "\xB0"),
+        "View: " + (fly ? "jetpack, turned " + Math.round((f.yaw * deg % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f.pitch * deg) + "\xB0" : ["chase", "driver", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg) + "\xB0"),
         "Time: " + ((hh + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM") + (g.sky.running ? "" : ", the sun held still") + "; detail " + g.qualityName + "; " + Math.round(1e3 / g.rawMs) + " fps; build " + (build ? build[1].slice(0, 10) : "local"),
         "Picture: " + file
       ].join("\n");
@@ -30789,11 +31130,19 @@ void main() {
       c.kind = (c.kind + 1) % 3;
       c.yaw = 0;
       c.pitch = c.kind === 1 ? 0 : -0.07;
-      this.toast(["Chase camera", "Hood camera", "Wide camera"][c.kind]);
+      this.toast(["Chase camera", "Driver\u2019s seat", "Wide camera"][c.kind]);
+    }
+    inSeat() {
+      const p = this.g.player;
+      return p.mode === "drive" && p.cam.kind === 1;
+    }
+    namesVisible() {
+      return this.inSeat() ? this.seatLabels : this.labelsOn;
     }
     toggleLabels() {
-      this.labelsOn = !this.labelsOn;
-      $("b-labels").setAttribute("aria-pressed", String(this.labelsOn));
+      if (this.inSeat()) this.seatLabels = !this.seatLabels;
+      else this.labelsOn = !this.labelsOn;
+      $("b-labels").setAttribute("aria-pressed", String(this.namesVisible()));
     }
     async toggleDunkin() {
       const d = this.g.dunkin, on2 = await d.toggle();
@@ -34641,6 +34990,156 @@ void main() {
     }
   };
 
+  // src/ortho.js
+  var BASE = "https://tiles.arcgis.com/tiles/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Aerial_Imagery_2025/MapServer/tile/19/";
+  var HALF = 2 ** 18;
+  function tilePoint(e, n) {
+    const [lon, lat] = lonLat(e, n);
+    return [HALF * (1 + lon / 180), HALF * (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI)];
+  }
+  function groundSignal(p) {
+    const y = new Uint8Array(65536);
+    for (let i = 0, j = 0; i < y.length; i++, j += 4)
+      y[i] = p[j] * 54 + p[j + 1] * 183 + p[j + 2] * 19 >> 8;
+    const dirs = [
+      [3, 768],
+      [259, 767],
+      [514, 510],
+      [769, 253],
+      [768, 3],
+      [767, 259],
+      [510, 514],
+      [253, 769]
+    ];
+    for (let i = 0, j = 0; i < y.length; i++, j += 4) {
+      const v = y[i], x = i & 255;
+      let paint = 0;
+      if (v > 103 && x >= 5 && x < 251 && i >= 1280 && i < 64256) {
+        for (const [d, w] of dirs) {
+          const floor = Math.max(y[i - w], y[i + w]);
+          if (v - floor < 13) continue;
+          const ridge = Math.min(v, (y[i - d] + y[i + d]) * 0.5);
+          paint = Math.max(paint, ridge - floor - 9);
+        }
+      }
+      const green = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
+      const range = Math.max(p[j], p[j + 1], p[j + 2]) - Math.min(p[j], p[j + 1], p[j + 2]);
+      const neutral = Math.max(0, Math.min(1, (21 - range) / 11, (v - 83) / 48, (246 - v) / 30));
+      p[j] = Math.min(182, Math.max(60, v));
+      p[j + 1] = 125 + 2 * green;
+      p[j + 2] = Math.min(255, paint * 5);
+      p[j + 3] = Math.round(255 * neutral);
+    }
+    return p;
+  }
+  function tileLevels(p) {
+    const levels = [new Uint8Array(p.buffer, p.byteOffset, p.byteLength)];
+    for (let size = 256; size > 16; size /= 2) {
+      const last = levels[levels.length - 1], out = new Uint8Array(size * size);
+      for (let j = 0, k = 0; j < size; j += 2) for (let i = 0; i < size; i += 2) {
+        const a = 4 * (j * size + i), b = a + size * 4;
+        for (let c = 0; c < 3; c++) {
+          const x = last[a + c], y = last[a + c + 4], u = last[b + c], v = last[b + c + 4];
+          out[k++] = Math.round(0.5 * Math.sqrt(x * x + y * y + u * u + v * v));
+        }
+        out[k++] = last[a + 3] + last[a + 7] + last[b + 3] + last[b + 7] + 2 >> 2;
+      }
+      levels.push(out);
+    }
+    return levels;
+  }
+  var Ortho = class {
+    constructor(g) {
+      this.g = g;
+      this.U = g.U;
+      this.slots = Array.from({ length: 16 }, () => ({}));
+      this.next = this.retry = this.fail = this.busy = 0;
+      this.last = 0;
+      this.canvas = document.createElement("canvas");
+      this.canvas.width = this.canvas.height = 256;
+      this.ctx = this.canvas.getContext("2d", { willReadFrequently: true });
+    }
+    update(cam) {
+      const g = this.g, u = this.U, now = performance.now();
+      if (!g.matReady || g.title || cam[2] - g.groundUnderCam > 145 || u.uSunCol.value.x < 0.06 || u.uWinter.value >= 1 || g.player.camInTunnel) {
+        u.uSurvey.value.w = 0;
+        this.centre = null;
+        return;
+      }
+      const x = cam[0], y = cam[1];
+      if (!this.centre || Math.hypot(x - this.centre[0], y - this.centre[1]) > 12) {
+        this.centre = [x, y];
+        const e = x + g.meta.E0, n = y + g.meta.N0;
+        const [a, b] = tilePoint(e, n), [ax2, bx2] = tilePoint(e + 50, n), [ay2, by2] = tilePoint(e, n + 50);
+        const left = Math.round(a) - 2, top = Math.round(b) - 2;
+        u.uSurvey.value.set(x, y, left % 4, top % 4 + 1);
+        u.uSurveyA.value.set((ax2 - a) / 50, (ay2 - a) / 50, a - left);
+        u.uSurveyB.value.set((bx2 - b) / 50, (by2 - b) / 50, b - top);
+        const targets = [];
+        for (let r = top; r < top + 4; r++) for (let c = left; c < left + 4; c++) {
+          const k = r % 4 * 4 + c % 4, key3 = r + "/" + c;
+          if (this.slots[k].key !== key3) {
+            this.slots[k] = { key: key3, k };
+            u.uSurveyOk.value[k] = 0;
+          }
+          targets.push({ slot: this.slots[k], d: (r + 0.5 - b) ** 2 + (c + 0.5 - a) ** 2 });
+        }
+        this.order = targets.sort((a2, b2) => a2.d - b2.d).map((t) => t.slot);
+      }
+      const step = Math.min(0.12, (now - this.last) / 1100);
+      this.last = now;
+      for (const s30 of this.slots) if (s30.ready) {
+        const f = u.uSurveyOk.value;
+        f[s30.k] = Math.min(1, f[s30.k] + step);
+      }
+      if (now < this.next || now < this.retry || this.busy >= 3 || g.paused) return;
+      const slot = this.order.find((s30) => !s30.ready && !s30.busy && (!s30.retry || s30.retry < now));
+      if (!slot) return;
+      this.next = now + 170;
+      this.get(slot);
+    }
+    async get(s30) {
+      const ac2 = new AbortController(), timeout = setTimeout(() => ac2.abort(), 8500);
+      this.busy++;
+      s30.busy = true;
+      let bmp;
+      try {
+        const res = await fetch(BASE + s30.key, { signal: ac2.signal, credentials: "omit", referrerPolicy: "no-referrer", priority: "low" });
+        if (!res.ok || res.headers.get("blank-tile") === "true") throw Error("No coverage");
+        bmp = await createImageBitmap(await res.blob());
+        if (this.slots[s30.k] !== s30) return;
+        if (bmp.width !== 256 || bmp.height !== 256) throw Error("Tile size");
+        this.ctx.drawImage(bmp, 0, 0);
+        const data = this.ctx.getImageData(0, 0, 256, 256);
+        groundSignal(data.data);
+        const t = this.U.uMatTex.value, r = this.g.renderer;
+        const levels = tileLevels(data.data), auto = t.mipmapsAutoUpdate;
+        r.initTexture(t);
+        try {
+          t.mipmapsAutoUpdate = false;
+          levels.forEach((pixels, mip) => {
+            const size = 256 >> mip;
+            const src = new an(pixels, size, size);
+            const offset = new C(s30.k % 4 * size, (s30.k >> 2) * size, 8);
+            r.copyTextureToTexture(src, t, null, offset, 0, mip);
+          });
+        } finally {
+          t.mipmapsAutoUpdate = auto;
+        }
+        s30.ready = true;
+        this.fail = 0;
+      } catch {
+        s30.retry = performance.now() + 9e4;
+        if (++this.fail >= 4) this.retry = performance.now() + 18e4;
+      } finally {
+        clearTimeout(timeout);
+        bmp?.close();
+        s30.busy = false;
+        this.busy--;
+      }
+    }
+  };
+
   // src/aerial.js
   var S = 4096;
   var FADE_IN = 1.2;
@@ -35515,12 +36014,12 @@ void main() {
           break;
         case "order": {
           let best = null, bd2 = 1e9;
-          for (const site of st.sites) {
-            if (this.s.opened.includes(site.id)) continue;
-            const d = Math.hypot(site.at[0] - c.mx, dyw(c.my, site.at[1]));
+          for (const site2 of st.sites) {
+            if (this.s.opened.includes(site2.id)) continue;
+            const d = Math.hypot(site2.at[0] - c.mx, dyw(c.my, site2.at[1]));
             if (d < bd2) {
               bd2 = d;
-              best = site;
+              best = site2;
             }
           }
           this.navAt = best ? best.at : null;
@@ -35665,22 +36164,22 @@ void main() {
         if (f) f.focus();
       }
     }
-    openValve(st, site) {
-      const ui2 = this.console_(site.name, "The Quabbin");
-      ui2.body.innerHTML = site.text + "<p>Next to the plaque there is a brass wheel on a pipe that goes down into the ground.</p>";
+    openValve(st, site2) {
+      const ui2 = this.console_(site2.name, "The Quabbin");
+      ui2.body.innerHTML = site2.text + "<p>Next to the plaque there is a brass wheel on a pipe that goes down into the ground.</p>";
       ui2.btn("Open the valve", () => {
         const left = st.sites.filter((x) => !this.s.opened.includes(x.id)), next = left.reduce((a, b) => b.year < a.year ? b : a, left[0]);
-        if (site.id !== next.id) {
+        if (site2.id !== next.id) {
           this.s.opened = [];
           this.snd.rumble(0, 3, 0.5, 60);
           ui2.msg("The Island lurches, and every valve you had opened shuts again. That town was incorporated later than one you have left. Start over from the oldest.");
           return;
         }
-        this.s.opened.push(site.id);
+        this.s.opened.push(site2.id);
         this.snd.bell(196 * Math.pow(2, this.s.opened.length / 4), 0, 0.12);
         ui2.close();
         if (this.s.opened.length === 4) this.done();
-        else this.g.ui.toast(site.name + "'s valve is open: " + this.s.opened.length + " of 4");
+        else this.g.ui.toast(site2.name + "'s valve is open: " + this.s.opened.length + " of 4");
       });
       ui2.btn("Not yet", ui2.close, true);
     }
@@ -36691,6 +37190,9 @@ void main() {
       this.regionFails = /* @__PURE__ */ new Map();
       if (params.get("decks") === "0" && meta.tiles) delete meta.tiles.decks;
       setDecks(meta.tiles && meta.tiles.decks);
+      const home = meta.starts[0];
+      if (home?.n === "Webster, Main Street" && Math.abs(home.x - 148006.2) < 0.1)
+        Object.assign(home, { x: 148480, y: 92275.5, hdg: 57.65625 });
       this.meta = meta;
       const F = meta.files;
       const hk = F[this.quality.height] ? this.quality.height : "heightLo";
@@ -36863,10 +37365,15 @@ void main() {
         uAer0Block: { value: new et(-99, -99) },
         uAer0Ok: { value: new Float32Array(16) },
         uAerFar: { value: new et(5e3, 1e4) },
+        uSurvey: { value: new de(0, 0, 0, 0) },
+        uSurveyA: { value: new C() },
+        uSurveyB: { value: new C() },
+        uSurveyOk: { value: new Float32Array(16) },
         uPhotoMean: { value: Array.from({ length: 18 }, () => new C(0.05, 0.07, 0.03)) }
       };
       this.aerial = new Aerial(this);
       this.aerial.load(params);
+      if (this.aerial.near && this.quality.matSize === 1024 && !this.touch && !navigator.connection?.saveData && params.get("ortho") !== "0") this.ortho = new Ortho(this);
       this.loadMaterials();
       this.initShadow();
       setLoad("Waking the terrain crew", 0.66);
@@ -37172,6 +37679,14 @@ void main() {
           m.geometry = t.geoShadow;
         }
       }
+      for (const it of this.landmarks) if (it.lm.square) {
+        const m = it.mesh;
+        if (!k && m.visible) {
+          m.layers.enable(1);
+          sw.push(m, m.material);
+          m.material = this.depthMat.plain;
+        } else m.layers.disable(1);
+      }
       const car = p.mesh, tm2 = this.traffic && this.traffic.mesh;
       if (car.visible && !k) {
         car.layers.enable(1);
@@ -37212,8 +37727,9 @@ void main() {
     loadMaterials() {
       const names = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
       const mean = [[0.884, 0.884, 0.884], [0.059, 0.059, 0.06], [0.128, 0.128, 0.129], [0.387, 0.383, 0.37], [0.268, 0.263, 0.253], [0.295, 0.289, 0.274], [0.827, 0.823, 0.815], [0.517, 0.5, 0.483]];
+      const layers = names.length + (this.ortho ? 1 : 0);
       const mk = (data, S3) => {
-        const t = new Rs(data, S3, S3, names.length);
+        const t = new Rs(data, S3, S3, layers);
         t.format = on;
         t.type = cn;
         t.colorSpace = sn;
@@ -37227,7 +37743,7 @@ void main() {
         return t;
       };
       const enc = (v) => Math.round(255 * (v <= 31308e-7 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055));
-      const ph2 = new Uint8Array(4 * names.length);
+      const ph2 = new Uint8Array(4 * layers);
       mean.forEach((m, i) => {
         ph2[i * 4] = enc(m[0]);
         ph2[i * 4 + 1] = enc(m[1]);
@@ -37240,7 +37756,7 @@ void main() {
         const cv2 = document.createElement("canvas");
         cv2.width = cv2.height = S2;
         const ctx = cv2.getContext("2d", { willReadFrequently: true });
-        const data = new Uint8Array(S2 * S2 * 4 * names.length);
+        const data = new Uint8Array(S2 * S2 * 4 * layers);
         for (let i = 0; i < names.length; i++) {
           const res = await fetchRetry(vurl("data/mat/" + names[i] + ".webp"));
           if (!res.ok) throw new Error(names[i] + " " + res.status);
@@ -37512,7 +38028,7 @@ void main() {
         pc2.yaw = rc2.yaw;
         pc2.pitch = rc2.pitch;
       }
-      if (!this.story.active) this.ui.toast(this.exactStart ? "The spot from the report." : rs2 ? "Back where you left off. 1 goes home to Webster." : "Drive anywhere. Drag to look up at the rest of the state.");
+      if (!this.story.active) this.ui.toast(this.exactStart ? "The spot from the report." : rs2 ? "Back where you left off. 1 goes home to Webster." : this.touch ? "Drag to look up at the rest of the state." : "C for the driver\u2019s seat. Drag to look up at the rest of the state.");
     }
     // Where this browser last left the game.  Storage can be missing, empty or refused: then there is nothing to resume.
     loadSaved() {
@@ -37595,13 +38111,14 @@ void main() {
         return g;
       };
       const e = [0, 0, 0], n = [0, 0, 0], u = [0, 0, 0], p = new Float64Array(3);
-      for (const lm2 of this.meta.landmarks) {
+      for (const lm2 of [...this.meta.landmarks, ...squareSites]) {
         if (lm2.k === "light") continue;
         if (lm2.model && !lm2.far) continue;
         const gh = this.world.groundH(lm2.x, lm2.y, false);
         let geo, kind = 0, beacon = null;
         const H = lm2.h;
-        if (lm2.k === "tower") {
+        if (lm2.square) geo = squareModel(lm2);
+        else if (lm2.k === "tower") {
           geo = new qi(lm2.w, H, lm2.d);
           geo.translate(0, H / 2, 0);
           geo.rotateY(lm2.rot || 0);
@@ -37656,7 +38173,7 @@ void main() {
           }
         }
         const dx2 = it.pos[0] - camC[0], dy2 = it.pos[1] - camC[1], dz = it.pos[2] - camC[2];
-        const d = Math.hypot(dx2, dy2, dz), vis = d < 9e4 && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
+        const d = Math.hypot(dx2, dy2, dz), vis = d < (it.lm.square ? 1800 : 9e4) && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
         it.mesh.visible = vis;
         if (vis) {
           it.mesh.matrix.copy(it.basis);
@@ -37893,6 +38410,7 @@ void main() {
       if (this.farDecks) this.farDecks.update(camC);
       if (this.structures) this.structures.update(camC);
       if (this.aerial) this.aerial.update(p.camMap);
+      if (this.ortho) this.ortho.update(p.camMap);
       if (this.nightLights) this.nightLights.update(camC);
       const r = this.renderer, cam = this.camera;
       const agl = p.camMap[2] - this.groundUnderCam;
@@ -37916,7 +38434,7 @@ void main() {
         r.render(this.scene, cam);
         const calls = r.info.render.calls, tris = r.info.render.triangles;
         r.clearDepth();
-        cam.near = clamp2(agl * 0.02, 0.5, 40);
+        cam.near = p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5, 40);
         cam.far = nearFar;
         cam.updateProjectionMatrix();
         this.terrain.passVisibility(true, nearFar);
