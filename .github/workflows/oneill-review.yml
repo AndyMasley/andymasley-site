@@ -1,11 +1,11 @@
-name: Inspect the Lawrence ramp after streaming
+name: Inspect road surfaces under Interstate 495
 on:
   push:
     branches: [codex/oneill-street-review]
 permissions:
   contents: read
 jobs:
-  render:
+  profiles:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -22,9 +22,6 @@ jobs:
           node-version: 22
       - name: Prepare the published game data
         run: |
-          npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
           node scripts/prepare-oneill-assets.mjs
-      - name: Exercise the public bundles
-        run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+      - name: Measure roads and joints
+        run: node --max-old-space-size=5200 .github/profiles.mjs
