@@ -3752,13 +3752,45 @@
       site(M2, setM, W4[side], side === 0 || side === 2 ? w : d, cls, levels, seed, porch, split ? 0.45 : found, y0, yb, r1, r2, r3, env, lays && lays.get(side), mat, yardOf(env.reg, id));
     }
   }
+  function wallBox(M2, u, v, tu, tv, nu, nv) {
+    const a = [tu, 0, tv], b = [nu, 0, nv], up = [0, 1, 0];
+    const A = [-tu, 0, -tv], B = [-nu, 0, -nv], down = [0, -1, 0];
+    const pt = (x, y, z) => [u + tu * x + nu * z, y, v + tv * x + nv * z];
+    return (x, X, z, Z, y, Y, mask = 63) => {
+      if (X <= x || Z <= z || Y <= y) return;
+      const p = pt(x, y, z), q = pt(X, y, z), r = pt(X, y, Z), s = pt(x, y, Z);
+      const P2 = pt(x, Y, z), Q = pt(X, Y, z), R3 = pt(X, Y, Z), S = pt(x, Y, Z);
+      if (mask & 1) M2.face(q, r, R3, Q, a, b, up);
+      if (mask & 2) M2.face(s, p, P2, S, A, b, up);
+      if (mask & 4) M2.face(P2, Q, R3, S, up, a, b);
+      if (mask & 8) M2.face(s, r, q, p, down, a, b);
+      if (mask & 16) M2.face(r, s, S, R3, b, a, up);
+      if (mask & 32) M2.face(p, q, Q, P2, B, a, up);
+    };
+  }
+  function stairPlan(floor, base, door, len, edge, ground) {
+    let foot = ground(door, 1.5), plan;
+    const clearance = edge < 0 ? 10 : Math.max(0.32, edge - Math.min(1.25, edge * 0.4));
+    for (let pass = 0; pass < 3; pass++) {
+      const bottom = Math.max(base, Math.min(floor - 0.08, foot));
+      const height = floor - bottom;
+      const steps = Math.max(0, Math.min(14, Math.round(height / 0.177) - 1));
+      const direction = door + 1 + steps * 0.28 <= len ? 1 : door - 1 - steps * 0.28 >= 0 ? -1 : 0;
+      const turn = (steps > 5 || 1 + steps * 0.28 > clearance) && steps > 0 ? direction : 0;
+      const land = Math.min(turn ? 1.5 : 1, turn ? clearance : Math.max(0.24, clearance - steps * 0.25));
+      const tread = turn || !steps ? 0.28 : Math.min(0.28, Math.max(0, clearance - land) / steps);
+      const reach = turn ? land : land + steps * tread;
+      plan = { bottom, height, steps, turn, land, tread, rise: height / (steps + 1), reach };
+      if (pass === 2) break;
+      const h = turn ? ground(door + turn * (0.8 + steps * tread), land * 0.5) : ground(door, reach);
+      if (Math.abs(h - foot) < 0.025) break;
+      foot = h;
+    }
+    return plan;
+  }
   function porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, roofY, yb, stepAl, decks, fh, yd) {
     const pw = a1 - a0, rl = yd && yd.railing !== 255 ? yd.railing : -1, metalPosts = !!yd && yd.posts === 4;
-    const wbox = (b0, b1, o0, o12, ya, yb2, which) => {
-      const us = [p0u + tu * b0 + nu * o0, p0u + tu * b1 + nu * o0, p0u + tu * b0 + nu * o12, p0u + tu * b1 + nu * o12];
-      const vs = [p0v + tv * b0 + nv * o0, p0v + tv * b1 + nv * o0, p0v + tv * b0 + nv * o12, p0v + tv * b1 + nv * o12];
-      M2.box(Math.min(...us), Math.max(...us), ya, yb2, Math.min(...vs), Math.max(...vs), which);
-    };
+    const wbox = wallBox(M2, p0u, p0v, tu, tv, nu, nv);
     const steps = stepAl === stepAl;
     const high = floorY - (yb + 0.6) > 0.8;
     if (high) {
@@ -4084,11 +4116,7 @@
     let walkFrom = 0.25;
     let walkAl = du;
     let pSpan = null;
-    const wbox = (a0, a1, o0, o1, ya, yb2, which) => {
-      const us = [p0u + tu * a0 + nu * o0, p0u + tu * a1 + nu * o0, p0u + tu * a0 + nu * o1, p0u + tu * a1 + nu * o1];
-      const vs = [p0v + tv * a0 + nv * o0, p0v + tv * a1 + nv * o0, p0v + tv * a0 + nv * o1, p0v + tv * a1 + nv * o1];
-      M2.box(Math.min(...us), Math.max(...us), ya, yb2, Math.min(...vs), Math.max(...vs), which);
-    };
+    const wbox = wallBox(M2, p0u, p0v, tu, tv, nu, nv);
     if (porch && typeof porch === "object") {
       walkFrom = porch.walkFrom;
       pSpan = [porch.a0, porch.a1];
@@ -4103,10 +4131,10 @@
       walkFrom = porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, floorY + decks * fh - 0.25, yb, du, decks, fh, yd);
       pSpan = [a0, a1];
     } else if (found > 0.2 && len > 2.5) {
-      const H = floorY - yb;
-      const tr = Math.max(1, Math.min(10, Math.round(H / 0.18) - 1)), rise = H / (tr + 1), run = tr * 0.28;
-      const turn = tr <= 5 ? 0 : du + 0.8 + run <= len - 0.1 ? 1 : du - 0.8 - run >= 0.1 ? -1 : 0;
-      const land = turn ? 1.5 : 1;
+      const ground = (al, o) => env ? env.groundAt(p0u + tu * al + nu * o, p0v + tv * al + nv * o) : yb + 0.6;
+      const edge = env ? env.roadEdge(p0u + tu * du, p0v + tv * du, nu, nv, 6) : -1;
+      const { bottom, height: H, steps: tr, rise, turn, land, tread, reach } = stairPlan(floorY, yb, du, len, edge, ground);
+      const run = tr * tread;
       pSpan = turn > 0 ? [du - 0.8, du + 0.8 + run] : turn < 0 ? [du - 0.8 - run, du + 0.8] : [du - 0.8, du + 0.8];
       setM(MAT.CONCRETE);
       M2.W[0] = brickCore(cls, mat, env) ? -3 : 1.6;
@@ -4118,17 +4146,18 @@
         wbox(du - 0.8, du - 0.5, land - 0.3, land, yb, floorY - 0.32, 55);
         wbox(du + 0.5, du + 0.8, land - 0.3, land, yb, floorY - 0.32, 55);
       } else wbox(du - 0.8, du + 0.8, 0, land, yb, floorY, 55);
-      if (!turn) {
-        for (let i = 1; i <= tr; i++) wbox(du - 0.8, du + 0.8, land + (i - 1) * 0.28, land + i * 0.28, yb, floorY - i * rise, 55);
-        walkFrom = land + run;
-      } else {
-        for (let i = 1; i <= tr; i++) {
-          const a0 = turn > 0 ? du + 0.8 + (i - 1) * 0.28 : du - 0.8 - i * 0.28;
-          wbox(a0, a0 + 0.28, 0.05, land - 0.1, yb, floorY - i * rise, 55);
+      const open = H > 1.12;
+      for (let i = 1; i <= tr; i++) {
+        const top = floorY - i * rise, base = open && i < tr ? top - rise - 0.13 : Math.min(yb, bottom - 0.1);
+        if (!turn) {
+          wbox(du - 0.8, du + 0.8, land + (i - 1) * tread, land + i * tread, base, top, open ? 63 : 55);
+        } else {
+          const a0 = turn > 0 ? du + 0.8 + (i - 1) * tread : du - 0.8 - i * tread;
+          wbox(a0, a0 + tread, 0.05, land - 0.1, base, top, open ? 63 : 55);
         }
-        walkFrom = 0.1;
-        walkAl = du + turn * (0.8 + run + 0.62);
       }
+      walkFrom = turn ? 0.1 : reach;
+      if (turn) walkAl = du + turn * (0.8 + run + 0.62);
       if (H > 0.6) {
         setM(MAT.RAIL);
         M2.W[0] = 0;
@@ -4144,13 +4173,28 @@
           for (const sg of [-1, 1]) {
             const al = du + sg * 0.76, n = [tu * sg, tv * sg];
             railQ(Q(al, 0.05), Q(al, land), floorY, floorY, n);
-            railQ(Q(al, land), Q(al, walkFrom), floorY, yb + rise, n);
+            if (run > 0.01) railQ(Q(al, land), Q(al, walkFrom), floorY, bottom + rise, n);
           }
         } else {
           const far = du - turn * 0.78, foot = du + turn * (0.8 + run);
           railQ(Q(far, 0.05), Q(far, land - 0.02), floorY, floorY, [-tu * turn, -tv * turn]);
           railQ(Q(far, land - 0.02), Q(du + turn * 0.8, land - 0.02), floorY, floorY, [nu, nv]);
-          railQ(Q(du + turn * 0.8, land - 0.12), Q(foot, land - 0.12), floorY, yb + rise, [nu, nv]);
+          railQ(Q(du + turn * 0.8, land - 0.12), Q(foot, land - 0.12), floorY, bottom + rise, [nu, nv]);
+        }
+        if (brickCore(cls, mat, env)) {
+          setM(MAT.CARDARK);
+          const post3 = (a, o, y) => {
+            wbox(a - 0.034, a + 0.034, o - 0.034, o + 0.034, y - 0.14, y + 0.97, 55);
+            wbox(a - 0.056, a + 0.056, o - 0.056, o + 0.056, y + 0.94, y + 1.006, 55);
+          };
+          if (turn) {
+            post3(du - turn * 0.78, land - 0.02, floorY);
+            post3(du + turn * 0.8, land - 0.1, floorY);
+            post3(du + turn * (0.8 + run), land - 0.12, bottom + rise);
+          } else for (const s of [-1, 1]) {
+            post3(du + s * 0.76, land, floorY);
+            post3(du + s * 0.76, reach, bottom + rise);
+          }
         }
         M2.W[3] = -1;
       }

@@ -16186,12 +16186,12 @@ void main() {
     if (reg.endHw) return reg.endHw;
     const n = reg.nRoads, E = new Float32Array(n * 2).fill(NaN), px2 = reg.px, py2 = reg.py, rStart = reg.rStart, rCount = reg.rCount;
     const W = reg.endWay = new Int32Array(n * 2).fill(-1);
-    const G = /* @__PURE__ */ new Map(), key2 = (x, y) => Math.floor(x) * 1e5 + Math.floor(y);
+    const G = /* @__PURE__ */ new Map(), key3 = (x, y) => Math.floor(x) * 1e5 + Math.floor(y);
     const ok = (ri2) => reg.rCls[ri2] <= 13 && rCount[ri2] >= 2 && !reg.rTun[ri2];
     for (let ri2 = 0; ri2 < n; ri2++) {
       if (!ok(ri2)) continue;
       for (let e = 0; e < 2; e++) {
-        const q = e ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], k = key2(px2[q], py2[q]);
+        const q = e ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], k = key3(px2[q], py2[q]);
         let l = G.get(k);
         if (!l) G.set(k, l = []);
         l.push(ri2 * 2 + e);
@@ -16209,7 +16209,7 @@ void main() {
         const q = e ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], x = px2[q], y = py2[q];
         let other = -1, many = false;
         for (let j = -1; j <= 1 && !many; j++) for (let i = -1; i <= 1; i++) {
-          for (const v of G.get(key2(x + i, y + j)) || []) {
+          for (const v of G.get(key3(x + i, y + j)) || []) {
             const rj2 = v >> 1, ej = v & 1;
             if (rj2 === ri2) continue;
             const qj = ej ? rStart[rj2] + rCount[rj2] - 1 : rStart[rj2];
@@ -17066,8 +17066,8 @@ void main() {
       for (let wi2 = 0; wi2 < ws2.length / 5; wi2++) {
         const a = ws2[wi2 * 5], b = a + ws2[wi2 * 5 + 1] - 1;
         for (const p of [a, b]) {
-          const key2 = ekey(X[p], Y[p]);
-          ends.set(key2, (ends.get(key2) || 0) + 1);
+          const key3 = ekey(X[p], Y[p]);
+          ends.set(key3, (ends.get(key3) || 0) + 1);
         }
       }
       for (let wi2 = 0; wi2 < ws2.length / 5; wi2++) {
@@ -17081,9 +17081,9 @@ void main() {
           const cx0 = Math.floor((Math.min(X[i], X[i + 1]) - WPAD) / WCELL), cx1 = Math.floor((Math.max(X[i], X[i + 1]) + WPAD) / WCELL);
           const cy0 = Math.floor((Math.min(Y[i], Y[i + 1]) - WPAD) / WCELL), cy1 = Math.floor((Math.max(Y[i], Y[i + 1]) + WPAD) / WCELL);
           for (let cy2 = cy0; cy2 <= cy1; cy2++) for (let cx2 = cx0; cx2 <= cx1; cx2++) {
-            const key2 = cy2 * 65536 + cx2;
-            let l = cells.get(key2);
-            if (!l) cells.set(key2, l = []);
+            const key3 = cy2 * 65536 + cx2;
+            let l = cells.get(key3);
+            if (!l) cells.set(key3, l = []);
             l.push(i);
           }
         }
@@ -17101,9 +17101,9 @@ void main() {
           const cx0 = Math.floor((Math.min(X[i], X[i + 1]) - SEA_PAD) / WCELL), cx1 = Math.floor((Math.max(X[i], X[i + 1]) + SEA_PAD) / WCELL);
           const cy0 = Math.floor((Math.min(Y[i], Y[i + 1]) - SEA_PAD) / WCELL), cy1 = Math.floor((Math.max(Y[i], Y[i + 1]) + SEA_PAD) / WCELL);
           for (let cy2 = cy0; cy2 <= cy1; cy2++) for (let cx2 = cx0; cx2 <= cx1; cx2++) {
-            const key2 = cy2 * 65536 + cx2;
-            let l = seaCells.get(key2);
-            if (!l) seaCells.set(key2, l = []);
+            const key3 = cy2 * 65536 + cx2;
+            let l = seaCells.get(key3);
+            if (!l) seaCells.set(key3, l = []);
             l.push(i);
           }
         }
@@ -20081,6 +20081,16 @@ void main() {
     float heap = (1.0 - smoothstep(0.1, 0.9, -streetEdge)) * smoothstep(0.35, 0.6, vnoise(m * 0.6 + 3.7));
     land = mix(land, fallenLeaves(m, fp), heap * paved * smoothstep(0.7, 1.0, uAutumn) * min(forest * 3.0, 1.0) * (1.0 - mark));
   }
+  // Dust builds up in the shoulder and grit where a street meets its
+  // gutter. Keep markings legible and let the winter clearing mask win.
+  if (streetEdge < .06 && streetEdge > -1.55 && dist<80. && paved>.01 && uWinter<.5) {
+    float grit = vnoise(m*5.7)*.58 + vnoise(m*1.41)*.42;
+    float band = 1.-smoothstep(.04,.22+grit*.88,-streetEdge);
+    float seam = 1.-smoothstep(.02,.16+fp,abs(streetEdge));
+    float k = surfaceDaylight()*(1.-smoothstep(38.,80.,dist))*paved*(1.-mark)*(1.-water);
+    land *= 1.+k*(band*(grit-.54)*.43-seam*.3);
+    land += vec3(.034,.022,.009)*k*band*smoothstep(.49,.76,grit);
+  }
   // after rain (items 124, 127): the hard surfaces darken as water fills their pores, the ground a little; and water
   // stands where the pavement is low: along the kerbs, where a street's crown sheds it, and in shallow hollows (a noise
   // of a few metres, fixed in place), dark there as a mirror and a thin sheen elsewhere (the sky in it below)
@@ -21602,13 +21612,11 @@ precision highp float;
 precision highp int;
 ${STREET_MIRROR}
 precision highp sampler2DArray;
-// shop signs (mat 30, houses.js shopSigns): eight colourings, board and lettering, and sixteen capitals of 3 by 5
-// strokes (B C D F G H K L M N P R S T W Y: consonants only, so the made-up lettering spells no words)
+// Shop boards. Never put a fabricated business name on a real facade.
 const vec3 SIGN_BG[8] = vec3[8](vec3(0.030, 0.110, 0.060), vec3(0.240, 0.030, 0.050), vec3(0.030, 0.050, 0.150),
   vec3(0.020, 0.020, 0.022), vec3(0.660, 0.650, 0.610), vec3(0.420, 0.040, 0.030), vec3(0.600, 0.550, 0.420), vec3(0.070, 0.070, 0.075));
 const vec3 SIGN_FG[8] = vec3[8](vec3(0.780, 0.740, 0.620), vec3(0.780, 0.740, 0.620), vec3(0.800, 0.800, 0.780),
   vec3(0.620, 0.460, 0.150), vec3(0.450, 0.040, 0.030), vec3(0.820, 0.810, 0.780), vec3(0.030, 0.100, 0.050), vec3(0.820, 0.810, 0.780));
-const int SIGN_GLYPH[16] = int[16](27566, 14627, 27502, 31140, 14699, 23533, 23469, 18727, 24557, 24573, 27556, 27565, 14478, 29842, 23549, 23186);
 ${ATMOS}
 ${NOISE}
 ${SHADOW}
@@ -21704,6 +21712,36 @@ void main() {
     finishMask = reliefMask;
     roughness = clad == 1 ? 0.88 : ((clad == 2 || clad == 6) ? 0.86 : (clad == 4 ? 0.58 : 0.69));
     vec3 trim = vColB;
+    // Keep the surveyed wall colour. Vary the relief and the depth of
+    // each joint in real metres, then integrate it away as it gets small.
+    if (daySurface>0. && detailK>0. && !plain) {
+      float k = daySurface*detailK;
+      if (clad==1) {
+        vec2 cell = vec2(u/.2032,v/.0677);
+        cell.x += .5*mod(floor(cell.y),2.);
+        vec2 edge = (.5-abs(fract(cell)-.5))*vec2(.2032,.0677);
+        float sep = min(edge.x,edge.y);
+        float width = max(px.x,px.y);
+        float joint = (1.-smoothstep(.004-.52*width,.004+.52*width,sep))*(1.-smoothstep(.018,.068,width));
+        float fire = hash2(ivec2(floor(cell)) + ivec2(int(seed),0))-.5;
+        alb *= 1.+k*(.22*fire*(1.-smoothstep(.028,.095,width)));
+        alb = mix(alb, vec3(.34,.297,.236), joint*k*.37);
+        relief -= .006*joint;
+      } else if (clad==0) {
+        float course = fract(v/.123)*.123;
+        float lip = 1.-smoothstep(0.,.025+px.y,course);
+        float closeK = 1.-smoothstep(.032,.124,px.y);
+        alb *= 1.+ k*closeK*(.056-.27*lip);
+        relief += closeK*(.009*course/.123);
+        // Corner boards on clapboard, with the narrow shadow alongside.
+        float endDist = min(u,len-u);
+        float corner = seg(endDist,-1.,.135,px.x);
+        alb = mix(alb,trim,corner*k*.9);
+        alb *= 1.-.29*k*seg(endDist,.135,.162,px.x);
+      }
+      float underEave = (1.-smoothstep(.01,.34,abs(eave-v)))*step(v,eave);
+      alb *= 1.-underEave*k*.37;
+    }
     // bays and storeys
     float bw0 = vBay > 0.05 ? vBay : ((cls == 3 || cls == 15 || cls == 14) ? 2.5 : ((cls >= 6 && cls != 9) ? 3.4 : 2.9));
     float nb = vBay > 0.05 ? max(1.0, floor(len / bw0 + 0.5)) : max(1.0, floor((len - 0.6) / bw0)), bw = len / nb;
@@ -21858,6 +21896,15 @@ void main() {
     alb = mix(alb, mix(trim, vec3(0.12, 0.13, 0.14), float(shop && fl < 0.5 && v <= eave) * step(0.5, float(clad != 3))), band * (1.0 - gw));
     alb = mix(alb, trim, clamp(boards, 0.0, 1.0));
     alb = mix(alb, trim * 0.92, clamp(lintel, 0.0, 1.0));
+    if (daySurface>0. && hasWin && !plain && clad!=3 && clad!=7) {
+      // Stone and timber sills have a bright arris and a tucked under edge.
+      float edge = (clad==1 || clad==2 || clad==6) ? .16 : .10;
+      float lip = seg(wp.x,-ww-.13,ww+.13,px.x);
+      float ledge = seg(wp.y,sill-edge,sill-edge+.034,px.y);
+      float line = seg(wp.y,sill-edge-.076,sill-edge,px.y);
+      float headShade = seg(wp.y,head-.064,head+.04,px.y);
+      alb *= 1.+daySurface*detailK*lip*(.24*ledge-.46*line-.25*headShade);
+    }
     if (shut > 0.0) alb = mix(alb, vColD * (0.75 + 0.25 * step(0.5, fract(fv / 0.07))), shut);
     alb = mix(alb, trim, clamp(frame, 0.0, 1.0));
     // foundation
@@ -21955,6 +22002,38 @@ void main() {
       // dimmer at the sides after dark (below), curtains there, in one of six fabrics, with their folds up close
       vec3 blindC = wh < 0.3 ? vec3(0.55, 0.54, 0.50) : (wh < 0.75 ? vec3(0.42, 0.40, 0.35) : vec3(0.33, 0.33, 0.32));
       vec3 room = mix(vec3(0.022, 0.026, 0.030), blindC, blind * 0.8);
+      if (daySurface > 0. && dist<76. && clad!=7 && gwv>.001) {
+        // Intersect the view ray with a recessed room, per bay. Floor,
+        // ceiling and side returns move behind the frame as you pass it.
+        vec2 halfRoom = vec2(max(ww+.18,bw*.48), max(head+.18,fh-.16)*.5);
+        vec2 startP = gp - vec2(0.,halfRoom.y);
+        vec2 direction = -vt.xy / max(vt.z,.14);
+        vec2 hit = (halfRoom-sign(direction)*startP) / max(abs(direction),vec2(.0001));
+        float depth = mix(2.45,4.65,wh2);
+        float z = max(.0,min(depth,min(hit.x,hit.y)));
+        vec2 p = startP + direction*z;
+        vec3 plaster = mix(vec3(.111,.098,.076),vec3(.071,.094,.117),wh);
+        vec3 inside = plaster * (.54 + .54*wh2);
+        if (z < depth) {
+          inside = hit.x < hit.y ? plaster*.83 : direction.y > 0. ? vec3(.147,.14,.126) : vec3(.066,.043,.026);
+        } else {
+          vec2 uvRoom = p/halfRoom;
+          float jamb = seg(uvRoom.x,-.81,-.17,.042)*seg(uvRoom.y,-1.1,.53,.045);
+          inside *= 1.-.71*jamb;
+        }
+        if (store) {
+          vec2 shelf = gp + direction*1.3;
+          float display = seg(shelf.x,-halfRoom.x,halfRoom.x,.07)*seg(shelf.y,.3,1.63,.045)*step(1.3,z);
+          vec2 boxes = shelf*vec2(4.5,2.5);
+          float boxK = hash2(ivec2(floor(boxes))+ivec2(int(seed),1));
+          vec3 goods = mix(vec3(.11,.052,.022),vec3(.28,.29,.24),boxK);
+          inside = mix(inside, goods*(.43+.57*seg(fract(boxes.y),.08,.89,.09)),display);
+        }
+        inside *= (.36+.64*exp(-.42*z)) * (.69+.31*smoothstep(0.,.28,halfRoom.y-abs(p.y)));
+        float roomK = (1.-smoothstep(32.,76.,dist))*daySurface*(1.-blind);
+        room = mix(room,inside,roomK);
+        if (blind>.0) room *= 1.-.145*seg(fract(gp.y/.048),0.,.24,.14)*blind*daySurface*(1.-smoothstep(.012,.034,px.y));
+      }
       if (!store && clad != 3 && clad != 7 && wh2 > 0.35) {
         float cf = fract(wh * 13.7 + wh2 * 5.3);
         vec3 cc = cf < 0.3 ? vec3(0.50, 0.49, 0.45) : (cf < 0.5 ? vec3(0.36, 0.30, 0.22) : (cf < 0.65 ? vec3(0.22, 0.06, 0.05) : (cf < 0.8 ? vec3(0.06, 0.08, 0.16) : (cf < 0.9 ? vec3(0.10, 0.16, 0.09) : vec3(0.45, 0.42, 0.36)))));
@@ -22169,8 +22248,7 @@ void main() {
     alb = mix(vec3(0.20, 0.19, 0.175), vec3(0.075, 0.058, 0.045), tie * 0.9);
     alb = mix(alb, vec3(0.30, 0.29, 0.29), rail) * (0.85 + 0.3 * vnoise(uv / 9.0));
   } else if (mat == 30) {
-    // a shop's sign (houses.js shopSigns): a board in one of eight colourings with a thin frame and a line of made-up
-    // lettering in consonants only (what a sign says is not in the data; no vowels, so no words); its edges plain.
+    // Enamel, gilt rule and a small ornament at the centre.
     // vW: where the board starts along its wall (uv.x), its width, colouring + 8 x height in cm + 1024 x seed, its foot
     // (uv.y)
     float code = vW.z, sW = vW.y;
@@ -22184,25 +22262,15 @@ void main() {
       float aa = max(max(px.x, px.y), 0.004);
       float fw = 0.045;
       float frame = 1.0 - smoothstep(fw - aa, fw + aa, min(min(su, sW - su), min(sv, sH - sv)));
-      // the lettering: capitals 0.52 of the board's height, 3 by 5 strokes each, in words
-      float ch = 0.52 * sH, gw = 0.62 * ch, cell = gw + 0.26 * ch;
-      float fill = 0.45 + 0.35 * hash2(ivec2(gs, 3));
-      int nG = clamp(int(sW * fill / cell), 2, 13);
-      float tw = float(nG) * cell - 0.26 * ch, lu = su - (sW - tw) * 0.5, lv = sv - (sH - ch) * 0.5;
-      float ink = 0.0;
-      if (lu > 0.0 && lu < tw && lv > 0.0 && lv < ch) {
-        int gi = int(lu / cell);
-        float gu = lu - float(gi) * cell;
-        bool space = gi > 1 && gi < nG - 2 && hash2(ivec2(gs, gi + 41)) < 0.16 && hash2(ivec2(gs, gi + 40)) >= 0.16;
-        if (gu < gw && !space) {
-          int bits = SIGN_GLYPH[int(hash2(ivec2(gs, gi)) * 15.999)];
-          int col = int(gu / gw * 3.0), row = int((1.0 - lv / ch) * 5.0);
-          ink = float((bits >> (14 - (min(row, 4) * 3 + min(col, 2)))) & 1);
-        }
-      }
-      // (far off the strokes are under a pixel: their share of the board instead)
-      float far = smoothstep(0.25, 0.7, aa / (ch / 5.0));
-      float inkK = mix(ink, (lu > 0.0 && lu < tw && lv > 0.0 && lv < ch) ? 0.42 : 0.0, far);
+      vec2 q = abs(vec2(su,sv)-vec2(sW,sH)*.5)/sH;
+      float e = aa/sH;
+      float ring = (gs%3)==0 ? q.x+q.y : length(q);
+      float line = abs(ring-.293)-.018;
+      float a = atan(q.y,max(.0001,q.x));
+      float ray = .148+.095*pow(abs(cos(a*((gs%2)==0?4.:6.))),4.);
+      float ornament = min(line, length(q)-ray);
+      float rules = max(max(.40-q.x,q.x-(sW/sH*.5-.16)),abs(q.y-.055)-.014);
+      float inkK = (1.-smoothstep(-e,e,min(ornament,rules)))*(1.-smoothstep(.06,.25,e));
       alb = mix(bg, fg, max(inkK, frame * 0.75));
     }
   } else if (mat == 31) {
@@ -22767,6 +22835,15 @@ void main() {
     vec3 Hh = normalize(Ld + V);
     float spec = pow(max(dot(N, Hh), 0.0), 24.0) * 0.022;
     col = alb * 1.55 * (sunE * (w * (0.65 + 0.35 * w) + tr * vec3(1.0, 1.12, 0.55)) * (0.10 + 0.90 * sh) + ambient(N, up));
+    // A thin rim of transmitted light on sprays against the sun, with
+    // cooler light from the open side of a crown. No change to winter twigs.
+    #if !defined(GRASS) && !defined(CORN)
+      float daylight = smoothstep(.06,.22,uSunCol.r)*(1.-uWinter);
+      float edgeLight = pow(1.-abs(clamp(dot(N,V),-1.,1.)),2.);
+      float towards = max(0.,dot(-V,Ld));
+      col += alb*sunE*vec3(1.24,1.32,.66)*daylight*sh*edgeLight*(.08+.49*towards*towards);
+      col *= 1.-daylight*.16*(1.-smoothstep(-.62,.25,dot(N,up)));
+    #endif
     col += sunE * spec * sh;
   } else {
     col = alb * 1.55 * (sunE * max(dot(N, Ld), 0.0) * sh + ambient(N, up));
@@ -23364,14 +23441,14 @@ void main() {
       const ico = faces === 8 ? new Br(1, 0) : new Go(1, 0), pos = ico.attributes.position;
       const c = Math.cos(yaw), s30 = Math.sin(yaw), ids = /* @__PURE__ */ new Map();
       for (let i = 0; i < pos.count; i++) {
-        const qx2 = pos.getX(i), qy2 = pos.getY(i), qz = pos.getZ(i), key2 = qx2 + "," + qy2 + "," + qz;
-        let id2 = ids.get(key2);
+        const qx2 = pos.getX(i), qy2 = pos.getY(i), qz = pos.getZ(i), key3 = qx2 + "," + qy2 + "," + qz;
+        let id2 = ids.get(key3);
         if (id2 === void 0) {
           const x = qx2 * R2.x, z = qz * R2.z, P3 = V2(C3.x + c * x + s30 * z, C3.y + qy2 * R2.y, C3.z - s30 * x + c * z);
           const nx2 = qx2 / R2.x, ny2 = qy2 / R2.y, nz = qz / R2.z, N = V2(c * nx2 + s30 * nz, ny2, -s30 * nx2 + c * nz).normalize();
           const shade = tint * (0.72 + 0.28 * (qy2 * 0.5 + 0.5));
           id2 = this.vertex(P3, N, colour.map((v) => v * shade), part);
-          ids.set(key2, id2);
+          ids.set(key3, id2);
           (this.unit || (this.unit = []))[id2] = [qx2, qy2, qz];
         }
         this.idx.push(id2);
@@ -23657,11 +23734,11 @@ void main() {
     const P3 = src.attributes.position, N = src.attributes.normal, A = src.attributes.aPart, I = src.index;
     const pos = [], nor = [], prt = [], idx = [], seen = /* @__PURE__ */ new Map();
     const vert = (i) => {
-      const key2 = [P3.getX(i), P3.getY(i), P3.getZ(i), N.getX(i), N.getY(i), N.getZ(i), A.getX(i)].map((v) => v.toFixed(4)).join(",");
-      let j = seen.get(key2);
+      const key3 = [P3.getX(i), P3.getY(i), P3.getZ(i), N.getX(i), N.getY(i), N.getZ(i), A.getX(i)].map((v) => v.toFixed(4)).join(",");
+      let j = seen.get(key3);
       if (j === void 0) {
         j = pos.length / 3;
-        seen.set(key2, j);
+        seen.set(key3, j);
         pos.push(P3.getX(i), P3.getY(i), P3.getZ(i));
         nor.push(N.getX(i), N.getY(i), N.getZ(i));
         prt.push(A.getX(i));
@@ -23746,10 +23823,10 @@ void main() {
         for (let dy2 = -n; dy2 <= n; dy2++) for (let dx2 = -n; dx2 <= n; dx2++) {
           const rx2 = rx0 + dx2, ry2 = ((ry0 + dy2) % RNY + RNY) % RNY;
           if (rx2 < 0 || rx2 >= RNX) continue;
-          const key2 = regionKey(rx2, ry2);
-          if (!this.tiles.has(key2) || want.some((w) => w[3] === key2)) continue;
+          const key3 = regionKey(rx2, ry2);
+          if (!this.tiles.has(key3) || want.some((w) => w[3] === key3)) continue;
           const d = regionDist(rx2, ry2, cm2[0], my2);
-          if (d < this.R + 1500) want.push([d, rx2, ry2, key2]);
+          if (d < this.R + 1500) want.push([d, rx2, ry2, key3]);
         }
         want.sort((a, b) => a[0] - b[0]);
         this.queue = want.filter((w) => !this.regions.has(w[3]));
@@ -23761,13 +23838,13 @@ void main() {
         }
       }
       while (this.loading < 2 && this.queue.length) {
-        const [, rx2, ry2, key2] = this.queue.shift();
-        if (this.regions.has(key2)) continue;
+        const [, rx2, ry2, key3] = this.queue.shift();
+        if (this.regions.has(key3)) continue;
         this.loading++;
         const r = { rx: rx2, ry: ry2, chunks: null };
-        this.regions.set(key2, r);
+        this.regions.set(key3, r);
         fetchRetry(vurl("data/" + this.dir + "/" + rx2 + "_" + ry2 + ".bin")).then((res) => res.ok ? res.arrayBuffer() : null).then((b) => b ? inflate(b) : null).then((u8) => {
-          if (u8 && this.regions.get(key2) === r) this.parse(r, u8);
+          if (u8 && this.regions.get(key3) === r) this.parse(r, u8);
         }).catch((e) => console.warn("far buildings " + rx2 + "_" + ry2 + " unavailable:", e)).finally(() => {
           this.loading--;
         });
@@ -24523,8 +24600,8 @@ void main() {
       g.fillText("CROSSWALK", 0, 0);
       g.restore();
     }
-    for (const [key2, dir] of [["oneR", 1], ["oneL", -1]]) {
-      const [x02, y02] = SIGN_RECTS[key2];
+    for (const [key3, dir] of [["oneR", 1], ["oneL", -1]]) {
+      const [x02, y02] = SIGN_RECTS[key3];
       g.fillStyle = "#000";
       g.fillRect(x02, y02, 192, 64);
       g.fillStyle = "#fff";
@@ -25426,10 +25503,10 @@ void main() {
       c.sea = m.sea;
       if (m.degraded) c.redoAt = performance.now() + Math.max(5e3, (m.retryIn || 0) + 500);
     }
-    request(key2, level, ix2, iy2, prio) {
-      this.chunks.set(key2, { state: "pending", level, ix: ix2, iy: iy2, last: this.frame, prio });
+    request(key3, level, ix2, iy2, prio) {
+      this.chunks.set(key3, { state: "pending", level, ix: ix2, iy: iy2, last: this.frame, prio });
       this.pendingCount++;
-      this.queue.push({ type: "chunk", key: key2, level, ix: ix2, iy: iy2, n: this.N, prio });
+      this.queue.push({ type: "chunk", key: key3, level, ix: ix2, iy: iy2, n: this.N, prio });
       this.dirty = true;
     }
     // The camera's heading over the map: its velocity, smoothed over about a third of a second (a jump of more than
@@ -25501,9 +25578,9 @@ void main() {
           regs.set(rx2 + "_" + ry2, [rx2, ry2]);
         }
       }
-      const key2 = [...regs.keys()].sort().join(" ");
-      if (key2 === this.prefetchKey && this.prefetchT > 0) return;
-      this.prefetchKey = key2;
+      const key3 = [...regs.keys()].sort().join(" ");
+      if (key3 === this.prefetchKey && this.prefetchT > 0) return;
+      this.prefetchKey = key3;
       this.prefetchT = 1.5;
       const m = { type: "prefetch", regions: [...regs.values()].slice(0, 6), points: pts.slice(0, 4) };
       for (const w of this.workers) w.postMessage(m);
@@ -25566,8 +25643,8 @@ void main() {
       const K = this.K, maxLevel = this.maxLevel, chunks = this.chunks, frame2 = this.frame, ahead = this.aheadC;
       this.starved = 0;
       const visit = (level, ix2, iy2) => {
-        const key2 = level * 4194304 + iy2 * 2048 + ix2;
-        const k = level <= 8 ? key2 : level + "/" + ix2 + "/" + iy2;
+        const key3 = level * 4194304 + iy2 * 2048 + ix2;
+        const k = level <= 8 ? key3 : level + "/" + ix2 + "/" + iy2;
         let c = chunks.get(k);
         const s30 = ROOT / (1 << level);
         cyl((ix2 + 0.5) * s30, (iy2 + 0.5) * s30, 0, tmp);
@@ -26680,12 +26757,12 @@ void main() {
             da2 = Math.hypot(dx2 - bx2 * tt, dy2 - by2 * tt);
             if (da2 > reach) continue;
           }
-          const key2 = kind + "/" + x + "/" + yy2;
-          let t = this.scatter.get(key2);
+          const key3 = kind + "/" + x + "/" + yy2;
+          let t = this.scatter.get(key3);
           if (!t) {
             t = { state: "pending", last: this.frame, cur: -1e9, kind, ix: x, iy: yy2 };
-            this.scatter.set(key2, t);
-            this.scatterQueue.push({ type: "scatter", key: key2, kind, level, ix: x, iy: yy2, prio: -da2 });
+            this.scatter.set(key3, t);
+            this.scatterQueue.push({ type: "scatter", key: key3, kind, level, ix: x, iy: yy2, prio: -da2 });
             this.dirty = true;
           }
           t.last = this.frame;
@@ -26694,7 +26771,7 @@ void main() {
       }
       const vis = this.visScatter;
       vis.length = 0;
-      for (const [key2, t] of this.scatter) {
+      for (const [key3, t] of this.scatter) {
         if (t.state !== "ready") continue;
         if (this.frame - t.last > 200 || t.redoAt && performance.now() > t.redoAt) {
           if (t.mesh) {
@@ -26722,7 +26799,7 @@ void main() {
               g2.dispose();
             }
           }
-          this.scatter.delete(key2);
+          this.scatter.delete(key3);
           continue;
         }
         if (t.mesh) {
@@ -28767,6 +28844,27 @@ void main() {
     });
     return inside;
   }
+  function cameraReach(polys, x, y, dx2, dy2, length, height) {
+    if (!polys) return length;
+    let reach = length;
+    for (const P3 of polys) {
+      if (!P3.cameraHeight) continue;
+      const ox2 = x - P3.cx, oy2 = y - P3.cy;
+      if (ox2 * ox2 + oy2 * oy2 > (reach + P3.rad + 1.2) ** 2) continue;
+      const p = P3.pts;
+      eachEdge(P3, (i, j) => {
+        const ax2 = p[i * 2] - x, ay2 = p[i * 2 + 1] - y;
+        const ex2 = p[j * 2] - p[i * 2], ey2 = p[j * 2 + 1] - p[i * 2 + 1];
+        const det = dx2 * ey2 - dy2 * ex2;
+        if (Math.abs(det) < 1e-8) return;
+        const d = (ax2 * ey2 - ay2 * ex2) / det, t = (ax2 * dy2 - ay2 * dx2) / det;
+        if (t < 0 || t > 1 || d <= 0.45 || d > reach + 1.2) return;
+        if (P3.cameraHeight + 0.5 < 1 + (height - 1) * d / length) return;
+        reach = Math.min(reach, Math.max(0.42, d - 0.96));
+      });
+    }
+    return reach;
+  }
   function circleOutOfPolygon(x, y, r, P3, out) {
     const p = P3.pts;
     let bd2 = 1e9, bx2 = 0, by2 = 0;
@@ -28978,6 +29076,7 @@ void main() {
       c.deck = surf.kind === "deck";
       c.tun = surf.kind === "tunnel";
       this.noteWay();
+      this.boom = void 0;
       this.cam.yaw = 0;
       this.cam.pitch = -0.07;
       const f = this.fly;
@@ -29373,7 +29472,10 @@ void main() {
           const poly = footprintPolygon(r2, l, k);
           if (!poly) continue;
           if (L2) for (const q of openPieces(poly, L2, r2)) polys.push(q);
-          else polys.push(poly);
+          else {
+            poly.cameraHeight = l[k + 5];
+            polys.push(poly);
+          }
         }
       }
       const W = w.walls;
@@ -29596,6 +29698,7 @@ void main() {
     placeCamera(camera) {
       const w = this.game.world, c = this.car, f = this.fly, cm2 = this.camMap;
       let yaw, pitch;
+      this.tightCam = false;
       this.camInTunnel = this.mode === "drive" && this.cam.kind === 1 && !!c.tun;
       if (this.mode === "fly") {
         cm2[0] = f.mx;
@@ -29618,10 +29721,18 @@ void main() {
         cm2[1] = c.my + Math.cos(c.hdg) * 0.2;
         cm2[2] = c.h + 1.28;
       } else {
-        const D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H = this.cam.kind === 2 ? 9 : 2.5;
+        let D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H = this.cam.kind === 2 ? 9 : 2.5;
         yaw = c.hdg + this.cam.yaw;
         pitch = this.cam.pitch - (this.cam.kind === 2 ? 0.16 : 0);
         const lift = pitch > 0 ? Math.max(0.35, 1 - pitch * 1.3) : 1;
+        if (!c.tun && !c.deck && !c.water) {
+          const free = cameraReach(this.buildingsNear(), c.mx, c.my, -Math.sin(yaw), -Math.cos(yaw), D, H * lift);
+          const dt = Math.min(0.1, this.game.dt || 1 / 60);
+          this.boom = Math.min(free, (this.boom ?? D) + 19 * dt);
+          H = 1.38 + (H - 1.38) * this.boom / D;
+          D = this.boom;
+          this.tightCam = D < 3.2;
+        } else this.boom = void 0;
         cm2[0] = clamp2(c.mx - Math.sin(yaw) * D, 100, L - 100);
         cm2[1] = wrapY(c.my - Math.cos(yaw) * D);
         if (c.tun) {
@@ -29666,7 +29777,7 @@ void main() {
     }
     placeCar() {
       const c = this.car, camC = this.camC;
-      const show = !(this.mode === "drive" && this.cam.kind === 1);
+      const show = !(this.mode === "drive" && (this.cam.kind === 1 || this.tightCam));
       this.mesh.visible = this.lamps.visible = show;
       cyl(c.mx, c.my, c.h + (c.water ? -0.25 : 0), p3);
       frame(c.my, e3, n3, u3);
@@ -29834,6 +29945,56 @@ void main() {
     };
   }
 
+  // src/atlas.js
+  function key2(s30) {
+    return s30.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/borough\b/g, "boro").replace(/\bstreet\b/g, "st").replace(/\bavenue\b/g, "ave").replace(/\bdrive\b/g, "dr").replace(/\broad\b/g, "rd").replace(/\blane\b/g, "ln").replace(/\bboulevard\b/g, "blvd");
+  }
+  function readAtlas(buf, towns, names) {
+    const v = new DataView(buf), count = (buf.byteLength - 8) / 13;
+    if (!Number.isInteger(count) || count < towns.length || v.getUint32(0) !== 1296126769 || v.getUint32(4, true) !== towns.length) throw Error("Street index version");
+    const tKey = towns.map((t) => key2(t.n)), nKey = names.map((n) => n ? key2(n) : "");
+    function point(i) {
+      const j = 8 + 13 * i, t = v.getUint16(j, true), street = names[v.getUint16(j + 2, true)];
+      return {
+        n: i < towns.length ? towns[t].n : street + ", " + towns[t].n,
+        x: v.getUint32(j + 4, true) / 10,
+        y: v.getUint32(j + 8, true) / 10,
+        hdg: v.getUint8(j + 12) * 360 / 256
+      };
+    }
+    const centers = towns.map((t, i) => point(i));
+    function search(input) {
+      const q = key2(input).replace(/ (ma|massachusetts)$/, "");
+      if (!q) return [];
+      const result = [], exact = [], prefix = [], qualified = [];
+      for (let i = 0; i < tKey.length; i++) {
+        const t = tKey[i];
+        if (t === q) result.unshift(i);
+        else if (t.startsWith(q)) result.push(i);
+        if (q.startsWith(t + " ")) qualified[i] = q.slice(t.length + 1);
+        else if (q.endsWith(" " + t)) qualified[i] = q.slice(0, -t.length - 1);
+      }
+      if (q.length > 1) {
+        for (let i = towns.length, j = 8 + towns.length * 13; i < count; i++, j += 13) {
+          const n = nKey[v.getUint16(j + 2, true)], sub = qualified[v.getUint16(j, true)];
+          if (!n) continue;
+          if (sub && n === sub) exact.unshift(i);
+          else if (sub && n.startsWith(sub)) exact.push(i);
+          else if (prefix.length < 32 && n.startsWith(q)) prefix.push(i);
+        }
+      }
+      return [...result, ...exact, ...prefix].slice(0, 24).map(point);
+    }
+    return { centers, search };
+  }
+  async function fetchAtlas(url, towns, getNames) {
+    const r = await fetch(url);
+    if (!r.ok) throw Error("Street index " + r.status);
+    const buf = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    if (!getNames()) throw Error("Waiting for street names");
+    return readAtlas(buf, towns, getNames());
+  }
+
   // src/ui.js
   var $ = (id2) => document.getElementById(id2);
   var DIRS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
@@ -29987,6 +30148,7 @@ void main() {
       const agl = g.camMap[2] - g.groundUnderCam, G = agl < 150 ? this.blockedGrid() : null, fr2 = this.lblTick;
       for (const c of cand) {
         if (k >= pool.length) break;
+        if (agl < 25 && g.player.mode !== "fly" && (c.sy > H * 0.29 || c.it.cls !== "mark" && (k >= 2 || c.it.pr < 4.8))) continue;
         if (G) {
           const it = c.it;
           if (it.occF === void 0 || fr2 - it.occF > 6) {
@@ -30186,6 +30348,7 @@ void main() {
       else if (fly) road = "Jetpack \xD7" + p.fly.mul + (g.inp.boost ? " boosted" : "");
       $("h-road").textContent = road;
       const sp = fly ? Math.hypot(p.fly.vx, p.fly.vy, p.fly.vz) : walk ? Math.hypot(p.walk.ve, p.walk.vn) : Math.abs(p.car.v);
+      $("tools").classList.toggle("cruising", sp > 2);
       $("h-speed").textContent = String(Math.round(sp * 2.23694));
       const cr2 = !!(g.cruise && p.mode === "drive");
       $("h-unit").textContent = cr2 ? "mph  \xB7  cruise " + Math.round(g.cruise * 2.23694) : "mph";
@@ -30222,6 +30385,17 @@ void main() {
       window.addEventListener("keydown", (e) => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
         const t = e.target, native = !!(t && t !== g.canvas && t !== document.body && (NATIVE.test(t.tagName) || t.isContentEditable));
+        if (this.modal === "map" && t.id === "map-search") {
+          if (e.code === "Escape") {
+            e.preventDefault();
+            this.closeModal();
+          }
+          if (e.key === "Enter" && !e.isComposing) {
+            e.preventDefault();
+            if (this.hits?.length) $("places").firstElementChild.click();
+          }
+          if (e.code !== "Tab") return;
+        }
         if (native && (e.code === "Space" || e.code === "Enter" || e.code === "NumpadEnter")) return;
         if (e.repeat) {
           if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code) && !this.modal) e.preventDefault();
@@ -30361,7 +30535,10 @@ void main() {
       this.g.canvas.inert = true;
       this.g.keys.clear();
       this.applyPause();
-      if (name === "map") this.drawMap();
+      if (name === "map") {
+        this.openAtlas();
+        this.drawMap();
+      }
       const first = el.querySelector("button.close") || el.querySelector("button");
       if (first) first.focus();
     }
@@ -30705,16 +30882,9 @@ void main() {
         this.mapReady = true;
       };
       this.mapImg.src = vurl("data/" + g.meta.files.map.file);
-      g.meta.starts.forEach((s30, i) => {
-        const b = document.createElement("button");
-        b.textContent = (i < 9 ? i + 1 + "  " : "") + s30.n;
-        b.onclick = () => {
-          g.goto(s30.x, s30.y, s30.hdg);
-          this.closeModal();
-          this.toast(s30.n);
-        };
-        host.appendChild(b);
-      });
+      $("cover").style.setProperty("--relief", 'url("' + this.mapImg.src + '")');
+      this.cities = g.meta.towns.map((t, i) => ({ ...t, i })).filter((t) => t.p >= 7e4).sort((a, b) => b.p - a.p);
+      $("map-search").oninput = () => this.listPlaces();
       const cv2 = $("mapcv");
       cv2.addEventListener("click", (e) => {
         if (g.story && g.story.active && !g.story.s.landed) {
@@ -30727,6 +30897,43 @@ void main() {
         const ti2 = g.world.townAt(mx2, my2);
         this.closeModal();
         this.toast(ti2 ? g.meta.towns[ti2 - 1].n : this.seaName(mx2, my2));
+      });
+    }
+    openAtlas() {
+      const g = this.g, search = $("map-search");
+      const locked = g.story?.active && !g.story.s.landed;
+      search.classList.toggle("hidden", !!locked);
+      search.value = "";
+      if (!locked && !this.atlas && !this.loadingAtlas) {
+        this.loadingAtlas = true;
+        fetchAtlas(vurl("data/atlas.bin"), g.meta.towns, () => g.names).then((a) => {
+          this.atlas = a;
+        }).catch(() => {
+        }).finally(() => {
+          this.loadingAtlas = false;
+          if (this.modal === "map") this.listPlaces();
+        });
+      }
+      this.listPlaces();
+    }
+    listPlaces() {
+      const g = this.g, host = $("places"), q = $("map-search").value.trim();
+      host.replaceChildren();
+      host.scrollTop = 0;
+      this.hits = q && this.atlas ? this.atlas.search(q) : [];
+      if (q && !this.hits.length) {
+        host.textContent = this.loadingAtlas ? "Loading streets\u2026" : this.atlas ? "Try a town, or a street followed by its town." : "Street search unavailable. Clear the field for places.";
+      }
+      (q ? this.hits : g.meta.starts).forEach((s30, i) => {
+        const b = document.createElement("button");
+        b.textContent = (!q && i < 9 ? i + 1 + "  " : "") + s30.n;
+        b.onclick = () => {
+          if (g.story?.active && !g.story.s.landed) return;
+          g.goto(s30.x, s30.y, s30.hdg);
+          this.closeModal();
+          this.toast(s30.n);
+        };
+        host.appendChild(b);
       });
     }
     toggleMap() {
@@ -30757,20 +30964,40 @@ void main() {
       c.font = 12 * dpr + "px Georgia, serif";
       c.textAlign = "center";
       c.fillText(g.sky.isNight ? "moon overhead" : "sun overhead", clamp2(sx2, 50 * dpr, W - 50 * dpr), 14 * dpr);
+      const boxes = [];
+      c.save();
       c.textAlign = "left";
-      c.fillStyle = "#1a1a1a";
-      for (const t of g.meta.towns) if (t.p >= 7e4) {
-        c.font = (t.p > 3e5 ? 14 : 11.5) * dpr + "px Georgia, serif";
+      c.lineJoin = "round";
+      const label = (o, n, ink, font, dot) => {
+        const x = X(o.x), y = Y(o.y);
+        c.font = font;
+        const w = c.measureText(n).width + 10 * dpr;
+        if (x + w > W || boxes.some((b) => b[0] < x + w && x < b[1] && Math.abs(b[2] - y) < 15 * dpr)) return;
+        boxes.push([x, x + w, y]);
+        c.lineWidth = 3 * dpr;
+        c.strokeStyle = "rgba(250,245,226,.82)";
+        c.fillStyle = ink;
+        if (dot) {
+          c.beginPath();
+          c.arc(x, y, 2 * dpr, 0, 6.3);
+          c.stroke();
+          c.fill();
+        }
+        c.strokeText(n, x + 5 * dpr, y + 4 * dpr);
+        c.fillText(n, x + 5 * dpr, y + 4 * dpr);
+      };
+      for (const t of this.cities) label(this.atlas?.centers[t.i] || t, t.n, "#152724", (t.p > 3e5 ? 15 : 12) * dpr + "px Georgia, serif", true);
+      for (const p2 of g.meta.peaks.slice(0, 8)) label(p2, "\u25B2 " + p2.n, "#1f5a7a", "italic " + 11 * dpr + "px Georgia, serif", false);
+      for (const t of this.hits || []) {
+        c.strokeStyle = "#fff";
+        c.fillStyle = "#ae4c21";
+        c.lineWidth = 2 * dpr;
         c.beginPath();
-        c.arc(X(t.x), Y(t.y), 2.2 * dpr, 0, 6.3);
+        c.arc(X(t.x), Y(t.y), 5 * dpr, 0, 6.3);
         c.fill();
-        c.fillText(t.n, X(t.x) + 5 * dpr, Y(t.y) + 4 * dpr);
+        c.stroke();
       }
-      c.fillStyle = "#1f5a7a";
-      c.font = "italic " + 11 * dpr + "px Georgia, serif";
-      for (const p2 of g.meta.peaks.slice(0, 8)) {
-        c.fillText("\u25B2 " + p2.n, X(p2.x) + 3 * dpr, Y(p2.y) + 3 * dpr);
-      }
+      c.restore();
       if (g.story) g.story.drawMap(c, X, Y, dpr);
       const p = g.player, here = p.here(), mx2 = here.mx, my2 = here.my, hd = here.hdg;
       c.save();
@@ -32930,9 +33157,9 @@ void main() {
           note: !sA || !slA ? "" : slA.state === "loading" ? "tuning in" : slA.state === "nostream" ? slA.why === "none" ? "no stream found" : slA.why === "hls" ? "its stream does not play in this browser" : "its stream is not answering" : sA.pc ? "relays " + sA.pc : ""
         };
         if (sig) Object.assign(info, { bars: 4, stereo: false, call: sig.call, city: sig.city, note: sig.note });
-        const key2 = JSON.stringify(info);
-        if (key2 !== this.shown) {
-          this.shown = key2;
+        const key3 = JSON.stringify(info);
+        if (key3 !== this.shown) {
+          this.shown = key3;
           this.g.ui.radioShow(info);
         }
       }
@@ -33077,10 +33304,10 @@ void main() {
         for (let dy2 = -n; dy2 <= n; dy2++) for (let dx2 = -n; dx2 <= n; dx2++) {
           const rx2 = rx0 + dx2, ryw = ((ry0 + dy2) % RNY + RNY) % RNY;
           if (rx2 < 0 || rx2 >= RNX) continue;
-          const key2 = regionKey(rx2, ryw);
-          if (!this.tiles.has(key2) || want.some((x) => x[3] === key2)) continue;
+          const key3 = regionKey(rx2, ryw);
+          if (!this.tiles.has(key3) || want.some((x) => x[3] === key3)) continue;
           const d = regionDist2(rx2, ryw, cm2[0], my2);
-          if (d < this.R) want.push([d, rx2, ryw, key2]);
+          if (d < this.R) want.push([d, rx2, ryw, key3]);
         }
         want.sort((a, b) => a[0] - b[0]);
         this.queue = want.filter((w) => !this.regions.has(w[3]));
@@ -33093,13 +33320,13 @@ void main() {
         }
       }
       while (this.loading < 2 && this.queue.length) {
-        const [, rx2, ry2, key2] = this.queue.shift();
-        if (this.regions.has(key2)) continue;
+        const [, rx2, ry2, key3] = this.queue.shift();
+        if (this.regions.has(key3)) continue;
         this.loading++;
         const r = { rx: rx2, ry: ry2, pts: null };
-        this.regions.set(key2, r);
+        this.regions.set(key3, r);
         fetchRetry(vurl("data/" + this.dir + "/" + rx2 + "_" + ry2 + ".png")).then((res) => res.ok ? res.arrayBuffer() : null).then((b) => b ? decodePNG(b) : null).then((img) => {
-          if (img && this.regions.get(key2) === r) this.build(r, img.data);
+          if (img && this.regions.get(key3) === r) this.build(r, img.data);
         }).catch(() => {
         }).finally(() => {
           this.loading--;
@@ -33624,13 +33851,13 @@ void main() {
       const Y = new C(0, 1, 0), X = new C(1, 0, 0);
       const groups = /* @__PURE__ */ new Map();
       const group = (band3, rx2, ry2, sub, hid) => {
-        const key2 = band3 + "/" + rx2 + "/" + ry2 + "/" + sub + (hid ? "h" : "");
-        let G = groups.get(key2);
+        const key3 = band3 + "/" + rx2 + "/" + ry2 + "/" + sub + (hid ? "h" : "");
+        let G = groups.get(key3);
         if (!G) {
           const n = band3 === 1 ? 4 : 1, sx2 = band3 === 1 ? sub % 4 : 0, sy2 = band3 === 1 ? sub >> 2 : 0;
           const cx2 = rx2 * RS3 + (sx2 + 0.5) * RS3 / n, cy2 = ry2 * RS3 + (sy2 + 0.5) * RS3 / n;
           G = { band: band3, cx: cx2, cy: cy2, half: RS3 / n * 0.71 + 300, idx: [], far: 0, hid: !!hid };
-          groups.set(key2, G);
+          groups.set(key3, G);
         }
         return G;
       };
@@ -34013,27 +34240,27 @@ void main() {
       if (this.tick++ % 30 === 0) {
         const rx0 = Math.floor(cm2[0] / RS3), ry0 = Math.floor(my2 / RS3), n = Math.ceil(this.R / RS3) + 1, want = [];
         for (let dy2 = -n; dy2 <= n; dy2++) for (let dx2 = -n; dx2 <= n; dx2++) {
-          const rx2 = rx0 + dx2, ry2 = ((ry0 + dy2) % RNY + RNY) % RNY, key2 = ry2 * RNX + rx2;
-          if (rx2 < 0 || rx2 >= RNX || !this.blocks.has(key2) || want.some((w) => w[1] === key2)) continue;
+          const rx2 = rx0 + dx2, ry2 = ((ry0 + dy2) % RNY + RNY) % RNY, key3 = ry2 * RNX + rx2;
+          if (rx2 < 0 || rx2 >= RNX || !this.blocks.has(key3) || want.some((w) => w[1] === key3)) continue;
           const d = regionDist3(rx2, ry2, cm2[0], my2);
-          if (d < this.R + 500) want.push([d, key2]);
+          if (d < this.R + 500) want.push([d, key3]);
         }
         want.sort((a, b) => a[0] - b[0]);
         this.queue = want.filter((w) => !this.regions.has(w[1])).map((w) => w[1]);
-        for (const [key2, r] of this.regions) {
-          const B = this.blocks.get(key2);
+        for (const [key3, r] of this.regions) {
+          const B = this.blocks.get(key3);
           if (regionDist3(B.rx, B.ry, cm2[0], my2) > this.R + 4e3) {
             if (r) {
               this.game.scene.remove(r.mesh);
               r.mesh.geometry.dispose();
             }
-            this.regions.delete(key2);
+            this.regions.delete(key3);
           }
         }
       }
       if (this.queue && this.queue.length) {
-        const key2 = this.queue.shift();
-        if (!this.regions.has(key2)) this.regions.set(key2, this.build(this.blocks.get(key2)));
+        const key3 = this.queue.shift();
+        if (!this.regions.has(key3)) this.regions.set(key3, this.build(this.blocks.get(key3)));
       }
       const vis = this.vis;
       vis.length = 0;
@@ -34340,9 +34567,9 @@ void main() {
     load(params2) {
       const F = this.game.meta.files, q = this.game.quality, cap = this.game.renderer.capabilities.maxTextureSize;
       if (params2.get("aerial") === "0") return;
-      let key2 = q.aerial;
-      if (key2 === "aerialHi" && F.aerialHi && cap < F.aerialHi.w) key2 = "aerialLo";
-      const A = F[key2];
+      let key3 = q.aerial;
+      if (key3 === "aerialHi" && F.aerialHi && cap < F.aerialHi.w) key3 = "aerialLo";
+      const A = F[key3];
       if (!A) return;
       (async () => {
         const res = await fetchRetry(vurl("data/" + A.file));
@@ -34953,8 +35180,8 @@ void main() {
       for (const st of ch.steps) if (st.fx) f[st.fx] = 1;
       if (ch.id === "quabbin") f.steady = 1;
     }
-    findCargo(key2) {
-      for (const ch of CHAPTERS) for (const st of ch.steps) if (st.k === "haul" && st.cargo.look === key2) return st.cargo;
+    findCargo(key3) {
+      for (const ch of CHAPTERS) for (const st of ch.steps) if (st.k === "haul" && st.cargo.look === key3) return st.cargo;
       return null;
     }
     teleport(x, y, hdgDeg, snap = true, h) {
@@ -37050,8 +37277,8 @@ void main() {
     // city's surveyed streets (s1: here for its shoreline, World.sdfAt) and the street features (f1: here for the walls,
     // fences and hedges, which the car meets)
     async readRegionParts(reg, rx2, ry2, which) {
-      const key2 = "p" + rx2 + "_" + ry2;
-      if (this.regionLoads.get(key2)) return this.regionLoads.get(key2);
+      const key3 = "p" + rx2 + "_" + ry2;
+      if (this.regionLoads.get(key3)) return this.regionLoads.get(key3);
       const pr2 = (async () => {
         const missing = [];
         for (const dir of which) {
@@ -37077,9 +37304,9 @@ void main() {
         } else reg.partial = null;
         this.player.bCache = null;
         this.player.barCache = null;
-        this.regionLoads.delete(key2);
+        this.regionLoads.delete(key3);
       })();
-      this.regionLoads.set(key2, pr2);
+      this.regionLoads.set(key3, pr2);
       return pr2;
     }
     // test hook: park a free camera somewhere (map metres, altitude above sea level, degrees)
