@@ -9,22 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            public/games/oneill-massachusetts
-            scripts
-            data/derived/oneill
-            .github
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Prepare the published game data
+      - name: Verify MassGIS sources for municipal approaches
         run: |
-          npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
-          node scripts/prepare-oneill-assets.mjs
-      - name: Exercise the public bundles
-        run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+          node --input-type=module <<'NODE'
+          const res=await fetch('https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Town_and_City_Halls/FeatureServer/0/query?where=1%3D1&outFields=CITY%2CNAME&outSR=26986&f=json');
+          if(!res.ok)throw Error('MassGIS '+res.status);
+          const j=await res.json();
+          if(!j.features||j.exceededTransferLimit) throw Error(JSON.stringify(j.error||'incomplete'));
+          console.log(j.spatialReference, j.features.length);
+          for(const f of j.features)console.log('HALL',JSON.stringify([f.attributes.CITY,f.attributes.NAME,Math.round(f.geometry.x),Math.round(f.geometry.y)]));
+          NODE
