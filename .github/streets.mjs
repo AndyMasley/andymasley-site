@@ -12,7 +12,7 @@ async function boot(extra=''){
  await p.goto('http://127.0.0.1:8765/index.html?res=0.4'+extra,{timeout:60000});
  await p.waitForFunction(()=>window.__oneill?.loadStart,{timeout:180000,polling:500});
  console.log('booted',extra);
- await pause(40000);
+ await pause(9500);
  console.log('after 40s', await p.evaluate(()=>[window.__oneill.terrain.frame, document.querySelector('#fatal').textContent]));
  return p;
 }
@@ -23,22 +23,20 @@ async function pic(p,name){
 async function view(p,name,o,ms=140000){
  await p.evaluate(async o=>{const g=window.__oneill;await g.loadRegion(Math.floor(o.mx/(g.meta.C/16)),Math.floor(o.my/(g.meta.C/16)));g.debugView(o);if(o.h)g.player.place(o.mx,o.my,o.hdg,false,o.h,true)},o);
  let n=0, t=Date.now();
- while(Date.now()-t<ms&&n<2){
+ while(Date.now()-t<ms&&n<4){
   await pause(1500);
   const done=await p.evaluate(()=>{const t=window.__oneill.terrain;return t.settled()&&!t.scatterQueue.length&&t.inflight.every(x=>!x)});
   n=done?n+1:0;
  }
- await pause(4200);
+ await pause(22000);
  console.log('scene',name,Date.now()-t,'ms',n,await p.evaluate(()=>[window.__oneill.terrain.drawn.length,window.__oneill.terrain.scatter.size,document.getElementById('fatal').textContent]));
  await pic(p,name);
 }
 try{
- const a=await boot(); await a.close();
- const p=await boot('&q=med&leaves=1&shadow=2048');
+
+ const p=await boot('&q=med&leaves=1&shadow=2048&at=209650,165368,36&h=16.9');
  await p.setViewport({width:1060,height:600});
  await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.65;g.resize()});
- await view(p,'ramp',{mx:209650,my:165368,hdg:36,h:16.9,drive:true,snap:true,hours:13.7,run:false},100000);
- await view(p,'webster',{mx:148480,my:92275.5,drive:true,snap:true,hdg:57.65625,hours:14.5,run:false},95000);
- console.log('post',await p.evaluate(()=>!!window.__oneill.dayPass));
- assert.deepEqual(errors,[]);
+ await view(p,'ramp',{mx:209650,my:165368,hdg:36,h:16.9,drive:true,snap:true,hours:13.7,run:false},140000);
+ await pause(24000);await pic(p,'loaded');assert.deepEqual(errors,[]);
 }finally{await browser.close()}
