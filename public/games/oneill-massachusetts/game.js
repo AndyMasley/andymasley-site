@@ -16032,6 +16032,33 @@ void main() {
     }
     return o;
   }
+  function joinEnd(reg, ri2, e, rj) {
+    const st = reg.rStart, cnt = reg.rCount, px2 = reg.px, py2 = reg.py, q = e ? st[ri2] + cnt[ri2] - 1 : st[ri2], a = st[rj], b = a + cnt[rj] - 1;
+    return Math.hypot(px2[b] - px2[q], py2[b] - py2[q]) < Math.hypot(px2[a] - px2[q], py2[a] - py2[q]) ? 1 : 0;
+  }
+  function paintLanesDir(reg, ri2, s30, o) {
+    const N = laneCounts(reg), st = N[ri2 * 4];
+    o[0] = N[ri2 * 4 + 1];
+    o[1] = N[ri2 * 4 + 2];
+    o[2] = N[ri2 * 4 + 3];
+    if (st !== 1 && st !== 2) return o;
+    if (!reg.endWay) endHw(reg);
+    const W = reg.endWay, a = reg.rStart[ri2], L2 = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
+    const f02 = o[0], b02 = o[1], c02 = o[2];
+    for (let e = 0; e < 2; e++) {
+      const rj = W[ri2 * 2 + e], d = e ? L2 - s30 : s30;
+      if (rj < 0 || d >= T || N[rj * 4] !== st) continue;
+      const same = e !== joinEnd(reg, ri2, e, rj);
+      const fj = N[rj * 4 + (same ? 1 : 2)], bj = N[rj * 4 + (same ? 2 : 1)], cj = N[rj * 4 + 3];
+      if (st === 2 && !same) continue;
+      if (fj === f02 && bj === b02 && cj === c02) continue;
+      const w = (1 - smoothstep(0, T, d)) / 2;
+      o[0] += (fj - f02) * w;
+      o[1] += (bj - b02) * w;
+      o[2] += (cj - c02) * w;
+    }
+    return o;
+  }
   function laneGeom(style, nF, nB, c, hw, rZ, lZ, o, rS2 = 0, lS2 = 0) {
     const known = rS2 > 0 || lS2 > 0, cap = known ? 3.7 : 3.5;
     if (style === 1) {
@@ -16063,6 +16090,22 @@ void main() {
   }
   function bikeZone(b) {
     return b & 3 ? 1 + (b >> 2 & 15) * 0.1 + (b >> 6 & 3) * 0.3 : 0;
+  }
+  var _lc = [0, 0, 0];
+  var _shA = { r: 0, l: 0, b: 0 };
+  function lanesAt(reg, ri2, s30, o) {
+    const N = laneCounts(reg), st = N[ri2 * 4], xs = xsOf(reg, ri2);
+    paintLanesDir(reg, ri2, s30, _lc);
+    const hw = paintHw(reg, ri2, s30);
+    const rZ = xs ? bikeZone(bikeByte(xs[1], xs[2], xs[3])) : 0, lZ = xs ? bikeZone(bikeByte(xs[4], xs[5], xs[6])) : 0;
+    shoulderOf(reg, ri2, hw, _shA);
+    laneGeom(st, _lc[0], _lc[1], _lc[2], hw, rZ, lZ, o, _shA.r, _shA.l);
+    o.style = st;
+    o.nF = _lc[0];
+    o.nB = _lc[1];
+    o.c = _lc[2];
+    o.hw = hw;
+    return o;
   }
   function deckOwnerAt(reg, lx2, ly2, z, ri2, thi, oi2, dz, inset) {
     const gw = reg.gw, cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
@@ -18304,6 +18347,22 @@ uniform vec4 uStoryC;     // x the bow's iris (0 shut, 1 open), y where the axis
 // the town lights as the wave of landfall reaches them, from the bow back to the stern (1 everywhere in the free game)
 float storyWave(float mapX) { return uStoryA.x > 0.5 ? clamp((mapX - uStoryC.z) / 3000.0, 0.0, 1.0) : 1.0; }
 // light from your own head lamps on a surface at rel with normal N (added to the irradiance)
+uniform vec4 uChassis;
+uniform vec3 uLongAxis;
+uniform vec3 uAxle;
+// A broad penumbra under the floor and four smaller contacts under
+// the tyres. The world surface receives it even on sloping bridge decks.
+float carContact(vec3 rel) {
+  vec3 p = rel-uChassis.xyz;
+  if(dot(p,p)>12.0 || uChassis.w<=0.) return 1.;
+  vec2 q = abs(vec2(dot(p,uAxle),dot(p,uLongAxis)));
+  float dy = abs(dot(p,cross(uAxle,uLongAxis)));
+  vec2 outside = max(q-vec2(.72,1.63),0.);
+  float floorK = 1.-smoothstep(.03,.66,length(outside));
+  vec2 tyre = (q-vec2(.775,1.38))*vec2(1.,.75);
+  float contact = 1.-smoothstep(.09,.34,length(tyre));
+  return 1.-uChassis.w*(1.-smoothstep(.09,.42,dy))*(.50*floorK+.34*contact);
+}
 vec3 headlamp(vec3 rel, vec3 N) {
   if (uHeadPos.w < 0.01) return vec3(0.0);
   vec3 d = rel - uHeadPos.xyz;
@@ -20035,7 +20094,7 @@ void main() {
     land *= mix(1.0, 0.55, wetHard) * mix(1.0, 0.55, puddle);
     surfaceRoughness = mix(surfaceRoughness, 0.22, wetHard);
   }
-  vec3 col = land * (E + headlamp(vRel, N)) * 1.55;      // palette lifted a little from measured reflectance
+  vec3 col = land * (E + headlamp(vRel, N)) * (1.55 * carContact(vRel));      // palette lifted a little from measured reflectance
   float daySurface = surfaceDaylight();
   float reliefK = kT * (1.0 - smoothstep(0.055, 0.22, fp)) * (1.0 - mark) * (1.0 - water);
   vec3 detailN = surfaceNormal(N, dFdx(vRel), dFdy(vRel), relief, reliefK);
@@ -20222,9 +20281,46 @@ void main() {
 }
 `
   );
+  var STREET_MIRROR = (
+    /* glsl */
+    `
+// Camera relative east, north and up. The 3 m building and crown grid
+// estimates the silhouette across the street, including behind the viewer.
+// The falloff and the broad highlights model rough glass and clear coat.
+uniform sampler2D uStreetscape;
+uniform vec4 uGridEye;
+vec3 localMirror(vec3 ray, vec3 rel, vec3 up, vec3 sky, float tilt) {
+  vec3 north = vec3(0.,up.z,-up.y);
+  vec3 o = uGridEye.xyz + vec3(rel.x, dot(rel,north), dot(rel,up));
+  vec3 d = vec3(ray.x,dot(ray,north),dot(ray,up)+tilt);
+  float k = smoothstep(-0.23,0.36,d.z);
+  vec3 env = mix(vec3(.32,.235,.155),vec3(1.48,1.41,1.34),k);
+  if (uGridEye.w>0. && d.z>-.4 && d.z<.94) {
+    float hit = 0., leaf = 0.;
+    for(int i=0;i<13;i++) {
+      float t = 3.2+float(i)*(2.2+.265*float(i));
+      vec3 q = o + t*d;
+      vec2 h = texture2D(uStreetscape,q.xy/384.).rg;
+      float f = smoothstep(-1.35,1.35,h.r*127.5-q.z) * smoothstep(0.,.05,h.r)
+              * (1.-smoothstep(26.,72.,t)) * (1.-hit);
+      hit += f; leaf += f*h.g;
+    }
+    vec3 built = vec3(.43,.29,.215), foliage = vec3(.19,.255,.105);
+    env = mix(env, built, hit*uGridEye.w);
+    env += (foliage-built)*leaf*uGridEye.w;
+  }
+  return sky * env;
+}
+`
+  );
   var LIT_VS = (
     /* glsl */
     `
+#ifdef DRIVER_BODY
+attribute float aWheel;
+uniform vec2 uRolling;
+mat2 rotateWheel(float a) { return mat2(cos(a),sin(a),-sin(a),cos(a)); }
+#endif
 #ifdef USE_INSTANCING_COLOR
 #endif
 attribute vec3 aCol;
@@ -20247,6 +20343,16 @@ varying float vStyle;
 void main() {
   vec3 pos = position;
   vec3 nrm = normal;
+  #ifdef DRIVER_BODY
+    if (abs(aWheel)>.5) {
+      vec3 hub=vec3(sign(pos.x)*.775,.33,aWheel<0.?-1.4:1.36);
+      pos -= hub;
+      mat2 roll=rotateWheel(uRolling.x), steer=rotateWheel(aWheel<0.?uRolling.y:0.);
+      pos.yz = roll*pos.yz; nrm.yz = roll*nrm.yz;
+      pos.xz = steer*pos.xz; nrm.xz = steer*nrm.xz;
+      pos += hub;
+    }
+  #endif
   vCol = aCol;
   vCol2 = vec3(0.0);
   vAux = 0.0;
@@ -20270,7 +20376,7 @@ void main() {
     nrm = normalize(mat3(instanceMatrix) * normal);
   #else
     vec4 wp = modelMatrix * vec4(pos, 1.0);
-    nrm = normalize(mat3(modelMatrix) * normal);
+    nrm = normalize(mat3(modelMatrix) * nrm);
   #endif
   vObj = position;
   vRel = wp.xyz;
@@ -20289,6 +20395,12 @@ ${NOISE}
 ${SHADOW}
 uniform float uLights;
 uniform vec3 uSkyRefl;
+#ifdef GLOSS
+${STREET_MIRROR}
+#endif
+#ifdef DRIVER_LAMPS
+uniform vec2 uSignals;
+#endif
 uniform float uKind;      // 0 plain vertex colour, 1 foliage, 2 building walls, 3 water, 4 emissive
 #if defined(BLD) || defined(PARKED)
 uniform float uWinter;    // January after snow: on the boxes' roofs, as HOUSE_FS puts it on the detailed ones, and on parked cars
@@ -20920,7 +21032,32 @@ void main() {
       float fres = 0.04 + 0.96 * pow(1.0 - max(dot(N, V), 0.0), 5.0);
       float shiny = vStyle > 0.5 || alb.b > alb.r * 1.4 || max(alb.r, alb.g) > 0.3 ? 1.0 : 0.25;          // paint, lamps and glass; not tyres or trim
       col += shiny * (sunE * shG * pow(max(dot(N, Hh), 0.0), 220.0) * 1.6 * step(0.0, dot(N, Ld)) + uSkyRefl * fres * 0.55);
+      float daylight = smoothstep(.06,.22,uSunCol.r);
+      if (daylight>0. && dot(vRel,vRel)<6400. && vStyle < 8.5) {
+        float k = daylight*(1.-smoothstep(40.,80.,length(vRel)));
+        vec3 ray = reflect(-V,N);
+        vec3 env = localMirror(ray,vRel,up,uSkyRefl,0.);
+        bool windowGlass = alb.b > 1.35*alb.r && alb.b < .12;
+        float spec = windowGlass ? .19+.62*fres : shiny*(.055+.49*fres);
+        col += k * (env*spec - uSkyRefl*fres*.44*shiny);
+        #ifdef DRIVER_BODY
+          // A second, broad metallic lobe beneath the clear coat.
+          float coat = smoothstep(.04,.3,alb.r-alb.b);
+          col += k*coat*sunE*shG*alb*pow(max(0.,dot(N,Hh)),22.)*.42;
+          if (windowGlass && vObj.z > .85) {
+            float edge = smoothstep(.45,.69,abs(vObj.x)) + smoothstep(1.34,1.405,vObj.y);
+            col *= 1. - .5*k*clamp(edge,0.,1.);
+          }
+        #endif
+      }
     }
+    #endif
+    #ifdef DRIVER_LAMPS
+      if(vObj.z>0.0) {
+        if(vCol.b>.1) col = mix(col*.23,vec3(2.6,2.31,1.94),uSignals.y);
+        else if(vObj.y>1.01) col = mix(vec3(.042,.002,.002),vec3(3.6,.025,.008),uSignals.x);
+        else col += uSignals.x*vec3(2.9,.024,.008);
+      }
     #endif
   }
   vec3 T, S;
@@ -21463,6 +21600,7 @@ void main() {
     `
 precision highp float;
 precision highp int;
+${STREET_MIRROR}
 precision highp sampler2DArray;
 // shop signs (mat 30, houses.js shopSigns): eight colourings, board and lettering, and sixteen capitals of 3 by 5
 // strokes (B C D F G H K L M N P R S T W Y: consonants only, so the made-up lettering spells no words)
@@ -21549,7 +21687,7 @@ void main() {
   if (mat == 0) {
     // ---------------- a wall, laid out from its own length and the building's storeys
     float len = vW.x, eave = vW.y, lf = floor(vW.z / 64.0), levels = max(vW.z - lf * 64.0, 1.0), doorU = vW.w;
-    int flags = int(lf + 0.5);
+    int flags = int(lf + 0.5) & 127, grille = int(lf + 0.5) >> 7;      // grille: the windows' grilles (houses.js gb)
     bool gableEnd = (flags & 1) != 0, front = (flags & 2) != 0, bigDoor = (flags & 4) != 0, shop = (flags & 8) != 0;
     bool plain = (flags & 16) != 0;                 // a landmark's plain part (landmarks.js): a column, a monument's shaft
     bool house = cls <= 5 || cls >= 14;
@@ -21800,7 +21938,17 @@ void main() {
       // a station's clear glass (clad 7, stations.js): a fine grid of slim mullions and transoms
       if (clad == 7) bars = max(1.0 - seg(abs(fract(gp.x / 1.5) - 0.5), 0.025 / 1.5, 1.0, px.x / 1.5), 1.0 - seg(abs(fract(gp.y / 1.25) - 0.5), 0.025 / 1.25, 1.0, px.y / 1.25));
       else if (store || clad == 3) bars = 1.0 - seg(abs(fract(gp.x / 1.6) - 0.5), 0.03 / 1.6, 1.0, px.x / 1.6);
-      else if (ww < 0.75) bars = max(1.0 - seg(abs(g.y - 0.5), 0.02, 1.0, px.y), (cls == 1 || sr1(seed) < 0.55) ? (1.0 - seg(abs(g.x), 0.035, 1.0, px.x / ww)) : 0.0);
+      else if (ww < 0.75) {
+        // the meeting rail; then the grilles its assessor photograph shows (1 none, 2 a grid in both sashes, three
+        // lights across and two up in each, 3 the grid in the upper sash only), else a bar down the middle of a cape's
+        // windows and about half the rest's
+        bars = 1.0 - seg(abs(g.y - 0.5), 0.02, 1.0, px.y);
+        if (grille >= 2) {
+          float gv = 1.0 - seg(abs(abs(g.x) - 0.3333), 0.025, 1.0, px.x / ww);
+          float gh = 1.0 - seg(abs(fract(g.y * 2.0) - 0.5), 0.02, 1.0, px.y * 2.0);
+          bars = max(bars, max(gv, gh) * (grille == 3 ? step(0.5, g.y) : 1.0));
+        } else if (grille != 1 && (cls == 1 || sr1(seed) < 0.55)) bars = max(bars, 1.0 - seg(abs(g.x), 0.035, 1.0, px.x / ww));
+      }
       else bars = 1.0 - seg(abs(fract(gp.x / 0.95) - 0.5), 0.03, 1.0, px.x / 0.95);
       float blind = (store || clad == 3 || clad == 7) ? 0.0 : step(g.y, 1.0) * step(1.0 - 0.75 * wh2 * wh2, g.y);
       // what shows of the room by day: the blind, white, cream or grey by the window, and in the windows whose light is
@@ -21941,6 +22089,13 @@ void main() {
     vec3 tex = surf(2, uv);
     alb = vColA * tex;
     relief = surfaceHeight(tex, 0.003); reliefMask = 1.0; finishMask = 1.0; roughness = 0.92;
+    if (vW.x > 0.5) {
+      // a gravel drive (houses.js site, where its assessor photograph shows one): crushed stone, paler and browner than
+      // asphalt, in stones of a few centimetres, thinner in the wheel tracks
+      float g1 = hash2(ivec2(floor(uv * 30.0))), g2 = vnoise(uv * 3.1), tr = abs(fract(uv.x / 2.7) - 0.5);
+      alb = vec3(0.30, 0.27, 0.23) * (0.72 + 0.42 * g1) * (0.85 + 0.3 * g2) * mix(0.9, 1.0, smoothstep(0.12, 0.3, abs(tr - 0.27)));
+      relief = surfaceHeight(vec3(g1), 0.004); roughness = 0.95;
+    }
   } else if (mat == 16 || mat == 18) {
     // a bridge's roadway (18: a tunnel's): the asphalt and paint of the street it carries, by the rules of the terrain shader
     // (uv = distance along the way, metres to the right of its centre line; vW = half width, marking style, and
@@ -22175,6 +22330,7 @@ void main() {
     alb *= mat == 1 ? 1.0 - 0.38 * uWet : mat == 0 ? 1.0 - 0.12 * uWet * (1.0 - glass) : 1.0 - 0.35 * uWet;
   }
   vec3 col = alb * (E + headlamp(vRel, N)) * 1.55 + emis;
+  if (dist < 65.0 && daySurface > 0.0 && mat != 0) col *= carContact(vRel);
   if (wetRoof > 0.0) col += uSkyRefl * (0.02 + 0.98 * pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 5.0)) * 0.5 * wetRoof;
   vec3 detailN = surfaceNormal(N, relDx, relDy, relief, reliefMask * detailK);
   if (daySurface > 0.0) {
@@ -22191,6 +22347,11 @@ void main() {
       // fabricated reflected streetscape. Close windows also catch the sun.
       float sky = 0.55 + 0.80 * smoothstep(-0.25, 0.75, dot(reflect(-V, N), up) + paneTilt * 0.22);
       col += uSkyRefl * (sky - 1.0) * fres * glass * (0.9 * daySurface * finishK);
+      if (mat == 0 && dist < 85.0 && uGridEye.w>0.) {
+        vec3 refl = localMirror(reflect(-V,N),vRel,up,uSkyRefl,paneTilt*.09);
+        float mask = (1.-smoothstep(42.,85.,dist))*daySurface*glass*uGridEye.w;
+        col += (refl*(.085+.43*fres) - uSkyRefl*fres*.40) * mask;
+      }
       if (mat == 0) col += sunE0 * sh * pow(max(dot(N, (Ld + V) / max(length(Ld + V), 1e-5)), 0.0), 220.0) * glass * (0.70 * daySurface * finishK) * step(0.0, dot(N, Ld));
     }
   }
@@ -24003,8 +24164,8 @@ void main() {
     for (const sx2 of [-1, 1]) panel(sx2 * 0.5 * wF, sx2 * (0.95 * wF - 0.02), bF - 0.125, bF - 0.02, zF, -1, CM.HEAD);
     panel(-0.44 * wF, 0.44 * wF, bF - 0.135, bF - 0.035, zF, -1, CM.DARK);
     panel(-0.64 * wF, 0.64 * wF, uF + 0.035, uF + 0.115, zF, -1, CM.DARK);
-    for (const sx2 of [-1, 1]) panel(sx2 * 0.48 * wB, sx2 * (0.95 * wB - 0.02), bB - 0.15, bB - 0.03, zB, 1, CM.TAIL);
-    const plates = [[-0.155, 0.155, bB - 0.32, bB - 0.165, zB, 1], [-0.155, 0.155, uF + 0.06, uF + 0.215, zF - 0.01, -1]];
+    if (!detail || variant) for (const sx2 of [-1, 1]) panel(sx2 * 0.48 * wB, sx2 * (0.95 * wB - 0.02), bB - 0.15, bB - 0.03, zB, 1, CM.TAIL);
+    const plates = [[-0.155, 0.155, bB - 0.32, bB - 0.165, zB + (detail && !variant ? 0.014 : 0), 1], [-0.155, 0.155, uF + 0.06, uF + 0.215, zF - 0.01, -1]];
     for (const [x02, x1, y02, y1, z, dir] of plates) panel(x02, x1, y02, y1, z, dir, CM.PLATE);
     panel(-0.66 * wB, 0.66 * wB, uB + 0.03, uB + 0.1, zB, 1, CM.DARK);
     {
@@ -24014,6 +24175,41 @@ void main() {
         box(Math.min(xa2, xb), Math.max(xa2, xb), ym, ym + 0.105, zm - 0.04, zm + 0.045, CM.PAINT);
       }
     }
+    if (detail && !variant) {
+      const rear = (s30, pts, m, z = 0) => flat(pts.map(([x, y, d = 0]) => [s30 * x, y, zB + d + z]), [s30 * 0.12, 0, 1], m);
+      panel(-0.177, 0.177, 0.53, 0.717, zB + 0.01, 1, CM.DARK);
+      panel(-0.168, 0.168, 0.539, 0.712, zB + 0.012, 1, CM.HUB);
+      panel(-0.62, 0.62, 0.454, 0.473, zB + 6e-3, 1, CM.CLAD);
+      panel(-0.58, 0.58, 0.466, 0.475, zB + 8e-3, 1, CM.HUB);
+      panel(-0.26, 0.26, 0.761, 0.776, zB + 0.012, 1, CM.HUB);
+      panel(-0.056, 0.056, 0.745, 0.804, zB + 0.016, 1, CM.DARK);
+      rear(1, [[0, 0.748], [0.043, 0.774], [0, 0.802], [-0.043, 0.774]], CM.HUB, 0.018);
+      flat([[-0.19, 1.061, 1.56], [0.19, 1.061, 1.56], [0.165, 1.093, 1.505], [-0.165, 1.093, 1.505]], [0, 0.5, 1], CM.TAIL);
+      for (const s30 of [-1, 1]) {
+        rear(s30, [[0.24, 0.79], [0.31, 0.717], [0.688, 0.714], [0.73, 0.86], [0.61, 0.875], [0.25, 0.846]], CM.CLAD);
+        rear(s30, [[0.258, 0.798], [0.32, 0.739], [0.675, 0.736], [0.711, 0.852], [0.61, 0.86], [0.26, 0.833]], CM.TAIL, 5e-3);
+        rear(s30, [[0.27, 0.809], [0.34, 0.761], [0.65, 0.762], [0.683, 0.825], [0.5, 0.817]], CM.DARK, 8e-3);
+        rear(s30, [[0.32, 0.81], [0.37, 0.781], [0.49, 0.78], [0.49, 0.805]], CM.HEAD, 0.011);
+        rear(s30, [[0.57, 0.81], [0.65, 0.808], [0.64, 0.782], [0.57, 0.782]], CM.TAIL, 0.012);
+        rear(s30, [[0.683, 0.718], [0.754, 0.74, -3e-3], [0.866, 0.815, -0.136], [0.85, 0.935, -0.14], [0.73, 0.865]], CM.TAIL);
+        rear(s30, [[0.51, 0.519], [0.676, 0.519], [0.69, 0.55], [0.535, 0.55]], CM.TAIL, 3e-3);
+        rear(s30, [[0.22, 0.42], [0.25, 0.365], [0.52, 0.365], [0.55, 0.42]], CM.CLAD, 4e-3);
+        rear(s30, [[0.33, 0.375], [0.47, 0.375], [0.483, 0.415], [0.32, 0.415]], CM.HUB, 9e-3);
+        rear(s30, [[0.345, 0.382], [0.46, 0.382], [0.47, 0.409], [0.332, 0.409]], CM.DARK, 0.012);
+        const bar = (x02, x1, y02, y1, z02, z1, m) => box(s30 > 0 ? x02 : -x1, s30 > 0 ? x1 : -x02, y02, y1, z02, z1, m);
+        bar(0.874, 1.009, 0.97, 1.044, -0.572, -0.566, CM.DARK);
+        bar(0.885, 1.002, 0.978, 1.036, -0.565, -0.562, CM.HUB);
+        bar(0.907, 0.925, 0.27, 0.304, -0.96, 0.92, CM.CLAD);
+        for (const z of [0.18, 1.04]) bar(0.91, 0.939, 0.814, 0.845, z, z + 0.157, CM.HUB);
+        for (const [a, b] of [[-0.92, 0.29], [0.29, 1.47]]) {
+          const edge = (z, y) => [s30 * (key(S2.hw, z) - 0.036), key(S2.belt, z) + y, z];
+          flat([edge(a, -0.014), edge(a, 0.012), edge(b, 0.012), edge(b, -0.014)], [s30, 0, 0], CM.HUB);
+        }
+        for (let j = 0; j < 3; j++) panel(s30 * 0.01, s30 * 0.3, 0.575 + j * 0.032, 0.585 + j * 0.032, zF - 4e-3, -1, CM.HUB);
+      }
+      for (let i = 0; i < 5; i++) panel(-0.45, 0.45, uF + 0.04 + i * 0.016, uF + 0.045 + i * 0.016, zF - 5e-3, -1, CM.CLAD);
+    }
+    const wheelStart = M.length;
     const seg = detail ? 20 : 10, rh = W.r * 0.6;
     for (const sx2 of [-1, 1]) for (const zc2 of [W.zf, W.zr]) {
       const xo2 = sx2 * (W.x + W.w / 2), xi2 = sx2 * (W.x - W.w / 2), xh = xo2 - sx2 * 0.014, yc2 = W.r;
@@ -24036,7 +24232,7 @@ void main() {
         flat([[xi2, yc2, zc2], i0, i1], [-sx2, 0, 0], CM.TYRE);
       }
     }
-    return { pos: new Float32Array(P3), nor: new Float32Array(N), mat: new Uint8Array(M), n: M.length, len: st[ns2 - 1] - st[0], wheel: W, plates };
+    return { pos: new Float32Array(P3), nor: new Float32Array(N), mat: new Uint8Array(M), n: M.length, len: st[ns2 - 1] - st[0], wheel: W, wheelStart, plates };
   }
   function carFarMesh(variant = 0) {
     const S2 = SPEC[variant], W = S2.wheel;
@@ -28345,16 +28541,19 @@ void main() {
       const is2 = (i) => (m.mat[i] === CM.HEAD || m.mat[i] === CM.TAIL) === lamps;
       let n = 0;
       for (let i = 0; i < m.n; i++) if (is2(i)) n++;
+      const wheel = new Float32Array(n);
       const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3);
       let o = 0;
       for (let i = 0; i < m.n; i++) {
         if (!is2(i)) continue;
+        if (i >= m.wheelStart) wheel[o] = m.pos[i * 3 + 2] < 0 ? -1 : 1;
         pos.set(m.pos.subarray(i * 3, i * 3 + 3), o * 3);
         nor.set(m.nor.subarray(i * 3, i * 3 + 3), o * 3);
         col.set(m.mat[i] === CM.PLATE ? plateUV(m, i) : CAR_COL[m.mat[i]], o * 3);
         o++;
       }
       const g = new Yt();
+      if (!lamps) g.setAttribute("aWheel", new me(wheel, 1));
       g.setAttribute("position", new me(pos, 3));
       g.setAttribute("normal", new me(nor, 3));
       g.setAttribute("aCol", new me(col, 3));
@@ -28707,8 +28906,9 @@ void main() {
       this.weight = 1;
       const mat = (kind, extra) => new Rn({ vertexShader: LIT_VS, fragmentShader: LIT_FS, defines: Object.assign({}, defs, extra), uniforms: Object.assign({}, U, { uKind: { value: kind } }) });
       const [body2, lamps] = carGeometries();
-      this.mesh = new Ce(body2, mat(0, { GLOSS: 1 }));
-      this.lamps = new Ce(lamps, mat(4));
+      this.mesh = new Ce(body2, mat(0, { GLOSS: 1, DRIVER_BODY: 1 }));
+      this.mesh.material.uniforms.uRolling = { value: new et() };
+      this.lamps = new Ce(lamps, mat(4, { DRIVER_LAMPS: 1 }));
       for (const m of [this.mesh, this.lamps]) {
         m.matrixAutoUpdate = false;
         m.frustumCulled = false;
@@ -28746,6 +28946,8 @@ void main() {
       c.hdg = hdgDeg * Math.PI / 180;
       c.v = 0;
       c.steer = 0;
+      c.pitch = c.roll = 0;
+      c.braking = false;
       let surf = this.pickSurface(c.mx, c.my, level);
       const roadOn = (sf2) => {
         if (sf2.kind === "deck") {
@@ -28792,7 +28994,12 @@ void main() {
       const c = this.car;
       const one = nr2.reg.rFlags[nr2.road] & 1;
       const sgn = one || Math.sin(c.hdg) * nr2.tx + Math.cos(c.hdg) * nr2.ty >= 0 ? 1 : -1;
-      const target = one ? 0 : Math.min(nr2.hw * 0.5, 1.75);
+      const lane = lanesAt(nr2.reg, nr2.road, nr2.s, {});
+      let target = one ? 0 : Math.min(nr2.hw * 0.5, 1.75);
+      if (lane.w >= 1.95 && lane.style === 1 && !one) target = (sgn > 0 ? lane.cR : -lane.cL) + lane.w * 0.5;
+      if (lane.style === 2 && one) target = lane.le + lane.w * (Math.floor((Math.max(1, Math.round(lane.nF)) - 1) / 2) + 0.5);
+      const room = Math.max(0, nr2.hw - 1);
+      target = clamp2(target, -room, room);
       const shift = target - nr2.d * nr2.side * sgn;
       c.mx += nr2.ty * sgn * shift;
       c.my = wrapY(c.my - nr2.tx * sgn * shift);
@@ -29291,6 +29498,8 @@ void main() {
         const v02 = c.v;
         c.v += a * dt;
         if ((inp.brake || inp.fwd === 0) && v02 * c.v < 0) c.v = 0;
+        c.braking = !!inp.brake || inp.fwd < 0 && v02 > 0.4;
+        if (inp.brake && Math.abs(v02) < 0.16 || !inp.fwd && Math.abs(v02) < 0.12) c.v = 0;
         if (c.v > vmax) c.v = Math.max(vmax, c.v - 9 * dt);
         const maxSteer = 0.55 / (1 + Math.abs(c.v) / 14);
         c.steer += (inp.steer * maxSteer - c.steer) * Math.min(1, dt * 7);
@@ -29306,6 +29515,7 @@ void main() {
           if (this.game.traffic) this.game.traffic.bump(c);
           if (this.game.trains) this.game.trains.bump(c);
           c.odo += Math.abs(ds2);
+          c.spin = ((c.spin || 0) - ds2 / 0.33) % (2 * Math.PI);
           const keepS = (from === "deck" || from === "tunnel") && c.wayReg ? this._keepS || (this._keepS = { reg: null, road: -1 }) : void 0;
           if (keepS) {
             keepS.reg = c.wayReg;
@@ -29473,6 +29683,16 @@ void main() {
         m.matrixWorld.copy(m.matrix);
       }
       const U = this.game.U, lum = this.game.sky.localLum || 0;
+      U.uChassis.value.set(
+        p3[0] - camC[0],
+        p3[1] - camC[1],
+        p3[2] - camC[2],
+        show && !this.game.title && !c.water ? clamp2((U.uSunCol.value.x - 0.06) / 0.16, 0, 1) : 0
+      );
+      U.uLongAxis.value.set(fx2, fy2, fz);
+      U.uAxle.value.set(rx2, ry2, rz);
+      U.uSignals.value.set(this.mode === "drive" && c.braking ? 1 : 0, c.v < -0.15 ? 1 : 0);
+      this.mesh.material.uniforms.uRolling.value.set(c.spin || 0, c.steer);
       U.uHeadPos.value.set(
         p3[0] - camC[0] + fx2 * 2.25 + ux2 * 0.66,
         p3[1] - camC[1] + fy2 * 2.25 + uy2 * 0.66,
@@ -29483,6 +29703,136 @@ void main() {
       U.uHeadDir.value.set(dx2 / dl, dy2 / dl, dz / dl);
     }
   };
+
+  // src/daylight.js
+  var vertex = `
+varying vec2 st;
+void main() {
+  st = position.xy * 0.5 + 0.5;
+  gl_Position = vec4(position.xy, 0., 1.);
+}`;
+  var DAYLIGHT_FS = `
+uniform sampler2D sceneLight;
+uniform sampler2D nearDepth;
+uniform vec2 texel, extent, planes;
+uniform float strength;
+varying vec2 st;
+
+vec3 positionAt(vec2 uv) {
+  float z = texture2D(nearDepth, uv).x;
+  float d = planes.x / (1.0 - z * planes.y);
+  return vec3((uv * 2.0 - 1.0) * extent, -1.0) * d;
+}
+// A depth discontinuity to one side of a pixel is not its slope. Pick the
+// shorter difference on each axis to keep a clean silhouette against the sky.
+vec3 tangentAt(vec3 p, vec2 stepUV) {
+  vec3 a = positionAt(st + stepUV) - p, b = p - positionAt(st - stepUV);
+  return abs(a.z) < abs(b.z) ? a : b;
+}
+float obscurance(vec3 p) {
+  vec3 dx = tangentAt(p, vec2(texel.x, 0.));
+  vec3 dy = tangentAt(p, vec2(0., texel.y));
+  vec3 n = cross(dx, dy);
+  n *= inversesqrt(max(dot(n, n), 1.e-14));
+  // Spiral over a hemisphere. A denser ring close to the centre keeps the
+  // undersides of eaves, cars and railings legible. Scale the reach in metres.
+  float metres = max(-2.0 * extent.y * texel.y * p.z, 0.0001);
+  float reach = clamp(1.28 / metres, 3., 45.);
+  float a = 1.9 * fract(dot(mod(gl_FragCoord.xy,2.0), vec2(.5,.25)));
+  vec2 v = vec2(cos(a),sin(a));
+  float occ = 0.;
+  for(int i=0;i<12;i++){
+    float x = (float(i)+0.5)/12.0;
+    vec2 pixel = floor(v * (1.5 + reach*x*x) + 0.5);
+    vec3 d = positionAt(st + pixel * texel) - p;
+    float r2 = dot(d,d);
+    float along = (dot(d,n) - 0.006 - 0.16 * metres) * inversesqrt(max(r2,1.e-6));
+    occ += max(0.,along - 0.065) * max(0.,1.-r2*0.42);
+    v = mat2(-.73737,.67549,-.67549,-.73737) * v;
+  }
+  return min(occ * (2.2/12.0),0.51) * (1.-smoothstep(42.,130.,-p.z));
+}
+void main() {
+  vec3 p = positionAt(st);
+  vec3 c = texture2D(sceneLight, st).rgb;
+  float fade = strength*(1.-smoothstep(100.,220.,-p.z));
+  if (fade > .001) {
+    // A small, range limited detail filter in the linear image. Limit by
+    // the centre sample to avoid dark halos around trees and poles.
+    vec2 e = texel*.85;
+    vec3 mean = (texture2D(sceneLight, st+e).rgb + texture2D(sceneLight, st-e).rgb
+      + texture2D(sceneLight,st+vec2(e.x,-e.y)).rgb + texture2D(sceneLight,st+vec2(-e.x,e.y)).rgb)*.25;
+    c += fade * clamp((c-mean)*.23,-c*.082,c*.12);
+    float ao = p.z > -130. ? obscurance(p) : 0.;
+    c *= 1. - fade*ao*vec3(.94, .982, 1.);
+  }
+  gl_FragColor=vec4(max(c,vec3(0.)),1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+  function daylightPass(renderer, high) {
+    const gl2 = renderer.getContext();
+    if (!gl2.getExtension("EXT_color_buffer_float") || !gl2.getExtension("OES_texture_float_linear")) return null;
+    const samples = (fmt) => Array.from(gl2.getInternalformatParameter(gl2.RENDERBUFFER, fmt, gl2.SAMPLES) || []);
+    const depths = samples(gl2.DEPTH_COMPONENT24), colors = samples(gl2.RGBA16F);
+    const count = [4, 2].find((n) => depths.includes(n) && colors.includes(n));
+    if (!count) return null;
+    const geo = new Yt();
+    geo.setAttribute("position", new At([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
+    const U = {
+      sceneLight: { value: null },
+      nearDepth: { value: null },
+      texel: { value: new et() },
+      planes: { value: new et() },
+      extent: { value: new et() },
+      strength: { value: 0 }
+    };
+    const material = new Rn({
+      uniforms: U,
+      vertexShader: vertex,
+      fragmentShader: DAYLIGHT_FS,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: true
+    });
+    const plane = new Ce(geo, material);
+    plane.frustumCulled = false;
+    const scene = new xo(), camera = new Gs(-1, 1, 1, -1, 0, 1);
+    scene.add(plane);
+    let rt, failed = false;
+    return {
+      begin(strength) {
+        const { width: w, height: h } = renderer.domElement;
+        if (failed || strength <= 0 || !w || !h || w * h > (high ? 56e5 : 36e5)) return false;
+        if (!rt || rt.width !== w || rt.height !== h) {
+          if (rt) rt.dispose();
+          rt = new je(w, h, {
+            type: Pn,
+            samples: count,
+            depthTexture: new ei(w, h, xn)
+          });
+          U.sceneLight.value = rt.texture;
+          U.nearDepth.value = rt.depthTexture;
+          U.texel.value.set(1 / w, 1 / h);
+          renderer.setRenderTarget(rt);
+          if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
+            renderer.setRenderTarget(null);
+            rt.dispose();
+            failed = true;
+            return false;
+          }
+        } else renderer.setRenderTarget(rt);
+        U.strength.value = strength;
+        return true;
+      },
+      finish(cam) {
+        U.extent.value.set(1 / cam.projectionMatrix.elements[0], 1 / cam.projectionMatrix.elements[5]);
+        U.planes.value.set(cam.near, 1 - cam.near / cam.far);
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+      }
+    };
+  }
 
   // src/ui.js
   var $ = (id2) => document.getElementById(id2);
@@ -29632,6 +29982,7 @@ void main() {
       }
       cand.sort((a, b) => b.score - a.score);
       const used = [];
+      if (this.avoid) for (const r of this.avoid) used.push(r);
       let k = 0;
       const agl = g.camMap[2] - g.groundUnderCam, G = agl < 150 ? this.blockedGrid() : null, fr2 = this.lblTick;
       for (const c of cand) {
@@ -29646,7 +29997,7 @@ void main() {
         }
         const wpx = c.it.n.length * (c.it.cls === "big" ? 13 : 8.2) + 16, hpx = 22;
         const x02 = c.sx - wpx / 2, y02 = c.sy - hpx / 2;
-        let hit = false;
+        let hit = x02 < 2 || x02 + wpx > W - 2 || y02 < 2 || y02 + hpx > H - 2;
         for (const u of used) if (x02 < u[2] && x02 + wpx > u[0] && y02 < u[3] && y02 + hpx > u[1]) {
           hit = true;
           break;
@@ -29673,9 +30024,31 @@ void main() {
     // over the ground at its middle, a tree's crown) on each 3 m square of a 384 m square centred where the grid was made,
     // the buildings from the records of the 368 m cells round it.  Made again when the camera is 32 m from there, and
     // every 4 s as tiles come in.
+    // A single height field for reflections and label occlusion. One upload
+    // per rebuild, never one per object. Keep positions continuous at the seam.
+    reflectStreet(above) {
+      const g = this.g, u = g.U.uGridEye.value;
+      if (g.title || above > 100 || g.player.camInTunnel || g.U.uSunCol.value.x <= 0.06) {
+        u.w = 0;
+        return;
+      }
+      const G = this.blockedGrid(), cm2 = g.camMap, texture = g.U.uStreetscape.value;
+      if (G.version !== this.mirrorVersion) {
+        const bytes = texture.image.data;
+        G.base = cm2[2] - 36;
+        for (let i = 0; i < G.top.length; i++) {
+          bytes[i * 2] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
+          bytes[i * 2 + 1] = G.tree[i];
+        }
+        texture.needsUpdate = true;
+        this.mirrorVersion = G.version;
+      }
+      const dy2 = cm2[1] - G.cy;
+      u.set(cm2[0] - G.x0, 192 + dy2 - C2 * Math.round(dy2 / C2), cm2[2] - G.base, clamp2(2 - above / 50, 0, 1));
+    }
     blockedGrid() {
       const g = this.g, cm2 = g.camMap, now = performance.now();
-      const G = this.og || (this.og = { top: new Float32Array(128 * 128), x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
+      const G = this.og || (this.og = { top: new Float32Array(128 * 128), tree: new Uint8Array(128 * 128), version: 0, x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
       let dyc = cm2[1] - G.cy;
       if (dyc > C2 / 2) dyc -= C2;
       else if (dyc < -C2 / 2) dyc += C2;
@@ -29686,6 +30059,8 @@ void main() {
       G.x0 = cm2[0] - 192;
       G.y0 = cm2[1] - 192;
       const top = G.top, w = g.world, cs2 = RS3 / 32;
+      G.tree.fill(0);
+      G.version++;
       top.fill(-1e9);
       for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
         const qx2 = clamp2(cm2[0] + i * cs2, 300, L - 300), qy2 = wrapY(cm2[1] + j * cs2), reg = w.regionAt(qx2, qy2);
@@ -29735,7 +30110,10 @@ void main() {
             const gy0 = Math.max(0, Math.floor((cy2 - r) / 3)), gy1 = Math.min(127, Math.floor((cy2 + r) / 3));
             for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
               const px2 = gx2 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
-              if (px2 * px2 + py2 * py2 <= r * r && tp2 > top[gy2 * 128 + gx2]) top[gy2 * 128 + gx2] = tp2;
+              if (px2 * px2 + py2 * py2 <= r * r && tp2 > top[gy2 * 128 + gx2]) {
+                top[gy2 * 128 + gx2] = tp2;
+                G.tree[gy2 * 128 + gx2] = 255;
+              }
             }
           }
         }
@@ -29784,6 +30162,10 @@ void main() {
       this.hudT -= dt;
       if (this.hudT > 0 || !g.started) return;
       this.hudT = 0.12;
+      this.avoid = ["place", "tools", "dash", "radio", ...this.toastT > 0 ? ["toast"] : []].map((id2) => {
+        const r = $(id2).getBoundingClientRect();
+        return [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4];
+      });
       const p = g.player, w = g.world, fly = p.mode === "fly", walk = p.mode === "walk", here = p.here();
       const mx2 = here.mx, my2 = here.my;
       const ti2 = w.townAt(mx2, my2);
@@ -35934,6 +36316,7 @@ void main() {
       }
       renderer.toneMapping = Ru;
       renderer.autoClear = false;
+      if (qn2 !== "low" && !coarse && params.get("contact") !== "0") this.dayPass = daylightPass(renderer, qn2 === "high");
       renderer.setClearColor(0, 1);
       this.pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pr) * (this.software ? 0.5 : 1);
       this.scene = new xo();
@@ -36064,7 +36447,16 @@ void main() {
         aux2[i * 2 + 1] = png.aux.data[i * 3 + 1];
       }
       const wb = meta.webster;
+      const skylineGrid = new an(new Uint8Array(128 * 128 * 2), 128, 128, bi);
+      skylineGrid.magFilter = skylineGrid.minFilter = ye;
+      skylineGrid.needsUpdate = true;
       this.U = {
+        uStreetscape: { value: skylineGrid },
+        uGridEye: { value: new de() },
+        uChassis: { value: new de() },
+        uLongAxis: { value: new C() },
+        uAxle: { value: new C() },
+        uSignals: { value: new et() },
         uCam: { value: new C() },
         uSunPos: { value: new C() },
         uSunCol: { value: new C(1, 1, 1) },
@@ -37142,6 +37534,7 @@ void main() {
       this.renderer.toneMappingExposure = this.exposure;
       this.terrain.update(camC);
       p.placeCar();
+      this.ui.reflectStreet(above);
       if (this.traffic) this.traffic.update(this.title || this.paused ? 0 : dt, p.camMap, p.viewYaw, camC, p.camMap[2] - this.groundUnderCam);
       if (this.boats) this.boats.update(this.title || this.paused ? 0 : dt, p.camMap, camC, p.camMap[2] - this.groundUnderCam, this.time);
       if (this.trains) this.trains.update(this.title || this.paused ? 0 : dt, p.camMap, camC, p.camMap[2] - this.groundUnderCam);
@@ -37165,6 +37558,7 @@ void main() {
       const drawNow = !(this.software && !this.terrain.settled() && this.skip % 8);
       if (drawNow) this.renderShadow();
       if (drawNow) {
+        const post = this.dayPass && this.dayPass.begin(smoothstep(0.06, 0.22, U.uSunCol.value.x) * (1 - smoothstep(140, 250, agl)));
         r.clear();
         cam.near = split;
         cam.far = 46e4;
@@ -37192,6 +37586,11 @@ void main() {
         r.render(this.scene, cam);
         this.drawCalls = calls + r.info.render.calls;
         this.drawTris = tris + r.info.render.triangles;
+        if (post) {
+          this.dayPass.finish(cam);
+          this.drawCalls++;
+          this.drawTris++;
+        }
         if (this.shotCb) {
           const cb = this.shotCb;
           this.shotCb = null;

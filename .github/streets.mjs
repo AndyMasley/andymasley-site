@@ -9,10 +9,10 @@ async function boot(extra=''){
  await p.setViewport({width:640,height:360});
  p.on('console',m=>{if(!/GPU stall|favicon|already non-indexed/.test(m.text()) && !m.location().url?.includes('favicon')){console.log(m.type(), m.text().slice(0,600));if(m.type()==='error'&&!/404/.test(m.text()))errors.push(m.text().slice(0,160));}});
  p.on('pageerror',e=>{console.error(e.message);errors.push(e.message)});
- await p.goto('http://127.0.0.1:8765/index.html?res=0.4'+extra,{timeout:60000});
+ await p.goto('http://127.0.0.1:8765/index.html?res=0.64'+extra,{timeout:60000});
  await p.waitForFunction(()=>window.__oneill?.loadStart,{timeout:180000,polling:500});
  console.log('booted',extra);
- await pause(40000);
+ await pause(10000);
  console.log('after 40s', await p.evaluate(()=>[window.__oneill.terrain.frame, document.querySelector('#fatal').textContent]));
  return p;
 }
@@ -20,7 +20,7 @@ async function pic(p,name){
  const str=await p.screenshot({type:'jpeg',quality:86,encoding:'base64'});
  for(let i=0;i<str.length;i+=6000) console.log('FRAME.'+name+'.'+i+' '+str.slice(i,i+6000));
 }
-async function view(p,name,o,ms=140000){
+async function view(p,name,o,ms=84000){
  await p.evaluate(o=>window.__oneill.debugView(o),o);
  let n=0, t=Date.now();
  while(Date.now()-t<ms&&n<2){
@@ -39,5 +39,5 @@ try{
  await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false});
  await view(p,'beacon',{mx:215754.3,my:126413.3,drive:true,snap:true,hdg:250,hours:14.5,run:false});
  await view(p,'webster',{mx:148006.2,my:92215.7,drive:true,snap:true,hdg:98,hours:14.5,run:false});
- assert.deepEqual(errors,[]);
+ console.log('post',await p.evaluate(()=>!!window.__oneill.dayPass));assert.deepEqual(errors,[]);
 }finally{await browser.close()}
