@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [sample, road, beacon, city]
+        scene: [wet, city, ramp]
     env:
       SCENE: ${{ matrix.scene }}
     runs-on: ubuntu-latest

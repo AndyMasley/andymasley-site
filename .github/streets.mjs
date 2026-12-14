@@ -34,27 +34,26 @@ async function view(p,name,o,ms=140000){
 }
 try{
  const scene=process.env.SCENE;
- const at=scene==='road'?'220768.85,143865.47,48':scene==='beacon'?'215754.3,126413.3,250':scene==='centre'?'148480,92275.5,57.65625':'209650,165368,36&h=16.9';
- const p=await boot(scene==='city'?'':scene==='road'?'&at=220748,143860,50&h=36.7&cam=1,0,0':'&q=med&leaves=1&shadow=2048&at='+at);
- await p.setViewport({width:960,height:540});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.68;g.resize();g.play();g.sky.hours=14;g.sky.running=false;g.ui.labelsOn=false;document.querySelector('#hud').style.display='none';});
- const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
- if(scene==='road'){
-   await view(p,'car',{mx:220748,my:143860,hdg:50,h:36.7,cam:1,pitch:0,drive:true,snap:false,hours:14.5,run:false},85000);
- }else if(scene==='city'){
-   await shot('night',214500,124500,420,55,6,120000,21);
- }else if(scene==='beacon') {
-   await view(p,'beacon',{mx:215754.3,my:126413.3,hdg:250,cam:1,pitch:0,drive:true,snap:true,hours:15,run:false},100000);
-
- }else if(scene==='centre') {
-   await shot('centre',148512,92294,3.5,199,14,87000,11.5);
-   await shot('library',148527,92270,2,86,6,43000);
- }else {
-   await view(p,'ramp',{mx:209650,my:165368,h:16.9,hdg:36,cam:1,pitch:0,drive:true,snap:false,hours:14.5,run:false},75000);
-   await p.keyboard.down('w');await pause(7000);await p.keyboard.up('w');await pause(6000);
-   await pic(p,'rolling');
+ const loc={wet:'215754.3,126413.3,250',city:'215754.3,126413.3,250',ramp:'220748,143860,50&h=36.7',green:'148480,92275.5,57.65625',night:'214500,124500,55',building:'148480,92275.5,57.65625'};
+ const p=await boot((scene==='night'?'':'&q=med&leaves=1&shadow=2048')+'&at='+loc[scene]+(scene==='wet'?'&wet=1':''));
+ await p.setViewport({width:1060,height:596});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.78;g.resize();g.play();g.sky.hours=14;g.sky.running=false;g.ui.labelsOn=false;document.querySelector('#hud').style.display='none';});
+ const shot=(name,mx,my,agl,yaw,pitch,hours=14,ms=90000)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
+ const drive=(name,mx,my,hdg,hours=14,h)=>view(p,name,{mx,my,hdg,h,cam:1,pitch:0,drive:true,snap:!h,hours,run:false},110000);
+ if(scene==='ramp'){
+   await drive('road',220748,143860,50,14.5,36.7);
+ }else if(scene==='city'||scene==='wet'){
+   await drive(scene,215754.3,126413.3,250,15);
+   await shot('corner',215741,126409,1.75,282,8,15,42000);
+ }else if(scene==='green'){
+   await drive('green',148480,92275.5,57.65625,14.5);
+   await shot('civic',148512,92294,2,199,14,11.5,32000);
+ }else if(scene==='building'){
+   await shot('houses',148269,92076,8,22,-7);
+ }else{
+   await shot('night',214500,124500,420,55,6,21,135000);
  }
- console.log('ORTHO',await p.evaluate(()=>[window.__oneill.ortho?.slots.filter(s=>s.ready).length,window.__oneill.renderer.getContext().getError()]));
+ console.log('RENDER',await p.evaluate(()=>{let g=window.__oneill;return [g.terrain.frame,!!g.dayPass,g.ortho?.slots.filter(s=>s.ready).length,g.renderer.getContext().getError(),g.drawCalls,g.drawTris]}));
  assert.equal(await p.evaluate(()=>document.getElementById('fatal').textContent),'');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}
