@@ -3,6 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
+    "pretest": "node scripts/prepare-town-assets.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

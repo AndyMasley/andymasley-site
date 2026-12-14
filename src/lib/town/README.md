@@ -2,7 +2,13 @@
 
 ## Frame pacing
 
-Automatic draws the town directly. It keeps a smaller shadow map fixed
+Desktop Automatic uses one street draw and one fullscreen triangle on
+WebGL2 devices with a supported HDR color target. The depth image supplies
+contact shade at walls, curbs and wheels. The resolve also softens jagged
+edges, grades the image and tests whether the sun is actually visible.
+At lower resolutions it drops secondary depth samples and light shafts.
+Mobile, Low and devices without the target use the direct renderer.
+Automatic keeps a smaller shadow map fixed
 through turns and uses the car's contact shadow while the scenery depth is
 cached. A rolling sample window adapts the resolution while driving, even
 when a new street is loading. High retains the cinematic camera, sun rays,
@@ -20,7 +26,17 @@ soft contact shadows, warmer ground bounce and light through thin foliage.
 The touring car uses a 128 by 128 height field spanning 96 metres around
 the car. It reads the existing overview roofs and resident tree crowns to
 approximate passing silhouettes in paint and glass. The field uses 64 KiB
-of texels and requires no second render of the scene. High enables this reflection update.
+of texels and requires no second render of the scene. Automatic uses up to four samples on the car while High traces a longer ray.
+
+The solar direction is shared by the sky, camera, shadows and environment.
+Glass at the Post Office uses the mapped street orientation and an inferred
+interior. The civic flag, flowers and bench are illustrative placements
+checked for clearance against the nearby mesh. The weathering of pavement
+and paint, courses and stains on masonry, foliage tones and lawn mowing
+patterns illustrate materials and maintenance. They are not survey data.
+Check the view along Main, the turn into Church, the lake and a residential
+block on Automatic. Also test switching detail while paused, direct rendering
+and High. A software browser test does not determine hardware frame rate.
 
 Check the opening drive past the Post Office, the storefronts of the Holden
 Block, the library and the side streets. At the Post Office the upper brick

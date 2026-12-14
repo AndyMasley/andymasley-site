@@ -164,8 +164,11 @@ if (vTownOpening.z > .05 && vTownOpening.w > .05 && length(townGlassT) > .25) {
   townGlassT = normalize(townGlassT);
   vec3 townGlassUp = normalize(cross(townGlassN,townGlassT));
   vec2 townGlassUV = clamp(vTownOpening.xy,0.0,1.0);
-  float townGlassBow = .002 + .002 * fract(vTownOpening.w * 91.7);
-  vec2 townGlassSlope = (townGlassUV-.5) * townGlassBow;
+  // Very slight variations in pane seating and the pressure bow keep a
+  // long aluminium curtain wall from reflecting like one perfect sheet.
+  float townGlassBow = .004 + .005 * fract(vTownOpening.w * 91.7);
+  vec2 townGlassSlope = (townGlassUV-.5) * townGlassBow
+    + (fract(vTownOpening.ww * vec2(183.7,367.1))-.5) * .003;
   normal = normalize(normal + mat3(viewMatrix) * (townGlassT*townGlassSlope.x + townGlassUp*townGlassSlope.y));
 }
 `;
@@ -221,6 +224,17 @@ townRoomW = townPaneSize.x+12.;
 townRoomD = 8.;
 townRoomH = townPaneSize.y+.34;
 #endif
+#ifdef TOWN_POST_LOBBY
+// The transom is continuous across fourteen lights. Its common head is
+// 3.945 m above the walk, including the double doorway. Use the same lobby
+// on either side of every mullion. Contents and finishes are illustrative.
+float townMailU = dot(vTownArtWorld.xz,vec2(.9034383,-.42871814))+2943.92573;
+townSill = 3.945-townPaneSize.y;
+townMarginL = townMailU-townPane.x;
+townRoomW = 31.313;
+townRoomD = 5.6;
+townRoomH = 4.12;
+#endif
 // Inner jambs sit behind the glass, distinct from the exterior frame geometry.
 vec2 townReveal = townPane + townRay.xy / townRay.z * mix(.10,.07,townStore);
 float townRevealEdge = min(min(townReveal.x,townPaneSize.x-townReveal.x),min(townReveal.y,townPaneSize.y-townReveal.y));
@@ -256,6 +270,10 @@ float townLamp = step(.93, townH6);
 townLamp = .32;
 townSurface = mix(vec3(.67,.62,.51),vec3(.34,.23,.15),townOnFlat*step(townRay.y,0.));
 #endif
+#ifdef TOWN_POST_LOBBY
+townLamp = .40;
+townSurface = mix(vec3(.49,.45,.38),vec3(.24,.23,.19),townOnFlat*step(townRay.y,0.));
+#endif
 // Shading and filtering are evaluated before any nonuniform branches.
 vec2 townPanePixel = max(fwidth(townPane), vec2(.0005));
 vec2 townHang = townReveal + townRay.xy/townRay.z*.055;
@@ -289,6 +307,31 @@ if (townOpenKnown && townSunRoom.z>.05 && townResolvedRoom>0.) {
 // Shelf edges and stock are inferred. The reading stacks align between
 // successive panes by projecting the view ray into the same world plane.
 // They stop at the head of the bookshelves and leave the clerestory clear.
+#ifdef TOWN_POST_LOBBY
+// A continuous bank of recessed mail boxes visible beyond the counter.
+// All pattern scales are metres. As the projected width gets smaller
+// than a pixel, collapse the metal details back to their average values.
+vec2 townSlot = vec2(townHit.x,townHit.y-.48);
+vec2 townSlotPitch = vec2(.30,.16);
+vec2 townSlotUV = fract(townSlot/townSlotPitch);
+vec2 townSlotEdge = (.5-abs(townSlotUV-.5))*townSlotPitch;
+float townSlotMask = townOnBack * smoothstep(.40,.50,townHit.y)
+  * (1.-smoothstep(1.93,2.03,townHit.y)) * smoothstep(.28,.36,abs(mod(townHit.x,6.)-3.));
+float townSlotGroove = 1.-smoothstep(.005-townRoomPixel,.005+townRoomPixel,min(townSlotEdge.x,townSlotEdge.y));
+float townSlotLock = 1.-smoothstep(.017-townRoomPixel,.017+townRoomPixel,
+  length((townSlotUV-vec2(.81,.5))*townSlotPitch));
+vec3 townMailMetal = vec3(.115,.10,.075)*(.88+.2*townArtHash(floor(townSlot/townSlotPitch)));
+townMailMetal += (townSlotLock*vec3(.5,.36,.19)-townSlotGroove*.075)*(1.-smoothstep(.02,.09,townRoomPixel));
+townInterior = mix(townInterior,townMailMetal,townSlotMask);
+// Counter projects in front of the wall and slides behind each mullion.
+vec2 townDesk = townEntry.xy + townRay.xy*(1.72/townRay.z);
+float townDeskEdge = min(1.08-townDesk.y, min(townDesk.x-2.,13.9-townDesk.x));
+float townDeskAA = max(.008,max(townHangPixel.x,townHangPixel.y)*1.4);
+float townDeskIn = smoothstep(-townDeskAA,townDeskAA,townDeskEdge)*step(1.72,townHit.z);
+vec3 townDeskWood = mix(vec3(.105,.041,.019),vec3(.29,.23,.16),
+  smoothstep(1.-townDeskAA,1.+townDeskAA,townDesk.y));
+townInterior = mix(townInterior,townDeskWood,townDeskIn);
+#else
 #ifdef TOWN_READING_ROOM
 bool townShowRack = townPaneSize.y > 2.5;
 float townRackZ = 2.75;
@@ -336,6 +379,16 @@ if (townShowRack && townOpenKnown) {
   #endif
   townInterior = mix(townInterior,vec3(.073,.050,.028),townShelfEdge*townInRack);
 }
+#endif
+#ifdef TOWN_PUBLIC_GLASS
+// Recessed luminous strips seen from the pavement, foreshortened on the
+// actual ceiling plane. No lights are attached to the exterior of the shop.
+float townCeiling = townOnFlat*step(0.,townRay.y);
+vec2 townCeilUV = abs(mod(townHit.xz+vec2(.30,.12),vec2(2.86,2.38))-vec2(1.43,1.19));
+float townStripEdge = min(.61-townCeilUV.x,.125-townCeilUV.y);
+float townStrip = smoothstep(-townRoomPixel,townRoomPixel,townStripEdge);
+townInterior += vec3(1.92,1.61,1.12)*townCeiling*townStrip*(1.-smoothstep(.12,.50,townRoomPixel));
+#endif
 if (townStore < .5 && townTreatment < 0.42) {
   float townCovered = smoothstep(-townHangPixel.y,townHangPixel.y,townHang.y-townBlindBottom);
   float townSlatResolved = 1.-smoothstep(.009,.042,townHangPixel.y);
@@ -363,6 +416,87 @@ float townGlassCos = clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
 float townSingleFresnel = 0.04 + 0.96 * pow(1.0-townGlassCos,5.0);
 float townFresnel = 2.0 * townSingleFresnel / (1.0+townSingleFresnel);
 vec3 townReflection = totalSpecular * (2.0 / (1.0+townSingleFresnel));
+// The sky lighting above comes from the existing roughness filtered
+// environment. At street level the same environment is too distant to
+// show motion. Project the reflected ray onto two approximate local depth
+// planes. The image follows the street and passes behind the frames. Its
+// position is continuous across neighbouring panes and across tile loads.
+vec3 townMirror = reflect(townGlassDir,inverseTransformDirection(normal,viewMatrix));
+vec2 townMirrorSlope = vec2(dot(townMirror,townOpenE),townMirror.y)
+    / max(.045,dot(townMirror,townOpenN));
+vec2 townMirrorOrigin = vec2(dot(vTownArtWorld,townOpenE),townPane.y+townSill);
+#ifdef TOWN_POST_LOBBY
+townMirrorOrigin.x = townMailU;
+#endif
+// Projected footprint includes the angular spread as well as the window
+// position. Filter before branching so distant details never stipple.
+vec2 townMirrorPixel = fwidth(townMirrorOrigin);
+vec2 townMirrorSpread = fwidth(townMirrorSlope);
+float townMirrorWeight = (1.-smoothstep(32.,76.,length(townOpenView)))
+  * smoothstep(.07,.23,townRay.z)*smoothstep(.65,.96,townOpenEL);
+if (townOpenKnown && townMirrorWeight>.001) {
+  float townMirrorGround = max(.01,townMirrorOrigin.y)/max(.012,-townMirrorSlope.y);
+  float townLandscape = smoothstep(-.19,.13,townMirrorSlope.y);
+  vec3 townGroundImage = mix(vec3(.32,.295,.244),vec3(.078,.097,.071),
+    smoothstep(3.,15.,townMirrorGround));
+  #ifdef TOWN_PUBLIC_GLASS
+    // Paving, the dark road and a sunlit far verge. The line positions
+    // and widths are an approximation, particularly away from Main.
+    float townRoadImage = smoothstep(5.8,6.8,townMirrorGround)
+      * (1.-smoothstep(18.,19.,townMirrorGround));
+    townGroundImage = mix(vec3(.38,.353,.30),vec3(.157,.151,.134),townRoadImage);
+    townGroundImage = mix(townGroundImage,vec3(.155,.198,.074),smoothstep(22.,25.,townMirrorGround));
+    townGroundImage *= .77+.17*townLandscape;
+  #endif
+  // Keep the reflected sun and cloud highlights in the upper panes.
+  // Restrict the added ground shading to downward facing rays.
+  vec3 townMirrorScene = mix(townReflection,townFresnel*townGroundImage,
+      (1.-smoothstep(-.09,-.01,townMirrorSlope.y))*.78);
+  #ifdef TOWN_PUBLIC_GLASS
+    #ifdef TOWN_POST_LOBBY
+    // Front of Town Hall across the green. The endpoints are the projection
+    // of its footprint onto the postal frontage axis from civic-details.json.
+    // The clock stage, roof pitch and windows are deliberately low detail.
+    vec2 townBlock = townMirrorOrigin + 40.*townMirrorSlope;
+    float townFarBlur = .21+max(townMirrorSpread.x,townMirrorSpread.y)*26.;
+    float townSpire = abs(townBlock.x-26.9);
+    float townRoof = 12.1+max(0.,2.2-abs(townBlock.x-26.9)*.25);
+    float townBlockEdge = min(townRoof-townBlock.y,min(townBlock.x-6.7,46.6-townBlock.x));
+    townBlockEdge = max(townBlockEdge,min(3.6-townSpire,24.4-townBlock.y-townSpire*1.56));
+    float townBlockFoot = smoothstep(-townFarBlur,townFarBlur,min(townBlockEdge,townBlock.y));
+    #else
+    vec2 townBlock = townMirrorOrigin + 26.*townMirrorSlope;
+    float townFarBlur = .20+max(townMirrorSpread.x,townMirrorSpread.y)*18.;
+    float townRoof = 7.5+3.5*townArtHash(vec2(floor(townBlock.x/15.),42.));
+    float townBlockEdge = min(townRoof-townBlock.y,12.-mod(townBlock.x,15.));
+    float townBlockFoot = smoothstep(-townFarBlur,townFarBlur,min(townBlockEdge,townBlock.y));
+    #endif
+    vec2 townOpposite = abs(mod(townBlock-vec2(1.,.48),vec2(3.65,4.76))-vec2(1.825,2.38));
+    float townSash = smoothstep(-townFarBlur,townFarBlur,min(.76-townOpposite.x,1.42-townOpposite.y));
+    vec3 townBrickImage = mix(vec3(.40,.172,.093),vec3(.042,.072,.085),townSash);
+    townBrickImage *= .74+.26*smoothstep(.0,.48,townBlockEdge);
+    townMirrorScene = mix(townMirrorScene,townFresnel*townBrickImage,
+      .84*townBlockFoot*(1.-smoothstep(.8,2.7,townFarBlur)));
+  #endif
+  // A nearer plane breaks up the reflected horizon with local crowns,
+  // gaps and trunks. The broad features persist as leaf detail fades.
+  vec2 townTrees = townMirrorOrigin + 15.*townMirrorSlope;
+  float townTreeBlur = .09 + max(townMirrorPixel.x,townMirrorPixel.y)*.6
+    + 10.*max(townMirrorSpread.x,townMirrorSpread.y);
+  float townTreeSeed = townArtHash(vec2(floor(townTrees.x/13.),9.37));
+  float townBole = abs(mod(townTrees.x,13.)-5.9-1.2*townTreeSeed);
+  float townLeaves = townArtHash(floor(townTrees*2.35));
+  float townTwig = (townLeaves-.5)*(1.-smoothstep(.10,.45,townTreeBlur));
+  float townCanopyEdge = 3.05+1.37*townTreeSeed-length(vec2(townBole,
+      (townTrees.y-6.6-townTreeSeed*2.)*.91))+townTwig*1.6;
+  float townTreeEdge = max(townCanopyEdge,min(.17-townBole,7.-townTrees.y));
+  float townCanopy = smoothstep(-townTreeBlur,townTreeBlur,min(townTreeEdge,townTrees.y));
+  vec3 townLeavesImage = mix(vec3(.027,.048,.041),vec3(.21,.26,.087),
+       smoothstep(-.30,1.15,townTwig+.8-.25*townCanopyEdge));
+  townMirrorScene = mix(townMirrorScene,townFresnel*townLeavesImage,
+    townCanopy*.91*(1.-smoothstep(.52,1.8,townTreeBlur)));
+  townReflection = mix(townReflection,townMirrorScene,townMirrorWeight);
+}
 // Thin rubber gaskets and dust at the putty edge resolve only up close.
 // Shade the border with the existing lighting instead of black screen lines.
 float townSeal = 0.;
@@ -374,7 +508,15 @@ if (townOpenKnown) {
   float townDust = 1.-smoothstep(0.,.071,townEdge.y);
   townReflection *= 1.-.17*townDust;
 }
-vec3 townGlassLight = townReflection + townInterior*(1.-townFresnel)*mix(.31,.28,townStore)*vec3(.92,.96,.98);
+// Restrained blue green absorption through thick display glass. A narrow
+// edge of reflected light sits just inside the dark glazing bead.
+float townBeadDistance = min(min(townPane.x,townPaneSize.x-townPane.x),min(townPane.y,townPaneSize.y-townPane.y));
+float townBeadPixel = max(townPanePixel.x,townPanePixel.y);
+float townBead = (1.-smoothstep(.005,.009+townBeadPixel,abs(townBeadDistance-.016)))
+    *(1.-smoothstep(.003,.026,townBeadPixel));
+townReflection *= vec3(.89,1.,1.08);
+if (townOpenKnown) townReflection += vec3(.09,.114,.122)*townBead;
+vec3 townGlassLight = townReflection + townInterior*(1.-townFresnel)*mix(.32,.34,townStore)*vec3(.88,.965,.99);
 outgoingLight = mix(townGlassLight, .18*totalDiffuse+.18*townReflection, townSeal);
 `;
 

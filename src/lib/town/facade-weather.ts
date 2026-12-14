@@ -27,15 +27,25 @@ const finish: Partial<Record<SurfaceKind, string>> = {
   clapboard: `
 float facadeCourse = townLibST.y * 20.;
 float facadeBoard = facadeHash(vec2(floor(facadeCourse), floor(townLibUV.x*.19 + floor(facadeCourse)*.381)));
-float facadeLap = smoothstep(.68, 1., fract(facadeCourse));
-diffuseColor.rgb *= 1. + facadeResolved * ((facadeBoard-.5)*.10 - facadeLap*.11);
+float facadeT = fract(facadeCourse);
+float facadeLap = smoothstep(.68, 1., facadeT);
+float facadeShine = 1.-smoothstep(.025,.18,facadeT);
+float facadePlank = 1.-smoothstep(.034,.083,facadePixel.y);
+float facadeBleach = smoothstep(.33,.87,facadeAge)*facadeBoard;
+// A cold pocket below the butt, and a fine sun-facing bevel on the lip.
+// Fade on *vertical* pitch so the laps survive oblique views down a street.
+diffuseColor.rgb *= 1. + facadePlank * ((facadeBoard-.5)*.15 + facadeShine*.093
+     - facadeLap*vec3(.235,.21,.177));
+diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.71,.69,.61),.068*facadeBleach*facadePlank);
+townLibOrmS.g = clamp(townLibOrmS.g + (.095*facadeLap-.036*facadeShine)*facadePlank,.4,1.);
 `,
   // A little silvering appears on weathered portions of the cedar. Keep its
   // irregular tab breaks in the atlas; no second, perfectly spaced grid.
   cedar: `
 float facadeSilver = smoothstep(.5,.9,facadeAge) * (.5+.5*facadeStreak);
 float facadeLightness = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(facadeLightness*1.08), .32*facadeSilver);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(facadeLightness*1.08), .53*facadeSilver);
+townLibOrmS.g = mix(townLibOrmS.g,.94,.57*facadeSilver);
 `,
   // The underlying texture is tinted by the photographed brick. Recover a
   // cooler mortar line so lime joints do not take on the body color as well.
@@ -44,11 +54,29 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(facadeLightness*1.08), .32*facadeS
 float facadeRow = townLibST.y*30.;
 vec2 facadeBond = vec2(townLibST.x*10. + mod(floor(facadeRow),2.)*.5, facadeRow);
 vec2 facadeEdge = (.5-abs(fract(facadeBond)-.5))*vec2(.20,.06666667);
-float facadeAA = max(.001, .55*townLibFootprint);
-float facadeJoint = 1.-smoothstep(.00475-facadeAA,.00475+facadeAA,min(facadeEdge.x,facadeEdge.y));
+// Integrate the visible length of the joint along each pixel axis.
+// When the pixel spans a module the mean mortar coverage takes over.
+// This retains the lime tone down a street without flickering stripes.
+vec2 facadeRadius = max(vec2(.0006), .5*facadePixel);
+vec2 facadeCoverage = clamp((min(facadeEdge+facadeRadius,vec2(.00475))
+                  - max(facadeEdge-facadeRadius,vec2(-.00475)))/ (2.*facadeRadius),0.,1.);
+vec2 facadeBondFade = 1.-smoothstep(vec2(.07,.025),vec2(.18,.062),facadePixel);
+facadeCoverage = mix(vec2(.0475,.1425),facadeCoverage,facadeBondFade);
+float facadeJoint = 1.-(1.-facadeCoverage.x)*(1.-facadeCoverage.y);
 float facadeFire = facadeHash(floor(facadeBond));
-diffuseColor.rgb *= 1.+(facadeFire-.5)*.23*facadeResolved;
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.40,.367,.314)*(.88+.2*facadeAge), .69*facadeJoint*facadeResolved);
+float facadeResolved = facadeBondFade.x*facadeBondFade.y;
+float facadeClinker = smoothstep(.88,.975,facadeFire);
+float facadeAsh = smoothstep(.61,.93,facadeAge) * (.3+.7*facadeStreak);
+vec3 facadeFired = vec3(1.)+(facadeFire-.5)*vec3(.47,.31,.25)
+      - facadeClinker*vec3(.46,.34,.24);
+diffuseColor.rgb *= mix(vec3(1.),facadeFired,facadeResolved);
+vec3 facadeLime = vec3(.38,.35,.302)*(.78+.32*facadeAge+.11*facadeStreak);
+// Preserve white painted masonry, where the joint is also painted over.
+float facadePaint = smoothstep(.22,.51,dot(facadeBase,vec3(.21,.72,.07)));
+diffuseColor.rgb = mix(diffuseColor.rgb,facadeLime,facadeJoint*mix(.61,.12,facadePaint));
+diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.36,.326,.292),.082*facadeAsh);
+townLibOrmS.g = clamp(townLibOrmS.g + (.5-facadeFire)*.15*facadeResolved + .07*facadeJoint,.56,1.);
+townLibMapN.xy *= 1.+.17*facadeResolved;
 `,
   // Rain drains perpendicular to a shingle course. Narrow dark runs follow
   // the fall line while the roof's broad tone still comes from its owner.
@@ -67,17 +95,17 @@ export function applyFacadeWeather(shader: { fragmentShader: string }, family: S
   shader.fragmentShader = weatherNoise + shader.fragmentShader.replace(anchor, `
 ${anchor}
 // The coarser field outlives individual courses and fades before the skyline.
-// The view footprint is precomputed, so the branch has no implicit derivatives.
-float facadeFade = 1.-smoothstep(.075,.32,townLibFootprint);
+// Evaluate the two pixel spans outside the branch, before any wrapping.
+vec2 facadePixel = fwidth(townLibUV);
+float facadeFade = 1.-smoothstep(.12,.43,townLibFootprint);
 if (facadeFade > 0.) {
   vec3 facadeBase = diffuseColor.rgb;
   float facadeShade = .55+.45*max(0., townLibFace.z*-1.);
   float facadeAge = facadeField(townLibUV * vec2(.36,.27));
   float facadeStreak = facadeField(townLibUV * vec2(4.7,.60) + vec2(facadeAge*.62,4.9));
-  float facadeResolved = 1.-smoothstep(.009,.046,townLibFootprint);
   ${detail}
-  float facadeRain = smoothstep(.52,.96,facadeStreak)*facadeAge*facadeShade;
-  diffuseColor.rgb *= (1.+(facadeAge-.5)*.13) * mix(vec3(1.),vec3(.83,.86,.84),facadeRain);
+  float facadeRain = smoothstep(.49,.91,facadeStreak)*facadeAge*facadeShade*(1.-smoothstep(.093,.23,facadePixel.x));
+  diffuseColor.rgb *= (1.+(facadeAge-.5)*.225) * mix(vec3(1.),vec3(.72,.76,.752),facadeRain);
   diffuseColor.rgb = mix(facadeBase,diffuseColor.rgb,facadeFade);
 }
 `);

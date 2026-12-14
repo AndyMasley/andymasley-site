@@ -66,7 +66,14 @@ vec3 townSkySample(vec2 uv) {
       float cloudNeutral = min(min(skyArt.r,skyArt.g),skyArt.b)/max(skyPeak,0.0001);
       float cloudHighlight = smoothstep(0.45,0.8,cloudNeutral)*smoothstep(0.18,0.75,skyPeak);
       float cloudWarmth = cloudHighlight*pow(sunFacing,3.0)*(1.0-smoothstep(0.25,0.85,elevation));
-      skyArt *= mix(vec3(1.0),vec3(1.3,1.02,0.7),cloudWarmth);
+      // Keep a cool upper vault and warm edges on the low cloud deck.
+      // Density is derived from this panorama so the transition follows the
+      // photographed clouds through both the street and the cube capture.
+      float overhead = smoothstep(.09,.78,elevation);
+      float openSky = (1.-cloudHighlight)*smoothstep(.12,.56,skyPeak);
+      skyArt *= mix(vec3(1.),vec3(.64,.84,1.11),openSky*(.43+.57*overhead));
+      skyArt *= mix(vec3(1.0),vec3(1.42,1.035,0.63),cloudWarmth);
+      skyArt += vec3(.115,.055,.022)*cloudWarmth*pow(sunFacing,8.);
       skyArt = townEveningSky(skyArt,direction,sunDirection);
       color = mix(color,skyArt,smoothstep(0.0,0.10,elevation));
       ${shader.slice(to)}`;

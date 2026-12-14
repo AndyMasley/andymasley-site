@@ -3,13 +3,13 @@ import { softenSunShadows, streetScattering } from './summer-optics';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 
 export const SUMMER_LIGHT = {
-  sun: '#ffe2ae',
-  skyFill: '#d5e2ff',
-  groundFill: '#eed5af',
+  sun: '#ffda9f',
+  skyFill: '#d7e7ff',
+  groundFill: '#e8c298',
   // An authored late-afternoon look: a low warm sun and neutral-cool sky fill
   // let the ground return some warmth into recessed doors and shaded brick.
-  sunIntensity: 7.6,
-  fillIntensity: 1.04,
+  sunIntensity: 8.65,
+  fillIntensity: 1.12,
   exposure: 1.03,
 } as const;
 
@@ -95,7 +95,15 @@ if (townFogDistance > 8000.0) {
     + dot(townFogDensityTail, vec2(0.2393143352, 0.1184634425)));
   townFogOptical = mix(townFogOptical, townCurvedOptical, smoothstep(8000.0, 12000.0, townFogDistance));
 }
-float fogFactor = 1.0 - exp(-max(townFogOptical, 0.0));
+// The low solar angle lengthens the path through the summer air. Keep
+// the first few car lengths clear, then lift successive street silhouettes
+// into a soft pool of forward scatter. Fade out above the boundary layer.
+float townAirFacing = max(0.0,dot(townFogDir,vec3(${f(sun.x)},${f(sun.y)},${f(sun.z)})));
+float townVeil = smoothstep(9.0,165.0,townFogDistance)
+  * (1.0-smoothstep(250.0,1550.0,townFogDistance))
+  * (1.0-smoothstep(75.0,440.0,cameraPosition.y))
+  * (0.024+0.066*pow(townAirFacing,7.0));
+float fogFactor = 1.0 - exp(-max(townFogOptical+townVeil, 0.0));
 // Three uploads fogColor in output space for direct rendering, but in linear
 // space for HDR targets. Start from the sky's authored linear color in both.
 vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, vec3(${f(sun.x)}, ${f(sun.y)}, ${f(sun.z)}));
@@ -184,7 +192,12 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
       color = mix(color, cloudColor, cloud * 0.94);
       // A broad warm scatter and a small bright disc supply readable reflection
       // structure as well as the visible sky. These are art-directed, not weather data.
-      color += vec3(8.0,5.0,2.0) * smoothstep(0.9997,0.99995,sunFacing);
+      // A half degree disc with a soft forward scattering lobe. The same
+      // radiance feeds building glass and car paint through the environment.
+      float sunOffset = max(0.0,1.0-sunFacing);
+      float feather = max(0.000004,min(0.000026,fwidth(sunFacing)));
+      float disc = 1.0-smoothstep(0.0000108-feather,0.0000108+feather,sunOffset);
+      color += vec3(17.0,12.5,6.6)*disc + vec3(3.1,1.67,.62)/(1.0+sunOffset*1260.0);
       // Only the reflection source needs an inferred ground hemisphere. The
       // visible sky stays in horizon haze beneath distant terrain silhouettes.
       color = mix(color,summerGround,summerSurroundings * smoothstep(0.01,0.36,-direction.y));

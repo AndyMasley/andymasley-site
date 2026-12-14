@@ -139,7 +139,9 @@ type Candidate = { tile: GrassTile; cover: Cover; x: number; y: number; z: numbe
 
 export function tuftGeometry(): THREE.BufferGeometry {
   const positions: number[] = [], colors: number[] = [], roots: number[] = [], indices: number[] = [];
-  const root = new THREE.Color('#4a5d3b'), middle = new THREE.Color('#5a6f45'), tip = new THREE.Color('#687a4b'), dryTip = new THREE.Color('#7d8255');
+  // Dark overlapping bases and bright dry ends stay legible against the
+  // shaded ground. Individual blades keep the same geometry at all speeds.
+  const root = new THREE.Color('#36452b'), middle = new THREE.Color('#50663b'), tip = new THREE.Color('#788947'), dryTip = new THREE.Color('#a49155');
   for (let blade = 0; blade < TUFT_BLADES; blade++) {
     // Four sprays of three blades read as a small turf clump rather than
     // isolated needles; the whole footprint stays inside a 0.2 m root radius.
@@ -156,7 +158,7 @@ export function tuftGeometry(): THREE.BufferGeometry {
     vertices.forEach(([x, y, z], i) => {
       positions.push(rootX + x * Math.cos(angle) - z * Math.sin(angle), y, rootZ + x * Math.sin(angle) + z * Math.cos(angle));
       roots.push(rootX, rootZ);
-      const color = i < 2 ? root : i < 4 ? middle : random(blade, 47) > .76 ? dryTip : tip;
+      const color = i < 2 ? root : i < 4 ? middle : random(blade, 47) > .74 ? dryTip : tip;
       colors.push(color.r, color.g, color.b);
     });
     indices.push(start, start + 1, start + 3, start, start + 3, start + 2, start + 2, start + 3, start + 4);
@@ -352,7 +354,7 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         q.setFromUnitVectors(up, normal.fromArray(row.normal)); yaw.setFromAxisAngle(up, row.seed * Math.PI * 2); q.multiply(yaw);
         worldMatrix.compose(p, q, scale); matrix.multiplyMatrices(inverse, worldMatrix);
         mesh.setMatrixAt(i, matrix);
-        const tint = 0.94 + random(ix, iz, 613) * 0.12;
+        const tint = (0.94 + random(ix, iz, 613) * 0.12) * (woody ? 1 : .90 + .20*patch);
         // VC-0137/0262: neighbouring turf shares restrained green/olive
         // tendencies. Reuse the already sampled height patch, retaining the
         // mean palette and independent fine brightness grain.

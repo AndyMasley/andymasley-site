@@ -368,32 +368,42 @@ if (townWeights.r > 0.001) {
   // Source texture hues supply the fibres; this late-summer midtone, a little
   // lighter and yellower than spring turf, is an artistic palette, not a
   // claim about the condition of individual lawns.
-  townGrassColor = max(vec3(0.012),vec3(0.097,0.151,0.047)
-    +(townTurfSource-townTurfMean)*vec3(1.18,1.18,1.05));
+  townGrassColor = max(vec3(0.012),vec3(0.081,0.137,0.042)
+    +(townTurfSource-townTurfMean)*vec3(1.25,1.29,1.13));
   // Turf is clumped at two scales the atlas cannot carry past a few metres:
   // tussocks a hand across and clumps about a stride across, the lighter ones
   // a little yellower. Each fades out before its pixels could alias.
   float townTussVis = 1.0 - smoothstep(0.03, 0.10, townPixelWidth);
-  float townClumpVis = 1.0 - smoothstep(0.10, 0.34, townPixelWidth);
+  // A low chase camera sees a long ground footprint along the road.
+  // Keep metre sized features across the narrower axis when the wider
+  // one starts to blur. High frequency blades still use the wider axis.
+  float townAcross = min(length(townWorldDx),length(townWorldDy));
+  float townClumpVis = 1.0 - smoothstep(.105,.39,mix(townAcross,townPixelWidth,.70));
   float townClump = 0.5;
   if (townGroundDetail > 0.5 && townClumpVis > 0.0) {
-    townClump = townNoise(vTownGroundXZ*1.7+vec2(8.3,1.2));
+    townClump = townNoise(mat2(.8,-.6,.6,.8)*vTownGroundXZ*1.55 + vec2(8.3,1.2)+townPatch*1.7);
     float townTuss = townTussVis > 0.0 ? townNoise(vTownGroundXZ*6.3+vec2(3.1,7.7)) : 0.5;
-    townGrassColor *= (1.0 + (townTuss-0.5)*0.30*townTussVis) * (1.0 + (townClump-0.5)*0.26*townClumpVis);
+    townGrassColor *= (1.0 + (townTuss-0.5)*0.37*townTussVis) * (1.0 + (townClump-0.5)*0.42*townClumpVis);
     townGrassColor *= mix(vec3(1.0), vec3(1.06,1.02,0.88), clamp(townClump*2.0-1.0,0.0,1.0)*townClumpVis);
     townGroundRelief += ((townTuss-0.5)*0.0022*townTussVis + (townClump-0.5)*0.006*townClumpVis)*townWeights.r;
   }
   float townLawnDrift = townNoise(vTownGroundXZ/8.3+vec2(6.1,27.3));
-  float townLawnVariation = clamp(townLawnDrift+(townPatch-0.5)*0.34+(townClump-0.5)*0.22*townClumpVis,0.0,1.0);
+  float townLawnVariation = clamp(townLawnDrift+(townPatch-0.5)*0.48+(townClump-0.5)*0.37*townClumpVis,0.0,1.0);
   float townDryThatch = smoothstep(0.62,0.92,townLawnVariation);
   // Late-summer turf is a mosaic: straw-toned dry runs with ragged edges,
   // deeper green where it stays moist, and blue-green clover patches a metre
   // or two across. Authored variation in amplitude and scale, not a survey.
-  townGrassColor *= mix(vec3(0.97,1.01,1.0),vec3(1.20,1.09,0.84),townDryThatch);
+  townGrassColor *= mix(vec3(0.95,1.00,1.0),vec3(1.46,1.11,0.81),townDryThatch);
   float townLawnMoist = smoothstep(0.55,0.85,townNoise(vTownGroundXZ/13.0+vec2(41.2,3.3)));
-  townGrassColor *= mix(vec3(1.0),vec3(0.86,0.96,0.91),townLawnMoist*(1.0-townDryThatch));
+  townGrassColor *= mix(vec3(1.0),vec3(0.80,0.92,0.95),townLawnMoist*(1.0-townDryThatch));
+  // Spent grass lies in short straw coloured patches beside the healthier
+  // turf. Reuse all three existing fields so cover and texture budgets stay
+  // unchanged. Only the hottest and driest little patches go golden.
+  float townSpentTurf = townDryThatch*(1.0-townLawnMoist)*smoothstep(.52,.84,
+    townPatch+(townClump-.5)*.72*townClumpVis);
+  townGrassColor = mix(townGrassColor, townGrassColor*vec3(1.32,.94,.88)+vec3(.036,.011,.003), townSpentTurf*.87);
   float townClover = smoothstep(0.62,0.74,townNoise(vTownGroundXZ/1.7+vec2(9.4,61.8)))*smoothstep(0.35,0.6,townNoise(vTownGroundXZ/9.0+vec2(2.7,5.9)));
-  townGrassColor *= mix(vec3(1.0),vec3(0.84,0.94,0.95),townClover);
+  townGrassColor *= mix(vec3(1.0),vec3(0.69,0.88,0.96),townClover*(1.-townDryThatch));
   townGrassColor *= mix(0.90,1.08,townMacro) * mix(0.94,1.06,townPatch);
   // Adjoining yards read as separately kept, blended over a couple of metres.
   townGrassColor *= mix(mix(townLotTint(townLotA), townLotTint(townLotB), 0.5), townLotTint(townLotA), smoothstep(0.0, 0.09, townLotEdge));
@@ -401,13 +411,17 @@ if (townWeights.r > 0.001) {
   // bands a mower deck wide lighten or darken with the viewing direction.
   // Whether a yard shows them, and their heading, is chosen lot by lot.
   vec3 townMow = townLotHash(townLotCellA + vec2(17.0,5.0));
-  float townMowAA = townPixelWidth / 0.56;
-  if (townGroundDetail > 0.5 && townMow.y > 0.52 && townMowAA < 0.7) {
+  if (townGroundDetail > 0.5 && townMow.y > 0.42 && townAcross < .85) {
     vec2 townMowDir = vec2(cos(townMow.x*3.14159), sin(townMow.x*3.14159));
-    float townMowCoord = dot(vTownGroundXZ, vec2(-townMowDir.y, townMowDir.x)) / 0.56;
+    // Each pass is filtered only across the mower track. Along-track
+    // foreshortening should not wash out the bands several metres ahead.
+    vec2 townMowAcross = vec2(-townMowDir.y, townMowDir.x);
+    float townDeck = mix(.52,1.12,townMow.z);
+    float townMowAA = (abs(dot(townWorldDx,townMowAcross))+abs(dot(townWorldDy,townMowAcross)))/townDeck;
+    float townMowCoord = dot(vTownGroundXZ,townMowAcross)/townDeck + .29*townPatch;
     float townMowWave = clamp(sin(townMowCoord*3.14159265)*2.2, -1.0, 1.0) * (1.0 - smoothstep(0.25, 0.7, townMowAA));
     vec2 townViewXZ = normalize(cameraPosition.xz - vTownGroundXZ + vec2(0.0001));
-    townGrassColor *= 1.0 + 0.085 * townMowWave * dot(townViewXZ, townMowDir) * smoothstep(0.02, 0.1, townLotEdge);
+    townGrassColor *= 1.0 + 0.13 * townMowWave * dot(townViewXZ, townMowDir) * (1.0-.55*townSpentTurf) * smoothstep(0.02, 0.1, townLotEdge);
   }
   // The verge along paving: thinner, straw and soil-toned turf.
   townGrassColor = mix(townGrassColor, townGrassColor*vec3(1.2,1.04,0.74)+vec3(0.010,0.007,0.002), townVerge*0.75);
@@ -507,7 +521,7 @@ if (townWeights.r > 0.001) {
   // shaded gaps between them, so lawns lighten and lose saturation toward the
   // horizon the way they do in the street-level photographs.
   float townTurfGrazing = smoothstep(0.45, 0.95, 1.0 - clamp(dot(nonPerturbedNormal, normalize(vViewPosition)), 0.0, 1.0));
-  vec3 townTurfSheen = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722))), 0.25) * vec3(1.30,1.27,1.12);
+  vec3 townTurfSheen = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.2126,0.7152,0.0722))), 0.25) * vec3(1.20,1.17,1.11);
   diffuseColor.rgb = mix(diffuseColor.rgb, townTurfSheen, townTurfGrazing * townWeights.r * 0.8);
 }
 // Litter, mineral ground and paved cover reuse the color samples as shallow

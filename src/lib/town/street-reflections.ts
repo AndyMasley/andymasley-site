@@ -38,7 +38,7 @@ export class StreetMirror {
         shader.uniforms.streetActive = this.enabled;
         shader.fragmentShader = STREET_UNIFORMS + shader.fragmentShader.replace('#include <opaque_fragment>', STREET_RAY);
       };
-      m.customProgramCacheKey = () => key + '|street-mirror-1';
+      m.customProgramCacheKey = () => key + '|street-mirror-2';
     });
   }
 
@@ -48,9 +48,15 @@ export class StreetMirror {
     this.ranges.length = 0;
     const pos = g.getAttribute('position'), owners = g.getAttribute('townOverviewTile'), ix = g.index;
     if (!pos || !owners || !ix) return;
+    // The overview uses contiguous, unnormalized attributes. Walk each
+    // packed array directly during warmup, avoiding six method calls per
+    // triangle. The index still owns the authoritative triangle order.
+    if (pos.itemSize !== 3 || owners.itemSize !== 1 || !(pos instanceof THREE.BufferAttribute)
+      || !(owners instanceof THREE.BufferAttribute) || pos.normalized || owners.normalized) return;
+    const index = ix.array, owner = owners.array, points = pos.array;
     let current: Range | undefined, id = -1;
     for (let j = 0; j < ix.count; j += 3) {
-      const source = owners.getX(ix.getX(j));
+      const source = owner[index[j]];
       if (!current || id !== source) {
         id = source;
         current = { start: j, end: j, x: Infinity, x1: -Infinity, z: Infinity, z1: -Infinity };
@@ -58,9 +64,9 @@ export class StreetMirror {
       }
       current.end = j + 3;
       for (let k = j; k < j + 3; k++) {
-        const v = ix.getX(k), x = pos.getX(v), z = pos.getZ(v);
-        current.x = Math.min(x, current.x); current.z = Math.min(z, current.z);
-        current.x1 = Math.max(x, current.x1); current.z1 = Math.max(z, current.z1);
+        const v = index[k] * 3, x = points[v], z = points[v + 2];
+        if (x < current.x) current.x = x; if (z < current.z) current.z = z;
+        if (x > current.x1) current.x1 = x; if (z > current.z1) current.z1 = z;
       }
     }
     this.source = g;
@@ -77,23 +83,29 @@ export class StreetMirror {
 
   /** Conservative roof raster. Discard vertical walls and take the top
    * envelope so another roof plane can hide its own gable. */
-  private roofs(g: THREE.BufferGeometry): void {
+  private roofs(g: THREE.BufferGeometry, automatic: boolean): void {
     const index = g.index, p = g.getAttribute('position'), col = g.getAttribute('color');
     if (!index || !p) return;
     const x0 = this.center.x - HALF, z0 = this.center.z - HALF;
+    const faces = index.array, points = p.array;
+    // The four Automatic probes reach 22.5 m, with another 12 m reserved
+    // for car travel and 3 m for the body. Avoid touching the unused rim.
+    const start = automatic ? 13 : 0, limit = SIDE - 1 - start;
     for (const r of this.ranges) {
       if (r.x > x0+2*HALF || r.x1 < x0 || r.z > z0+2*HALF || r.z1 < z0) continue;
       for (let j = r.start; j < r.end; j+=3) {
-        const a = index.getX(j), b = index.getX(j+1), c = index.getX(j+2);
-        const ax = (p.getX(a)-x0)/PITCH, az = (p.getZ(a)-z0)/PITCH;
-        const bx = (p.getX(b)-x0)/PITCH, bz = (p.getZ(b)-z0)/PITCH;
-        const cx = (p.getX(c)-x0)/PITCH, cz = (p.getZ(c)-z0)/PITCH;
+        const a = 3*faces[j], b = 3*faces[j+1], c = 3*faces[j+2];
+        const ax = (points[a]-x0)/PITCH, az = (points[a+2]-z0)/PITCH;
+        const bx = (points[b]-x0)/PITCH, bz = (points[b+2]-z0)/PITCH;
+        const cx = (points[c]-x0)/PITCH, cz = (points[c+2]-z0)/PITCH;
         const det = (bx-ax)*(cz-az)-(bz-az)*(cx-ax);
         if (Math.abs(det)<.01) continue;
-        const minX = Math.max(0,Math.floor(Math.min(ax,bx,cx))), maxX = Math.min(SIDE-1,Math.floor(Math.max(ax,bx,cx)));
-        const minZ = Math.max(0,Math.floor(Math.min(az,bz,cz))), maxZ = Math.min(SIDE-1,Math.floor(Math.max(az,bz,cz)));
-        const y = p.getY(a), dy = p.getY(b)-y, ey = p.getY(c)-y;
-        const shade = col ? Math.round(255*Math.min(1,Math.sqrt(Math.max(0,col.getX(a))))) : 96;
+        const minX = Math.max(start,Math.floor(Math.min(ax,bx,cx))), maxX = Math.min(limit,Math.floor(Math.max(ax,bx,cx)));
+        if (maxX < minX) continue;
+        const minZ = Math.max(start,Math.floor(Math.min(az,bz,cz))), maxZ = Math.min(limit,Math.floor(Math.max(az,bz,cz)));
+        if (maxZ < minZ) continue;
+        const y = points[a+1], dy = points[b+1]-y, ey = points[c+1]-y;
+        const shade = col ? Math.round(255*Math.min(1,Math.sqrt(Math.max(0,col.getX(a/3))))) : 96;
         for (let z=minZ;z<=maxZ;z++) for (let x=minX;x<=maxX;x++) {
           const u = ((x+.5-ax)*(cz-az)-(z+.5-az)*(cx-ax))/det;
           const v = ((z+.5-az)*(bx-ax)-(x+.5-ax)*(bz-az))/det;
@@ -126,9 +138,9 @@ export class StreetMirror {
     }
   }
 
-  update(world: Pick<TownWorld,'root'|'loaded'>, car: THREE.Vector3, now: number, active: boolean): void {
+  update(world: Pick<TownWorld,'root'|'loaded'>, car: THREE.Vector3, now: number, active: boolean, automatic = false): void {
     if (!active || this.released) { this.enabled.value = 0; return; }
-    if (this.enabled.value && Math.abs(car.x-this.center.x)<HALF_SPAN && Math.abs(car.z-this.center.z)<HALF_SPAN
+    if (this.enabled.value === (automatic ? 2 : 1) && Math.abs(car.x-this.center.x)<HALF_SPAN && Math.abs(car.z-this.center.z)<HALF_SPAN
       && Math.abs(car.y-this.center.y)<6 && now<this.nextRefresh) return;
     if (!this.source) {
       const mesh = world.root.getObjectByName('Distant town buildings');
@@ -136,10 +148,10 @@ export class StreetMirror {
     }
     this.center.set(Math.round(car.x/PITCH)*PITCH,Math.round(car.y),Math.round(car.z/PITCH)*PITCH);
     this.pixels.fill(0);
-    if (this.source) this.roofs(this.source);
+    if (this.source) this.roofs(this.source,automatic);
     this.trees(world.loaded.values());
     this.field.needsUpdate = true;
-    this.enabled.value = 1;
+    this.enabled.value = automatic ? 2 : 1;
     this.nextRefresh = now + 2000;
   }
 
@@ -166,16 +178,32 @@ if (streetActive > 0.5) {
   if (mirrorRay.y > -0.24) {
     float mirrorAmount = 0.0;
     vec3 mirrorColor = vec3(0.);
-    for(int mirrorIndex=0;mirrorIndex<14;mirrorIndex++){
-      float mirrorT = 1.6 + float(mirrorIndex)*(0.85+0.12*float(mirrorIndex));
+    // On Automatic follow only four positions along the reflection ray.
+    // This runs on visible lacquer and glass, never on the whole image.
+    bool mirrorQuick = streetActive > 1.5;
+    int mirrorCount = mirrorQuick ? 4 : 14;
+    for(int mirrorIndex=0; mirrorIndex<mirrorCount; mirrorIndex++){
+      float mirrorStep = float(mirrorIndex);
+      float mirrorT = mirrorQuick ? 3.7 + mirrorStep*(2.6+1.22*mirrorStep)
+                                 : 1.6 + mirrorStep*(.85+.12*mirrorStep);
       vec3 mirrorPoint = mirrorOrigin + mirrorT*mirrorRay;
       vec4 mirrorCell = texture2D(streetHeights,mirrorPoint.xz/${(HALF*2).toFixed(1)}+0.5);
       vec2 mirrorSpan = mirrorCell.rg * 63.75 - 16.0;
       float mirrorEdge = min(mirrorSpan.y-mirrorPoint.y,mirrorPoint.y-mirrorSpan.x);
-      float mirrorHit = smoothstep(-.25,.55,mirrorEdge) * (1.0-smoothstep(21.0,34.0,mirrorT));
+      float mirrorFeather = mirrorQuick ? .68 : .39;
+      float mirrorHit = smoothstep(-mirrorFeather,mirrorFeather,mirrorEdge) * (1.0-smoothstep(21.0,34.0,mirrorT));
       if (mirrorHit > mirrorAmount) {
         mirrorAmount = mirrorHit;
-        mirrorColor = mix(vec3(.24,.19,.145),vec3(.048,.085,.033),mirrorCell.a)*mirrorCell.b;
+        // A dark eave and alternating bays break up the reflected facade.
+        // Determine positions in street space so that turning the vehicle
+        // changes the reflected view without dragging the pattern around.
+        vec3 mirrorWorld = streetCenter + mirrorPoint;
+        float bay = fract(dot(mirrorWorld.xz,vec2(.47,.39)));
+        float floorY = fract(mirrorWorld.y * .295);
+        float windowMask = smoothstep(.16,.32,bay)*(1.-smoothstep(.65,.84,bay))
+          * smoothstep(.14,.29,floorY)*(1.-smoothstep(.75,.88,floorY));
+        vec3 masonry = mix(vec3(.32,.216,.163),vec3(.077,.105,.14),windowMask);
+        mirrorColor = mix(masonry,vec3(.056,.106,.049),mirrorCell.a)*mirrorCell.b;
       }
       if (mirrorAmount>.98) break;
     }
@@ -185,7 +213,7 @@ if (streetActive > 0.5) {
     #ifdef USE_CLEARCOAT
       mirrorSky += clearcoatSpecularIndirect * material.clearcoat;
     #endif
-    outgoingLight = max(outgoingLight-mirrorSky*(.68*mirrorWeight),outgoingLight*.26)
+    outgoingLight = max(outgoingLight-mirrorSky*(.87*mirrorWeight),outgoingLight*.26)
       + mirrorColor*(mirrorF*mirrorWeight);
   }
 }

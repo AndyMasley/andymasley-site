@@ -1362,3 +1362,62 @@ body:has(.town-game.town-expanded) {
   .town-onfoot__pace { display: flex; }
   .town-onfoot button { min-width: 48px; min-height: 48px; }
 }
+
+/* Keep the sky and road surface readable in the desktop driving view.
+   Compact instrument markings use the existing actions and touch targets. */
+@media (min-width: 900px) and (min-height: 560px) and (pointer: fine) {
+  .town-game:not(:fullscreen):not(.town-expanded)[data-ready="true"] .town-stage {
+    max-height: calc(100dvh - 16px);
+  }
+  .town-game[data-mode="drive"] .town-exploration {
+    background: linear-gradient(to bottom, rgba(12,22,25,.52), transparent);
+    border-bottom: 0;
+    padding: 12px 18px 0;
+    align-items: center;
+    grid-template-columns: minmax(0,1fr) auto;
+    pointer-events: none;
+  }
+  .town-game[data-mode="drive"] .town-exploration__mode {
+    color: #fffdf6;
+    font-weight: 650;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 5px #10201f;
+  }
+  .town-game[data-mode="drive"] .town-exploration__actions { pointer-events: auto; }
+  .town-game[data-mode="drive"] .town-exploration button {
+    background: rgba(12,23,25,.78);
+    border-color: #f9eee447;
+    border-radius: 6px;
+  }
+  .town-game[data-mode="drive"] .town-exploration button:hover { background: #183331; color: #fff; }
+  .town-game[data-mode="drive"] :is(.town-route,.town-directions,.town-instruments,.town-map) {
+    color: #fffbf1;
+    background: linear-gradient(125deg,rgba(12,26,29,.9),rgba(10,22,24,.72));
+    border: 1px solid rgba(245,244,226,.17);
+    box-shadow: 0 3px 16px #1614171f;
+    border-radius: 7px;
+    font-variant-numeric: tabular-nums;
+  }
+  .town-game[data-mode="drive"] :is(.town-route,.town-directions) { top: 8px; }
+  .town-game[data-mode="drive"] :is(.town-instruments,.town-route) { left: 18px; }
+  .town-game[data-mode="drive"] :is(.town-map,.town-directions) { right: 18px; }
+  .town-game[data-mode="drive"] .town-route {
+    border-inline-start: 3px solid #ecc584;
+    padding: 8px 13px;
+  }
+  .town-game[data-mode="drive"] .town-road { font-weight: 600; letter-spacing: .01em; }
+  .town-game[data-mode="drive"] .town-directions { max-width: 48%; padding: 8px 10px; }
+  .town-game[data-mode="drive"] .town-choices button[aria-pressed="true"] {
+    background: #f5ddab; color: #142325;
+  }
+  .town-game[data-mode="drive"] .town-instruments {
+    padding: 10px 16px; gap: 0 18px; bottom: 18px;
+  }
+  .town-game[data-mode="drive"] .town-speed { font-weight: 520; letter-spacing: -.03em; line-height: 1.06; }
+  .town-game[data-mode="drive"] .town-unit { letter-spacing: .04em; }
+  .town-game[data-mode="drive"] .town-cruise-state {
+    margin-top: 6px; color: #f5ddab; letter-spacing: .045em;
+  }
+  .town-game[data-mode="drive"] .town-map { bottom: 18px; overflow: hidden; width: clamp(132px,12vw,174px); }
+}

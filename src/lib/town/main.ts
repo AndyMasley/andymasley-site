@@ -1,3 +1,4 @@
+import { DriveLens } from './drive-lens';
 import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
 import * as THREE from 'three';
@@ -48,12 +49,13 @@ const cinematicAllowed = (quality: Quality, mobile: boolean): boolean => !mobile
 const ASSET_ROOT = `/town-assets/${release.directory}/`;
 const WORLD_URL = `${ASSET_ROOT}manifest.json`;
 const NETWORK_URL = `${ASSET_ROOT}network.json`;
-const SUN_OFFSET = new THREE.Vector3(-290, 118, -65);
-const BASE_FOV = 57;
+// Late summer, looking west down Main. Keep the disc, sky, PMREM,
+// shadow projection and the camera's glare on the same physical bearing.
+const SUN_OFFSET = new THREE.Vector3(-291, 79, 124);
+const BASE_FOV = 55;
 const SHADOW_MAP = LIGHT_FRAME.size;
 const SHADOW_SPAN = LIGHT_FRAME.width;
-// At the lower afternoon sun, 170 light-space metres cover about 461 ground
-// metres, matching the previous higher sun's 460 m footprint at a 250 m span.
+// Keep the original light frame and texel snapping as the shadows lengthen.
 const SHADOW_HEIGHT = LIGHT_FRAME.height;
 const SHADOW_LEAD = 55;
 const toWorld = (p: readonly number[]): V3 => [p[0], p[2], -p[1]];
@@ -143,6 +145,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   let cameraIndex: import('./camera-raycast').CameraRaycastIndex | undefined;
   const waterReflection = new TownWaterReflection();
   let cinematic: CinematicRenderer | undefined;
+  let lens: DriveLens | undefined;
+  let lensUnavailable = false;
   let cinematicModule: Promise<CinematicModule | undefined> | undefined;
   let cinematicUnsupported = false;
   const cameraAnchor = new THREE.Vector3();
@@ -233,6 +237,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       footHeld.clear();
       audio.dispose();
       mirror?.dispose();
+      lens?.dispose();
       vehicle?.dispose();
       cinematic?.dispose();
       cinematic = undefined;
@@ -271,6 +276,10 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   locationSelect.disabled = qualitySelect.disabled = true;
 
   try {
+    const opening = canvas.getBoundingClientRect();
+    if (!mobile && opening.height <= innerHeight && (opening.top < 0 || opening.bottom > innerHeight)) {
+      canvas.scrollIntoView({block:'center',behavior:'instant'});
+    }
     prepareStatus('Loading the roads and the first streets…');
     const preparationModule = import('./startup-renderer');
     void preparationModule.catch(() => {});
@@ -438,6 +447,24 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     scene.add(pedestrians.group);
 
     const actors=[car,traffic.root,pedestrians.group,avatar.group];
+    // Use a single unmultisampled scene target for desktop Automatic. The
+    // existing direct path remains available on unsupported GPUs and Low.
+    const resizeLens=():void=>{
+      const r=renderer!;
+      if (quality!=='auto' || mobile || lensUnavailable || !r.capabilities.isWebGL2 || !r.extensions.has('EXT_color_buffer_float')) {
+        lens?.dispose(); lens=undefined;
+        return;
+      }
+      try {
+        lens ??= new DriveLens(r,scene!,camera,SUN_OFFSET);
+        if(lens.resize())return;
+      } catch { /* GPU allocation failed. Keep the original direct draw. */ }
+      lens?.dispose(); lens=undefined; lensUnavailable=true;
+    };
+    const drawStreet=():void=>{
+      if(lens)lens.render(pixelRatio>.84);
+      else renderer!.render(scene!,camera);
+    };
     let lastWidth=0,lastHeight=0;
     const fit = (): void => {
       renderRequested = true;
@@ -449,6 +476,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       }
       renderer!.setSize(Math.max(1, box.width), Math.max(1, box.height), false);
       cinematic?.setSize(box.width, box.height);
+      resizeLens();
       camera.aspect = Math.max(1, box.width) / Math.max(1, box.height);
       camera.updateProjectionMatrix();
     };
@@ -1024,8 +1052,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         points.wantedTarget.fromArray(toWorld(engine.pose(20)[0])).addScaledVector(points.up, 1.5);
       } else {
         const wide = cameraMode === 'wide';
-        points.wantedEye.copy(points.car).addScaledVector(points.direction, wide ? -12 : -8.8).addScaledVector(points.up, wide ? 6.4 : 3.6);
-        points.wantedTarget.copy(points.car).addScaledVector(points.direction, 12).addScaledVector(points.up, 1.15);
+        points.wantedEye.copy(points.car).addScaledVector(points.direction, wide ? -12 : -7.35).addScaledVector(points.up, wide ? 6.4 : 3.13);
+        points.wantedTarget.copy(points.car).addScaledVector(points.direction, wide ? 12 : 10.5).addScaledVector(points.up, wide ? 1.15 : 1.08);
       }
       const smoothing = firstFrame ? 1 : 1 - Math.exp(-elapsed * (cameraMode === 'hood' ? 18 : steady() ? 12 : 7));
       points.eye.lerp(points.wantedEye, smoothing);
@@ -1045,7 +1073,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       avatar!.group.visible = onFoot!.active && points.eye.distanceTo(onFoot!.position) > 1.25;
       camera.position.copy(points.eye);
       camera.lookAt(points.target);
-      // The view widens a little with speed (57 to about 62 degrees at 25 m/s)
+      // The view widens a little with speed (55 to about 60 degrees at 25 m/s)
       // for a sense of pace; the steady camera and QA views keep a fixed lens.
       const wantedFov = BASE_FOV + (steady() || debugCamera ? 0 : onFoot!.active ? Math.min(5, Math.max(0, onFoot!.speed - 3)) : Math.min(1, Math.max(0, engine.speed - 4) / 21) * 5);
       const fov = camera.fov + (wantedFov - camera.fov) * (firstFrame ? 1 : 1 - Math.exp(-elapsed * 2.5));
@@ -1064,6 +1092,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         renderer!.shadowMap.needsUpdate=renderer!.shadowMap.enabled;
       }
       world!.setExplorationView(onFoot!.active ? onFoot!.heightAboveGround : 0, onFoot!.active ? onFoot!.speed : 0);
+      if(preparing)mirror?.update(world!,car!.position,now,car!.visible && renderer!.shadowMap.enabled,quality==='auto');
       if (preparing) { world!.updatePresentation(presentationTime, renderedPosition); return; }
       const shore = Math.max(0, ...[LANDMARKS.LAKE, LANDMARKS.BEACH, LANDMARKS.RANCH].map(place => 1 - Math.hypot(position[0] - place.xy[0], position[1] - place.xy[1]) / 220));
       audio.update(engine.speed, engine.paused || streamPaused || teleporting || onFoot!.active, engine.acceleration, Number(engine.edge.surface_type ?? 6), shore);
@@ -1082,6 +1111,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         if(next!==undefined){
           pixelRatio=next;
           renderer!.setPixelRatio(next);
+          resizeLens();
           renderRequested=true;
         }
       }
@@ -1101,15 +1131,15 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
-      mirror?.update(world!, car!.position, now, car!.visible && quality === 'high' && renderer!.shadowMap.enabled);
+      mirror?.update(world!, car!.position, now, car!.visible && renderer!.shadowMap.enabled, quality === 'auto');
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {
         cinematic.motion(car, !onFoot!.active && !engine.paused && !steady() && !debugCamera && !teleporting);
         cinematic.render(elapsed);
       } else if(automaticSun && renderer!.shadowMap.needsUpdate){
-        staticSunPass(actors,()=>renderer!.render(scene!,camera));
-      } else renderer!.render(scene!, camera);
+        staticSunPass(actors,drawStreet);
+      } else drawStreet();
       renderRequested = false; lastDraw = now;
       world!.metrics.triangles = renderer!.info.render.triangles;
       drawCount++;
@@ -1134,11 +1164,12 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         await pedestrians!.prepare(peopleTime, startPosition, signal);
         tick(performance.now(), true);
         return await warmStartupRenderer({ renderer: renderer!, scene: scene!, camera, signal,
-          compile: () => cinematic ? cinematic.compile() : renderer!.compile(scene!, camera),
+          compile: () => cinematic?.compile() ?? lens?.compile() ?? renderer!.compile(scene!, camera),
           render: () => {
             cinematic?.motion(car, false);
             if (cinematic) cinematic.render(0);
-            else renderer!.render(scene!, camera);
+            else if (quality==='auto' && renderer!.shadowMap.enabled && renderer!.shadowMap.needsUpdate) staticSunPass(actors,drawStreet);
+            else drawStreet();
           },
           onProgress: (done, total) => prepareStatus('Preparing lighting and shadows…', done, total),
         });
