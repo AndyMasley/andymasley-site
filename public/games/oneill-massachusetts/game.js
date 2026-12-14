@@ -23375,6 +23375,17 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.0);
 }`
   );
+  var TREE_HANDOFF = (
+    /* glsl */
+    `
+uniform vec4 uTreeGrid;  // xy snapped origin, z day, w detailed models available
+flat varying float vCrownFraction;
+float shadowRank() {
+  vec2 q = mod(floor(gl_FragCoord.xy) + uTreeGrid.xy, 256.);
+  return fract(52.982 * fract(dot(q, vec2(.06711056, .00583715))));
+}
+`
+  );
   var DEPTH_SCATTER_VS = (
     /* glsl */
     `
@@ -23397,6 +23408,10 @@ uniform float uWinter;     // (a bare broadleaf crown casts no shadow but its tr
 #endif
 #ifdef FOLIAGE
 uniform vec3 uCam, uSunPos;
+uniform vec4 uTreeGrid;
+flat varying float vCrownFraction;
+flat varying float vRetention;
+varying vec2 vCrownPlane;
 varying vec3 vRay;         // from the lamp to the point (DEPTH_LEAFY_FS)
 varying float vRim;        // 1 where the envelope's surface turns edge-on to the lamp, 0 where it faces it
 #endif
@@ -23415,15 +23430,28 @@ void main() {
     if (uWinter > 0.5 && aPart < 0.5) keep = 0.0;          // (part 0: a broadleaf's crown; 1 an evergreen's, 2 the trunk)
   #endif
   vec3 pos = position;
+  #ifdef FOLIAGE
+    vCrownFraction = 1.;
+    vRetention = 1.;
+  #endif
   #ifdef SPLIT
     float dc = length((modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz);
-    if (dc <= mix(uLod.x, uLod.y, fract(aInst.x * 7.77 + 0.31))) keep = 0.0;
+    float limit = mix(uLod.x, uLod.y, fract(aInst.x * 7.77 + 0.31));
+    if (uTreeGrid.z > 0.) {
+      if (uTreeGrid.w > .5) vCrownFraction = smoothstep(limit-10., limit+10., dc);
+      if (vCrownFraction <= 0.) keep = 0.;
+    } else if (dc <= limit) keep = 0.;
     if (aPart < 1.5) { float c = aPart < 0.5 ? 8.3 : 8.9; pos.xz *= 0.88; pos.y = c + (pos.y - c) * 0.88; }
   #endif
   #ifdef THIN
     // a crown the trees thin out to by distance casts no shadow either (SCATTER_VS: at the middle of its fade)
     float dt = length((modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xyz);
-    if (fract(aInst.x * 13.13 + 0.71) > clamp(1.9 - 1.75 * dt / uVegBand.z, 0.4, 1.0)) keep = 0.0;
+    float rank = fract(aInst.x * 13.13 + 0.71);
+    float share = 1.9 - 1.75 * dt / uVegBand.z;
+    if (uTreeGrid.z > 0. && rank > .4) {
+      vRetention = smoothstep(rank-.048, rank+.048, share);
+      if (vRetention <= 0.) keep = 0.;
+    } else if (rank > clamp(share,.4,1.)) keep = 0.;
   #endif
   #ifdef FOLIAGE
     pos *= SP_FIT[int(aInst.z + 0.5)];
@@ -23434,6 +23462,11 @@ void main() {
   vec4 wpD = modelMatrix * (instanceMatrix * vec4(pos * keep, 1.0));
   #ifdef FOLIAGE
     vRay = uCam + wpD.xyz - uSunPos;
+    // Light plane coordinates about the tree itself. Sun motion previously
+    // scrolled the cutout across entire crowns many times per second.
+    vec3 around = pos - vec3(0.,aPart < .5 ? 8.3 : 8.9,0.);
+    vCrownPlane = (mat3(viewMatrix) * (mat3(modelMatrix) * (mat3(instanceMatrix) * around))).xy
+                  + vec2(113.7, 173.3) * aInst.x;
     // (the broadleaf envelope is an ellipsoid round 8.3 m up, 3.6 m wide and 4.3 high: terrain.js treeShadowGeo; a
     // cone's sides count as half turned)
     vec3 nL = aPart < 0.5 ? normalize(vec3(position.x / 3.6, (position.y - 8.3) / 4.3, position.z / 3.6)) : vec3(0.0);
@@ -23446,6 +23479,9 @@ void main() {
   var DEPTH_LEAFY_FS = (
     /* glsl */
     `
+${TREE_HANDOFF}
+flat varying float vRetention;
+varying vec2 vCrownPlane;
 varying vec3 vRay;
 varying float vRim;
 float lHash(ivec2 p) {
@@ -23460,9 +23496,14 @@ float lNoise(vec2 x) {
   return mix(mix(lHash(c), lHash(c + ivec2(1, 0)), f.x), mix(lHash(c + ivec2(0, 1)), lHash(c + ivec2(1, 1)), f.x), f.y);
 }
 void main() {
-  // the ray's direction from the lamp on the axis, as metres on the ground under it (about R out)
-  vec3 d = normalize(vRay);
-  vec2 q = vec2(d.x, atan(d.z, d.y)) * ${R.toFixed(1)};
+  vec2 q = vCrownPlane;
+  if (uTreeGrid.z > 0.) {
+    if (vCrownFraction < 1. && shadowRank() >= vCrownFraction) discard;
+    if (vRetention < 1. && shadowRank() >= vRetention) discard;
+  } else {
+    vec3 d = normalize(vRay);
+    q = vec2(d.x, atan(d.z, d.y)) * ${R.toFixed(1)};
+  }
   // about two fifths of it open inside, more toward the rim (a sixth, at 0.34, did not show in a render)
   if (lNoise(q / 1.6) * 0.62 + lNoise(q / 0.7 + 17.3) * 0.38 < 0.44 + 0.1 * smoothstep(0.55, 0.95, vRim)) discard;
 }`
@@ -23494,10 +23535,11 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
     lp.y *= smoothstep(lim, lim * 0.62, dc);
   #elif defined(TREE_DEPTH)
     float thr = mix(uLod.x, uLod.y, fract(aInst.x * 7.77 + 0.31));
+    vCrownFraction = uTreeGrid.z > 0. ? smoothstep(thr-10.,thr+10.,dc) : float(dc>thr);
     #ifdef LOD_HI
-      if (dc > thr) return false;
+      if (vCrownFraction >= 1.) return false;
     #else
-      if (dc <= thr) return false;
+      if (vCrownFraction <= 0.) return false;
     #endif
   #else
     // each tree passes from one shape to the next at its own point in each band (where the depth pass switches it):
@@ -23530,6 +23572,12 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
   // Shape and animate a spray from its join to the actual branch.
   // The colour and depth passes share this transform, including gusts.
   vec3 offset=aOff;
+  // Sprays move on screen. Their mean pose casts the daylight shadow:
+  // a leaf crossing a single depth texel otherwise blinks on the ground.
+  float windScale = 1.;
+  #ifdef TREE_DEPTH
+    windScale -= uTreeGrid.z;
+  #endif
   #if !defined(GRASS) && !defined(CORN)
     float daylightTree=smoothstep(.06,.22,uSunCol.r);
     if(daylightTree>0.) {
@@ -23543,7 +23591,7 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
         // its measured height and let the end of each bough hang down.
         offset.xz*=1.+k*(.105+.127*broad+.085*twig);
         offset.y-=tip*k*length(aOff)*(.09+.128*broad+.069*twig);
-        float roll=sin(phase+uTime*(1.84+.34*twig))*k*tip*.083*uWind;
+        float roll=sin(phase+uTime*(1.84+.34*twig))*k*tip*.083*uWind*windScale;
         offset.xz+=vec2(-aOff.z,aOff.x)*roll;
       } else {
         // The foot flares in ridges where the trunk joins the roots.
@@ -23555,7 +23603,7 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
   #endif
   tp = instanceMatrix * vec4(lp + offset * (g / sc3), 1.0);
   float ph = aInst.x * 6.2832;
-  float gust = (0.6 + 0.4 * sin(uTime * 0.23 + org.x * 0.011 + org.z * 0.007)) * uWind;
+  float gust = (0.6 + 0.4 * sin(uTime * 0.23 + org.x * 0.011 + org.z * 0.007)) * uWind * windScale;
   float sway = (sin(uTime * 1.07 + ph) * 0.7 + sin(uTime * 2.3 + ph * 2.1) * 0.3) * gust;
   tp.xz += vec2(0.83, 0.55) * (sway * 0.10 * aWind.x * sc3.y);
   float fl = sin(uTime * 6.1 + dot(position, vec3(2.3, 1.7, 3.1)) + ph * 5.0) * 0.045 * aWind.y * g * gust;
@@ -23834,6 +23882,8 @@ void main() {
     /* glsl */
     `
 #define TREE_DEPTH 1
+uniform vec4 uTreeGrid;
+flat varying float vCrownFraction;
 uniform vec3 uSunCol;
 uniform float uTime;
 ${TREE_POS}
@@ -23852,6 +23902,7 @@ void main() {
     /* glsl */
     `
 precision highp float;
+${TREE_HANDOFF}
 uniform sampler2D uLeafTex;
 uniform float uWinter;
 varying vec2 vUV;
@@ -23859,6 +23910,11 @@ varying float vEverg;
 void main() {
   if (vUV.x > -0.5 && texture2D(uLeafTex, vUV).a < 0.3) discard;      // light comes through between the leaves
   if (vUV.x > -0.5 && uWinter > 0.5 && vEverg < 0.5) discard;          // (and in winter a broadleaf has none)
+  #ifdef LOD_HI
+    if (vCrownFraction > 0. && shadowRank() < vCrownFraction) discard;
+  #else
+    if (vCrownFraction < 1. && shadowRank() >= vCrownFraction) discard;
+  #endif
 }`
   );
   var WIRE_VS = (
@@ -28693,6 +28749,26 @@ void main() {
 }
 `
   );
+
+  // src/shadow_grid.js
+  function snapShadowGrid(state, c, X, Y, focus, texel, grid) {
+    if (!state.eye) {
+      state.eye = new Float64Array(c);
+      state.x = 0;
+      state.y = 0;
+    }
+    const a = state.eye;
+    const dx2 = c[0] - a[0], dy2 = c[1] - a[1], dz = c[2] - a[2];
+    state.x = (state.x + (dx2 * X.x + dy2 * X.y + dz * X.z) / texel) % 256;
+    state.y = (state.y + (dx2 * Y.x + dy2 * Y.y + dz * Y.z) / texel) % 256;
+    a.set(c);
+    const x = state.x + focus.dot(X) / texel;
+    const y = state.y + focus.dot(Y) / texel;
+    grid.x = Math.round(x);
+    grid.y = Math.round(y);
+    focus.addScaledVector(X, (grid.x - x) * texel);
+    focus.addScaledVector(Y, (grid.y - y) * texel);
+  }
 
   // src/sky.js
   var XE = L / 2 - 5e3;
@@ -38702,11 +38778,13 @@ void main() {
       this.depthMat.decks = this.depthMat.houses;
       this.depthMat.rails = mk(DEPTH_RAILS_VS);
       this.depthMat.trains = new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: DEPTH_FS, defines: { TRAIN: 1 }, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
+      this.shadowGrids = [{}, {}];
+      const uTreeGrid = this.treeGrid = { value: new de() };
       const mkLeaves = (lod) => new Rn({
         vertexShader: DEPTH_TREE_VS,
         fragmentShader: DEPTH_TREE_FS,
         defines: { [lod]: 1 },
-        uniforms: { uLeafTex: this.U.uLeafTex, uSunCol: this.U.uSunCol, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
+        uniforms: { uTreeGrid, uLeafTex: this.U.uLeafTex, uSunCol: this.U.uSunCol, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
         side: Bn,
         colorWrite: false,
         polygonOffset: true,
@@ -38718,9 +38796,9 @@ void main() {
       const mkD = (defines) => new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: defines.FOLIAGE ? DEPTH_LEAFY_FS : DEPTH_FS, defines, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
       this.depthMat.crowns = mkD({ FOLIAGE: 1, THIN: 1 });
       this.depthMat.boxes = mkD({ BOX: 1 });
-      this.depthMat.crowns.uniforms = { uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
+      this.depthMat.crowns.uniforms = { uTreeGrid, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
       this.depthMat.proxies = mkD({ FOLIAGE: 1, SPLIT: 1, THIN: 1 });
-      this.depthMat.proxies.uniforms = { uLod: this.U.uLod, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
+      this.depthMat.proxies.uniforms = { uTreeGrid, uLod: this.U.uLod, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
       this.shadowSwap = [];
       this.renderer.setRenderTarget(this.shadowRT);
       this.renderer.clear();
@@ -38763,13 +38841,20 @@ void main() {
       if (v.g.lengthSq() < 1e-4) v.g.set(e[0], e[1], e[2]);
       v.g.normalize();
       v.F.copy(v.g).multiplyScalar(Rs2 * 0.62).addScaledVector(v.up, -agl);
+      const grid = this.treeGrid.value;
+      grid.z = smoothstep(0.06, 0.22, U.uSunCol.value.x);
+      grid.w = this.terrain.leafR ? 1 : 0;
       v.X.set(1, 0, 0);
-      if (Math.abs(v.Z.x) > 0.93) v.X.copy(v.up);
+      if (!grid.z && Math.abs(v.Z.x) > 0.93) v.X.copy(v.up);
       v.X.cross(v.Z).normalize();
       v.Y.crossVectors(v.Z, v.X);
-      const tex = 2 * Rs2 / S2;
-      const ax2 = (c[0] + v.F.x) * v.X.x + (c[1] + v.F.y) * v.X.y + (c[2] + v.F.z) * v.X.z, ay2 = (c[0] + v.F.x) * v.Y.x + (c[1] + v.F.y) * v.Y.y + (c[2] + v.F.z) * v.Y.z;
-      v.F.addScaledVector(v.X, Math.round(ax2 / tex) * tex - ax2).addScaledVector(v.Y, Math.round(ay2 / tex) * tex - ay2);
+      if (grid.z) {
+        snapShadowGrid(this.shadowGrids[k], c, v.X, v.Y, v.F, 2 * Rs2 / S2, grid);
+      } else {
+        const tex = 2 * Rs2 / S2;
+        const ax2 = (c[0] + v.F.x) * v.X.x + (c[1] + v.F.y) * v.X.y + (c[2] + v.F.z) * v.X.z, ay2 = (c[0] + v.F.x) * v.Y.x + (c[1] + v.F.y) * v.Y.y + (c[2] + v.F.z) * v.Y.z;
+        v.F.addScaledVector(v.X, Math.round(ax2 / tex) * tex - ax2).addScaledVector(v.Y, Math.round(ay2 / tex) * tex - ay2);
+      }
       v.M.makeBasis(v.X, v.Y, v.Z);
       cam.quaternion.setFromRotationMatrix(v.M);
       cam.position.copy(v.F).addScaledVector(v.Z, D);
