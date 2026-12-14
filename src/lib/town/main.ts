@@ -1,3 +1,4 @@
+import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
@@ -43,7 +44,7 @@ import type { createPlayerHumanoid } from './humanoid';
 
 type CinematicModule = typeof import('./cinematic');
 type RoadsideCommerce = import('./roadside-commerce').RoadsideCommerce;
-const cinematicAllowed = (quality: Quality, mobile: boolean): boolean => !mobile && quality !== 'low';
+const cinematicAllowed = (quality: Quality, mobile: boolean): boolean => !mobile && quality === 'high';
 const ASSET_ROOT = `/town-assets/${release.directory}/`;
 const WORLD_URL = `${ASSET_ROOT}manifest.json`;
 const NETWORK_URL = `${ASSET_ROOT}network.json`;
@@ -55,7 +56,6 @@ const SHADOW_SPAN = LIGHT_FRAME.width;
 // metres, matching the previous higher sun's 460 m footprint at a 250 m span.
 const SHADOW_HEIGHT = LIGHT_FRAME.height;
 const SHADOW_LEAD = 55;
-const CINEMATIC_FRAME_MS = 21;
 const toWorld = (p: readonly number[]): V3 => [p[0], p[2], -p[1]];
 type LandmarkKey = keyof typeof LANDMARKS;
 type Session = { dispose(): void };
@@ -144,7 +144,6 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   const waterReflection = new TownWaterReflection();
   let cinematic: CinematicRenderer | undefined;
   let cinematicModule: Promise<CinematicModule | undefined> | undefined;
-  let cinematicReductions = 0;
   let cinematicUnsupported = false;
   const cameraAnchor = new THREE.Vector3();
   const held = new Set<string>();
@@ -172,7 +171,13 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   let last = performance.now();
   let hudAt = 0;
   let streamingAt = 0;
-  let qualityAt = 0;
+  const budget=new DriveBudget(), shadowCache=new StreetShadowCache();
+  const resetBudget=():void=>{
+    const box=canvas.getBoundingClientRect();
+    budget.reset(performance.now(),qualityPixelRatio(quality,mobile,devicePixelRatio),box.width,box.height);
+    pixelRatio=quality==='auto'?budget.ratio:qualityPixelRatio(quality,mobile,devicePixelRatio);
+  };
+  resetBudget();
   let drawCount = 0;
   let controlsReady = false;
   let lastEngineMessage = '';
@@ -295,7 +300,9 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     // fullscreen passes are included beside the scene's own draws.
     renderer.info.autoReset = false;
     renderer.shadowMap.enabled = !mobile && quality !== 'low';
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = quality==='high'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = quality!=='auto';
+    renderer.shadowMap.needsUpdate = true;
     // The desktop camera finish is a separate optional chunk. Fetch it beside
     // the roads and first tiles so it is normally ready before the first frame.
     if (cinematicAllowed(quality, mobile)) void loadCinematic();
@@ -309,7 +316,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     sun.castShadow = true;
     // Shadows are desktop-only. A finer map over a wider frame keeps crisp
     // contact shadows while reaching further down the street ahead.
-    sun.shadow.mapSize.set(SHADOW_MAP, SHADOW_MAP);
+    const initialSize=quality==='high'?SHADOW_MAP:2048;
+    sun.shadow.mapSize.set(initialSize,initialSize);
     sun.shadow.camera.left = -SHADOW_SPAN / 2;
     sun.shadow.camera.right = SHADOW_SPAN / 2;
     sun.shadow.camera.top = SHADOW_HEIGHT / 2;
@@ -318,7 +326,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     sun.shadow.camera.far = LIGHT_FRAME.far;
     sun.shadow.bias = -0.00012;
     sun.shadow.normalBias = 0.035;
-    const shadowAnchor=createShadowAnchor(SUN_OFFSET,SHADOW_SPAN,sun.shadow.mapSize.x,SHADOW_HEIGHT);
+    let shadowAnchor=createShadowAnchor(SUN_OFFSET,SHADOW_SPAN,sun.shadow.mapSize.x,SHADOW_HEIGHT);
     const shadowFocus = new THREE.Vector3();
     scene.add(sun, sun.target);
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -429,9 +437,16 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     });
     scene.add(pedestrians.group);
 
+    const actors=[car,traffic.root,pedestrians.group,avatar.group];
+    let lastWidth=0,lastHeight=0;
     const fit = (): void => {
       renderRequested = true;
       const box = canvas.getBoundingClientRect();
+      if(quality==='auto'&&(lastWidth!==box.width||lastHeight!==box.height)){
+        lastWidth=box.width;lastHeight=box.height;
+        resetBudget();
+        renderer!.setPixelRatio(pixelRatio);
+      }
       renderer!.setSize(Math.max(1, box.width), Math.max(1, box.height), false);
       cinematic?.setSize(box.width, box.height);
       camera.aspect = Math.max(1, box.width) / Math.max(1, box.height);
@@ -452,7 +467,6 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         // instance. Failed optional HDR setup must leave direct rendering safe.
         if (!cinematic) { renderer!.autoClear = previousAutoClear; renderer!.toneMappingExposure = previousExposure; }
       }
-      cinematicReductions = 0;
       renderRequested = true;
     };
     const releaseCinematic = (): void => { cinematic?.dispose(); cinematic = undefined; renderRequested = true; };
@@ -815,7 +829,17 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       world!.setQuality(quality, mobile);
       pedestrians?.setLow(mobile || quality === 'low');
       renderer!.shadowMap.enabled = quality !== 'low' && !mobile;
-      pixelRatio = qualityPixelRatio(quality, mobile, devicePixelRatio);
+      renderer!.shadowMap.type=quality==='high'?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+      renderer!.shadowMap.autoUpdate=quality!=='auto';
+      renderer!.shadowMap.needsUpdate=true;
+      shadowCache.invalidate();
+      const size=quality==='high'?SHADOW_MAP:2048;
+      if(sun.shadow.mapSize.x!==size){
+        sun.shadow.map?.dispose();sun.shadow.map=null;
+        sun.shadow.mapSize.set(size,size);
+        shadowAnchor=createShadowAnchor(SUN_OFFSET,SHADOW_SPAN,size,SHADOW_HEIGHT);
+      }
+      resetBudget();
       renderer!.setPixelRatio(pixelRatio);
       releaseCinematic();
       if (cinematicAllowed(quality, mobile)) void loadCinematic().then(module => { createCinematic(module); fit(); });
@@ -1032,9 +1056,13 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       if (debugCamera) { camera.position.set(debugCamera.eye[0], debugCamera.eye[1], debugCamera.eye[2]); camera.lookAt(debugCamera.target[0], debugCamera.target[1], debugCamera.target[2]); }
       if (firstFrame) renderRequested = true;
       firstFrame = false;
-      // Most of the shadow frame lies ahead of the car, where the camera looks.
-      shadowAnchor(shadowFocus.copy(points.car).addScaledVector(points.direction, SHADOW_LEAD), sun.target.position);
-      sun.position.copy(sun.target.position).add(SUN_OFFSET);
+      const automaticSun=quality==='auto'&&renderer!.shadowMap.enabled;
+      if(!automaticSun || preparing || shadowCache.refresh(points.car.x,points.car.z,now)){
+        // Keep a margin on every side of the cached map for sharp turns.
+        shadowAnchor(shadowFocus.copy(points.car).addScaledVector(points.direction,automaticSun?23:SHADOW_LEAD),sun.target.position);
+        sun.position.copy(sun.target.position).add(SUN_OFFSET);
+        renderer!.shadowMap.needsUpdate=renderer!.shadowMap.enabled;
+      }
       world!.setExplorationView(onFoot!.active ? onFoot!.heightAboveGround : 0, onFoot!.active ? onFoot!.speed : 0);
       if (preparing) { world!.updatePresentation(presentationTime, renderedPosition); return; }
       const shore = Math.max(0, ...[LANDMARKS.LAKE, LANDMARKS.BEACH, LANDMARKS.RANCH].map(place => 1 - Math.hypot(position[0] - place.xy[0], position[1] - place.xy[1]) / 220));
@@ -1049,22 +1077,13 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       }
       if (now - hudAt > 120) { refreshHud(); hudAt = now; }
       if (now - savedAt > 5000) { persist(); savedAt = now; }
-      if (!engine.paused && quality === 'auto' && now - readyAt > 15000 && world!.metrics.pending === 0 && now - qualityAt > 5000 && snapshots.length > 100) {
-        const average = snapshots.slice(-100).reduce((a, b) => a + b, 0) / 100;
-        // Automatic sessions keep the camera finish only while it holds a
-        // smooth frame rate (about 48 fps): they first give up its costlier
-        // options, then the finish itself, before lowering resolution.
-        if (average > CINEMATIC_FRAME_MS && cinematic) {
-          if (cinematicReductions < 2 && cinematic.reduce()) cinematicReductions++;
-          else releaseCinematic();
-          fit();
-        } else if (average > 35 && pixelRatio > 0.8) {
-          pixelRatio = Math.max(0.8, pixelRatio - 0.15);
-          renderer!.setPixelRatio(pixelRatio);
-          renderer!.shadowMap.enabled = false;
-          fit();
+      if(quality==='auto'&&!engine.paused&&!teleporting&&!document.hidden){
+        const next=budget.sample(now,elapsed*1000);
+        if(next!==undefined){
+          pixelRatio=next;
+          renderer!.setPixelRatio(next);
+          renderRequested=true;
         }
-        qualityAt = now;
       }
       if (!engine.paused && !steady()) presentationTime += elapsed;
       if (!engine.paused && !summoning && !teleporting) peopleTime += Math.min(elapsed, .1);
@@ -1082,12 +1101,14 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
-      mirror?.update(world!, car!.position, now, car!.visible && quality !== 'low' && renderer!.shadowMap.enabled);
+      mirror?.update(world!, car!.position, now, car!.visible && quality === 'high' && renderer!.shadowMap.enabled);
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {
         cinematic.motion(car, !onFoot!.active && !engine.paused && !steady() && !debugCamera && !teleporting);
         cinematic.render(elapsed);
+      } else if(automaticSun && renderer!.shadowMap.needsUpdate){
+        staticSunPass(actors,()=>renderer!.render(scene!,camera));
       } else renderer!.render(scene!, camera);
       renderRequested = false; lastDraw = now;
       world!.metrics.triangles = renderer!.info.render.triangles;
@@ -1096,6 +1117,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       if (drawCount === 3) streamingAt = performance.now();
     };
     const warmGraphics = async () => {
+      shadowCache.invalidate();
       preparingGraphics = true;
       prepareStatus('Preparing lighting and shadows…');
       try {

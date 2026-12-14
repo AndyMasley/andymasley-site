@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { registerHardscapeGrassExclusions } from './hardscape-grass-exclusions';
 import data from '../../../data/derived/town/institutional-completion.json';
 import {Batch,type Frame,type Role} from './crafted-frontages';
 import {filterEvidenceSources} from './evidence-buildings';
@@ -67,7 +68,7 @@ function shell(b:Batch,r:Row):void{
 function postOfficeFront(b:Batch,r:Row):void{
  const f:Frame={...frame(r,r.frame),paneStyle:'display'};
  const w=r.frame.width, y=r.floor, span=w-1.42, pitch=span/14;
- const left=.71, top=y+4.61, bottom=y+.46, center=w/2;
+ const left=.71, top=y+4.61, bottom=y+.665, center=w/2;
  const aluminum='#c5cac6', letters='#e7e6d9';
  b.box(f,'recess',center,(top+bottom)/2,.042,span+.14,top-bottom+.12,.10,'#303f3f');
  b.box(f,'stone',center,y+.19,.096,span+.25,.53,.25,'#939284');
@@ -77,19 +78,23 @@ function postOfficeFront(b:Batch,r:Row):void{
   b.box(f,'glass',u,(sill+top)/2,.127,pitch-.047,top-sill,.035,GLASS);
   b.box(f,'metal',u,y+3.045,.183,pitch,.075,.106,aluminum);
   if(!entry){
-   b.box(f,'metal',u,y+.795,.133,pitch,.668,.082,SLATE);
+   b.box(f,'metal',u,y+.895,.133,pitch,.878,.082,SLATE);
    b.box(f,'metal',u,sill,.195,pitch,.07,.12,aluminum);
    b.box(f,'metal',u,y+1.93,.173,pitch,.044,.06,aluminum);
   }else{
-   b.box(f,'metal',u,y+1.756,.21,.096,2.57,.112,aluminum);
+   b.box(f,'metal',u,y+1.856,.21,.096,2.37,.112,aluminum);
    for(const sign of [-1,1]){
     const x=u+sign*pitch*.25;
-    b.box(f,'metal',x,y+.59,.198,pitch*.5,.218,.092,aluminum);
+    b.box(f,'metal',x,y+.79,.198,pitch*.5,.218,.092,aluminum);
     b.box(f,'metal',x,y+1.45,.212,pitch*.5,.078,.095,aluminum);
     b.box(f,'metal',u+sign*.147,y+1.50,.286,.034,.48,.044,aluminum);
     for(const a of [-.205,.205])b.box(f,'metal',u+sign*.147,y+1.50+a,.238,.036,.036,.096,aluminum);
    }
    b.box(f,'stone',u,bottom-.045,.295,pitch+.14,.09,.64,'#939284');
+   // Door to the angled sidewalk across the grass strip. Sampled inner
+   // concrete elevations rise eastward from 38.46 to 38.50 metres.
+   const a=u-1.63,z=u+1.63;
+   b.groundPolygon(f,'paving',[[a,bottom-.012,.36],[a,y+.615,3.54],[z,y+.65,3.18],[z,bottom-.012,.36]]);
   }
  }
  for(let i=0;i<=14;i++){
@@ -276,6 +281,7 @@ export function applyInstitutionalCompletion(group:THREE.Group,tileId:string,ori
  const position=new THREE.Vector3(...origin as [number,number,number]);
  const filtered=filterEvidenceSources(group,position,rows.map(r=>({id:r.id,tileId,outline:r.outline,base:r.base,peak:r.sourcePeak,replaceBody:true})));
  const selected=rows.filter(r=>filtered.matched.has(r.id)),batch=new Batch(position,level);for(const r of selected)detail(batch,r);
+ registerHardscapeGrassExclusions(group,batch.groundExclusions);
  const built=batch.finish();built.group.name='Institutional completion';built.group.traverse(o=>{if(o instanceof THREE.Mesh){o.name=`Institutional completion | ${(o.material as THREE.Material).name}`;o.userData.category='institutional-completion';}});if(built.triangles)group.add(built.group);
  const report:InstitutionalCompletionReport={status:'applied',ids:selected.map(r=>r.id),removedTriangles:filtered.removedTriangles,triangles:built.triangles,geometryBytes:built.bytes,meshes:built.group.children.length};group.userData.institutionalCompletion=report;return report;
 }

@@ -29,6 +29,9 @@ describe('institutional source-constrained reconstruction',()=>{
    expect(first(entrance+pitch,3.8).glazing).toBe('display');
    expect(first(1.56,5.55).surfaceRole).toBe('trim');
    expect(first(1.714,5.55).surfaceRole).toBe('brick');
+   const approach=new THREE.Vector3(f.start[0]+entrance*f.tangent[0]+2*f.outward[0]-r.origin[0],r.floor+1.1-r.origin[1],-f.start[1]-entrance*f.tangent[1]-2*f.outward[1]-r.origin[2]);
+   const walk=new THREE.Raycaster(approach,new THREE.Vector3(0,-1,0),0,1).intersectObject(group,true)[0];
+   expect((walk.object as THREE.Mesh<THREE.BufferGeometry,THREE.Material>).material.userData.surfaceRole).toBe('paving');
    dispose(group);
   }
  });

@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { applyCommercialCompletion, COMMERCIAL_COMPLETION as data, storefrontDisplaySpans } from '../commercial-completion';
+import { finishMainStreet, applyCommercialCompletion, COMMERCIAL_COMPLETION as data, storefrontDisplaySpans } from '../commercial-completion';
+import { applyCraftedFrontages } from '../crafted-frontages';
 import { applyEvidenceBuildings } from '../evidence-buildings';
 import { landmarkRows } from '../evidence-landmarks';
 
@@ -15,6 +16,33 @@ function source(tileId:string){
  const material=new THREE.MeshStandardMaterial();material.name='V2 inferred | siding';const mesh=new THREE.Mesh(geometry,material);group.add(mesh);return{group,origin,rows,mesh};
 }
 describe('commercial research completion',()=>{
+ it.each([0,1,2])('retains only the registered shop windows and connects the Holden entrance to pavement at LOD%s',level=>{
+  const {group,origin,rows}=source('-12_-4');
+  const row=rows.find(r=>r.id==='168378_866662')!,f=row.frames.find(s=>s.id==='MS-N-016')!;
+  const prior=applyCraftedFrontages(group,row.tileId,origin,level,['168461_866703'])!;
+  expect(prior.commercialIds).toHaveLength(4);
+  const old=group.getObjectByName('Crafted buildings and frontages')!;
+  expect(old.children.length).toBeGreaterThan(0);
+  expect(applyCommercialCompletion(group,row.tileId,origin,level,'invalid')?.status).toBe('source-mismatch');
+  expect(old.children.length).toBeGreaterThan(0);
+  const result=applyCommercialCompletion(group,row.tileId,origin,level,row.lods[level].sha256)!;
+  expect(result.buildingIds).toContain(row.id);
+  expect(finishMainStreet(group,row.tileId,origin,result)).toBeGreaterThan(0);
+  expect(finishMainStreet(group,row.tileId,origin,result)).toBe(0);
+  // This tile has only the four superseded commercial rows after the civic exclusion.
+  const oldIds=old.children.flatMap(c=>c.userData.sourceIds??[]);
+  expect(oldIds.filter(id=>prior.commercialIds.includes(id))).toEqual([]);
+  const at=(u:number,v:number,h:number)=>new THREE.Vector3(f.start[0]+f.tangent[0]*u+f.outward[0]*v,f.floor+h,-f.start[1]-f.tangent[1]*u-f.outward[1]*v).sub(new THREE.Vector3(...origin));
+  const down=new THREE.Vector3(0,-1,0);
+  group.updateMatrixWorld(true);
+  for(const v of [.55,1.15,1.51]){
+   const hit=new THREE.Raycaster(at(f.width/2,v,1.9),down,0,1).intersectObject(group,true)[0];
+   expect((hit.object as THREE.Mesh<THREE.BufferGeometry,THREE.Material>).material.userData.surfaceRole).toBe('paving');
+   expect(hit.point.y+origin[1]-f.floor).toBeCloseTo(1.335,1);
+  }
+  const ray=new THREE.Raycaster(at(f.width/2+.35,1.6,2.8),new THREE.Vector3(-f.outward[0],0,f.outward[1]),0,1.6);
+  expect((ray.intersectObject(group,true)[0].object as THREE.Mesh<THREE.BufferGeometry,THREE.Material>).material.userData.glazing).toBe('display');
+ });
  it('keeps display glazing out of real doorway openings, including doors at a bay edge',()=>{
   for(const [left,right,entry,width]of [[0,6,1.4,1.6],[0,6,3,1.6],[0,6,0,.95],[0,6,6,.95],[0,6,-3,1.2],[0,6,9,1.2]]){
    const spans=storefrontDisplaySpans(left,right,entry,width);

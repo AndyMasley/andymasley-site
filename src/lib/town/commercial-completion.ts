@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import data from '../../../data/derived/town/commercial-completion.json';
 import { Batch, type Frame, type Role } from './crafted-frontages';
 import { filterEvidenceSources, planDistanceSquared } from './evidence-buildings';
-import { buildVideoVenueFacade, retireSupersededVideoFrontages } from './video-venue-details';
+import generic from '../../../data/derived/town/crafted-frontages.json';
+import { registerHardscapeGrassExclusions } from './hardscape-grass-exclusions';
+import { buildVideoVenueFacade, retireShopFrontages, retireSupersededVideoFrontages } from './video-venue-details';
 
 type Row = typeof data.rows[number];
 type Facade = Row['frames'][number];
@@ -117,8 +119,26 @@ function holdenPortal(b:Batch,f:Frame,u:number,y:number,width:number):void {
   b.box(f,'stone',x,y-2.01,.44,.23,.18,.17,PALE);
  }
 }
+// The old ground datum on this sloping block was taken from the back wall.
+// Heights and offsets here sample the inner edge of the pinned Main Street
+// sidewalk. Fit the doors to the walk while keeping the surveyed cornice.
+function northWalk(b:Batch,f:Frame,s:Facade):number{
+ const offset=s.id==='MS-N-016'?0:38.66549;
+ const knots=[[0,1.11,1.03],[6,1.23,1.02],[9,1.26,1.04],[12,1.32,1.19],[18,1.42,1.29],[24,1.48,1.36],
+              [27,1.52,1.31],[30,1.56,1.36],[33,1.60,1.51],[36,1.62,1.45],[38.66549,1.66,1.49],
+              [41.66549,1.70,1.66],[44.66549,1.72,1.69],[47.66549,1.75,1.83],[52.50232,1.68,1.87]];
+ const edge=knots.filter(([u])=>u>=offset&&u<=offset+s.width+.001);
+ for(let i=1;i<edge.length;i++){
+  const [a,v,h]=edge[i-1],[z,q,k]=edge[i];
+  const x=a-offset,y=z-offset,lo=s.floor+h+.034,hi=s.floor+k+.034;
+  b.groundPolygon(f,'paving',[[x,lo,.18],[x,lo,v+.19],[y,hi,q+.19],[y,hi,.18]]);
+ }
+ return s.floor+(offset?1.74:1.39);
+}
 function buildFacade(b:Batch,r:Row,s:Facade):void {
- const f=frame(r,s),w=s.width,h=s.top-s.floor,recipe=s.recipe,y=s.floor;
+ const f=frame(r,s),w=s.width,recipe=s.recipe;
+ const north=r.id==='168378_866662'&&(s.id==='MS-N-016'||s.id==='MS-N-017');
+ const y=north?northWalk(b,f,s):s.floor,h=s.top-y;
  if(w<2||h<2.2)return;
  if(buildVideoVenueFacade(b,{nativeId:r.id,facadeId:s.id,frame:f,width:w,floor:y,top:s.top}))return;
  if(recipe==='lake-plaza'){
@@ -141,7 +161,7 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
  const role:Role=s.paint&&recipe!=='moderne'?'brick':recipe==='moderne'?'stucco':recipe==='cafe'?'wall':'stucco';
  // Shallow facade skin covers the source's inferred generic window rhythm.
  // Every skin is limited to an accepted wall/parcel segment; side/rear bodies stay.
- panel(b,f,role,w/2,y+h/2,.26,w,h,paint);
+ panel(b,f,role,w/2,(s.floor+s.top)/2,.26,w,s.top-s.floor,paint);
  if(recipe==='moderne'){
   panel(b,f,'stone',w/2,y+.50,.28,w,1.0,'#424843');
   for(const u of[.16,w-.16])b.box(f,'stone',u,y+1.75,.32,.32,3.5,.16,'#4a504a');
@@ -160,7 +180,7 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
   if(recipe==='garage'&&w<20)entrance(b,f,w*.18,y,.98,Math.min(2.2,h-.35),false);
   return;
  }
- const stories=Math.max(1,Math.min(s.stories,Math.floor(h/2.35))),floorHeight=h/stories;
+ const stories=north?3:Math.max(1,Math.min(s.stories,Math.floor(h/2.35))),floorHeight=north?2.79:h/stories;
  if(industrial){
   const bays=Math.max(2,Math.floor(w/4.3)),wh=Math.min(2.15,floorHeight-.92);
   for(let level=0;level<stories;level++)for(let i=0;i<bays;i++)pane(b,f,(i+.5)*w/bays,y+level*floorHeight+.55,Math.min(2.4,w/bays*.58),wh,.34,true);
@@ -202,9 +222,10 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
   const bays=Math.max(2,Math.floor(w/3.6));
   for(let i=0;i<bays;i++){const u=(i+.5)*w/bays;if(Math.abs(u-doorU)<1.45)continue;pane(b,f,u,y+.55,Math.min(1.35,w/bays*.46),Math.min(1.75,floorHeight-.90));}
  }
+ const upper=north?(h-floorHeight)/2:floorHeight;
  for(let level=1;level<stories;level++){
-  const bays=Math.max(2,Math.floor(w/(recipe==='cafe'?3.6:3.15))),wh=Math.min(2.20,floorHeight-.85);
-  for(let i=0;i<bays;i++){const u=(i+.5)*w/bays;pane(b,f,u,y+level*floorHeight+.34,Math.min(1.48,w/bays*.48),wh);if(ornate)b.box(f,'stone',u,y+level*floorHeight+wh+.50,.37,Math.min(1.76,w/bays*.61),.17,.17,PALE);}
+  const bays=Math.max(2,Math.floor(w/(recipe==='cafe'?3.6:3.15))),wh=Math.min(2.20,upper-.85);
+  for(let i=0;i<bays;i++){const u=(i+.5)*w/bays;pane(b,f,u,y+floorHeight+(level-1)*upper+.34,Math.min(1.48,w/bays*.48),wh);if(ornate)b.box(f,'stone',u,y+floorHeight+(level-1)*upper+wh+.50,.37,Math.min(1.76,w/bays*.61),.17,.17,PALE);}
  }
  if(ornate)for(const u of[.19,w-.19]){b.box(f,'trim',u,y+h/2,.30,.24,h-.2,.14,PALE);b.box(f,'trim',u,s.top-.52,.35,.38,.18,.20,PALE);}
 }
@@ -282,9 +303,32 @@ export function applyCommercialCompletion(group:THREE.Group,tileId:string,origin
  const b=new Batch(vector,level);for(const r of selected){if(r.bodyParts.length)buildSplitBody(b,r);for(const f of r.frames)buildFacade(b,r,f);}
  const result=b.finish();result.group.name='Commercial research completion';result.group.userData.townCrafted=true;result.group.userData.evidenceVersion=data.version;
  const retiredGeneric=retireSupersededVideoFrontages(group,vector,selected.flatMap(r=>r.frames.map(s=>({nativeId:r.id,facadeId:s.id,frame:frame(r,s),width:s.width,floor:s.floor,top:s.top}))));
+ registerHardscapeGrassExclusions(group,b.groundExclusions);
  let extraTriangles=0,extraBytes=0;for(const r of selected)if(r.frames.some(f=>f.recipe==='lake-plaza')){const letters=lakeNameLetters(r,origin);result.group.add(letters);extraTriangles+=2;for(const a of Object.values(letters.geometry.attributes)as THREE.BufferAttribute[])extraBytes+=a.array.byteLength;}
  result.group.traverse(o=>{if(!(o instanceof THREE.Mesh))return;o.name=o.name.replace('Crafted building frontage','Commercial research');o.userData.category='commercial-completion';o.userData.townCrafted=true;});
  group.add(result.group);
  const report:CommercialReport={status:'applied',ids:selected.flatMap(r=>r.frames.map(f=>f.id)).filter((id,i,all)=>all.indexOf(id)===i),buildingIds:selected.map(r=>r.id),facades:selected.reduce((n,r)=>n+r.frames.length,0),triangles:result.triangles+extraTriangles,meshes:result.group.children.length,geometryBytes:result.bytes+extraBytes,removedTriangles:filtered.removedTriangles+retiredGeneric};
  group.userData.commercialCompletion=report;return report;
+}
+
+/** Final assembly pass. Run once the commissioned facades have been accepted.
+ * This is independent of the Eastern Pearl replacement and its ownership test. */
+export function finishMainStreet(group:THREE.Group,tileId:string,origin:readonly number[],report:CommercialReport|undefined):number{
+ if(tileId!=='-12_-4'||!report||report.status!=='applied'||group.userData.commercialCompletion!==report)return 0;
+ const selected=data.rows.filter(r=>r.tileId===tileId&&report.buildingIds.includes(r.id));
+ // Retire only a fully identified earlier shop layout. The wall, roof and
+ // smaller returns of the original building remain in the source mesh.
+ const oldFaces=generic.commercial.filter(old=>{
+  if(old.tileId!==tileId)return false;
+  const expected:Record<string,string>={'168378_866662':'MS-N-016 MS-N-017','168341_866602':'MS-S-015 MS-S-016 MS-S-017','168369_866612':'MS-S-018'};
+  const r=selected.find(row=>row.id===old.structId);
+  if(!r||r.frames.map(s=>s.id).sort().join(' ')!==expected[old.structId])return false;
+  return r.frames.every(s=>{
+   const dx=s.start[0]-old.start[0],dn=s.start[1]-old.start[1];
+   const u=dx*old.tangent[0]+dn*old.tangent[1],v=dx*old.outward[0]+dn*old.outward[1];
+   return Math.abs(v)<.01&&u>=-.01&&u+s.width<=old.width+.01&&Math.abs(s.floor-old.floor)<.01
+    &&s.outward[0]*old.outward[0]+s.outward[1]*old.outward[1]>.99999;
+  });
+ }).map(old=>({id:old.structId,frame:{...old,top:old.eave}}));
+ return retireShopFrontages(group,new THREE.Vector3().fromArray(origin),oldFaces);
 }

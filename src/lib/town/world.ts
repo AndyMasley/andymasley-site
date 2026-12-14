@@ -501,7 +501,8 @@ export class TownWorld {
     };
     stage('street', () => dressing.apply(group, id, origin, level, group.userData.mappedPoles ?? []));
     stage('houses', () => this.houses?.apply(group, origin, level));
-    stage('wear', () => this.roadWear?.apply(group, origin));
+    // Lane distress has faded out before either secondary detail ring.
+    if (level===0) stage('wear', () => this.roadWear?.apply(group, origin));
     stage('parking', () => this.curbParking?.apply(group, id, origin, level));
     stage('commerce', () => this.commerce?.apply(group, id, origin, level));
     this.surfaces?.refreshGrassExclusions(group);

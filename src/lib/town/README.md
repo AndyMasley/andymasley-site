@@ -1,5 +1,18 @@
 # Webster browser drive and exploration
 
+## Frame pacing
+
+Automatic draws the town directly. It keeps a smaller shadow map fixed
+through turns and uses the car's contact shadow while the scenery depth is
+cached. A rolling sample window adapts the resolution while driving, even
+when a new street is loading. High retains the cinematic camera, sun rays,
+vehicle reflections and a larger shadow map. Low disables the sun shadow map.
+
+The north side shop entrances and postal approach use heights sampled
+from the inner edge of the sidewalk. Their paving and dimensions are
+estimates. The final assembly pass removes the earlier generic window
+frames only for successfully built storefronts on matching footprints.
+
 ## Summer light and streets
 
 The sun and sky share a direction with the shadows. Nearby surfaces receive
@@ -7,8 +20,7 @@ soft contact shadows, warmer ground bounce and light through thin foliage.
 The touring car uses a 128 by 128 height field spanning 96 metres around
 the car. It reads the existing overview roofs and resident tree crowns to
 approximate passing silhouettes in paint and glass. The field uses 64 KiB
-of texels and requires no second render of the scene. Disable shadows to
-skip the local reflection update.
+of texels and requires no second render of the scene. High enables this reflection update.
 
 Check the opening drive past the Post Office, the storefronts of the Holden
 Block, the library and the side streets. At the Post Office the upper brick

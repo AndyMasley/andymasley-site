@@ -63,6 +63,18 @@ describe('street wear along connected road ribbons', () => {
     expect(sample(network,[30,32,34],0,'Streetscape | warm sidewalk concrete',true).getW(1)).toBe(0);
   });
 
+  it('uses distinct road edges across unequal widths and multiple segments of one street', () => {
+    const sidewalk = edge(0,0,1,0,100);
+    sidewalk.points = [[0,0,4],[30,0,4],[31,0,4],[100,0,4]];
+    const near = { ...edge(1,2,3,0,100), name: 'NEAR', points: [[0,10,4],[100,10,4]] };
+    const wide = { ...edge(2,4,5,0,100), name: 'WIDE', width_m: 13, points: [[0,11,4],[100,11,4]] };
+    const lane = sample({edges:[sidewalk,near,wide]},[30,31,32]);
+    // The wide street has a more distant centre but a closer edge, 2.5 m
+    // away at the first corner. Consecutive local segments count only once.
+    expect(lane.getW(0)).toBeCloseTo((2.5-1)/6,6);
+    expect(lane.getW(1)).toBeCloseTo((3.5-1)/6,6);
+  });
+
   it('terminates on closed streets and avoids stretching all of a loop over its closing triangle', () => {
     const loop = edge(0,0,0,0,100);
     loop.points = [[0,0,0],[100,0,0],[100,80,0],[0,80,0],[0,0,0]];

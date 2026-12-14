@@ -124,6 +124,50 @@ describe('Conservative lawn placement', () => {
 });
 
 describe('Bounded near grass lifetime', () => {
+  it('retains the local instance buffers through unrelated tile arrivals, edits and evictions', () => {
+    const field = new TownGrass(), here = terrain(), remote = terrain(128, 500, 0, 500);
+    field.register(here.group, 'here', mask(), [here.mesh]);
+    field.update([0,2,0], false, 1);
+    const mesh = instances(here.group), version = mesh.instanceMatrix.version, before = field.resources();
+    field.register(remote.group, 'remote', mask([432,432,568,568],[436,436,564,564]), [remote.mesh]);
+    field.update([1,2,0], false, 1.1);
+    field.exclude(remote.group, [[[492,-490],[496,-490],[496,-499]]]);
+    field.update([2,2,0], false, 1.2);
+    field.release(remote.group);
+    field.update([3,2,0], false, 1.3);
+    expect(field.resources()).toEqual(before);
+    expect(mesh.instanceMatrix.version).toBe(version);
+    field.exclude(here.group, [[[-8,-8],[8,-8],[8,8],[-8,8]]]);
+    field.update([3,2,0], false, 1.4);
+    expect(field.resources().rebuilds).toBe(before.rebuilds + 1);
+    expect(field.resources().tufts).toBeLessThan(before.tufts);
+    field.dispose();
+  });
+
+  it.each([false, true])('thins fine grass only in motion and restores the stationary patch (steady %s)', steady => {
+    const field = new TownGrass(), { group, mesh } = terrain();
+    const clock = vi.spyOn(performance, 'now');
+    const drive = (x: number, seconds: number) => {
+      clock.mockReturnValue(seconds * 1000);
+      field.update([x,2,0], false, steady ? 0 : seconds);
+    };
+    field.register(group, 'here', mask(), [mesh]);
+    drive(0, 0);
+    const full = field.resources().triangles;
+    drive(7, .55);
+    const moving = field.resources();
+    expect(moving.triangles).toBeGreaterThan(full * .22);
+    expect(moving.triangles).toBeLessThan(full * .28);
+    drive(8, .7);
+    expect(field.resources().rebuilds).toBe(moving.rebuilds);
+    drive(8, 2);
+    expect(field.resources().triangles).toBeGreaterThan(full * .97);
+    drive(35, 2.1);
+    expect(field.resources().triangles).toBeGreaterThan(full * .97);
+    clock.mockRestore();
+    field.dispose();
+  });
+
   it('keeps warm/green turf variation spatially coherent without changing its placement or resource budget', () => {
     const field=new TownGrass(),{group,mesh}=terrain();field.register(group,'lawn',mask(),[mesh]);field.update([0,2,0],false,0);
     const grass=instances(group),matrix=new THREE.Matrix4(),point=new THREE.Vector3(),ratios=new Map<string,number>();
