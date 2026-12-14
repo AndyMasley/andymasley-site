@@ -22,9 +22,39 @@ jobs:
           node-version: 22
       - name: Prepare the published game data
         run: |
-          npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
+          python3 -m pip install --user pillow
           node scripts/prepare-oneill-assets.mjs
-      - name: Exercise the public bundles
+      - name: Read civic block dimensions
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+          python3 - <<'PY'
+          from PIL import Image
+          import struct,math
+          def data(k):
+              im = Image.open('public/games/oneill-massachusetts/data/'+k+'/12_7.png')
+              print(k, im.mode)
+              return im.tobytes()
+          r=data('r2')
+          b=data('b3')
+          magic,roads,pts,n,cells,flags=struct.unpack_from('<6I',r)
+          print(hex(magic),n,cells,flags,b[:8])
+          start=((32+20*roads+10*pts+3)&~3)+4*(cells*cells+1)
+          for i in range(n):
+              a,z=struct.unpack_from('<II',b,8+4*i)
+              if a==z: continue
+              o=12+4*n+a
+              count,parts,vers,_,x,y,yaw,ch=struct.unpack_from('<4B2ihH',b,o)
+              e=12*math.pi*3750+.01*x
+              north=7*math.pi*3750+.01*y
+              if not (148428<e<148601 and 92186<north<92389): continue
+              rec=r[start+12*i:start+12*i+12]
+              print('SITE',i,round(e,2),round(north,2),yaw/10000,rec[8]%16,rec[9]%64,rec[10]%8, round((rec[7]/16)**2,2),count,parts)
+              if not (148438<e<148577 and 92215<north<92366): continue
+              p=o+16
+              print('OUTLINE',[(x/40,y/40) for x,y in struct.iter_unpack('<hh',b[p:p+4*count])])
+              p+=4*count
+              for j in range(parts):
+                  x0,y0,x1,y1,mod,m=struct.unpack_from('<hhhhBB',b,p)
+                  p+=10
+                  print('BODY',[x0/40,y0/40,x1/40,y1/40,mod],[(round(x/8192,3),round(y/8192,3),h/50) for x,y,h in struct.iter_unpack('<hhh',b[p:p+6*m])])
+                  p+=6*m+2*bool(mod&64)
+          PY
