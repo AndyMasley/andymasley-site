@@ -8,15 +8,30 @@ function groundedRow(row: number[], origin: readonly number[], y: number): numbe
   return placed;
 }
 
+/** The surveyed canopy center by Davis Street lands inside the Main Street
+ * parking apron. The near curb is 0.5 m away, with 2.4 m of sidewalk behind
+ * it. Place this trunk on the next lawn strip and sample the live terrain
+ * there. This is a display inference, not a revision of the survey packet. */
+function clearMainStreetApron(row: number[], index: number, origin: readonly number[]): number[] {
+  if (index !== 26 || origin[0] !== -3000 || origin[2] !== 1000 ||
+      row[0] !== 155.5 || row[2] !== -72 || row[3] !== 1.6 || row[5] !== 1.6 ||
+      Math.abs(row[4] - 5.7 * .30) > 1e-6) return row;
+  const planted = [...row];
+  planted[0] = 151.7;
+  planted[2] = -74.6;
+  return planted;
+}
+
 /** Seat retained and surveyed trees without changing their source identity or
  * dimensions. Missing support is reported at stable instance indices; callers
  * can resolve a tile seam before excluding an unsupported rendered instance. */
 export function groundTreeRows(rows: readonly number[][], origin: readonly number[], ground: TreeGroundSampler, missingGround?: (index: number) => void): number[][] {
   return rows.map((row,index) => {
     if (row.length !== 7 || !row.every(Number.isFinite) || row[4] <= 0) return row;
-    const y = ground(row[0] + origin[0], -row[2] - origin[2]);
-    if (y === undefined || !Number.isFinite(y)) { missingGround?.(index); return row; }
-    return groundedRow(row,origin,y);
+    const planted = clearMainStreetApron(row, index, origin);
+    const y = ground(planted[0] + origin[0], -planted[2] - origin[2]);
+    if (y === undefined || !Number.isFinite(y)) { missingGround?.(index); return planted; }
+    return groundedRow(planted,origin,y);
   });
 }
 

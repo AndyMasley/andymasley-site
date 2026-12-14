@@ -87,6 +87,36 @@ function cornice(b:Batch,f:Frame,w:number,top:number,ornate:boolean):void {
  b.box(f,'metal',w/2,top-.09,.34,w+.08,.12,.29,'#7e8376');
  if(ornate&&b.level<2)for(let u=.35;u<w-.2;u+=.58)b.box(f,'trim',u,top-.16,.40,.12,.16,.12,PALE);
 }
+/** Holden Block, 267 to 283 Main. The district inventory records cast stone
+ * and the former Liberty Theatre account puts the entrance under the middle
+ * arch. Fit an inferred fanlight below the next row of windows. The former
+ * marquee and changing tenant names are deliberately omitted.
+ * https://cinematreasures.org/theaters/18514 */
+function holdenPortal(b:Batch,f:Frame,u:number,y:number,width:number):void {
+ const radius=width/2, rise=.57, steps=b.level===2?10:20;
+ const p=(i:number,offset:number,v:number):number[]=>{
+  const angle=i*Math.PI/steps;
+  return [u+(radius+offset)*Math.cos(angle), y+(rise+offset)*Math.sin(angle), v];
+ };
+ // A single arc keeps the transom one contiguous opening.
+ b.polygon({...f,glazing:'display'},'glass',Array.from({length:steps+1},(_,i)=>p(i,0,.454)),GLASS);
+ for(let i=0;i<steps;i++){
+  const key=i===steps/2-1||i===steps/2;
+  const v=key?.526:.505,outer=key?.193:.147;
+  b.polygon(f,'stone',[p(i,0,v),p(i,outer,v),p(i+1,outer,v),p(i+1,0,v)],PALE);
+  if(b.level<2 && i%4===2){
+   const [x,h]=p(i,0,.46);
+   b.polygon(f,'metal',[[u+.016,y,.47],[x+.016,h,.47],[x-.016,h,.47],[u-.016,y,.47]],DARK);
+  }
+ }
+ b.box(f,'metal',u,y,.471,width,.056,.058,DARK);
+ for(const side of [-1,1]){
+  const x=u+side*(radius+.08);
+  b.box(f,'stone',x,y-1.05,.405,.16,2.1,.19,PALE);
+  b.box(f,'stone',x,y,.44,.27,.138,.19,PALE);
+  b.box(f,'stone',x,y-2.01,.44,.23,.18,.17,PALE);
+ }
+}
 function buildFacade(b:Batch,r:Row,s:Facade):void {
  const f=frame(r,s),w=s.width,h=s.top-s.floor,recipe=s.recipe,y=s.floor;
  if(w<2||h<2.2)return;
@@ -146,13 +176,16 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
  }
  const shop=['classical','moderne','plain','apartments','market','parts','restaurant','retail','drive-through','bank','colonial'].includes(recipe);
  if(shop){
-  const spans=recipe==='market'?2:Math.max(1,Math.min(5,Math.floor(w/7))),pitch=w/spans,dh=Math.min(2.35,floorHeight-.40),uEntry=recipe==='colonial'?w/2:pitch*.31;
+  const holden=r.id==='168378_866662'&&s.id==='MS-N-016';
+  const spans=recipe==='market'?2:Math.max(1,Math.min(5,Math.floor(w/7))),pitch=w/spans;
+  const dh=holden?2.10:Math.min(2.35,floorHeight-.40),uEntry=holden||recipe==='colonial'?w/2:pitch*.31;
   const doorWidth=Math.min(1.6,pitch*.25),head=y+Math.min(3.05,floorHeight-.50);
   for(let i=0;i<spans;i++){
    const center=(i+.5)*pitch,width=Math.min(pitch*.79,6.3),left=center-width/2,right=center+width/2;
    for(const [a,c]of storefrontDisplaySpans(left,right,uEntry,doorWidth))displayWindow(b,f,a,c,y+.40,head);
   }
   entrance(b,f,uEntry,y,doorWidth,dh,['bank','market','restaurant','parts','drive-through'].includes(recipe));
+  if(holden)holdenPortal(b,f,uEntry,y+dh,doorWidth);
   // A narrow fascia gives the shop a coherent base to the upper elevation.
   // No business names or tenant branding are inferred from these skins.
   const fasciaBottom=Math.max(head+.12,y+dh+.16),fasciaTop=y+floorHeight-.34;

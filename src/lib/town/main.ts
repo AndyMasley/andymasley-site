@@ -20,6 +20,7 @@ import type { Traffic } from './traffic';
 import { startupPosition } from './startup';
 import { LIGHT_FRAME } from './summer-optics';
 import { createSummerHaze, createSummerSky, createShadowAnchor, installAerialPerspective, SUMMER_LIGHT } from './atmosphere';
+import { StreetMirror } from './street-reflections';
 import type { TouringCar } from './vehicle';
 import { applyMeasuredBridgeGrades } from './bridge-grade';
 import release from '../../../data/derived/town/release.json';
@@ -135,6 +136,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   let regionalCanopy: RegionalCanopy | undefined;
   let scene: THREE.Scene | undefined;
   let car: THREE.Group | undefined;
+  let mirror: StreetMirror | undefined;
   let vehicle: TouringCar | undefined;
   const audio = new RoadAudio();
   const cameraObstruction = new CameraObstruction();
@@ -225,6 +227,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       held.clear();
       footHeld.clear();
       audio.dispose();
+      mirror?.dispose();
       vehicle?.dispose();
       cinematic?.dispose();
       cinematic = undefined;
@@ -393,6 +396,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     await world.prepareAt(toWorld(engine.pose()[0]));
     if (disposed) return session;
     car.name = 'Your car';
+    if (!mobile) mirror = new StreetMirror(car);
     scene.add(car);
     await commerceReady;
     const neighborhood = await world.prepareNeighborhood(toWorld(engine.pose()[0]), toWorld(engine.pose(100)[0]), {
@@ -1078,6 +1082,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
+      mirror?.update(world!, car!.position, now, car!.visible && quality !== 'low' && renderer!.shadowMap.enabled);
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {

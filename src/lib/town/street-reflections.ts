@@ -1,0 +1,193 @@
+import * as THREE from 'three';
+import type { TownWorld } from './world';
+
+// The block surrounding the car, encoded in one 64 KiB texture. Coordinates
+// are snapped to a fixed world lattice. Rebuilding at the next intersection
+// cannot shift previously visible cells or require another scene render.
+const SIDE = 128, PITCH = .75, HALF = SIDE * PITCH / 2;
+const HALF_SPAN = 12;
+type Tile = { group: THREE.Group; treeRows?: number[][]; treeExcluded?: Set<number> };
+type Range = { start: number; end: number; x: number; z: number; x1: number; z1: number };
+
+export class StreetMirror {
+  private readonly pixels = new Uint8Array(SIDE * SIDE * 4);
+  private readonly field = new THREE.DataTexture(this.pixels, SIDE, SIDE);
+  private readonly center = new THREE.Vector3();
+  private readonly enabled = {value: 0};
+  private readonly ranges: Range[] = [];
+  private source?: THREE.BufferGeometry;
+  private released = false;
+  private nextRefresh = 0;
+
+  constructor(car: THREE.Group) {
+    this.field.name = 'Webster nearby roofs and crowns';
+    this.field.magFilter = this.field.minFilter = THREE.NearestFilter;
+    this.field.generateMipmaps = false;
+    this.field.needsUpdate = true;
+    const seen = new Set<THREE.MeshPhysicalMaterial>();
+    car.traverse(node => {
+      if (!(node instanceof THREE.Mesh) || !(node.material instanceof THREE.MeshPhysicalMaterial)) return;
+      const m = node.material;
+      if (seen.has(m) || m.clearcoat < .5) return;
+      seen.add(m);
+      const compile = m.onBeforeCompile, key = m.customProgramCacheKey();
+      m.onBeforeCompile = (shader, renderer) => {
+        compile.call(m, shader, renderer);
+        shader.uniforms.streetHeights = { value: this.field };
+        shader.uniforms.streetCenter = { value: this.center };
+        shader.uniforms.streetActive = this.enabled;
+        shader.fragmentShader = STREET_UNIFORMS + shader.fragmentShader.replace('#include <opaque_fragment>', STREET_RAY);
+      };
+      m.customProgramCacheKey = () => key + '|street-mirror-1';
+    });
+  }
+
+  /** The overview is organized by tile, but the rendering code does not
+   * guarantee ordering. Index contiguous runs without assuming a sort. */
+  private index(g: THREE.BufferGeometry): void {
+    this.ranges.length = 0;
+    const pos = g.getAttribute('position'), owners = g.getAttribute('townOverviewTile'), ix = g.index;
+    if (!pos || !owners || !ix) return;
+    let current: Range | undefined, id = -1;
+    for (let j = 0; j < ix.count; j += 3) {
+      const source = owners.getX(ix.getX(j));
+      if (!current || id !== source) {
+        id = source;
+        current = { start: j, end: j, x: Infinity, x1: -Infinity, z: Infinity, z1: -Infinity };
+        this.ranges.push(current);
+      }
+      current.end = j + 3;
+      for (let k = j; k < j + 3; k++) {
+        const v = ix.getX(k), x = pos.getX(v), z = pos.getZ(v);
+        current.x = Math.min(x, current.x); current.z = Math.min(z, current.z);
+        current.x1 = Math.max(x, current.x1); current.z1 = Math.max(z, current.z1);
+      }
+    }
+    this.source = g;
+  }
+
+  private stamp(i: number, low: number, high: number, shade: number, leaf: number): void {
+    const top = Math.min(255, Math.round(4 * (high - this.center.y) + 64));
+    if (top <= this.pixels[i+1]) return;
+    this.pixels[i] = Math.max(0, Math.min(top, Math.round(4 * (low - this.center.y) + 64)));
+    this.pixels[i+1] = top;
+    this.pixels[i+2] = shade;
+    this.pixels[i+3] = leaf;
+  }
+
+  /** Conservative roof raster. Discard vertical walls and take the top
+   * envelope so another roof plane can hide its own gable. */
+  private roofs(g: THREE.BufferGeometry): void {
+    const index = g.index, p = g.getAttribute('position'), col = g.getAttribute('color');
+    if (!index || !p) return;
+    const x0 = this.center.x - HALF, z0 = this.center.z - HALF;
+    for (const r of this.ranges) {
+      if (r.x > x0+2*HALF || r.x1 < x0 || r.z > z0+2*HALF || r.z1 < z0) continue;
+      for (let j = r.start; j < r.end; j+=3) {
+        const a = index.getX(j), b = index.getX(j+1), c = index.getX(j+2);
+        const ax = (p.getX(a)-x0)/PITCH, az = (p.getZ(a)-z0)/PITCH;
+        const bx = (p.getX(b)-x0)/PITCH, bz = (p.getZ(b)-z0)/PITCH;
+        const cx = (p.getX(c)-x0)/PITCH, cz = (p.getZ(c)-z0)/PITCH;
+        const det = (bx-ax)*(cz-az)-(bz-az)*(cx-ax);
+        if (Math.abs(det)<.01) continue;
+        const minX = Math.max(0,Math.floor(Math.min(ax,bx,cx))), maxX = Math.min(SIDE-1,Math.floor(Math.max(ax,bx,cx)));
+        const minZ = Math.max(0,Math.floor(Math.min(az,bz,cz))), maxZ = Math.min(SIDE-1,Math.floor(Math.max(az,bz,cz)));
+        const y = p.getY(a), dy = p.getY(b)-y, ey = p.getY(c)-y;
+        const shade = col ? Math.round(255*Math.min(1,Math.sqrt(Math.max(0,col.getX(a))))) : 96;
+        for (let z=minZ;z<=maxZ;z++) for (let x=minX;x<=maxX;x++) {
+          const u = ((x+.5-ax)*(cz-az)-(z+.5-az)*(cx-ax))/det;
+          const v = ((z+.5-az)*(bx-ax)-(x+.5-ax)*(bz-az))/det;
+          if (u>=0 && v>=0 && u+v<=1) this.stamp(4*(z*SIDE+x),this.center.y-16,y+u*dy+v*ey,shade,0);
+        }
+      }
+    }
+  }
+
+  private trees(tiles: Iterable<Tile>): void {
+    for (const {group,treeRows,treeExcluded} of tiles) {
+      if (!treeRows) continue;
+      const origin = group.position;
+      const dx = origin.x-this.center.x, dz = origin.z-this.center.z;
+      if (dx > HALF+25 || dz < -HALF-25 || dx+250 < -HALF-25 || dz-250 > HALF+25) continue;
+      for (let j=0;j<treeRows.length;j++) {
+        const row = treeRows[j], x = dx+row[0], z = dz+row[2], y = origin.y+row[1];
+        const r = Math.min(12,Math.max(row[3],row[5])*.91);
+        if (!(r>0) || Math.abs(x)>HALF+r || Math.abs(z)>HALF+r || treeExcluded?.has(j)) continue;
+        const x1 = Math.min(SIDE-1,Math.floor((x+r+HALF)/PITCH)), z1 = Math.min(SIDE-1,Math.floor((z+r+HALF)/PITCH));
+        for (let iz=Math.max(0,Math.floor((z-r+HALF)/PITCH));iz<=z1;iz++) {
+          for (let ix=Math.max(0,Math.floor((x-r+HALF)/PITCH));ix<=x1;ix++) {
+            const d = 1 - (((ix+.5)*PITCH-HALF-x)**2 + ((iz+.5)*PITCH-HALF-z)**2)/(r*r);
+            if (d <= 0) continue;
+            const h = row[4]*Math.sqrt(d);
+            this.stamp(4*(iz*SIDE+ix),y-h,y+h,95+((ix*13+iz*47)%65),255);
+          }
+        }
+      }
+    }
+  }
+
+  update(world: Pick<TownWorld,'root'|'loaded'>, car: THREE.Vector3, now: number, active: boolean): void {
+    if (!active || this.released) { this.enabled.value = 0; return; }
+    if (this.enabled.value && Math.abs(car.x-this.center.x)<HALF_SPAN && Math.abs(car.z-this.center.z)<HALF_SPAN
+      && Math.abs(car.y-this.center.y)<6 && now<this.nextRefresh) return;
+    if (!this.source) {
+      const mesh = world.root.getObjectByName('Distant town buildings');
+      if (mesh instanceof THREE.Mesh) this.index(mesh.geometry);
+    }
+    this.center.set(Math.round(car.x/PITCH)*PITCH,Math.round(car.y),Math.round(car.z/PITCH)*PITCH);
+    this.pixels.fill(0);
+    if (this.source) this.roofs(this.source);
+    this.trees(world.loaded.values());
+    this.field.needsUpdate = true;
+    this.enabled.value = 1;
+    this.nextRefresh = now + 2000;
+  }
+
+  dispose(): void {
+    if (this.released) return;
+    this.released = true;
+    this.enabled.value = 0; this.field.dispose();
+    this.ranges.length = 0; this.source = undefined;
+  }
+}
+
+const STREET_UNIFORMS = `
+uniform sampler2D streetHeights;
+uniform vec3 streetCenter;
+uniform float streetActive;
+`;
+// Only attenuate the indirect sky lobe. Sun, brake lamps, direct reflections
+// and the car's own pigment survive an obstruction in the distant environment.
+const STREET_RAY = `
+if (streetActive > 0.5) {
+  vec3 mirrorView = normalize(vViewPosition);
+  vec3 mirrorRay = inverseTransformDirection(reflect(-mirrorView,normal),viewMatrix);
+  vec3 mirrorOrigin = cameraPosition - (vec4(vViewPosition,0.0)*viewMatrix).xyz - streetCenter;
+  if (mirrorRay.y > -0.24) {
+    float mirrorAmount = 0.0;
+    vec3 mirrorColor = vec3(0.);
+    for(int mirrorIndex=0;mirrorIndex<14;mirrorIndex++){
+      float mirrorT = 1.6 + float(mirrorIndex)*(0.85+0.12*float(mirrorIndex));
+      vec3 mirrorPoint = mirrorOrigin + mirrorT*mirrorRay;
+      vec4 mirrorCell = texture2D(streetHeights,mirrorPoint.xz/${(HALF*2).toFixed(1)}+0.5);
+      vec2 mirrorSpan = mirrorCell.rg * 63.75 - 16.0;
+      float mirrorEdge = min(mirrorSpan.y-mirrorPoint.y,mirrorPoint.y-mirrorSpan.x);
+      float mirrorHit = smoothstep(-.25,.55,mirrorEdge) * (1.0-smoothstep(21.0,34.0,mirrorT));
+      if (mirrorHit > mirrorAmount) {
+        mirrorAmount = mirrorHit;
+        mirrorColor = mix(vec3(.24,.19,.145),vec3(.048,.085,.033),mirrorCell.a)*mirrorCell.b;
+      }
+      if (mirrorAmount>.98) break;
+    }
+    float mirrorF = .044 + .956*pow(1.0-clamp(abs(dot(normal,mirrorView)),0.,1.),5.);
+    float mirrorWeight = mirrorAmount * smoothstep(-.24,.02,mirrorRay.y);
+    vec3 mirrorSky = reflectedLight.indirectSpecular;
+    #ifdef USE_CLEARCOAT
+      mirrorSky += clearcoatSpecularIndirect * material.clearcoat;
+    #endif
+    outgoingLight = max(outgoingLight-mirrorSky*(.68*mirrorWeight),outgoingLight*.26)
+      + mirrorColor*(mirrorF*mirrorWeight);
+  }
+}
+#include <opaque_fragment>
+`;
