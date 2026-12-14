@@ -20499,27 +20499,65 @@ void main() {
 // The falloff and the broad highlights model rough glass and clear coat.
 uniform sampler2D uStreetscape;
 uniform vec4 uGridEye;
+// One local texture for the horizon and wall/leaf colour. Look up the
+// highest obstruction over each 3 m square, and reject the air below a
+// tree crown. Coordinates stay in the local tangent frame.
+vec2 gridUV(vec2 metres) {
+  return clamp(metres,vec2(1.5),vec2(382.5))/vec2(384.,768.);
+}
 vec3 localMirror(vec3 ray, vec3 rel, vec3 up, vec3 sky, float tilt) {
-  vec3 north = vec3(0.,up.z,-up.y);
-  vec3 o = uGridEye.xyz + vec3(rel.x, dot(rel,north), dot(rel,up));
-  vec3 d = vec3(ray.x,dot(ray,north),dot(ray,up)+tilt);
-  float k = smoothstep(-0.23,0.36,d.z);
-  vec3 env = mix(vec3(.32,.235,.155),vec3(1.48,1.41,1.34),k);
-  if (uGridEye.w>0. && d.z>-.4 && d.z<.94) {
-    float hit = 0., leaf = 0.;
+  vec3 north=vec3(0.,up.z,-up.y);
+  vec3 o=uGridEye.xyz+vec3(rel.x,dot(rel,north),dot(rel,up));
+  vec3 d=vec3(ray.x,dot(ray,north),dot(ray,up)+tilt);
+  float k=smoothstep(-.23,.36,d.z);
+  vec3 env=mix(vec3(.32,.235,.155),vec3(1.48,1.41,1.34),k);
+  if(uGridEye.w>0. && d.z>-.48 && d.z<.94) {
+    float hit=0.,leaf=0.;
+    vec3 tint=vec3(0.);
     for(int i=0;i<13;i++) {
-      float t = 3.2+float(i)*(2.2+.265*float(i));
-      vec3 q = o + t*d;
-      vec2 h = texture2D(uStreetscape,q.xy/384.).rg;
-      float f = smoothstep(-1.35,1.35,h.r*127.5-q.z) * smoothstep(0.,.05,h.r)
-              * (1.-smoothstep(26.,72.,t)) * (1.-hit);
-      hit += f; leaf += f*h.g;
+      float t=3.2+float(i)*(2.2+.265*float(i));
+      vec3 q=o+t*d;
+      vec2 cell=gridUV(q.xy);
+      vec4 h=texture2D(uStreetscape,cell);
+      float above=q.z-h.b*127.5;
+      float f=smoothstep(-1.35,1.35,h.r*127.5-q.z)*smoothstep(0.,.05,h.r)
+             *(1.-smoothstep(26.,72.,t))*(1.-hit)*mix(1.,smoothstep(-1.,1.,above),h.g);
+      if(f>.004) {
+        vec4 c=texture2D(uStreetscape,cell+vec2(0.,.5));
+        vec3 color=c.rgb/max(c.a,.25);
+        float storey=fract(above/max(2.4,h.a*7.96875));
+        float glazing=smoothstep(.17,.37,storey)*(1.-smoothstep(.68,.89,storey));
+        vec3 wall=(vec3(.105)+.92*color*color)*(1.-.35*glazing);
+        tint+=mix(wall,vec3(.17,.246,.095),h.g)*f;
+        hit+=f;
+        if(hit>.985) break;
+      }
     }
-    vec3 built = vec3(.43,.29,.215), foliage = vec3(.19,.255,.105);
-    env = mix(env, built, hit*uGridEye.w);
-    env += (foliage-built)*leaf*uGridEye.w;
+    env=env*(1.-hit*uGridEye.w)+tint*uGridEye.w;
   }
-  return sky * env;
+  return sky*env;
+}
+// The sky visible to a window varies from the foot of a street canyon
+// to its cornices. Three azimuths, three distances. Each gets the
+// maximum elevation, so one tall building cannot shade a wall twice.
+float streetEnclosure(vec3 N,vec3 rel,vec3 up) {
+  vec3 north=vec3(0.,up.z,-up.y);
+  vec3 o=uGridEye.xyz+vec3(rel.x,dot(rel,north),dot(rel,up));
+  vec2 dir=vec2(N.x,dot(N,north));
+  vec2 side=vec2(-dir.y,dir.x);
+  float cover=0.;
+  for(int i=-1;i<=1;i++) {
+    vec2 axis=(dir+float(i)*side)*(i==0?1.:.7071);
+    float skyline=0.;
+    for(int j=0;j<3;j++) {
+      float d=j==0?6.:(j==1?15.:32.);
+      vec2 h=texture2D(uStreetscape,gridUV(o.xy+d*axis)).rg;
+      float rise=max(0.,127.5*h.r-o.z);
+      skyline=max(skyline,rise*inversesqrt(d*d+rise*rise)*(1.-.52*h.g));
+    }
+    cover+=skyline*(i==0?.44:.28);
+  }
+  return cover;
 }
 `
   );
@@ -21986,7 +22024,7 @@ void main() {
     float sw = len / 24.0, layGap = 1e3;
     if (lay) {
       float mf = fl < 0.5 ? vL.x : (fl < 1.5 ? vL.y : vL.z);
-      uint m = uint(mf + 0.5);
+      uint m = uint(mf);
       int si = int(clamp(floor(u / sw), 0.0, 23.0)), best = -1;
       float bd = 1e3;
       for (int k = -4; k <= 4; k++) {
@@ -22067,7 +22105,7 @@ void main() {
     float auc = len * 0.5;
     bool attic = gableEnd;
     if (lay) {
-      uint am = uint(vL.w + 0.5);
+      uint am = uint(vL.w);
       attic = gableEnd && am != 0u;
       if (attic) {
         int si = int(clamp(floor(u / sw), 0.0, 23.0));
@@ -22663,7 +22701,12 @@ void main() {
 
   float ndl = max(dot(N, Ld), 0.0);
   float sh = sunShadow(vRel, N, Ld);
-  vec3 E = sunE0 * ndl * sh + ambient(N, up) * occ;
+  float enclosure=0.;
+  if (daySurface>0. && uGridEye.w>0. && (mat==0 || mat==39) && dist<107. && abs(dot(N,up))<.24)
+    enclosure=streetEnclosure(N,vRel,up)*daySurface*uGridEye.w*(1.-smoothstep(68.,107.,dist));
+  // Obstructed sky reduces indirect light, not sunlight. Retain a
+  // warmer contribution from the road and surrounding walls.
+  vec3 E = sunE0 * ndl * sh + ambient(N, up) * occ * (1.-vec3(.43,.49,.55)*enclosure);
   if (mat == 18 || mat == 19) {
     // inside a tunnel the daylight from the nearest portal (uv.x: metres to it along the tunnels) dies away within a few
     // tens of metres, and the lamps light the rest, day and night (less after dark, when eyes have adapted)
@@ -22729,7 +22772,7 @@ void main() {
       if ((mat == 0 || mat == 39) && dist < 85.0 && uGridEye.w>0.) {
         vec3 refl = localMirror(reflect(-V,N),vRel,up,uSkyRefl,paneTilt*.09);
         float mask = (1.-smoothstep(42.,85.,dist))*daySurface*glass*uGridEye.w;
-        col += (refl*(.085+.43*fres) - uSkyRefl*fres*.40) * mask;
+        col += (refl*(.138+.61*fres) - uSkyRefl*fres*.52) * mask;
       }
       if (mat == 0) col += sunE0 * sh * pow(max(dot(N, (Ld + V) / max(length(Ld + V), 1e-5)), 0.0), 220.0) * glass * (0.70 * daySurface * finishK) * step(0.0, dot(N, Ld));
     }
@@ -30750,10 +30793,18 @@ void main() {
       const G = this.blockedGrid(), cm2 = g.camMap, texture = g.U.uStreetscape.value;
       if (G.version !== this.mirrorVersion) {
         const bytes = texture.image.data;
-        G.base = cm2[2] - 36;
+        G.base = Math.floor(cm2[2]) - 36;
         for (let i = 0; i < G.top.length; i++) {
-          bytes[i * 2] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
-          bytes[i * 2 + 1] = G.tree[i];
+          const k = i * 4, j = k + 4 * G.top.length, leaf = G.tree[i] !== 0;
+          bytes[k] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
+          bytes[k + 1] = G.tree[i];
+          bytes[k + 2] = clamp2(Math.round((G.bottom[i] - G.base) * 2), 0, 255);
+          bytes[k + 3] = G.pitch[i];
+          const c = G.walls[i];
+          bytes[j] = leaf ? 83 : (c >> 11) * 255 / 31;
+          bytes[j + 1] = leaf ? 108 : (c >> 5 & 63) * 255 / 63;
+          bytes[j + 2] = leaf ? 53 : (c & 31) * 255 / 31;
+          bytes[j + 3] = c || leaf ? 255 : 0;
         }
         texture.needsUpdate = true;
         this.mirrorVersion = G.version;
@@ -30763,16 +30814,31 @@ void main() {
     }
     blockedGrid() {
       const g = this.g, cm2 = g.camMap, now = performance.now();
-      const G = this.og || (this.og = { top: new Float32Array(128 * 128), tree: new Uint8Array(128 * 128), version: 0, x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
+      const G = this.og || (this.og = {
+        top: new Float32Array(128 * 128),
+        bottom: new Float32Array(128 * 128),
+        pitch: new Uint8Array(128 * 128),
+        walls: new Uint16Array(128 * 128),
+        tree: new Uint8Array(128 * 128),
+        version: 0,
+        x0: 0,
+        y0: 0,
+        t: -1e9,
+        cx: 1e12,
+        cy: 1e12
+      });
       let dyc = cm2[1] - G.cy;
       if (dyc > C2 / 2) dyc -= C2;
       else if (dyc < -C2 / 2) dyc += C2;
       if (Math.hypot(cm2[0] - G.cx, dyc) < 32 && now - G.t < 4e3) return G;
-      G.cx = cm2[0];
-      G.cy = cm2[1];
+      G.cx = 3 * Math.round(cm2[0] / 3);
+      G.cy = 3 * Math.round(cm2[1] / 3);
       G.t = now;
-      G.x0 = cm2[0] - 192;
-      G.y0 = cm2[1] - 192;
+      G.x0 = G.cx - 192;
+      G.y0 = G.cy - 192;
+      G.walls.fill(0);
+      G.pitch.fill(0);
+      G.bottom.fill(-1e9);
       const top = G.top, w = g.world, cs2 = RS3 / 32;
       G.tree.fill(0);
       G.version++;
@@ -30793,9 +30859,18 @@ void main() {
           const tp2 = w.groundH(bx2, l[k + 1], false) + l[k + 5], ca2 = Math.cos(a), sa2 = Math.sin(a);
           const gx0 = Math.max(0, Math.floor((bx2 - r - G.x0) / 3)), gx1 = Math.min(127, Math.floor((bx2 + r - G.x0) / 3));
           const gy0 = Math.max(0, Math.floor((by2 - r - G.y0) / 3)), gy1 = Math.min(127, Math.floor((by2 + r - G.y0) / 3));
+          const packed = reg.wall?.[l[k + 14]];
+          const tint = packed || [48565, 33318, 42292, 21325, 38066, 35854, 48597][l[k + 12]] || 0;
+          const pitch = clamp2(Math.round(32 * l[k + 5] / Math.max(1, l[k + 9])), 75, 240);
           for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
             const px2 = G.x0 + gx2 * 3 + 1.5 - bx2, py2 = G.y0 + gy2 * 3 + 1.5 - by2, u = px2 * ca2 + py2 * sa2, v = -px2 * sa2 + py2 * ca2;
-            if (Math.abs(u) <= hw && Math.abs(v) <= hd && tp2 > top[gy2 * 128 + gx2]) top[gy2 * 128 + gx2] = tp2;
+            if (Math.abs(u) <= hw && Math.abs(v) <= hd && tp2 > top[gy2 * 128 + gx2]) {
+              const j2 = gy2 * 128 + gx2;
+              top[j2] = tp2;
+              G.bottom[j2] = tp2 - l[k + 5];
+              G.walls[j2] = tint;
+              G.pitch[j2] = pitch;
+            }
           }
         }
       }
@@ -30826,8 +30901,11 @@ void main() {
             for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
               const px2 = gx2 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
               if (px2 * px2 + py2 * py2 <= r * r && tp2 > top[gy2 * 128 + gx2]) {
-                top[gy2 * 128 + gx2] = tp2;
-                G.tree[gy2 * 128 + gx2] = 255;
+                const j = gy2 * 128 + gx2;
+                top[j] = tp2;
+                G.tree[j] = 255;
+                G.bottom[j] = q[2] + (tp2 - q[2]) * 0.26;
+                G.pitch[j] = 0;
               }
             }
           }
@@ -37402,7 +37480,7 @@ void main() {
         aux2[i * 2 + 1] = png.aux.data[i * 3 + 1];
       }
       const wb = meta.webster;
-      const skylineGrid = new an(new Uint8Array(128 * 128 * 2), 128, 128, bi);
+      const skylineGrid = new an(new Uint8Array(128 * 256 * 4), 128, 256, on);
       skylineGrid.magFilter = skylineGrid.minFilter = ye;
       skylineGrid.needsUpdate = true;
       this.U = {

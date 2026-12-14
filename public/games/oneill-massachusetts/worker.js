@@ -4096,6 +4096,7 @@
           M2.tri(k0, k1, t);
         } else M2.tri(e, c, t);
       }
+      if ((front || lay) && !LF) windowProfiles(M2, cls, mat, p0u, p0v, (p1u - p0u) / len, (p1v - p0v) / len, len, 0, len, y0, lay);
       if (flat2 && par > 0) {
         setM(MAT.CONCRETE);
         M2.W[3] = -1;
@@ -5414,6 +5415,60 @@
     return out;
   }
   var _T = [];
+  function wallStoreys(cls, eave, record, rows = null) {
+    const guess = clamp2(Math.round((eave - FOUND[cls] - 0.3) / FLOOR[cls]), 1, 60);
+    const home = isHome(cls);
+    if (!home && cls !== 6 && cls !== 7 && cls !== 10 && cls !== 11 && cls !== 13) return guess;
+    const usable = eave - FOUND[cls] - KNEE[cls];
+    const min = home ? cls === 14 ? 2.5 : 2.3 : cls === 6 ? 2.5 : 2.6;
+    const max = home ? 3.9 : cls === 6 || cls === 11 ? 4.6 : cls === 13 ? 6 : 5.5;
+    const seen = !rows ? 0 : rows[2].length ? 3 : rows[1].length ? 2 : rows[0].length ? 1 : 0;
+    const wanted = Math.max(seen, record);
+    if (wanted >= 1 && wanted <= 63 && usable >= min * wanted && usable <= max * wanted) return wanted;
+    if (seen > guess && usable >= min * seen && usable <= max * seen) return seen;
+    return guess;
+  }
+  function windowProfiles(M2, cls, mat, u, v, tu, tv, len, a, b, y0, lay) {
+    const [, eave, bits, door] = M2.W, flags = bits >> 6 & 127;
+    if (!(flags & 2) && !lay || flags & 48 || mat === 3 || mat === 4 || mat === 7 || !isHome(cls) && cls !== CLS.APART && cls !== CLS.COMM || len < 1.52 || b - a < 1.19 || lay && lay.bays.length) return;
+    const levels = bits & 63;
+    if (levels < 1 || levels > 8) return;
+    const found = FOUND[cls], fh = Math.max((eave - found - KNEE[cls]) / levels, 2.2);
+    const bp = (M2.T[3] >> 4 & 255) * 0.1;
+    const nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls)));
+    if (!lay && nb > 16) return;
+    const bw = len / nb, w = cls === 6 || cls === 7 || cls === 14 ? 0.56 : 0.46;
+    const masonry = mat === 1 || mat === 2 || mat === 6;
+    const sill = cls === 1 || cls === 2 ? 0.9 : w > 0.5 ? 0.85 : 0.82;
+    const head = cls === 1 || cls === 2 ? 2.1 : w > 0.5 ? 2.45 : 2.22;
+    const put2 = wallBox(M2, u, v, tu, tv, tv, -tu);
+    const prev = M2.M[0];
+    M2.M[0] = MAT.TRIM;
+    for (let floor = 0; floor < Math.min(4, levels); floor++) {
+      if (!floor && flags & 8) continue;
+      const height = found + floor * fh;
+      const mask = lay ? M2.L[Math.min(floor, 2)] : 0;
+      const count = lay ? 24 : nb;
+      for (let slot = 0; slot < count; slot++) {
+        if (lay && !(mask & 1 << slot)) continue;
+        const centre2 = (slot + 0.5) * len / count;
+        if (centre2 < a + w + 0.14 || centre2 > b - w - 0.14) continue;
+        if (!floor && door >= 0 && Math.abs(centre2 - door) < (lay ? 0.92 : bw * 0.5 - 1e-3)) continue;
+        if (lay) {
+          if (!floor && lay.doors.some((d) => Math.abs(centre2 - d) < 1.08)) continue;
+          if (height + sill < 2.46 && lay.gar.some(([x, dbl]) => Math.abs(centre2 - x) < w + (dbl ? 2.51 : 1.4))) continue;
+          const gap = Math.min(23, Math.ceil((2 * w + 0.32) * 24 / len) - 1);
+          if (gap && mask & ((1 << Math.min(23, slot + gap) + 1) - 1 & ~((1 << Math.max(0, slot - gap)) - 1)) & ~(1 << slot)) continue;
+        }
+        const left = centre2 - w, right = centre2 + w, low = y0 + height + sill, top = y0 + height + head;
+        if (low > y0 + eave - 0.36) continue;
+        put2(left - 0.124, right + 0.124, -0.015, masonry ? 0.13 : 0.083, low - (masonry ? 0.153 : 0.094), low - 0.019, 31);
+        if (height + head + (masonry ? 0.24 : 0.104) < eave && height + head + 0.1 < found + (floor + 1) * fh)
+          put2(left - 0.107, right + 0.107, -0.015, masonry ? 0.073 : 0.055, top + 0.021, top + (masonry ? 0.218 : 0.098), 31);
+      }
+    }
+    M2.M[0] = prev;
+  }
   function wallOf(M2, u0, v0, u1, v1, ta, tb, over, yb, lift, len, info2) {
     const nu = (v1 - v0) / len, nv = -(u1 - u0) / len;
     const all = [];
@@ -5455,7 +5510,7 @@
     const wi = info2 ? info2(lo, hi - lo > 0.6, (tb - ta) * len) : null;
     M2.W[0] = len;
     M2.W[1] = wi ? wi[0] : 0;
-    M2.W[2] = wi ? wi[1] : 1;
+    M2.W[2] = wi ? wi[1] : 1 + 64 * 16;
     M2.W[3] = wi ? wi[2] : -1;
     const y0 = wi ? wi[3] : 0;
     for (let k = 0; k + 1 < ts.length; k++) {
@@ -5466,6 +5521,7 @@
       const c = M2.v(ub, hs[k + 1], vb, nu, 0, nv, len * t1, hs[k + 1] - y0), e = M2.v(ua, hs[k], va, nu, 0, nv, len * t0, hs[k] - y0);
       M2.quad(a, b, c, e);
     }
+    return wi;
   }
   function liftFrame(L2, reg, mx, my, ca, sa, g) {
     if (!L2) return null;
@@ -5977,8 +6033,8 @@
               drop = pv.drop;
             }
           }
-          wallOf(M2, u0, v0, u1, v1, ta, tb, over, foot, lift, len, (lo, varies, plen) => {
-            if (plen < 1.2) return null;
+          const piece = wallOf(M2, u0, v0, u1, v1, ta, tb, over, foot, lift, len, (lo, varies, plen) => {
+            if (len < 1.2 && !lay) return null;
             const eave = Math.max(lo - y0 - (varies ? 0 : drop), 0.3);
             let flags = varies && plen > 3 ? 1 : 0;
             if (isFront) {
@@ -5989,7 +6045,7 @@
             if (plainRec) flags |= 16;
             if (lay) flags |= 64;
             if (split) return [eave, clamp2(Math.round((eave - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) + 64 * (flags | 32 | gw), door, y0];
-            const lev = clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60);
+            const lev = wallStoreys(cls, eave, B[k + 9], lay?.win);
             if (R3 === P2) {
               if (y0 + eave < edgeEave[i]) edgeEave[i] = y0 + eave;
               if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave, lev, y0 });
@@ -5997,6 +6053,8 @@
             }
             return [eave, lev + 64 * (flags | gw), door, y0];
           });
+          if (piece && (lay || isFront) && !LF && R3 === P2)
+            windowProfiles(M2, cls, mat, u0, v0, (u1 - u0) / len, (v1 - v0) / len, len, ta * len, tb * len, y0, lay);
         }
       }
     };
@@ -6071,7 +6129,7 @@
     const stepInfo = (lo, varies, plen) => {
       if (plen < 1.2) return null;
       const eave = Math.max(lo - y0, 0.3);
-      return [eave, clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60) + 64 * ((varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0)), -1, y0];
+      return [eave, wallStoreys(cls, eave, B[k + 9]) + 64 * ((varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0)), -1, y0];
     };
     for (const [Q, pl] of clipped) {
       const n = Q.length / 3;

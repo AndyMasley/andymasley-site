@@ -34,22 +34,29 @@ async function view(p,name,o,ms=140000){
 }
 try{
  const scene=process.env.SCENE;
- const p=await boot(scene==='city'?'': '&q=med&leaves=1&shadow=2048&fresh=1');
+ const p=await boot('&q=med&leaves=1&shadow=2048&at='+({homes:'148480,92275.5,57.65625',beacon:'215754.3,126413.3,250',express:'209650,165368,36&h=16.9'})[scene]);
  p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,135),r.failure().errorText));
- await p.setViewport({width:1100,height:619});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.72;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
+ await p.setViewport({width:1024,height:576});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.85;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
  const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
- if(scene==='green') {
-   await shot('square',148511,92295,3.5,146,7,82000);
-   await shot('library',148527,92270,2,86,6);
-   await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,pitch:0,drive:true,snap:true,hours:14.5,run:false},20000);
- }else if(scene==='hall') {
-   await shot('hall',148512,92294,2,199,14,86000,11.5);
-   await shot('station',148515,92312,2,329,6);
-   await shot('overhead',148536,92354,89,182,-49);
+ const car=(name,mx,my,hdg,h,hours=13.25)=>view(p,name,{mx,my,hdg,h,drive:true,cam:1,pitch:0,snap:true,hours,run:false},84000);
+ const drive=async name=>{
+  await p.keyboard.down('KeyW');await pause(4300);await p.keyboard.up('KeyW');
+  await pic(p,name);
+  console.log("DRIVE",await p.evaluate(()=>[...window.__oneill.camMap]));
+ };
+ if(scene==='homes'){
+   await car('webster',148480,92275.5,57.65625,undefined,14.5);
+   await drive('moving');
+   await shot('neighbourhood',148905,92373,9,233,-12,81000);
+ }else if(scene==='beacon'){
+   await car('beacon',215754.3,126413.3,250);
+   await drive('turn');
+   await shot('steps',215724,126401,3,310,13,20000);
  }else{
-   await shot('night',214500,124500,420,55,6,135000,21);
-   await shot('beacon',214655,124550,30,230,-16,110000,13.25);
+   await car('ramp',209650,165368,36,16.9,13.7);
+   await drive('rampdrive');
+   await shot('leverett',214823.55,128885.15,45,202,-46,105000);
  }
  console.log('ORTHO',await p.evaluate(()=>[window.__oneill.ortho?.slots.filter(s=>s.ready).length,window.__oneill.renderer.getContext().getError()]));
  assert.equal(await p.evaluate(()=>document.getElementById('fatal').textContent),'');
