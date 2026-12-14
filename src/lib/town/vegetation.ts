@@ -88,8 +88,18 @@ export function treeForm(row: readonly number[], origin: readonly number[], dist
   const spreadLimit = habitat === 'forested-wetland' ? 0.80 : habitat === 'deciduous-woodland' ? 0.88 : 0.82;
   const family = renderFamily === 'conifer' ? 'tiered' : seed < roundLimit ? 'rounded' : seed < spreadLimit ? 'spreading' : 'open';
   const spread = family === 'tiered' ? 0.92 + detail * 0.18 : family === 'spreading' ? 1.24 + detail * 0.12 : family === 'rounded' ? 1.12 + detail * 0.12 : 1.04 + detail * 0.10;
-  const depth = family === 'tiered' ? 1.13 + detail * 0.11 : family === 'open' ? 1.20 + detail * 0.10 : 1.32 + detail * 0.10;
-  const asymmetry = 0.96 + variation(x, z, 2017) * 0.08;
+  // Separate the first fork height from the crown width. The old shared
+  // parameter put similar trees' lower branches on a straight line. Reuse
+  // the low bits of the existing coordinate hash so a tile or LOD change
+  // cannot alter the silhouette. Never lower a skirt past its family limit.
+  const habit = variation(x, z, 2017), skirt = (habit * 4096) % 1;
+  const depth = family === 'tiered' ? 1.13 + skirt * .11 : family === 'open' ? 1.14 + skirt * .16 : 1.21 + skirt * .21;
+  // Stretch along one lateral axis and compress along the other. Reciprocal
+  // scales retain projected area, and both axes stay within the existing
+  // conifer or broadleaf envelope, even on the very widest spreading forms.
+  const limit = family === 'tiered' ? Math.min(1.145 / spread, spread / .885) : Math.min(1.415 / spread, spread / 1.005);
+  const stretch = 1 + (limit - 1) * Math.abs(2 * habit - 1);
+  const asymmetry = habit < .5 ? 1 / stretch : stretch;
   const near = CROWN_FORM_BOUNDS.near, target = distant ? CROWN_FORM_BOUNDS.far : near;
   const height = row[4] / 0.30;
   const groundY = row[1] - height * 0.71;

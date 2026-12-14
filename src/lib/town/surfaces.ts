@@ -9,6 +9,7 @@ import { releaseHardscapeGrassExclusions } from './hardscape-grass-exclusions';
 import { regularizeCover } from './cover-cleanup';
 import { surfaceSet, surfaceMeanLuminance } from './surface-library';
 import { withLoadDeadline } from './critical-load';
+import { rainfall, wetness } from './weather';
 
 type TileSurface = { mask: THREE.Texture; materials: THREE.Material[] };
 /** Mean linear reflectance of the streets' asphalt, and of the release's own atlas. */
@@ -197,7 +198,7 @@ export class TownSurfaces {
   }
 
   private patch(material: THREE.MeshStandardMaterial, mask: THREE.Texture, bounds: number[]): void {
-    material.customProgramCacheKey = () => 'webster-finished-ground-v15';
+    material.customProgramCacheKey = () => 'webster-finished-ground-v16';
     material.onBeforeCompile = (shader, renderer) => {
       const [color, normal, roughness, soil, forest, impervious] = this.shared;
       const paving = this.paving(impervious, color);
@@ -209,6 +210,7 @@ export class TownSurfaces {
         townOtherRepeats: { value: new THREE.Vector3(this.definition.soil?.repeatM ?? 1, this.definition.forest?.repeatM ?? 1, this.definition.impervious?.repeatM ?? 2) },
         townHasPavement: { value: impervious ? 1 : 0 },
         townPavedTile: { value: paving.tile }, townPavedGain: { value: paving.gain }, townGroundDetail: this.detail,
+        townGroundDamp: wetness, townGroundRain: rainfall,
       });
       let versions = this.shaders.get(material); if (!versions) { versions = new Set(); this.shaders.set(material, versions); } versions.add(shader.uniforms);
       shader.vertexShader = `varying vec2 vTownGroundXZ;\n${shader.vertexShader}`
@@ -220,6 +222,7 @@ uniform sampler2D townSoil, townForest, townPavement;
 uniform vec4 townCoverBounds;
 uniform vec3 townOtherRepeats;
 uniform float townGrassRepeat, townHasPavement, townPavedTile, townPavedGain, townGroundDetail;
+uniform float townGroundDamp, townGroundRain;
 float townHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float townNoise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
@@ -296,6 +299,22 @@ float townCoverSum = dot(townWeights,vec4(1.0));
 float townCoverage = min(1.0, townCoverSum);
 float townDistance = length(vTownGroundXZ - cameraPosition.xz);
 float townClose = 1.0 - smoothstep(14.0, 55.0, townDistance);
+float townNeighbourhood = 1.0 - smoothstep(68.0, 165.0, townDistance);
+// The surveyed leaf-off image has already been sampled by map_fragment.
+// Restrict it to a weak chromatic cue in covered, naturally coloured
+// midtones. No baked sun direction, copied vehicles, live coverage edits
+// or new sampler. Neutral sources and missing aerials contribute nothing.
+float townAerialGrowth = 0.0;
+#ifdef USE_MAP
+  vec3 townImage = diffuseColor.rgb;
+  float townImageLum = dot(townImage, vec3(.2126,.7152,.0722));
+  float townColourRange = max(max(townImage.r,townImage.g),townImage.b)
+                        - min(min(townImage.r,townImage.g),townImage.b);
+  float townImageTrust = smoothstep(.075,.18,townImageLum)
+    * (1.-smoothstep(.43,.58,townImageLum)) * (1.-smoothstep(.11,.22,townColourRange));
+  float townGreen = dot(townImage,vec3(-.76,1.,-.24));
+  townAerialGrowth = clamp(townGreen*20.,-1.,1.) * townImageTrust * townNeighbourhood;
+#endif
 // Evaluate before class-dependent branches, including at grazing view angles.
 vec2 townGroundFootprint = fwidth(vTownGroundXZ);
 vec2 townWorldDx = dFdx(vTownGroundXZ), townWorldDy = dFdy(vTownGroundXZ);
@@ -346,12 +365,15 @@ vec2 townPavedDx = dFdx(townPavedUV), townPavedDy = dFdy(townPavedUV);
 // are kept, mown and paved differently. Nearest and second-nearest sites.
 vec2 townLotP = vTownGroundXZ / 21.0, townLotCell = floor(townLotP), townLotCellA = townLotCell;
 float townLotNear = 9.0, townLotNext = 9.0, townLotA = 0.0, townLotB = 0.0;
+// Woods, bare soil and empty pixels have no lot tint or mowing passes.
+if (townWeights.r + townWeights.b > .001) {
 for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
   vec2 townLotC = townLotCell + vec2(float(i), float(j));
   vec3 townLotH = townLotHash(townLotC);
   float townLotD = length(townLotP - townLotC - 0.1 - townLotH.xy * 0.8);
   if (townLotD < townLotNear) { townLotNext = townLotNear; townLotB = townLotA; townLotNear = townLotD; townLotA = townLotH.z; townLotCellA = townLotC; }
   else if (townLotD < townLotNext) { townLotNext = townLotD; townLotB = townLotH.z; }
+}
 }
 float townLotEdge = townLotNext - townLotNear;
 vec3 townGrassColor = vec3(0.0);
@@ -396,7 +418,8 @@ if (townWeights.r > 0.001) {
     townGroundRelief += (townBunch*.0041 + townSwath*.011)*townWeights.r;
   }
   float townLawnDrift = townNoise(vTownGroundXZ/8.3+vec2(6.1,27.3));
-  float townLawnVariation = clamp(townLawnDrift+(townPatch-0.5)*0.48+(townClump-0.5)*0.37*townClumpVis,0.0,1.0);
+  float townLawnVariation = clamp(townLawnDrift+(townPatch-0.5)*0.48+(townClump-0.5)*0.37*townClumpVis
+    - townAerialGrowth*.37,0.0,1.0);
   float townDryThatch = smoothstep(0.62,0.92,townLawnVariation);
   // Late-summer turf is a mosaic: straw-toned dry runs with ragged edges,
   // deeper green where it stays moist, and blue-green clover patches a metre
@@ -413,6 +436,7 @@ if (townWeights.r > 0.001) {
   float townClover = smoothstep(0.62,0.74,townNoise(vTownGroundXZ/1.7+vec2(9.4,61.8)))*smoothstep(0.35,0.6,townNoise(vTownGroundXZ/9.0+vec2(2.7,5.9)));
   townGrassColor *= mix(vec3(1.0),vec3(0.69,0.88,0.96),townClover*(1.-townDryThatch));
   townGrassColor *= mix(0.90,1.08,townMacro) * mix(0.94,1.06,townPatch);
+  townGrassColor *= 1.0 + vec3(-.22,.054,.10)*townAerialGrowth;
   // Adjoining yards read as separately kept, blended over a couple of metres.
   townGrassColor *= mix(mix(townLotTint(townLotA), townLotTint(townLotB), 0.5), townLotTint(townLotA), smoothstep(0.0, 0.09, townLotEdge));
   // Mown stripes: alternate passes lay the blades one way and then back, so
@@ -429,7 +453,31 @@ if (townWeights.r > 0.001) {
     float townMowCoord = dot(vTownGroundXZ,townMowAcross)/townDeck + .29*townPatch;
     float townMowWave = clamp(sin(townMowCoord*3.14159265)*2.2, -1.0, 1.0) * (1.0 - smoothstep(0.25, 0.7, townMowAA));
     vec2 townViewXZ = normalize(cameraPosition.xz - vTownGroundXZ + vec2(0.0001));
-    townGrassColor *= 1.0 + 0.13 * townMowWave * dot(townViewXZ, townMowDir) * (1.0-.55*townSpentTurf) * smoothstep(0.02, 0.1, townLotEdge);
+    townGrassColor *= 1.0 + 0.15 * townMowWave * dot(townViewXZ, townMowDir) * (1.0-.55*townSpentTurf) * smoothstep(0.02, 0.1, townLotEdge);
+  }
+  // Low, folded seed clusters in clover. A single jittered group of three
+  // offset leaflets; all three retire before their cell boundary. Use a
+  // continuous footprint so moving down a street cannot sparkle at range.
+  if (townGroundDetail > .5 && townClover > .02 && townPixelWidth < .044) {
+    vec2 townLeafUV = vTownGroundXZ*6.25;
+    vec3 townLeafID = townLotHash(floor(townLeafUV)+vec2(19.,.7));
+    vec2 townP = fract(townLeafUV)-.5 + (townLeafID.xy-.5)*.32;
+    float townAngle = townLeafID.z*6.283185;
+    vec2 townAxis = vec2(cos(townAngle),sin(townAngle));
+    vec2 townQ = vec2(dot(townP,townAxis),abs(dot(townP,vec2(-townAxis.y,townAxis.x))));
+    vec2 townSide = vec2(dot(townQ,vec2(-.5,.8660254)),dot(townQ,vec2(-.8660254,-.5)));
+    vec2 townLobe = townQ.x>townSide.x ? townQ : townSide;
+    float townFold = abs(townLobe.y);
+    townLobe.x -= .135-.024*(1.-smoothstep(.0,.047,townFold));
+    townLobe.x *= .87;
+    float townLeafAA = clamp(townPixelWidth*3.75,.015,.095);
+    float townLeafArea = (1.-smoothstep(.095-townLeafAA,.095+townLeafAA,length(townLobe)))
+      * townClover * (1.-townSpentTurf) * (1.-smoothstep(.014,.044,townPixelWidth))
+      * (1.-smoothstep(.26,.33,length(townP)));
+    float townVein = (1.-smoothstep(.008,.018+townLeafAA,townFold));
+    townGrassColor = mix(townGrassColor,vec3(.048,.128,.039)
+      * (.77+.48*townLeafID.x+.48*townVein+.29*smoothstep(.03,.10,townFold)),townLeafArea*.86);
+    townGroundRelief += townLeafArea*(.0022+.0009*townVein)*townWeights.r;
   }
   // Faded grass gives way to exposed earth beside paving. The worn band
   // is discontinuous and sits in the existing grass footprint, keeping the
@@ -438,6 +486,10 @@ if (townWeights.r > 0.001) {
   float townCrease = smoothstep(.35,.49,townPavedShare)*townWorn*townClumpVis;
   vec3 townCutEdge = townGrassColor*vec3(1.14,.92,.73)+vec3(.043,.017,.007);
   townGrassColor = mix(townGrassColor,townCutEdge,townWorn)*(1.-.32*townCrease);
+  // Darker wet blades with a narrower sheen, most pronounced at the
+  // worn lip of a drive. Keep distant colours matched to the overview.
+  townGrassColor *= 1. - townGroundDamp*townNeighbourhood
+    * (vec3(.165,.091,.1)+.13*townWorn+.04*townGroundRain);
   townGroundRelief -= (.006*townWorn+.008*townCrease)*townWeights.r;
   vec2 townBlade = townCutBlade(vTownGroundXZ,townPixelWidth);
   townGrassColor *= 1.0 + townBlade.x * townClose * 0.42 - townBlade.y * townClose * 0.29;
@@ -453,8 +505,16 @@ if (townWeights.g > 0.001) {
   float townFloorVariation = clamp((townForestValue-0.015)/0.34,0.0,1.0);
   vec3 townLitterHue = townForestSource-vec3(townForestValue);
   townForestColor = max(vec3(0.012),mix(vec3(0.048,0.040,0.025),vec3(0.138,0.107,0.061),townFloorVariation)+townLitterHue*0.10);
-  townForestColor *= mix(0.91,1.08,townNoise(vTownGroundXZ/1.9));
+  float townWoodPatch = townNoise(vTownGroundXZ/1.9);
+  townForestColor *= mix(0.91,1.08,townWoodPatch);
   townForestColor *= mix(0.86,1.07,townMacro);
+  // Mats of moss at the feet of the real canopy retain the source litter
+  // grain through gaps. Understory locations are an appearance inference.
+  float townMoss = smoothstep(.48,.78,.53*townWoodPatch+.27*townPatch+.20*townMacro
+    + .14*townAerialGrowth + .12*(townFloorVariation-.5)*townLitterDetail) * townNeighbourhood;
+  townForestColor = mix(townForestColor,vec3(.050,.081,.029)*(.68+.62*townFloorVariation),townMoss*.92);
+  townGroundRelief += townMoss*.009*townWeights.g;
+  townForestColor *= 1.-townGroundDamp*townNeighbourhood*(.19+.15*(1.-townWoodPatch));
   // Sparse recognizable brown fragments supplement the retained atlas. They
   // affect this existing cover class only; no geometry or planted positions.
   vec2 townForestFragment=townLitterFragment(vTownGroundXZ,townPixelWidth,${FOREST_LITTER_LIMITS.forestOccupancy.toFixed(3)});
@@ -472,12 +532,15 @@ if (townWeights.a > 0.001) {
   townSoilColor = max(vec3(0.018),mix(vec3(0.070,0.055,0.035),vec3(0.255,0.211,0.144),townSoilVariation)+townSoilHue*0.12);
   townSoilColor *= mix(0.93,1.06,townNoise(vTownGroundXZ/2.4));
   townSoilColor *= mix(0.91,1.07,townMacro);
+  float townDarkEarth = townGroundDamp*townNeighbourhood*(.38+.62*smoothstep(.24,.69,
+    (1.-townPatch)*.62+townMacro*.38+townGroundRain*.17));
+  townSoilColor *= 1.-vec3(.48,.43,.39)*townDarkEarth;
   vec2 townSoilFragment=townLitterFragment(vTownGroundXZ,townPixelWidth,${FOREST_LITTER_LIMITS.soilOccupancy.toFixed(3)});
   townSoilColor=mix(townSoilColor,vec3(.105,.072,.040)*townSoilFragment.y,townSoilFragment.x*.72);
   townGroundRelief += (townSoilVariation-0.38)*0.0020*townWeights.a*townSoilDetail;
   townGroundRelief += townSoilFragment.x*${FOREST_LITTER_LIMITS.reliefM.toFixed(6)}*townWeights.a*townSoilDetail;
 }
-float townPavedValue = 0.0, townPavedPatina = 0.5;
+float townPavedValue = 0.0, townPavedPatina = 0.5, townPavedFilm = 0.;
 vec3 townPavedColor = vec3(0.0);
 if (townWeights.b*townHasPavement > 0.001) {
   // The streets' authored asphalt at the streets' own reflectance, so drives
@@ -489,6 +552,12 @@ if (townWeights.b*townHasPavement > 0.001) {
   // Weathering is broad and continuous, with a few darker drip and seal stains.
   townPavedPatina = townNoise(vTownGroundXZ/5.8+vec2(33.8,7.2));
   townPavedColor *= mix(0.93,1.07,townPavedPatina);
+  // Pavement in adjacent lots now dries in irregular swaths like the
+  // road. Keep the amber verge legible under glancing highlights.
+  townPavedFilm = townGroundDamp*townNeighbourhood*(.31+.69*smoothstep(.27,.73,
+    .55*townPavedPatina+.45*townPatch+.16*townGroundRain))
+    * smoothstep(.49,.77,townPavedShare);
+  townPavedColor *= 1.-vec3(.48,.43,.37)*townPavedFilm;
   townPavedColor *= 1.0 - 0.09*smoothstep(0.64,0.82,townNoise(vTownGroundXZ/1.9+vec2(5.1,17.3)));
   // The outermost quarter metre of a paved edge is broken and dusty.
   townPavedColor *= mix(vec3(1.0), vec3(1.05,1.02,0.95), (1.0-smoothstep(0.5,0.66,townPavedShare))*0.6);
@@ -517,7 +586,9 @@ diffuseColor.rgb = mix(diffuseColor.rgb, townSurfaceColor, min(1.0,townTotalWeig
 #include <roughnessmap_fragment>
 roughnessFactor = mix(roughnessFactor, 0.91+textureGrad(townGrassRoughness,townDetailUV,townDetailDx,townDetailDy).r*0.08, townWeights.r);
 roughnessFactor = mix(roughnessFactor, max(roughnessFactor,0.9), min(1.0,townWeights.g+townWeights.a));
+roughnessFactor -= townGroundDamp*townNeighbourhood*(.16*townWeights.r+.21*townWeights.g+.32*townWeights.a);
 roughnessFactor = mix(roughnessFactor,clamp(0.87+townPavedValue*0.22+(townPavedPatina-0.5)*0.025,0.87,0.97),townWeights.b*townHasPavement);
+roughnessFactor = max(.08,roughnessFactor - .54*townPavedFilm*townWeights.b*townHasPavement);
 `).replace('#include <normal_fragment_maps>', `
 #include <normal_fragment_maps>
 if (townWeights.r > 0.001) {

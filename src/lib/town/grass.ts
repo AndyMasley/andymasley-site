@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import type { V3 } from './contracts';
 import { woodlandFloor, woodlandGeometry } from './woodland-floor';
+import { habitatAt, TREE_HABITAT_PROVENANCE } from './vegetation';
+import { wetness } from './weather';
 
 export const GRASS_LIMITS = { tufts: 12000, fadeStart: 7, radius: 12, selectionRadius: 18, spacing: 0.3, rebuildDistance: 6, tiles: 4 } as const;
 /** Twelve blades in four sprays; three triangles and five vertices each. */
@@ -44,6 +46,34 @@ function lawnHeightPatch(x: number, z: number): number {
   const left = random(ix, iz, 857) * (1 - v) + random(ix, iz + 1, 857) * v;
   const right = random(ix + 1, iz, 857) * (1 - v) + random(ix + 1, iz + 1, 857) * v;
   return left * (1 - u) + right * u;
+}
+
+/** An appearance prior for already approved turf. Sample the existing
+ * MassGIS cells once per patch rebuild. Interpolate their centres so neither
+ * a tile seam nor a square classification boundary cuts through a swath.
+ * Open lawns can contain shorter and taller patches. Wetland edges and
+ * scrub support longer stems. No additional sites are admitted. */
+export function meadowProfile(x: number, z: number) {
+  const { cellSizeM: step, boundsLocalEastNorth: bounds } = TREE_HABITAT_PROVENANCE.grid;
+  const r = GRASS_LIMITS.selectionRadius;
+  const col = Math.floor((x - r - bounds[0]) / step - .5);
+  const row = Math.floor((z - r + bounds[3]) / step - .5);
+  const width = Math.ceil(2 * r / step) + 2;
+  const left = bounds[0] + (col + .5) * step, top = (row + .5) * step - bounds[3];
+  const cells = new Float32Array(width * width);
+  for (let j = 0; j < width; j++) for (let i = 0; i < width; i++) {
+    const habitat = habitatAt(left + i * step, -top - j * step);
+    cells[j * width + i] = habitat === 'open' ? .68 : habitat === 'scrub' || habitat === 'wetland-edge' ? 1
+      : habitat === 'developed' || habitat === 'unknown' ? 0 : .41;
+  }
+  return (east: number, south: number) => {
+    const u = (east - left) / step, v = (south - top) / step;
+    const i = Math.floor(u), j = Math.floor(v);
+    if (i < 0 || j < 0 || i + 1 >= width || j + 1 >= width) return 0;
+    const tx = u - i, tz = v - j, k = j * width + i;
+    return (cells[k] * (1-tx) + cells[k+1] * tx) * (1-tz)
+        + (cells[k+width] * (1-tx) + cells[k+width+1] * tx) * tz;
+  };
 }
 
 /** World-grid seeds do not depend on tile ID, loading order or display LOD. */
@@ -185,7 +215,7 @@ export class TownGrass {
   private geometry?: THREE.BufferGeometry;
   private fronds?: THREE.BufferGeometry;
   private material?: THREE.MeshStandardMaterial;
-  private uniforms = { townGrassCamera: { value: new THREE.Vector3() }, townGrassTime: { value: 0 } };
+  private uniforms = { townGrassCamera: { value: new THREE.Vector3() }, townGrassTime: { value: 0 }, townBladeDamp: wetness };
   private last = new THREE.Vector3(Infinity, Infinity, Infinity);
   private lastLow = true;
   private dirty = true;
@@ -228,14 +258,23 @@ export class TownGrass {
     this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.12 });
     this.material.name = 'Town | rooted summer turf blades';
     this.material.forceSinglePass = true;
-    this.material.customProgramCacheKey = () => 'town-grass-world-breeze-v8';
+    this.material.customProgramCacheKey = () => 'town-grass-world-breeze-v9';
     this.material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, this.uniforms);
       // Thin blades receive a similar soft canopy fill on either face. Undo
       // DoubleSide's flipped lighting normal so their backs do not become black
       // needles against the lawn; the upward-biased vertex normals remain.
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nnormal *= faceDirection;');
-      shader.vertexShader = `attribute vec2 townGrassRoot;\nuniform vec3 townGrassCamera;\nuniform float townGrassTime;\n${shader.vertexShader}`
+      shader.vertexShader = `attribute vec2 townGrassRoot;\nuniform vec3 townGrassCamera;\nuniform float townGrassTime;\nuniform float townBladeDamp;\n${shader.vertexShader}`
+        .replace('#include <color_vertex>', `
+#include <color_vertex>
+// Stored height selects taller straw tips. A single mixed patch still
+// shares the original twelve ribbons, their shadow test and draw call.
+float townMeadowHeight = smoothstep(1.24, 2.04, length(instanceMatrix[1].xyz));
+float townSeed = smoothstep(.061,.122,position.y)*townMeadowHeight;
+vColor.rgb *= mix(vec3(1.),vec3(1.53,1.05,.84),townSeed);
+vColor.rgb *= mix(vec3(1.),vec3(.81,.90,.89),townBladeDamp);
+`)
         .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(objectNormal + vec3(0.0,0.80,0.0));')
         .replace('#include <begin_vertex>', `
 #include <begin_vertex>
@@ -250,7 +289,7 @@ townBladeBend *= townBladeBend;
 // A single gust travels through neighboring plants in the same direction.
 vec2 townBreeze = vec2(townTuftWind, .5 * sin(townGrassTime*.83 + townTuftWorld.z*.31));
 vec2 townLocalBreeze = vec2(dot(instanceMatrix[0].xz,townBreeze),dot(instanceMatrix[2].xz,townBreeze));
-transformed.xz += townLocalBreeze * townBladeBend * (.007 + .014 * max(position.y,0.0));
+transformed.xz += townLocalBreeze * townBladeBend * (.007 + .014 * max(position.y,0.0) + .024*townMeadowHeight);
 vec3 townBladeRoot = vec3(townGrassRoot.x,0.0,townGrassRoot.y);
 transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
 `);
@@ -331,6 +370,7 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
     const matrix = new THREE.Matrix4(), worldMatrix = new THREE.Matrix4(), inverse = new THREE.Matrix4();
     const p = new THREE.Vector3(), scale = new THREE.Vector3(), normal = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const q = new THREE.Quaternion(), yaw = new THREE.Quaternion(), color = new THREE.Color();
+    const meadow = selected.length ? meadowProfile(position[0], position[2]) : undefined;
     for (const tile of active) for (const cover of ['lawn', 'woodland'] as const) {
       const rows = selected.filter(row => row.tile === tile && row.cover === cover);
       if (!rows.length) { this.removeMesh(tile, cover); continue; }
@@ -351,6 +391,7 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         tile.group.add(mesh);
       }
       inverse.copy(tile.group.matrixWorld).invert();
+      let minY = Infinity, maxY = -Infinity;
       rows.forEach((row, i) => {
         const ix = Math.floor(row.x / GRASS_LIMITS.spacing), iz = Math.floor(row.z / GRASS_LIMITS.spacing);
         const spread = woody ? .64 + .49 * random(ix, iz, 191) : .82 + .32 * random(ix, iz, 191);
@@ -358,7 +399,9 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         // inside each patch; world seeds remain independent of tile/LOD order.
         const patch = lawnHeightPatch(row.x, row.z);
         const cut = random(ix, iz, 397);
-        const height = woody ? .75 + patch*.23 + cut*.22 : .68 + patch*.34 + cut*.27;
+        const swath = woody ? 0 : meadow!(row.x, row.z) * THREE.MathUtils.smoothstep(patch, .28, .79);
+        const height = woody ? .75 + patch*.23 + cut*.22 : .62 + patch*.42 + cut*.30 + swath*(.69+.72*cut);
+        minY = Math.min(minY, row.y); maxY = Math.max(maxY, row.y);
         p.set(row.x, row.y + 0.002, row.z); scale.set(spread, height, spread);
         q.setFromUnitVectors(up, normal.fromArray(row.normal)); yaw.setFromAxisAngle(up, row.seed * Math.PI * 2); q.multiply(yaw);
         worldMatrix.compose(p, q, scale); matrix.multiplyMatrices(inverse, worldMatrix);
@@ -372,8 +415,13 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
       mesh.count = rows.length;
       mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-      mesh.computeBoundingSphere();
-      if (mesh.boundingSphere) mesh.boundingSphere.radius += 0.08;
+      // Every anchor is inside this world disc. A 1 m margin exceeds the
+      // largest scaled frond or blade, including breeze. Construct local
+      // bounds without rescanning thousands of freshly uploaded matrices.
+      const sphere = mesh.boundingSphere ??= new THREE.Sphere();
+      sphere.center.set(position[0], (minY + maxY) * .5, position[2]);
+      sphere.radius = Math.hypot(radius, (maxY - minY) * .5) + 1;
+      sphere.applyMatrix4(inverse);
     }
   }
 

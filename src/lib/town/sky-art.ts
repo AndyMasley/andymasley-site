@@ -24,7 +24,7 @@ export async function loadSkyArt(signal: AbortSignal): Promise<THREE.Texture> {
   return texture;
 }
 
-/** Replace procedural cloud shading only after the panorama exists. The same
+/** Install a high cloud backdrop behind the lower moving volume. The same
  * linear radiance drives visible sky and PMREM; the horizon and sun stay shared. */
 export function installSkyArt(sky: Sky, texture: THREE.Texture): void {
   const start = 'vec3 color = mix(summerHorizon', end = '// A broad warm scatter';
@@ -57,7 +57,11 @@ vec3 townSkySample(vec2 uv) {
       // Compress cloud height into the driving view while keeping the horizon
       // and zenith fixed; below the horizon the procedural landscape still wins.
       float skyLatitude = asin(clamp(direction.y,0.0,1.0))*0.636619772;
-      vec2 skyUV = vec2((atan(direction.z,direction.x)-atan(sunDirection.z,sunDirection.x))*0.159154943+0.5,0.5+0.5*pow(skyLatitude,0.65));
+      // Equirectangular photos pinch at the pole. Return to the analytic
+      // zenith before that point, including in vertical car reflections.
+      float pole = 1.-smoothstep(.87,.995,elevation);
+      float longitude = dot(direction.xz,direction.xz) > .000001 ? atan(direction.z,direction.x) : 0.;
+      vec2 skyUV = vec2((longitude-atan(sunDirection.z,sunDirection.x))*0.159154943+0.5,0.5+0.5*pow(skyLatitude,0.65));
       vec3 skyArt = townSkyLinear(townSkySample(skyUV))*2.2;
       // Keep blue gaps blue while low, sun-facing cloud highlights pick up
       // the same amber light as the street. Apply the shared scatter to the
@@ -65,6 +69,9 @@ vec3 townSkySample(vec2 uv) {
       float skyPeak = max(max(skyArt.r,skyArt.g),skyArt.b);
       float cloudNeutral = min(min(skyArt.r,skyArt.g),skyArt.b)/max(skyPeak,0.0001);
       float cloudHighlight = smoothstep(0.45,0.8,cloudNeutral)*smoothstep(0.18,0.75,skyPeak);
+      float highCloud = cloudHighlight*pole;
+      float highGleam = highCloud*smoothstep(.53,1.86,skyPeak);
+      float skyOpacity = mix(.77,.99,1.-pole);
       float cloudWarmth = cloudHighlight*pow(sunFacing,3.0)*(1.0-smoothstep(0.25,0.85,elevation));
       // Keep a cool upper vault and warm edges on the low cloud deck.
       // Density is derived from this panorama so the transition follows the
@@ -72,9 +79,13 @@ vec3 townSkySample(vec2 uv) {
       float overhead = smoothstep(.09,.78,elevation);
       float openSky = (1.-cloudHighlight)*smoothstep(.12,.56,skyPeak);
       skyArt *= mix(vec3(1.),vec3(.64,.84,1.11),openSky*(.43+.57*overhead));
-      skyArt *= mix(vec3(1.0),vec3(1.42,1.035,0.63),cloudWarmth);
-      skyArt += vec3(.115,.055,.022)*cloudWarmth*pow(sunFacing,8.);
+      // Keep the photographed face cool while the thin rim catches amber
+      // light. Let dense cloud partially extinguish the broad solar glow.
+      skyArt *= mix(vec3(1.),vec3(.62,.74,.90),highCloud*(1.-highGleam));
+      skyArt *= mix(vec3(1.0),vec3(1.28,1.035,0.70),cloudWarmth);
+      vec3 unlitArt = skyArt;
       skyArt = townEveningSky(skyArt,direction,sunDirection);
+      skyArt = mix(color,mix(skyArt,unlitArt,.56*highCloud*(1.-highGleam)),pole);
       color = mix(color,skyArt,smoothstep(0.0,0.10,elevation));
       ${shader.slice(to)}`;
   sky.material.needsUpdate = true;

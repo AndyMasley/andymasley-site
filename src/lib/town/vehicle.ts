@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { twilight } from './weather';
+import { twilight, wetness } from './weather';
 import { contactGeometry, finishContact } from './vehicle-contact';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -17,6 +17,43 @@ const Y = new THREE.Vector3(0, 1, 0);
 const WHEEL_NAMES = ['Drive wheel | front left', 'Drive wheel | front right', 'Drive wheel | rear left', 'Drive wheel | rear right'];
 const BODY_PIVOT_Y = 0.55;
 const MAX_LEAN = 0.06;
+
+// Attach the water film to the local panel, so it doesn't swim when the
+// suspension moves. The projection unfolds the sides and both windscreens
+// away from the crown. Fade each bead out as it falls below pixel size.
+function waterFilm(shader: THREE.WebGLProgramParametersWithUniforms) {
+  shader.uniforms.touringWater = wetness;
+  shader.vertexShader = 'varying vec2 touringFilmUV;\n' + shader.vertexShader.replace('#include <begin_vertex>', `
+#include <begin_vertex>
+vec2 panelOffset = position.xz-vec2(0.,.4);
+touringFilmUV = (position.xz + clamp(panelOffset * vec2(1.5,1.1),-1.,1.) * (1.52-position.y)*.74)*29.;
+`);
+  shader.fragmentShader = 'varying vec2 touringFilmUV; uniform float touringWater;\n' + shader.fragmentShader.replace(
+    '#include <clearcoat_normal_fragment_maps>', `
+#include <clearcoat_normal_fragment_maps>
+#ifdef USE_CLEARCOAT
+vec2 filmDx=dFdx(touringFilmUV), filmDy=dFdy(touringFilmUV);
+float filmFootprint = max(length(filmDx),length(filmDy));
+float film = touringWater*(1.-smoothstep(.21,.69,filmFootprint));
+if(film>.001) {
+  vec3 seed = fract(floor(touringFilmUV).xyx*vec3(.1031,.11369,.13787));
+  seed += dot(seed,seed.yzx+19.19);
+  seed = fract((seed.xxy+seed.yzz)*seed.zyx);
+  vec2 radial = fract(touringFilmUV)-.5-(seed.xy-.5)*.49;
+  float radius = .039+.153*seed.z*seed.z;
+  float edge = .025+.44*filmFootprint;
+  float coverage = film*(1.-smoothstep(radius-edge,radius+edge,length(radial)))
+    *smoothstep(.09,.58,seed.z);
+  vec2 slope = vec2(dot(filmDx,radial),dot(filmDy,radial)) / max(.002,radius*filmFootprint);
+  vec3 drop = vec3(slope,0.);
+  clearcoatNormal = normalize(clearcoatNormal+(drop-normal*dot(normal,drop))*.44*coverage);
+  normal = mix(normal,clearcoatNormal,.43*coverage);
+  normal = normalize(normal);
+  diffuseColor.rgb *= 1.-.19*coverage;
+}
+#endif
+`);
+}
 
 /** Smooth section interpolation; the result remains inside its two bracketing design stations. */
 function profile(z: number, stations: readonly (readonly number[])[], field: number): number {
@@ -78,8 +115,8 @@ export function createTouringCar(): TouringCar {
   };
   // Metallic base under a glossy clear coat: the coat carries crisp sky and
   // horizon reflections along the flanks; the flake layer keeps a soft sheen.
-  const paint = new THREE.MeshPhysicalMaterial({ name: 'Touring | deep mineral teal metallic', color: 0x196768, roughness: 0.265, metalness: 0.56,
-    clearcoat: 1.0, clearcoatRoughness: 0.043, envMapIntensity: 1.36 }); materials.add(paint);
+  const paint = new THREE.MeshPhysicalMaterial({ name: 'Touring | deep mineral teal metallic', color: 0x106261, roughness: 0.295, metalness: 0.52,
+    clearcoat: 1.0, clearcoatRoughness: 0.061, envMapIntensity: 1.17 }); materials.add(paint);
   // Pearlescent pigment changes from mineral blue to sea green across
   // the curvature. Modulate only the base coat so the real sky remains
   // visible in the varnish. Local height keeps road dust on the sills.
@@ -92,8 +129,9 @@ float touringFace = clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.,
 float touringSkirt = smoothstep(.26,.68,touringPanelHeight);
 diffuseColor.rgb *= mix(vec3(.59,1.28,1.01), vec3(.85,.81,1.12), touringFace*touringFace);
 diffuseColor.rgb = mix(diffuseColor.rgb*.60+vec3(.009,.007,.005), diffuseColor.rgb, touringSkirt);`);
+    waterFilm(shader);
   };
-  paint.customProgramCacheKey = () => 'touring-mineral-pigment-v1';
+  paint.customProgramCacheKey = () => 'touring-mineral-pigment-v2';
   const shadowPaint = material('Touring | lower satin teal', 0x183c40, 0.41, 0.35);
   const rubber = material('Touring | fine matte tyre rubber', 0x141617, 0.84);
   const trim = material('Touring | graphite seals and grille', 0x131d21, 0.52, 0.12);
@@ -103,16 +141,17 @@ diffuseColor.rgb = mix(diffuseColor.rgb*.60+vec3(.009,.007,.005), diffuseColor.r
   const glass = new THREE.MeshPhysicalMaterial({ name: 'Touring | smoked automotive glass', color: 0x102529, metalness: 0, roughness: 0.06,
     clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.61, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.64 }); materials.add(glass);
   glass.onBeforeCompile = (shader) => {
+    waterFilm(shader);
     if (!shader.fragmentShader.includes('#include <opaque_fragment>')) throw new Error('Touring glass shader anchor changed.');
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
 float touringGlassAngle = 1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0);
 diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
 #include <opaque_fragment>`);
   };
-  glass.customProgramCacheKey = () => 'touring-dielectric-glass-v1';
+  glass.customProgramCacheKey = () => 'touring-dielectric-glass-v2';
   const interior = material('Touring | warm charcoal interior', 0x292c2b, 0.9);
-  const red = material('Touring | ruby rear lamp', 0xa00b14, 0.15, 0.21);
-  red.emissive.setHex(0xff0d07); red.emissiveIntensity = .25;
+  const red = material('Touring | ruby rear lamp', 0xb50a17, 0.19, 0.14);
+  red.emissive.setHex(0xff0a04); red.emissiveIntensity = .47;
   // The optical backing is separate from the lit perimeter. Reversing
   // segments stay silver and the smoked border remains dark under braking.
   const lens = material('Touring | garnet lens backing', 0x500412, .16, .47);
@@ -144,7 +183,7 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
       for (let i = 0; i < points.length; i++) outline.add(new THREE.LineCurve3(new THREE.Vector3(...points[i]), new THREE.Vector3(...points[(i + 1) % points.length])));
       curve = outline;
     } else curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
-    add(batch, new THREE.TubeGeometry(curve, Math.max(4, points.length * (points.length > 18 ? 1 : 4)), radius, 5, closed), m);
+    add(batch, new THREE.TubeGeometry(curve, Math.max(4, points.length * (points.length > 18 ? 1 : radius < .006 ? 2 : 4)), radius, 5, closed), m);
   }
   function finish(batch: Batch, parent: THREE.Group): void {
     for (const [m, sources] of batch) {
@@ -196,8 +235,34 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
     const z = -0.18 + j / ru * 1.17, u = i / rv * 2 - 1;
     roofV.push(u * profile(z, roofStations, 1), profile(z, roofStations, 2) + 0.019 * (1 - u * u), z);
   }
-  for (let j = 0; j < ru; j++) for (let i = 0; i < rv; i++) { const a = j * (rv + 1) + i; roofI.push(a, a + rv + 1, a + 1, a + 1, a + rv + 1, a + rv + 2); }
+  // Separate the actual opening from the metal roof. The pane shares
+  // its edge vertices with the crown and seats into a black rubber seal.
+  const skylight:number[] = [];
+  for (let j = 0; j < ru; j++) for (let i = 0; i < rv; i++) {
+    const a = j * (rv + 1) + i;
+    const zone = i>=1 && i<rv-1 && j>=2 && j<18 ? skylight : roofI;
+    zone.push(a, a + rv + 1, a + 1, a + 1, a + rv + 1, a + rv + 2);
+  }
   add(body, meshData(roofV, roofI), paint);
+  add(body, meshData(roofV, skylight), glass);
+  const roofPoint = (i:number,j:number,lift=0):Point => {
+    const a = 3*(j*(rv+1)+i);
+    return [roofV[a],roofV[a+1]+lift,roofV[a+2]];
+  };
+  for(const i of [1,rv-1]) {
+    tube(body,[2,6,10,14,18].map(j=>roofPoint(i,j)),.011,trim);
+    // The aluminium cap follows the roof camber, then rolls back into
+    // the channel just short of the spoiler.
+    const rail = [1,4,10,16,20,23].map((j,k):Point=>{
+      const [x,y,z]=roofPoint(i,j);
+      return [x+Math.sign(x)*.043, y+([.006,.023,.027,.026,.021,.005][k]),z];
+    });
+    tube(body,rail,.016,darkAlloy);
+    tube(body,rail.map(([x,y,z])=>[x,y+.013,z]),.005,chrome);
+  }
+  for(const j of [2,18]) tube(body,[1,3,6,9,11].map(i=>roofPoint(i,j)),.014,trim);
+  // A dark sunshade beneath the glass occludes the light upholstery.
+  add(body,new THREE.BoxGeometry(1.07,.014,.79),interior,[0,1.453,.308]);
   const front: Point[] = [[-0.765, 1.055, -0.785], [0.765, 1.055, -0.785], [0.596, 1.464, -0.19], [-0.596, 1.464, -0.19]];
   const back: Point[] = [[0.779, 1.066, 1.56], [-0.779, 1.066, 1.56], [-0.607, 1.464, 1.005], [0.607, 1.464, 1.005]];
   add(body, panel([...front].reverse(), 0.017), glass); add(body, panel([...back].reverse(), 0.009), glass);
@@ -291,6 +356,11 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
   add(body, roundedPlate(1.235, .041, .02, .133), paint, [0, 1.47, 1.033], [.054, 0, 0]);
   add(body, roundedPlate(.438, .027, .013), trim, [0, 1.456, 1.104]);
   add(body, new THREE.SphereGeometry(1, 12, 8), paint, [0, 1.508, .779], [.18, 0, 0], [.036, .032, .117]);
+  // Swept antenna, with the foot enclosed by the painted fairing.
+  for (const side of [-1,1]) {
+    const fin:Point[]=[[side*.022,1.512,.694],[side*.021,1.514,.86],[side*.006,1.554,.841],[side*.008,1.549,.81]];
+    add(body,panel(side<0?fin:fin.reverse()),darkAlloy);
+  }
 
   // Front air opening and recessed running-light units, with continuous bumper rather than stacked boxes.
   add(body, roundedPlate(1.166, .082, .027, .037), trim, [0, .356, -2.227]);
@@ -334,7 +404,7 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
     ribbon(.066,.012,lens);
     tube(body, [v(.322,.789,2.263), v(.51,.814,2.264), v(.669,.822,2.262),
       v(.744,.807,2.246), v(.811,.795,2.195), v(.862,.808,2.114),
-      v(.895,.828,2.018), v(.913,.851,1.917)], .012, red);
+      v(.895,.828,2.018), v(.913,.851,1.917)], .014, red);
     tube(body, [v(.398,.746,2.264),v(.537,.733,2.265),v(.666,.728,2.264),
       v(.733,.734,2.249),v(.773,.763,2.231),v(.779,.797,2.227)], .010, red);
     for (let i=0;i<7;i++) {
@@ -349,12 +419,43 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
   // Painted spoiler, shadow line and bright edge above the number plate.
   // The recess joins the lamps, leaving the centre clear for the badge.
   add(body, roundedPlate(.685,.074,.028,.012), trim, [0,.769,2.237]);
+  // A satin hatch blade catches the sky. The continuous upper light
+  // guide runs under the lip, leaving the central escutcheon clear.
+  const blade = (s:number, h:number, d:number):Point => [s*.69, .90-.024*s*s+h, 2.197-.046*s*s+d];
+  const bv:number[]=[], bi:number[]=[];
+  for (let i=0;i<=20;i++) {
+    const s=i/10-1;
+    for(const [h,d] of [[.045,-.175],[.035,-.083],[.019,.001],[.009,.011],[-.01,.009],[-.046,-.015]]) {
+      bv.push(...blade(s,h,d));
+    }
+    if(i>0)for(let j=0;j<5;j++) {
+      const a=(i-1)*6+j;
+      bi.push(a,a+1,a+6,a+1,a+7,a+6);
+    }
+  }
+  add(body,meshData(bv,bi),paint);
+  tube(body,[[-.41,.807,2.253],[-.26,.807,2.25],[0,.811,2.247],[.26,.807,2.25],[.41,.807,2.253]],.017,lens);
+  tube(body,[[-.409,.807,2.265],[-.311,.811,2.265],[0,.816,2.263],[.311,.811,2.265],[.409,.807,2.265]],.007,red);
   tube(body, [[-.56,.852,2.177],[-.375,.844,2.207],[0,.841,2.217],[.375,.844,2.207],[.56,.852,2.177]],.021, paint);
   tube(body, [[-.32,.739,2.248],[-.167,.733,2.249],[0,.731,2.249],[.167,.733,2.249],[.32,.739,2.248]],.005, chrome);
   // Tailgate reveal, lower valance and flush reflectors.
   add(body, roundedPlate(1.362, .125, .043, .119), trim, [0, .409, 2.173]);
   tube(body, [[-.716,.467,2.202],[-.607,.472,2.234],[0,.475,2.234],[.607,.472,2.234],[.716,.467,2.202]],.012,shadowPaint);
   for (const side of [-1, 1]) {
+    // Rear quarter pressings roll in towards the plate well. Round
+    // the return at the outer corner instead of a single flat cap.
+    const ridge:number[]=[], faces:number[]=[];
+    for(const [i,[x,d]] of [[.187,-.005],[.224,.008],[.277,.017],[.348,.015],[.396,.004],[.406,0],[.425,.01],[.552,.019],[.682,.013],[.739,-.002],[.80,-.063]].entries()){
+      for (const [y,dz] of [[.464,-.02],[.508,-.002],[.53,.003],[.619,.007],[.686,.003],[.737,-.014]]) {
+        ridge.push(side*x,y+.013*x,2.23+d+dz);
+      }
+      if(i)for(let j=0;j<5;j++){
+        const a=(i-1)*6+j;
+        if(side>0)faces.push(a,a+6,a+1,a+1,a+6,a+7);
+        else faces.push(a,a+1,a+6,a+1,a+7,a+6);
+      }
+    }
+    add(body,meshData(ridge,faces),paint);
     tube(body, [[side * .694, 1.025, 1.555], [side * .706, .99, 1.823], [side * .68, .931, 2.028],
       [side * .604, .88, 2.135], [side * .445, .87, 2.168], [side * .412, .82, 2.221]], .004, trim);
     tube(body, [[side * .408, .721, 2.233], [side * .404, .543, 2.233], [side * .357, .502, 2.233], [0, .502, 2.233]], .0038, trim);
@@ -362,7 +463,7 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
     add(body, roundedPlate(.144, .024, .01), enamel, [side * .55, .431, 2.24]);
     add(body, roundedPlate(.141,.049,.023,.02), darkAlloy, [side*.51,.366,2.241]);
     add(body, roundedPlate(.121,.034,.016,.013), trim, [side*.51,.366,2.252]);
-    for (const x of [.254,.572]) add(body,new THREE.CylinderGeometry(.012,.012,.005,10),shadowPaint,[side*x,.55,2.232],[Math.PI/2,0,0]);
+    for (const x of [.254,.572]) add(body,new THREE.CylinderGeometry(.012,.012,.005,10),shadowPaint,[side*x,.55,x<.3?2.252:2.255],[Math.PI/2,0,0]);
   }
 
   add(body, roundedPlate(0.348, 0.148, 0.012), trim, [0, 0.612, 2.237]);
@@ -423,16 +524,17 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
   // The outer radius and the flat contact patch remain unchanged.
   for (const x of [-.042,0,.042]) tireProfile.push([.337,x-.006],[.330,x-.003],[.330,x+.003],[.337,x+.006]);
   tireProfile.push([.337,.065],[.329,.088],[.307,.111],[.270,.111],[.228,.095],[.228,-.095]);
-  add(wheelBatch, new THREE.LatheGeometry(tireProfile.map(([r, a]) => new THREE.Vector2(r, a)), 48), rubber, [0, 0, 0], [0, 0, Math.PI / 2]);
+  add(wheelBatch, new THREE.LatheGeometry(tireProfile.map(([r, a]) => new THREE.Vector2(r, a)), 40), rubber, [0, 0, 0], [0, 0, Math.PI / 2]);
   const rimProfile = [[0.221, -0.10], [0.239, -0.104], [0.246, -0.098], [0.246, -0.088], [0.226, -0.071], [0.226, 0.071], [0.246, 0.088], [0.246, 0.098], [0.239, 0.104], [0.221, 0.10]];
   add(wheelBatch, new THREE.LatheGeometry(rimProfile.map(([r, a]) => new THREE.Vector2(r, a)), 40), alloy, [0, 0, 0], [0, 0, Math.PI / 2]);
   add(wheelBatch, new THREE.CylinderGeometry(0.218, 0.218, 0.14, 40), darkAlloy, [0, 0, 0], [0, 0, Math.PI / 2]);
   for (const side of [-1, 1]) {
-    for (const r of [0.292, 0.312]) add(wheelBatch, new THREE.TorusGeometry(r, 0.0021, 4, 48), rubber, [side * 0.110, 0, 0], [0, Math.PI / 2, 0]);
+    for (const r of [0.292, 0.312]) add(wheelBatch, new THREE.TorusGeometry(r, 0.0021, 4, 40), rubber, [side * 0.110, 0, 0], [0, Math.PI / 2, 0]);
     add(wheelBatch, new THREE.CylinderGeometry(0.184, 0.184, 0.006, 40), caliperMaterial, [side * 0.076, 0, 0], [0, 0, Math.PI / 2]);
     for (let i = 0; i < 10; i++) {
       const a = i / 10 * Math.PI * 2, s = new THREE.Shape();
-      s.moveTo(0.056, -0.013); s.lineTo(0.132, -0.010); s.lineTo(0.224, 0.004); s.lineTo(0.230, 0.025); s.lineTo(0.123, 0.015); s.lineTo(0.056, 0.009); s.closePath();
+      const sweep=i%2 ? -.018 : .018;
+      s.moveTo(0.056, -0.015); s.lineTo(0.132, -0.014+sweep*.30); s.lineTo(0.224, sweep-.013); s.lineTo(0.230, sweep+.016); s.lineTo(0.123, .021+sweep*.3); s.lineTo(0.056, 0.011); s.closePath();
       const g = new THREE.ExtrudeGeometry(s, { depth: 0.015, bevelEnabled: true, bevelSize: 0.002, bevelThickness: 0.002, bevelSegments: 1, steps: 1 });
       g.rotateZ(a); g.rotateY(side * Math.PI / 2); add(wheelBatch, g, alloy, [side * 0.084, 0, 0]);
     }
@@ -468,7 +570,7 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
       const distance = Number.isFinite(distanceM) ? distanceM : 0;
       steering.setFromAxisAngle(Y, angle); rolling.setFromAxisAngle(X, -(distance / 0.337) % (Math.PI * 2));
       for (let i = 0; i < wheels.length; i++) { wheels[i].quaternion.copy(i < 2 ? steering : identity); spins[i].quaternion.copy(rolling); }
-      red.emissiveIntensity = braking ? 2.4 + twilight.value*1.45 : .25 + twilight.value*.72;
+      red.emissiveIntensity = braking ? 3.2 + twilight.value*1.75 : .47 + twilight.value*.72;
       led.emissiveIntensity = .65 + twilight.value*4.65;
     },
     resources() {

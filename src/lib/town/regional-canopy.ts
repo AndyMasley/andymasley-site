@@ -73,7 +73,7 @@ attribute vec3 townCanopySize;
 attribute float townCanopySeed;
 attribute float townCanopyEdge;
 varying float vTownCanopyOpacity;
-varying float vTownCanopyShade;
+varying vec3 vTownCanopyShade;
 float townCanopyRelief() {
   float distanceM = length(cameraPosition - townCanopyAnchor);
   return 1.0 - 0.8 * max(smoothstep(2500.0,8000.0,distanceM),smoothstep(2500.0,6000.0,townCanopyEdge));
@@ -102,14 +102,21 @@ vPosition = transformed;
 #endif
 float canopyDistance = length(cameraPosition - townCanopyAnchor);
 vTownCanopyOpacity = (1.0-smoothstep(6000.0,14000.0,canopyDistance)) * (1.0-smoothstep(4000.0,6000.0,townCanopyEdge));
-vTownCanopyShade = (0.94+0.10*townCanopySeed) * (0.86+0.16*(position.y+1.0)*0.5);
+// At ridge distance one polygon can cover several trees. Keep variation
+// on the vertices: cool low pockets and warmer exposed crests. A rotated
+// side bias breaks the repeating bands of equal height in the forest.
+float townCanopyCrest = smoothstep(-.95,1.,position.y + dot(position.xz,vec2(.27,-.19)));
+float townCanopyHue = fract(townCanopySeed*11.73);
+vTownCanopyShade = mix(vec3(.46,.59,.75),vec3(1.12,1.12,1.02),townCanopyCrest)
+  * mix(vec3(.84,.94,1.11),vec3(1.16,1.06,.89),townCanopyHue)
+  * (.86+.24*townCanopySeed);
 vec2 canopyDelta = transformed.xz - cameraPosition.xz;
 float canopySine = sin(length(canopyDelta) / 12742017.6);
 transformed.y -= 2.0 * (6371008.8 + transformed.y + 100.0) * canopySine * canopySine;`);
-    shader.fragmentShader = 'varying float vTownCanopyOpacity; varying float vTownCanopyShade;\n' + shader.fragmentShader;
+    shader.fragmentShader = 'varying float vTownCanopyOpacity; varying vec3 vTownCanopyShade;\n' + shader.fragmentShader;
     shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= vTownCanopyShade;\ndiffuseColor.a *= vTownCanopyOpacity;');
   };
-  material.customProgramCacheKey = () => 'webster-regional-canopy-v1';
+  material.customProgramCacheKey = () => 'webster-regional-canopy-v2';
   return material;
 }
 

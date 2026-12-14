@@ -1,9 +1,9 @@
 import { chaseFraming } from './drive-framing';
 import { DriveLens } from './drive-lens';
 import { StreetRain } from './rain';
-import { StreetLight, nextWeather, weatherFrom, wetness, rainfall } from './weather';
+import { StreetLight, nextWeather, weatherFrom, rainfall, solarBearing, LATE_SUN } from './weather';
 import { DriveOrbit } from './drive-orbit';
-import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
+import { DriveBudget, StreetShadowCache, staticSunPass, compactRenderer, drivingFov } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
@@ -53,9 +53,6 @@ const cinematicAllowed = (quality: Quality, mobile: boolean): boolean => !mobile
 const ASSET_ROOT = `/town-assets/${release.directory}/`;
 const WORLD_URL = `${ASSET_ROOT}manifest.json`;
 const NETWORK_URL = `${ASSET_ROOT}network.json`;
-// Late summer, looking west down Main. Keep the disc, sky, PMREM,
-// shadow projection and the camera's glare on the same physical bearing.
-const SUN_OFFSET = new THREE.Vector3(-291, 79, 124);
 const BASE_FOV = 55;
 const SHADOW_MAP = LIGHT_FRAME.size;
 const SHADOW_SPAN = LIGHT_FRAME.width;
@@ -162,11 +159,15 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   const held = new Set<string>();
   const snapshots: number[] = [];
   const startedAt = performance.now();
-  const mobile = matchMedia('(pointer: coarse)').matches || window.innerWidth < 720;
+  // A split desktop window still has a desktop GPU. Touch controls and
+  // layout are handled by CSS independently of the rendering budget.
+  const mobile = compactRenderer(matchMedia('(pointer: coarse)').matches,
+    matchMedia('(pointer: fine)').matches, navigator.maxTouchPoints, innerWidth);
   let storage: Storage | undefined;
   try { storage = localStorage; } catch { /* Private/blocked storage is optional. */ }
   let weather = weatherFrom(null);
   try { weather = weatherFrom(storage?.getItem('webster-sky')); } catch { /* Storage is optional. */ }
+  const SUN_OFFSET = solarBearing(weather).clone();
   const labelLight = ():void => {
     root.dataset.sky = weather;
     weatherButton.textContent = weather;
@@ -301,7 +302,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
 
   try {
     const opening = canvas.getBoundingClientRect();
-    if (!mobile && opening.height <= innerHeight && (opening.top < 0 || opening.bottom > innerHeight)) {
+    if (!mobile && opening.height <= innerHeight + 1 && (opening.top < 0 || opening.bottom > innerHeight)) {
       canvas.scrollIntoView({block:'center',behavior:'instant'});
     }
     prepareStatus('Loading the roads and the first streets…');
@@ -344,7 +345,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     scene.matrixAutoUpdate = false;
     const haze = createSummerHaze();
     scene.fog = haze;
-    restoreFog = installAerialPerspective(SUN_OFFSET);
+    restoreFog = installAerialPerspective(LATE_SUN);
     const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.08, explorationClipPlanes(0).far);
     const ambient = new THREE.HemisphereLight(SUMMER_LIGHT.skyFill, SUMMER_LIGHT.groundFill, SUMMER_LIGHT.fillIntensity);
     scene.add(ambient);
@@ -511,6 +512,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       resizeLens();
       camera.aspect = Math.max(1, box.width) / Math.max(1, box.height);
       chase=chaseFraming(camera.aspect);
+      if(firstFrame)camera.fov=drivingFov(BASE_FOV,camera.aspect);
       camera.updateProjectionMatrix();
     };
     const createCinematic = (module: CinematicModule | undefined): void => {
@@ -694,6 +696,16 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     const changeWeather = ():void => {
       if (!controlsReady || contextLost || teleporting || summoning) return;
       weather = nextWeather(weather);
+      const nextSun = solarBearing(weather);
+      if(!SUN_OFFSET.equals(nextSun)){
+        // The sky, car, shadow camera and lens all use the same vector.
+        // Snap only on an explicit light switch, never while steering.
+        SUN_OFFSET.copy(nextSun);
+        sky!.material.uniforms.sunPosition.value.copy(nextSun).normalize();
+        shadowAnchor=createShadowAnchor(nextSun,SHADOW_SPAN,sun.shadow.mapSize.x,SHADOW_HEIGHT);
+        shadowCache.invalidate();
+        lighting!.set(weather,0,true);
+      }
       try { storage?.setItem('webster-sky',weather); } catch { /* Optional preference. */ }
       labelLight();
       renderRequested = true;
@@ -1148,7 +1160,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       camera.lookAt(points.target);
       // The view widens a little with speed (55 to about 60 degrees at 25 m/s)
       // for a sense of pace; the steady camera and QA views keep a fixed lens.
-      const wantedFov = BASE_FOV + (steady() || debugCamera ? 0 : onFoot!.active ? Math.min(5, Math.max(0, onFoot!.speed - 3)) : Math.min(1, Math.max(0, engine.speed - 4) / 21) * 5);
+      const wantedFov = (debugCamera ? BASE_FOV : drivingFov(BASE_FOV,camera.aspect)) + (steady() || debugCamera ? 0 : onFoot!.active ? Math.min(5, Math.max(0, onFoot!.speed - 3)) : Math.min(1, Math.max(0, engine.speed - 4) / 21) * 5);
       const fov = camera.fov + (wantedFov - camera.fov) * (firstFrame ? 1 : 1 - Math.exp(-elapsed * 2.5));
       const clips = explorationClipPlanes(debugCamera ? Math.max(0, debugCamera.eye[1] - points.car.y) : onFoot!.active ? onFoot!.heightAboveGround : 0);
       if (Math.abs(fov - camera.fov) > .005 || Math.abs(clips.near - camera.near) > .001 || camera.far !== clips.far) {
@@ -1166,7 +1178,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         renderer!.shadowMap.needsUpdate=renderer!.shadowMap.enabled;
       }
       world!.setExplorationView(onFoot!.active ? onFoot!.heightAboveGround : 0, onFoot!.active ? onFoot!.speed : 0);
-      if(preparing)mirror?.update(world!,car!.position,now,(car!.visible || wetness.value>0) && renderer!.shadowMap.enabled,quality==='auto');
+      if(preparing)mirror?.update(world!,points.car,now,renderer!.shadowMap.enabled,quality==='auto');
       if (preparing) { world!.updatePresentation(presentationTime, renderedPosition); return; }
       const shore = Math.max(0, ...[LANDMARKS.LAKE, LANDMARKS.BEACH, LANDMARKS.RANCH].map(place => 1 - Math.hypot(position[0] - place.xy[0], position[1] - place.xy[1]) / 220));
       audio.update(engine.speed, engine.paused || streamPaused || teleporting || onFoot!.active, engine.acceleration, Number(engine.edge.surface_type ?? 6), shore, rainfall.value);
@@ -1205,7 +1217,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
-      mirror?.update(world!, car!.position, now, (car!.visible || wetness.value>0) && renderer!.shadowMap.enabled, quality === 'auto');
+      mirror?.update(world!, points.car, now, renderer!.shadowMap.enabled && (!onFoot!.active || onFoot!.heightAboveGround < 32), quality === 'auto');
       sky!.material.uniforms.townWindTime.value = presentationTime;
       rain!.update(car!,presentationTime,onFoot!.active ? 0 : engine.speed,canvas.height,
         mobile || quality==='low' || pixelRatio<.84,steady(),onFoot!.active ? onFoot!.heightAboveGround : 0);

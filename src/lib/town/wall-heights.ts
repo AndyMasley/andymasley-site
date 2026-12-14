@@ -3,7 +3,8 @@ import * as THREE from 'three';
 /** Distances to a wall's own lower and upper edges. A tile can contain many
  * buildings on sloping land in a single mesh. Deriving a single grade from
  * the mesh box puts painted bands straight across their upper storeys.
- * Each vertical triangle contributes its own local height range. This is a
+ * Duplicate vertices from surveyed roof and footing outlines share their
+ * vertical range. Unpaired points fall back to local triangles. This is a
  * shading estimate, not a claim about surveyed grade or water damage. */
 const attribute = 'townWallEdges';
 const treatments = new Map<string, string>([
@@ -50,6 +51,7 @@ vTownWallPoint = (modelMatrix * vec4(transformed,1.)).xyz;
     shader.fragmentShader = runoff + shader.fragmentShader.replace('#include <aomap_fragment>', `
 #include <aomap_fragment>
 float wallHeight = vTownWallEdges.x + vTownWallEdges.y;
+float wallPixel = max(.001, fwidth(vTownWallEdges.y));
 float wallWeight = smoothstep(${kind === 'base' ? '.075,.38' : '1.6,2.7'}, wallHeight)
   * (1.-smoothstep(115.,245.,vViewPosition.z));
 if(wallWeight > 0.) {
@@ -76,9 +78,73 @@ if(wallWeight > 0.) {
   reflectedLight.indirectDiffuse *= wallTone*wallOcclusion;
   reflectedLight.indirectSpecular *= wallOcclusion;
   reflectedLight.directDiffuse *= wallTone;
+  ${kind === 'wall' ? `
+  // Under a boxed cornice the brightest part of the sky is screened out.
+  // Let the warm ground bounce survive, even on the shaded side of a house.
+  float wallHead = vTownWallEdges.y;
+  float wallShelter = wallWeight * (1.-smoothstep(.015,.57,wallHead));
+  reflectedLight.indirectDiffuse *= mix(vec3(1.),vec3(.71,.62,.55),wallShelter);
+  reflectedLight.indirectSpecular *= 1.-.47*wallShelter;
+  #if NUM_DIR_LIGHTS == 1
+    // Project a shallow overhang along the same afternoon sun as the scene.
+    // The real shadow map already attenuates direct light wherever present.
+    vec3 wallSun = inverseTransformDirection(directLight.direction,viewMatrix);
+    float wallIncidence = dot(wallNormal,wallSun);
+    float wallCast = min(.95, .065+.29*max(wallSun.y,0.)/max(.075,wallIncidence));
+    float wallSoft = .019+.062*wallCast+.55*wallPixel;
+    float wallUmbra = (1.-smoothstep(wallCast-wallSoft,wallCast+wallSoft,wallHead))
+      * smoothstep(.025,.15,wallIncidence) * smoothstep(0.,.09,wallSun.y)
+      * (1.-smoothstep(.18,.5,wallPixel)) * wallWeight;
+    reflectedLight.directDiffuse *= 1.-.79*wallUmbra;
+    reflectedLight.directSpecular *= 1.-.90*wallUmbra;
+  #endif
+  ` : ''}
 }
 `);
   };
+}
+
+/**
+ * A measured gable is a strip of triangles, often with split vertices. The
+ * high end of one triangle may be halfway down the adjacent one's slope.
+ * Using that triangle's bounding box for shade paints a conspicuous diagonal
+ * seam. Gather the actual vertical spans in a temporary table of indices.
+ * Test unrounded positions so opposite faces and nearby houses stay apart.
+ * The retained attribute remains two unsigned shorts per vertex.
+ */
+function joinWallColumns(p: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, edges: Uint16Array): void {
+  let size = 16;
+  while (size < p.count * 1.5) size *= 2;
+  const columns = new Uint32Array(2 * size), split = new Uint8Array(size);
+  const slot = (i: number) => {
+    const x = p.getX(i), z = p.getZ(i);
+    let h = (Math.imul(Math.round(x*1000), 73856093) ^ Math.imul(Math.round(z*1000), 19349663)) & (size-1);
+    while (columns[2*h]) {
+      const other = columns[2*h]-1;
+      if (p.getX(other) === x && p.getZ(other) === z) break;
+      h = (h+1) & (size-1);
+    }
+    return 2*h;
+  };
+  for (let i=0; i<p.count; ++i) {
+    if (edges[2*i]+edges[2*i+1] < 1400) continue;
+    const s = slot(i), y = p.getY(i);
+    if (columns[s]) {
+      const a = p.getY(columns[s]-1), b = p.getY(columns[s+1]-1);
+      if (a !== b && y !== a && y !== b) split[s/2] = 1;
+    }
+    if (!columns[s] || p.getY(columns[s]-1) > y) columns[s] = i+1;
+    if (!columns[s+1] || p.getY(columns[s+1]-1) < y) columns[s+1] = i+1;
+  }
+  for (let i=0; i<p.count; ++i) {
+    if (edges[2*i]+edges[2*i+1] < 1400) continue;
+    const s = slot(i), y = p.getY(i);
+    if (split[s/2]) continue;
+    const lo = p.getY(columns[s]-1), hi = p.getY(columns[s+1]-1);
+    if (hi-lo < 1.4 || hi-lo > 65.535) continue;
+    edges[2*i] = Math.round((y-lo)*1000);
+    edges[2*i+1] = Math.round((hi-y)*1000);
+  }
 }
 
 /** Once per adopted wall mesh. Two millimetre distances take four bytes per
@@ -107,6 +173,9 @@ export function prepareWallHeights(mesh: THREE.Mesh): void {
       edges[2*b+1]=Math.max(edges[2*b+1],Math.round((hi-by)*1000));
       edges[2*c]=Math.max(edges[2*c],Math.round((cy-lo)*1000));
       edges[2*c+1]=Math.max(edges[2*c+1],Math.round((hi-cy)*1000));
+    }
+    if (Array.isArray(material) ? material.some(m=>treatment(m)==='wall') : treatment(material)==='wall') {
+      joinWallColumns(p,edges);
     }
     g.setAttribute(attribute,new THREE.BufferAttribute(edges,2));
   }

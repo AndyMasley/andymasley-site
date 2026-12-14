@@ -249,7 +249,8 @@ float townRoadGrit = 0.0;
 if (townRoadHalf > 1.0 && townArtFootprint < .61) {
   vec2 townStoneP = mat2(.8,-.6,.6,.8)*vTownArtWorld.xz;
   townRoadMottle = (townArtNoise(townStoneP*1.93)-.5)*(1.-smoothstep(.14,.61,townArtFootprint));
-  townRoadGrit = (townArtNoise(vTownArtWorld.xz*8.17)-.5)*(1.-smoothstep(.04,.15,townArtFootprint));
+  if (townArtFootprint < .15)
+    townRoadGrit = (townArtNoise(vTownArtWorld.xz*8.17)-.5)*(1.-smoothstep(.04,.15,townArtFootprint));
   float townBinderAge = (townStoneAge-.5)*(1.-smoothstep(.14,.61,townArtFootprint));
   diffuseColor.rgb *= 1. + .16*townBinderAge + .129*townRoadMottle + .24*townRoadGrit + .26*townAggregateValue;
   townRoadWearRough += townRoadGrit*.082 + townRoadMottle*.062;
@@ -261,19 +262,30 @@ if (townRoadWeight > 0.001 && townRoadHalf > 1.0) {
   float townLaneCentre = vTownRoadLane.z > 0.0 ? min(townRoadHalf * 0.5, 2.4) : 0.0;
   float townLaneBreak = townArtNoise(vec2(townRoadAlong * .087, vTownRoadLane.x * .45));
   float townWander = (townLaneBreak - .5) * .40;
-  float townFromLane = abs(townRoadLat - townLaneCentre - townWander);
+  float townFromLane = abs((vTownRoadLane.z > 0. ? townRoadLat : vTownRoadLane.x) - townLaneCentre - townWander);
   float townRub = (townFromLane - .795) / (.31 + townRoadPixel.x*.45);
   float townWheel = exp(-townRub*townRub);
   // The long axis of a pixel can cover several metres. A streak along
   // the road survives beyond the point where round pebbles disappear.
   float townTreadFilter = (1.-smoothstep(.075,.25,townRoadPixel.x))*(1.-smoothstep(.6,2.,townRoadPixel.y));
-  float townTread = mix(.5,townArtNoise(vec2(townRoadAlong*.51, vTownRoadLane.x*4.4)),townTreadFilter);
+  float townTread = .5;
+  if (townTreadFilter > 0.)
+    townTread = mix(.5,townArtNoise(vec2(townRoadAlong*.51, vTownRoadLane.x*4.4)),townTreadFilter);
   float townDrip = exp(-townFromLane*townFromLane*9.) * smoothstep(.36,.82,townTread+.26*townRoadMottle);
   float townMargin = smoothstep(townLaneCentre + 1.3, townLaneCentre + 2.2, townRoadLat);
   float townTravelled = 1.0 - smoothstep(1.2,1.8,townFromLane);
-  float townPolish = townWheel * mix(.40,1.,townTread) * (.74+.5*townLaneBreak);
-  float townTrack = 1.0 - townPolish*.31 - townTravelled*.062 - townDrip*.24;
-  vec3 townWear = vec3(townTrack * (1.0 + .11*townMargin));
+  // The tyre path has a wide polished bed around its rubber-dark centre.
+  // Parallel striations survive well past the tiny grain on either side.
+  float townBed = 1.-smoothstep(.09,.57+.45*townRoadPixel.x,abs(townFromLane-.795));
+  float townPolish = townBed * mix(.40,1.,townTread) * (.72+.48*townLaneBreak);
+  float townTrack = 1.0 - townPolish*.22 - townWheel*.13 - townTravelled*.065 - townDrip*.27;
+  float townRoller = (townTread-.5) * (.12+.18*townTravelled);
+  vec3 townWear = vec3((townTrack + townRoller) * (1.0 + .11*townMargin));
+  // Passes from separate paving runs meet at the centre joint. A slow,
+  // smooth envelope keeps a tint on just one side of an open stretch.
+  float townPass = smoothstep(.25,.78,townLaneBreak+.23*(townStoneAge-.5));
+  float townHalfPass = smoothstep(-.07-townRoadPixel.x,.07+townRoadPixel.x,vTownRoadLane.x);
+  townWear *= mix(vec3(1.),vec3(.84,.87,.91),townPass*townHalfPass*step(0.,vTownRoadLane.z));
   // The margins break into a thin line of trapped sand, a carbon-dark
   // drainage channel and a ragged boundary with undisturbed asphalt.
   float townCurbDist = townRoadHalf - townRoadLat;
@@ -282,11 +294,17 @@ if (townRoadWeight > 0.001 && townRoadHalf > 1.0) {
   float townSweep = smoothstep(.17,.81,townTread + townAggregateValue*.52 + townRoadGrit*.78);
   float townDust = townGutter*townSweep*(1.0-smoothstep(.12,.44,townRoadPixel.x));
   float townRunnel = (1.-smoothstep(.025,.19+townRoadPixel.x,abs(townGutterDist-.22)))*townGutter;
+  float townGutterLine = 1.-smoothstep(.018,.12+townRoadPixel.x,abs(townCurbDist+.03*townRoadGrit));
+  float townScour = 1.-smoothstep(.045,.21+townRoadPixel.x,abs(townGutterDist-.43));
   townWear *= 1.0 - .28*townGutter-.21*townRunnel;
-  townWear += vec3(.55,.40,.23)*townDust;
+  townWear += vec3(.56,.38,.18)*townDust + vec3(.20,.18,.14)*townSweep*townScour;
+  townWear *= 1.0-.46*townGutterLine*min(1.,.13/townRoadPixel.x);
   diffuseColor.rgb *= mix(vec3(1.0), townWear, townRoadWeight);
-  townRoadWearRough += (-townPolish*.215 - townDrip*.095 + townGutter*.06) * townRoadWeight;
-  townArtHeight += townDust * .0015 * townAggregateResolved * townRoadWeight;
+  townRoadWearRough += (-townPolish*.215 - townDrip*.095 + townGutter*.06 + townRoller*.23) * townRoadWeight;
+  townArtHeight += (townDust*.0015*townAggregateResolved-.0032*townBed-.0022*townRunnel)
+    * townRoadWeight * (1.-smoothstep(.045,.21,townRoadPixel.x));
+  // Feed the same dry-out streaks to the water film and its sun highlight.
+  townRoadMottle += (.29*townRoller-.13*townPolish+.07*townRunnel)*townRoadWeight;
 
   float townRoadDetail = townRoadWeight * (1.0-smoothstep(.12,.56,townArtFootprint));
   if (townRoadDetail > .001) {
@@ -314,25 +332,46 @@ if (townRoadWeight > 0.001 && townRoadHalf > 1.0) {
     float townEdgeD = abs(townRoadLat-townEdgeLine-(townArtNoise(vec2(townRoadAlong*.6,2.2))-.5)*.16-townMeander);
     float townEdgeCrack = (1.-smoothstep(.014-townLineAA.x,.031+townLineAA.x,townEdgeD))
       * smoothstep(.36,.60,townLaneBreak) * townLineCoverage.x;
-    // Utility-cut patches: rectangles of newer, darker asphalt with sealed seams.
-    float townPatchCell = floor(townRoadAlong / 34.0);
-    float townPatchSeed = townArtHash(vec2(townPatchCell, 71.3));
-    float townPatchSide = townArtHash(vec2(townPatchCell, 13.1)) < 0.5 ? -1.0 : 1.0;
-    vec2 townPatchSize = vec2(mix(1.4, 4.2, townArtHash(vec2(townPatchCell, 5.7))), mix(0.9, 2.2, townArtHash(vec2(townPatchCell, 8.3))));
-    vec2 townPatchCentre = vec2((townPatchCell + 0.2 + 0.6 * townPatchSeed) * 34.0, townPatchSide * clamp(mix(0.6, townRoadHalf - 1.2, townArtHash(vec2(townPatchCell, 2.9))), 0.5, townRoadHalf));
-    vec2 townPatchD = abs(vec2(townRoadAlong, vTownRoadLane.x) - townPatchCentre) - townPatchSize * 0.5;
-    // Partially milled corners, a narrow tar perimeter and a wider scuffed
-    // surround read as a repair even after the thin sealant is filtered out.
-    vec2 townPatchCorner = townPatchD + .09;
-    float townCut = length(max(townPatchCorner,vec2(0.0))) + min(max(townPatchCorner.x,townPatchCorner.y),0.0)
-      - .09 + townAggregateValue*.044 + (townTread-.5)*.082 + .7*townMeander;
-    float townPatchInside = step(.62, townPatchSeed) * (1.0 - smoothstep(-townCrackAA,townCrackAA,townCut));
-    float townPatchSeam = step(.62, townPatchSeed) * (1.-smoothstep(.019-townCrackAA,.035+townCrackAA,abs(townCut))) * min(1.,.046/townCrackAA);
-    float townSawDust = step(.62, townPatchSeed) * (1.0-smoothstep(.0,.15+townCrackAA,abs(townCut)));
-    diffuseColor.rgb *= 1.0 + townSawDust*townRoadDetail*.12;
-    vec3 townRepair = diffuseColor.rgb * vec3(.95,.98,1.0) * mix(.48,.79,townPatchSeed);
-    diffuseColor.rgb = mix(diffuseColor.rgb,townRepair,townPatchInside*townRoadDetail);
-    townRoadWearRough += townPatchInside * .045 * townRoadDetail;
+    // Three scales of work: utility cuts, long narrow service trenches
+    // and a whole lane milled and repaved. Centre and dimensions use
+    // separate seeds so long repairs never end at the cell boundary.
+    float townPatchCell = floor(townRoadAlong / 41.);
+    float townPatchSeed = townArtHash(vec2(townPatchCell,71.3));
+    float townPatchInside = 0., townPatchSeam = 0.;
+    if (townPatchSeed > .45 && townRoadHalf > 1.6) {
+      float townPatchSide = townArtHash(vec2(townPatchCell,13.1)) < .5 ? -1. : 1.;
+      float townSpanSeed = townArtHash(vec2(townPatchCell,5.7));
+      float townCutAge = townArtHash(vec2(townPatchCell,8.3));
+      float townPassWork = step(.83,townPatchSeed);
+      float townTrench = step(.67,townPatchSeed)-townPassWork;
+      float townHalfLength = mix(.94,2.46,townSpanSeed)+townTrench*mix(2.,7.,townSpanSeed)
+        + townPassWork*mix(4.,11.,townSpanSeed);
+      float townStation = townHalfLength + 1. + (39.-2.*townHalfLength)*townArtHash(vec2(townPatchCell,2.9));
+      float townAlongCut = abs(townRoadAlong-townPatchCell*41.-townStation)-townHalfLength;
+      if (townAlongCut < .54) {
+        float townHalfWidth = min(.33+.62*townCutAge-.15*townTrench,townRoadHalf*.32);
+        float townAcross = mix(townHalfWidth+.15,townRoadHalf-townHalfWidth-.16,townSpanSeed);
+        townHalfWidth = mix(townHalfWidth,townRoadHalf*.5-.15,townPassWork);
+        townAcross = mix(townAcross,townRoadHalf*.5,townPassWork);
+        float townAcrossCut = abs(vTownRoadLane.x-townPatchSide*townAcross)-townHalfWidth;
+        vec2 townCorner = vec2(townAlongCut,townAcrossCut)+.09;
+        float townCut = length(max(townCorner,vec2(0.))) + min(max(townCorner.x,townCorner.y),0.)-.09
+          + townAggregateValue*.033 + (townTread-.5)*.056 + townMeander*.67;
+        // On a grazing view the side of a trench stays defined after its
+        // transverse saw cut becomes just a fraction of a pixel.
+        float townCutAA = min(.18,mix(townLineAA.x,townLineAA.y,smoothstep(-.04,.04,townAlongCut-townAcrossCut)));
+        townPatchInside = 1.-smoothstep(-townCutAA,townCutAA,townCut);
+        townPatchSeam = (1.-smoothstep(.022-townCutAA,.046+townCutAA,abs(townCut)))*min(1.,.054/townCutAA);
+        float townMilledEdge = (1.-smoothstep(.0,.16+townCutAA,abs(townCut)))*(1.-townPatchInside);
+        float townWork = townPatchInside*townRoadDetail;
+        vec3 townRecoat = mix(vec3(.44,.49,.55),vec3(.81,.83,.84),townCutAge);
+        diffuseColor.rgb *= mix(vec3(1.),townRecoat*(1.-.12*townRoller+.11*townRoadGrit),townWork);
+        diffuseColor.rgb *= 1.+townMilledEdge*(.23+.23*townRoadMottle)*townRoadDetail;
+        townRoadWearRough += townWork*(.103-.073*townCutAge);
+        townRoadMottle -= townWork*(.19-.12*townCutAge);
+        townArtHeight += .0025*townWork*townCrackResolved;
+      }
+    }
     float townOldSeal = max(max(townJoint,townTransverse),townEdgeCrack)*(1.0-townPatchInside);
     float townRoadSeal = max(townOldSeal,townPatchSeam) * townRoadDetail;
     diffuseColor.rgb *= 1.0 - townRoadSeal * .59;
@@ -395,24 +434,37 @@ if (townRoadWeight > 0.001 && townRoadHalf > 1.0) {
 export const WALK_WEAR_GLSL = `
 // Shared corner triangles can span two streets with unrelated stations.
 // Reject compressed coordinates before the five-foot joints alias.
-float townWalkPixel = max(townArtFootprint, fwidth(vTownRoadLane.y));
+vec2 townWalkAxes = max(fwidth(vTownRoadLane.xy),vec2(.001));
+float townWalkPixel = max(townArtFootprint,max(townWalkAxes.x,townWalkAxes.y));
 float townWalkWeight = clamp(vTownRoadLane.w, 0.0, 1.0) * (1.0-smoothstep(.18,.62,townWalkPixel));
 if (townWalkWeight > 0.001 && abs(vTownRoadLane.z) > 1.0) {
   float townWalkFromCurb = abs(vTownRoadLane.x) - abs(vTownRoadLane.z);
-  float townWalkAA = max(townWalkPixel * 0.7, 0.002);
-  float townWalkResolved = 1.0 - smoothstep(0.015, 0.06, townWalkPixel);
+  float townWalkAA = max(townWalkAxes.y * .55, .002);
   float townWalkPhase = vTownRoadLane.y / 1.524;
-  float townWalkJoint = (1.0 - smoothstep(0.004, 0.008 + townWalkAA, abs(fract(townWalkPhase + 0.5) - 0.5) * 1.524)) * townWalkResolved;
-  float townSlab = townArtHash(vec2(floor(townWalkPhase),sign(vTownRoadLane.x)+3.1));
-  float townPanelEdge = abs(fract(townWalkPhase + .5)-.5)*1.524;
-  float townTool = (1.0-smoothstep(.035-townWalkAA,.051+townWalkAA,townPanelEdge))*townWalkResolved;
-  float townStain = (1.0-smoothstep(.0,.22+townStoneAge*.18,townPanelEdge))*(.3+.7*townStoneAge);
-  vec3 townWalk = vec3(mix(0.93, 1.06, townSlab));
-  townWalk *= 1.0 - 0.08 * (1.0 - smoothstep(0.15, 0.9, townWalkFromCurb));
-  townWalk *= vec3(1.0) - townStain*vec3(.085,.10,.15);
-  townWalk *= 1.0 + .09*townTool - townWalkJoint * .51;
-  townMineralRoughness -= .055*townTool*townWalkWeight;
+  float townPanelEdge = abs(fract(townWalkPhase+.5)-.5)*1.524;
+  float townWalkSide = sign(vTownRoadLane.x)+3.1;
+  // The old joint disappeared after the nearest few metres. Integrate its
+  // apparent width over a pixel, with the same hash on both adjoining slabs.
+  float townJoinSeed = townArtHash(vec2(floor(townWalkPhase+.5),townWalkSide));
+  float townSlot = mix(.008,.021,step(.78,townJoinSeed))+.005*townAggregateValue;
+  float townWalkJoint = (1.-smoothstep(townSlot-townWalkAA,townSlot+townWalkAA,townPanelEdge))
+    * min(1.,1.65*townSlot/townWalkAA);
+  float townTool = (1.-smoothstep(.046-townWalkAA,.064+townWalkAA,townPanelEdge))*min(1.,.082/townWalkAA);
+  float townStain = (1.-smoothstep(.0,.16+.24*townStoneAge,townPanelEdge))*(.27+.73*townStoneAge);
+  float townSlab = townArtHash(vec2(floor(townWalkPhase),townWalkSide+9.2));
+  float townSlabFill = smoothstep(.0,townWalkAA,townPanelEdge);
+  vec3 townWalk = mix(vec3(1.),mix(vec3(.83,.86,.89),vec3(1.14,1.107,1.06),townSlab),townSlabFill);
+  // A pale band burnished by feet, a dirt wash near the gutter, and
+  // spalled, occasionally mossy corners where water sits between pours.
+  float townVerge = 1.-smoothstep(.04,.49+townStoneAge*.34,townWalkFromCurb);
+  float townPath = 1.-smoothstep(.16,.76,abs(townWalkFromCurb-.97));
+  float townCrumble = smoothstep(.56,.9,townJoinSeed*.55+townStoneAge*.45+townAggregateValue*.38);
+  float townMoss = townCrumble*townStain*(.44+.56*townVerge);
+  townWalk *= 1.+.085*townPath-.21*townVerge;
+  townWalk *= vec3(1.)-townStain*vec3(.10,.122,.18)-townMoss*vec3(.36,.26,.4);
+  townWalk *= 1.+.105*townTool-.69*townWalkJoint;
+  townMineralRoughness += (.074*townMoss-.077*townTool-.055*townPath)*townWalkWeight;
   diffuseColor.rgb *= mix(vec3(1.0), townWalk, townWalkWeight);
-  townArtHeight -= townWalkJoint * 0.0015 * townWalkWeight;
+  townArtHeight -= (.0021*townWalkJoint+.0012*townMoss-.00055*townTool)*townWalkWeight;
 }
 `;

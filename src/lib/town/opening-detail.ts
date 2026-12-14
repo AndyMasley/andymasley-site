@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { installBlockGlass, REFLECT_BLOCK } from './window-street';
 
 /**
  * Window and door openings. Each inferred glass pane and door leaf in the
@@ -43,6 +44,7 @@ vTownArtWorld = (modelMatrix * townOpenPosition).xyz;
 vTownArtNormal = inverseTransformDirection(transformedNormal, viewMatrix);
 vTownOpening = ${OPENING_ATTRIBUTE};`);
     shader.fragmentShader = `${keepColor ? '#define TOWN_DOOR_KEEP_COLOR\n' : ''}varying vec3 vTownArtWorld;\nvarying vec3 vTownArtNormal;\nvarying vec4 vTownOpening;\n${OPENING_HASH}\n${shader.fragmentShader}`;
+    if (kind === 'glass') installBlockGlass(shader,renderer);
     if (kind === 'glass') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', GLASS_NORMAL_GLSL).replace('#include <opaque_fragment>', `${WINDOW_INTERIOR_GLSL}\n#include <opaque_fragment>`);
     else shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\nfloat townArtHeight = 0.0;\n${DOOR_PANEL_GLSL}`).replace('#include <normal_fragment_maps>', DOOR_PANEL_NORMAL);
   };
@@ -169,6 +171,14 @@ if (vTownOpening.z > .05 && vTownOpening.w > .05 && length(townGlassT) > .25) {
   float townGlassBow = .004 + .005 * fract(vTownOpening.w * 91.7);
   vec2 townGlassSlope = (townGlassUV-.5) * townGlassBow
     + (fract(vTownOpening.ww * vec2(183.7,367.1))-.5) * .003;
+  #ifndef TOWN_PUBLIC_GLASS
+    // A double hung sash holds each sheet in a different bed of putty.
+    // Slightly different pitches split reflected clouds at the meeting rail.
+    if (vTownOpening.w>.86 && vTownOpening.w<1.68 && vTownOpening.z<2.15) {
+      float glazingPitch = smoothstep(.485,.515,townGlassUV.y)-.5;
+      townGlassSlope.y += glazingPitch*(.011+.012*fract(vTownOpening.w*13.37));
+    }
+  #endif
   normal = normalize(normal + mat3(viewMatrix) * (townGlassT*townGlassSlope.x + townGlassUp*townGlassSlope.y));
 }
 `;
@@ -520,6 +530,7 @@ if (townOpenKnown && townMirrorWeight>.001) {
        smoothstep(-.30,1.15,townTwig+.8-.25*townCanopyEdge));
   townMirrorScene = mix(townMirrorScene,townFresnel*townLeavesImage,
     townCanopy*.91*(1.-smoothstep(.52,1.8,townTreeBlur)));
+  ${REFLECT_BLOCK}
   townReflection = mix(townReflection,townMirrorScene,townMirrorWeight);
 }
 // Thin rubber gaskets and dust at the putty edge resolve only up close.
@@ -580,6 +591,48 @@ if (townOpenKnown && townStore<.5 && townOpenEL>.94 && townPaneSize.x>.35 && tow
   // Low sky is blue in the top light, muted by old tinted panes.
   float upper = smoothstep(.02,.32,townMirror.y);
   townReflection += vec3(.079,.154,.225)*townFresnel*upper*(.53+.47*townH4);
+  #ifndef TOWN_PUBLIC_GLASS
+    if (townPaneSize.y>.86 && townPaneSize.y<1.68 && townPaneSize.x<2.15) {
+      // Match the existing trim geometry. The recessed lower sash is behind
+      // the upper one. Project its meeting rail into the room, so depth and
+      // foreshortening vary correctly as the car passes the window.
+      float meeting = townPaneSize.y*.5;
+      float lowerSash = 1.-smoothstep(meeting-frameAA,meeting+frameAA,townPane.y);
+      vec2 seating = townPane + .028*lowerSash*townRay.xy/townRay.z;
+      float side = min(seating.x,townPaneSize.x-seating.x);
+      float overlap = min(side,meeting-seating.y);
+      float tongue = lowerSash*(1.-smoothstep(.016-frameAA,.029+frameAA,overlap));
+      tongue *= frameFade*smoothstep(.084,.29,townRay.z);
+      // The meeting face catches some skylight. The return behind it is
+      // considerably darker and still visible between the two panes.
+      townRebate = max(townRebate,tongue);
+      townStop *= 1.-.44*tongue;
+      float railSoft = .024+townPanePixel.y;
+      float airGap = abs(seating.y-meeting);
+      float shadeLine = (1.-smoothstep(.017,.051+railSoft,airGap))*frameFade;
+      townInterior *= 1.-shadeLine*.39;
+      townReflection *= (1.-.26*shadeLine)*mix(1.12,.79,lowerSash);
+      #if NUM_DIR_LIGHTS == 1
+        // Extend the frame's real directional shadow over the thin
+        // fabric immediately inside it. No extra shadow lookup.
+        vec2 slope = townSunRoom.xy/max(.15,townSunRoom.z);
+        vec2 aperture = townHang + slope*.23;
+        vec2 bound = min(aperture,townPaneSize-aperture);
+        float inLight = smoothstep(-railSoft,railSoft,min(bound.x,bound.y));
+        float railFall = abs(townHang.y+slope.y*.19-meeting);
+        inLight *= smoothstep(.018-railSoft,.018+railSoft,railFall);
+        float facing = smoothstep(.07,.29,townSunRoom.z)*frameFade;
+        float sunFabric = facing*clamp(dot(directLight.color,vec3(.09,.13,.055)),0.,1.);
+        // Limit the golden cast to covered parts of a blind or curtain.
+        float screenMask = townTreatment<.42
+          ? smoothstep(-railSoft,railSoft,townHang.y-townBlindBottom)
+          : (townTreatment<.72 ? 1.-smoothstep(.68*townCurtainW,townCurtainW,
+              min(townHang.x,townPaneSize.x-townHang.x)) : 0.);
+        townInterior *= 1.+vec3(.77,.57,.34)*sunFabric*inLight*screenMask
+          * smoothstep(.005,.037,townRevealEdge);
+      #endif
+    }
+  #endif
   #if defined(USE_FOG) && !defined(FOG_EXP2)
     townStop *= mix(vec3(1.),vec3(.178,.222,.36),townEvening);
   #endif
@@ -597,6 +650,7 @@ outgoingLight = mix(townGlassLight, .18*totalDiffuse+.18*townReflection, townSea
  */
 export const DOOR_PANEL_GLSL = `
 ${OPENING_FRAME}
+vec2 townDoorPixel = max(fwidth(townOpenUV*townOpenSize),vec2(.0005));
 if (townOpenKnown) {
   vec2 townDoor = clamp(townOpenUV, 0.0, 1.0) * townOpenSize;
   float townDoorW = townOpenSize.x, townDoorH = townOpenSize.y;
@@ -612,6 +666,23 @@ if (townOpenKnown) {
     // Sectional doors: four horizontal sections with shallow recessed panels.
     float townSection = fract(townDoor.y / (townDoorH / 4.0));
     townField = -0.004 * (1.0 - smoothstep(0.0, 0.035, townSection)) - 0.004 * (1.0 - smoothstep(0.965, 1.0, townSection));
+    if (townDoorW>2.2 && townDoorH>1.65 && townOpenEL>.95) {
+      float columns = max(3.,floor(townDoorW/.68+.5));
+      vec2 cells = vec2(columns,4.);
+      vec2 panel = (.5-abs(fract(townOpenUV*cells)-.5))*townOpenSize/cells;
+      float inset = min(panel.x-.052,panel.y-.063);
+      float soft = .004+.48*max(townDoorPixel.x,townDoorPixel.y);
+      float resolved = 1.-smoothstep(.03,.105,soft);
+      float groove = (1.-smoothstep(.006,.039+soft,abs(inset-.018)))*resolved;
+      float field = smoothstep(.009-soft,.06+soft,inset);
+      float lap = (1.-smoothstep(.003,.011+soft,panel.y))*resolved;
+      townField += (.004*field-.007*groove)*resolved;
+      diffuseColor.rgb *= 1.+.057*field-.27*groove-.47*lap;
+      // A shaded rubber weatherstrip and a little grit just above the drive.
+      float rubber = 1.-smoothstep(.035-soft,.035+soft,townDoor.y);
+      float soiling = 1.-smoothstep(.014,.31,townDoor.y);
+      diffuseColor.rgb = mix(diffuseColor.rgb*(1.-.28*soiling),vec3(.027,.023,.019),rubber);
+    }
   } else {
     float townS = townDoorH / 2.03;
     float townX = townDoor.x, townY = townDoor.y / townS;

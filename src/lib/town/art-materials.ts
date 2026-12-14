@@ -1,8 +1,9 @@
 import * as THREE from 'three';
+import { installBlockGlass } from './window-street';
 import { installWetStreet } from './wet-street';
 import { installRoadLights } from './weather';
 import { applyFacadeWeather } from './facade-weather';
-import { BARK_FINISH_GLSL } from './vegetation-finish';
+import { BARK_FINISH_GLSL, LEAF_VOLUME_GLSL, CROWN_VOLUME_GLSL } from './vegetation-finish';
 import { applySiteArtMaterial, removeSiteArtMaterial } from './site-surface-finish';
 import { mineralFragment, MINERAL_ROUGHNESS } from './mineral-finish';
 import { surfaceSet, surfaceUniforms, surfaceDeclarations, surfaceSampling, SURFACE_NORMAL, SURFACE_ROUGHNESS, SURFACE_OCCLUSION, type SurfaceKind, type ProjectionMode } from './surface-library';
@@ -249,30 +250,8 @@ float townAsphaltValue = dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722));
 diffuseColor.rgb = mix(diffuseColor.rgb,vec3(townAsphaltValue)*vec3(0.94,1.0,1.07),0.96);
 ` : '') + mineralFragment(kind) + (kind === 'asphalt' ? ROAD_WEAR_GLSL : kind === 'concrete' ? WALK_WEAR_GLSL : '');
   if (kind === 'bark') return BARK_START + BARK_FINISH_GLSL;
-  if (kind === 'leaf') return start + `
-#ifdef USE_MAP
-// The authored PNG stores blue gray RGB under the transparent texels.
-// As the card minifies this bleeds into the edge of every leaf, eventually
-// tinting entire boughs gray. Isolate the spill in the filtered sample.
-// Preserve the alpha contour, real gaps, dark twig veins and fully opaque tips.
-float townLeafSpill = (1.0 - sampledDiffuseColor.a) * 1.55;
-diffuseColor.b -= max(0.0, diffuseColor.b - diffuseColor.g*.27) * min(1.0,townLeafSpill);
-#endif
-`;
-  if (kind === 'far-leaf') return start + `
-// Sparse distant hulls represent groups of leaves, not polished green solids.
-// Both fields live in metres, remain still, and filter out before subpixel size.
-vec2 townCrownP = vTownArtWorld.xz + vec2(vTownArtWorld.y*.71,vTownArtWorld.y*.39);
-float townCrownCoarse = townArtNoise(townCrownP*.77);
-// Rotate the finer sprays across the larger branches to break the
-// repeated diagonal projection on the shaded side of a dense tree line.
-float townCrownFine = townArtNoise(townCrownP*2.6 + vec2(23.7,8.1) - vTownArtWorld.y*vec2(2.7,2.4));
-float townCrownResolved = 1.0-smoothstep(.12,.48,townArtFootprint);
-float townCrownMass = mix(townCrownCoarse,townCrownFine,.32*townCrownResolved);
-diffuseColor.rgb *= mix(vec3(.57,.67,.67),vec3(1.36,1.31,1.03),smoothstep(.18,.82,townCrownMass));
-townArtHeight = (townCrownCoarse-.5)*.20*(1.0-smoothstep(.3,.9,townArtFootprint))
-  +(townCrownFine-.5)*.045*townCrownResolved;
-`;
+  if (kind === 'leaf') return start + LEAF_VOLUME_GLSL;
+  if (kind === 'far-leaf') return start + CROWN_VOLUME_GLSL;
   if (kind === 'brick') return start + `
 diffuseColor.rgb *= mix(0.96,1.04,townArtNoise(vTownArtWorld.xz*0.31+vec2(vTownArtWorld.y*0.29)));
 `;
@@ -460,6 +439,7 @@ ${lanes ? `vTownRoadLane = ${ROAD_LANE_ATTRIBUTE};` : ''}
       if (!shader.fragmentShader.includes('#include <lights_fragment_end>')) throw new Error('Town leaf lighting shader anchor changed.');
       shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', leafTransmission(kind));
     }
+    if (kind === 'glass') installBlockGlass(shader,renderer);
     if (kind === 'glass') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', GLASS_NORMAL_GLSL);
     if (kind === 'door') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', DOOR_PANEL_NORMAL);
     if (use && set) {

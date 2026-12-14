@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { softenSunShadows, streetScattering } from './summer-optics';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
+import { cloudTexture, CLOUD_VOLUME } from './cloud-volume';
+
+export const DAY_SUN = new THREE.Vector3(-156,239,155);
 
 export const SUMMER_LIGHT = {
   sun: '#ffda9f',
@@ -51,6 +54,7 @@ export const AERIAL_PERSPECTIVE = { density: 0.00012, scaleHeightM: 275, baseY: 
 const HORIZON_LIGHT = `
 vec3 townEveningSky(vec3 base, vec3 direction, vec3 sunDirection) {
   float facing = max(0.0,dot(direction,sunDirection));
+  if(sunDirection.y>.60) return base + vec3(.33,.32,.28)*pow(facing,18.);
   float evening = pow(clamp(dot(direction.xz,sunDirection.xz) / max(length(direction.xz)*length(sunDirection.xz),0.0001),0.0,1.0),3.0);
   float lowSky = 1.0-smoothstep(0.0,0.48,max(0.0,direction.y));
   return mix(base,vec3(1.48,1.05,0.58),evening*lowSky*0.58)
@@ -63,6 +67,7 @@ export function installAerialPerspective(sunDirection: THREE.Vector3): () => voi
   const names = ['fog_pars_vertex', 'fog_vertex', 'fog_pars_fragment', 'fog_fragment', 'tonemapping_fragment', 'shadowmap_pars_fragment', 'lights_fragment_end'];
   const previous = Object.fromEntries(names.map(name => [name, chunks[name]]));
   const sun = sunDirection.clone().normalize(), f = (v: number) => v.toFixed(6);
+  const day = DAY_SUN.clone().normalize();
   const { density, scaleHeightM, baseY } = AERIAL_PERSPECTIVE;
   chunks.shadowmap_pars_fragment = softenSunShadows(previous.shadowmap_pars_fragment);
   chunks.fog_pars_vertex = `#ifdef USE_FOG\nvarying float vFogDepth;\nvarying vec3 vTownFogRay;\n#endif`;
@@ -122,7 +127,11 @@ if (townFogDistance > 8000.0) {
 // The low solar angle lengthens the path through the summer air. Keep
 // the first few car lengths clear, then lift successive street silhouettes
 // into a soft pool of forward scatter. Fade out above the boundary layer.
-float townAirFacing = max(0.0,dot(townFogDir,vec3(${f(sun.x)},${f(sun.y)},${f(sun.z)})));
+vec3 townSkyBearing = vec3(${f(sun.x)},${f(sun.y)},${f(sun.z)});
+#ifndef FOG_EXP2
+  if(fogFar>2600.) townSkyBearing=vec3(${f(day.x)},${f(day.y)},${f(day.z)});
+#endif
+float townAirFacing = max(0.0,dot(townFogDir,townSkyBearing));
 float townVeil = smoothstep(9.0,165.0,townFogDistance)
   * (1.0-smoothstep(250.0,1550.0,townFogDistance))
   * (1.0-smoothstep(75.0,440.0,cameraPosition.y))
@@ -135,12 +144,17 @@ float townDownpour = 0.;
   townDownpour = clamp((125.-fogNear)/105.,0.,1.);
   townBlueAir = clamp((2400.-fogFar)/1250.,0.,1.);
 #endif
-float townLowMist = townRainAir*smoothstep(14.,260.,townFogDistance)
-  * (1.-smoothstep(260.,1900.,townFogDistance))*(1.-smoothstep(75.,350.,cameraPosition.y));
-float fogFactor = 1.0 - exp(-max(townFogOptical*(1.+.48*townRainAir)+townVeil+townLowMist*.067, 0.0));
+// Mist pools among low lying buildings, with more contrast at the ridge.
+// Weight both ends of each ray so the layer thins smoothly during flight.
+float townValley = (1.-smoothstep(38.,132.,cameraPosition.y+vTownFogRay.y))
+  * (1.-smoothstep(90.,520.,cameraPosition.y));
+float townLowMist = smoothstep(30.,405.,townFogDistance)
+  * (1.-smoothstep(600.,4300.,townFogDistance))
+  * (.018+.046*townValley+townRainAir*(.042+.037*townValley));
+float fogFactor = 1.0 - exp(-max(townFogOptical*(1.+.48*townRainAir)+townVeil+townLowMist, 0.0));
 // Three uploads fogColor in output space for direct rendering, but in linear
 // space for HDR targets. Start from the sky's authored linear color in both.
-vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, vec3(${f(sun.x)}, ${f(sun.y)}, ${f(sun.z)}));
+vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, townSkyBearing);
 townFogColor = mix(townFogColor,vec3(.096,.14,.27)+vec3(.34,.079,.04)*pow(townAirFacing,5.),townBlueAir);
 // Keep the foreground clear with rapidly increasing extinction beyond a
 // few car lengths. Rain scatters skylight from a low slate cloud deck.
@@ -150,7 +164,7 @@ if (townDownpour > 0.) {
   townFogColor = mix(townFogColor,vec3(.35,.434,.532)+vec3(.21,.19,.145)*pow(townAirFacing,5.),townDownpour);
 }
 gl_FragColor.rgb = mix(gl_FragColor.rgb, townFogColor, fogFactor);
-${streetScattering(sun)}
+${streetScattering(sun,day)}
 #endif
 ${previous.tonemapping_fragment}`;
   chunks.fog_fragment = '// Atmospheric radiance is blended before tone mapping.';
@@ -182,7 +196,10 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
   sky.renderOrder = 1000;
   sky.scale.setScalar(450000);
   sky.material.uniforms.sunPosition.value.copy(sunDirection).normalize();
+  const cloudMap = cloudTexture();
+  sky.material.addEventListener('dispose', () => cloudMap.dispose());
   Object.assign(sky.material.uniforms, {
+    townCloudField: { value: cloudMap },
     townTwilight: { value: 0 },
     townDamp: { value: 0 },
     townShower: { value: 0 },
@@ -200,60 +217,52 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
     uniform vec3 summerZenith, summerHorizon, summerCloud, summerGround, summerTreeline;
     uniform float summerSurroundings, townTwilight, townDamp, townShower, townWindTime;
     ${HORIZON_LIGHT}
-    float cloudHash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
-    float cloudNoise(vec2 p) {
-      vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-      return mix(mix(cloudHash(i), cloudHash(i+vec2(1,0)), f.x),
-                 mix(cloudHash(i+vec2(0,1)), cloudHash(i+vec2(1,1)), f.x), f.y);
-    }
-    float cloudField(vec2 p) {
-      float n = 0.0, weight = 0.55;
-      for (int i = 0; i < 5; i++) {
-        n += cloudNoise(p) * weight;
-        p = mat2(1.6,-1.2,1.2,1.6) * p + 7.13;
-        weight *= 0.48;
-      }
-      return n;
-    }
+    ${CLOUD_VOLUME}
     void main() {
       vec3 direction = normalize(vWorldPosition - cameraPosition);
       float elevation = max(0.0, direction.y);
       vec3 color = mix(summerHorizon, summerZenith, pow(smoothstep(0.0,0.72,elevation),0.65));
-      float sunFacing = max(0.0,dot(direction,normalize(vSunDirection)));
-      float evening = pow(clamp(dot(direction.xz,vSunDirection.xz) / max(length(direction.xz)*length(vSunDirection.xz),0.0001),0.0,1.0),3.0);
-      color = townEveningSky(color,direction,normalize(vSunDirection));
-      // Two density scales give the cloud deck small broken edges and broad
-      // soft bodies. The displaced density supplies lighting without ray marching.
-      vec2 cloudUV = direction.xz / (elevation + 0.035) * 0.84 + vec2(3.1,8.7);
-      float field = cloudField(cloudUV);
-      float cloud = smoothstep(0.51,0.65,field) * smoothstep(0.015,0.12,elevation);
-      vec2 lightStep = normalize(vSunDirection.xz) * 0.19;
-      float lightField = cloudField(cloudUV + lightStep);
-      float cloudLight = clamp(0.48+(field-lightField)*4.7,0.12,1.0);
-      vec3 cloudShade = mix(summerHorizon * 0.38, vec3(0.38,0.30,0.28),evening * 0.35);
-      vec3 cloudLit = mix(summerCloud,vec3(3.5,2.2,1.1),evening * 0.62);
-      vec3 cloudColor = mix(cloudShade, cloudLit, cloudLight);
-      float rim = (1.0-smoothstep(0.54,0.63,field)) * smoothstep(0.50,0.55,field);
-      cloudColor += vec3(0.28,0.16,0.055) * rim * pow(sunFacing,6.0);
-      color = mix(color, cloudColor, cloud * 0.94);
+      vec3 sunDirection = normalize(vSunDirection);
+      float sunFacing = max(0.0,dot(direction,sunDirection));
+      color = townEveningSky(color,direction,sunDirection);
+      float highCloud = 0.;
+      float highGleam = 0.;
+      float skyOpacity = .99;
       // A broad warm scatter and a small bright disc supply readable reflection
       // structure as well as the visible sky. These are art-directed, not weather data.
+      vec4 column = townCloudColumn(direction,sunDirection,elevation);
+      float bank = smoothstep(.017,.153,elevation);
+      float noon = smoothstep(.56,.71,sunDirection.y);
+      float backlit = pow(sunFacing,6.)*(1.-.84*noon);
+      color = mix(color,color*vec3(.92,1.,1.057),noon*smoothstep(.065,.41,elevation));
+      float cover = column.x*bank;
+      float fringe = column.z*bank;
+      float bodyLight = column.y*column.y;
+      vec3 under = mix(vec3(.215,.298,.443),vec3(.335,.273,.259),backlit);
+      vec3 above = mix(summerCloud,vec3(3.24,1.69,.63),backlit);
+      vec3 vaporLight = mix(under,above,bodyLight);
+      // A thin sunlit edge scatters forward even where the core is dark.
+      vaporLight += vec3(1.18,.555,.175)*column.z*backlit*(.36+.64*column.y);
+      color = mix(color,vaporLight,cover*skyOpacity);
       // A half degree disc with a soft forward scattering lobe. The same
       // radiance feeds building glass and car paint through the environment.
       float sunOffset = max(0.0,1.0-sunFacing);
       float feather = max(0.000004,min(0.000026,fwidth(sunFacing)));
       float disc = 1.0-smoothstep(0.0000108-feather,0.0000108+feather,sunOffset);
-      color += vec3(17.0,12.5,6.6)*disc + vec3(3.1,1.67,.62)/(1.0+sunOffset*1260.0);
-      // Reuse the actual cloud field as a density mask. The western break
-      // stays copper while the upper deck falls into Earth's blue shadow.
-      float clearCloud = min(color.r,color.b);
-      float cloudBody = smoothstep(.38,1.64,clearCloud);
-      float silver = smoothstep(.83,2.3,clearCloud);
-      float bank = smoothstep(.035,.19,elevation);
+      color += vec3(17.0,12.5,6.6)*disc*(1.-.93*cover)
+             + vec3(3.1,1.67,.62)*(1.-.76*cover)/(1.0+sunOffset*1260.0);
+      // Carry actual density and orientation through the weather transitions.
+      // A bright blue gap and a shaded cloud can have equal luminance.
+      float cloudBody = mix(highCloud,1.,cover);
+      float silver = mix(highGleam,bodyLight,cover) + .42*fringe*backlit;
+      silver = clamp(silver,0.,1.);
       vec3 wetSky = color*mix(vec3(.63,.77,.89),vec3(.94,.97,1.),cloudBody);
       wetSky += vec3(.68,.38,.155)*silver*pow(sunFacing,5.);
       wetSky *= 1.-.23*bank*cloudBody*(1.-silver);
       color = mix(color,wetSky,townDamp*bank);
+      // Whiter cloud tops under a high sun. Keep the analytic horizon.
+      color = mix(color,vec3(dot(color,vec3(.24,.66,.10)))*vec3(.98,1.,1.035),
+                  .51*noon*cloudBody*bank);
       if (townTwilight > 0.) {
         float west = pow(sunFacing,5.);
         float ribbon = 1.-smoothstep(.0,.285,elevation);
@@ -263,16 +272,13 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
         dusk += vec3(.78,.135,.025)*west*bank*ribbon;
         vec3 vapor = vec3(.036,.045,.084)+vec3(.08,.034,.049)*cloudLine;
         vapor += vec3(.89,.245,.13)*west*cloudLine*(.19+silver*.8);
+        vapor += vec3(.087,.044,.066)*silver + vec3(.48,.099,.027)*fringe*west;
         color = mix(color,mix(dusk,vapor,cloudBody*bank*.88),townTwilight);
       }
       if (townShower > .001) {
         // Low billows slip under the upper deck, retaining the outline
         // of the existing cloud photograph where thin light leaks through.
-        vec2 wind = vec2(.012,.0045)*townWindTime;
-        vec2 place = direction.xz/(.17+elevation)*1.21-wind;
-        float layer = cloudNoise(place+vec2(13.3,8.4))*.64
-          + cloudNoise(place*2.31-wind)*.25 + cloudNoise(place*5.71+wind)*.11;
-        float shade = smoothstep(.13,.87,.74*layer+.26*cloudBody);
+        float shade = smoothstep(.07,.88,.56*(1.-column.a)+.29*column.y+.15*highGleam);
         vec3 sheet = mix(vec3(.075,.113,.154),vec3(.366,.442,.536),shade);
         float breakLight = pow(sunFacing,5.);
         sheet += vec3(.255,.222,.151)*breakLight*(.17+.83*silver)*(.34+.66*shade);
@@ -286,8 +292,12 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
       // greyed by haze, screens and street clutter, then an irregular band of
       // trees and roofs replaces the horizon itself.
       color = mix(color, vec3(dot(color, vec3(0.2126, 0.7152, 0.0722))) * vec3(1.04, 1.0, 0.94), summerSurroundings * 0.22 * (1.0 - smoothstep(0.06, 0.26, direction.y)));
-      float treelineTop = 0.045 + 0.05 * cloudNoise(vec2(atan(direction.z, direction.x) * 7.0, 2.7));
-      color = mix(color, summerTreeline, summerSurroundings * (1.0 - smoothstep(treelineTop - 0.03, treelineTop, direction.y)) * smoothstep(-0.2, -0.02, direction.y));
+      if (summerSurroundings > .5) {
+        // Sample around a circle. The silhouette must close exactly across
+        // the panorama seam, and only the static reflection bake needs it.
+        float treelineTop = 0.045 + 0.05 * texture2D(townCloudField,direction.xz*.38).b;
+        color = mix(color, summerTreeline, summerSurroundings * (1.0 - smoothstep(treelineTop - 0.03, treelineTop, direction.y)) * smoothstep(-0.2, -0.02, direction.y));
+      }
       gl_FragColor = vec4(color,1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>

@@ -1,5 +1,19 @@
 import type { Object3D } from 'three';
 
+// A narrow panel on a laptop should keep detailed trees, cast shadows
+// and full resolution textures. Width is a fallback only for devices
+// without a declared primary pointer.
+export function compactRenderer(coarse:boolean,fine:boolean,touches:number,width:number):boolean {
+  return coarse || (!fine && touches>0 && width<720);
+}
+
+// Protect the horizontal view of the two frontages on a portrait canvas.
+// Do not change the focal length abruptly when a window crosses a breakpoint.
+export function drivingFov(base:number,aspect:number):number {
+  const x=Math.max(0,Math.min(1,(1.29-aspect)/.68));
+  return base+12*x*x*(3-2*x);
+}
+
 // A few late frames while an intersection arrives are not a useful estimate of
 // the sustained pixel cost. React to a slow majority, including while streaming.
 export class DriveBudget {
@@ -13,7 +27,11 @@ export class DriveBudget {
   ratio=1;
 
   reset(now:number, dpr:number, width:number, height:number):void {
-    this.ceiling=Math.min(dpr,1.16,Math.sqrt(1550000/Math.max(1,width*height)));
+    // Reclaim the otherwise unused pixel budget in small Retina windows.
+    // A large desktop view retains its original cap.
+    const area=Math.max(1,width*height);
+    const cap=1.16+.44*Math.max(0,Math.min(1,(850000-area)/460000));
+    this.ceiling=Math.min(dpr,cap,Math.sqrt(1550000/area));
     this.ratio=this.ceiling=Math.max(.72,this.ceiling);
     this.clear(now);
     this.stable=0;
