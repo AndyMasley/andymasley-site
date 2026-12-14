@@ -16,7 +16,7 @@ const LIBRARY_ROLES: Partial<Record<string, { use: SurfaceUse; albedo: string }>
 
 type V2 = readonly number[];
 type Glazing = 'library' | 'display';
-export type Frame = { glazing?: Glazing; start: V2; tangent: V2; outward: V2; structId: string; tileId: string };
+export type Frame = { paneStyle?: Glazing; start: V2; tangent: V2; outward: V2; structId: string; tileId: string };
 type School = typeof data.school[number];
 type Commercial = typeof data.commercial[number];
 export type Role = 'wall' | 'roof' | 'foundation' | 'trim' | 'glass' | 'recess' | 'door' | 'metal' | 'paving' | 'stone' | 'leaf' | 'brick' | 'shingle' | 'stucco';
@@ -183,7 +183,7 @@ export class Batch {
   geometry(frame: Frame, role: Role, position: ArrayLike<number>, normal: ArrayLike<number>, color = PALETTE[role]): void {
     // 168571_866677 is Kelly's registered footprint. Keep the roof lantern
     // and doors clear of the shelf treatment, which is height gated in GLSL.
-    const glazing = role !== 'glass' ? undefined : frame.structId === '168571_866677' ? 'library' : frame.glazing;
+    const glazing = role !== 'glass' ? undefined : frame.structId === '168571_866677' ? 'library' : frame.paneStyle;
     const kept = role === 'door' && this.keepOpeningColor;
     const key = `${role}:${color}${kept ? ':kept' : ''}${glazing ? ':'+glazing : ''}`;
     let chunk = this.chunks.get(key);

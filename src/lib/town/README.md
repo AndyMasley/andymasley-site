@@ -1,5 +1,23 @@
 # Webster browser drive and exploration
 
+## Summer light and streets
+
+The sun and sky share a direction with the shadows. Nearby surfaces receive
+soft contact shadows, warmer ground bounce and light through thin foliage.
+The touring car uses a 128 by 128 height field spanning 96 metres around
+the car. It reads the existing overview roofs and resident tree crowns to
+approximate passing silhouettes in paint and glass. The field uses 64 KiB
+of texels and requires no second render of the scene. Disable shadows to
+skip the local reflection update.
+
+Check the opening drive past the Post Office, the storefronts of the Holden
+Block, the library and the side streets. At the Post Office the upper brick
+band, pale letters and metal window grid follow the street photograph linked
+in the source. The underlying footprint and roof heights remain unchanged.
+Dimensions, shop interiors, residential porch furniture, pavement repairs and
+small hardware are visual estimates. The interior views use parallax within
+the panes. They do not depict the contents of individual homes.
+
 Startup deliberately spends longer preparing a drive to reduce work during play.
 The loading indicator reports actual neighborhood tile completion, then texture
 and rendering preparation; it does not show an estimated download percentage.

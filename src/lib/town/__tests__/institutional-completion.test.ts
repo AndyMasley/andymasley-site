@@ -10,6 +10,28 @@ function fixture(row:typeof INSTITUTIONAL_COMPLETION_ROWS[number],inferred=true)
 }
 function dispose(group:THREE.Object3D){const gs=new Set<THREE.BufferGeometry>(),ms=new Set<THREE.Material>();group.traverse(o=>{if(o instanceof THREE.Mesh){gs.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])ms.add(m);}});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
 describe('institutional source-constrained reconstruction',()=>{
+ it('exposes the Main Street lobby, handles and individual letters to the street at every distance',()=>{
+  const r=INSTITUTIONAL_COMPLETION_ROWS.find(row=>row.recipe==='post')!;
+  const f=r.frame, pitch=(f.width-1.42)/14, entrance=.71+7.5*pitch;
+  for(let level=0;level<3;level++){
+   const group=fixture(r);
+   applyInstitutionalCompletion(group,r.tileId,r.origin,level,r.lods[level].sha256);
+   group.updateMatrixWorld(true);
+   function first(u:number,y:number){
+    const x=f.start[0]+u*f.tangent[0]+3*f.outward[0];
+    const n=f.start[1]+u*f.tangent[1]+3*f.outward[1];
+    const ray=new THREE.Raycaster(new THREE.Vector3(x-r.origin[0],r.floor+y-r.origin[1],-n-r.origin[2]),new THREE.Vector3(-f.outward[0],0,f.outward[1]),0,3.1);
+    const hit=ray.intersectObject(group,true)[0];
+    return (hit.object as THREE.Mesh<THREE.BufferGeometry,THREE.Material>).material.userData;
+   }
+   expect(first(entrance+.4,1.8)).toMatchObject({surfaceRole:'glass',glazing:'display'});
+   expect(first(entrance+.147,1.62).surfaceRole).toBe('metal');
+   expect(first(entrance+pitch,3.8).glazing).toBe('display');
+   expect(first(1.56,5.55).surfaceRole).toBe('trim');
+   expect(first(1.714,5.55).surfaceRole).toBe('brick');
+   dispose(group);
+  }
+ });
  it('builds each matched institution at every LOD without touching an observed source mesh',()=>{
   for(const row of INSTITUTIONAL_COMPLETION_ROWS)for(let level=0;level<3;level++){
    const group=fixture(row),protectedMesh=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial());protectedMesh.userData.townCrafted=true;group.add(protectedMesh);const geometry=protectedMesh.geometry;

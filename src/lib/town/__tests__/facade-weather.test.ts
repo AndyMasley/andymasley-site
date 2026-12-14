@@ -64,7 +64,7 @@ describe('Webster exterior materials', () => {
     const frame = {tileId: '-11_-4', start: [0,0], tangent: [1,0], outward: [0,-1]};
     const points = [[0,0,0],[1,0,0],[1,3,0],[0,3,0]];
     batch.polygon({...frame,structId:'168571_866677'},'glass',points);
-    batch.polygon({...frame,structId:'MS-N-016',glazing:'display'},'glass',points);
+    batch.polygon({...frame,structId:'MS-N-016',paneStyle:'display'},'glass',points);
     batch.polygon({...frame,structId:'home'},'glass',points);
     const {group} = batch.finish();
     expect(group.children).toHaveLength(3);

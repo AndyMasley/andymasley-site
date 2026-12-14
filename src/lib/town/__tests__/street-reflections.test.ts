@@ -19,7 +19,7 @@ it('uses local roof and canopy heights, follows the moving car and releases the 
   g.setAttribute('position',new THREE.Float32BufferAttribute([-7,9,-7, 7,9,-7, 0,9,7],3));
   g.setAttribute('townOverviewTile',new THREE.Uint16BufferAttribute([3,3,3],1));
   g.setIndex([0,1,2]);
-  const block = new THREE.Mesh(g); block.name = 'Distant town buildings'; root.add(block);
+  const block = new THREE.Mesh(g,new THREE.MeshBasicMaterial()); block.name = 'Distant town buildings'; root.add(block);
   const loaded: TownWorld['loaded'] = new Map();
   loaded.set('0_0',{group,lastUsed:0,level:0,treeRows:[[12,8,-3,3,3,3,0],[-12,8,-3,3,3,3,0]],treeExcluded:new Set([1])});
   const world = { root, loaded };

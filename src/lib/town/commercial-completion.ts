@@ -50,7 +50,7 @@ function segmental(b:Batch,f:Frame,u:number,y:number,w:number,h:number,infilled:
 function entrance(b:Batch,f:Frame,u:number,y:number,w:number,h:number,canopy:boolean):void {
  panel(b,f,'door',u,y+h/2,.36,w,h,DARK);
  for(const x of[u-w/2,u,u+w/2])b.box(f,'metal',x,y+h/2,.395,.055,h,.06,'#90988c');
- panel(b,{...f,glazing:'display'},'glass',u,y+h*.61,.405,w-.14,h*.60,GLASS);
+ panel(b,{...f,paneStyle:'display'},'glass',u,y+h*.61,.405,w-.14,h*.60,GLASS);
  b.box(f,'metal',u,y+.97,.445,w-.16,.032,.032,'#b3b1a0');
  b.box(f,'trim',u,y+h+.09,.40,w+.28,.15,.20,PALE);
  if(canopy){b.box(f,'roof',u,y+h+.24,.43,w+.70,.12,.85,'#535d56');b.box(f,'metal',u,y+h+.18,.87,w+.70,.16,.065,DARK);}
@@ -62,7 +62,7 @@ function displayWindow(b:Batch,f:Frame,left:number,right:number,bottom:number,to
  const w=right-left,h=top-bottom;if(w<.55||h<.8)return;
  const u=(left+right)/2,metal='#68766f',v=.34,depth=openingDepth(b,f);
  panel(b,f,'recess',u,(bottom+top)/2,v-depth,w+.10,h+.10,DARK);
- const display:Frame = f.structId.startsWith('MS-') ? {...f,glazing:'display'} : f;
+ const display:Frame = f.structId.startsWith('MS-') ? {...f,paneStyle:'display'} : f;
  panel(b,display,'glass',u,(bottom+top)/2,v+.018-depth,w,h,GLASS);
  for(const x of[left,right])b.box(f,'metal',x,(bottom+top)/2,v+.045-depth/2,.055,h+.08,.07+depth,metal);
  for(const z of[bottom,top])b.box(f,'metal',u,z,v+.045-depth/2,w+.09,.055,.07+depth,metal);
@@ -99,7 +99,7 @@ function holdenPortal(b:Batch,f:Frame,u:number,y:number,width:number):void {
   return [u+(radius+offset)*Math.cos(angle), y+(rise+offset)*Math.sin(angle), v];
  };
  // A single arc keeps the transom one contiguous opening.
- b.polygon({...f,glazing:'display'},'glass',Array.from({length:steps+1},(_,i)=>p(i,0,.454)),GLASS);
+ b.polygon({...f,paneStyle:'display'},'glass',Array.from({length:steps+1},(_,i)=>p(i,0,.454)),GLASS);
  for(let i=0;i<steps;i++){
   const key=i===steps/2-1||i===steps/2;
   const v=key?.526:.505,outer=key?.193:.147;
