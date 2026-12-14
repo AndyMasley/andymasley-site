@@ -4351,6 +4351,15 @@
     }
     return plan;
   }
+  function stairClearance(env, u, v, tu, tv, nu, nv, half, limit) {
+    if (!env) return -1;
+    let closest = -1;
+    for (const x of [0, -half, half]) {
+      const d = env.roadEdge(u + tu * x, v + tv * x, nu, nv, limit);
+      if (d >= 0 && (closest < 0 || d < closest)) closest = d;
+    }
+    return closest;
+  }
   function porchAt(M2, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, roofY, yb, stepAl, decks, fh, yd, env) {
     const pw = a1 - a0, rl = yd && yd.railing !== 255 ? yd.railing : -1, metalPosts = !!yd && yd.posts === 4;
     const wbox = wallBox(M2, p0u, p0v, tu, tv, nu, nv);
@@ -4473,8 +4482,8 @@
     M2.face(q(a0 - 0.2, 0, roofY - 0.08), q(a1 + 0.2, 0, roofY - 0.08), q(a1 + 0.2, o1, roofY - 0.08), q(a0 - 0.2, o1, roofY - 0.08), [0, -1, 0], [tu, 0, tv], [nu, 0, nv]);
     if (!steps) return dep;
     const u = p0u + tu * stepAl, v = p0v + tv * stepAl;
-    const edge = env.roadEdge(u, v, nu, nv, dep + 5);
-    const reach = edge < 0 ? 4.2 : Math.max(0, edge - dep - 0.45);
+    const edge = stairClearance(env, u, v, tu, tv, nu, nv, 0.7, dep + 5.8);
+    const reach = edge < 0 ? 4.2 : Math.max(0, edge - dep - 1.25);
     let run = Math.min(1, reach), st2, rise;
     for (let pass = 0; pass < 3; pass++) {
       const foot = env.groundAt(u + nu * (dep + run), v + nv * (dep + run));
@@ -4709,7 +4718,7 @@
       pSpan = [a0, a1];
     } else if (found > 0.2 && len > 2.5) {
       const ground = (al, o) => env ? env.groundAt(p0u + tu * al + nu * o, p0v + tv * al + nv * o) : yb + 0.6;
-      const edge = env ? env.roadEdge(p0u + tu * du, p0v + tv * du, nu, nv, 6) : -1;
+      const edge = stairClearance(env, p0u + tu * du, p0v + tv * du, tu, tv, nu, nv, 0.8, 6.5);
       const { bottom, height: H, steps: tr, rise, turn, land, tread, reach } = stairPlan(floorY, yb, du, len, edge, ground);
       const run = tr * tread;
       pSpan = turn > 0 ? [du - 0.8, du + 0.8 + run] : turn < 0 ? [du - 0.8 - run, du + 0.8] : [du - 0.8, du + 0.8];
@@ -16143,6 +16152,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return true;
     };
     const byBridge = (mx, my, h, d) => reg && reg.nDeck > 0 && world.nearestDeck(mx, my) < d && world._nd.z - h > 5;
+    const inWall = (mx, my, h, radius) => {
+      if (!world.walls) return false;
+      const w = world._wallNear(mx, my, true);
+      if (!w || w.end || w.top - w.foot < 1.25) return false;
+      return w.d < 0.55 || h < w.top - 0.35 && w.d < Math.min(4.25, radius + 0.35);
+    };
     if (kind !== "under") for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const gi = Math.round(mx0 / cell) + i, gj = Math.round(my0 / cell) + j;
       const r1 = hash2(gi * 3 + 1, gj * 3 + 7), r2 = hash2(gi * 5 + 11, gj * 5 + 3), r3 = hash2(gi * 7 + 5, gj * 7 + 13), r4 = hash2(gi + 91, gj + 17);
@@ -16166,6 +16181,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const h = world.groundH(mx, my, true);
       const g = world.g;
       if (g.water || g.edge < (kind === "trees" ? 2.5 : 16) || g.deck > -1e8) continue;
+      if (inWall(mx, my, h, 2.6)) continue;
       if (seen && byBridge(mx, my, h, kind === "trees" ? 7 : 14)) continue;
       if (overMouth(reg, mx, my, h)) continue;
       if (inRightOfWay(reg, mx, my)) continue;
@@ -16206,7 +16222,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (u3 > p * 1.8) continue;
         const h = world.groundH(mx, my, true), g = world.g;
         if (g.water || g.edge < 1.5 || g.deck > -1e8) continue;
-        if (u3 > (g.edge < 14 ? p * 1.8 : p)) continue;
+        if (u3 > (g.edge < 14 ? p * 1.8 : p) || inWall(mx, my, h, 1.55)) continue;
         if (world.sdfAt(mx, my) < 3 || overMouth(reg, mx, my, h) || inRightOfWay(reg, mx, my)) continue;
         if (near) {
           let hit = false;
@@ -16262,6 +16278,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         cyl(mx, my, h, p32);
         const rad = (tr.kinds ? tr.rec[q * 4 + 3] & 127 : tr.rec[q * 4 + 3]) * 0.1;
         const crown = clamp2(Math.min(rad || 3, Math.max(1, 0.6 * nn[q - tr.off[tI]])), 0.8, 12.7);
+        if (inWall(mx, my, h, crown)) continue;
         const lcv = lcAt(mx, my), yard = lcv === 16 || lcv === 1 || lcv === 2, r5 = hash2(gi * 11 + 3, gj * 13 + 1);
         const open = yard ? r5 < 0.65 : crown > 0.4 * tall && nn[q - tr.off[tI]] > 1.6 * crown;
         const sp2 = pickSpecies(conifer, mx, my, h, lcv, open, hash2(gi * 17 + 9, gj * 19 + 4));
