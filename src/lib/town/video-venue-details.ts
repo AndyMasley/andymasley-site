@@ -19,6 +19,11 @@ function registeredVenue(input:FacadeInput){
  * commercial mesh cannot enter this category/source/frame-qualified filter. */
 export function retireSupersededVideoFrontages(group:THREE.Group,origin:THREE.Vector3,inputs:FacadeInput[]):number {
   const rows=inputs.map(registeredVenue).filter((r):r is NonNullable<typeof r>=>!!r);
+  return retireShopFrontages(group,origin,rows);
+}
+
+type ShopFace={id:string;frame:Pick<Frame,'start'|'tangent'|'outward'>&{width:number;floor:number;top:number}};
+export function retireShopFrontages(group:THREE.Group,origin:THREE.Vector3,rows:ShopFace[]):number{
   if(!rows.length)return 0;
   group.updateMatrixWorld(true);
   const inverse=group.matrixWorld.clone().invert(),point=new THREE.Vector3(),retired=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>();
