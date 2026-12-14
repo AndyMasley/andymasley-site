@@ -34,12 +34,16 @@ async function view(p,name,o,ms=140000){
 }
 try{
  const scene=process.env.SCENE;
- const p=await boot(scene==='city'?'': '&q=med&leaves=1&shadow=2048&fresh=1');
+ const p=await boot(scene==='ramp'?'&q=med&at=220768.85,143865.47,48&shadow=2048&fresh=1':'&q=med&leaves=1&shadow=2048&fresh=1&at=148480,92275.5,57.65625');
  p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,135),r.failure().errorText));
  await p.setViewport({width:1100,height:619});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.72;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.85;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
  const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
- if(scene==='green') {
+ if(scene==='ramp') {
+  await shot('usone',220742,143842,31,32,-27,135000);
+  await shot('crossing',220748,143860,2.3,48,4,40000);
+  await shot('alewife',209521,130786,25,43,-26,120000);
+ }else if(scene==='square') {
    await shot('square',148511,92295,3.5,146,7,82000);
    await shot('library',148527,92270,2,86,6);
    await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,pitch:0,drive:true,snap:true,hours:14.5,run:false},20000);

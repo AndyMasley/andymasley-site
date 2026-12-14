@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        scene: [green, hall, city, evening]
+        scene: [sample, ramp, square]
     env:
       SCENE: ${{ matrix.scene }}
     runs-on: ubuntu-latest
@@ -33,4 +33,4 @@ jobs:
       - name: Exercise the public bundles
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+          if [ "$SCENE" = sample ]; then node --max-old-space-size=8192 .github/sample.mjs; else node .github/streets.mjs; fi

@@ -506,6 +506,10 @@
       }
       reg.hf = { n: nF, b: fb, p: fp, k: fk, len: fl, dv };
     }
+    if (DECKS) {
+      separateCrossings(reg);
+      nDeck = reg.nDeck;
+    }
     clearLawrenceRamp(reg);
     const gw = reg.gw = Math.ceil((RS2 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
@@ -1380,6 +1384,16 @@
     if (Math.abs(h12 - hw) > 0.15 && L2 - s < T) out += (h12 - hw) / 2 * (1 - smoothstep(0, T, L2 - s));
     return out;
   }
+  function deckHalfWidth(reg, ri, s) {
+    const hw = reg.rHw[ri], en = reg.rEnd[ri];
+    if (!en || en === 7 || reg.rCls[ri] > 13) return hw;
+    const a = reg.rStart[ri], len = reg.cum[a + reg.rCount[ri] - 1] - reg.cum[a];
+    const d = s - reg.cum[a], e = d < len * 0.5 ? 0 : 1;
+    if (en & 1 << e || Math.min(d, len - d) >= Math.min(40, 0.45 * len)) return hw;
+    if (!reg.endHw) endHw(reg);
+    const next = reg.endWay[ri * 2 + e];
+    return next >= 0 && reg.rEnd[next] ? paintHw(reg, ri, d) : hw;
+  }
   function parseTone(e, nRoads) {
     if (e.length < 8) return null;
     const dv = new DataView(e.buffer, e.byteOffset, e.byteLength), n = dv.getUint32(4, true);
@@ -1691,6 +1705,37 @@
     cum[deck] = cum[deck - 1] + Math.hypot(X - px[deck - 1], Y - py[deck - 1]);
     cum[a] = cum[b] - Math.hypot(X - px[b], Y - py[b]);
     return true;
+  }
+  var crossings = [
+    // class, vertices, first xyz, last xyz, upper span (2) or underpass (4)
+    [3, 8, 220774.15, 143870.1, 41.65, 220748.95, 143892.7, 41.65, 2],
+    // Route 129 over US 1
+    [6, 2, 209540.8, 130814.95, 2.2, 209566.55, 130822.55, 2, 4],
+    // Alewife station access
+    [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
+    // Storrow Drive ramp
+    [1, 6, 216435.6, 125319.6, -2.25, 216474.45, 125404.7, -1.05, 4]
+    // South Bay interchange
+  ];
+  function separateCrossings(reg) {
+    const { px, py, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
+    for (const [cls, n, x, y, z, u, v, h, kind] of crossings) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS2 + RM || Y > RS2 + RM) continue;
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (rEnd[i] || rTun[i] || rCount[i] !== n || rCls[i] !== cls) continue;
+        const a = rStart[i], b = a + n - 1;
+        if (Math.hypot(px[a] - X, py[a] - Y, pz[a] - z) > 0.09 || Math.hypot(px[b] + reg.x0 - u, py[b] + reg.y0 - v, pz[b] - h) > 0.09) continue;
+        rFlags[i] |= kind;
+        if (kind === 2) {
+          rEnd[i] = 4;
+          reg.nDeck++;
+        } else {
+          rTun[i] = 1;
+          reg.nTun++;
+        }
+      }
+    }
   }
   function highwayBed(reg, lx, ly, main, scratch) {
     const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
@@ -2263,7 +2308,8 @@
         if (tun && (t < 0 || t > 1) && pastDeckEnd(reg, ri2, lx, ly, DECK_JOINT, ~reg.rTunJ[ri2] & 3)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex = ux - dx2 * t, ey = uy - dy2 * t;
-        const d = Math.sqrt(ex * ex + ey * ey), edge = d - rHw[ri2] - (tun ? WALL_GAP : 0);
+        const width = en ? deckHalfWidth(reg, ri2, reg.cum[pi] + Math.sqrt(l2) * t) : rHw[ri2];
+        const d = Math.sqrt(ex * ex + ey * ey), edge = d - width - (tun ? WALL_GAP : 0);
         if (!deck && edge < 0 && rCls[ri2] <= 9) {
           if (rCls[ri2] <= 3) highway = true;
           if (firstRoad < 0) firstRoad = ri2;
@@ -2300,6 +2346,7 @@
       o.side = bside;
       o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * bt;
       o.s = reg.cum[bi] + len * bt;
+      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
       o.tx = dx * il;
       o.ty = dy * il;
       return best;
@@ -2799,7 +2846,8 @@
         if (t < 0 && en & 1 && pi === a0 || t > 1 && en & 2 && pi + 1 === b0) continue;
         if ((t < 0 || t > 1) && pastDeckEnd(reg, ri, lx, ly)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex = ux - dx * t, ey = uy - dy * t, ed = Math.sqrt(ex * ex + ey * ey) - rHw[ri];
+        const sAt = cum[pi] + Math.sqrt(l2) * t;
+        const ex = ux - dx * t, ey = uy - dy * t, ed = Math.sqrt(ex * ex + ey * ey) - deckHalfWidth(reg, ri, sAt);
         if (ed >= 2.6) continue;
         if (ed > 0 && gi.edge < 0) continue;
         const z = pz[pi] + (pz[pi + 1] - pz[pi]) * t;
@@ -2808,7 +2856,6 @@
           gi.deckRoad = ri;
           gi.deckReg = reg;
         }
-        const sAt = cum[pi] + Math.sqrt(l2) * t;
         let along2 = 1e9;
         if (en & 1) along2 = sAt - cum[a0];
         if (en & 2) along2 = Math.min(along2, cum[b0] - sAt);
@@ -2914,6 +2961,7 @@
       o.side = bside;
       o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * bt;
       o.s = reg.cum[bi] + len * bt;
+      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
       o.tx = dx * il;
       o.ty = dy * il;
       return o.d;
@@ -2923,7 +2971,7 @@
     onWayZ(reg, ri, mx, my) {
       const lx = mx - reg.x0, ly = my - reg.y0, a = reg.rStart[ri], n = reg.rCount[ri], px = reg.px, py = reg.py, pz = reg.pz, en = reg.rEnd[ri];
       if (pastDeckEnd(reg, ri, lx, ly, 0.3)) return null;
-      let best = 1e18, z = null;
+      let best = 1e18, z = null, station = 0;
       for (let q = a; q < a + n - 1; q++) {
         const dx = px[q + 1] - px[q], dy = py[q + 1] - py[q], l2 = dx * dx + dy * dy;
         if (l2 < 1e-6) continue;
@@ -2934,10 +2982,11 @@
         const ex = lx - px[q] - dx * t, ey = ly - py[q] - dy * t, d2 = ex * ex + ey * ey;
         if (d2 < best) {
           best = d2;
+          station = reg.cum[q] + Math.sqrt(l2) * t;
           z = pz[q] + (pz[q + 1] - pz[q]) * t;
         }
       }
-      return z !== null && Math.sqrt(best) - reg.rHw[ri] < 0.35 ? z : null;
+      return z !== null && Math.sqrt(best) - deckHalfWidth(reg, ri, station) < 0.35 ? z : null;
     }
     // The floor of tunnel way ri of region reg under (mx, my), or null where the point is off its roadway (more than
     // 0.35 m past its edge) or past one of its ends (a portal, or a joint's width past where the next tunnel way runs
