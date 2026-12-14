@@ -1,3 +1,4 @@
+import { chaseFraming } from './drive-framing';
 import { DriveLens } from './drive-lens';
 import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
@@ -466,6 +467,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       else renderer!.render(scene!,camera);
     };
     let lastWidth=0,lastHeight=0;
+    let chase=chaseFraming(1.6);
     const fit = (): void => {
       renderRequested = true;
       const box = canvas.getBoundingClientRect();
@@ -478,6 +480,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       cinematic?.setSize(box.width, box.height);
       resizeLens();
       camera.aspect = Math.max(1, box.width) / Math.max(1, box.height);
+      chase=chaseFraming(camera.aspect);
       camera.updateProjectionMatrix();
     };
     const createCinematic = (module: CinematicModule | undefined): void => {
@@ -1052,8 +1055,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         points.wantedTarget.fromArray(toWorld(engine.pose(20)[0])).addScaledVector(points.up, 1.5);
       } else {
         const wide = cameraMode === 'wide';
-        points.wantedEye.copy(points.car).addScaledVector(points.direction, wide ? -12 : -7.35).addScaledVector(points.up, wide ? 6.4 : 3.13);
-        points.wantedTarget.copy(points.car).addScaledVector(points.direction, wide ? 12 : 10.5).addScaledVector(points.up, wide ? 1.15 : 1.08);
+        points.wantedEye.copy(points.car).addScaledVector(points.direction, wide ? -12 : -chase.back).addScaledVector(points.up, wide ? 6.4 : chase.up);
+        points.wantedTarget.copy(points.car).addScaledVector(points.direction, wide ? 12 : 10.5).addScaledVector(points.up, wide ? 1.15 : chase.lookHeight);
       }
       const smoothing = firstFrame ? 1 : 1 - Math.exp(-elapsed * (cameraMode === 'hood' ? 18 : steady() ? 12 : 7));
       points.eye.lerp(points.wantedEye, smoothing);
@@ -1085,6 +1088,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       if (firstFrame) renderRequested = true;
       firstFrame = false;
       const automaticSun=quality==='auto'&&renderer!.shadowMap.enabled;
+      world!.vehicleSun.follow(car!,SUN_OFFSET,automaticSun && car!.visible);
       if(!automaticSun || preparing || shadowCache.refresh(points.car.x,points.car.z,now)){
         // Keep a margin on every side of the cached map for sharp turns.
         shadowAnchor(shadowFocus.copy(points.car).addScaledVector(points.direction,automaticSun?23:SHADOW_LEAD),sun.target.position);
