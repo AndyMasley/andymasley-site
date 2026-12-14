@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { fitBrightwork, fitLamps, fitTrim, fitWheels, fleetBodyMatrix } from './fleet-finish';
+import { finishFleet, fleetBodyMatrix, fleetShadow } from './fleet-finish';
+import { coachwork, fleetPart } from './motorpool';
 import { contactGeometry, finishContact } from './vehicle-contact';
 import template from '../../../data/derived/town/parked-vehicle-template.json';
 import clearance from '../../../data/derived/town/parked-clearance.json';
@@ -37,59 +38,32 @@ export function parkedPlacements(bays: readonly ParkingBay[], height: (p: XY) =>
   return selected;
 }
 
-function decode(value: string): Uint8Array {
-  const raw = atob(value), array = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) array[i] = raw.charCodeAt(i);
-  return array;
-}
-
 type TemplatePart = (typeof template.parts)[number];
-
-/** One part of the packed parked-car template as renderable geometry. */
-function unpack(part: TemplatePart): THREE.BufferGeometry {
-  const packed = decode(part.positions), normals = decode(part.normals), indices = decode(part.indices);
-  const source = new Int16Array(packed.buffer), nn = new Int8Array(normals.buffer);
-  const positions = Float32Array.from(source, v => v / template.positionScale), normal = Float32Array.from(nn, v => v / template.normalScale);
-  const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3)); geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3)); geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(indices.buffer), 1));
-  geometry.normalizeNormals(); return geometry;
-}
 
 const isContact = (part: TemplatePart) => /LED lamps/.test(part.name);
 const unsprung = (part: TemplatePart) => isContact(part) || /rubber/.test(part.name);
 
 function partGeometry(part: TemplatePart, distant = false) {
-  let geometry = isContact(part) ? contactGeometry() : unpack(part);
-  if (/aluminum/.test(part.name)) geometry = fitBrightwork(geometry, unpack(template.parts.find(isContact)!));
-  if (/soft black/.test(part.name)) geometry = fitTrim(geometry);
-  if (/tail lamps/.test(part.name)) geometry = fitLamps(geometry);
-  if (/rubber/.test(part.name)) geometry = fitWheels(geometry, distant);
-  if (/glass/.test(part.name)) {
-    // The packed roof overlaps the upper third of the back window. Bring
-    // just the top pair of vertices forward to meet the new window seals.
-    const positions = geometry.getAttribute('position');
-    for (let i = 0; i < positions.count; i++) {
-      if (positions.getY(i) > 1.45 && positions.getZ(i) > 1.07) positions.setZ(i, 1.105);
-    }
-  }
-  geometry.computeBoundingBox();
+  const geometry = isContact(part) ? contactGeometry() : coachwork(fleetPart(part.name), distant);
+  if (!geometry.boundingBox) geometry.computeBoundingBox();
   if (!geometry.boundingSphere) geometry.computeBoundingSphere();
   const triangles = (geometry.index?.count ?? geometry.getAttribute('position').count) / 3;
   return { geometry, painted: /deep teal/.test(part.name), triangles };
 }
 
-function partMaterial(part: TemplatePart): THREE.MeshStandardMaterial {
-  const painted = /deep teal/.test(part.name), glass = /glass/.test(part.name);
-  const material = new THREE.MeshStandardMaterial({ color: painted ? 0xffffff : part.color, roughness: glass ? .2 : part.roughness, metalness: part.metalness, envMapIntensity: glass ? .7 : .45 });
-  material.name = painted ? 'Parked | graphite' : part.name;
+function partMaterial(part: TemplatePart, moving = false): THREE.MeshStandardMaterial {
+  const role = fleetPart(part.name);
+  const material = new THREE.MeshStandardMaterial({
+    color: role === 'glass' ? 0x26394a : 0xffffff, vertexColors: !isContact(part),
+    roughness: role === 'metal' ? .28 : part.roughness,
+    metalness: role === 'metal' ? .42 : part.metalness, envMapIntensity: .62
+  });
+  material.name = role === 'paint' ? 'Parked | graphite' : part.name;
   material.userData.townCrafted = true;
   if (isContact(part)) {
     material.name = 'Fleet | soft contact shade';
     finishContact(material);
-  } else if (/rubber|aluminum/.test(part.name)) {
-    material.color.setHex(0xffffff); material.vertexColors = true;
-    if (/aluminum/.test(part.name)) { material.metalness = .46; material.roughness = .32; }
-  } else if (/tail lamps/.test(part.name)) material.color.setHex(0x971e20);
-  else if (glass) material.color.setHex(0x213039);
+  } else finishFleet(material, role, moving);
   return material;
 }
 
@@ -104,13 +78,17 @@ export class TemplateFleet {
   /** Lit tail lamps, drawn over the lamps of braking or stopped cars only. */
   readonly brakes: THREE.InstancedMesh;
   private readonly body = new THREE.Matrix4();
+  private readonly spin: THREE.InstancedBufferAttribute;
   constructor(readonly capacity: number, label: string) {
     this.group.name = label;
+    this.spin = new THREE.InstancedBufferAttribute(new Float32Array(capacity*2),2).setUsage(THREE.DynamicDrawUsage);
     for (const part of template.parts) {
-      const { geometry, painted } = partGeometry(part), material = partMaterial(part);
+      const { geometry, painted } = partGeometry(part), material = partMaterial(part, true);
       const mesh = new THREE.InstancedMesh(geometry, material, capacity);
       mesh.name = label; mesh.count = 0; mesh.frustumCulled = false;
       mesh.userData.unsprung = unsprung(part);
+      if (!unsprung(part)) fleetShadow(mesh);
+      else if (!isContact(part)) geometry.setAttribute('axleSpin', this.spin);
       mesh.castShadow = !isContact(part); mesh.receiveShadow = !isContact(part); mesh.userData.townCrafted = true; mesh.userData.category = 'cars';
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       if (painted) { mesh.userData.painted = true; for (let i = 0; i < capacity; i++) mesh.setColorAt(i, new THREE.Color(1, 1, 1)); }
@@ -119,6 +97,7 @@ export class TemplateFleet {
     const lamps = template.parts.find(part => /tail lamps/.test(part.name)) ?? template.parts[0];
     // Scene-referred red above 1 so the lit lamp reads (and blooms) in daylight.
     const glow = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(2.4, 0.1, 0.04, THREE.LinearSRGBColorSpace), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    finishFleet(glow, 'brakes', true);
     glow.name = `${label} | brake lights`;
     this.brakes = new THREE.InstancedMesh(partGeometry(lamps).geometry, glow, capacity);
     this.brakes.name = `${label} | brake lights`; this.brakes.count = 0; this.brakes.frustumCulled = false; this.brakes.userData.townCrafted = true;
@@ -129,12 +108,14 @@ export class TemplateFleet {
   setBrake(i: number, matrix: THREE.Matrix4, id = 1): void { this.brakes.setMatrixAt(i, fleetBodyMatrix(this.body, matrix, id)); }
   commitBrakes(count: number): void { this.brakes.count = count; this.brakes.instanceMatrix.needsUpdate = true; }
   /** Places car `i`; the painted body takes `color`. */
-  set(i: number, matrix: THREE.Matrix4, color: THREE.Color, id = 1): void {
+  set(i: number, matrix: THREE.Matrix4, color: THREE.Color, id = 1, angle = 0): void {
+    this.spin.setXY(i, Math.cos(angle), Math.sin(angle));
     fleetBodyMatrix(this.body, matrix, id);
     for (const mesh of this.meshes) { mesh.setMatrixAt(i, mesh.userData.unsprung ? matrix : this.body); if (mesh.userData.painted) mesh.setColorAt(i, color); }
   }
   /** Shows the first `count` cars. */
   commit(count: number): void {
+    this.spin.needsUpdate = true;
     for (const mesh of this.meshes) {
       mesh.count = count; mesh.instanceMatrix.needsUpdate = true;
       if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
@@ -169,7 +150,8 @@ export function addParkedLife(group: THREE.Group, origin: V3, level: number, pla
     let material = shared?.get(part.name);
     if (!material) { material = partMaterial(part); shared?.set(part.name, material); }
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length); mesh.name = label;
-    mesh.castShadow = !isContact(part); mesh.receiveShadow = !isContact(part); mesh.userData.townCrafted = true; mesh.userData.category = 'cars'; mesh.userData.appearanceBasis = template.basis;
+    if (!unsprung(part)) fleetShadow(mesh);
+    mesh.castShadow = !isContact(part); mesh.receiveShadow = !isContact(part); mesh.userData.townCrafted = true; mesh.userData.category = 'cars'; mesh.userData.appearanceBasis = 'Illustrative unbranded fleet on the authored wheelbase. Vehicle types, colors and occupancy are estimated.';
     (unsprung(part) ? matrices : bodies).forEach((m, i) => { mesh.setMatrixAt(i, m); if (painted) mesh.setColorAt(i, new THREE.Color(placements[i].color)); });
     mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; mesh.computeBoundingBox(); mesh.computeBoundingSphere(); group.add(mesh);
     triangles += count * placements.length; draws++;

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { twilight, wetness } from './weather';
 
 /**
  * Desktop Automatic draws the street exactly once. One fullscreen triangle
@@ -15,6 +16,8 @@ uniform vec2 sunUV;
 uniform float sunWeight;
 uniform float focalPixels;
 uniform float detail;
+uniform float evening;
+uniform float damp;
 varying vec2 imagePoint;
 
 vec3 source(vec2 uv) {
@@ -106,7 +109,19 @@ void main() {
   float z=distanceAt(uv);
   float shade=contact(z);
   clean *= mix(vec3(shade),vec3(1.),smoothstep(.36,2.0,value(clean))*.55);
-  clean += sunlight(uv);
+  clean += sunlight(uv)*(1.-evening);
+  // Small bright emitters scatter into their immediate surroundings. This
+  // samples existing scene radiance only, never another render of the town.
+  if(evening>.01 && detail>.5) {
+    vec2 glow = pixel*3.4;
+    vec3 flare = max(mean-vec3(.72),vec3(0.))*.094;
+    flare += max(source(uv+glow)-vec3(.91),vec3(0.))*.012;
+    flare += max(source(uv-glow)-vec3(.91),vec3(0.))*.012;
+    glow.x = -glow.x;
+    flare += max(source(uv+glow)-vec3(.91),vec3(0.))*.012;
+    flare += max(source(uv-glow)-vec3(.91),vec3(0.))*.012;
+    clean += flare*evening;
+  }
   if(detail>.5 && value(hi)>.75) clean += max(mean-vec3(.84),vec3(0.))*.025;
   gl_FragColor=vec4(clean,1.);
   #include <tonemapping_fragment>
@@ -115,7 +130,8 @@ void main() {
   vec3 printColor = clamp(gl_FragColor.rgb,0.,1.);
   float lum = value(printColor);
   vec3 split = mix(vec3(.968,1.,1.049),vec3(1.044,1.009,.963),smoothstep(.23,.83,lum));
-  printColor = mix(vec3(lum),printColor,1.095);
+  printColor = mix(vec3(lum),printColor,1.095+.055*damp);
+  split = mix(split,vec3(.98,.992,1.032),evening*.66);
   printColor = mix(printColor,smoothstep(vec3(0.),vec3(1.),printColor),.205);
   printColor = printColor*split+vec3(.009,.013,.018)*(1.-lum);
   vec2 lens=(uv-.5)*vec2(1.,.83);
@@ -153,7 +169,7 @@ export class DriveLens {
   private readonly uniforms = {
     radiance: {value:this.target.texture}, sceneDepth: {value:this.target.depthTexture},
     clip:{value:new THREE.Vector2()}, pixel:{value:new THREE.Vector2()}, sunUV:{value:new THREE.Vector2()},
-    sunWeight:{value:0}, focalPixels:{value:1}, detail:{value:1},
+    sunWeight:{value:0}, evening:twilight, damp:wetness, focalPixels:{value:1}, detail:{value:1},
   };
   private readonly screenCamera = new THREE.Camera();
   private readonly triangle = new THREE.Mesh(

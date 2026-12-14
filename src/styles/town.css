@@ -1421,3 +1421,35 @@ body:has(.town-game.town-expanded) {
   }
   .town-game[data-mode="drive"] .town-map { bottom: 18px; overflow: hidden; width: clamp(132px,12vw,174px); }
 }
+
+/* Keep the toolbar, pause and recovery actions available in the clear view. */
+.town-game[data-clean="true"] :is(.town-hud,.town-exploration,.town-touch,.town-onfoot) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.town-game[data-clean="true"] .town-canvas:focus { outline-color: transparent; }
+.town-exploration [data-town-weather] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 104px;
+}
+.town-exploration [data-town-weather]::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: linear-gradient(155deg,#8aa5cc 15%,#ffdba0 68%,#d99657);
+  box-shadow: inset 0 0 0 1px #ffffff45;
+}
+.town-game[data-sky="Blue hour"] [data-town-weather]::before {
+  background: linear-gradient(155deg,#325ab4,#aa99ce 55%,#ff9f73);
+}
+.town-game[data-sky="Golden hour"] [data-town-weather]::before {
+  background: linear-gradient(155deg,#fff6d5,#ffa953);
+}
+@media(max-width:560px) {
+  .town-game[data-mode="foot"] .town-exploration [data-town-weather] { display:none; }
+  .town-exploration [data-town-weather] { min-width: unset; }
+}

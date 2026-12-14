@@ -1,3 +1,4 @@
+import { lightFixture } from './weather';
 import { clearAuthoredProp, type AuthoredPropCorrections } from './authored-prop-clearance';
 import * as THREE from 'three';
 import type { NetworkData, RoadEdge } from './engine';
@@ -216,6 +217,7 @@ export class StreetDressing {
       signPost: standard('galvanized sign post', '#a3a8a4', 0.42, 0.75),
       wire: wireMaterial(this.viewport),
     };
+    lightFixture(this.materials.lamp);
     weatheredTimber(this.materials.wood);
   }
 

@@ -102,7 +102,45 @@ describe('baked leaf cluster volume', () => {
       expect(leaf.geometry.getAttribute('uv').array).toEqual(sourceLeaf.geometry.getAttribute('uv').array);
       leaf.geometry.computeBoundingBox(); sourceLeaf.geometry.computeBoundingBox();
       for (const side of ['min', 'max'] as const) for (const axis of ['x', 'y', 'z'] as const) expect(leaf.geometry.boundingBox![side][axis]).toBeCloseTo(sourceLeaf.geometry.boundingBox![side][axis], 6);
-      if (create === createBroadleafPrototype) expect(leaf.geometry.getAttribute('position').array).toEqual(sourceLeaf.geometry.getAttribute('position').array);
+      // The original cylindrical crown had a wider crest than middle.
+      // Each new habit has a narrower crest, rounded, spreading or tapered.
+      const p = leaf.geometry.getAttribute('position'), bounds = leaf.geometry.boundingBox!;
+      let upper = 0, topCount = 0, waist = 0, waistCount = 0;
+      for (let i = 0; i < p.count; i++) {
+        const height = (p.getY(i) - bounds.min.y) / (bounds.max.y - bounds.min.y);
+        const radius = Math.hypot(p.getX(i), p.getZ(i));
+        if (height >= .9) { upper += radius; topCount++; }
+        if (height >= .3 && height < .55) { waist += radius; waistCount++; }
+      }
+      const taper = (upper / topCount) / (waist / waistCount);
+      if (create === createBroadleafPrototype) { expect(taper).toBeGreaterThan(.55); expect(taper).toBeLessThan(.75); }
+      if (create === createOpenBroadleafPrototype) { expect(taper).toBeGreaterThan(.75); expect(taper).toBeLessThan(.95); }
+      if (create === createConiferPrototype) expect(taper).toBeLessThan(.55);
+      const join = variant.userData.townTrunkJoin;
+      expect(Math.hypot(join.top[0], join.top[2])).toBeLessThan(join.topRadius);
+      // Every original twig card retains its orientation. Grounded branches
+      // use a shorter index buffer, with the original vertex numbering.
+      for (const mesh of meshes) {
+        const source = sourceMeshes.find(m => m.material === mesh.material)!;
+        const ix = mesh.geometry.index!, original = source.geometry.getAttribute('position');
+        const bent = mesh.geometry.getAttribute('position');
+        const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+        const face = (points: typeof original, i: number, target: THREE.Vector3) => {
+          a.fromBufferAttribute(points, ix.getX(i));
+          b.fromBufferAttribute(points, ix.getX(i + 1));
+          c.fromBufferAttribute(points, ix.getX(i + 2));
+          return target.crossVectors(b.sub(a), c.sub(a));
+        };
+        const oldFace = new THREE.Vector3(), newFace = new THREE.Vector3();
+        let minDirection = 1, totalArea = 0, originalArea = 0;
+        for (let i = 0; i < ix.count; i += 3) {
+          originalArea += face(original, i, oldFace).length();
+          totalArea += face(bent, i, newFace).length();
+          minDirection = Math.min(minDirection, oldFace.normalize().dot(newFace.normalize()));
+        }
+        expect(minDirection).toBeGreaterThan(mesh === leaf ? .99 : .3);
+        expect(totalArea).toBeLessThan(originalArea);
+      }
       for (const mesh of meshes) {
         const normal = mesh.geometry.getAttribute('normal');
         for (let i = 0; i < normal.count; i++) expect(Math.hypot(normal.getX(i), normal.getY(i), normal.getZ(i))).toBeCloseTo(1, 5);

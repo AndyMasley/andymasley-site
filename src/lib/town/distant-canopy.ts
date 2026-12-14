@@ -45,6 +45,9 @@ export function createDistantCanopyPrototype(base: THREE.Group): THREE.Group {
       const bounds = geometry.boundingBox!.clone(), size = bounds.getSize(new THREE.Vector3());
       if (![size.x, size.y, size.z].every(value => Number.isFinite(value) && value > 0)) throw new Error('Distant canopy requires finite crown dimensions.');
       const colors = new Float32Array(position.count * 3), originalColors = geometry.getAttribute('color');
+      // Tapered leaders already carry broken tiers in the common crown
+      // profile. A full second displacement twists their narrow triangles.
+      const pine = base.userData.townConiferVariant, relief = pine ? .62 : 1;
       for (let i = 0; i < position.count; i++) {
         const x = (position.getX(i) - bounds.min.x) / size.x - .5;
         const z = (position.getZ(i) - bounds.min.z) / size.z - .5;
@@ -55,11 +58,11 @@ export function createDistantCanopyPrototype(base: THREE.Group): THREE.Group {
         // distance the retained hull reads as crown layers instead of a ball.
         const angle = Math.atan2(z, x);
         const scallop = Math.sin(angle * 6 + t * 7.1) * Math.sin(t * Math.PI * 3 + .4);
-        const spread = 1 + .040 * envelope * Math.sin(angle * 3 + t * 4.2) + .027 * clump + .032 * envelope * scallop;
+        const spread = 1 + relief * (.040 * envelope * Math.sin(angle * 3 + t * 4.2) + .027 * clump + .032 * envelope * scallop);
         position.setXYZ(i,
-          bounds.min.x + size.x * (.5 + x * spread + .013 * envelope),
-          bounds.min.y + size.y * (t + .019 * envelope * clump + .009 * envelope * scallop),
-          bounds.min.z + size.z * (.5 + z * spread - .009 * envelope));
+          bounds.min.x + size.x * (.5 + x * spread + .013 * envelope * relief),
+          bounds.min.y + size.y * (t + relief * envelope * (.019 * clump + .009 * scallop)),
+          bounds.min.z + size.z * (.5 + z * spread - .009 * envelope * relief));
       }
       geometry.computeBoundingBox();
       const nextBounds = geometry.boundingBox!, nextSize = nextBounds.getSize(new THREE.Vector3());
@@ -92,7 +95,6 @@ export function createDistantCanopyPrototype(base: THREE.Group): THREE.Group {
         const exposure = THREE.MathUtils.smoothstep(cluster.y, -.55, .80);
         const recess = THREE.MathUtils.smoothstep(pocket, .16, .32);
         const shade = .67 + .17 * THREE.MathUtils.smoothstep(t, .05, .95) + .16 * exposure - .075 * recess;
-        const pine = base.userData.townConiferVariant;
         colors[i * 3] = shade * (.99 + t * .025) * (originalColors?.getX(i) ?? 1) * (pine ? EVERGREEN_TINT[0] : 1);
         colors[i * 3 + 1] = shade * (originalColors?.getY(i) ?? 1) * (pine ? EVERGREEN_TINT[1] : 1);
         colors[i * 3 + 2] = shade * (1.015 - t * .055) * (originalColors?.getZ(i) ?? 1) * (pine ? EVERGREEN_TINT[2] : 1);

@@ -58,7 +58,7 @@ import type { CurbParking } from './curb-parking';
 import type { RoadsideCommerce } from './roadside-commerce';
 
 type TreePlan = { near: Set<number>; shadows: Set<number>; excluded: Set<number>; key: string };
-type LoadedTile = { group: THREE.Group; level: number; lastUsed: number; trees?: THREE.Group; treeRows?: number[][]; treeExcluded?: Set<number>; treeSourceExcluded?: Set<number>; treeGroundGaps?: number[]; treeGround?: TreeGroundSampler; treePlan?: TreePlan; occluders?: THREE.Mesh[]; geometryBytes?: number; detailRetryAt?: number; detailAttempts?: number };
+type LoadedTile = { group: THREE.Group; level: number; lastUsed: number; trees?: THREE.Group; treeRows?: number[][]; treeExcluded?: Set<number>; treeSourceExcluded?: Set<number>; treeGroundGaps?: number[]; treeGround?: TreeGroundSampler; treePlan?: TreePlan; treeExtent?: {rows: number[][]; minX: number; maxX: number; minZ: number; maxZ: number}; occluders?: THREE.Mesh[]; geometryBytes?: number; detailRetryAt?: number; detailAttempts?: number };
 type MaterialEntry = { material: THREE.Material; refs: number; textures: string[] };
 type TileSelection = { tile: TownTile; distance: number; ahead: number };
 export type NeighborhoodProgress = { loaded: number; total: number };
@@ -70,6 +70,21 @@ export type NeighborhoodPreparationResult = NeighborhoodProgress & { timedOut: b
  * Desktop shadows cover the nearest crowns ahead of and around the car. */
 export const TREE_SHADOW_CAP = 64;
 const TREE_SHADOW_ENTER_M = 110;
+
+// Our tiled release uses half open cells, with north at the more negative Z.
+// A custom manifest with shifted cells retains the original ordered lookup.
+function indexCells(manifest: WorldManifest): Map<number, Map<number, TownTile>> | undefined {
+  const size = manifest.tileSizeM ?? 250;
+  const columns = new Map<number, Map<number, TownTile>>();
+  for (const tile of manifest.tiles) {
+    const x = tile.origin[0] / size, z = tile.origin[2] / size;
+    if (!Number.isInteger(x) || !Number.isInteger(z)) return;
+    let column = columns.get(x);
+    if (!column) columns.set(x, column = new Map());
+    if (!column.has(z)) column.set(z, tile);
+  }
+  return columns;
+}
 
 export class TownWorld {
   readonly metrics: WorldMetrics = { pending: 0, loaded: 0, triangles: 0, bytes: 0, errors: 0 };
@@ -88,6 +103,7 @@ export class TownWorld {
   private leases = new WeakMap<THREE.Object3D, Set<string>>();
   private releasedGroups = new WeakSet<THREE.Object3D>();
   private treeBufferRows = new WeakMap<THREE.InstancedMesh, number[][]>();
+  private closeTreeForms = new WeakMap<THREE.Group, { rows: number[][]; near: Set<number>; forms: (TreeForm | undefined)[] }>();
   private frozenTileTransforms = new WeakSet<THREE.Object3D>();
   private prototypes: THREE.Group[] = [];
   private coniferPrototypes = new Map<number, THREE.Group>();
@@ -111,6 +127,7 @@ export class TownWorld {
   private preparingAt: V3 | null = null;
   private preparingNeighborhood: { position: V3; lookAhead: V3; selected: TileSelection[]; signal?: AbortSignal } | null = null;
   private readonly tileDefinitions: Map<string, { tile: TownTile; order: number }>;
+  private readonly cells: ReturnType<typeof indexCells>;
   private sharedAbort = new AbortController();
   private initialization?: Promise<void>;
   private surfaceLibraryPreparation?: Promise<void>;
@@ -180,7 +197,12 @@ export class TownWorld {
 
   constructor(readonly manifest: WorldManifest, readonly manifestUrl: string, readonly onChange: () => void) {
     this.tileDefinitions = new Map(manifest.tiles.map((tile, order) => [tile.id, { tile, order }]));
+    this.cells = indexCells(manifest);
     this.root.name = 'Webster scenery';
+    // Like the parent Scene, this is an identity transform. Composing it in
+    // Three r160 every frame forces *all* descendants to update, even frozen
+    // ones. Leave world traversal enabled for streamed groups and new grass.
+    this.root.matrixAutoUpdate = false;
     if (new URL(manifestUrl).pathname.endsWith(`/${release.directory}/manifest.json`)) {
       if (overviewCatalog.sourceManifestSha256 !== release.manifestSha256) throw new Error('The distant town belongs to a different scenery release.');
       this.distantTown = new TownOverview(overviewCatalog as OverviewCatalog);
@@ -525,6 +547,10 @@ export class TownWorld {
       }
     });
     group.updateMatrixWorld(true);
+    // Only suppress traversal of the adopted static branches. New children
+    // (notably grass) update normally. An explicit forced update still
+    // reaches every object when late dressing changes the tile.
+    for (const child of group.children) child.matrixWorldAutoUpdate = false;
   }
 
   /** Street details return automatically when the explorer lands or boards. */
@@ -597,9 +623,16 @@ export class TownWorld {
   }
 
   private selectTiles(position: V3, lookAhead: V3, radius = this.low ? 620 : 950, limit = this.low ? 26 : 48): TileSelection[] {
-    return this.manifest.tiles
-      .map(tile => ({ tile, distance: Math.sqrt(boundsDistanceSquared(tile.bounds, position)), ahead: Math.sqrt(boundsDistanceSquared(tile.bounds, lookAhead)) }))
-      .filter(({ distance, ahead }) => distance < radius || ahead < Math.min(radius, this.low ? 240 : 350))
+    const nearby: TileSelection[] = [];
+    const aheadRadius = Math.min(radius, this.low ? 240 : 350);
+    for (const tile of this.manifest.tiles) {
+      const distance = boundsDistanceSquared(tile.bounds, position);
+      const ahead = boundsDistanceSquared(tile.bounds, lookAhead);
+      if (distance < radius * radius || ahead < aheadRadius * aheadRadius) {
+        nearby.push({ tile, distance: Math.sqrt(distance), ahead: Math.sqrt(ahead) });
+      }
+    }
+    return nearby
       .sort((a, b) => Number(this.ownsCell(b.tile, position)) - Number(this.ownsCell(a.tile, position)) || Math.min(a.distance, a.ahead + 80) - Math.min(b.distance, b.ahead + 80))
       .slice(0, limit);
   }
@@ -617,8 +650,9 @@ export class TownWorld {
     const selected = this.preparingAt ? this.readinessTiles(position).map(tile => ({ tile, distance: Math.sqrt(boundsDistanceSquared(tile.bounds, position)), ahead: 0 }))
       : neighborhood?.selected ?? this.selectTiles(position, lookAhead);
     const desired = new Map<string, number>();
-    this.refreshTreeGrounding(selected.map(({ tile }) => tile));
-    const treePlans = this.planTrees(selected.map(({ tile }) => tile));
+    const visibleTiles = selected.map(({ tile }) => tile);
+    this.refreshTreeGrounding(visibleTiles);
+    const treePlans = this.planTrees(visibleTiles);
     for (const { tile, distance: horizontal } of selected) {
       const distance = preparing ? horizontal : this.detailDistance(horizontal);
       let level = chooseLod(tile, distance, this.low);
@@ -636,7 +670,7 @@ export class TownWorld {
         if (cached.treeRows && treePlan && cached.treePlan?.key !== treePlan.key) {
           cached.trees = this.buildTrees(cached.treeRows, tile.origin, treePlan, evergreens(cached.group.userData.treeFamilies, cached.treeRows.length), cached.trees);
           cached.treePlan = treePlan;
-          this.root.add(cached.trees);
+          if (!cached.trees.parent) this.root.add(cached.trees);
         }
         if (cached.trees) cached.trees.visible = horizontal < (this.low ? 500 : 800);
       }
@@ -704,12 +738,15 @@ export class TownWorld {
    * meshes without traversing trees, grass, transparent water or the backdrop. */
   cameraOccluders(position: V3, radius = 30): readonly THREE.Mesh[] {
     const meshes: THREE.Mesh[] = [];
-    const candidates = [...this.loaded].flatMap(([id, loaded]) => {
+    const candidates: { tile: TownTile; order: number }[] = [];
+    for (const [id, loaded] of this.loaded) {
+      if (!loaded.group.visible || !loaded.occluders?.length) continue;
       const definition = this.tileDefinitions.get(id);
-      return definition && loaded.group.visible && boundsDistanceSquared(definition.tile.bounds, position) <= radius * radius ? [{ ...definition, loaded }] : [];
-    }).sort((a, b) => a.order - b.order);
-    for (const { loaded } of candidates) {
-      meshes.push(...(loaded.occluders ?? []));
+      if (definition && boundsDistanceSquared(definition.tile.bounds, position) <= radius * radius) candidates.push(definition);
+    }
+    candidates.sort((a, b) => a.order - b.order);
+    for (const { tile } of candidates) {
+      meshes.push(...this.loaded.get(tile.id)!.occluders!);
     }
     return meshes;
   }
@@ -769,14 +806,23 @@ export class TownWorld {
     };
   }
 
+  private cellOwner(position: V3): TownTile | undefined {
+    if (!this.cells) return this.manifest.tiles.find(tile => this.ownsCell(tile, position));
+    const size = this.manifest.tileSizeM ?? 250;
+    return this.cells.get(Math.floor(position[0] / size))?.get(Math.ceil(position[2] / size));
+  }
+
   private readinessTiles(position: V3): TownTile[] {
-    const owner = this.manifest.tiles.find((tile) => this.ownsCell(tile, position));
+    const owner = this.cellOwner(position);
     if (owner?.lods.length) return [owner];
     return this.manifest.tiles.filter((tile) => tile.lods.length && boundsDistanceSquared(tile.bounds, position) < 1);
   }
 
   isReadyAt(position: V3): boolean {
-    return this.readinessTiles(position).every((tile) => this.loaded.has(tile.id));
+    const owner = this.cellOwner(position);
+    if (owner?.lods.length) return this.loaded.has(owner.id);
+    // The car can also be on geometry spilling out of a source square.
+    return this.manifest.tiles.every(tile => !tile.lods.length || boundsDistanceSquared(tile.bounds, position) >= 1 || this.loaded.has(tile.id));
   }
 
   async prepareAt(position: V3, timeoutMs = 25000): Promise<void> {
@@ -940,23 +986,42 @@ export class TownWorld {
     const plans = new Map<string, TreePlan>();
     const candidates: { id: string; index: number; score: number }[] = [];
     const nearRadius = this.low ? 120 : 200;
+    const maxDistanceSq = (nearRadius + 20) ** 2;
+    const heightSq = this.explorationHeight ** 2;
     for (const tile of tiles) {
       const cached = this.loaded.get(tile.id);
       if (!cached?.treeRows) continue;
       const plan: TreePlan = { near: new Set(), shadows: new Set(), excluded: cached.treeExcluded ?? new Set(), key: '' };
+      plans.set(tile.id, plan);
+      // Rows may cross a tile boundary. Cache their actual footprint so
+      // distant woods can be ruled out as a group, including the exit band.
+      if (cached.treeExtent?.rows !== cached.treeRows) {
+        let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+        for (const row of cached.treeRows) {
+          const x = row[0] + tile.origin[0], z = row[2] + tile.origin[2];
+          minX = Math.min(minX, x); maxX = Math.max(maxX, x);
+          minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+        }
+        cached.treeExtent = { rows: cached.treeRows, minX, maxX, minZ, maxZ };
+      }
+      const { minX, maxX, minZ, maxZ } = cached.treeExtent;
+      const east = Math.max(minX - this.position[0], 0, this.position[0] - maxX);
+      const south = Math.max(minZ - this.position[2], 0, this.position[2] - maxZ);
+      if (east * east + south * south + heightSq >= maxDistanceSq) continue;
       cached.treeRows.forEach((row, index) => {
         if (plan.excluded.has(index)) return;
-        const distance = Math.hypot(row[0] + tile.origin[0] - this.position[0], row[2] + tile.origin[2] - this.position[2], this.explorationHeight);
+        const dx = row[0] + tile.origin[0] - this.position[0], dz = row[2] + tile.origin[2] - this.position[2];
+        const distanceSq = dx * dx + dz * dz + heightSq;
+        if (distanceSq >= maxDistanceSq) return;
         // Per-anchor LOD, with a 20m exit band to avoid rebuilding at the boundary.
         const wasNear = cached.treePlan?.near.has(index);
-        if (distance < nearRadius + (wasNear ? 20 : 0)) plan.near.add(index);
+        if (wasNear || distanceSq < nearRadius * nearRadius) plan.near.add(index);
         const wasShadow = cached.treePlan?.shadows.has(index);
         // Enter/leave with a 10m band; the global cap is across all visible tiles.
-        if (this.treeShadows && distance < TREE_SHADOW_ENTER_M + (wasShadow ? 10 : 0)) {
-          candidates.push({ id: tile.id, index, score: distance - (wasShadow ? 8 : 0) });
+        if (this.treeShadows && distanceSq < (TREE_SHADOW_ENTER_M + (wasShadow ? 10 : 0)) ** 2) {
+          candidates.push({ id: tile.id, index, score: Math.sqrt(distanceSq) - (wasShadow ? 8 : 0) });
         }
       });
-      plans.set(tile.id, plan);
     }
     candidates.sort((a, b) => a.score - b.score || a.id.localeCompare(b.id) || a.index - b.index);
     for (const candidate of candidates.slice(0, TREE_SHADOW_CAP - (this.treeShadows ? this.boundaryContext?.shadowDemand(this.position) ?? 0 : 0))) plans.get(candidate.id)!.shadows.add(candidate.index);
@@ -988,22 +1053,42 @@ export class TownWorld {
     const trunkJoin = (form: TreeForm): TrunkJoin | undefined => (form.renderFamily === 'conifer' ? this.coniferPrototypes.get(nearIndex)
       : form.crownVariant === 'open' && this.openBroadleafPrototypes.has(nearIndex) ? this.openBroadleafPrototypes.get(nearIndex)
       : this.broadleafPrototypes.get(nearIndex))?.userData.townTrunkJoin;
+    // Both crown LODs carry the identical trunk frame. Build just the visible
+    // form for each anchor and reuse it across shadow changes. Retain these
+    // objects only on nearby tiles, until their last close tree drops out.
+    const old = this.closeTreeForms.get(group);
+    const forms = rows.map((row, index) => {
+      if (plan.excluded.has(index)) return;
+      const close = plan.near.has(index);
+      const prior = old?.rows === rows && old.near.has(index) === close ? old.forms[index] : undefined;
+      return prior ?? treeForm(row, origin, !close, evergreen?.(index));
+    });
+    if (plan.near.size) this.closeTreeForms.set(group, { rows, near: plan.near, forms });
+    else this.closeTreeForms.delete(group);
     for (const band of bands) {
       const base = this.prototypes[band.index];
       if (!base) continue;
       const isTrunk = band.kind === 'trunk';
-      const forms = rows.map((row, index) => treeForm(row, origin, band.kind === 'far', evergreen?.(index)));
       const splitBroadleaf = band.kind === 'near' && this.openBroadleafPrototypes.has(band.index);
       // Trunks follow each anchor's crown detail: round and flared up close, a few faces beyond.
       const cohorts = isTrunk ? ['near', 'far'] as const : splitBroadleaf ? ['broadleaf', 'open', 'conifer'] as const : ['broadleaf', 'conifer'] as const;
+      const buckets = [new Map<string, number[]>(), new Map<string, number[]>()];
+      forms.forEach((form, index) => {
+        if (!form) return;
+        const close = plan.near.has(index);
+        if (!isTrunk && close !== (band.kind === 'near')) return;
+        const family = isTrunk ? (close ? 'near' : 'far') : (splitBroadleaf && form.crownVariant === 'open' ? 'open' : form.renderFamily);
+        const bucket = buckets[Number(plan.shadows.has(index))];
+        const members = bucket.get(family);
+        if (members) members.push(index); else bucket.set(family, [index]);
+      });
       for (const castShadow of [false, true]) {
         for (const family of cohorts) {
+          const indices = buckets[Number(castShadow)].get(family);
+          if (!indices) continue;
           const distant = band.kind === 'far' ? this.distantCanopyPrototypes.get(band.index) : undefined;
           const prototype = isTrunk ? (family === 'far' ? this.trunkFarPrototypes.get(band.index) : undefined) ?? this.trunkContactPrototypes.get(band.index) ?? base : family === 'conifer' ? distant?.conifer ?? this.coniferPrototypes.get(band.index) ?? base : family === 'open' ? this.openBroadleafPrototypes.get(band.index) ?? base : distant?.broadleaf ?? this.broadleafPrototypes.get(band.index) ?? base;
           prototype.updateMatrixWorld(true);
-          const indices = rows.map((_, index) => index).filter((index) =>
-            !plan.excluded.has(index) && (isTrunk ? plan.near.has(index) === (family === 'near') : (plan.near.has(index) === (band.kind === 'near') && forms[index].renderFamily === (family === 'open' ? 'broadleaf' : family) && (!splitBroadleaf || forms[index].renderFamily !== 'broadleaf' || (forms[index].crownVariant === 'open') === (family === 'open')))) && plan.shadows.has(index) === castShadow);
-          if (!indices.length) continue;
           prototype.traverse((object) => {
             if (!(object instanceof THREE.Mesh)) return;
             // Geometry/materials are shared with the prototypes; only instance matrices are allocated.
@@ -1039,7 +1124,7 @@ export class TownWorld {
             this.treeBufferRows.set(mesh, rows);
             indices.forEach((rowIndex, index) => {
               const row = rows[rowIndex];
-              const form = forms[rowIndex];
+              const form = forms[rowIndex]!;
               const join = isTrunk ? trunkJoin(form) : undefined;
               if (join) trunkMatrix(form, join, matrix).multiply(object.matrixWorld);
               else {
@@ -1064,6 +1149,10 @@ export class TownWorld {
     for (const object of group.children) if (object instanceof THREE.InstancedMesh && !active.has(object)) {
       object.count = 0; object.visible = false; object.castShadow = false; object.receiveShadow = false; object.userData.sourceRows = [];
     }
+    // Tree batches change only here. Refresh new children immediately and
+    // skip the per-frame walk of every resident trunk and crown group.
+    group.updateMatrixWorld(true);
+    group.matrixWorldAutoUpdate = false;
     return group;
   }
 

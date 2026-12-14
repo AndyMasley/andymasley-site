@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { V3 } from './contracts';
 import habitatData from '../../../data/derived/town/vegetation-habitats.json';
-import { finishLeafClusters } from './foliage-clusters';
+import { finishLeafClusters, leafCardIndices } from './foliage-clusters';
 
 export interface TreeForm {
   crown: { position: V3; scale: V3 };
@@ -165,10 +165,80 @@ export function createConiferPrototype(base: THREE.Group): THREE.Group { return 
  * The returned geometry is owned; materials and textures remain borrowed. */
 export function createOpenBroadleafPrototype(base:THREE.Group):THREE.Group { return createCrownPrototype(base,'open'); }
 export function disposeOpenBroadleafPrototype(group:THREE.Group):void { disposeConiferPrototype(group); }
-/** Shared standard broadleaf shading variant; source card locations unchanged. */
+/** Shared broadleaf prototype with a rounded, uneven crown. */
 export function createBroadleafPrototype(base:THREE.Group):THREE.Group { return createCrownPrototype(base,'standard'); }
 export function disposeBroadleafPrototype(group:THREE.Group):void { disposeConiferPrototype(group); }
-function createCrownPrototype(base: THREE.Group, habit:'conifer'|'open'|'standard'): THREE.Group {
+/** The native branch tips reach almost the same radius even at the top of
+ * the tree. Give the three shared prototypes different profiles all the way
+ * down to the branch forks. Coordinates are relative to the source envelope.
+ * Far hulls already have a rounded shoulder and need less taper than cards. */
+type Habit = 'standard' | 'open' | 'conifer';
+
+function shapeCrown(position: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, geometry: THREE.BufferGeometry,
+  bounds: THREE.Box3, habit: Habit, leaf: boolean): void {
+  const size = bounds.getSize(new THREE.Vector3()), center = bounds.getCenter(new THREE.Vector3());
+  const far = !geometry.getAttribute('uv'), point = new THREE.Vector3(), shaped = new THREE.Vector3();
+  function bend(p: THREE.Vector3): number {
+    const x = (p.x - center.x) / size.x, z = (p.z - center.z) / size.z;
+    const t = THREE.MathUtils.clamp((p.y - bounds.min.y) / size.y, 0, 1);
+    const angle = Math.atan2(z, x), reach = Math.min(1, 2 * Math.hypot(x, z));
+    const bough = Math.sin(angle * 3 + t * 3.4) * .65 + Math.cos(angle * 5 - t * 3.1) * .35;
+    const top = THREE.MathUtils.smoothstep(t, .40, 1);
+    const skirt = 1 - THREE.MathUtils.smoothstep(t, .05, .42);
+    let width: number, lift: number, lean: number, spray: number;
+    if (habit === 'standard') {
+      // Rounded crown with a lower, spreading skirt and an unequal crest.
+      width = (1 - .45 * top - .14 * skirt) * (1 + .12 * bough * reach);
+      lift = reach * (.047 * bough - .13 * reach * top);
+      lean = .026 * t;
+      spray = 1 - .10 * top;
+    } else if (habit === 'open') {
+      // Wide forks and a high, wind-shaped canopy with an uneven lower edge.
+      const lobes = Math.cos(angle * 3 + t * 2.6 - .68);
+      width = (1 - .24 * top - .28 * skirt) * (1 + .17 * reach * lobes);
+      lift = reach * (.069 * bough + .055 * skirt - .076 * top * reach);
+      lean = -.066 * t;
+      spray = .96;
+    } else {
+      // Whorls of spreading branches taper to a crooked leader. The lower
+      // limbs lie flatter than the short, upturned shoots near the top.
+      const taper = THREE.MathUtils.smoothstep(t, .24, 1);
+      const tier = Math.cos(17 * t - 2.08 + .48 * Math.sin(3 * angle + .4));
+      width = (1 - (far ? .46 : .73) * taper - .16 * skirt) * (1 + reach * (.063 * tier + .06 * bough));
+      lift = reach * (.017 * Math.sin(17 * t + .5) + .027 * bough - .032 * top * reach);
+      lean = .016 * Math.sin(4.1 * t);
+      spray = 1 - .265 * taper;
+    }
+    // Keep low forks over the grounded trunk while offsetting upper leaders.
+    const drift = habit === 'standard' ? -.62 : habit === 'open' ? 1.2 : .6;
+    shaped.set(center.x + size.x * (x * width + lean), p.y + size.y * lift, center.z + size.z * (z * width + drift * lean));
+    return spray;
+  }
+  const cards = leaf && !far ? leafCardIndices(geometry) : [];
+  if (cards.length && cards.length * 4 === position.count) {
+    // Move each whole twig card with its branch. Translating and uniformly
+    // scaling at its centre avoids a diagonal fold, stretched foliage and
+    // flipped triangles where the profile turns sharply toward the leader.
+    const vertex = new THREE.Vector3();
+    for (const ids of cards) {
+      point.set(0, 0, 0);
+      for (const id of ids) point.add(vertex.fromBufferAttribute(position, id));
+      point.multiplyScalar(.25);
+      const scale = bend(point);
+      for (const id of ids) {
+        vertex.fromBufferAttribute(position, id).sub(point).multiplyScalar(scale).add(shaped);
+        position.setXYZ(id, vertex.x, vertex.y, vertex.z);
+      }
+    }
+  } else {
+    for (let i = 0; i < position.count; i++) {
+      bend(point.fromBufferAttribute(position, i));
+      position.setXYZ(i, shaped.x, shaped.y, shaped.z);
+    }
+  }
+}
+
+function createCrownPrototype(base: THREE.Group, habit: Habit): THREE.Group {
   base.updateMatrixWorld(true);
   const result = new THREE.Group();
   result.name = `${base.name || 'Tree crown'} | inferred ${habit} habit`;
@@ -198,51 +268,11 @@ function createCrownPrototype(base: THREE.Group, habit:'conifer'|'open'|'standar
       mesh.geometry.computeBoundingBox();
       sourceBounds.union(mesh.geometry.boundingBox!);
     }
-    const size = sourceBounds.getSize(new THREE.Vector3()), center = sourceBounds.getCenter(new THREE.Vector3());
+    const size = sourceBounds.getSize(new THREE.Vector3());
     if (![size.x, size.y, size.z].every(value => Number.isFinite(value) && value > 0)) throw new Error('Tree crown bounds must be finite and nonempty.');
-    const deform=(px:number,py:number,pz:number,far=false):THREE.Vector3=>{
-        if(habit==='standard')return new THREE.Vector3(px,py,pz);
-        const x = (px - center.x) / size.x;
-        const z = (pz - center.z) / size.z;
-        const t = (py - sourceBounds.min.y) / size.y;
-        const angle = Math.atan2(z, x);
-        const inside = Math.max(0, Math.min(1, t));
-        if(habit==='open'){
-          // A flatter, off-centre upper branching habit and a few broad lobes
-          // distinguish whole crown structure without new branch locations.
-          const crown=Math.sin(inside*Math.PI),lobes=1+.14*crown*Math.cos(angle*3+inside*3.7);
-          const radial=(.82+.24*Math.sin(inside*2.1+.35))*lobes;
-          const sway=Math.sin(inside*3.0)*.055;
-          return new THREE.Vector3(center.x+size.x*(x*radial+sway),sourceBounds.min.y+size.y*(t+.030*crown*Math.min(1,Math.hypot(x,z)*2.5)*Math.sin(angle*2+inside*3)),center.z+size.z*(z*radial-sway*.68));
-
-        }
-        // Broad, offset upper boughs and broken lower whorls, not a perfect cone.
-        const radial = (0.78 + 0.30 * Math.exp(-Math.pow((inside - 0.57) / 0.30, 2)) - 0.08 * Math.pow(inside, 12)) *
-          (.965+.035*Math.cos(inside*Math.PI*4+.6)) *
-          (1 + 0.055 * Math.sin(angle * 3 + inside * 7) + 0.022 * Math.cos(angle * 5 - inside * 9));
-        const sway = Math.sin(inside * 3.1) * 0.025;
-        const y = t + .007 * Math.sin(inside * Math.PI * 4);
-        return new THREE.Vector3( center.x + size.x * (x * radial + sway), sourceBounds.min.y + size.y * y,
-          center.z + size.z * (z * radial - sway * 0.57));
-    };
-    for(const mesh of all){
-      const geometry=mesh.geometry,position=geometry.getAttribute('position'),source=position.clone(),leaf=leaves.includes(mesh),far=!geometry.getAttribute('uv');
-      for(let i=0;i<position.count;i++){const v=deform(source.getX(i),source.getY(i),source.getZ(i),far);position.setXYZ(i,v.x,v.y,v.z);}
-      if(habit==='conifer'&&leaf&&!far){
-        // Source cards are connected four-vertex components. Deform each with
-        // the local affine derivative, retaining a planar leaf card instead of
-        // folding its opposite triangles across a narrow crown tier.
-        const parent=Array.from({length:position.count},(_,i)=>i),find=(n:number):number=>{while(parent[n]!==n){parent[n]=parent[parent[n]];n=parent[n];}return n;},index=geometry.index;
-        for(let i=0;i<(index?.count??position.count);i+=3){const ids=[0,1,2].map(k=>index?index.getX(i+k):i+k);for(const k of ids)parent[find(k)]=find(ids[0]);}
-        const components=new Map<number,number[]>();for(let i=0;i<position.count;i++){const key=find(i),list=components.get(key);if(list)list.push(i);else components.set(key,[i]);}
-        for(const ids of components.values()){
-          if(ids.length<3||ids.length>12)continue;
-          const c=new THREE.Vector3();for(const i of ids)c.add(new THREE.Vector3().fromBufferAttribute(source,i));c.multiplyScalar(1/ids.length);
-          const origin=deform(c.x,c.y,c.z),h=1e-4,jx=deform(c.x+h,c.y,c.z).sub(deform(c.x-h,c.y,c.z)).multiplyScalar(.5/h),jy=deform(c.x,c.y+h,c.z).sub(deform(c.x,c.y-h,c.z)).multiplyScalar(.5/h),jz=deform(c.x,c.y,c.z+h).sub(deform(c.x,c.y,c.z-h)).multiplyScalar(.5/h);
-          if(jx.clone().cross(jy).dot(jz)<=0)throw new Error('Crown deformation must preserve orientation.');
-          for(const i of ids){const v=origin.clone().addScaledVector(jx,source.getX(i)-c.x).addScaledVector(jy,source.getY(i)-c.y).addScaledVector(jz,source.getZ(i)-c.z);position.setXYZ(i,v.x,v.y,v.z);}
-        }
-      }
+    for (const mesh of all) {
+      const geometry = mesh.geometry;
+      shapeCrown(geometry.getAttribute('position'), geometry, sourceBounds, habit, leaves.includes(mesh));
     }
     // Both source and variant use the same leaf bounds, so near/far crown and
     // trunk anchoring retain their exact source-derived height contract.
@@ -263,7 +293,7 @@ function createCrownPrototype(base: THREE.Group, habit:'conifer'|'open'|'standar
       const previousNormal = geometry.getAttribute('normal')?.clone();
       geometry.computeVertexNormals();
       const normal = geometry.getAttribute('normal');
-      if(habit==='conifer'&&!leaves.includes(mesh)){
+      if (!leaves.includes(mesh)) {
         // Narrow branch sides have very different triangle areas after bending.
         // Equal face weights preserve the cylindrical smoothing instead of
         // letting one long triangle pull a short neighbour's normal backwards.

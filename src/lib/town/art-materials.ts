@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { installWetStreet } from './wet-street';
+import { installRoadLights } from './weather';
 import { applyFacadeWeather } from './facade-weather';
 import { BARK_FINISH_GLSL } from './vegetation-finish';
 import { applySiteArtMaterial, removeSiteArtMaterial } from './site-surface-finish';
@@ -492,6 +494,11 @@ vMapUv *= 1.6;
 #ifdef USE_NORMALMAP
 vNormalMapUv *= 1.6;
 #endif`);
+    }
+    if (kind === 'asphalt' || kind === 'concrete' || kind === 'granite' || kind === 'road-paint' || kind === 'shoulder') {
+      const loose = kind === 'asphalt' && [1,2].includes(material.userData.townRoadSurfaceType);
+      installWetStreet(shader, renderer, loose ? 'shoulder' : kind);
+      installRoadLights(shader);
     }
   };
   material.customProgramCacheKey = () => {
