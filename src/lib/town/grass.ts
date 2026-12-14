@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { V3 } from './contracts';
+import { woodlandFloor, woodlandGeometry } from './woodland-floor';
 
 export const GRASS_LIMITS = { tufts: 12000, fadeStart: 7, radius: 12, selectionRadius: 18, spacing: 0.3, rebuildDistance: 6, tiles: 4 } as const;
 /** Twelve blades in four sprays; three triangles and five vertices each. */
@@ -132,8 +133,9 @@ export class GrassTerrain {
   }
 }
 
-type GrassTile = { group: THREE.Object3D; id: string; mask: GrassMask; terrain: THREE.Mesh[]; index?: GrassTerrain; mesh?: THREE.InstancedMesh; capacity?: number };
-type Candidate = { tile: GrassTile; x: number; y: number; z: number; seed: number; distance: number; normal: [number, number, number] };
+type GrassTile = { group: THREE.Object3D; id: string; mask: GrassMask; terrain: THREE.Mesh[]; index?: GrassTerrain; lawn?: THREE.InstancedMesh; woodland?: THREE.InstancedMesh };
+type Cover = 'lawn' | 'woodland';
+type Candidate = { tile: GrassTile; cover: Cover; x: number; y: number; z: number; seed: number; distance: number; normal: [number, number, number] };
 
 export function tuftGeometry(): THREE.BufferGeometry {
   const positions: number[] = [], colors: number[] = [], roots: number[] = [], indices: number[] = [];
@@ -172,6 +174,7 @@ export function tuftGeometry(): THREE.BufferGeometry {
 export class TownGrass {
   private tiles = new Map<THREE.Object3D, GrassTile>();
   private geometry?: THREE.BufferGeometry;
+  private fronds?: THREE.BufferGeometry;
   private material?: THREE.MeshStandardMaterial;
   private uniforms = { townGrassCamera: { value: new THREE.Vector3() }, townGrassTime: { value: 0 } };
   private last = new THREE.Vector3(Infinity, Infinity, Infinity);
@@ -202,7 +205,7 @@ export class TownGrass {
     this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.12 });
     this.material.name = 'Town | rooted summer turf blades';
     this.material.forceSinglePass = true;
-    this.material.customProgramCacheKey = () => 'town-grass-paired-sprays-v6';
+    this.material.customProgramCacheKey = () => 'town-grass-world-breeze-v7';
     this.material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, this.uniforms);
       // Thin blades receive a similar soft canopy fill on either face. Undo
@@ -216,11 +219,14 @@ export class TownGrass {
 vec4 townTuftWorld = modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0);
 float townTuftDistance = length(townTuftWorld.xz - townGrassCamera.xz);
 float townTuftGrowth = 1.0 - smoothstep(${GRASS_LIMITS.fadeStart.toFixed(1)},${GRASS_LIMITS.radius.toFixed(1)},townTuftDistance);
-float townTuftWind = sin(townGrassTime*1.05 + townTuftWorld.x*0.38 + townTuftWorld.z*0.21);
+float townTuftWind = sin(townGrassTime*1.1 + dot(townTuftWorld.xz,vec2(.37,.23)));
 float townBladeBend = pow(clamp(position.y/.112,0.0,1.0),2.0);
 // A gentle coherent gust flexes the tips; every buried root stays anchored.
-transformed.x += townTuftWind * townBladeBend * .008;
-transformed.z += sin(townGrassTime*.83 + townTuftWorld.z*.31) * townBladeBend * .004;
+// Project the shared breeze into the two randomly rotated local axes.
+// A single gust travels through neighboring plants in the same direction.
+vec2 townBreeze = vec2(townTuftWind, .5 * sin(townGrassTime*.83 + townTuftWorld.z*.31));
+vec2 townLocalBreeze = vec2(dot(instanceMatrix[0].xz,townBreeze),dot(instanceMatrix[2].xz,townBreeze));
+transformed.xz += townLocalBreeze * townBladeBend * (.007 + .014 * max(position.y,0.0));
 vec3 townBladeRoot = vec3(townGrassRoot.x,0.0,townGrassRoot.y);
 transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
 `);
@@ -256,36 +262,57 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
       const z0 = Math.floor(Math.max(b[1], position[2] - radius) / spacing), z1 = Math.ceil(Math.min(b[3], position[2] + radius) / spacing);
       for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
         const site = grassSite(x, z), d = Math.hypot(site.x - position[0], site.z - position[2]);
-        if (d > radius || site.x < b[0] || site.x >= b[2] || site.z < b[1] || site.z >= b[3] || !grassAllowed(tile.mask, site.x, site.z)) continue;
+        if (d > radius || site.x < b[0] || site.x >= b[2] || site.z < b[1] || site.z >= b[3]) continue;
+        let cover: Cover = 'lawn';
+        if (!grassAllowed(tile.mask, site.x, site.z)) {
+          // Intermittent clumps within mapped woods. Keep a sparse subset of
+          // the same deterministic grid and retain every hardscape exclusion.
+          if (x % 3 || z % 3 || !woodlandFloor(tile.mask, site.x, site.z)) continue;
+          const density = THREE.MathUtils.smoothstep(lawnHeightPatch(site.x, site.z), .32, .81);
+          if (random(x, z, 247) >= .72 * density) continue;
+          cover = 'woodland';
+        }
         const ground = tile.index.sample(site.x, site.z);
         if (!ground) continue;
-        candidates.push({ tile, x: site.x, z: site.z, y: ground.y, normal: ground.normal, seed: site.seed, distance: d });
+        candidates.push({ tile, cover, x: site.x, z: site.z, y: ground.y, normal: ground.normal, seed: site.seed, distance: d });
       }
     }
     candidates.sort((a, b) => a.distance - b.distance || a.x - b.x || a.z - b.z);
-    const selected = candidates.slice(0, GRASS_LIMITS.tufts);
+    // The 132-triangle woodland spray replaces four grass slots. Neither
+    // mixed cover nor a tile boundary can increase the global triangle cap.
+    let slots = GRASS_LIMITS.tufts as number;
+    const selected = candidates.filter(row => {
+      const cost = row.cover === 'woodland' ? 4 : 1;
+      if (slots < cost) return false;
+      slots -= cost;
+      return true;
+    });
     const matrix = new THREE.Matrix4(), worldMatrix = new THREE.Matrix4(), inverse = new THREE.Matrix4();
     const p = new THREE.Vector3(), scale = new THREE.Vector3(), normal = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const q = new THREE.Quaternion(), yaw = new THREE.Quaternion(), color = new THREE.Color();
-    for (const tile of active) {
-      const rows = selected.filter(row => row.tile === tile);
-      if (!rows.length) { this.removeMesh(tile); continue; }
+    for (const tile of active) for (const cover of ['lawn', 'woodland'] as const) {
+      const rows = selected.filter(row => row.tile === tile && row.cover === cover);
+      if (!rows.length) { this.removeMesh(tile, cover); continue; }
       this.shared();
-      if (!tile.mesh || tile.capacity! < rows.length) {
-        this.removeMesh(tile);
-        tile.capacity = Math.min(GRASS_LIMITS.tufts, Math.ceil(rows.length / 512) * 512);
-        tile.mesh = new THREE.InstancedMesh(this.geometry!, this.material!, tile.capacity);
-        tile.mesh.name = `Town grass | ${tile.id}`;
-        tile.mesh.userData.townGrass = true;
-        tile.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-        tile.mesh.receiveShadow = true;
-        tile.mesh.castShadow = false;
-        tile.group.add(tile.mesh);
+      const woody = cover === 'woodland';
+      let mesh = tile[cover];
+      if (!mesh || mesh.instanceMatrix.count < rows.length) {
+        this.removeMesh(tile, cover);
+        const block = woody ? 64 : 512;
+        const capacity = Math.min(GRASS_LIMITS.tufts, Math.ceil(rows.length / block) * block);
+        const geometry = woody ? (this.fronds ??= woodlandGeometry()) : this.geometry!;
+        mesh = tile[cover] = new THREE.InstancedMesh(geometry, this.material!, capacity);
+        mesh.name = `Town ${woody ? 'woodland fronds' : 'grass'} | ${tile.id}`;
+        mesh.userData.townGrass = true;
+        mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        mesh.receiveShadow = true;
+        mesh.castShadow = false;
+        tile.group.add(mesh);
       }
       inverse.copy(tile.group.matrixWorld).invert();
       rows.forEach((row, i) => {
         const ix = Math.floor(row.x / GRASS_LIMITS.spacing), iz = Math.floor(row.z / GRASS_LIMITS.spacing);
-        const spread = 0.82 + random(ix, iz, 191) * 0.32;
+        const spread = woody ? .64 + .49 * random(ix, iz, 191) : .82 + .32 * random(ix, iz, 191);
         // Small areas share a mowing-height tendency, with restrained variation
         // inside each patch; world seeds remain independent of tile/LOD order.
         const patch = lawnHeightPatch(row.x, row.z);
@@ -293,26 +320,29 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         p.set(row.x, row.y + 0.002, row.z); scale.set(spread, height, spread);
         q.setFromUnitVectors(up, normal.fromArray(row.normal)); yaw.setFromAxisAngle(up, row.seed * Math.PI * 2); q.multiply(yaw);
         worldMatrix.compose(p, q, scale); matrix.multiplyMatrices(inverse, worldMatrix);
-        tile.mesh!.setMatrixAt(i, matrix);
+        mesh.setMatrixAt(i, matrix);
         const tint = 0.94 + random(ix, iz, 613) * 0.12;
         // VC-0137/0262: neighbouring turf shares restrained green/olive
         // tendencies. Reuse the already sampled height patch, retaining the
-        // mean palette, grass-only mask and independent fine brightness grain.
-        tile.mesh!.setColorAt(i, color.setRGB(tint * (.96 + .08 * patch), tint * (1.015 - .03 * patch), tint * (1.015 - .07 * patch)));
+        // mean palette and independent fine brightness grain.
+        mesh.setColorAt(i, color.setRGB(tint * (.96 + .08 * patch), tint * (1.015 - .03 * patch), tint * (1.015 - .07 * patch)));
       });
-      tile.mesh.count = rows.length;
-      tile.mesh.instanceMatrix.needsUpdate = true;
-      if (tile.mesh.instanceColor) tile.mesh.instanceColor.needsUpdate = true;
-      tile.mesh.computeBoundingSphere();
-      if (tile.mesh.boundingSphere) tile.mesh.boundingSphere.radius += 0.08;
+      mesh.count = rows.length;
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      if (mesh.boundingSphere) mesh.boundingSphere.radius += 0.08;
     }
   }
 
-  private removeMesh(tile: GrassTile): void {
-    if (!tile.mesh) return;
-    tile.mesh.removeFromParent();
-    tile.mesh.dispose();
-    tile.mesh = undefined; tile.capacity = undefined;
+  private removeMesh(tile: GrassTile, cover?: Cover): void {
+    for (const key of ['lawn', 'woodland'] as const) {
+      const mesh = tile[key];
+      if (!mesh || (cover && key !== cover)) continue;
+      mesh.removeFromParent();
+      mesh.dispose();
+      tile[key] = undefined;
+    }
   }
 
   release(group: THREE.Object3D): void {
@@ -324,23 +354,27 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
   }
 
   resources(): { tufts: number; triangles: number; bytes: number; indexedTiles: number; bins: number; rebuilds: number; materials: number } {
-    let tufts = 0, bytes = 0, indexedTiles = 0, bins = 0;
-    if (this.geometry) {
-      for (const attribute of Object.values(this.geometry.attributes)) bytes += attribute.array.byteLength;
-      bytes += this.geometry.index?.array.byteLength ?? 0;
+    let tufts = 0, triangles = 0, bytes = 0, indexedTiles = 0, bins = 0;
+    for (const geometry of [this.geometry, this.fronds]) if (geometry) {
+      for (const attribute of Object.values(geometry.attributes)) bytes += attribute.array.byteLength;
+      bytes += geometry.index?.array.byteLength ?? 0;
     }
     for (const tile of this.tiles.values()) {
       if (tile.index) { const index = tile.index.resources(); indexedTiles++; bytes += index.bytes; bins += index.bins; }
-      if (tile.mesh) { tufts += tile.mesh.count; bytes += tile.mesh.instanceMatrix.array.byteLength + (tile.mesh.instanceColor?.array.byteLength ?? 0); }
+      for (const mesh of [tile.lawn, tile.woodland]) if (mesh) {
+        tufts += mesh.count;
+        triangles += mesh.count * mesh.geometry.index!.count / 3;
+        bytes += mesh.instanceMatrix.array.byteLength + (mesh.instanceColor?.array.byteLength ?? 0);
+      }
     }
-    return { tufts, triangles: tufts * TUFT_TRIANGLES, bytes, indexedTiles, bins, rebuilds: this.rebuilds, materials: this.material ? 1 : 0 };
+    return { tufts, triangles, bytes, indexedTiles, bins, rebuilds: this.rebuilds, materials: this.material ? 1 : 0 };
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
     for (const group of this.tiles.keys()) this.release(group);
-    this.geometry?.dispose(); this.material?.dispose();
-    this.geometry = undefined; this.material = undefined;
+    this.geometry?.dispose(); this.fronds?.dispose(); this.material?.dispose();
+    this.geometry = undefined; this.fronds = undefined; this.material = undefined;
   }
 }

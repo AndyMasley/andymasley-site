@@ -70,3 +70,56 @@ describe('signature landmark geometry',()=>{
     expect(chunks.reduce((n,c)=>n+c.positions.length,0)).toBeGreaterThan([...far.chunks.values()].reduce((n,c)=>n+c.positions.length,0));
   });
 });
+
+describe('landmark openings visible from the street', () => {
+  // Sample the first visible surface. Counting glass or door triangles alone
+  // misses a complete opening accidentally placed behind a solid wall.
+  function firstSurface(id: string, level: number, u: number, y: number, front = false) {
+    const row = byId(id);
+    const f = front ? row.frames.find(side => side.front)! : row.frame;
+    const origin = new THREE.Vector3(f.start[0],0,-f.start[1]);
+    const batch = new Batch(origin,level);
+    buildEvidenceLandmarks(batch,[row]);
+    const {group} = batch.finish();
+    const outward = new THREE.Vector3(f.outward[0],0,-f.outward[1]);
+    const eye = new THREE.Vector3(f.tangent[0]*u,y,-f.tangent[1]*u).addScaledVector(outward,6);
+    const [hit] = new THREE.Raycaster(eye,outward.negate(),0,10).intersectObject(group,true);
+    const role = ((hit?.object as THREE.Mesh | undefined)?.material as THREE.Material | undefined)?.userData.surfaceRole;
+    for (const part of group.children as THREE.Mesh[]) {
+      part.geometry.dispose();
+      (part.material as THREE.Material).dispose();
+    }
+    return {role, depth:6-hit?.distance};
+  }
+
+  it('keeps the First Baptist rose and double doors in front of the granite wall', () => {
+    const row = byId('168919_867319'), u = row.frame.width*.47;
+    for (const level of [0,1,2]) {
+      expect(firstSurface(row.id,level,u+.05,row.eave+.54).role).toBe('glass');
+      expect(firstSurface(row.id,level,u+.55,row.floor+1.01).role).toBe('door');
+    }
+  });
+
+  it('fits three doors to separate Sacred Heart front bays', () => {
+    const row = byId('168813_867173');
+    for (const level of [0,1,2]) {
+      for (const u of [7.53,14.01,18.99]) {
+        expect(firstSurface(row.id,level,u,row.floor+1.25).role).toBe('door');
+      }
+    }
+  });
+
+  it('places both modern entrances on the outer wall with a shelter above', () => {
+    for (const id of ['168571_866677','168700_866663']) {
+      const row = byId(id), u = row.frames.find(f=>f.front)!.width/2+.45;
+      for (const level of [0,1,2]) {
+        const entry = firstSurface(id,level,u,row.floor+1.14,true);
+        expect(entry.role).toBe('glass');
+        expect(entry.depth).toBeGreaterThan(.3);
+        expect(entry.depth).toBeLessThan(.45);
+        const canopyY = row.signature==='kelly-library' ? row.eave-.05 : row.floor+3.19;
+        expect(firstSurface(id,level,u,canopyY,true).depth).toBeGreaterThan(1.75);
+      }
+    }
+  });
+});

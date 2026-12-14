@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { EVERGREEN_TINT } from './foliage-clusters';
 
 const owned = new WeakMap<THREE.Group, Set<THREE.BufferGeometry>>();
 
@@ -91,9 +92,10 @@ export function createDistantCanopyPrototype(base: THREE.Group): THREE.Group {
         const exposure = THREE.MathUtils.smoothstep(cluster.y, -.55, .80);
         const recess = THREE.MathUtils.smoothstep(pocket, .16, .32);
         const shade = .67 + .17 * THREE.MathUtils.smoothstep(t, .05, .95) + .16 * exposure - .075 * recess;
-        colors[i * 3] = shade * (.99 + t * .025) * (originalColors?.getX(i) ?? 1);
-        colors[i * 3 + 1] = shade * (originalColors?.getY(i) ?? 1);
-        colors[i * 3 + 2] = shade * (1.015 - t * .055) * (originalColors?.getZ(i) ?? 1);
+        const pine = base.userData.townConiferVariant;
+        colors[i * 3] = shade * (.99 + t * .025) * (originalColors?.getX(i) ?? 1) * (pine ? EVERGREEN_TINT[0] : 1);
+        colors[i * 3 + 1] = shade * (originalColors?.getY(i) ?? 1) * (pine ? EVERGREEN_TINT[1] : 1);
+        colors[i * 3 + 2] = shade * (1.015 - t * .055) * (originalColors?.getZ(i) ?? 1) * (pine ? EVERGREEN_TINT[2] : 1);
       }
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
       geometry.computeBoundingBox(); geometry.computeBoundingSphere();

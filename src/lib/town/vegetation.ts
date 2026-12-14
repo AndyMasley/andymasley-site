@@ -286,7 +286,7 @@ function createCrownPrototype(base: THREE.Group, habit:'conifer'|'open'|'standar
       }
       geometry.computeBoundingBox();
       geometry.computeBoundingSphere();
-      if(leaves.includes(mesh))finishLeafClusters(geometry,sourceBounds);
+      if(leaves.includes(mesh))finishLeafClusters(geometry,sourceBounds,habit==='conifer');
     }
     // The skeleton carries a short trunk stub below the leaves. On its own it
     // ends in mid-air, wider than the instanced trunk and mapped differently,

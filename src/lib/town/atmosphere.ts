@@ -1,14 +1,15 @@
 import * as THREE from 'three';
+import { softenSunShadows, streetScattering } from './summer-optics';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 
 export const SUMMER_LIGHT = {
-  sun: '#ffdc9d',
-  skyFill: '#c5d8ff',
-  groundFill: '#cfb58b',
+  sun: '#ffe2ae',
+  skyFill: '#d5e2ff',
+  groundFill: '#eed5af',
   // An authored late-afternoon look: a low warm sun and neutral-cool sky fill
-  // use less uniform fill so lit pavement and leaves separate from cool shade.
-  sunIntensity: 8.2,
-  fillIntensity: 0.75,
+  // let the ground return some warmth into recessed doors and shaded brick.
+  sunIntensity: 7.6,
+  fillIntensity: 1.04,
   exposure: 1.03,
 } as const;
 
@@ -59,10 +60,11 @@ vec3 townEveningSky(vec3 base, vec3 direction, vec3 sunDirection) {
 
 export function installAerialPerspective(sunDirection: THREE.Vector3): () => void {
   const chunks = THREE.ShaderChunk as unknown as Record<string, string>;
-  const names = ['fog_pars_vertex', 'fog_vertex', 'fog_pars_fragment', 'fog_fragment', 'tonemapping_fragment'];
+  const names = ['fog_pars_vertex', 'fog_vertex', 'fog_pars_fragment', 'fog_fragment', 'tonemapping_fragment', 'shadowmap_pars_fragment'];
   const previous = Object.fromEntries(names.map(name => [name, chunks[name]]));
   const sun = sunDirection.clone().normalize(), f = (v: number) => v.toFixed(6);
   const { density, scaleHeightM, baseY } = AERIAL_PERSPECTIVE;
+  chunks.shadowmap_pars_fragment = softenSunShadows(previous.shadowmap_pars_fragment);
   chunks.fog_pars_vertex = `#ifdef USE_FOG\nvarying float vFogDepth;\nvarying vec3 vTownFogRay;\n#endif`;
   chunks.fog_vertex = `#ifdef USE_FOG\nvFogDepth = - mvPosition.z;\nvTownFogRay = (vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz;\n#endif`;
   chunks.fog_pars_fragment = `#ifdef USE_FOG\nuniform vec3 fogColor;\nvarying float vFogDepth;\nvarying vec3 vTownFogRay;\n${HORIZON_LIGHT}\n#ifdef FOG_EXP2\nuniform float fogDensity;\n#else\nuniform float fogNear;\nuniform float fogFar;\n#endif\n#endif`;
@@ -98,6 +100,7 @@ float fogFactor = 1.0 - exp(-max(townFogOptical, 0.0));
 // space for HDR targets. Start from the sky's authored linear color in both.
 vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, vec3(${f(sun.x)}, ${f(sun.y)}, ${f(sun.z)}));
 gl_FragColor.rgb = mix(gl_FragColor.rgb, townFogColor, fogFactor);
+${streetScattering(sun)}
 #endif
 ${previous.tonemapping_fragment}`;
   chunks.fog_fragment = '// Atmospheric radiance is blended before tone mapping.';

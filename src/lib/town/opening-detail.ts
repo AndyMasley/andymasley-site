@@ -173,9 +173,9 @@ if (vTownOpening.z > .05 && vTownOpening.w > .05 && length(townGlassT) > .25) {
 /**
  * Replaces the glass finish. Each pane shows a room box with parallax: plaster
  * walls, a wood floor and pale ceiling, occasional doorways, low furniture and
- * pictures against the back wall, daylight falling off with depth, and
- * sometimes blinds or side curtains in the glass plane. The specular sky and
- * sun reflection is retained and the room shows through by (1 - Fresnel).
+ * pictures against the back wall, projected sunlight and soft daylight.
+ * Blinds and side curtains hang behind the reveal, so they move relative to
+ * the glass as the observer passes. The room shows through by (1 - Fresnel).
  */
 export const WINDOW_INTERIOR_GLSL = `
 ${OPENING_FRAME}
@@ -205,11 +205,22 @@ float townH4 = townArtHash(vec2(townRoomSeed * 71.9, 6.1));
 float townH5 = townArtHash(vec2(townRoomSeed * 13.7, 8.3));
 float townH6 = townArtHash(vec2(townRoomSeed * 29.3, 9.9));
 float townStore = step(1.8, townPaneSize.y) * step(1.65, townPaneSize.x);
+#ifdef TOWN_PUBLIC_GLASS
+townStore = 1.;
+#endif
 float townSill = mix(0.72 + 0.22 * townH1, 0.12, townStore);
 float townRoomH = max(townSill + townPaneSize.y + 0.28 + 0.35 * townH2, 2.45);
 float townMarginL = 0.35 + 1.3 * townH3;
 float townRoomW = townPaneSize.x + townMarginL + 0.35 + 1.3 * townH4;
 float townRoomD = mix(2.6 + 2.8 * townH5, 5.0 + 5.0 * townH5, townStore);
+#ifdef TOWN_READING_ROOM
+// Mullions subdivide the sheet of glass, not the rooms. Share a deep,
+// consistently lit reading space instead of a patchwork of tiny rooms.
+townMarginL = 6.;
+townRoomW = townPaneSize.x+12.;
+townRoomD = 8.;
+townRoomH = townPaneSize.y+.34;
+#endif
 // Inner jambs sit behind the glass, distinct from the exterior frame geometry.
 vec2 townReveal = townPane + townRay.xy / townRay.z * mix(.10,.07,townStore);
 float townRevealEdge = min(min(townReveal.x,townPaneSize.x-townReveal.x),min(townReveal.y,townPaneSize.y-townReveal.y));
@@ -232,37 +243,139 @@ float townPicture = townOnBack * step(0.6, townH3) * step(abs(townBackX - (0.3 +
 townSurface = mix(townSurface, vec3(0.035, 0.032, 0.03), townDoorway);
 townSurface = mix(townSurface, mix(vec3(0.09, 0.07, 0.06), vec3(0.30, 0.22, 0.15), townH6), townFurniture);
 townSurface = mix(townSurface, mix(vec3(0.15, 0.2, 0.25), vec3(0.45, 0.33, 0.2), townH5), townPicture);
-float townDepthLight = mix(1.0, 0.28, clamp(townHit.z / townRoomD, 0.0, 1.0));
-float townCorner = min(min(townHit.x, townRoomW - townHit.x), min(townHit.y, townRoomH - townHit.y));
-float townRoomLight = townDepthLight * mix(0.55, 1.0, smoothstep(0.0, 0.6, townCorner));
-townRoomLight *= mix(1.0, 1.25, townOnFlat * step(townRay.y, 0.0) * (1.0 - clamp(townHit.z / 2.0, 0.0, 1.0)));
-float townLamp = step(0.93, townH6);
-vec3 townInterior = townSurface * townRoomLight * (0.55 + townLamp * vec3(0.9, 0.55, 0.2));
-vec2 townWin = clamp(townPane / townPaneSize, 0.0, 1.0);
+// Measure the two free axes of the surface. Including the hit axis makes
+// every point on a floor or side wall look like a corner.
+vec3 townClearance = min(townHit, vec3(townRoomW,townRoomH,townRoomD)-townHit);
+float townCorner = townOnBack*min(townClearance.x,townClearance.y)
+  + townOnSide*min(townClearance.y,townClearance.z)
+  + townOnFlat*min(townClearance.x,townClearance.z);
+float townDepthLight = mix(1.,.23,smoothstep(0.,townRoomD,townHit.z));
+float townRoomLight = townDepthLight * mix(.48,1.,smoothstep(0.,.43,townCorner));
+float townLamp = step(.93, townH6);
+#ifdef TOWN_READING_ROOM
+townLamp = .32;
+townSurface = mix(vec3(.67,.62,.51),vec3(.34,.23,.15),townOnFlat*step(townRay.y,0.));
+#endif
+// Shading and filtering are evaluated before any nonuniform branches.
+vec2 townPanePixel = max(fwidth(townPane), vec2(.0005));
+vec2 townHang = townReveal + townRay.xy/townRay.z*.055;
+vec2 townHangPixel = max(fwidth(townHang),vec2(.0005));
+float townRoomPixel = max(.003,length(fwidth(townHit)));
+float townResolvedRoom = 1.-smoothstep(.06,.32,townRoomPixel);
 float townTreatment = townArtHash(vec2(townRoomSeed * 17.3, 12.1));
-if (townStore < .5 && townTreatment < 0.42) {
-  float townBlindBottom = mix(0.25, 0.92, townArtHash(vec2(townRoomSeed * 5.1, 13.7)));
-  if (townWin.y > townBlindBottom) {
-    float townSlat = fract(townPane.y * 20.0);
-    vec3 townBlind = mix(vec3(0.74, 0.72, 0.66), vec3(0.62, 0.55, 0.45), step(0.7, townH4));
-    townInterior = townBlind * (0.62 + 0.3 * smoothstep(0.08, 0.5, townSlat)) * 0.85;
-  }
-} else if (townStore < .5 && townTreatment < 0.72) {
-  float townCurtainW = 0.14 + 0.2 * townArtHash(vec2(townRoomSeed * 3.7, 14.9));
-  if (townWin.x < townCurtainW || townWin.x > 1.0 - townCurtainW) {
-    vec3 townFabric = mix(vec3(0.72, 0.68, 0.58), mix(vec3(0.42, 0.14, 0.12), vec3(0.30, 0.40, 0.34), townH2), step(0.55, townH5));
-    townInterior = townFabric * (0.55 + 0.25 * sin(townPane.x * 38.0 + townH1 * 6.0));
-  }
+float townBlindBottom = mix(.25,.92,townArtHash(vec2(townRoomSeed*5.1,13.7))) * townPaneSize.y;
+float townCurtainW = (.14+.2*townArtHash(vec2(townRoomSeed*3.7,14.9))) * townPaneSize.x;
+// Baseboard on the wall and a thin shadow at the wall to floor transition.
+float townSkirt = (1.-townOnFlat)*(1.-smoothstep(.106-townRoomPixel,.106+townRoomPixel,townHit.y));
+townSurface = mix(townSurface,vec3(.26,.21,.17),townSkirt*townResolvedRoom);
+vec3 townInterior = townSurface*townRoomLight*(vec3(.38,.40,.45)+townLamp*vec3(.71,.45,.19));
+#if NUM_DIR_LIGHTS == 1
+// Project the current directional light through this aperture onto the
+// visible wall or floor. Reuse its shadowed color from the surface lighting.
+// No extra shadow lookup or light source is needed.
+vec3 townSunWorld = inverseTransformDirection(directLight.direction,viewMatrix);
+vec3 townSunRoom = vec3(dot(townSunWorld,townOpenE),dot(townSunWorld,townOpenUp),dot(townSunWorld,townOpenN));
+if (townOpenKnown && townSunRoom.z>.05 && townResolvedRoom>0.) {
+  vec2 townSunAt = townHit.xy + townSunRoom.xy*((townHit.z+mix(.10,.07,townStore))/townSunRoom.z) - vec2(townMarginL,townSill);
+  vec2 townSunEdge = min(townSunAt,townPaneSize-townSunAt);
+  if (townStore<.5 && townTreatment<.42) townSunEdge.y=min(townSunEdge.y,townBlindBottom-townSunAt.y);
+  else if (townStore<.5 && townTreatment<.72) townSunEdge.x-=townCurtainW;
+  float townPenumbra = .018 + .008*townHit.z + townRoomPixel;
+  float townAperture = smoothstep(-townPenumbra,townPenumbra,min(townSunEdge.x,townSunEdge.y));
+  float townCosine = townOnBack*townSunRoom.z - townOnFlat*sign(townRay.y)*townSunRoom.y - townOnSide*sign(townRay.x)*townSunRoom.x;
+  townInterior += townSurface*min(directLight.color,vec3(9.))*(.093*max(0.,townCosine)*townAperture*townResolvedRoom*smoothstep(.05,.18,townSunRoom.z));
 }
-// Glass keeps its reflected light while the reveal occludes only the room.
-townInterior = mix(vec3(.035,.044,.042),townInterior,smoothstep(0.0,.045,townRevealEdge));
+#endif
+// Shelf edges and stock are inferred. The reading stacks align between
+// successive panes by projecting the view ray into the same world plane.
+// They stop at the head of the bookshelves and leave the clerestory clear.
+#ifdef TOWN_READING_ROOM
+bool townShowRack = townPaneSize.y > 2.5;
+float townRackZ = 2.75;
+float townRackTop = 1.62;
+float townPitch = .34;
+#else
+bool townShowRack = townStore>.5 && townH2>.31 && townPaneSize.y>=1.65;
+float townRackZ = .45+townH3*.38;
+float townRackTop = 1.24;
+float townPitch = .41;
+#endif
+if (townShowRack && townOpenKnown) {
+  vec2 townRack = townEntry.xy + townRay.xy*(townRackZ/townRay.z);
+  float townRackLeft = townRack.x-townMarginL;
+  float townRackSpan = townPaneSize.x;
+  #ifdef TOWN_READING_ROOM
+  townRackLeft = mod(dot(vTownArtWorld,townOpenE)+townRay.x*(townRackZ+.07)/townRay.z,3.65);
+  townRackSpan = 2.7;
+  #endif
+  vec2 townEdge = vec2(min(townRackLeft-.06,townRackSpan-.06-townRackLeft),min(townRack.y-.1,townRackTop-townRack.y));
+  float townRackWidth = max(.002, max(townHangPixel.x,townHangPixel.y)*(1.+townRackZ));
+  float townInRack = smoothstep(-townRackWidth,townRackWidth,min(townEdge.x,townEdge.y))*step(townRackZ,townHit.z);
+  float townTier = (townRack.y-.18)/townPitch;
+  float townShelf = 1.-smoothstep(.023-townRackWidth,.023+townRackWidth,abs(fract(townTier+.5)-.5)*townPitch);
+  float townPost = 1.-smoothstep(.035-townRackWidth,.035+townRackWidth,townEdge.x);
+  float townShelfEdge = max(townShelf,townPost)*(1.-smoothstep(.04,.16,townRackWidth));
+  #ifdef TOWN_PUBLIC_GLASS
+    #ifdef TOWN_READING_ROOM
+    float townStockWidth = .071;
+    #else
+    float townStockWidth = .18+.09*townH2;
+    #endif
+    float townItem = townRackLeft/townStockWidth;
+    float townPack = townArtHash(vec2(floor(townItem),floor(townTier)));
+    float townPackColor = townArtHash(vec2(floor(townItem)+2.,floor(townTier)-11.));
+    float townStockFine = 1.-smoothstep(.16,.72,townRackWidth/townStockWidth);
+    float townPackageEdge = min((.5-abs(fract(townItem)-.5))*townStockWidth-.006,
+      (.46+townPack*.43-fract(townTier))*townPitch);
+    float townPackage = smoothstep(-townRackWidth,townRackWidth,townPackageEdge)*step(.08,townPack);
+    vec3 townSpine = mix(vec3(.065,.105,.115),vec3(.31,.128,.063),townPackColor);
+    townSpine = mix(townSpine,vec3(.48,.41,.26),smoothstep(.76,.90,townPack));
+    vec3 townStock = mix(vec3(.135,.115,.091),townSpine,townStockFine);
+    float townStockMask = mix(.66,townPackage,townStockFine)*(1.-smoothstep(.18,.42,townRackWidth));
+    townInterior = mix(townInterior,townStock,townStockMask*townInRack);
+  #endif
+  townInterior = mix(townInterior,vec3(.073,.050,.028),townShelfEdge*townInRack);
+}
+if (townStore < .5 && townTreatment < 0.42) {
+  float townCovered = smoothstep(-townHangPixel.y,townHangPixel.y,townHang.y-townBlindBottom);
+  float townSlatResolved = 1.-smoothstep(.009,.042,townHangPixel.y);
+  float townSlat = fract((townHang.y-townBlindBottom)*20.);
+  vec3 townBlind = mix(vec3(.74,.72,.66),vec3(.62,.55,.45),step(.7,townH4));
+  float townRail = 1.-smoothstep(.014-townHangPixel.y,.014+townHangPixel.y,abs(townHang.y-townBlindBottom));
+  townBlind *= (.40 + .19*(smoothstep(.08,.5,townSlat)-.71)*townSlatResolved) * (1.-.27*townRail);
+  townInterior = mix(townInterior,townBlind,townCovered);
+} else if (townStore < .5 && townTreatment < 0.72) {
+  float townGather = min(townHang.x,townPaneSize.x-townHang.x);
+  float townFold = sin(townGather*38.+townH1*6.+townHang.y*.6)*(1.-smoothstep(.02,.09,townHangPixel.x));
+  float townHem = townCurtainW * (1.-.27*sin(3.14159*clamp(townHang.y/townPaneSize.y,0.,1.)));
+  float townCovered = 1.-smoothstep(townHem-townHangPixel.x,townHem+townHangPixel.x,townGather);
+  vec3 townFabric = mix(vec3(.72,.68,.58),mix(vec3(.42,.14,.12),vec3(.30,.40,.34),townH2),step(.55,townH5));
+  townInterior = mix(townInterior,townFabric*(.36+.145*townFold),townCovered);
+}
+// The interior reveal catches more sky at the lower sill and is darkest
+// just inside the head. Glass keeps its reflection across that shadow.
+float townInnerSill = (1.-smoothstep(.0,.04,townReveal.y))*smoothstep(0.,.05,-townRay.y);
+vec3 townJamb = mix(vec3(.034,.040,.039),vec3(.17,.15,.12),townInnerSill);
+townInterior = mix(townJamb,townInterior,smoothstep(.0,.045,townRevealEdge));
 // Two dielectric interfaces: reflection rises toward grazing incidence without
 // doubling an already near-total reflection or adding light at the silhouette.
 float townGlassCos = clamp(dot(normal,normalize(vViewPosition)),0.0,1.0);
 float townSingleFresnel = 0.04 + 0.96 * pow(1.0-townGlassCos,5.0);
 float townFresnel = 2.0 * townSingleFresnel / (1.0+townSingleFresnel);
 vec3 townReflection = totalSpecular * (2.0 / (1.0+townSingleFresnel));
-outgoingLight = townReflection + townInterior * (1.0-townFresnel) * mix(.38,.30,townStore) * vec3(.92,.96,.98);
+// Thin rubber gaskets and dust at the putty edge resolve only up close.
+// Shade the border with the existing lighting instead of black screen lines.
+float townSeal = 0.;
+if (townOpenKnown) {
+  vec2 townEdge = min(townPane,townPaneSize-townPane);
+  vec2 townSealMask = (vec2(1.)-smoothstep(vec2(.009)-townPanePixel,vec2(.009)+townPanePixel,townEdge))
+    *(vec2(1.)-smoothstep(vec2(.009),vec2(.046),townPanePixel));
+  townSeal = max(townSealMask.x,townSealMask.y);
+  float townDust = 1.-smoothstep(0.,.071,townEdge.y);
+  townReflection *= 1.-.17*townDust;
+}
+vec3 townGlassLight = townReflection + townInterior*(1.-townFresnel)*mix(.31,.28,townStore)*vec3(.92,.96,.98);
+outgoingLight = mix(townGlassLight, .18*totalDiffuse+.18*townReflection, townSeal);
 `;
 
 /**
