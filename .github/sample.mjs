@@ -18,6 +18,7 @@ for(let [field,kind] of [['level','level'],['base','heightHi'],['sdf','sdfHi'],[
 model.zoneRange=files.zone.range;model.bScale=files.heightHi.scale;
 Object.assign(model,unpackWebster(meta,await decode(files.websterH.file),await decode(files.websterW.file)));
 const world=new World(meta,model);
+world.setOverrides(JSON.parse(read(files.landmarks.file)).rec);
 world.setWalls([...JSON.parse(read(files.walls.file)),...JSON.parse(read(files.seawalls.file))]);
 world.setDams(JSON.parse(read(files.dams.file)));
 console.log('POND',world.huntsPool,world.levelAt(135178,162343),world.walls.n);
@@ -26,6 +27,7 @@ for(const k of fs.readdirSync(root+'data/r2').filter(x=>x.endsWith('.png')).sort
  const d=(await decode('r2/'+k)).data;
  const r=parseRegion(d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength),x,y);
  if(fs.existsSync(root+'data/g3/'+k))r.ground=parseGround((await decode('g3/'+k)).data);
+ world.applyOverrides(r);
  world.addRegion(x,y,r);
 }
 
@@ -56,6 +58,7 @@ const fcode=src.replace(/const edgeDoor = /, `if(Math.hypot(env.mx-215734,env.my
  let poly=[];for(let l=0;l<nv;l++){
   let u=P2[l*3],v=P2[l*3+1];poly.push([env.mx+u*env.ca-v*env.sa,env.my+u*env.sa+v*env.ca]);
  }
+ if(id===50838 && (porches || cls!==14))throw Error('Terrace misclassified');
  console.log("FACADE", JSON.stringify({id,beacon,x:env.mx,y:env.my,cls,mat,front,frontLay,porches,seed,y0,g,found,core:env.core(0,0),profile:Array.from(B.slice(k+4,k+14)),poly},(key,v)=>typeof v==="number"?Math.round(v*100)/100:v));
 } const edgeDoor = `);
 const diagnose=Function('return '+fcode+'return buildHouseTile;})()')();

@@ -2571,7 +2571,8 @@
       for (let i = 0; i < n; i++) {
         const o = i * 12, e = want.get((b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
         if (!e) continue;
-        if (e[3] >= 0) b[o + 8] = b[o + 8] & 240 | e[3] & 15;
+        const terrace = e[3] === 0 && (b[o + 8] & 15) === 14 && (e[4] === 1 || e[4] === 2);
+        if (e[3] >= 0 && !terrace) b[o + 8] = b[o + 8] & 240 | e[3] & 15;
         if (e[4] >= 0) b[o + 10] = b[o + 10] & 248 | e[4] & 7;
         if (e[5] >= 0) {
           if (!reg.wall) reg.wall = new Uint16Array(n);
@@ -5019,12 +5020,12 @@
   }
   var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
   function rulePorch(cls, id, seed, tb, mat) {
-    if ((tb | 0) & 2 || mat === 1 && cls === CLS.ROW) return -1;
+    if ((tb | 0) & 2 || (mat === 1 || mat === 2) && cls === CLS.ROW) return -1;
     const r = RULE_PORCH[cls];
     if (!r || h1(id * 13 + 7, seed + 41) >= (mat === 1 ? r[2] : r[0])) return -1;
     return h1(id * 17 + 3, seed + 59) < r[1] ? 2 : 0;
   }
-  var brickCore = (cls, mat, env) => mat === 1 && (cls === CLS.ROW || cls === CLS.MULTI) && !!env && env.core(0, 0) >= 0.6;
+  var brickCore = (cls, mat, env) => (mat === 1 && (cls === CLS.ROW || cls === CLS.MULTI) || mat === 2 && cls === CLS.ROW) && !!env && env.core(0, 0) >= 0.6;
   function porchesOf(reg, id, P2, nv, front, cls, seed, tb, lay, mat) {
     if (front < 0) return null;
     let type = -1;

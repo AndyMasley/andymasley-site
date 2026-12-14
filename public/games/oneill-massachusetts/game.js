@@ -17246,7 +17246,8 @@ void main() {
       for (let i = 0; i < n; i++) {
         const o = i * 12, e = want.get((b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
         if (!e) continue;
-        if (e[3] >= 0) b[o + 8] = b[o + 8] & 240 | e[3] & 15;
+        const terrace = e[3] === 0 && (b[o + 8] & 15) === 14 && (e[4] === 1 || e[4] === 2);
+        if (e[3] >= 0 && !terrace) b[o + 8] = b[o + 8] & 240 | e[3] & 15;
         if (e[4] >= 0) b[o + 10] = b[o + 10] & 248 | e[4] & 7;
         if (e[5] >= 0) {
           if (!reg.wall) reg.wall = new Uint16Array(n);
