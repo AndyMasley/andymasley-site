@@ -78,15 +78,17 @@ export function softenSunShadows(original: string): string {
 /** Integrate sunlit air up to the actual first opaque surface. March in the
  * sun camera's orthographic space so a steeple or tree outside the screen can
  * still interrupt the light. The map is never read by the mobile/Low path. */
-export function streetScattering(sun: Vector3): string {
+export function streetScattering(sun: Vector3,day:Vector3=sun): string {
   const [x, y, z] = shadowBasis(sun);
+  const [dx, dy, dz] = shadowBasis(day);
   return `
 #if defined(STANDARD) && defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0 && defined(SHADOWMAP_TYPE_PCF_SOFT)
-  float townFacing = max(0.0,dot(townFogDir,${glsl3(sun.clone().normalize())}));
+  float townFacing = max(0.0,dot(townFogDir,townSkyBearing));
   float townForward = smoothstep(0.54,0.99,townFacing);
   float townPath = min(townFogDistance,110.0);
   if (townForward > 0.0 && townPath > 1.0 && townFogDistance < 380.0) {
     vec3 townLightRay = vec3(dot(townFogDir,${glsl3(x)}),dot(townFogDir,${glsl3(y)}),dot(townFogDir,${glsl3(z)}));
+    if(townSkyBearing.y>.60) townLightRay=vec3(dot(townFogDir,${glsl3(dx)}),dot(townFogDir,${glsl3(dy)}),dot(townFogDir,${glsl3(dz)}));
     vec3 townLightEye = vDirectionalShadowCoord[0].xyz - townLightRay * townFogDistance;
     // Fixed pixel interleaving avoids coherent bands on long rays. A small
     // fraction of a pixel's luminance is the most any one sample contributes.

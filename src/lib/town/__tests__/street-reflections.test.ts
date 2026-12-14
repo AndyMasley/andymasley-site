@@ -9,8 +9,9 @@ it('uses local roof and canopy heights, follows the moving car and releases the 
   const car = createTouringCar();
   const mirror = new StreetMirror(car.root);
   const material = (car.root.getObjectByName('Touring | smoked automotive glass') as THREE.Mesh).material as THREE.Material;
-  const shader = { uniforms: {}, fragmentShader: THREE.ShaderLib.physical.fragmentShader } as Parameters<THREE.Material['onBeforeCompile']>[0];
+  const shader = { ...THREE.ShaderLib.physical, uniforms: {} } as Parameters<THREE.Material['onBeforeCompile']>[0];
   material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+  expect(shader.vertexShader).toContain('touringFilmUV =');
   expect(shader.fragmentShader).toContain('float touringGlassAngle');
   expect(shader.fragmentShader).toContain('streetHeights');
   const field = shader.uniforms.streetHeights.value as THREE.DataTexture;

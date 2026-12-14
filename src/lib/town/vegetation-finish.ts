@@ -1,5 +1,43 @@
 import type { Batch, Frame } from './crafted-frontages';
 
+/** The atlas already encodes veins, leaves and twig shadows. Preserve the
+ * physical gaps at every mip level. A coverage-dependent correction limits
+ * the teal matte bleeding into distant sprays. The green excess separates
+ * twigs from leaf blades, so only the latter get the illuminated tip tint. */
+export const LEAF_VOLUME_GLSL = `
+#ifdef USE_MAP
+float townLeafSpill = (1.0 - sampledDiffuseColor.a) * 1.55;
+diffuseColor.b -= max(0.0, diffuseColor.b - diffuseColor.g*.27) * min(1.0,townLeafSpill);
+float townLeafBlade = smoothstep(-.009,.032,sampledDiffuseColor.g - sampledDiffuseColor.r);
+float townLeafTip = smoothstep(.05,.28,sampledDiffuseColor.g);
+vec3 townLeafBladeTint = mix(vec3(.63,.84,1.21),vec3(1.15,1.16,.89),townLeafTip);
+diffuseColor.rgb *= mix(vec3(.91,.83,.79),townLeafBladeTint,townLeafBlade);
+#endif
+`;
+
+/** Distant crowns have no atlas. Interleaving the coarse spray with a
+ * twisted finer field gives irregular, overlapping patches of leaf tips.
+ * Both frequencies stay in world metres. The same two inputs drive the
+ * scalloped silhouette, local lighting and surface normals. */
+export const CROWN_VOLUME_GLSL = `
+vec2 townCrownP = vTownArtWorld.xz + vTownArtWorld.y*vec2(.83,.61);
+float townCrownBranch = townArtNoise(townCrownP*.81);
+float townCrownSpray = townArtNoise(townCrownP*3.43 + vec2(23.7,8.1)
+  - vTownArtWorld.y*vec2(4.6,5.2) + (townCrownBranch-.5)*vec2(1.18,-1.52));
+float townCrownResolved = 1.-smoothstep(.060,.24,townArtFootprint);
+float townBoughResolved = 1.-smoothstep(.22,.78,townArtFootprint);
+float townCrownFine = smoothstep(.19,.81,townCrownSpray);
+float townCrownCoarse = smoothstep(.26,.74,townCrownBranch
+  + (townCrownFine-.5)*.39*townCrownResolved);
+float townBoughLight = (townCrownCoarse-.5)*townBoughResolved;
+float townSprayLight = (townCrownFine-.5)*townCrownResolved;
+float townCrownLight = .5+.69*townBoughLight+.31*townSprayLight;
+diffuseColor.rgb *= mix(vec3(.35,.47,.62),vec3(1.59,1.56,1.12),townCrownLight);
+townArtHeight = (townCrownBranch-.5)*.255*townBoughResolved
+  + (townCrownSpray-.5)*.058*townCrownResolved;
+`;
+
+
 /** Regional interpretation only; neither source anchors nor the 2016 habitat
  * grid identify individual tree/flower species. No new planting locations. */
 export const VEGETATION_FINISH_EVIDENCE = {

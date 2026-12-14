@@ -18,21 +18,41 @@ export function mineralFragment(family: MineralFamily): string {
   const spec = MINERAL_FINISH[family];
   return `
 // Webster mineral family: ${family}
-float townStoneGrain = townArtNoise(vTownArtWorld.xz*${spec.frequency.toFixed(1)} + vec2(vTownArtWorld.y*${(spec.frequency * .37).toFixed(2)}));
-float townStoneAggregate = townArtNoise(vTownArtWorld.xz*${spec.aggregate.toFixed(1)} + vec2(vTownArtWorld.y*${(spec.aggregate * .43).toFixed(2)}) + vec2(8.73,31.91));
 float townStoneAge = townArtNoise(vTownArtWorld.xz*0.24 + vec2(vTownArtWorld.y*0.17));
 float townMineralResolved = townArtClose * (1.0-smoothstep(${spec.resolved[0]},${spec.resolved[1]},townArtFootprint));
 // The middle scale survives normal driving views after tiny grains vanish.
 // Filtering uses the continuous world footprint, not a hashed cell derivative.
 float townAggregateResolved = townArtClose * (1.0-smoothstep(0.25,1.05,townArtFootprint*${spec.aggregate.toFixed(1)}));
+// Avoid hashing eight mineral lattice points in every distant pixel. Neither
+// value is used beyond the footprint where its contribution becomes zero.
+float townStoneGrain = .5;
+float townStoneAggregate = .5;
+if (townMineralResolved > 0.)
+  townStoneGrain = townArtNoise(vTownArtWorld.xz*${spec.frequency.toFixed(1)} + vec2(vTownArtWorld.y*${(spec.frequency * .37).toFixed(2)}));
+if (townAggregateResolved > 0.)
+  townStoneAggregate = townArtNoise(vTownArtWorld.xz*${spec.aggregate.toFixed(1)} + vec2(vTownArtWorld.y*${(spec.aggregate * .43).toFixed(2)}) + vec2(8.73,31.91));
 float townAggregateValue = (townStoneAggregate-0.5)*townAggregateResolved;
 float townFineValue = (townStoneGrain-0.5)*townMineralResolved;
 diffuseColor.rgb *= mix(vec3(0.955,0.962,0.968),vec3(1.045,1.032,1.015),townStoneAge)
   * (1.0+townFineValue*${spec.contrast}+townAggregateValue*${spec.aggregateContrast});
 townArtHeight = townFineValue*${spec.relief}+townAggregateValue*${spec.aggregateRelief};
 float townMineralRoughness = (townStoneAge-0.5)*${spec.roughness} + townFineValue*0.025 + townAggregateValue*0.018;
-${family === 'asphalt' ? ASPHALT_WEATHERING : family === 'chip-seal' ? CHIP_SEAL_LIFT : ''}`;
+${family === 'asphalt' ? ASPHALT_WEATHERING : family === 'chip-seal' ? CHIP_SEAL_LIFT : family === 'granite' ? CURB_STONE : ''}`;
 }
+
+// Granitic curb tops catch the sun. Vertical stone holds a warmer road
+// deposit along the face. The geometric normal avoids darkening a smooth
+// top whenever a normal map picks out an individual crystal.
+const CURB_STONE = `
+vec3 townCurbFace = cross(dFdx(vTownArtWorld),dFdy(vTownArtWorld));
+float townCurbTop = smoothstep(.47,.90,abs(townCurbFace.y)*inversesqrt(max(dot(townCurbFace,townCurbFace),1.e-16)));
+float townCurbSpeckle = townAggregateValue + .48*townFineValue;
+float townCurbOxide = smoothstep(.31,.76,townStoneAge+.26*townCurbSpeckle);
+vec3 townCurbVertical = mix(vec3(.75,.77,.78),vec3(.70,.62,.51),townCurbOxide);
+diffuseColor.rgb *= mix(townCurbVertical,vec3(1.09,1.08,1.06),townCurbTop)
+  * (1.+.21*townCurbSpeckle);
+townMineralRoughness += .052*townCurbSpeckle-.064*townCurbTop;
+`;
 
 // Surface-treated (chip-seal) roads keep their registered tone relative to the
 // lifted ordinary asphalt below.
@@ -54,17 +74,23 @@ diffuseColor.rgb *= 1.2;
 // roughly 15-60 m, from incommensurate waves (no texture or noise read).
 vec2 townPaveP = vTownArtWorld.xz;
 float townPaveField = 0.5 + 0.21*sin(dot(townPaveP,vec2(0.061,0.043))) + 0.17*sin(dot(townPaveP,vec2(-0.089,0.117))+1.9) + 0.12*sin(dot(townPaveP,vec2(0.201,-0.157))+4.1);
-diffuseColor.rgb *= mix(0.87,1.09,smoothstep(0.15,0.85,townPaveField));
+float townOxidation = smoothstep(.21,.78,townPaveField+.21*(townStoneAge-.5));
+diffuseColor.rgb *= mix(vec3(.78,.81,.85),vec3(1.16,1.136,1.10),townOxidation);
+townMineralRoughness += .086*(townOxidation-.5);
 // Crack sealing: 4-6 cm dark bands along a sparse, meandering subset of a
 // 3-5 m block network (whole cell edges are kept or dropped by a stable pair
 // hash, so lines end and branch), present where a slow field says the surface
 // has aged, and fading with distance before it can alias.
 float townSealVisible = (1.0-smoothstep(28.0,70.0,townArtDistance)) * (1.0-smoothstep(0.035,0.11,townArtFootprint));
-vec2 townSealP = townPaveP*0.26 + vec2(sin(townPaveP.y*0.53+1.3),sin(townPaveP.x*0.47+4.1))*0.22
-  + vec2(sin(townPaveP.y*1.9+0.4),sin(townPaveP.x*2.1+2.2))*0.035;
-// Derivatives are taken before the branch, in uniform control flow.
-float townSealAA = max(length(fwidth(townSealP)), 0.003);
-if (townSealVisible > 0.0) {
+// Restrict the cell search to visibly aged pavement. Use the continuous
+// metre footprint already calculated at the start of the material, so
+// every nearby pixel can skip the search in a newly paved area.
+float townSealAged = smoothstep(.42,.76,townOxidation);
+if (townSealVisible*townSealAged > 0.0) {
+  vec2 townSealP = townPaveP*0.26 + vec2(sin(townPaveP.y*0.53+1.3),sin(townPaveP.x*0.47+4.1))*0.22
+    + vec2(sin(townPaveP.y*1.9+0.4),sin(townPaveP.x*2.1+2.2))*0.035
+    + vec2(.19,-.11)*(townStoneAge-.5)+.011*townAggregateValue;
+  float townSealAA = max(.36*townArtFootprint, .003);
   vec2 townSealI = floor(townSealP), townSealF = fract(townSealP);
   float townSealD1 = 9.0, townSealD2 = 9.0;
   vec2 townSealC1 = vec2(0.0), townSealC2 = vec2(0.0);
@@ -80,10 +106,11 @@ if (townSealVisible > 0.0) {
   }
   float townSealEdge = sqrt(townSealD2) - sqrt(townSealD1);
   float townSealKept = step(townArtHash(townSealC1+townSealC2+abs(townSealC1-townSealC2)*7.13), 0.42);
-  float townSealAged = smoothstep(0.5, 0.78, 0.5 + 0.32*sin(dot(townPaveP,vec2(0.0131,0.0207))+0.7) + 0.2*sin(dot(townPaveP,vec2(-0.0313,0.0171))+2.3));
-  float townSealLine = (1.0 - smoothstep(0.012, 0.012 + townSealAA, townSealEdge)) * townSealKept * townSealAged * townSealVisible;
-  diffuseColor.rgb *= 1.0 - 0.42*townSealLine;
-  townMineralRoughness -= 0.05*townSealLine;
+  float townSealLine = (1.0 - smoothstep(.010-townSealAA,.016+townSealAA,townSealEdge))
+    * min(1.,.021/townSealAA)*townSealKept*townSealAged*townSealVisible;
+  diffuseColor.rgb *= 1.0 - 0.56*townSealLine;
+  townMineralRoughness -= 0.15*townSealLine;
+  townArtHeight += .00048*townSealLine;
 }
 `;
 

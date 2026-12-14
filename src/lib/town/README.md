@@ -2,8 +2,8 @@
 
 ## Driving in different light
 
-Use T or the lighting button to cycle through After rain (the initial setting),
-Blue hour, Golden hour and Summer rain. The selection is stored locally when possible.
+Use T or the lighting button to cycle through Daylight (the initial setting),
+After rain, Blue hour, Golden hour and Summer rain. The selection is stored locally when possible.
 Summer rain adds low moving clouds, mist, water rings and a single depth tested
 batch for drops and spray. Wet pavement also throws spray from the rear tires
 after the shower. Steady camera suppresses these motions. With engine sound on,
@@ -40,6 +40,31 @@ Check T and H with the game focused on Main, driving and paused. Check the
 Church Street turn at dusk, the dry setting, hood camera, mobile controls
 and disposal after navigating away. The CPU work for tree selection and
 static transforms is tested separately from hardware frame time.
+
+## Street appearance in daylight
+
+The default is clear afternoon light from the southwest. The sun direction
+is a lighting choice. It is shared by the sky disc, the shadow projection,
+the camera and the illuminated air. The filtered environment is captured at
+load and reused between weather changes. The earlier settings retain their
+lower western sun. A narrow desktop window with a mouse or trackpad keeps
+desktop materials, tree shadows and glass. The adaptive resolution ceiling
+allows denser sampling of small canvases.
+
+The town visual character notes (VC 0001 to 0004, 0205 to 0208, 0264 to
+0275 and 0367 to 0405) guide the asphalt, crown shapes, screened daylight,
+curb faces and window contrast. Covered streets use the same mapped paths,
+house outlines and survey trees as before. Nearby glazing on supported
+desktops projects rays onto the loaded crown and roof heights. Only the
+broad silhouettes and gaps are derived from those heights. The colours,
+reflected window patterns, room furnishings, road cuts, repaired patches,
+blade shapes and vehicle trim are interpretations. Farther panes revert to
+the simpler depth planes. Low still works without a block texture.
+
+Check a narrow desktop window on Church Street, the turn off Main Street
+and a residential stretch of School Street. Check both chase and hood views.
+Verify that the high afternoon shadows turn into long shadows with T and
+that street reflections stay on the correct side when orbiting a vehicle.
 
 ## Frame pacing
 

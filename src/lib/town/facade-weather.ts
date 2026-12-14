@@ -26,17 +26,24 @@ const finish: Partial<Record<SurfaceKind, string>> = {
   // especially on the shaded side. The 20 courses match the clapboard atlas.
   clapboard: `
 float facadeCourse = townLibST.y * 20.;
-float facadeBoard = facadeHash(vec2(floor(facadeCourse), floor(townLibUV.x*.19 + floor(facadeCourse)*.381)));
+float facadeSpan = townLibUV.x*.19 + facadeHash(vec2(floor(facadeCourse),.413));
+float facadeBoard = facadeHash(vec2(floor(facadeCourse), floor(facadeSpan)));
 float facadeT = fract(facadeCourse);
 float facadeLap = smoothstep(.68, 1., facadeT);
 float facadeShine = 1.-smoothstep(.025,.18,facadeT);
 float facadePlank = 1.-smoothstep(.034,.083,facadePixel.y);
 float facadeBleach = smoothstep(.33,.87,facadeAge)*facadeBoard;
+// A vertical splice between long boards and a pair of cut ends. Its
+// coverage tends to zero as the separation falls below a pixel.
+float facadeGap = abs(fract(facadeSpan+.5)-.5)/.19;
+float facadeCut = (1.-smoothstep(.001,.005+.48*facadePixel.x,facadeGap))
+  * (1.-smoothstep(.006,.041,facadePixel.x));
 // A cold pocket below the butt, and a fine sun-facing bevel on the lip.
 // Fade on *vertical* pitch so the laps survive oblique views down a street.
 diffuseColor.rgb *= 1. + facadePlank * ((facadeBoard-.5)*.15 + facadeShine*.093
      - facadeLap*vec3(.235,.21,.177));
 diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.71,.69,.61),.068*facadeBleach*facadePlank);
+diffuseColor.rgb *= 1.-.48*facadeCut*facadePlank;
 townLibOrmS.g = clamp(townLibOrmS.g + (.095*facadeLap-.036*facadeShine)*facadePlank,.4,1.);
 `,
   // A little silvering appears on weathered portions of the cedar. Keep its
@@ -45,6 +52,10 @@ townLibOrmS.g = clamp(townLibOrmS.g + (.095*facadeLap-.036*facadeShine)*facadePl
 float facadeSilver = smoothstep(.5,.9,facadeAge) * (.5+.5*facadeStreak);
 float facadeLightness = dot(diffuseColor.rgb, vec3(.2126,.7152,.0722));
 diffuseColor.rgb = mix(diffuseColor.rgb, vec3(facadeLightness*1.08), .53*facadeSilver);
+float shakePitch = fract(townLibST.y*16.);
+float shakeFade = 1.-smoothstep(.037,.099,facadePixel.y);
+float shakeShade = smoothstep(.68,1.,shakePitch);
+diffuseColor.rgb *= 1.+shakeFade*(.063-shakeShade*vec3(.32,.293,.26));
 townLibOrmS.g = mix(townLibOrmS.g,.94,.57*facadeSilver);
 `,
   // The underlying texture is tinted by the photographed brick. Recover a
@@ -93,6 +104,20 @@ townLibMapN.xy *= 1.+.22*facadeResolved;
   shingles: `
 float facadeRun = smoothstep(.48,.91,facadeStreak) * (.3 + .7*facadeAge);
 diffuseColor.rgb *= mix(vec3(1.),vec3(.70,.74,.72),facadeRun*facadeShade);
+// Match the 28 courses in the roof atlas. Deepen the shadow beneath the
+// top sheet and bring out the cut, sunlit mineral edge on the next tab.
+// The existing albedo carries the irregular tabs. No extra shingle grid.
+float roofPitch = townLibST.y*28.;
+float roofT = fract(roofPitch);
+float roofResolved = 1.-smoothstep(.034,.111,facadePixel.y);
+float roofShadow = smoothstep(.56,1.,roofT);
+float roofLip = 1.-smoothstep(.0,.11,roofT);
+float roofTab = clamp(dot(townLibAlb-townLibMean,vec3(4.1,7.2,2.5)),-.32,.32);
+float roofBlend = facadeHash(vec2(floor(roofPitch),4.17));
+float roofRidge = (.094+.115*roofLip-.36*roofShadow+.22*roofTab+.133*(roofBlend-.5))*roofResolved;
+diffuseColor.rgb *= 1.+roofRidge;
+townLibOrmS.g = clamp(townLibOrmS.g - .21*roofRidge + .057*facadeRun,.54,1.);
+townLibMapN.xy *= 1.+.28*roofResolved;
 `,
 };
 
@@ -119,4 +144,28 @@ if (facadeFade > 0.) {
   diffuseColor.rgb = mix(facadeBase,diffuseColor.rgb,facadeFade);
 }
 `);
+  if (family === 'clapboard' || family === 'cedar') {
+    const pitch = family === 'clapboard' ? '.10' : '.125';
+    const projection = family === 'clapboard' ? '.0072' : '.012';
+    const courses = family === 'clapboard' ? '20.' : '16.';
+    shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `
+#include <lights_fragment_end>
+#if NUM_DIR_LIGHTS == 1
+// Across a whole wall of clapboards the thin projected shadow widens
+// as sunlight skims the siding. Keep only the mean after courses merge.
+vec3 boardSun = inverseTransformDirection(directLight.direction,viewMatrix);
+float boardFront = dot(townLibFace,boardSun);
+float boardDepth = min(.049,${projection}*max(0.,boardSun.y)/max(.08,boardFront));
+float boardAA = .0008+.5*facadePixel.y;
+float boardEdge = ${pitch}*(1.-fract(townLibST.y*${courses}));
+float boardShadow = 1.-smoothstep(boardDepth-boardAA,boardDepth+boardAA,boardEdge);
+float boardMix = smoothstep(.023,${pitch},facadePixel.y);
+boardShadow = mix(boardShadow,boardDepth/${pitch},boardMix)
+  * smoothstep(.0,.09,boardFront) * smoothstep(.0,.04,boardSun.y)
+  * smoothstep(.88,.998,townLibEL) * facadeFade;
+reflectedLight.directDiffuse *= 1.-.76*boardShadow;
+reflectedLight.directSpecular *= 1.-.84*boardShadow;
+#endif
+`);
+  }
 }

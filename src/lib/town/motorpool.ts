@@ -49,6 +49,47 @@ class Skin {
   }
 }
 
+/** Round the highlight across individual body stamps while keeping the
+ * arch returns and belt crease sharp. Bake into each of the two existing
+ * normal streams once, before any fleet instances are made. */
+function shapeReflections(geometry:THREE.BufferGeometry, part:Part) {
+  if(part!=='paint' && part!=='glass' && part!=='wheel')return;
+  const points=geometry.getAttribute('position'), normals=geometry.getAttribute('normal');
+  const n=new THREE.Vector3();
+  for (let i=0;i<normals.count;i++){
+    const x=points.getX(i), y=points.getY(i), z=points.getZ(i);
+    n.fromBufferAttribute(normals,i);
+    if(part==='wheel'){
+      // Radial tyre normals maintain the specular arc through each turn.
+      const dy=y-.342, dz=Math.abs(z)-1.325, r=Math.hypot(dy,dz);
+      if(r<.306 || Math.abs(n.x)>.98)continue;
+      const s=Math.sqrt(1-n.x*n.x)/r;
+      n.set(n.x,dy*s,Math.sign(z)*dz*s);
+    }else if(part==='glass'){
+      if (Math.abs(n.z)>.4) {
+        n.x=.115*x;
+        n.y+=.21*(y-1.19);
+      } else if(Math.abs(n.x)>.6) {
+        n.z+=.062*(z-.25);
+        n.y+=.17*(y-1.2);
+      }
+    }else if(Math.abs(x)<.96){
+      if(n.y>.63){
+        n.x+=x*.103;
+        n.z+=(z-.27)*.037;
+      }else if(Math.abs(n.z)>.97){
+        n.x+=x*.24;
+        n.y+=.42*(y-.51);
+      }else if(Math.abs(n.x)>.76){
+        n.y+=.22*(y-.58);
+        n.z+=.082*z;
+      }
+    }
+    n.normalize();
+    normals.setXYZ(i,n.x,n.y,n.z);
+  }
+}
+
 function shells(wagon: boolean, far: boolean) {
   const paint = new Skin(), glass = new Skin(), metal = new Skin(), trim = new Skin(), lamp = new Skin(), wheel = new Skin();
   const rear = wagon ? 2.058 : 1.595, roofEnd = wagon ? 1.805 : .778;
@@ -69,9 +110,11 @@ function shells(wagon: boolean, far: boolean) {
     function section(z:number): V[] {
       const r = Math.abs(z)-1.325, arch = Math.abs(r) < .4001;
       const x = s*width(z), y = arch ? .346 + Math.sqrt(Math.max(0,.16-r*r)) : .235;
-      const hood = z < wind ? (wind-z)*.108 : z > rear ? (z-rear)*.07 : 0;
+      const hood = z < wind ? (wind-z)*(wagon?.069:.121) : z > rear ? (z-rear)*.07 : 0;
       const shoulder = .945-hood, lid = shoulder + .057;
-      return [[x*.963,y,z],[x,y+.028,z],[x*.984, .8*shoulder+.2*(y+.028),z],
+      const haunch = Math.exp(-Math.pow((z-1.3)*2.4,2));
+      return [[x*.963,y,z],[x,y+.028,z],[x*(wagon?.994:.966)+s*.013*haunch,
+        .8*shoulder+.2*(y+.028)-.044*(1-haunch)*(wagon?.34:1),z],
         [x,shoulder-.029,z],[x*.969,shoulder,z],[s*.852 * Math.min(1,width(z)/.9),lid-.018,z],[0,lid,z]];
     }
     for (let i = 1; i < stations.length; i++) {
@@ -80,7 +123,7 @@ function shells(wagon: boolean, far: boolean) {
         const normal:V = k>=4 ? top : side;
         if(k===0) {
           (far ? paint : trim).quad(normal,a[k],b[k],b[k+1],a[k+1],0x191c1f,0x303238);
-        } else paint.quad(normal,a[k],b[k],b[k+1],a[k+1],k===1 ? 0xaaaaae : 0xffffff);
+        } else paint.quad(normal,a[k],b[k],b[k+1],a[k+1],k===1 ? 0x858990 : k===2 ? 0xc4c9ce : 0xffffff, k===1 ? 0xc0c5ca : 0xffffff);
       }
       const inside = (p:V):V => [s*.63,p[1],p[2]];
       trim.quad([0,-1,0],a[0],b[0],inside(b[0]),inside(a[0]),0x17191c);
@@ -150,7 +193,7 @@ function shells(wagon: boolean, far: boolean) {
       metal.box(s*.538,.308,2.246,.211,.067,.011,0x9ea09f);
       trim.box(s*.538,.31,2.253,.173,.044,.008,0x1a1c1d);
       // Stamped hood creases fade back toward the cowl.
-      const ridge = (t:number,u:number):V => [s*(.62-.145*t+.055*u),.995-.133*t-.001*u-.006*t+(.009*(1-u)),wind-1.154*t];
+      const ridge = (t:number,u:number):V => [s*(.62-.145*t+.055*u),.994-(wagon?.080:.140)*t-.001*u+(.009*(1-u)),wind-1.154*t];
       paint.quad(top, ridge(.09,0),ridge(.96,0),ridge(.96,1),ridge(.09,1),0xe5e7e9);
       for(const z of [-.031,.774]) {
         trim.box(s*width(z),.876,z,.018,.048,.207,0x343638);
@@ -171,22 +214,30 @@ function shells(wagon: boolean, far: boolean) {
         part.quad([0,0,end],pt(start,0),pt(stop,0),pt(stop,h),pt(start,h),color);
       };
       const back = end>0;
-      band(trim,.344,.741,back?.707:.63,.039,.153,2.229,0x16181a);
+      const edge=back&&wagon?.515:.344;
+      const rise=wagon?.006:.039;
+      const high=back?(wagon?.59:.707):.63;
+      band(trim,edge,.741,high,rise,back&&wagon?.312:.153,2.229,0x15171b);
       if(back) {
-        band(lamp,.358,.725,.793,.036,.047,2.24,0xf23025);
-        band(lamp,.579,.725,.743,.014,.052,2.24,0xd82b15);
-        band(metal,.391,.56,.737,.017,.029,2.237,0xd1c6ba);
+        band(lamp,edge+.014,.725,wagon?.831:.793,rise,.047,2.24,0xf23025);
+        band(lamp,wagon?.667:.613,.725,wagon?.622:.743,.014,wagon?.21:.052,2.24,0xd82b15);
+        band(lamp,edge+.075,wagon?.67:.64,wagon?.61:.721,wagon?.006:.018,.024,2.241,0xcb1521);
+        band(metal,edge+.045,wagon?.634:.566,wagon?.746:.75,wagon?.005:.017,.026,2.237,0xd1c6ba);
         band(metal,.537,.705,.363,.008,.028,2.239,0xb1221f);
       } else {
-        band(metal,.355,.728,.725,.041,.032,2.243,0xfff6db);
-        band(metal,.697,.728,.695,.003,.067,2.243,0xe99626);
+        band(metal,.355,.728,.725,rise,.032,2.243,0xfff6db);
+        band(metal,.697,.728,.663,.003,wagon?.057:.093,2.243,0xe99626);
+        band(metal,.355,.385,.659,.003,.071,2.244,0xfff9e8);
         for(const x of [.429,.548]) band(metal,x-.04,x+.04,.659+(x-.42)*.1,0,.066,2.242,0xcbd7d8);
         band(trim,.425,.685,.354,.009,.077,2.24,0x111417);
         band(metal,.446,.613,.383,.004,.021,2.249,0xe1e7e5);
       }
-      const y = back ? .781 : .686;
-      const a:V=[s*.738,y,end*2.234], b:V=[s*.904,y+.016,end*2.023];
-      (back ? lamp : metal).quad([s,0,end],a,b,[b[0],b[1]+.044,b[2]],[a[0],a[1]+.074,a[2]],back ? 0xc92d22 : 0xf5b14b);
+      const y = back ? (wagon?.643:.781) : .686;
+      const elbow = (u:number):V => [s*(.738+.178*u),y+.016*u,end*(2.234-.211*u+.125*u*(1-u))];
+      for(const t of [0,.5]){
+        const a=elbow(t),b=elbow(t+.5),h=back&&wagon?.223:.074;
+        (back ? lamp : metal).quad([s,0,end],a,b,[b[0],b[1]+h*(.8-.4*t),b[2]],[a[0],a[1]+h*(1-.4*t),a[2]],back ? 0xc92d22 : 0xf5b14b);
+      }
     }
 
     // Turned tyre shoulder, recessed alloy face, dark rotor and tapered spokes.
@@ -206,23 +257,34 @@ function shells(wagon: boolean, far: boolean) {
       ring(.925,.208,.925,.013,0x22242a);
       if(!far) {
         ring(.939,.061,.94,.004,0x85898d,0xe5e5e3);
-        for(let j=0;j<8;j++){
-          const a=j*Math.PI/4;
-          wheel.quad(side,pt(.936,.056,a-.24),pt(.936,.056,a+.24),pt(.932,.222,a+.19),pt(.932,.222,a+.023),0x8c9295,0xd9dedf);
+        for(let j=0;j<10;j++){
+          const a=j*Math.PI/5, rake=j%2?.13:-.13;
+          wheel.quad(side,pt(.937,.056,a-.24),pt(.937,.056,a+.24),pt(.932,.222,a+.088+rake),pt(.932,.222,a-.088+rake),0x777c85,0xe4e9ef);
+          wheel.quad(side,pt(.937,.056,a+.24),pt(.926,.056,a+.264),pt(.928,.222,a+.114+rake),pt(.932,.222,a+.088+rake),0x42474d,0x93989c);
         }
       }
     }
   }
   trim.box(0,.328,0,1.403,.202,4.33,0x181a1e);
   trim.box(0,.564,-2.231,.693,.36,.025,0x121415);
-  for(let j=0;j<6;j++) metal.box(0,.419+j*.057,-2.251,.673,.012,.012,0x808788);
+  // Stamped brightwork and enamel use only their visible faces. A
+  // different rake at each end gives the two grille families a distinct
+  // silhouette without spending triangles on the hidden inside faces.
+  for(let j=0;j<6;j++) {
+    const w=wagon ? .334 : .245+.015*j, y=.419+j*.057;
+    metal.quad(nose,[-w,y,-2.257],[w,y,-2.257],[w,y+.012,-2.254],[-w,y+.012,-2.254],0x686f74,0xb8bfc3);
+  }
   trim.box(0,.319,2.227,1.438,.12,.037,0x232528);
   metal.box(0,.823,2.237,.698,.024,.017,0xa5acb1);
   for(const side of [-1,1]) {
     trim.box(0,.604,side*2.247,.423,.182,.018,0x242629);
     metal.box(0,.604,side*2.259,.317,.153,.008,0xfffcea);
-    for(const x of [-.109,-.077,-.04,.026,.064,.104])
-      metal.box(x,.604,side*2.265,.015,.061,.003,0x96282b);
+    const face=side>0 ? tail:nose, z=side*2.266;
+    for(const x of [-.109,-.077,-.04,.026,.064,.104]) {
+      metal.quad(face,[x-.008,.574,z],[x+.008,.574,z],[x+.008,.633,z],[x-.008,.633,z],0x96282b);
+      metal.quad(face,[x-.008,.627,z],[x+.017,.627,z],[x+.017,.635,z],[x-.008,.635,z],0x96282b);
+    }
+    metal.quad(face,[-.124,.652,z],[.124,.652,z],[.124,.657,z],[-.124,.657,z],0x2d4056);
   }
   // Stop bar sits under the rear glass. Both the housing and luminous
   // insert move with the deck regardless of the order of the brake slots.
@@ -241,6 +303,8 @@ export function coachwork(part:Part,far=false): THREE.BufferGeometry {
     const lo=shells(false,far),hi=shells(true,far);
     for(const key of Object.keys(lo) as Part[]){
       const geometry=lo[key].build(), target=hi[key].build();
+      shapeReflections(geometry,key);
+      shapeReflections(target,key);
       if(key!=='wheel') {
         geometry.setAttribute('longRoof',target.getAttribute('position'));
         geometry.setAttribute('longNormal',target.getAttribute('normal'));

@@ -15,13 +15,14 @@ const standard = () => ({ ...THREE.ShaderLib.standard,uniforms:{} } as Parameter
 
 describe('weather and dusk',()=>{
   it('cycles continuously, safely defaults and does not restore foreign keys',()=>{
-    expect(weatherFrom('none')).toBe('After rain');
-    expect(weatherFrom(null)).toBe('After rain');
+    expect(weatherFrom('none')).toBe('Daylight');
+    expect(weatherFrom(null)).toBe('Daylight');
     expect(weatherFrom('Blue hour')).toBe('Blue hour');
     expect(nextWeather('After rain')).toBe('Blue hour');
     expect(nextWeather('Blue hour')).toBe('Golden hour');
     expect(nextWeather('Golden hour')).toBe('Summer rain');
-    expect(nextWeather('Summer rain')).toBe('After rain');
+    expect(nextWeather('Summer rain')).toBe('Daylight');
+    expect(nextWeather('Daylight')).toBe('After rain');
   });
   it('transitions without changing the sky program, then restores the dry preset',()=>{
     const r=rig();
