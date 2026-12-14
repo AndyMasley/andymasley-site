@@ -16522,6 +16522,95 @@ void main() {
     const core = smoothstep(-1.2, -0.88, Math.min(edge, near2));
     return z + (other - z) * 0.5 * width * same * core * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge)));
   }
+// US 1 at Salem Street. After separating the return ramps from the cut,
+// the original bake has a hole between two retaining walls and none on
+// the opposite side. These sections follow the gap between the surveyed
+// carriageway and surface road edges. Heights interpolate both grades.
+// Recess the coping beneath the three spans. Endpoints on the east side
+// share the baked wall nodes. Never add a second face after a rebake.
+function salemCut(list) {
+  let south=null,north=false;
+  for(const w of list) {
+    const a=w.p[0], b=w.p[w.p.length-1];
+    if (w.src==='cut' && w.s===-1 && w.p.length===46 && b[0]===220775.04 && b[1]===143879.68 && b[2]===35.91) south=w;
+    else if (w.src==='cut' && w.s===-1 && w.p.length===32 && a[0]===220858.93 && a[1]===143969.72 && a[2]===36.78) north=true;
+    else if (w.p.some(([x,y])=>x>220676 && x<220865 && y>143824 && y<143988 &&
+      Math.abs((x-220748)*.643-(y-143860)*.766+8)<27)) return list;
+  }
+  if (!south || !north) return list;
+  const west=[
+    [220684.02,143830.44,38.62,41.29], [220687.1,143833,38.51,41.32],
+    [220693.25,143838.12,38.28,41.39], [220699.39,143843.24,38.03,41.46],
+    [220705.54,143848.36,37.77,41.51], [220711.7,143853.47,37.5,41.57],
+    [220717.84,143858.59,37.24,41.62], [220723.99,143863.71,36.97,41.66],
+    [220730.14,143868.83,36.71,41.69], [220736.29,143873.95,36.44,41.72],
+    [220742.44,143879.07,36.2,41.75], [220748.45,143884.35,36,41.71],
+    [220751.45,143887,35.89,41.69], [220754.44,143889.66,35.79,41.14],
+    [220757.43,143892.32,35.68,41.12], [220760.43,143894.97,35.58,41.1],
+    [220763.4,143897.65,35.54,41.08], [220766.38,143900.33,35.53,41.28],
+    [220769.35,143903.01,35.51,41.57], [220772.76,143905.17,35.5,41.02],
+    [220775.59,143908.02,35.46,40.99], [220778.6,143910.65,35.44,40.97],
+    [220781.43,143913.51,35.43,40.94], [220784.26,143916.36,35.42,41.13],
+    [220787.09,143919.21,35.4,41.41], [220789.92,143922.06,35.39,41.39],
+    [220792.75,143924.91,35.38,41.37], [220795.58,143927.76,35.37,41.35],
+    [220798.41,143930.61,35.35,41.34], [220801.19,143933.52,35.34,41.32],
+    [220803.96,143936.44,35.33,41.3], [220806.64,143939.47,35.33,41.29],
+    [220809.32,143942.5,35.32,40.75], [220812,143945.54,35.31,40.74],
+    [220814.82,143948.39,35.26,40.73], [220817.5,143951.43,35.34,40.72],
+    [220820.29,143954.36,35.42,41.2], [220825.68,143960.35,35.68,41.15],
+    [220830.64,143966.91,36.04,41.14], [220837.88,143976.61,36.36,41.15]
+  ];
+  const east=[
+    [220776.6,143877.97,35.91,41.14], [220778.86,143879.2,35.94,41.12],
+    [220781.47,143882.35,35.92,41.12], [220784.49,143884.98,35.9,41.65],
+    [220787.5,143887.6,35.87,41.64], [220790.52,143890.23,35.85,41.62],
+    [220793.47,143892.94,35.83,41.6], [220796.41,143895.66,35.81,41.58],
+    [220799.35,143898.39,35.78,41.56], [220802.19,143901.22,35.76,41.54],
+    [220804.97,143904.13,35.73,41], [220807.76,143907.03,35.71,40.99],
+    [220810.54,143909.94,35.68,40.98], [220813.32,143912.84,35.66,40.97],
+    [220815.84,143916.07,35.64,41.17], [220818.54,143919.08,35.62,41.46],
+    [220821.24,143922.08,35.6,41.44], [220823.93,143925.09,35.59,41.42],
+    [220826.63,143928.1,35.57,40.87], [220829.33,143931.11,35.55,40.85],
+    [220831.96,143934.2,35.62,40.83], [220834.65,143937.21,35.7,40.81],
+    [220837.34,143940.23,35.79,40.79], [220842.56,143946.46,35.97,41.29],
+    [220847.6,143952.89,36.17,41.26], [220852.65,143959.33,36.45,41.23],
+    [220855.53,143963.69,36.67,41.21], [220858.93,143969.72,36.78,41.2]
+  ];
+  // The last two original tips bend back into the traffic lanes.
+  // Ease them to the new joins. Keep the source list immutable.
+  const joined=list.map(w=>{
+    if(w===south) return {...w,p:w.p.slice(0,44).concat([[220774.03,143876.21,35.97,41.48],east[0]])};
+    return w;
+  });
+  return joined.concat([{p:west,s:1,m:0,c:.28,src:'cut'},{p:east,s:-1,m:0,c:.28,src:'cut'}]);
+}
+
+// Route 12 crosses the impoundment above Hunts Pond Dam. The 92 m
+// raster borrows Whitney Pond's level (294.50) beyond the dam mask,
+// higher than the 292.16 m bridge. Carry the lower pool's measured level
+// across this reach. Preserve the spillway step, and leave the next dam
+// and any cells already below the pool alone.
+function huntsLevel(x,y,level,pool) {
+  if (!(pool>0) || level<=pool || x<134900 || x>135600 || y<162000 || y>162700) return level;
+  const u=x-135245, v=y-162350;
+  const along=.75*u+.66144*v, cross=.75*v-.66144*u;
+  const weight=(1-smoothstep(215,296,Math.abs(along)))*(1-smoothstep(121,158,Math.abs(cross)));
+  return level+(pool-level)*weight;
+}
+
+// The long approaches are packed as ground ways. Keep the surveyed
+// bridge grade across their shared shore mask, including the deck ends.
+// This also leaves room for the water below the bridge. Avoid applying
+// the general 3.5 m causeway rule to this low crossing.
+function huntsApproach(x,y,z,grade,lev) {
+  if (x<135035 || x>135342 || y<162218 || y>162442 || Math.abs(lev-291.91)>.05 ||
+      grade<291.55 || grade>293.4) return z;
+  const dx=x-135178, dy=y-162343;
+  const d=Math.abs(.54*dx+.842*dy);
+  const k=(1-smoothstep(12,24,d))*(1-smoothstep(99,143,Math.abs(.842*dx-.54*dy)));
+  return z+(Math.max(lev+.1,grade)-z)*k;
+}
+
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
@@ -16599,8 +16688,9 @@ void main() {
       if (j < 0) j += H;
       const j1 = (j + 1) % H;
       const a = b[j * W + i], c = b[j * W + i + 1], d = b[j1 * W + i], e = b[j1 * W + i + 1];
-      const L02 = (a + (c - a) * tx2 + (d - a) * ty2 + (a - c - d + e) * tx2 * ty2) * this.hScale - this.hOff;
+      let L02 = (a + (c - a) * tx2 + (d - a) * ty2 + (a - c - d + e) * tx2 * ty2) * this.hScale - this.hOff;
       if (this.dams) {
+        if (mx2>134900 && mx2<135600) L02=huntsLevel(mx2,my2,L02,this.huntsPool);
         const l = this.dams.cells.get(Math.floor(wrapY(my2) / DCELL) * 65536 + Math.floor(mx2 / DCELL));
         if (l) return this._damLevel(mx2, wrapY(my2), L02, l);
       }
@@ -16615,12 +16705,14 @@ void main() {
     // line.  Each: X, Y, S (the centre line and metres along it), w (crest width), sd (+1 where the downstream side is left
     // of the line's direction), up, dn, top, sp (the spillway's stretches along the line), the grid (x0, y0, nx, ny, lab).
     setDams(list) {
+      this.huntsPool=0;
       if (!list || !list.length) {
         this.dams = null;
         return;
       }
       const D = [], cells = /* @__PURE__ */ new Map();
       for (const e of list) {
+        if (e.id===247781197 && Math.abs(e.up-291.91)<.02 && Math.abs(e.x[0]-135019.76)<.1) this.huntsPool=e.up;
         const n = e.x.length, X = Float64Array.from(e.x), Y = Float64Array.from(e.y), S2 = new Float64Array(n);
         for (let k = 1; k < n; k++) S2[k] = S2[k - 1] + Math.hypot(X[k] - X[k - 1], Y[k] - Y[k - 1]);
         const [x02, y02, nx2, ny2] = e.b, lab = new Uint8Array(nx2 * ny2);
@@ -17235,6 +17327,7 @@ void main() {
     // concrete, 1 stone, 2 brick).  ws holds five numbers a wall: first point, points, s, m, and the ends that run on into
     // another wall (1 its start, 2 its end).
     setWalls(list) {
+      list=salemCut(list);
       let n = 0;
       for (const w of list) n += w.p.length;
       const X = new Float64Array(n), Y = new Float64Array(n), F = new Float32Array(n), T = new Float32Array(n), Wi2 = new Int32Array(n);
@@ -17544,7 +17637,9 @@ void main() {
             if (water) {
               const z02 = Math.max(zr2, lev + 0.3);
               const raised = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s30);
+              const grade=zr2;
               zr2 += (raised - zr2) * (cls <= 3 ? smoothstep(2, 22, -s30) : 1);
+              if (cls===2 && this.huntsPool) zr2=huntsApproach(mx2,my2,zr2,grade,lev);
             }
             h = h + (zr2 - h) * wgt;
             if (wgt > 0.5) water = false;
@@ -22891,7 +22986,7 @@ void main() {
     alb = mix(alb, SNOW, uWinter * step(0.6, dot(N, up)));
     relief = 0.0; reliefMask = 0.0; finishMask = 0.4; roughness = 0.85;
   } else if (mat == 39) {
-    // The three Webster elevations. w.xyz carries linear reflectance.
+    // Individually modelled street elevations. w.xyz carries linear reflectance.
     alb=vW.xyz;
     if (clad==1 || clad==2 || clad==4) {
       vec3 detail=surf(clad==1 ? 7 : (clad==4 ? 1 : 3),uv);
@@ -22912,14 +23007,14 @@ void main() {
       float grain=vnoise(uv*vec2(1.9,66.));
       alb*=.8+.39*grain;
       alb*=1.-.43*seg(fract(uv.y/.19),0.,.032,.03)*(1.-smoothstep(.02,.09,px.y));
-    } else if(clad>=5 && clad<=7) {
+    } else if((clad>=5 && clad<=7) || clad==9) {
       float wh=hash2(ivec2(int(seed),int(vW.w)));
       float wh2=hash2(ivec2(7,int(vW.w)*3+int(seed)));
       vec2 g=2.*uv-1.;
       paneTilt=(wh-.5)*.4;
       float bars=0.;
-      if(clad==7) {
-        vec2 pitch=vec2(4.,6.);
+      if(clad==7 || clad==9) {
+        vec2 pitch=clad==9 ? vec2(3.,4.) : vec2(4.,6.);
         vec2 bar=abs(fract(uv*pitch+.5)-.5)/pitch;
         bars=max(1.-smoothstep(.006,.012+px.x,bar.x),1.-smoothstep(.003,.008+px.y,bar.y));
         bars*=1.-smoothstep(.024,.105,max(px.x,px.y));
@@ -22945,7 +23040,7 @@ void main() {
         alb*=1.-.51*seg(uv.y,.461,.511,.01);
         glass*=.93;
       }
-      alb=mix(alb,vec3(.085,.08,.07),bars);
+      alb=mix(alb,clad==9 ? vec3(.53,.49,.39) : vec3(.085,.08,.07),bars);
       vec3 lamp=mix(vec3(1.,.70,.36),vec3(.95,.90,.78),step(.8,wh2))*(.55+.45*wh2);
       vec2 lq=vec2(g.x-(wh2-.5)*.9,(g.y-.38)*1.6);
       float glow=.42+.58*exp(-dot(lq,lq)*1.3);

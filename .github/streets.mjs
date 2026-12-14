@@ -50,12 +50,13 @@ try{
  }else if(scene==='city'||scene==='wet'){
    await drive(scene,215754.3,126413.3,250,15);
    await shot('corner',215741,126409,1.75,282,8,15,42000);
-   if(scene==='city')await shot('facade',215730,126401,4,340,15,12,12000);
+   if(scene==='city')await shot('facade',215745,126392,4,349,11,12,18000);
  }else if(scene==='green'){
    await drive('green',148480,92275.5,57.65625,14.5);
    await shot('civic',148512,92294,2,199,14,11.5,32000);
  }else if(scene==='building'){
    await shot('houses',148269,92076,8,22,-7);
+   await shot('pond',135127,162294,24,56,-19,14,71000);
  }else{
    await shot('night',214500,124500,420,55,6,21,135000);
  }
