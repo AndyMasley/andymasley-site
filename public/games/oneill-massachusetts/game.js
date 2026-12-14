@@ -15458,7 +15458,6 @@ void main() {
       if (!deckRunsOn(reg, i, a, a + 1)) rEnd[i] |= 1;
       if (!deckRunsOn(reg, i, b, b - 1)) rEnd[i] |= 2;
     }
-    if (nTun) joinTunnelForks(reg);
     const rTunJ = reg.rTunJ = new Uint8Array(nR);
     for (let i = 0; i < nR; i++) {
       if (!rTun[i]) continue;
@@ -15482,6 +15481,7 @@ void main() {
       snapTunnelJoints(reg);
       easePortals(reg);
       snapTunnelMerges(reg);
+      joinTunnelForks(reg);
     }
     if (nDeck) {
       easeRims(reg);
@@ -16386,6 +16386,10 @@ void main() {
     // class, vertices, first xyz, last xyz, upper span (2) or underpass (4)
     [3, 8, 220774.15, 143870.1, 41.65, 220748.95, 143892.7, 41.65, 2],
     // Route 129 over US 1
+    [6, 3, 220817.4, 143909.1, 41.5, 220768.1, 143910.7, 41.55, 2],
+    // Salem Street above both carriageways
+    [7, 8, 220813.35, 143956.55, 41.25, 220846.9, 143940.7, 41.15, 2],
+    // north return ramp over the same cut
     [6, 2, 209540.8, 130814.95, 2.2, 209566.55, 130822.55, 2, 4],
     // Alewife station access
     [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
@@ -16428,15 +16432,18 @@ void main() {
         if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
         const a = rStart[i], b = a + rCount[i] - 1;
         for (const q of [a, b]) if (Math.hypot(px2[q] - X, py2[q] - Y) < 0.06)
-          branches.push({ a, b, q, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
+          branches.push({ a, b, q, i, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
       }
       if (branches.length !== 3 || counts.some((n) => !branches.some((r) => r.n === n))) continue;
       const heights = branches.map((r) => r.z), gap = Math.max(...heights) - Math.min(...heights);
       if (gap < 1.2 || gap > 3 || branches.some((r) => r.len < 40 || r.z > -2.5 || r.z < -7)) continue;
       const joint = heights.reduce((a, b) => a + b) / 3;
-      for (const r of branches) for (let k = r.a; k <= r.b; ++k) {
-        const d = Math.abs(cum[k] - cum[r.q]);
-        if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
+      for (const r of branches) {
+        reg.rTunJ[r.i] |= r.q === r.a ? 1 : 2;
+        for (let k = r.a; k <= r.b; ++k) {
+          const d = Math.abs(cum[k] - cum[r.q]);
+          if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
+        }
       }
     }
   }
