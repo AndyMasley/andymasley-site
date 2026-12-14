@@ -18741,9 +18741,9 @@ void atmosphere(vec3 p, out vec3 T, out vec3 S) {
     float range=length(ray);
     float low=smoothstep(27600.,29960.,length(uCam.yz));
     float bank=1.-exp(-range*.00048*uHaze);
-    float veil=light*low*bank*(.125+.017*uMie);
+    float veil=light*low*bank*(.095+.013*uMie);
     float mu=max(0.,dot(ray/max(.1,range),normalize(uSunPos-uCam)));
-    vec3 airLight=uAmbIrr*vec3(1.38,1.56,1.64)+uSunCol*(.036+.117*mu*mu*mu*mu);
+    vec3 airLight=uAmbIrr*vec3(1.22,1.44,1.58)+uSunCol*(.028+.104*mu*mu*mu*mu);
     // At long range the existing integration already supplies the sky.
     veil*=1.-smoothstep(2650.,13500.,range);
     S=mix(S,airLight,veil);
@@ -20494,14 +20494,16 @@ void main() {
     if(roadLight>.001 && fp<.32){
       float fade=roadLight*(1.-smoothstep(.032,.32,fp));
       float stone=clamp(dot(dA,vec3(.28,.62,.1))-.95,-.58,.78);
-      float grain=vnoise(m*14.4+vec2(13.7,17.4));
+      // Fade individual stones before they exceed the sample rate.
+      float gritK=1.-smoothstep(.023,.068,fp);
+      float grain=.5+gritK*(vnoise(m*10.2+vec2(13.7,17.4))-.5);
       float loose=smoothstep(.28,.76,grain*.7+stone*.64);
       float chip=smoothstep(.2,.62,.61-grain-.45*stone);
       float paint=fade*mark;
-      land*=1.+fade*(stone*.36+(grain-.5)*.26)*(1.-mark);
-      land+=vec3(.048,.043,.036)*loose*fade*(1.-mark)*(1.-polish);
-      land=mix(land,asphalt,paint*chip*.72);
-      relief+=fade*((grain-.5)*.0038+loose*.0014);
+      land*=1.+fade*(stone*.16+(grain-.5)*.14)*(1.-mark);
+      land+=vec3(.012,.011,.009)*gritK*loose*fade*(1.-mark)*(1.-polish);
+      land=mix(land,asphalt,paint*chip*.45*gritK);
+      relief+=fade*gritK*((grain-.5)*.0013+loose*.00055);
       relief*=1.-polish*.46;
       surfaceRoughness=mix(surfaceRoughness,.435,polish);
     }
@@ -21708,8 +21710,21 @@ void main() {
         // shut line break the highlight along each side of the bonnet.
         float edge=abs(abs(xy.x)-(.744-.082*(-xy.y-1.)));
         float panel=1.-smoothstep(.0018,.0048,edge);
-        vec3 paint=col*vec3(.81,.58,.55)*(1.+.094*flake)+
+        vec3 paint=col*vec3(.735,.48,.44)*(1.+.094*flake)+
           sunE*sunShadow(vRel,N,Ld)*highlight*vec3(.21,.093,.066);
+        // The broad, curved shoulder picks up a second band of sky,
+        // strongest as the paint turns away. Angle it with the panel.
+        float curve=abs(xy.x)-(.52-.05*(-xy.y-1.));
+        float ridge=exp(-pow(abs(curve)/.062,2.));
+        float turn=smoothstep(-.09,.174,curve);
+        vec3 coat=normalize(N+uAxle*sign(xy.x)*(.18*turn+.067*ridge));
+        vec3 ray=reflect(-V,coat);
+        float grazing=pow(1.-clamp(dot(coat,V),0.,1.),4.);
+        float roofline=smoothstep(-.045,.42,dot(ray,up));
+        paint*=1.-.33*turn-.10*ridge;
+        paint+=uSkyRefl*(.075+.37*grazing)*(.21+.79*roofline)*(.58+.67*ridge);
+        paint+=sunE*sunShadowFast(vRel,N,Ld)*(.32+.68*ridge)*
+          pow(max(dot(ray,Ld),0.),137.)*.39;
         if(uWet>.01) {
           vec2 cell=xy*70.;
           vec2 centre=floor(cell);
@@ -22558,6 +22573,23 @@ void main() {
       float topRun = house ? 0.0 : smoothstep(0.58, 0.86, vnoise(vec2(u / 0.85 + seed * 3.1, v / 16.0))) * smoothstep(eave - 9.0, eave - 0.5, v);
       float foot = 1.0 - smoothstep(found, found + 0.45, v);
       alb *= 1.0 - wk * (0.09 * sillRun + 0.13 * topRun + 0.12 * foot);
+    }
+    if (daySurface>.001 && !plain && clad!=3 && clad!=7 && dist<155.) {
+      // Height above the local foundation controls splashback. Deposits
+      // run down from the two ends of a sill, under the ledge's shadow.
+      float k=daySurface*(1.-smoothstep(58.,155.,dist))*(1.-gw)*(1.-door);
+      float seams=vnoise(vec2(u*3.9+seed*.07,v*.78));
+      float broad=vnoise(vec2(u*.69+seed*.31,v*.41));
+      float grime=(1.-smoothstep(-.33,.41+.55*seams,v-found))*(.28+.72*broad);
+      float under=hasWin?seg(fv,sill-1.56,sill,px.y)*seg(abs(bu),0.,ww+.08,px.x):0.;
+      float rain=exp(-abs(abs(bu)-ww+.083)*10.)*under*seams;
+      float crease=under*(1.-smoothstep(0.,.24,sill-fv));
+      float patina=(.54+.46*uWet)*(.27*grime+.31*rain)+.24*crease;
+      alb*=1.+k*((broad-.5)*.14-patina);
+      if(clad==1) {
+        float salt=smoothstep(.68,.92,seams*.52+broad*.48);
+        alb=mix(alb,vec3(.38,.32,.27),k*salt*.27);
+      }
     }
     // compose
     alb = mix(alb, mix(trim, vec3(0.12, 0.13, 0.14), float(shop && fl < 0.5 && v <= eave) * step(0.5, float(clad != 3))), band * (1.0 - gw));
@@ -23495,7 +23527,33 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
   #endif
   // (no more than a quarter over the narrower of the two, so a narrow crown is not all overhanging sprays)
   float g = min(sqrt(sc3.x * sc3.y), 1.25 * min(sc3.x, sc3.y));
-  tp = instanceMatrix * vec4(lp + aOff * (g / sc3), 1.0);
+  // Shape and animate a spray from its join to the actual branch.
+  // The colour and depth passes share this transform, including gusts.
+  vec3 offset=aOff;
+  #if !defined(GRASS) && !defined(CORN)
+    float daylightTree=smoothstep(.06,.22,uSunCol.r);
+    if(daylightTree>0.) {
+      if(aTuv.x>-.5){
+        float phase=6.283185*aInst.x+dot(position,vec3(.56,.7,1.18));
+        float twig=sin(phase);
+        float broad=1.-step(.5,aInst.y);
+        float tip=aWind.y*aWind.y;
+        float k=daylightTree*(1.-smoothstep(.79,1.,aWind.x));
+        // Fill out the sides of broadleaf crowns, keep the leader at
+        // its measured height and let the end of each bough hang down.
+        offset.xz*=1.+k*(.105+.127*broad+.085*twig);
+        offset.y-=tip*k*length(aOff)*(.09+.128*broad+.069*twig);
+        float roll=sin(phase+uTime*(1.84+.34*twig))*k*tip*.083*uWind;
+        offset.xz+=vec2(-aOff.z,aOff.x)*roll;
+      } else {
+        // The foot flares in ridges where the trunk joins the roots.
+        float root=1.-smoothstep(.025,.75,lp.y);
+        float flute=cos(aTuv.x*31.4159+lp.y*.59);
+        offset.xz*=1.+daylightTree*root*(.38+.24*flute);
+      }
+    }
+  #endif
+  tp = instanceMatrix * vec4(lp + offset * (g / sc3), 1.0);
   float ph = aInst.x * 6.2832;
   float gust = (0.6 + 0.4 * sin(uTime * 0.23 + org.x * 0.011 + org.z * 0.007)) * uWind;
   float sway = (sin(uTime * 1.07 + ph) * 0.7 + sin(uTime * 2.3 + ph * 2.1) * 0.3) * gust;
@@ -23776,6 +23834,7 @@ void main() {
     /* glsl */
     `
 #define TREE_DEPTH 1
+uniform vec3 uSunCol;
 uniform float uTime;
 ${TREE_POS}
 varying vec2 vUV;
@@ -28748,9 +28807,9 @@ void main() {
       const lit = smoothstep(0.06, 0.22, col[0]);
       const low = (1 - smoothstep(0.14, 0.66, Math.sin(here.elev))) * lit * (1 - 0.8 * ov2);
       if (lit > 0) {
-        col[0] *= 1 + 0.045 * lit + 0.15 * low;
+        col[0] *= 1 + 0.044 * lit + 0.086 * low;
         col[1] *= 1 + 0.035 * lit - 0.035 * low;
-        col[2] *= 1 + 0.027 * lit - 0.235 * low;
+        col[2] *= 1 + 0.027 * lit - 0.17 * low;
         disc[1] *= 1 - 0.09 * low;
         disc[2] *= 1 - 0.28 * low;
       }
@@ -31228,13 +31287,30 @@ void main() {
   vec4 scene=texture2D(sceneLight, st);
   vec3 c=scene.rgb;
   float fade = strength*(1.-smoothstep(100.,220.,-p.z));
+  // Use the same taps for two different cases. Enhance fine low contrast
+  // texture. Where a roof, wire or branch cuts across the pixel, sample
+  // along that edge instead. Work in perceptual luma to bound HDR glints.
+  const vec3 Y=vec3(.2126,.7152,.0722);
+  vec2 e=texel*.81;
+  vec3 nw=texture2D(sceneLight,st+vec2(-e.x,e.y)).rgb;
+  vec3 ne=texture2D(sceneLight,st+e).rgb;
+  vec3 sw=texture2D(sceneLight,st-e).rgb;
+  vec3 se=texture2D(sceneLight,st+vec2(e.x,-e.y)).rgb;
+  vec3 mean=.25*(nw+ne+sw+se);
+  vec4 l=sqrt(max(vec4(0.),vec4(dot(nw,Y),dot(ne,Y),dot(sw,Y),dot(se,Y))));
+  float high=max(max(l.x,l.y),max(l.z,l.w));
+  float low=min(min(l.x,l.y),min(l.z,l.w));
+  float edge=smoothstep(.17,.57,(high-low)/(.08+high));
+  c+=strength*(1.-edge)*clamp((c-mean)*mix(.135,.26,fade),-c*.082,c*.12);
+  if(edge>.01){
+    vec2 tangent=vec2(l.z+l.w-l.x-l.y,l.y+l.w-l.x-l.z);
+    tangent*=texel*(.79/max(.019,max(abs(tangent.x),abs(tangent.y))));
+    vec3 along=.5*(texture2D(sceneLight,st+tangent).rgb+texture2D(sceneLight,st-tangent).rgb);
+    float coherence=abs(l.x+l.w-l.y-l.z)/(.035+high-low);
+    float k=mix(.44,.16,smoothstep(.38,1.4,coherence));
+    c+=strength*k*edge*clamp(along-c,-.5*c,c*.65+vec3(.017));
+  }
   if (fade > .001) {
-    // A small, range limited detail filter in the linear image. Limit by
-    // the centre sample to avoid dark halos around trees and poles.
-    vec2 e = texel*.85;
-    vec3 mean = (texture2D(sceneLight, st+e).rgb + texture2D(sceneLight, st-e).rgb
-      + texture2D(sceneLight,st+vec2(e.x,-e.y)).rgb + texture2D(sceneLight,st+vec2(-e.x,e.y)).rgb)*.25;
-    c += fade * clamp((c-mean)*.23,-c*.082,c*.12);
     vec3 bounced=vec3(0.);
     float ao=0.;
     if(p.z > -130.) {
@@ -31263,14 +31339,17 @@ void main() {
   vec4 inner=textureLod(air,st,.35);
   vec4 middle=textureLod(air,st,2.05);
   vec3 outer=textureLod(air,st,4.2).rgb;
-  const vec3 Y=vec3(.2126,.7152,.0722);
   float y=max(.0,dot(c,Y));
   float surround=dot(mix(middle.rgb,outer,.52),Y);
   float key=surround*exposure;
   // Differential contrast in stops, a gentle toe for detail in shade.
   float ratio=clamp(log2((y+.054/exposure)/(surround+.054/exposure)),-1.6,1.6);
   float adapt=.115*(1.-smoothstep(.05,.29,key))-.105*smoothstep(.35,1.1,key);
-  vec3 result=c*exp2(adapt+.108*ratio);
+  // The distant roofs previously missed the foreground colour
+  // correction altogether. Use an overlapping transition at the split.
+  float saturation=(max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)))/max(.032,y);
+  float remote=(1.-fade)*(.052+.154*smoothstep(.31,1.36,saturation));
+  vec3 result=mix(c,vec3(y),remote)*exp2(adapt+.098*ratio);
   vec3 blur=inner.rgb*.41+middle.rgb*.37+outer*.22;
   float hot=smoothstep(.22,.99,dot(blur,Y)*exposure);
   result+=max(blur-c,vec3(0.))*(.017+.077*hot+.017*wet);
@@ -38627,7 +38706,7 @@ void main() {
         vertexShader: DEPTH_TREE_VS,
         fragmentShader: DEPTH_TREE_FS,
         defines: { [lod]: 1 },
-        uniforms: { uLeafTex: this.U.uLeafTex, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
+        uniforms: { uLeafTex: this.U.uLeafTex, uSunCol: this.U.uSunCol, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
         side: Bn,
         colorWrite: false,
         polygonOffset: true,
