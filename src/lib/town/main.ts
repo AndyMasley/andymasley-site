@@ -339,7 +339,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     scene = new THREE.Scene();
     // Dynamic children still update, without forcing every static transform.
     scene.matrixAutoUpdate = false;
-    scene.fog = createSummerHaze();
+    const haze = createSummerHaze();
+    scene.fog = haze;
     restoreFog = installAerialPerspective(SUN_OFFSET);
     const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.08, explorationClipPlanes(0).far);
     const ambient = new THREE.HemisphereLight(SUMMER_LIGHT.skyFill, SUMMER_LIGHT.groundFill, SUMMER_LIGHT.fillIntensity);
@@ -364,7 +365,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     const pmrem = new THREE.PMREMGenerator(renderer);
     sky = createSummerSky(SUN_OFFSET);
     scene.add(sky);
-    lighting = new StreetLight(sun,ambient,scene.fog,sky.material);
+    lighting = new StreetLight(sun,ambient,haze,sky.material);
     lighting.set(weather,0,true);
     const skyScene = new THREE.Scene();
     const environmentSky = createSummerSky(SUN_OFFSET, { surroundings: true });
