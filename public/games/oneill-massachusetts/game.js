@@ -19262,13 +19262,28 @@ void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,in
   surfaceG=mix(surfaceG,vec3(.25,.108,.067)*(.85+.3*grain+.15*joints),red);
   surfaceG=mix(surfaceG,stone,1.-smoothstep(5.-aa,5.+aa,court));
   // Painted bays across Main Street. Align both rows to the aisle.
+  // Concrete aprons and walk connections, with a square end against
+  // the curb. Keep the old land cover from cutting through the common.
+  vec2 rG=p-vec2(442.,467.);
+  vec2 lawnPt=vec2(dot(rG,vec2(.947,-.321)),dot(rG,vec2(.321,.947)));
+  float grass=min(min(lawnPt.x+161.,160.-lawnPt.x),min(lawnPt.y+24.,102.-lawnPt.y));
+  float green=smoothstep(-aa,aa,grass);
+  land=mix(land,vec3(.103,.151,.046)*(.71+.53*grain),green);
+  lawn=mix(lawn,1.,green); paving*=1.-green;
+  float link=min(pathTo(p,vec2(387.,436.),vec2(410.,467.))-4.2,pathTo(p,vec2(334.,482.),vec2(358.,553.))-8.);
+  link=min(link,pathTo(p,vec2(580.,615.),vec2(665.,595.))-5.);
+  link=min(link,pathTo(p,vec2(650.,604.),vec2(664.,653.))-18.);
+  float aprons=1.-smoothstep(-aa,aa,link);
+  surfaceG=mix(surfaceG,stone,aprons*(1.-walkG));walkG=max(walkG,aprons);
   vec2 a=p-vec2(294.,302.);
   vec2 lot=vec2(dot(a,vec2(.819,-.574)),dot(a,vec2(.574,.819)));
   float span=min(min(lot.x,197.-lot.x),min(lot.y,78.-lot.y));
   float lots=smoothstep(-aa,aa,span);
+  float apron=1.-smoothstep(-aa,aa,pathTo(p,vec2(267.,210.),vec2(421.,124.))-11.);
+  lots=max(lots,apron);
   float edge=min(lot.y,78.-lot.y);
   float stripe=abs(fract((lot.x+1.)/11.6)-.5)*11.6;
-  float paint=(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
+  float paint=(1.-apron)*(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
   vec3 bay=mix(vec3(.116,.114,.11)*(.91+.18*grain),vec3(.68,.65,.56),paint);
   float k=max(walkG,lots);
   land=mix(land,mix(surfaceG,bay,lots),k);
@@ -21080,6 +21095,18 @@ void main() {
         alb *= mix(1.0, 0.6 + 0.62 * smoothstep(0.22, 0.78, cln), detail);
         N = normalize(mix(N, Nb, 0.8 * detail));
         leafK = mix(1.0, smoothstep(0.04, 0.2, abs(dot(N, V)) + (cln - 0.56) * 0.5), detail);
+        // Break up the broad smooth lobes, especially when full leaf
+        // geometry is disabled. World space grain stays put in motion.
+        float fine=1.-smoothstep(.09,.36,length(fwidth(vRel)));
+        if (fine>.01 && uSunCol.x>.06) {
+          vec2 pLeaf=vec2(P.x+.54*P.z,P.y-.76*P.z);
+          float spray=fNoise(pLeaf*3.6);
+          float tips=fNoise(pLeaf*8.15+spray*1.24);
+          float amount=fine*detail*smoothstep(.06,.22,uSunCol.x);
+          alb*=1.+amount*(.83*(spray-.5)+.49*(tips-.5));
+          float thin=smoothstep(.21,.57,cln*.52+spray*.30+tips*.18);
+          leafK*=mix(1.,thin,amount*(1.-smoothstep(.08,.82,abs(dot(N,V)))));
+        }
       }
     #endif
     float sd; vec3 Ts = sunTrans(P, Ld, sd); sunE = uSunCol * Ts;
@@ -22165,7 +22192,18 @@ void main() {
       alb *= 1.+daySurface*detailK*lip*(.24*ledge-.46*line-.25*headShade);
     }
     if (shut > 0.0) alb = mix(alb, vColD * (0.75 + 0.25 * step(0.5, fract(fv / 0.07))), shut);
-    alb = mix(alb, trim, clamp(frame, 0.0, 1.0));
+    // Rolled edge of a jamb, a thin shadow in the return and reflected
+    // sky on the sill. The actual measured opening is unchanged.
+    vec3 frameColor=trim;
+    if(daySurface>0. && frame>.001 && !plain) {
+      float jambEdge=abs(abs(wp.x)-ww);
+      float bevel=seg(jambEdge,.014,.039,px.x);
+      float rebate=seg(jambEdge,.042,.065,px.x);
+      float under=seg(wp.y,head,head+.10,px.y);
+      float strength=(1.-smoothstep(.02,.09,max(px.x,px.y)))*daySurface;
+      frameColor*=1.+strength*(.19*bevel-.38*rebate-.22*under);
+    }
+    alb = mix(alb, frameColor, clamp(frame, 0.0, 1.0));
     // foundation
     float fnd = 1.0 - seg(v, found, 1e3, px.y);
     if (deep) fnd *= seg(v, found - 0.7, found + 1.0, px.y);
@@ -22671,10 +22709,19 @@ void main() {
       vec3 roomWall=mix(vec3(.018,.017,.014),vec3(.146,.122,.093),ceiling);
       alb=mix(alb,roomWall,.44+.31*wh2)*(.62+.38*uv.y);
       if(clad==6) {
-        // The printed dots become a single graduated tint from the curb.
-        float screen=(.5+.5*cos(uv.y*42.))*(1.-smoothstep(.01,.061,px.y));
-        alb+=vec3(.024,.038,.045)*(.55+screen);
-        glass*=.86;
+        // The library's reading rooms are stacked behind the printed
+        // glass. Their slab, shelves and ceiling strips recede together.
+        vec2 dir=vec2(dot(V,cross(up,N)),dot(V,up))/max(.24,dot(N,V));
+        vec2 floorUV=vec2(uv.x+vW.w,uv.y*2.);
+        vec2 back=floorUV-dir*vec2(1.7,.63);
+        float lights=seg(fract(back.y),.80,.837,.034)*seg(fract(back.x*.46),.12,.89,.046);
+        float library=seg(fract(back.y),.06,.46,.03)*seg(fract(back.x*.67),.12,.78,.06);
+        float shelf=fract(back.y*9.);
+        vec3 books=mix(vec3(.058,.038,.026),vec3(.17,.105,.062),fract(floor(back.x*11.)*.387));
+        alb=mix(vec3(.016,.032,.039),books*(.5+.5*seg(shelf,.12,.89,.14)),library*.57);
+        alb+=vec3(.37,.289,.166)*lights+vec3(.014,.019,.023)*smoothstep(.16,.83,uv.y);
+        alb*=1.-.51*seg(uv.y,.461,.511,.01);
+        glass*=.93;
       }
       alb=mix(alb,vec3(.085,.08,.07),bars);
       vec3 lamp=mix(vec3(1.,.70,.36),vec3(.95,.90,.78),step(.8,wh2))*(.55+.45*wh2);
@@ -30428,7 +30475,7 @@ vec3 tangentAt(vec3 p, vec2 stepUV) {
   vec3 a = positionAt(st + stepUV) - p, b = p - positionAt(st - stepUV);
   return abs(a.z) < abs(b.z) ? a : b;
 }
-float obscurance(vec3 p) {
+float obscurance(vec3 p, out vec3 bounced) {
   vec3 dx = tangentAt(p, vec2(texel.x, 0.));
   vec3 dy = tangentAt(p, vec2(0., texel.y));
   vec3 n = cross(dx, dy);
@@ -30440,13 +30487,21 @@ float obscurance(vec3 p) {
   float a = 1.9 * fract(dot(mod(gl_FragCoord.xy,2.0), vec2(.5,.25)));
   vec2 v = vec2(cos(a),sin(a));
   float occ = 0.;
+  bounced=vec3(0.);
   for(int i=0;i<12;i++){
     float x = (float(i)+0.5)/12.0;
     vec2 pixel = floor(v * (1.5 + reach*x*x) + 0.5);
     vec3 d = positionAt(st + pixel * texel) - p;
     float r2 = dot(d,d);
     float along = (dot(d,n) - 0.006 - 0.16 * metres) * inversesqrt(max(r2,1.e-6));
-    occ += max(0.,along - 0.065) * max(0.,1.-r2*0.42);
+    float cosine=max(0.,along-.065);
+    occ += cosine * max(0.,1.-r2*0.42);
+    // Integrate nearby reflected light on the outer spiral. Clamp
+    // bright sources and skip sky, silhouettes and opposite pavements.
+    if (i>=6 && cosine>.06 && r2<3.8) {
+      vec3 c=texture2D(sceneLight,st+pixel*texel).rgb;
+      bounced+=min(c,vec3(1.7))*cosine*max(0.,1.-r2*.263);
+    }
     v = mat2(-.73737,.67549,-.67549,-.73737) * v;
   }
   return min(occ * (2.2/12.0),0.51) * (1.-smoothstep(42.,130.,-p.z));
@@ -30462,8 +30517,22 @@ void main() {
     vec3 mean = (texture2D(sceneLight, st+e).rgb + texture2D(sceneLight, st-e).rgb
       + texture2D(sceneLight,st+vec2(e.x,-e.y)).rgb + texture2D(sceneLight,st+vec2(-e.x,e.y)).rgb)*.25;
     c += fade * clamp((c-mean)*.23,-c*.082,c*.12);
-    float ao = p.z > -130. ? obscurance(p) : 0.;
-    c *= 1. - fade*ao*vec3(.94, .982, 1.);
+    vec3 bounced=vec3(0.);
+    float ao=0.;
+    if(p.z > -130.) ao=obscurance(p,bounced);
+    c *= 1. - fade*ao*vec3(.94,.982,1.);
+    c += fade*min(c*.22,bounced*.037*sqrt(max(vec3(.007),c)));
+
+    // Compensate the high chroma and crushed detail of the display
+    // transform on sunlit brick, grass and facades in shade. Operate in
+    // scene linear space. Leave the sky, distant hull and night alone.
+    float y=dot(c,vec3(.2126,.7152,.0722));
+    float chroma=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+    float saturated=smoothstep(.38,1.17,chroma/max(.033,y));
+    vec3 daylight=mix(c,vec3(y),.052+.116*saturated);
+    daylight*=1.+.22*(1.-smoothstep(.008,.19,y));
+    daylight*=1.-.075*smoothstep(.4,1.3,y);
+    c=mix(c,daylight,fade);
   }
   gl_FragColor=vec4(max(c,vec3(0.)),1.);
   #include <tonemapping_fragment>

@@ -3008,9 +3008,9 @@
   }
 
   // src/webster_civic.js
-  var BRICK = [122, 64, 54, 1];
+  var BRICK = [123, 72, 62, 1];
   var CLAY = [143, 78, 56, 1];
-  var GREY = [125, 121, 113, 1];
+  var GREY = [93, 96, 100, 1];
   var LIMESTONE = [209, 202, 181, 2];
   var GRANITE = [166, 159, 143, 2];
   var LIGHT = [222, 220, 210, 2];
@@ -3018,7 +3018,7 @@
   var FRAME = [35, 44, 48];
   var METAL = [152, 159, 160];
   var COPPER = [72, 99, 88];
-  var WOOD = [133, 78, 50, 3];
+  var WOOD = [105, 64, 48, 3];
   var OAK = [156, 100, 62, 3];
   var ROOF = [91, 92, 95, 4];
   var GLASS = [36, 57, 64, 5];
@@ -3184,17 +3184,26 @@
       box2(GRANITE, 1.5, 28, -3, y, 6.65, 13.45, 23);
       stairs(6.4, 9.8, 13.45, y, env.groundAt(-15.8, -6.4), 6);
       for (const x of [24.3, 25.22]) drum(OAK, x, 12.29, y, 9.72 - y, 0.23, 0.23, 10);
+      box2(GRANITE, 14.45, 23.42, y - 0.12, y + 0.33, 12.72, 13.56);
+      box2(OAK, 14.51, 23.36, y + 0.33, y + 0.39, 12.7, 13.6);
+      for (const x of [-13.2, -6.1, 1.55, 14.48, 25.3]) {
+        const base = env.groundAt(-16.75, -x);
+        drum(DARK, x, 16.75, base - 0.08, 0.83, 0.085, 0.085, 8);
+        drum(LIGHT, x, 16.75, base + 0.75, 0.13, 0.08, 0.08, 8);
+        drum(DARK, x, 16.75, base + 0.88, 0.042, 0.09, 0.012, 8);
+      }
       box2(WOOD, -17.16, 28.18, 9.51, 9.7, 6.65, 13.77);
       box2(METAL, -17.17, 28.22, 9.7, 10.4, -1.63, 13.78);
       for (const h of [9.78, 10.09, 10.34]) box2(FRAME, -17.18, 28.24, h, h + 0.045, -1.63, 13.81, 19);
       box2(ROOF, -11.17, 28, 10.32, 10.47, -15.05, 9.48, 55);
       box2(ROOF, -17.18, 28.24, 10.4, 10.5, -1.64, 13.77, 55);
-      box2(METAL, -2.475, 22.025, 10.5, 14.5, -8.05, 2.625);
-      curtain(GLASS, -2.47, 22.02, 10.58, 14.29, 2.67, 10, 0.08);
+      box2(METAL, -2.475, 22.025, 10.5, 14.33, -8.05, 2.625);
+      box2(METAL, -2.51, 22.09, 10.51, 10.65, -8.06, 2.73);
+      curtain([122, 145, 146, 5], -2.47, 22.02, 10.58, 14.29, 2.67, 10, 0.08);
       box2(LIGHT, -2.62, 22.17, 14.35, 14.56, -8.19, 2.78);
       frame2(0, 0, 0);
       curtain(GLASS, 1.63, 12.53, y, 9.52, 16.85, 7);
-      curtain(GLASS, -8, 2.6, 10.58, 14.29, 2.51, 5);
+      curtain([122, 145, 146, 5], -8, 2.6, 10.58, 14.29, 2.51, 5);
       for (const x of [-13, -10.8, -8.6, -6.4, -4.2]) curtain(GLASS, x - 0.62, x + 0.62, 4.57, 8.5, 11.23, 1);
       frame2(0, 0, PI);
       curtain(GLASS, -9.64, -6.81, y, y + 3.24, 28.05, 2);
@@ -3221,14 +3230,19 @@
           arch(FRAME, u, 8.47, z + 0.16, 0.65, 0, true);
           arch(LIMESTONE, u, 8.47, z + 0.18, 0.66, 0.43);
           if (Math.abs(u + 0.5) < 3.9) continue;
-          panel(SASH, u - 0.68, u + 0.68, y + 1.18, y + 3.61, z + 0.09);
-          for (const h of [y + 1.05, y + 3.61]) box2(LIMESTONE, u - 0.81, u + 0.81, h, h + 0.17, z, z + 0.18, 31);
+          panel(SASH, u - 0.68, u + 0.68, y + 1.01, y + 3.21, z + 0.09);
+          for (const h of [y + 0.88, y + 3.21]) box2(LIMESTONE, u - 0.81, u + 0.81, h, h + 0.17, z, z + 0.18, 31);
         }
       }
       curtain(GLASS, -4.78, 3.73, y, 5.5, 14.29, 6);
       for (const x of [-4.42, -3, 2.06, 3.39]) drum(LIMESTONE, x, 16.84, y - 1, 4.78, 0.25);
       box2(LIMESTONE, -4.85, 3.79, 4.98, 5.56, 14.28, 17.32);
       for (const x of [-4.85, 2.02]) box2(LIMESTONE, x, x + 1.77, 3.53, 4.98, 14.4, 17.32);
+      for (let i = 0; i < 18; i++) {
+        const x = -3.08 + 5.1 * i / 18, u = x + 5.1 / 18;
+        const rise = (x2) => 3.45 + 1.39 * Math.sqrt(Math.max(0, 1 - ((x2 + 0.53) / 2.55) ** 2));
+        quad5(LIMESTONE, [x, 5, 17.32], [u, 5, 17.32], [u, rise(u), 17.32], [x, rise(x), 17.32], [0, 0, 1]);
+      }
       box2(DARK, -4.95, 3.89, 5.54, 5.78, 14.25, 17.44);
       label("WEBSTER POLICE", DARK, -0.53, 5.43, 17.36, 0.364);
       box2(ROOF, -16.06, 13.73, 11.44, 11.5, -7.73, 12.48);
@@ -3240,7 +3254,7 @@
     }
     if (name === "hall") {
       let wing = function(x0, x1, z0, z1, h, levels) {
-        box2(BRICK, x0, x1, -4, h, z0, z1, 15);
+        box2(BRICK, x0, x1, -4, h, z0, z1, 11);
         M2.M[0] = 0;
         M2.M[1] = 1;
         for (const s of [-1, 1]) {
@@ -3251,6 +3265,7 @@
         }
         box2(LIMESTONE, x0 - 0.16, x1 + 0.16, h - 0.62, h - 0.19, z0 - 0.16, z1 + 0.16, 51);
         box2(ROOF, x0 - 0.22, x1 + 0.22, h - 0.2, h, z0 - 0.22, z1 + 0.22, 55);
+        box2(METAL, x0 - 0.2, x1 + 0.2, h, h + 0.12, z1 + 0.06, z1 + 0.2, 55);
       };
       frame2(0, 0, 0);
       wing(-45.78, 55.58, -29.58, -10.28, 20.88, 4);
@@ -3324,14 +3339,16 @@
         stroke(LIMESTONE, mid, 16.66, x, 12.98, 36.86, 0.4);
       }
       label("TOWN OF WEBSTER", DARK, mid, 14.66, 36.64, 0.59);
-      const cz = 26.25;
-      box2(LIGHT, mid - 2.22, mid + 2.22, 15.35, 19.84, cz - 2.22, cz + 2.22);
+      const cz = 31.95;
+      box2(LIGHT, mid - 2.22, mid + 2.22, 13.06, 19.84, cz - 2.22, cz + 2.22);
       for (const h of [16.19, 19.52, 19.81, 20.89]) box2(LIMESTONE, mid - 2.44, mid + 2.44, h, h + 0.18, cz - 2.44, cz + 2.44);
       for (let i = 0; i < 4; i++) {
         frame2(-mid, cz, i * PI / 2);
-        panel(DIAL, -1.23, 1.23, 16.65, 19.11, 2.24);
+        panel(DIAL, -1.42, 1.42, 16.56, 19.4, 2.24);
+        for (const s of [-1, 1]) box2(LIGHT, s * 2 - 0.13, s * 2 + 0.13, 15.76, 19.64, 2.21, 2.32, 31);
         for (let j = -8; j <= 8; j++) box2(LIGHT, j * 0.27 - 0.055, j * 0.27 + 0.055, 19.95, 20.92, 2.2, 2.34, 51);
         box2(LIGHT, 2, 2.4, 19.95, 21.39, 2, 2.4);
+        drum(LIGHT, 2.2, 2.2, 21.39, 0.39, 0.16, 0.025, 8);
       }
       frame2(0, 0, 0);
       for (const [v, h, b2, t, c] of [
@@ -5870,6 +5887,23 @@
       const site3 = civicSite(env.mx, env.my, theta, nv);
       if (site3) {
         civicMesh(M2, site3, env, B[k + 13]);
+        if (site3 === "hall" || site3 === "library") {
+          const mat0 = M2.M, w0 = M2.W;
+          M2.M = [0, 0, CLS.CIVIC, B[k + 13]];
+          M2.W = [0, 0, 0, 0];
+          for (let i = 0; i < 16; i++) {
+            const r = h1(i, 317), t = h1(i, 886);
+            if (site3 === "hall") {
+              const u = -3.33 + (i % 2 ? 1 : -1) * (11.1 + (i >> 1) * 1.05);
+              shrub(M2, u, 35, env.groundAt(u, 35), 1, 0, 0, 1, 0.85, 0.71, 0.76 + 0.6 * r, 1, t);
+            } else {
+              const v = 16.02 - i * 0.91;
+              shrub(M2, -13.63, v, env.groundAt(-13.63, v), 0, 1, -1, 0, 0.65, 0.54, 0.51 + 0.48 * r, i % 3 ? 1 : 2, t);
+            }
+          }
+          M2.M = mat0;
+          M2.W = w0;
+        }
         return true;
       }
     }
