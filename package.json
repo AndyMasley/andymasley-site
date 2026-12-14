@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "lint": "npm run typecheck",
     "typecheck": "astro check",
+    "pretest": "node scripts/prepare-town-version.mjs && node scripts/prepare-town-assets.mjs && npm run check:town",
     "test": "vitest run",
     "etl": "python3 -m etl.run_all",
     "validate:data": "python3 -m etl.validate_outputs",
