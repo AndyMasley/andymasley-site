@@ -1,5 +1,34 @@
 # Webster browser drive and exploration
 
+## Driving in different light
+
+Use T or the lighting button to cycle through After rain (the initial setting),
+Blue hour and Golden hour. The selection is stored locally when possible.
+Use H to hide or restore the instruments, and drag in chase or wide view to
+orbit the car. Release to recenter while driving. Pause or hide the instruments
+to keep an angle. The existing camera obstruction tests still run.
+
+The rain film responds to surface slope, existing wear and estimated gutter
+depth. On supported desktop settings, pools reuse the local roof and canopy
+field. At dusk the lamps, interior glow and road highlights change together.
+Their position and strength are artistic choices. The effect does not model
+actual weather, lighting schedules, road drainage or which rooms are occupied.
+The seven local lamp footprints use the Main Street furniture catalog.
+Several painted details follow the local 2025 aerial image, including the
+Church Street stopping stencil and curbside bay markings. Drain locations
+and wear are estimates.
+
+The Holden Block uses the local WEB.92 inventory for arches, pediment and
+shop divisions. Current tenant layouts and fabric colors are inferred.
+Near and distant trees use reshaped versions of the original crowns with
+unchanged anchors. The four civilian vehicle forms and their plates are
+illustrative. No observations of personal vehicles were used.
+
+Check T and H with the game focused on Main, driving and paused. Check the
+Church Street turn at dusk, the dry setting, hood camera, mobile controls
+and disposal after navigating away. The CPU work for tree selection and
+static transforms is tested separately from hardware frame time.
+
 ## Frame pacing
 
 Desktop Automatic uses one street draw and one fullscreen triangle on

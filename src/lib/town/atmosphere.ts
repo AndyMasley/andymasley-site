@@ -60,7 +60,7 @@ vec3 townEveningSky(vec3 base, vec3 direction, vec3 sunDirection) {
 
 export function installAerialPerspective(sunDirection: THREE.Vector3): () => void {
   const chunks = THREE.ShaderChunk as unknown as Record<string, string>;
-  const names = ['fog_pars_vertex', 'fog_vertex', 'fog_pars_fragment', 'fog_fragment', 'tonemapping_fragment', 'shadowmap_pars_fragment'];
+  const names = ['fog_pars_vertex', 'fog_vertex', 'fog_pars_fragment', 'fog_fragment', 'tonemapping_fragment', 'shadowmap_pars_fragment', 'lights_fragment_end'];
   const previous = Object.fromEntries(names.map(name => [name, chunks[name]]));
   const sun = sunDirection.clone().normalize(), f = (v: number) => v.toFixed(6);
   const { density, scaleHeightM, baseY } = AERIAL_PERSPECTIVE;
@@ -68,6 +68,19 @@ export function installAerialPerspective(sunDirection: THREE.Vector3): () => voi
   chunks.fog_pars_vertex = `#ifdef USE_FOG\nvarying float vFogDepth;\nvarying vec3 vTownFogRay;\n#endif`;
   chunks.fog_vertex = `#ifdef USE_FOG\nvFogDepth = - mvPosition.z;\nvTownFogRay = (vec4(mvPosition.xyz, 0.0) * viewMatrix).xyz;\n#endif`;
   chunks.fog_pars_fragment = `#ifdef USE_FOG\nuniform vec3 fogColor;\nvarying float vFogDepth;\nvarying vec3 vTownFogRay;\n${HORIZON_LIGHT}\n#ifdef FOG_EXP2\nuniform float fogDensity;\n#else\nuniform float fogNear;\nuniform float fogFar;\n#endif\n#endif`;
+  // Use Three's fog distances as the shared humidity and sky brightness
+  // inputs, including for late streaming objects. Scale image light only.
+  // Lamps, windows and headlight reflections keep their own intensities.
+  chunks.lights_fragment_end = previous.lights_fragment_end + `
+#if defined(STANDARD) && defined(USE_FOG) && !defined(FOG_EXP2)
+  float townSkyFade = clamp((2400.-fogFar)/1250.,0.,1.);
+  reflectedLight.indirectDiffuse *= mix(vec3(1.),vec3(.25,.31,.48),townSkyFade);
+  reflectedLight.indirectSpecular *= mix(vec3(1.),vec3(.135,.20,.37),townSkyFade);
+  #ifdef USE_CLEARCOAT
+    clearcoatSpecularIndirect *= mix(vec3(1.),vec3(.18,.245,.42),townSkyFade);
+  #endif
+#endif
+`;
   // Blend atmospheric radiance before either the direct renderer's tone curve
   // or the HDR compositor. Three's default fog slot is after output encoding.
   chunks.tonemapping_fragment = `#ifdef USE_FOG
@@ -103,10 +116,19 @@ float townVeil = smoothstep(9.0,165.0,townFogDistance)
   * (1.0-smoothstep(250.0,1550.0,townFogDistance))
   * (1.0-smoothstep(75.0,440.0,cameraPosition.y))
   * (0.024+0.066*pow(townAirFacing,7.0));
-float fogFactor = 1.0 - exp(-max(townFogOptical+townVeil, 0.0));
+float townRainAir = 0.;
+float townBlueAir = 0.;
+#ifndef FOG_EXP2
+  townRainAir = clamp((380.-fogNear)/255.,0.,1.);
+  townBlueAir = clamp((2400.-fogFar)/1250.,0.,1.);
+#endif
+float townLowMist = townRainAir*smoothstep(14.,260.,townFogDistance)
+  * (1.-smoothstep(260.,1900.,townFogDistance))*(1.-smoothstep(75.,350.,cameraPosition.y));
+float fogFactor = 1.0 - exp(-max(townFogOptical*(1.+.48*townRainAir)+townVeil+townLowMist*.067, 0.0));
 // Three uploads fogColor in output space for direct rendering, but in linear
 // space for HDR targets. Start from the sky's authored linear color in both.
 vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, vec3(${f(sun.x)}, ${f(sun.y)}, ${f(sun.z)}));
+townFogColor = mix(townFogColor,vec3(.096,.14,.27)+vec3(.34,.079,.04)*pow(townAirFacing,5.),townBlueAir);
 gl_FragColor.rgb = mix(gl_FragColor.rgb, townFogColor, fogFactor);
 ${streetScattering(sun)}
 #endif
@@ -141,6 +163,8 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
   sky.scale.setScalar(450000);
   sky.material.uniforms.sunPosition.value.copy(sunDirection).normalize();
   Object.assign(sky.material.uniforms, {
+    townTwilight: { value: 0 },
+    townDamp: { value: 0 },
     summerZenith: { value: linearColor(SUMMER_SKY.zenith) },
     summerHorizon: { value: linearColor(SUMMER_SKY.horizon) },
     summerCloud: { value: linearColor(SUMMER_SKY.cloud) },
@@ -152,7 +176,7 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
     varying vec3 vWorldPosition;
     varying vec3 vSunDirection;
     uniform vec3 summerZenith, summerHorizon, summerCloud, summerGround, summerTreeline;
-    uniform float summerSurroundings;
+    uniform float summerSurroundings, townTwilight, townDamp;
     ${HORIZON_LIGHT}
     float cloudHash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float cloudNoise(vec2 p) {
@@ -198,6 +222,27 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
       float feather = max(0.000004,min(0.000026,fwidth(sunFacing)));
       float disc = 1.0-smoothstep(0.0000108-feather,0.0000108+feather,sunOffset);
       color += vec3(17.0,12.5,6.6)*disc + vec3(3.1,1.67,.62)/(1.0+sunOffset*1260.0);
+      // Reuse the actual cloud field as a density mask. The western break
+      // stays copper while the upper deck falls into Earth's blue shadow.
+      float clearCloud = min(color.r,color.b);
+      float cloudBody = smoothstep(.38,1.64,clearCloud);
+      float silver = smoothstep(.83,2.3,clearCloud);
+      float bank = smoothstep(.035,.19,elevation);
+      vec3 wetSky = color*mix(vec3(.63,.77,.89),vec3(.94,.97,1.),cloudBody);
+      wetSky += vec3(.68,.38,.155)*silver*pow(sunFacing,5.);
+      wetSky *= 1.-.23*bank*cloudBody*(1.-silver);
+      color = mix(color,wetSky,townDamp*bank);
+      if (townTwilight > 0.) {
+        float west = pow(sunFacing,5.);
+        float ribbon = 1.-smoothstep(.0,.285,elevation);
+        float cloudLine = 1.-smoothstep(.0,.38,elevation);
+        vec3 horizon = vec3(.096,.14,.27)+vec3(.34,.079,.04)*west;
+        vec3 dusk = mix(vec3(.011,.028,.105),horizon,ribbon);
+        dusk += vec3(.78,.135,.025)*west*bank*ribbon;
+        vec3 vapor = vec3(.036,.045,.084)+vec3(.08,.034,.049)*cloudLine;
+        vapor += vec3(.89,.245,.13)*west*cloudLine*(.19+silver*.8);
+        color = mix(color,mix(dusk,vapor,cloudBody*bank*.88),townTwilight);
+      }
       // Only the reflection source needs an inferred ground hemisphere. The
       // visible sky stays in horizon haze beneath distant terrain silhouettes.
       color = mix(color,summerGround,summerSurroundings * smoothstep(0.01,0.36,-direction.y));

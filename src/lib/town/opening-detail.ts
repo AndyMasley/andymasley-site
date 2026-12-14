@@ -516,6 +516,23 @@ float townBead = (1.-smoothstep(.005,.009+townBeadPixel,abs(townBeadDistance-.01
     *(1.-smoothstep(.003,.026,townBeadPixel));
 townReflection *= vec3(.89,1.,1.08);
 if (townOpenKnown) townReflection += vec3(.09,.114,.122)*townBead;
+// Fixed room seeds keep the same lights on through turns and reloads.
+#if defined(USE_FOG) && !defined(FOG_EXP2)
+float townEvening = clamp((2400.-fogFar)/1250.,0.,1.);
+#ifdef TOWN_PUBLIC_GLASS
+  float townOccupied = 1.;
+  vec3 townFixtureColor = vec3(1.,.708,.412);
+#else
+  float townOccupied = step(.59,townH6);
+  vec3 townFixtureColor = mix(vec3(1.,.445,.139),vec3(.89,.812,.668),townH3*townH3);
+#endif
+// Add bounced lamplight to the interior, not the outer glazing. The
+// counter, curtains, shelves and recess still occlude the back wall.
+float townShadeEdge = smoothstep(.0,.087,townRevealEdge);
+vec3 townLampGlow = townFixtureColor*(townInterior*4.25+vec3(.295)*townShadeEdge*(.47+townRoomLight));
+townInterior = mix(townInterior,townInterior*vec3(.14,.21,.36)+townOccupied*townLampGlow,townEvening);
+townReflection *= mix(vec3(1.),vec3(.56,.65,.86),townEvening);
+#endif
 vec3 townGlassLight = townReflection + townInterior*(1.-townFresnel)*mix(.32,.34,townStore)*vec3(.88,.965,.99);
 outgoingLight = mix(townGlassLight, .18*totalDiffuse+.18*townReflection, townSeal);
 `;

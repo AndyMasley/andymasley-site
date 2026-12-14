@@ -15,7 +15,7 @@ import { createTrafficGraph } from './traffic-exits';
  * Numbers, routes and colours are authored; this is not a traffic count.
  */
 export type TrafficMetrics = { cars: number; spawned: number; retired: number; yields: number; braking: number };
-type Car = { engine: DriveEngine; id: number; color: THREE.Color; scale: number; chose: number | null; waited: number; yielding: boolean };
+type Car = { engine: DriveEngine; id: number; color: THREE.Color; scale: number; wheelAngle: number; chose: number | null; waited: number; yielding: boolean };
 /** Where an approaching car stands: the junction node it is heading for and its distance to the turn. */
 type Approach = { node: number; toJunction: number; range: number; id: number };
 type Vehicle = { engine: DriveEngine; position: Vec3; tangent: Vec3 };
@@ -142,7 +142,7 @@ export class Traffic {
       const engine = new DriveEngine(this.graph, edgeId, s);
       engine.cruiseAtLimit = true;
       engine.speed = engine.cruise = engine.roadLimit() * 0.85;
-      this.cars.push({ engine, id: this.serial++, color: new THREE.Color(PALETTE[Math.floor(this.random() * PALETTE.length)]), scale: 0.96 + this.random() * 0.05, chose: null, waited: 0, yielding: false });
+      this.cars.push({ engine, id: this.serial++, color: new THREE.Color(PALETTE[Math.floor(this.random() * PALETTE.length)]), wheelAngle: 0, scale: 0.96 + this.random() * 0.05, chose: null, waited: 0, yielding: false });
       this.metrics.spawned++;
       return;
     }
@@ -178,7 +178,9 @@ export class Traffic {
     } else car.waited = 0;
     car.yielding = busy;
     engine.leadLimit = limit;
+    const speed = engine.speed;
     engine.step(dt, true, false);
+    car.wheelAngle = (car.wheelAngle + .5*(speed + engine.speed)*dt/(.336*car.scale)) % (Math.PI*2);
   }
 
   /**
@@ -235,7 +237,7 @@ export class Traffic {
       this.matrix.makeBasis(this.right, this.up, this.forward.negate());
       this.matrix.scale(this.size.setScalar(car.scale));
       this.matrix.setPosition(p[0], p[2], -p[1]);
-      this.fleet.set(i++, this.matrix, car.color, car.id);
+      this.fleet.set(i++, this.matrix, car.color, car.id, car.wheelAngle);
       // Brake lamps while slowing, and while held at a junction or in a queue.
       if (car.engine.acceleration < -0.6 || (car.engine.speed < 0.4 && car.engine.leadLimit < 0.5)) this.fleet.setBrake(lit++, this.matrix, car.id);
     }

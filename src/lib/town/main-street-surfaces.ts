@@ -1,3 +1,4 @@
+import { apronOffset, CIVIC_PARKING_GLSL } from './civic-markings';
 import * as THREE from 'three';
 import catalog from '../../../data/derived/town/main-street-surfaces.json';
 import release from '../../../data/derived/town/release.json';
@@ -23,6 +24,7 @@ float mainCrackSegment(vec2 p,vec2 a,vec2 b){
 `;
 
 function finishMaterial(source: THREE.MeshStandardMaterial, kind: FinishKind): THREE.MeshStandardMaterial {
+  const parking = source.name === 'Streetscape | parking apron asphalt';
   const material = source.clone();
   applyArtMaterial(material);
   const previous = material.onBeforeCompile, previousKey = material.customProgramCacheKey();
@@ -79,6 +81,7 @@ diffuseColor.rgb*=1.0-mainCrackCoverage*.30;
 // Apply after the mineral field has assigned its height, before normal shading.
 // This shallow sealed seam never changes road support or the paint layer.
 townArtHeight-=mainCrackCoverage*.00055;
+${parking ? CIVIC_PARKING_GLSL : ''}
 #include <roughnessmap_fragment>
 `);
     } else {
@@ -113,7 +116,7 @@ townArtHeight-=mainPanelJoint*.0012;
 `);
     }
   };
-  material.customProgramCacheKey = () => `${previousKey}|main-street-surface-v6:${kind}`;
+  material.customProgramCacheKey = () => `${previousKey}|main-street-surface-v6:${kind}${parking ? ":bay-v1" : ""}`;
   material.needsUpdate = true;
   return material;
 }
@@ -166,7 +169,7 @@ export function applyMainStreetSurfaces(group: THREE.Group, tileId: string, orig
           const kind=row[1];
           if(!(material instanceof THREE.MeshStandardMaterial) || row.length!==8 || row.slice(2).some(v=>typeof v!=='number'||!Number.isFinite(v)) || (kind==='asphalt'?!(cornerOwned?material.name==='Finished street corner | asphalt apron':['Drive road | asphalt','Streetscape | parking apron asphalt'].includes(material.name)):kind!=='pavers'||!/^Streetscape \| (warm|cool|repaired) sidewalk concrete$/.test(material.name)))throw Error('Material source differs');
           for(let k=0;k<3;k++){
-            const id=ids[k],u=row[2+k*2] as number,v=row[3+k*2] as number;
+            const id=ids[k],u=row[2+k*2] as number,v=material.name==='Streetscape | parking apron asphalt'?apronOffset(offset/3,k):row[3+k*2] as number;
             if(written.has(id)&&(Math.abs(coords[id*2]-u)>.001||Math.abs(coords[id*2+1]-v)>.001))throw Error('Inconsistent shared source vertex');
             coords[id*2]=u;coords[id*2+1]=v;written.add(id);
           }

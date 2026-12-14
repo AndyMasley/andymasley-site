@@ -5,6 +5,7 @@ import { filterEvidenceSources, planDistanceSquared } from './evidence-buildings
 import generic from '../../../data/derived/town/crafted-frontages.json';
 import { registerHardscapeGrassExclusions } from './hardscape-grass-exclusions';
 import { buildVideoVenueFacade, retireShopFrontages, retireSupersededVideoFrontages } from './video-venue-details';
+import { holdenBlock } from './holden-block';
 
 type Row = typeof data.rows[number];
 type Facade = Row['frames'][number];
@@ -49,12 +50,12 @@ function segmental(b:Batch,f:Frame,u:number,y:number,w:number,h:number,infilled:
  }
  b.box(f,'stone',u,y-.08,v+.02,w+.20,.14,.24,PALE);
 }
-function entrance(b:Batch,f:Frame,u:number,y:number,w:number,h:number,canopy:boolean):void {
+function entrance(b:Batch,f:Frame,u:number,y:number,w:number,h:number,canopy:boolean,arched=false):void {
  panel(b,f,'door',u,y+h/2,.36,w,h,DARK);
  for(const x of[u-w/2,u,u+w/2])b.box(f,'metal',x,y+h/2,.395,.055,h,.06,'#90988c');
  panel(b,{...f,paneStyle:'display'},'glass',u,y+h*.61,.405,w-.14,h*.60,GLASS);
  b.box(f,'metal',u,y+.97,.445,w-.16,.032,.032,'#b3b1a0');
- b.box(f,'trim',u,y+h+.09,.40,w+.28,.15,.20,PALE);
+ if(!arched)b.box(f,'trim',u,y+h+.09,.40,w+.28,.15,.20,PALE);
  if(canopy){b.box(f,'roof',u,y+h+.24,.43,w+.70,.12,.85,'#535d56');b.box(f,'metal',u,y+h+.18,.87,w+.70,.16,.065,DARK);}
 }
 /** Ground-floor retail glazing: broad display panes, a high transom and a
@@ -122,18 +123,25 @@ function holdenPortal(b:Batch,f:Frame,u:number,y:number,width:number):void {
 // The old ground datum on this sloping block was taken from the back wall.
 // Heights and offsets here sample the inner edge of the pinned Main Street
 // sidewalk. Fit the doors to the walk while keeping the surveyed cornice.
-function northWalk(b:Batch,f:Frame,s:Facade):number{
- const offset=s.id==='MS-N-016'?0:38.66549;
- const knots=[[0,1.11,1.03],[6,1.23,1.02],[9,1.26,1.04],[12,1.32,1.19],[18,1.42,1.29],[24,1.48,1.36],
+const knots=[[0,1.11,1.03],[6,1.23,1.02],[9,1.26,1.04],[12,1.32,1.19],[18,1.42,1.29],[24,1.48,1.36],
               [27,1.52,1.31],[30,1.56,1.36],[33,1.60,1.51],[36,1.62,1.45],[38.66549,1.66,1.49],
               [41.66549,1.70,1.66],[44.66549,1.72,1.69],[47.66549,1.75,1.83],[52.50232,1.68,1.87]];
+function northGrade(u:number):number{
+ for(let i=1;i<knots.length;i++){
+  const [a,,h]=knots[i-1],[z,,k]=knots[i];
+  if(u<=z)return h+.034+(u-a)/(z-a)*(k-h);
+ }
+ return knots[knots.length-1][2]+.034;
+}
+function northWalk(b:Batch,f:Frame,s:Facade):number{
+ const offset=s.id==='MS-N-016'?0:38.66549;
  const edge=knots.filter(([u])=>u>=offset&&u<=offset+s.width+.001);
  for(let i=1;i<edge.length;i++){
   const [a,v,h]=edge[i-1],[z,q,k]=edge[i];
   const x=a-offset,y=z-offset,lo=s.floor+h+.034,hi=s.floor+k+.034;
   b.groundPolygon(f,'paving',[[x,lo,.18],[x,lo,v+.19],[y,hi,q+.19],[y,hi,.18]]);
  }
- return s.floor+(offset?1.74:1.39);
+ return s.floor+northGrade(offset+s.width*(offset?.31:.5));
 }
 function buildFacade(b:Batch,r:Row,s:Facade):void {
  const f=frame(r,s),w=s.width,recipe=s.recipe;
@@ -169,6 +177,12 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
  }
  if(ornate||recipe==='plain'||recipe==='apartments'||recipe==='moderne')cornice(b,f,w,s.top,ornate);
  else b.box(f,'metal',w/2,s.top-.10,.29,w,.18,.18,industrial?'#7b7d70':'#747a70');
+ if(north&&s.id==='MS-N-016'){
+  holdenBlock(b,f,w,s.top,u=>s.floor+northGrade(u));
+  entrance(b,f,w/2,y,1.82,2.10,false,true);
+  holdenPortal(b,f,w/2,y+2.10,1.82);
+  return;
+ }
  if(recipe==='weave'){
   const bays=Math.max(2,Math.floor(w/3.35)),bh=Math.min(4.2,h*.61),bottom=y+Math.max(.8,h-bh-1.0);
   for(let i=0;i<bays;i++){const u=(i+.5)*w/bays,ww=Math.min(2.18,w/bays-.58);segmental(b,f,u,bottom,ww,bh,i%7===5);if(h>6.8)panel(b,f,'recess',u,y+.65,.34,ww*.75,.72,DARK);}
@@ -196,16 +210,14 @@ function buildFacade(b:Batch,r:Row,s:Facade):void {
  }
  const shop=['classical','moderne','plain','apartments','market','parts','restaurant','retail','drive-through','bank','colonial'].includes(recipe);
  if(shop){
-  const holden=r.id==='168378_866662'&&s.id==='MS-N-016';
   const spans=recipe==='market'?2:Math.max(1,Math.min(5,Math.floor(w/7))),pitch=w/spans;
-  const dh=holden?2.10:Math.min(2.35,floorHeight-.40),uEntry=holden||recipe==='colonial'?w/2:pitch*.31;
+  const dh=Math.min(2.35,floorHeight-.40),uEntry=recipe==='colonial'?w/2:pitch*.31;
   const doorWidth=Math.min(1.6,pitch*.25),head=y+Math.min(3.05,floorHeight-.50);
   for(let i=0;i<spans;i++){
    const center=(i+.5)*pitch,width=Math.min(pitch*.79,6.3),left=center-width/2,right=center+width/2;
    for(const [a,c]of storefrontDisplaySpans(left,right,uEntry,doorWidth))displayWindow(b,f,a,c,y+.40,head);
   }
   entrance(b,f,uEntry,y,doorWidth,dh,['bank','market','restaurant','parts','drive-through'].includes(recipe));
-  if(holden)holdenPortal(b,f,uEntry,y+dh,doorWidth);
   // A narrow fascia gives the shop a coherent base to the upper elevation.
   // No business names or tenant branding are inferred from these skins.
   const fasciaBottom=Math.max(head+.12,y+dh+.16),fasciaTop=y+floorHeight-.34;

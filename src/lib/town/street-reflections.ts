@@ -10,16 +10,31 @@ type Tile = { group: THREE.Group; treeRows?: number[][]; treeExcluded?: Set<numb
 type Range = { start: number; end: number; x: number; z: number; x1: number; z1: number };
 
 export class StreetMirror {
+  // Pavement and clearcoat share one raster per renderer. A renderer that
+  // never creates this field (e.g. mobile) needs no extra texture unit.
+  private static readonly owners = new WeakMap<THREE.WebGLRenderer,StreetMirror>();
+  static pavement(renderer: THREE.WebGLRenderer) {
+    return StreetMirror.owners.get(renderer)?.uniforms;
+  }
+
   private readonly pixels = new Uint8Array(SIDE * SIDE * 4);
   private readonly field = new THREE.DataTexture(this.pixels, SIDE, SIDE);
   private readonly center = new THREE.Vector3();
   private readonly enabled = {value: 0};
+  private readonly uniforms = {
+    streetHeights: { value: this.field as THREE.DataTexture | null },
+    streetCenter: { value: this.center },
+    streetActive: this.enabled,
+  };
   private readonly ranges: Range[] = [];
   private source?: THREE.BufferGeometry;
   private released = false;
   private nextRefresh = 0;
 
-  constructor(car: THREE.Group) {
+  constructor(car: THREE.Group, private readonly renderer?: THREE.WebGLRenderer) {
+    if (renderer?.capabilities?.isWebGL2 && renderer.capabilities.maxTextures >= 16) {
+      StreetMirror.owners.set(renderer,this);
+    }
     this.field.name = 'Webster nearby roofs and crowns';
     this.field.magFilter = this.field.minFilter = THREE.NearestFilter;
     this.field.generateMipmaps = false;
@@ -33,9 +48,7 @@ export class StreetMirror {
       const compile = m.onBeforeCompile, key = m.customProgramCacheKey();
       m.onBeforeCompile = (shader, renderer) => {
         compile.call(m, shader, renderer);
-        shader.uniforms.streetHeights = { value: this.field };
-        shader.uniforms.streetCenter = { value: this.center };
-        shader.uniforms.streetActive = this.enabled;
+        Object.assign(shader.uniforms,this.uniforms);
         shader.fragmentShader = STREET_UNIFORMS + shader.fragmentShader.replace('#include <opaque_fragment>', STREET_RAY);
       };
       m.customProgramCacheKey = () => key + '|street-mirror-2';
@@ -158,15 +171,19 @@ export class StreetMirror {
   dispose(): void {
     if (this.released) return;
     this.released = true;
+    if (this.renderer && StreetMirror.owners.get(this.renderer) === this) StreetMirror.owners.delete(this.renderer);
+    this.uniforms.streetHeights.value = null;
     this.enabled.value = 0; this.field.dispose();
     this.ranges.length = 0; this.source = undefined;
   }
 }
 
-const STREET_UNIFORMS = `
+export const STREET_UNIFORMS = `
 uniform sampler2D streetHeights;
 uniform vec3 streetCenter;
 uniform float streetActive;
+const float streetWidth = ${(HALF*2).toFixed(1)};
+const float streetReach = ${(HALF-13*PITCH).toFixed(2)};
 `;
 // Only attenuate the indirect sky lobe. Sun, brake lamps, direct reflections
 // and the car's own pigment survive an obstruction in the distant environment.
@@ -187,7 +204,7 @@ if (streetActive > 0.5) {
       float mirrorT = mirrorQuick ? 3.7 + mirrorStep*(2.6+1.22*mirrorStep)
                                  : 1.6 + mirrorStep*(.85+.12*mirrorStep);
       vec3 mirrorPoint = mirrorOrigin + mirrorT*mirrorRay;
-      vec4 mirrorCell = texture2D(streetHeights,mirrorPoint.xz/${(HALF*2).toFixed(1)}+0.5);
+      vec4 mirrorCell = texture2D(streetHeights,mirrorPoint.xz/streetWidth+0.5);
       vec2 mirrorSpan = mirrorCell.rg * 63.75 - 16.0;
       float mirrorEdge = min(mirrorSpan.y-mirrorPoint.y,mirrorPoint.y-mirrorSpan.x);
       float mirrorFeather = mirrorQuick ? .68 : .39;

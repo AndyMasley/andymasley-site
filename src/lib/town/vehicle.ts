@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { twilight } from './weather';
 import { contactGeometry, finishContact } from './vehicle-contact';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
@@ -467,7 +468,8 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
       const distance = Number.isFinite(distanceM) ? distanceM : 0;
       steering.setFromAxisAngle(Y, angle); rolling.setFromAxisAngle(X, -(distance / 0.337) % (Math.PI * 2));
       for (let i = 0; i < wheels.length; i++) { wheels[i].quaternion.copy(i < 2 ? steering : identity); spins[i].quaternion.copy(rolling); }
-      red.emissiveIntensity = braking ? 2.4 : .25;
+      red.emissiveIntensity = braking ? 2.4 + twilight.value*1.45 : .25 + twilight.value*.72;
+      led.emissiveIntensity = .65 + twilight.value*4.65;
     },
     resources() {
       let triangles = 0, drawCalls = 0;

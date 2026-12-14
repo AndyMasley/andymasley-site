@@ -1,3 +1,4 @@
+import { lightFixture } from './weather';
 import * as THREE from 'three';
 import catalog from '../../../data/derived/town/main-street-furniture.json';
 import release from '../../../data/derived/town/release.json';
@@ -160,7 +161,7 @@ function materials(group: THREE.Group) {
     const m=o.material as THREE.MeshStandardMaterial,role=m.userData.surfaceRole;
     o.name=`Main Street furniture | ${role}`;o.userData.category='main-street-furniture';m.name=`Main Street furniture | ${role}`;
     m.userData.mainStreetFurniture={sourceInputSha256:catalog.sourceInputSha256,appearance:'Photo-supported furniture family; authored dimensions and source-grounded placement'};
-    if(role==='glass') {m.roughness=.46;m.metalness=.03;m.envMapIntensity=.5;m.onBeforeCompile=()=>{};m.customProgramCacheKey=()=> 'main-street-lantern-globe-v1';}
+    if(role==='glass') {m.roughness=.46;m.metalness=.03;m.envMapIntensity=.5;m.onBeforeCompile=()=>{};m.customProgramCacheKey=()=> 'main-street-lantern-globe-v1';lightFixture(m);}
     if(role==='leaf') {
       const previous=m.onBeforeCompile;
       m.onBeforeCompile=(shader,renderer)=>{previous.call(m,shader,renderer);

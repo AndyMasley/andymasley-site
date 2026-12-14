@@ -1,5 +1,7 @@
 import { chaseFraming } from './drive-framing';
 import { DriveLens } from './drive-lens';
+import { StreetLight, nextWeather, weatherFrom, wetness } from './weather';
+import { DriveOrbit } from './drive-orbit';
 import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
 import * as THREE from 'three';
@@ -82,6 +84,10 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   const pauseButton = element<HTMLButtonElement>('pause');
   const reverseButton = element<HTMLButtonElement>('reverse');
   const cameraButton = element<HTMLButtonElement>('camera');
+  const weatherButton = element<HTMLButtonElement>('weather');
+  const viewButton = element<HTMLButtonElement>('view');
+  const orbit = new DriveOrbit();
+  let lighting: StreetLight | undefined;
   const exitButton = element<HTMLButtonElement>('exit');
   const summonButton = element<HTMLButtonElement>('summon');
   const jetpackButton = element<HTMLButtonElement>('jetpack');
@@ -157,6 +163,15 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   const mobile = matchMedia('(pointer: coarse)').matches || window.innerWidth < 720;
   let storage: Storage | undefined;
   try { storage = localStorage; } catch { /* Private/blocked storage is optional. */ }
+  let weather = weatherFrom(null);
+  try { weather = weatherFrom(storage?.getItem('webster-sky')); } catch { /* Storage is optional. */ }
+  const labelLight = ():void => {
+    root.dataset.sky = weather;
+    weatherButton.textContent = weather;
+    weatherButton.title = 'Switch to ' + nextWeather(weather) + ' (T)';
+    weatherButton.setAttribute('aria-label',weather+'. Change lighting to '+nextWeather(weather));
+  };
+  labelLight();
   const preferences = readPreferences(storage);
   comfortSelect.value = preferences.comfort;
   engineVolume.value = String(Math.round(preferences.engineVolume * 100));
@@ -238,6 +253,11 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       footHeld.clear();
       audio.dispose();
       mirror?.dispose();
+      lighting?.dispose();
+      viewButton.disabled = weatherButton.disabled = true;
+      viewButton.textContent = 'Hide HUD';
+      viewButton.setAttribute('aria-pressed','false');
+      delete root.dataset.clean;
       lens?.dispose();
       vehicle?.dispose();
       cinematic?.dispose();
@@ -317,6 +337,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     // the roads and first tiles so it is normally ready before the first frame.
     if (cinematicAllowed(quality, mobile)) void loadCinematic();
     scene = new THREE.Scene();
+    // Dynamic children still update, without forcing every static transform.
+    scene.matrixAutoUpdate = false;
     scene.fog = createSummerHaze();
     restoreFog = installAerialPerspective(SUN_OFFSET);
     const camera = new THREE.PerspectiveCamera(BASE_FOV, 1, 0.08, explorationClipPlanes(0).far);
@@ -342,6 +364,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     const pmrem = new THREE.PMREMGenerator(renderer);
     sky = createSummerSky(SUN_OFFSET);
     scene.add(sky);
+    lighting = new StreetLight(sun,ambient,scene.fog,sky.material);
+    lighting.set(weather,0,true);
     const skyScene = new THREE.Scene();
     const environmentSky = createSummerSky(SUN_OFFSET, { surroundings: true });
     skyScene.add(environmentSky);
@@ -414,7 +438,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     await world.prepareAt(toWorld(engine.pose()[0]));
     if (disposed) return session;
     car.name = 'Your car';
-    if (!mobile) mirror = new StreetMirror(car);
+    if (!mobile) mirror = new StreetMirror(car,renderer);
     scene.add(car);
     await commerceReady;
     const neighborhood = await world.prepareNeighborhood(toWorld(engine.pose()[0]), toWorld(engine.pose(100)[0]), {
@@ -661,10 +685,39 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       footHeld.add(input);
     };
     const eventOptions = { signal };
+    const changeWeather = ():void => {
+      if (!controlsReady || contextLost || teleporting || summoning) return;
+      weather = nextWeather(weather);
+      try { storage?.setItem('webster-sky',weather); } catch { /* Optional preference. */ }
+      labelLight();
+      renderRequested = true;
+      setStatus(weather+'. Press T to change the light.');
+      focusCanvas();
+    };
+    const cleanView = (clean:boolean):void => {
+      root.dataset.clean = String(clean);
+      viewButton.textContent = clean ? 'Show HUD' : 'Hide HUD';
+      viewButton.setAttribute('aria-pressed',String(clean));
+      if (!clean) orbit.reset();
+      setStatus(clean ? 'Clear view. Drag around the car. Press H to restore the instruments.' : 'Instruments visible.');
+      renderRequested = true;
+      focusCanvas();
+    };
+    weatherButton.addEventListener('click',changeWeather,eventOptions);
+    viewButton.addEventListener('click',() => cleanView(root.dataset.clean !== 'true'),eventOptions);
     canvas.addEventListener('keydown', (event) => {
       if (!controlsReady || teleporting || contextLost || summoning) return;
       const key = event.key;
       const lower = key.toLowerCase();
+      if (!event.metaKey && !event.ctrlKey && !event.altKey && (lower === 't' || lower === 'h')) {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (lower === 't') changeWeather();
+          else cleanView(root.dataset.clean !== 'true');
+        }
+        return;
+      }
+      if (key === 'Escape' && root.dataset.clean === 'true') { cleanView(false); return; }
       if (['e', 'f', 'j', 'p'].includes(lower)) {
         event.preventDefault(); event.stopPropagation();
         if (event.repeat) return;
@@ -711,10 +764,14 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     let footPitch = 0.24;
     canvas.addEventListener('pointerdown', event => {
       focusCanvas();
-      if (onFoot!.active && !summoning) { drag = { id: event.pointerId, x: event.clientX, y: event.clientY }; canvas.setPointerCapture(event.pointerId); }
+      if ((onFoot!.active || cameraMode!=='hood') && !summoning && event.isPrimary && event.button===0) { drag = { id: event.pointerId, x: event.clientX, y: event.clientY }; canvas.setPointerCapture(event.pointerId); }
     }, eventOptions);
     canvas.addEventListener('pointermove', event => {
-      if (!drag || drag.id !== event.pointerId || !onFoot!.active) return;
+      if (!drag || drag.id !== event.pointerId) return;
+      if (!onFoot!.active) {
+        orbit.drag(event.clientX-drag.x,event.clientY-drag.y,canvas.clientWidth,canvas.clientHeight);
+        drag.x=event.clientX;drag.y=event.clientY;renderRequested=true;return;
+      }
       onFoot!.heading -= (event.clientX - drag.x) * .005;
       footPitch = Math.max(-.15, Math.min(1.1, footPitch + (event.clientY - drag.y) * .004));
       drag.x = event.clientX; drag.y = event.clientY; renderRequested = true;
@@ -1019,6 +1076,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
           run: footHeld.has('run'), ascend: footHeld.has('ascend'), descend: footHeld.has('descend'),
         }, explorationSurface!);
       }
+      if (lighting!.set(weather,elapsed,steady())) renderRequested=true;
       const [position, tangent] = engine.pose();
       let renderedPosition = toWorld(position);
       points.car.fromArray(renderedPosition);
@@ -1026,6 +1084,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       points.right.crossVectors(points.direction, points.up).normalize();
       car!.position.copy(points.car);
       car!.rotation.set(Math.asin(Math.max(-1, Math.min(1, points.direction.y))), Math.atan2(-points.direction.x, -points.direction.z), 0, 'YXZ');
+      lighting!.follow(car!,held.has('down'),!onFoot!.active);
+      if (onFoot!.active || cameraMode==='hood' || firstFrame) orbit.reset();
       const futureTangent = toWorld(engine.pose(3)[1]);
       const headingChange = Math.atan2(Math.sin(Math.atan2(-futureTangent[0], -futureTangent[2]) - car!.rotation.y), Math.cos(Math.atan2(-futureTangent[0], -futureTangent[2]) - car!.rotation.y));
       // Body lean from lateral and longitudinal acceleration, eased like a
@@ -1058,7 +1118,11 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         points.wantedEye.copy(points.car).addScaledVector(points.direction, wide ? -12 : -chase.back).addScaledVector(points.up, wide ? 6.4 : chase.up);
         points.wantedTarget.copy(points.car).addScaledVector(points.direction, wide ? 12 : 10.5).addScaledVector(points.up, wide ? 1.15 : chase.lookHeight);
       }
-      const smoothing = firstFrame ? 1 : 1 - Math.exp(-elapsed * (cameraMode === 'hood' ? 18 : steady() ? 12 : 7));
+      if(!onFoot!.active && cameraMode!=='hood' && orbit.active) {
+        if (!drag && !engine.paused && root.dataset.clean!=='true') orbit.release(elapsed);
+        orbit.apply(points.car,points.direction,points.right,points.wantedEye,points.wantedTarget);
+      }
+      const smoothing = firstFrame ? 1 : 1 - Math.exp(-elapsed * (drag && orbit.active ? 22 : cameraMode === 'hood' ? 18 : steady() ? 12 : 7));
       points.eye.lerp(points.wantedEye, smoothing);
       points.target.lerp(points.wantedTarget, smoothing);
       car!.visible = onFoot!.active ? car!.position.distanceTo(onFoot!.position) < 420 : cameraMode !== 'hood';
@@ -1096,7 +1160,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
         renderer!.shadowMap.needsUpdate=renderer!.shadowMap.enabled;
       }
       world!.setExplorationView(onFoot!.active ? onFoot!.heightAboveGround : 0, onFoot!.active ? onFoot!.speed : 0);
-      if(preparing)mirror?.update(world!,car!.position,now,car!.visible && renderer!.shadowMap.enabled,quality==='auto');
+      if(preparing)mirror?.update(world!,car!.position,now,(car!.visible || wetness.value>0) && renderer!.shadowMap.enabled,quality==='auto');
       if (preparing) { world!.updatePresentation(presentationTime, renderedPosition); return; }
       const shore = Math.max(0, ...[LANDMARKS.LAKE, LANDMARKS.BEACH, LANDMARKS.RANCH].map(place => 1 - Math.hypot(position[0] - place.xy[0], position[1] - place.xy[1]) / 220));
       audio.update(engine.speed, engine.paused || streamPaused || teleporting || onFoot!.active, engine.acceleration, Number(engine.edge.surface_type ?? 6), shore);
@@ -1135,7 +1199,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
-      mirror?.update(world!, car!.position, now, car!.visible && renderer!.shadowMap.enabled, quality === 'auto');
+      mirror?.update(world!, car!.position, now, (car!.visible || wetness.value>0) && renderer!.shadowMap.enabled, quality === 'auto');
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {
@@ -1188,7 +1252,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     canvas.tabIndex = 0;
     canvas.focus({ preventScroll: true });
     locationSelect.disabled = qualitySelect.disabled = false;
-    for (const button of [pauseButton, reverseButton, cameraButton, soundButton, fullscreenButton]) button.disabled = false;
+    for (const button of [pauseButton, reverseButton, cameraButton, soundButton, fullscreenButton, weatherButton, viewButton]) button.disabled = false;
     element<HTMLButtonElement>('recovery-reverse').disabled = false;
     controlsReady = true;
     for (const button of root.querySelectorAll<HTMLButtonElement>('[data-town-place], [data-town-report], [data-town-directory-place], [data-town-directory-reset]')) button.disabled = false;
