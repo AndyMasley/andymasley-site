@@ -1,0 +1,30 @@
+name: Massachusetts atlas checks
+on:
+  push:
+    branches: [codex/commonwealth-atlas-checks]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            public/games/oneill-massachusetts
+            scripts
+            data/derived/oneill
+            .github
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Prepare the published game data
+        run: |
+          npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
+          node scripts/prepare-oneill-assets.mjs
+      - name: Exercise the public bundles
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
+          node .github/check-map.mjs
