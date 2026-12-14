@@ -35,16 +35,17 @@ async function view(p,name,o,ms=140000){
 try{
  const scene=process.env.SCENE;
  const at=scene==='road'?'220768.85,143865.47,48':scene==='beacon'?'215754.3,126413.3,250':scene==='centre'?'148480,92275.5,57.65625':'209650,165368,36&h=16.9';
- const p=await boot('&q=med&leaves=1&shadow=2048&at='+at);
+ const p=await boot(scene==='city'?'':scene==='road'?'&at=220748,143860,50&h=36.7&cam=1,0,0':'&q=med&leaves=1&shadow=2048&at='+at);
  await p.setViewport({width:960,height:540});
  await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.68;g.resize();g.play();g.sky.hours=14;g.sky.running=false;g.ui.labelsOn=false;document.querySelector('#hud').style.display='none';});
  const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
  if(scene==='road'){
-   await shot('usone',220742,143842,31,32,-27,100000);
-   await shot('crossing',220748,143860,2.3,48,4,55000);
+   await view(p,'car',{mx:220748,my:143860,hdg:50,h:36.7,cam:1,pitch:0,drive:true,snap:false,hours:14.5,run:false},85000);
+ }else if(scene==='city'){
+   await shot('night',214500,124500,420,55,6,120000,21);
  }else if(scene==='beacon') {
    await view(p,'beacon',{mx:215754.3,my:126413.3,hdg:250,cam:1,pitch:0,drive:true,snap:true,hours:15,run:false},100000);
-   await shot('steps',215747,126410,2.3,284,13,56000);
+
  }else if(scene==='centre') {
    await shot('centre',148512,92294,3.5,199,14,87000,11.5);
    await shot('library',148527,92270,2,86,6,43000);
