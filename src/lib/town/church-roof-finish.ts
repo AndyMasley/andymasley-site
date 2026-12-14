@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { finishFederatedChurch } from './federated-church';
 import data from '../../../data/derived/town/church-roof-finish.json';
 type MeshSpec={kind:string;name:string;parent:string;material:string;vertices:number;triangles:number;selected?:number[];flip?:number[];drop?:number[]};
 const skins=data.skinTiles as Record<string,{origin:number[];lods:{level:number;sha256:string;meshes:MeshSpec[]}[]}>;
@@ -21,5 +22,6 @@ export function applyChurchRoofFinish(group:THREE.Group,tileId:string,level:numb
  }else{const removed=new Set(spec.selected??[]),indices:number[]=[];for(let face=0;face<spec.triangles;face++)if(!removed.has(face))for(let j=0;j<3;j++)indices.push(old.index?old.index.getX(face*3+j):face*3+j);g.setIndex(indices);removedTriangles+=removed.size;}
   g.computeBoundingBox();g.computeBoundingSphere();mesh.geometry=g;let used=false;group.traverse(o=>{if(o instanceof THREE.Mesh&&o.geometry===old)used=true;});if(!used)old.dispose();
  }
+ if(row)finishFederatedChurch(group,level);
  const report:ChurchRoofReport={status:'applied',wallVertices,removedTriangles,flippedRoofTriangles,droppedRoofTriangles};group.userData.churchRoofFinish=report;return report;
 }

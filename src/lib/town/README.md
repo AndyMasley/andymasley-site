@@ -3,7 +3,19 @@
 ## Driving in different light
 
 Use T or the lighting button to cycle through After rain (the initial setting),
-Blue hour and Golden hour. The selection is stored locally when possible.
+Blue hour, Golden hour and Summer rain. The selection is stored locally when possible.
+Summer rain adds low moving clouds, mist, water rings and a single depth tested
+batch for drops and spray. Wet pavement also throws spray from the rear tires
+after the shower. Steady camera suppresses these motions. With engine sound on,
+the rain noise follows the existing volume and mute controls.
+
+The Federated Church finish repairs the visible face orientation of the
+original model. The entry landing follows the rendered ground. The tower,
+doors, steps and Main Street cross interpret the existing references. The
+post office retains fourteen front openings and adds lettering and entry
+details. The room fixtures, pedestrian appearances and plant shapes are
+authored scenery. They do not identify residents, real interiors or
+particular plants. The new render settings leave the road graph unchanged.
 Use H to hide or restore the instruments, and drag in chase or wide view to
 orbit the car. Release to recenter while driving. Pause or hide the instruments
 to keep an angle. The existing camera obstruction tests still run.

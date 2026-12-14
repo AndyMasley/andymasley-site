@@ -389,6 +389,31 @@ float townStripEdge = min(.61-townCeilUV.x,.125-townCeilUV.y);
 float townStrip = smoothstep(-townRoomPixel,townRoomPixel,townStripEdge);
 townInterior += vec3(1.92,1.61,1.12)*townCeiling*townStrip*(1.-smoothstep(.12,.50,townRoomPixel));
 #endif
+// A pendant and its indirect pool in occasional occupied rooms. The shade
+// sits between the back wall and the curtains and is clipped by the actual
+// ray exit. It cannot slide across a jamb or hang in front of drawn blinds.
+#if defined(USE_FOG) && !defined(FOG_EXP2) && !defined(TOWN_PUBLIC_GLASS)
+float roomNight = clamp((2400.-fogFar)/1250.,0.,1.);
+if (townOpenKnown && roomNight>.001 && townStore<.5 && townH6>.59 && townPaneSize.y>1.05) {
+  float lampZ = .81+.71*townH4;
+  float lampX = townMarginL + (.31+.38*townH2)*townPaneSize.x;
+  float lampY = townRoomH - (.64+.42*townH5);
+  vec2 atLamp = townEntry.xy + townRay.xy*(lampZ/townRay.z)-vec2(lampX,lampY);
+  float softness = max(.006, max(townHangPixel.x,townHangPixel.y)*(1.+lampZ));
+  float skirt = min(.118-abs(atLamp.y),.189-.325*atLamp.y-abs(atLamp.x));
+  float cord = min(.008-abs(atLamp.x),atLamp.y-.09);
+  float bulb = .054-length(atLamp-vec2(0.,-.11));
+  float back = step(lampZ,townHit.z)*(1.-smoothstep(.07,.29,softness));
+  float shade = smoothstep(-softness,softness,skirt);
+  float light = smoothstep(-softness,softness,bulb);
+  vec3 fixture = mix(vec3(.015),vec3(.98,.674,.376)*(.87-atLamp.y*2.),shade);
+  fixture += light*vec3(1.,.83,.52);
+  float stem = smoothstep(-softness,softness,cord)*(1.-smoothstep(.009,.055,softness));
+  townInterior = mix(townInterior,fixture,back*max(max(shade,light),stem)*roomNight);
+  vec3 lampDelta = townHit-vec3(lampX,lampY,lampZ);
+  townInterior += roomNight*.092*vec3(1.,.605,.25)/(1.+1.76*dot(lampDelta,lampDelta));
+}
+#endif
 if (townStore < .5 && townTreatment < 0.42) {
   float townCovered = smoothstep(-townHangPixel.y,townHangPixel.y,townHang.y-townBlindBottom);
   float townSlatResolved = 1.-smoothstep(.009,.042,townHangPixel.y);
@@ -533,7 +558,34 @@ vec3 townLampGlow = townFixtureColor*(townInterior*4.25+vec3(.295)*townShadeEdge
 townInterior = mix(townInterior,townInterior*vec3(.14,.21,.36)+townOccupied*townLampGlow,townEvening);
 townReflection *= mix(vec3(1.),vec3(.56,.65,.86),townEvening);
 #endif
+// The inner stop casts a wider shadow at the head. Model it separately
+// from the reflection on the outside surface. Keep the public curtain
+// walls open and give smaller sash windows a narrow painted bevel.
+float townRebate = 0.;
+vec3 townStop = vec3(0.);
+if (townOpenKnown && townStore<.5 && townOpenEL>.94 && townPaneSize.x>.35 && townPaneSize.y>.47) {
+  vec2 edgeM = min(townPane,townPaneSize-townPane);
+  float edgeDist = min(edgeM.x,edgeM.y);
+  float frameAA = max(.001,.52*max(townPanePixel.x,townPanePixel.y));
+  float frameFade = 1.-smoothstep(.024,.086,frameAA);
+  float stopW = .036;
+  float lower = smoothstep(.0,.014,edgeM.x-townPane.y);
+  float lip = 1.-smoothstep(.001,.006+frameAA,abs(edgeDist-.021));
+  float paint = .09+.08*townH5+.055*lip+.087*lower;
+  townStop = vec3(.954,.969,.972)*paint;
+  townRebate = frameFade*(1.-smoothstep(stopW-frameAA,stopW+frameAA,edgeDist));
+  float head = townPaneSize.y-townPane.y;
+  float depthShade = smoothstep(.025,.153,edgeDist)*smoothstep(.036,.272,head);
+  townInterior *= mix(1.,.52+.48*depthShade,frameFade);
+  // Low sky is blue in the top light, muted by old tinted panes.
+  float upper = smoothstep(.02,.32,townMirror.y);
+  townReflection += vec3(.079,.154,.225)*townFresnel*upper*(.53+.47*townH4);
+  #if defined(USE_FOG) && !defined(FOG_EXP2)
+    townStop *= mix(vec3(1.),vec3(.178,.222,.36),townEvening);
+  #endif
+}
 vec3 townGlassLight = townReflection + townInterior*(1.-townFresnel)*mix(.32,.34,townStore)*vec3(.88,.965,.99);
+townGlassLight = mix(townGlassLight,townStop,townRebate);
 outgoingLight = mix(townGlassLight, .18*totalDiffuse+.18*townReflection, townSeal);
 `;
 
@@ -571,6 +623,9 @@ if (townOpenKnown) {
     townField = townInside > 0.0 ? -0.009 + 0.007 * smoothstep(0.0, 0.035, townInside) : 0.0;
     diffuseColor.rgb *= townInside > 0.0 ? mix(0.9, 1.0, smoothstep(0.0, 0.035, townInside)) : 1.0;
     // Knob on the latch side, about 0.95 m up.
+    // A narrow inset in each stile reads as an inner panel moulding.
+    float townBevel = smoothstep(.006,.015,townInside)*(1.-smoothstep(.024,.036,townInside));
+    diffuseColor.rgb *= 1.0-.193*townBevel;
     float townKnob = 1.0 - smoothstep(0.022, 0.03, length(vec2(townX - (townDoorW - 0.075), townDoor.y - 0.95)));
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.42, 0.2), townKnob);
     townField += 0.012 * townKnob;

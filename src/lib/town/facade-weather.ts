@@ -63,6 +63,10 @@ vec2 facadeCoverage = clamp((min(facadeEdge+facadeRadius,vec2(.00475))
 vec2 facadeBondFade = 1.-smoothstep(vec2(.07,.025),vec2(.18,.062),facadePixel);
 facadeCoverage = mix(vec2(.0475,.1425),facadeCoverage,facadeBondFade);
 float facadeJoint = 1.-(1.-facadeCoverage.x)*(1.-facadeCoverage.y);
+// Batches of several bricks are fired alike. This spatial variation
+// remains legible after individual joints disappear down the block.
+float facadeCourseBatch = facadeField(townLibUV*vec2(.91,2.6));
+float facadeWash = smoothstep(.51,.88,facadeAge)*smoothstep(.32,.77,facadeStreak);
 float facadeFire = facadeHash(floor(facadeBond));
 float facadeResolved = facadeBondFade.x*facadeBondFade.y;
 float facadeClinker = smoothstep(.88,.975,facadeFire);
@@ -70,13 +74,19 @@ float facadeAsh = smoothstep(.61,.93,facadeAge) * (.3+.7*facadeStreak);
 vec3 facadeFired = vec3(1.)+(facadeFire-.5)*vec3(.47,.31,.25)
       - facadeClinker*vec3(.46,.34,.24);
 diffuseColor.rgb *= mix(vec3(1.),facadeFired,facadeResolved);
+diffuseColor.rgb *= 1.+(facadeCourseBatch-.5)*vec3(.298,.227,.194);
+diffuseColor.rgb *= mix(vec3(1.),vec3(.78,.754,.719),facadeWash);
 vec3 facadeLime = vec3(.38,.35,.302)*(.78+.32*facadeAge+.11*facadeStreak);
 // Preserve white painted masonry, where the joint is also painted over.
 float facadePaint = smoothstep(.22,.51,dot(facadeBase,vec3(.21,.72,.07)));
 diffuseColor.rgb = mix(diffuseColor.rgb,facadeLime,facadeJoint*mix(.61,.12,facadePaint));
 diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.36,.326,.292),.082*facadeAsh);
 townLibOrmS.g = clamp(townLibOrmS.g + (.5-facadeFire)*.15*facadeResolved + .07*facadeJoint,.56,1.);
-townLibMapN.xy *= 1.+.17*facadeResolved;
+// The recessed bed joint has a dark underside and a thin sunlit lip.
+float facadeRake = (fract(facadeRow)-.5)*2.;
+float facadeGroove = smoothstep(.44,.85,abs(facadeRake))*(1.-facadeCoverage.y);
+diffuseColor.rgb *= 1.+.25*facadeRake*facadeGroove*facadeBondFade.y;
+townLibMapN.xy *= 1.+.22*facadeResolved;
 `,
   // Rain drains perpendicular to a shingle course. Narrow dark runs follow
   // the fall line while the roof's broad tone still comes from its owner.

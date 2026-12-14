@@ -38,6 +38,7 @@ export class Traffic {
   readonly metrics: TrafficMetrics = { cars: 0, spawned: 0, retired: 0, yields: 0, braking: 0 };
   private readonly fleet: TemplateFleet;
   private readonly cars: Car[] = [];
+  private readonly possibleLeaders: Vehicle[] = [];
   private readonly random: () => number;
   private readonly eligibility = new Map<number, boolean>();
   private readonly matrix = new THREE.Matrix4();
@@ -103,12 +104,14 @@ export class Traffic {
   clear(player?: DriveEngine): void {
     this.metrics.retired += this.cars.length;
     this.cars.length = 0;
+    this.possibleLeaders.length = 0;
     if (player) player.leadLimit = Infinity;
     this.place();
   }
 
   dispose(): void {
     this.cars.length = 0;
+    this.possibleLeaders.length = 0;
     this.fleet.dispose();
   }
 
@@ -189,10 +192,22 @@ export class Traffic {
    */
   private gap(engine: DriveEngine, vehicles: Vehicle[], playerMargin = 0): number | undefined {
     const reach = Math.max(30, engine.speed * 3.2) + playerMargin;
+    // The path is parameterized by horizontal distance, so a vehicle
+    // beyond this disc cannot be within a lane of any sampled point,
+    // even on a turn. Use the current plan after the driver's choice.
+    const here = engine.pose()[0], radiusSq = (reach + LANE + .05) ** 2;
+    const nearby = this.possibleLeaders;
+    nearby.length = 0;
+    for (const v of vehicles) {
+      if (v.engine === engine) continue;
+      const dx = v.position[0] - here[0], dy = v.position[1] - here[1];
+      if (dx * dx + dy * dy <= radiusSq) nearby.push(v);
+    }
+    if (!nearby.length) return;
     for (let d = 2.5; d <= reach; d += 2.5) {
       const [q, t] = engine.pose(d);
-      for (const v of vehicles) {
-        if (v.engine === engine || Math.abs(v.position[0] - q[0]) > LANE || Math.abs(v.position[1] - q[1]) > LANE) continue;
+      for (const v of nearby) {
+        if (Math.abs(v.position[0] - q[0]) > LANE || Math.abs(v.position[1] - q[1]) > LANE) continue;
         // Oncoming traffic, whose lane can pass close on tight bends, is not ahead in this lane.
         if (Math.hypot(v.position[0] - q[0], v.position[1] - q[1]) < LANE && Math.abs(v.position[2] - q[2]) < 3 && v.tangent[0] * t[0] + v.tangent[1] * t[1] > -0.5) return d - LENGTH - (v === vehicles[0] ? playerMargin : 0);
       }

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import institutions from '../../../data/derived/town/institutional-completion.json';
 import { Batch, type Frame } from './crafted-frontages';
 import type { V3 } from './contracts';
+import { plantGardenShrub, gardenMaterial, type GardenBuffers } from './garden-foliage';
 
 // 339 Main Street is the registration frame for both verges. The municipal
 // district nomination describes maintained shrubs and green space. The local
@@ -90,34 +91,6 @@ function bench(batch: Batch, f: Place) {
   }
 }
 
-function shrub(batch: Batch, f:Place, radius:number, seed:number) {
-  const y=f.min-.035, height=f.max-y+radius*(.92+.17*Math.sin(seed));
-  const foliage=seed%3 ? ['#263921','#465932','#637a40','#809449'] : ['#263a28','#415b3a','#547844','#849151'];
-  const sides=batch.level?7:11;
-  function crown(i:number,j:number){
-    const a=2*Math.PI*i/sides;
-    const r=radius*[.62,.87,.66,.24][j]*(.94+.06*Math.cos(seed+5*a+j));
-    return [Math.cos(a)*r,y+height*([0,.37,.77,.96][j]+.05*Math.sin(3*a+seed+j)),Math.sin(a)*r];
-  }
-  for(let i=0;i<sides;i++){
-    for(let j=0;j<3;j++)batch.polygon(f,'leaf',[crown(i,j),crown(i+1,j),crown(i+1,j+1),crown(i,j+1)],foliage[j]);
-    batch.polygon(f,'leaf',[crown(i,3),crown(i+1,3),[0,y+height,0]],foliage[3]);
-    if(batch.level)continue;
-    // Small fans break up the trimmed silhouette. Hydrangea heads are
-    // individual clusters with darker lower petals, never alpha cards.
-    const [x,h,z]=crown(i,2);
-    const flower=(seed%4===1||seed%4===2)&&i%2===1;
-    const r=radius*(flower ? .161 : .112);
-    const tip=[x*1.13,h+1.22*r,z*1.13];
-    for(let k=0;k<5;k++){
-      const p=(n:number)=>[x+r*Math.cos(n*Math.PI*.4),h,z+r*Math.sin(n*Math.PI*.4)];
-      const shade=flower?(seed%2?'#d8ceac':'#a4add0'):foliage[(i+k)%2+2];
-      batch.polygon(f,'leaf',[p(k),p(k+1),tip],shade);
-      if(flower)batch.polygon(f,'leaf',[p(k),p(k+1),[x,h-r,z]],seed%2?'#ada88c':'#717e99');
-    }
-  }
-}
-
 /** All additions share one opaque, vertex coloured draw and no textures.
  * Only emitted footprints are removed from grass. The original measured
  * lantern and hedge group retains its independent provenance and budget. */
@@ -140,27 +113,31 @@ export function civicGardens(group:THREE.Group, origin:V3, level:number, support
   // across the street are set inside the lawn, clear of the mail collection box.
   const beds=[[2.8,1.16,5,.63],[11.9,1.17,3,.69],[20.35,1.04,4,.58],
     [25.2,.96,4,.46],[-10.4,28.7,4,.84],[-2.64,28.6,5,.71],[-19.5,28.15,4,.76]];
+  const data:GardenBuffers={ positions:[], normals:[], colors:[], foliage:[] };
   let seed=0;
   for(const [start,v,count,scale] of beds)for(let i=0;i<count;i++){
     seed++;
     const r=scale*(.94+.06*Math.cos(seed*4));
     const f=site('green-shrub-'+seed,start+i*scale*1.54,v+.085*Math.sin(seed*2),r,r);
-    if(f)shrub(batch,f,r,seed);
+    if(f)plantGardenShrub(data,batch.origin,f,r,seed,level);
   }
   if(!ids.length)return;
-  const positions:number[]=[],colors:number[]=[];
+  const {positions,colors,normals,foliage}=data;
   for(const chunk of batch.chunks.values()){
     const c=new THREE.Color(chunk.color);
     for(let i=0;i<chunk.positions.length;i+=3) {
       positions.push(chunk.positions[i],chunk.positions[i+1],chunk.positions[i+2]);
       colors.push(c.r,c.g,c.b);
+      normals.push(chunk.normals[i],chunk.normals[i+1],chunk.normals[i+2]);
+      foliage.push(0);
     }
   }
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  geometry.computeVertexNormals();
-  const material=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:.82});
+  geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+  geometry.setAttribute('townGardenLeaf',new THREE.Uint8BufferAttribute(foliage,1,true));
+  const material=gardenMaterial();
   const mesh=new THREE.Mesh(geometry,material);
   mesh.name=material.name='Main Street | civic gardens and postal flag';
   mesh.userData.townCrafted=material.userData.townCrafted=true;
@@ -169,5 +146,5 @@ export function civicGardens(group:THREE.Group, origin:V3, level:number, support
   mesh.receiveShadow=mesh.castShadow=true;
   group.add(mesh);
   (group.userData.environmentGrassExclusions??=[]).push(...masks);
-  return {ids,triangles:positions.length/9,geometryBytes:positions.length*12};
+  return {ids,triangles:positions.length/9,geometryBytes:positions.length*12+foliage.length};
 }

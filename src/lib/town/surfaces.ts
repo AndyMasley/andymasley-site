@@ -262,6 +262,8 @@ vec3 townScatteredGround(sampler2D groundTexture, vec2 world, vec2 worldDx, vec2
   return clamp(sourceMean+(scattered-sourceMean)*inversesqrt(dot(weights,weights)),0.0,1.0);
 }
 vec2 townCutBlade(vec2 world, float pixelWidth) {
+  // Do not evaluate the rotating blade field once its coverage reaches zero.
+  if (pixelWidth >= .076) return vec2(0.);
   vec2 p = world * 9.0, cell = floor(p), f = fract(p) - 0.5;
   float seed = townHash(cell);
   // Broad, quiet clumps remain legible beside the driving camera. Fade their
@@ -276,7 +278,7 @@ vec2 townCutBlade(vec2 world, float pixelWidth) {
   float footprint = pixelWidth * 9.0;
   float aa = max(footprint * 0.65, 0.016);
   float tip = 1.0 - smoothstep(0.11, 0.34+seed*0.055, abs(f.y));
-  float width = 0.029+seed*0.011;
+  float width = 0.037+seed*0.013;
   float blade = (1.0 - smoothstep(width-aa, width+aa, abs(side))) * tip;
   float fibreTip = 1.0 - smoothstep(0.06,0.285,abs(f.y+0.045));
   float fibre = (1.0-smoothstep(0.025-aa,0.025+aa,abs(f.x-f.y*0.55-0.11))) * fibreTip;
@@ -373,19 +375,25 @@ if (townWeights.r > 0.001) {
   // Turf is clumped at two scales the atlas cannot carry past a few metres:
   // tussocks a hand across and clumps about a stride across, the lighter ones
   // a little yellower. Each fades out before its pixels could alias.
-  float townTussVis = 1.0 - smoothstep(0.03, 0.10, townPixelWidth);
+  float townAcross = min(length(townWorldDx),length(townWorldDy));
+  float townTurfFootprint = sqrt(townAcross * townPixelWidth);
+  float townTussVis = 1.0 - smoothstep(.025, .095, mix(townTurfFootprint,townPixelWidth,.45));
   // A low chase camera sees a long ground footprint along the road.
   // Keep metre sized features across the narrower axis when the wider
   // one starts to blur. High frequency blades still use the wider axis.
-  float townAcross = min(length(townWorldDx),length(townWorldDy));
-  float townClumpVis = 1.0 - smoothstep(.105,.39,mix(townAcross,townPixelWidth,.70));
+  float townClumpVis = 1.0 - smoothstep(.096,.40,mix(townTurfFootprint,townPixelWidth,.38));
   float townClump = 0.5;
   if (townGroundDetail > 0.5 && townClumpVis > 0.0) {
     townClump = townNoise(mat2(.8,-.6,.6,.8)*vTownGroundXZ*1.55 + vec2(8.3,1.2)+townPatch*1.7);
     float townTuss = townTussVis > 0.0 ? townNoise(vTownGroundXZ*6.3+vec2(3.1,7.7)) : 0.5;
-    townGrassColor *= (1.0 + (townTuss-0.5)*0.37*townTussVis) * (1.0 + (townClump-0.5)*0.42*townClumpVis);
-    townGrassColor *= mix(vec3(1.0), vec3(1.06,1.02,0.88), clamp(townClump*2.0-1.0,0.0,1.0)*townClumpVis);
-    townGroundRelief += ((townTuss-0.5)*0.0022*townTussVis + (townClump-0.5)*0.006*townClumpVis)*townWeights.r;
+    // Midrange can resolve bunches and their shaded creases long after
+    // the individual turf blades have disappeared. Share the existing two
+    // fields with the relief pass, without a separate shadow texture.
+    float townBunch = (smoothstep(.13,.89,townTuss)-.5)*townTussVis;
+    float townSwath = (smoothstep(.16,.87,townClump)-.5)*townClumpVis;
+    townGrassColor *= (1.+townBunch*.46)*(1.+townSwath*.41);
+    townGrassColor *= mix(vec3(1.), vec3(1.08,1.02,.83),max(townSwath*2.,0.));
+    townGroundRelief += (townBunch*.0041 + townSwath*.011)*townWeights.r;
   }
   float townLawnDrift = townNoise(vTownGroundXZ/8.3+vec2(6.1,27.3));
   float townLawnVariation = clamp(townLawnDrift+(townPatch-0.5)*0.48+(townClump-0.5)*0.37*townClumpVis,0.0,1.0);
@@ -423,10 +431,16 @@ if (townWeights.r > 0.001) {
     vec2 townViewXZ = normalize(cameraPosition.xz - vTownGroundXZ + vec2(0.0001));
     townGrassColor *= 1.0 + 0.13 * townMowWave * dot(townViewXZ, townMowDir) * (1.0-.55*townSpentTurf) * smoothstep(0.02, 0.1, townLotEdge);
   }
-  // The verge along paving: thinner, straw and soil-toned turf.
-  townGrassColor = mix(townGrassColor, townGrassColor*vec3(1.2,1.04,0.74)+vec3(0.010,0.007,0.002), townVerge*0.75);
+  // Faded grass gives way to exposed earth beside paving. The worn band
+  // is discontinuous and sits in the existing grass footprint, keeping the
+  // actual hardscape edge and collision surface intact.
+  float townWorn = townVerge*clamp(.67+.70*(townPatch-.5)+.61*(townClump-.5)*townClumpVis,.1,1.);
+  float townCrease = smoothstep(.35,.49,townPavedShare)*townWorn*townClumpVis;
+  vec3 townCutEdge = townGrassColor*vec3(1.14,.92,.73)+vec3(.043,.017,.007);
+  townGrassColor = mix(townGrassColor,townCutEdge,townWorn)*(1.-.32*townCrease);
+  townGroundRelief -= (.006*townWorn+.008*townCrease)*townWeights.r;
   vec2 townBlade = townCutBlade(vTownGroundXZ,townPixelWidth);
-  townGrassColor *= 1.0 + townBlade.x * townClose * 0.24 - townBlade.y * townClose * 0.16;
+  townGrassColor *= 1.0 + townBlade.x * townClose * 0.42 - townBlade.y * townClose * 0.29;
   townGroundRelief += (townBlade.x*0.0014-townBlade.y*0.00055)*townWeights.r*townClose;
 }
 vec3 townForestColor = vec3(0.0);

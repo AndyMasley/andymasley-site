@@ -20,7 +20,8 @@ describe('weather and dusk',()=>{
     expect(weatherFrom('Blue hour')).toBe('Blue hour');
     expect(nextWeather('After rain')).toBe('Blue hour');
     expect(nextWeather('Blue hour')).toBe('Golden hour');
-    expect(nextWeather('Golden hour')).toBe('After rain');
+    expect(nextWeather('Golden hour')).toBe('Summer rain');
+    expect(nextWeather('Summer rain')).toBe('After rain');
   });
   it('transitions without changing the sky program, then restores the dry preset',()=>{
     const r=rig();

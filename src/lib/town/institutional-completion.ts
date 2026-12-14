@@ -1,3 +1,4 @@
+import {postOfficeFront,finishPostalGlass} from './postal-frontage';
 import * as THREE from 'three';
 import { registerHardscapeGrassExclusions } from './hardscape-grass-exclusions';
 import data from '../../../data/derived/town/institutional-completion.json';
@@ -61,79 +62,10 @@ function shell(b:Batch,r:Row):void{
   for(const p of part.roofPolygons)polygon(b,world(r),'roof',p,r.recipe==='park'?'#a2aca8':SLATE,true);
  }
 }
-// Main Street elevation reference viewed Dec 2026
-// https://cdn.mapsof.net/images/495/4954677/webster-image_282832.jpg
-// Broad silver sections, a continuous head and pale lettering on brick are
-// visible. Bay spacing, the door hardware and the letterforms are estimates.
-function postOfficeFront(b:Batch,r:Row):void{
- const f:Frame={...frame(r,r.frame),paneStyle:'display'};
- const w=r.frame.width, y=r.floor, span=w-1.42, pitch=span/14;
- const left=.71, top=y+4.61, bottom=y+.665, center=w/2;
- const aluminum='#c5cac6', letters='#e7e6d9';
- b.box(f,'recess',center,(top+bottom)/2,.042,span+.14,top-bottom+.12,.10,'#303f3f');
- b.box(f,'stone',center,y+.19,.096,span+.25,.53,.25,'#939284');
- for(let i=0;i<14;i++){
-  const u=left+(i+.5)*pitch, entry=i===7;
-  const sill=bottom+(entry?.02:.68);
-  b.box(f,'glass',u,(sill+top)/2,.127,pitch-.047,top-sill,.035,GLASS);
-  b.box(f,'metal',u,y+3.045,.183,pitch,.075,.106,aluminum);
-  if(!entry){
-   b.box(f,'metal',u,y+.895,.133,pitch,.878,.082,SLATE);
-   b.box(f,'metal',u,sill,.195,pitch,.07,.12,aluminum);
-   b.box(f,'metal',u,y+1.93,.173,pitch,.044,.06,aluminum);
-  }else{
-   b.box(f,'metal',u,y+1.856,.21,.096,2.37,.112,aluminum);
-   for(const sign of [-1,1]){
-    const x=u+sign*pitch*.25;
-    b.box(f,'metal',x,y+.79,.198,pitch*.5,.218,.092,aluminum);
-    b.box(f,'metal',x,y+1.45,.212,pitch*.5,.078,.095,aluminum);
-    b.box(f,'metal',u+sign*.147,y+1.50,.286,.034,.48,.044,aluminum);
-    for(const a of [-.205,.205])b.box(f,'metal',u+sign*.147,y+1.50+a,.238,.036,.036,.096,aluminum);
-   }
-   b.box(f,'stone',u,bottom-.045,.295,pitch+.14,.09,.64,'#939284');
-   // Door to the angled sidewalk across the grass strip. Sampled inner
-   // concrete elevations rise eastward from 38.46 to 38.50 metres.
-   const a=u-1.63,z=u+1.63;
-   b.groundPolygon(f,'paving',[[a,bottom-.012,.36],[a,y+.615,3.54],[z,y+.65,3.18],[z,bottom-.012,.36]]);
-  }
- }
- for(let i=0;i<=14;i++){
-  const major=i%3===1||i===0||i===14;
-  b.box(f,'metal',left+i*pitch,(top+bottom)/2,.19,major?.146:.071,top-bottom+.05,major?.205:.12,aluminum);
- }
- b.box(f,'metal',center,top+.068,.188,span+.22,.155,.36,aluminum);
- b.box(f,'metal',center,top+.174,.088,span+.18,.057,.205,SLATE);
- b.box(f,'metal',center,r.eave-.045,.113,w,.097,.26,SLATE);
-
- // Cast letters share a single material and mesh at every viewing distance.
- // Each stroke runs on a 4 by 6 grid, from the bottom left of its glyph.
- const paths:Record<string,string>={
-  U:'060110304146',N:'0600 0640 4046',I:'2620',T:'0646 2620',E:'46060040 0333',
-  D:'00063645413000',S:'46160504133342413000',A:'002640 1333',P:'00063645443303',
-  O:'103041453616050110',F:'000646 0333',C:'4536160501103041',
- };
- const phrase='UNITED STATES POST OFFICE', step=.512;
- let x=1.56;
- for(const c of phrase){
-  if(c===' '){x+=step*.6;continue;}
-  for(const path of paths[c].split(' '))for(let k=2;k<path.length;k+=2){
-   const a=x+Number(path[k-2])*.082, h=y+5.24+Number(path[k-1])*.092;
-   const dx=x+Number(path[k])*.082-a, dy=y+5.24+Number(path[k+1])*.092-h;
-   const scale=.031/Math.hypot(dx,dy), ex=dx*scale, ey=dy*scale;
-   const corners=[[a-ex+ey,h-ey-ex],[a+dx+ex+ey,h+dy+ey-ex],[a+dx+ex-ey,h+dy+ey+ex],[a-ex-ey,h-ey+ex]];
-   b.polygon(f,'trim',corners.map(([u,v])=>[u,v,.084]),letters);
-   if(b.level===0)for(let j=0;j<4;j++){
-    const p=corners[j],q=corners[(j+1)%4];
-    b.polygon(f,'trim',[[...p,0],[...q,0],[...q,.084],[...p,.084]],letters);
-   }
-  }
-  x+=step;
- }
-}
 function windows(b:Batch,r:Row):void{
  if(['holy','emanuel','lodge','siegel','zion'].includes(r.recipe))return;
  for(const part of r.parts)for(const s of part.frames){if(!s.exterior||s.width<3.0)continue;const f=frame(r,s),w=s.width,h=part.eave-r.floor,front=s.outward[0]*r.frame.outward[0]+s.outward[1]*r.frame.outward[1]>.92;
-  if(r.recipe==='post'&&front&&Math.abs(w-r.frame.width)<.01){postOfficeFront(b,r);continue;}
+  if(r.recipe==='post'&&front&&Math.abs(w-r.frame.width)<.01){postOfficeFront(b,frame(r,r.frame),w,r.floor,r.eave);continue;}
   let stories=r.recipe==='post'?1:r.recipe==='anne'?3:(r.recipe==='legion'||r.recipe==='parish')?2:r.recipe==='park'&&h>8.5?3:h>6.7?2:1;
   const height=r.recipe==='post'?Math.min(3.90,h-1.10):stories===1?Math.min(2.1,h-1.5):Math.min(2.35,h/stories-1.35),step=h/stories;
   let count=Math.max(1,Math.floor((w-.7)/(r.recipe==='rock'?3.2:r.recipe==='anne'?2.3:r.recipe==='bartlett'?5.5:r.recipe==='park'?4.8:r.recipe==='police'?4.5:4.2)));
@@ -282,6 +214,6 @@ export function applyInstitutionalCompletion(group:THREE.Group,tileId:string,ori
  const filtered=filterEvidenceSources(group,position,rows.map(r=>({id:r.id,tileId,outline:r.outline,base:r.base,peak:r.sourcePeak,replaceBody:true})));
  const selected=rows.filter(r=>filtered.matched.has(r.id)),batch=new Batch(position,level);for(const r of selected)detail(batch,r);
  registerHardscapeGrassExclusions(group,batch.groundExclusions);
- const built=batch.finish();built.group.name='Institutional completion';built.group.traverse(o=>{if(o instanceof THREE.Mesh){o.name=`Institutional completion | ${(o.material as THREE.Material).name}`;o.userData.category='institutional-completion';}});if(built.triangles)group.add(built.group);
+ const built=batch.finish();built.group.name='Institutional completion';built.group.traverse(o=>{if(o instanceof THREE.Mesh){o.name=`Institutional completion | ${(o.material as THREE.Material).name}`;o.userData.category='institutional-completion';finishPostalGlass(o.material as THREE.MeshStandardMaterial);}});if(built.triangles)group.add(built.group);
  const report:InstitutionalCompletionReport={status:'applied',ids:selected.map(r=>r.id),removedTriangles:filtered.removedTriangles,triangles:built.triangles,geometryBytes:built.bytes,meshes:built.group.children.length};group.userData.institutionalCompletion=report;return report;
 }

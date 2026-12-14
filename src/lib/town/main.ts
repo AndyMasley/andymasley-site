@@ -1,6 +1,7 @@
 import { chaseFraming } from './drive-framing';
 import { DriveLens } from './drive-lens';
-import { StreetLight, nextWeather, weatherFrom, wetness } from './weather';
+import { StreetRain } from './rain';
+import { StreetLight, nextWeather, weatherFrom, wetness, rainfall } from './weather';
 import { DriveOrbit } from './drive-orbit';
 import { DriveBudget, StreetShadowCache, staticSunPass } from './drive-budget';
 import { alignAerialRoadNetwork } from './aerial-road-alignment';
@@ -146,6 +147,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   let scene: THREE.Scene | undefined;
   let car: THREE.Group | undefined;
   let mirror: StreetMirror | undefined;
+  let rain: StreetRain | undefined;
   let vehicle: TouringCar | undefined;
   const audio = new RoadAudio();
   const cameraObstruction = new CameraObstruction();
@@ -252,6 +254,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       held.clear();
       footHeld.clear();
       audio.dispose();
+      rain?.dispose();
       mirror?.dispose();
       lighting?.dispose();
       viewButton.disabled = weatherButton.disabled = true;
@@ -441,6 +444,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     car.name = 'Your car';
     if (!mobile) mirror = new StreetMirror(car,renderer);
     scene.add(car);
+    rain = new StreetRain();
+    scene.add(rain.mesh);
     await commerceReady;
     const neighborhood = await world.prepareNeighborhood(toWorld(engine.pose()[0]), toWorld(engine.pose(100)[0]), {
       signal,
@@ -1164,7 +1169,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       if(preparing)mirror?.update(world!,car!.position,now,(car!.visible || wetness.value>0) && renderer!.shadowMap.enabled,quality==='auto');
       if (preparing) { world!.updatePresentation(presentationTime, renderedPosition); return; }
       const shore = Math.max(0, ...[LANDMARKS.LAKE, LANDMARKS.BEACH, LANDMARKS.RANCH].map(place => 1 - Math.hypot(position[0] - place.xy[0], position[1] - place.xy[1]) / 220));
-      audio.update(engine.speed, engine.paused || streamPaused || teleporting || onFoot!.active, engine.acceleration, Number(engine.edge.surface_type ?? 6), shore);
+      audio.update(engine.speed, engine.paused || streamPaused || teleporting || onFoot!.active, engine.acceleration, Number(engine.edge.surface_type ?? 6), shore, rainfall.value);
       if (drawCount >= 3 && now - streamingAt > (onFoot!.active ? 200 : 300) && !teleporting && !summoning) {
         const motion = onFoot!.velocity; motion.y = 0;
         const ahead = onFoot!.active
@@ -1201,6 +1206,9 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
       mirror?.update(world!, car!.position, now, (car!.visible || wetness.value>0) && renderer!.shadowMap.enabled, quality === 'auto');
+      sky!.material.uniforms.townWindTime.value = presentationTime;
+      rain!.update(car!,presentationTime,onFoot!.active ? 0 : engine.speed,canvas.height,
+        mobile || quality==='low' || pixelRatio<.84,steady(),onFoot!.active ? onFoot!.heightAboveGround : 0);
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {

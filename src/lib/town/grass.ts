@@ -141,7 +141,7 @@ export function tuftGeometry(): THREE.BufferGeometry {
   const positions: number[] = [], colors: number[] = [], roots: number[] = [], indices: number[] = [];
   // Dark overlapping bases and bright dry ends stay legible against the
   // shaded ground. Individual blades keep the same geometry at all speeds.
-  const root = new THREE.Color('#36452b'), middle = new THREE.Color('#50663b'), tip = new THREE.Color('#788947'), dryTip = new THREE.Color('#a49155');
+  const root = new THREE.Color('#293a24'), middle = new THREE.Color('#576e39'), tip = new THREE.Color('#889e4f'), dryTip = new THREE.Color('#b6a15d');
   for (let blade = 0; blade < TUFT_BLADES; blade++) {
     // Four sprays of three blades read as a small turf clump rather than
     // isolated needles; the whole footprint stays inside a 0.2 m root radius.
@@ -151,15 +151,22 @@ export function tuftGeometry(): THREE.BufferGeometry {
     const rootX = Math.cos(rootAngle) * rootRadius - Math.sin(rootAngle) * offset, rootZ = Math.sin(rootAngle) * rootRadius + Math.cos(rootAngle) * offset;
     const angle = rootAngle + fan * .75 + random(blade, 1) * .7;
     // Broad, 7-13 cm curved blades stay legible from the driving camera.
-    const height = .070 + random(blade, 3) * .062, width = .0040 + random(blade, 7) * .0026;
-    const lean = .012 + random(blade, 13) * .05, twist = (random(blade, 31) - .5) * .018;
-    const vertices = [[-width, -.003, 0], [width, -.003, 0], [-width * .61 + lean * .30, height * .60, twist - width * .32], [width * .61 + lean * .30, height * .60, twist + width * .32], [lean, height, twist * 1.6]];
+    const height = .070 + random(blade, 3) * .062, width = .0047 + random(blade, 7) * .0031;
+    // A folded ribbon bends outward from the spray, then curls sideways.
+    // Each blade has its own age and a brighter lip across its width.
+    const lean = .017 + random(blade, 13) * .048, curl = (random(blade,31)-.5)*.046;
+    const age = .83 + random(blade, 271)*.31;
+    const vertices = [[-width,-.004,0],[width,-.004,0],
+      [-width*.68+lean*.27,height*.60,curl*.34-width*.39],
+      [width*.68+lean*.27,height*.60,curl*.34+width*.39],
+      [lean,height,curl-.011]];
     const start = positions.length / 3;
     vertices.forEach(([x, y, z], i) => {
       positions.push(rootX + x * Math.cos(angle) - z * Math.sin(angle), y, rootZ + x * Math.sin(angle) + z * Math.cos(angle));
       roots.push(rootX, rootZ);
       const color = i < 2 ? root : i < 4 ? middle : random(blade, 47) > .74 ? dryTip : tip;
-      colors.push(color.r, color.g, color.b);
+      const light = age * (i === 2 ? .74 : i === 3 ? 1.17 : 1);
+      colors.push(color.r*light,color.g*light,color.b*light);
     });
     indices.push(start, start + 1, start + 3, start, start + 3, start + 2, start + 2, start + 3, start + 4);
   }
@@ -221,7 +228,7 @@ export class TownGrass {
     this.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.12 });
     this.material.name = 'Town | rooted summer turf blades';
     this.material.forceSinglePass = true;
-    this.material.customProgramCacheKey = () => 'town-grass-world-breeze-v7';
+    this.material.customProgramCacheKey = () => 'town-grass-world-breeze-v8';
     this.material.onBeforeCompile = shader => {
       Object.assign(shader.uniforms, this.uniforms);
       // Thin blades receive a similar soft canopy fill on either face. Undo
@@ -236,7 +243,8 @@ vec4 townTuftWorld = modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0);
 float townTuftDistance = length(townTuftWorld.xz - townGrassCamera.xz);
 float townTuftGrowth = 1.0 - smoothstep(${GRASS_LIMITS.fadeStart.toFixed(1)},${GRASS_LIMITS.radius.toFixed(1)},townTuftDistance);
 float townTuftWind = sin(townGrassTime*1.1 + dot(townTuftWorld.xz,vec2(.37,.23)));
-float townBladeBend = pow(clamp(position.y/.112,0.0,1.0),2.0);
+float townBladeBend = clamp(position.y/.112,0.0,1.0);
+townBladeBend *= townBladeBend;
 // A gentle coherent gust flexes the tips; every buried root stays anchored.
 // Project the shared breeze into the two randomly rotated local axes.
 // A single gust travels through neighboring plants in the same direction.
@@ -349,7 +357,8 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         // Small areas share a mowing-height tendency, with restrained variation
         // inside each patch; world seeds remain independent of tile/LOD order.
         const patch = lawnHeightPatch(row.x, row.z);
-        const height = .75 + patch * .23 + random(ix, iz, 397) * .22;
+        const cut = random(ix, iz, 397);
+        const height = woody ? .75 + patch*.23 + cut*.22 : .68 + patch*.34 + cut*.27;
         p.set(row.x, row.y + 0.002, row.z); scale.set(spread, height, spread);
         q.setFromUnitVectors(up, normal.fromArray(row.normal)); yaw.setFromAxisAngle(up, row.seed * Math.PI * 2); q.multiply(yaw);
         worldMatrix.compose(p, q, scale); matrix.multiplyMatrices(inverse, worldMatrix);

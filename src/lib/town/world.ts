@@ -94,6 +94,7 @@ export class TownWorld {
   /** Resident coarse terrain supports exploration while detailed tiles stream. */
   overview?: THREE.Group;
   private inflight = new Map<string, AbortController>();
+  private inflightLevel = new Map<string, number>();
   private wanted = new Map<string, number>();
   private materialPool = new Map<string, MaterialEntry>();
   private texturePool = new Map<string, { texture: THREE.Texture; refs: number }>();
@@ -516,24 +517,46 @@ export class TownWorld {
   }
 
   /** Street and house dressing, lane wear and curbside cars for one tile (each at most once). */
-  private dress(group: THREE.Group, id: string, origin: V3, level: number): void {
+  private dress(group: THREE.Group, id: string, origin: V3, level: number, signal?: AbortSignal): void | Promise<void> {
     const dressing = this.dressing;
     if (!dressing) return;
-    const started = performance.now();
-    const stage = (name: string, run: () => void) => {
-      const at = performance.now(); run();
-      this.stageTimings[`dress:${name}`] = Math.max(this.stageTimings[`dress:${name}`] ?? 0, performance.now() - at);
-    };
-    stage('street', () => dressing.apply(group, id, origin, level, group.userData.mappedPoles ?? []));
-    stage('houses', () => this.houses?.apply(group, origin, level));
+    const steps: [string, () => void][] = [
+      ['street', () => dressing.apply(group, id, origin, level, group.userData.mappedPoles ?? [])],
+      ['houses', () => this.houses?.apply(group, origin, level)],
+    ];
     // Lane distress has faded out before either secondary detail ring.
-    if (level===0) stage('wear', () => this.roadWear?.apply(group, origin));
-    stage('parking', () => this.curbParking?.apply(group, id, origin, level));
-    stage('commerce', () => this.commerce?.apply(group, id, origin, level));
-    this.surfaces?.refreshGrassExclusions(group);
+    if (level === 0) steps.push(['wear', () => this.roadWear?.apply(group, origin)]);
+    steps.push(
+      ['parking', () => this.curbParking?.apply(group, id, origin, level)],
+      ['commerce', () => this.commerce?.apply(group, id, origin, level)],
+      ['grass', () => this.surfaces?.refreshGrassExclusions(group)],
+    );
+    let step = 0, workMs = 0;
+    const run = (): void | Promise<void> => {
+      const sliceStart = performance.now();
+      while (step < steps.length) {
+        if (signal?.aborted) throw new DOMException('Loading cancelled', 'AbortError');
+        const [name, apply] = steps[step++];
+        const start = performance.now();
+        apply();
+        const elapsed = performance.now() - start;
+        workMs += elapsed;
+        this.stageTimings[`dress:${name}`] = Math.max(this.stageTimings[`dress:${name}`] ?? 0, elapsed);
+        // Only unpublished tiles may yield. Keep live updates and initial
+        // preparation synchronous. A task boundary lets the browser handle
+        // input or paint before the next expensive builder or final adoption.
+        if (signal && performance.now() - sliceStart >= 4) {
+          return new Promise<void>(resolve => setTimeout(resolve, 0)).then(run);
+        }
+      }
+      this.timings.dressingMs += workMs;
+      this.timings.maxDressingMs = Math.max(this.timings.maxDressingMs, workMs);
+    };
+    try {
+      const pending = run();
+      if (pending) return pending.finally(releaseTileTerrain);
+    } catch (error) { releaseTileTerrain(); throw error; }
     releaseTileTerrain();
-    const ms = performance.now() - started;
-    this.timings.dressingMs += ms; this.timings.maxDressingMs = Math.max(this.timings.maxDressingMs, ms);
   }
 
   private freezeTileTransforms(group: THREE.Group): void {
@@ -677,7 +700,13 @@ export class TownWorld {
       desired.set(tile.id, level);
     }
     this.wanted = desired;
-    for (const [id, controller] of this.inflight) if (!desired.has(id)) controller.abort();
+    for (const [id, controller] of this.inflight) {
+      const target = desired.get(id);
+      // A reversal can put the car back in the original display band while
+      // a replacement is still being built. Keep the resident tile in place.
+      // Do not cancel a first load or a same-level detail recovery.
+      if (target === undefined || (this.loaded.get(id)?.level === target && this.inflightLevel.get(id) !== target)) controller.abort();
+    }
     for (const [id, cached] of this.loaded) {
       if (!desired.has(id)) {
         cached.group.visible = false;
@@ -881,6 +910,7 @@ export class TownWorld {
   private async loadTile(tile: TownTile, level: number): Promise<void> {
     const abort = new AbortController();
     this.inflight.set(tile.id, abort);
+    this.inflightLevel.set(tile.id, level);
     const lod = tile.lods.find((item) => item.level === level)!;
     let group: THREE.Group | undefined;
     let treeRows: number[][] | undefined;
@@ -915,10 +945,13 @@ export class TownWorld {
           previous.detailRetryAt = performance.now() + Math.min(120000, 10000 * 2 ** Math.min(attempts, 4));
           this.releaseGroup(group); group = undefined; return;
         }
-        this.timings.detailRecovered++;
       }
-      this.evict(tile.id);
-      this.dress(group, tile.id, tile.origin, level);
+      const pending = this.dress(group, tile.id, tile.origin, level, this.preparingAt || this.preparingNeighborhood ? undefined : abort.signal);
+      if (pending) await pending;
+      if (this.disposed || abort.signal.aborted || !this.wanted.has(tile.id)) {
+        this.releaseGroup(group);
+        return;
+      }
       this.freezeTileTransforms(group);
       // Near streets and houses, the trees the survey found replace the scenery's block trees.
       const survey = group.userData.surveyTrees as SurveyTrees | undefined;
@@ -929,7 +962,6 @@ export class TownWorld {
         if (survey) treeRows = surveyTreeRows(survey, treeRows, tile.origin, ground, index => unsupportedSurveyTrees.add(index)) ?? treeRows;
         treeRows = groundTreeRows(treeRows, tile.origin, ground, index => treeGroundGaps.push(index));
       }
-      this.root.add(group);
       // The final update allocates tree instances once, after global shadow selection.
       const treeExcluded = treeRows ? excludedTreeAnchors(treeRows, tile.origin, group.userData.environmentTreeExclusions ?? []) : new Set<number>();
       const treeSourceExcluded = new Set(treeExcluded);
@@ -938,10 +970,16 @@ export class TownWorld {
       group.userData.unsupportedSurveyTrees = [...unsupportedSurveyTrees];
       group.userData.unsupportedTrees = [...treeGroundGaps];
       group.userData.environmentTreeExclusionsReport = { sourceAnchors: treeRows?.length ?? 0, excluded: treeExcluded.size };
+      const occluders = this.collectOccluders(group), geometryBytes = this.geometryBytes(group);
+      // No await past this point. Keep the previous section on screen until
+      // the complete replacement, including grounding and occlusion, is ready.
+      if (previous?.level === level && previousMissing.length) this.timings.detailRecovered++;
+      this.evict(tile.id);
+      this.root.add(group);
       this.loaded.set(tile.id, { group, treeRows, treeExcluded, treeSourceExcluded, treeGroundGaps, treeGround, level, lastUsed: performance.now(),
         detailAttempts: missing.length ? attempts + 1 : 0,
         detailRetryAt: missing.length ? performance.now() + Math.min(120000, 10000 * 2 ** Math.min(attempts, 4)) : undefined,
-        occluders: this.collectOccluders(group), geometryBytes: this.geometryBytes(group),
+        occluders, geometryBytes,
       });
       this.trimHiddenGeometry();
       this.failures.delete(tile.id);
@@ -954,6 +992,7 @@ export class TownWorld {
       }
     } finally {
       this.inflight.delete(tile.id);
+      this.inflightLevel.delete(tile.id);
       this.metrics.pending = this.inflight.size;
       this.metrics.loaded = this.loaded.size;
       this.onChange();

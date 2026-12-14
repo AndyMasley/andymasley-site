@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { twilight, wetness } from './weather';
+import { twilight, wetness, rainfall } from './weather';
 
 /**
  * Desktop Automatic draws the street exactly once. One fullscreen triangle
@@ -17,6 +17,7 @@ uniform float sunWeight;
 uniform float focalPixels;
 uniform float detail;
 uniform float evening;
+uniform float shower;
 uniform float damp;
 varying vec2 imagePoint;
 
@@ -26,6 +27,14 @@ vec3 source(vec2 uv) {
   return all(greaterThanEqual(v,vec3(0.0))) ? min(v,vec3(24.0)) : vec3(0.0);
 }
 float value(vec3 c) { return dot(c,vec3(.2126,.7152,.0722)); }
+// Estimate contrast under a soft shoulder. A single reflected sun pixel
+// must not choose the entire edge direction or bleach a darker neighbour.
+float printValue(vec3 c) {
+  float y=value(c);
+  return y/(.225+y);
+}
+vec3 compressed(vec3 c) { return c/(1.+value(c)); }
+vec3 expandPrint(vec3 c) { return c/max(.04,1.-value(c)); }
 float distanceAt(vec2 uv) {
   float d = texture2D(sceneDepth,uv).r;
   return clip.x / max(1.e-7,(1.0-d)+d*clip.y);
@@ -98,18 +107,33 @@ void main() {
   // Clamping to this pixel's neighbourhood prevents a bright sky fringe.
   vec3 clean = clamp(c+(c-mean)*(.44*(1.-smoothstep(.20,.68,contrast))),lo,hi);
   if(contrast>.32) {
-    vec2 gradient=vec2(value(e-w),value(n-s));
-    vec2 tangent=vec2(-gradient.y,gradient.x)/max(.0001,max(abs(gradient.x),abs(gradient.y)));
-    vec2 offset=tangent*pixel*.76;
-    vec3 along=.5*(source(uv+offset)+source(uv-offset));
-    float edge=smoothstep(.32,.78,contrast);
-    vec3 limit=max(c*.48,vec3(.022));
-    clean+=clamp(mix(along,mean,.145)-c,-limit,limit)*edge*.64;
+    // Distinguish a jagged diagonal from a thin wire or a one pixel
+    // window bar. Sample across the ledge only on a true staircase.
+    float yc=printValue(c);
+    vec4 y=vec4(printValue(e),printValue(w),printValue(n),printValue(s));
+    float range=max(max(y.x,y.y),max(y.z,y.w))-min(min(y.x,y.y),min(y.z,y.w));
+    vec2 grad=y.xz-y.yw;
+    float axis=max(abs(grad.x),abs(grad.y));
+    float ledge=smoothstep(.036,.26,axis);
+    float diag=min(abs(grad.x),abs(grad.y))/max(.001,axis);
+    vec2 tangent=vec2(-grad.y,grad.x)/max(.001,axis);
+    vec2 offset=tangent*pixel*(.81-.26*diag);
+    vec3 along=.5*(compressed(source(uv+offset))+compressed(source(uv-offset)));
+    vec3 core=compressed(c);
+    vec3 across=.25*(compressed(e)+compressed(w)+compressed(n)+compressed(s));
+    float isolated=abs(yc-dot(y,vec4(.25)));
+    float fine=smoothstep(.08,.41,isolated);
+    float edge=smoothstep(.05,.36,max(range,isolated));
+    // Narrow near the horizon, more generous along sloping rooflines.
+    vec3 guided=mix(core,along,(.60+.20*diag)*ledge);
+    guided=mix(guided,across,.095+.23*fine);
+    clean=clamp(expandPrint(mix(compressed(clean),guided,edge)),lo,hi);
   }
   float z=distanceAt(uv);
   float shade=contact(z);
   clean *= mix(vec3(shade),vec3(1.),smoothstep(.36,2.0,value(clean))*.55);
-  clean += sunlight(uv)*(1.-evening);
+  // A broad overcast keeps the low sun behind the storm cloud.
+  if (shower < .999) clean += sunlight(uv)*(1.-evening)*(1.-shower);
   // Small bright emitters scatter into their immediate surroundings. This
   // samples existing scene radiance only, never another render of the town.
   if(evening>.01 && detail>.5) {
@@ -123,6 +147,12 @@ void main() {
     clean += flare*evening;
   }
   if(detail>.5 && value(hi)>.75) clean += max(mean-vec3(.84),vec3(0.))*.025;
+  // Keep highlights coloured even under the low sun, while opening up
+  // brick and vegetation in the deepest shade. No exposure pumping on turns.
+  float power=value(clean);
+  float glint=max(0.,power-1.05);
+  clean *= (1.+.117*(1.-smoothstep(.013,.18,power)))*(1.+.13*shower);
+  clean *= (1.+glint*.038)/(1.+glint*.169);
   gl_FragColor=vec4(clean,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -130,8 +160,9 @@ void main() {
   vec3 printColor = clamp(gl_FragColor.rgb,0.,1.);
   float lum = value(printColor);
   vec3 split = mix(vec3(.968,1.,1.049),vec3(1.044,1.009,.963),smoothstep(.23,.83,lum));
-  printColor = mix(vec3(lum),printColor,1.095+.055*damp);
+  printColor = mix(vec3(lum),printColor,1.068+.048*damp-.112*shower);
   split = mix(split,vec3(.98,.992,1.032),evening*.66);
+  split = mix(split,vec3(.985,1.015,1.02),shower*.75);
   printColor = mix(printColor,smoothstep(vec3(0.),vec3(1.),printColor),.205);
   printColor = printColor*split+vec3(.009,.013,.018)*(1.-lum);
   vec2 lens=(uv-.5)*vec2(1.,.83);
@@ -169,7 +200,7 @@ export class DriveLens {
   private readonly uniforms = {
     radiance: {value:this.target.texture}, sceneDepth: {value:this.target.depthTexture},
     clip:{value:new THREE.Vector2()}, pixel:{value:new THREE.Vector2()}, sunUV:{value:new THREE.Vector2()},
-    sunWeight:{value:0}, evening:twilight, damp:wetness, focalPixels:{value:1}, detail:{value:1},
+    sunWeight:{value:0}, evening:twilight, shower:rainfall, damp:wetness, focalPixels:{value:1}, detail:{value:1},
   };
   private readonly screenCamera = new THREE.Camera();
   private readonly triangle = new THREE.Mesh(
