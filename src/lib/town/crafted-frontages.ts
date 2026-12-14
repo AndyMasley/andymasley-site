@@ -54,18 +54,21 @@ function decode(value: string): Float32Array {
 
 // A ground role may be a walk, mineral hardstanding or an earth planting bed.
 // Only fine construction texture is authored here; its source hue stays intact.
-const pavingNoise = `
-float craftedGroundHash(vec2 p) {
+const surfaceNoise = (prefix: string) => `
+float ${prefix}Hash(vec2 p) {
   vec3 q=fract(vec3(p.xyx)*.1031);
   q+=dot(q,q.yzx+33.33);
   return fract((q.x+q.y)*q.z);
 }
-float craftedGroundNoise(vec2 p) {
+float ${prefix}Noise(vec2 p) {
   vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
-  return mix(mix(craftedGroundHash(i),craftedGroundHash(i+vec2(1.,0.)),f.x),
-    mix(craftedGroundHash(i+vec2(0.,1.)),craftedGroundHash(i+vec2(1.)),f.x),f.y);
+  return mix(mix(${prefix}Hash(i),${prefix}Hash(i+vec2(1.,0.)),f.x),
+    mix(${prefix}Hash(i+vec2(0.,1.)),${prefix}Hash(i+vec2(1.)),f.x),f.y);
 }
 `;
+
+const pavingNoise = surfaceNoise('craftedGround');
+const shrubNoise = surfaceNoise('townShrub');
 
 /** Shutters without an observed colour: black, Webster's most common. */
 const SHUTTER = '#1f2123';
@@ -85,7 +88,7 @@ export function frontageMaterial(role: Role, color: string, kept = false, glazin
       const library = !!librarySpec && surfaceLibraryState(librarySpec.use.set) !== 'off';
       shader.vertexShader = `varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.vertexShader}`.replace('#include <project_vertex>', '#include <project_vertex>\nvCraftedWorld = (modelMatrix * vec4(transformed,1.0)).xyz;\nvCraftedWorldNormal = inverseTransformDirection(transformedNormal,viewMatrix);');
       const plantedShrub = role === 'leaf' && !result.userData.mainStreetFurniture;
-      shader.fragmentShader = `${role==='paving'||plantedShrub?pavingNoise:''}varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.fragmentShader}`.replace('#include <map_fragment>', `
+      shader.fragmentShader = `${role==='paving'?pavingNoise:plantedShrub?shrubNoise:''}varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.fragmentShader}`.replace('#include <map_fragment>', `
 #include <map_fragment>
 float craftedNear = 1.0-smoothstep(25.0,110.0,length(cameraPosition-vCraftedWorld));
 float craftedRow = fract(vCraftedWorld.y/${role === 'brick' ? '0.085' : '0.145'});
