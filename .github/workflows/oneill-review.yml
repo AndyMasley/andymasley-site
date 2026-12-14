@@ -6,12 +6,6 @@ permissions:
   contents: read
 jobs:
   render:
-    strategy:
-      fail-fast: false
-      matrix:
-        scene: [beacon, homes, express]
-    env:
-      SCENE: ${{ matrix.scene }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -28,9 +22,6 @@ jobs:
           node-version: 22
       - name: Prepare the published game data
         run: |
-          npm install --prefix .github --no-audit --no-fund --ignore-scripts puppeteer-core@24.43.1
           node scripts/prepare-oneill-assets.mjs
-      - name: Exercise the public bundles
-        run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 --directory public/games/oneill-massachusetts >/tmp/server.log 2>&1 &
-          node .github/streets.mjs
+      - name: Inspect geometry across the public data packs
+        run: node --max-old-space-size=8192 .github/sample.mjs
