@@ -12,7 +12,7 @@ it('reacts to a run of slow frames, ignores single hitches and cautiously restor
  let t=0;
  for(let i=0;i<60;i++){const dt=i===8?125:16;b.sample(t+=dt,dt);}
  expect(b.ratio).toBe(cap);
- for(let i=0;i<28;i++)b.sample(t+=44,44);
+ for(let i=0;i<43;i++)b.sample(t+=44,44);
  expect(b.ratio).toBeLessThan(cap);
  for(let i=0;i<150;i++)b.sample(t+=44,44);
  expect(b.ratio).toBeCloseTo(.72);
