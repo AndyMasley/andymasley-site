@@ -62,6 +62,19 @@ describe('a passing shower',()=>{
       expect(shader.uniforms.townRainTime.value).toBe(2);
     } finally {rain.dispose();wetness.value=rainfall.value=0;}
   });
+  it('presents a front face to the camera for upright and slanting drops',()=>{
+    const rain=new StreetRain();
+    try {
+      const src=rain.mesh.material.vertexShader;
+      const expr=src.match(/vec2 across = vec2\(([^,]+),([^)]+)\)/)!;
+      const across = new Function('axis','return ['+expr[1]+','+expr[2]+']');
+      for (const [x,y] of [[0,-1],[.3,-.7],[-5,2],[3,0]]) {
+        const [a,b]=across({x,y});
+        expect(a*y-b*x).toBeGreaterThan(0);
+      }
+      expect(rain.mesh.material.side).toBe(THREE.FrontSide);
+    } finally { rain.dispose(); }
+  });
   it('keeps fine edges bounded, separate from the exposure of the sun',()=>{
     expect(DRIVE_LENS_FRAGMENT).toContain('clamp(expandPrint(mix(compressed(clean),guided,edge)),lo,hi)');
     expect(WINDOW_INTERIOR_GLSL.indexOf('vec2 atLamp')).toBeGreaterThan(WINDOW_INTERIOR_GLSL.indexOf('townHit ='));

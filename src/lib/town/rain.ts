@@ -78,7 +78,9 @@ void main() {
     vec3 streak = velocity + vehicleBasis[2]*speed;
     vec3 onFilm = mat3(viewMatrix)*streak;
     vec2 axis = onFilm.xy+center.xy*(onFilm.z/max(.3,-center.z));
-    vec2 across = vec2(-axis.y,axis.x)*inversesqrt(.0001+dot(axis,axis));
+    // Columns (across,axis) must have positive determinant. Otherwise
+    // WebGL culls the whole ribbon when back face culling is on.
+    vec2 across = vec2(axis.y,-axis.x)*inversesqrt(.0001+dot(axis,axis));
     float width = max(.0022,-center.z*1.42/(screenHeight*projectionMatrix[1][1]));
     offset = corner.y*axis*(.005+.005*seed.w) + corner.x*across*width;
     vec3 local = (relative+(cameraPosition-axleOrigin))*vehicleBasis;
