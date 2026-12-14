@@ -50,8 +50,12 @@ const rows = [...initialAssets.entries()].sort(([a], [b]) => a.localeCompare(b))
   return { url: '/' + sourcePath, originalUrl: '/' + path.relative(root, original), rawBytes, losslessTransferBytes: fs.statSync(alternate).size, deferredFullMap: original !== file && file.includes('/ground-preview/') };
 });
 const astro = path.join(site, 'dist/_astro');
-const bundles = fs.readdirSync(astro).filter(name => /^main\..+\.js$/.test(name)).map(name => {
-  const raw = fs.readFileSync(path.join(astro, name)); return { name, rawBytes: raw.length, gzipBytes: gzipSync(raw, { level: 9 }).length };
+// Multiple games build from main.ts. Identify Webster by its public driving
+// controls and require exactly one match even when Vite changes the hash.
+const bundles = fs.readdirSync(astro).filter(name => /^main\..+\.js$/.test(name)).flatMap(name => {
+  const raw = fs.readFileSync(path.join(astro, name));
+  if (!raw.includes('__webster') || !raw.includes('town:pause')) return [];
+  return [{ name, rawBytes: raw.length, gzipBytes: gzipSync(raw, { level: 9 }).length }];
 });
 if (bundles.length !== 1) throw new Error('Expected exactly one built town main bundle');
 const main = bundles[0], criticalAssetsBytes = rows.reduce((sum, row) => sum + row.losslessTransferBytes, 0);
