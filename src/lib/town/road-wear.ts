@@ -39,6 +39,9 @@ diffuseColor.rgb=mix(diffuseColor.rgb, vec3(.090,.094,.098), townStripeChips);
 
 type Segment = { ax: number; an: number; tx: number; tn: number; length: number; s0: number; half: number; paired: boolean; express: boolean; road: number };
 const CELL = 25;
+// Local metre coordinates span a few hundred cells. Avoid building strings
+// on each triangle and corner lookup. The stride spans 1,638 km north/south.
+const cellId = (x: number, n: number) => x * 65536 + n;
 
 /** Keep a single coordinate frame through every unambiguous continuation,
  * including where digitization switches direction. Branches start a fresh
@@ -94,7 +97,7 @@ function* runs(network: NetworkData) {
 
 export class RoadWear {
   private readonly segments: Segment[] = [];
-  private readonly grid = new Map<string, number[]>();
+  private readonly grid = new Map<number, number[]>();
 
   constructor(network: NetworkData) {
     for (const { a, b, length, station, road, path } of runs(network)) {
@@ -106,7 +109,7 @@ export class RoadWear {
       const minX = Math.floor((Math.min(a[0], b[0]) - width) / CELL), maxX = Math.floor((Math.max(a[0], b[0]) + width) / CELL);
       const minN = Math.floor((Math.min(a[1], b[1]) - width) / CELL), maxN = Math.floor((Math.max(a[1], b[1]) + width) / CELL);
       for (let x = minX; x <= maxX; x++) for (let n = minN; n <= maxN; n++) {
-        const key = `${x}_${n}`, cell = this.grid.get(key);
+        const key = cellId(x, n), cell = this.grid.get(key);
         if (cell) cell.push(index); else this.grid.set(key, [index]);
       }
     }
@@ -114,21 +117,28 @@ export class RoadWear {
 
   /** Nearest segment to an east/north point, and the gap to the nearest other road's edge. */
   private nearest(x: number, n: number): { segment: Segment; distance: number; otherGap: number } | null {
-    let best: Segment | null = null, bestD = Infinity, otherGap = Infinity;
-    const candidates = this.grid.get(`${Math.floor(x / CELL)}_${Math.floor(n / CELL)}`);
+    let best: Segment | null = null, bestD = Infinity;
+    const candidates = this.grid.get(cellId(Math.floor(x / CELL), Math.floor(n / CELL)));
     if (!candidates) return null;
-    const perRoad = new Map<number, number>();
-    for (const i of candidates) {
-      const s = this.segments[i];
+    // The closest centreline and closest asphalt edge need not belong to
+    // the same road. Keep the two best gaps from distinct roads without
+    // constructing a Map for each sample, even as the winning road changes.
+    let edgeRoad = -1, firstGap = Infinity, secondGap = Infinity;
+    for (let i = 0; i < candidates.length; i++) {
+      const s = this.segments[candidates[i]];
       const dx = x - s.ax, dn = n - s.an, t = Math.min(s.length, Math.max(0, dx * s.tx + dn * s.tn));
-      const d = Math.hypot(dx - s.tx * t, dn - s.tn * t);
-      const edgeGap = d - s.half;
-      if (edgeGap < (perRoad.get(s.road) ?? Infinity)) perRoad.set(s.road, edgeGap);
+      const ex = dx - s.tx * t, en = dn - s.tn * t;
+      const d = Math.sqrt(ex * ex + en * en);
       if (d < bestD) { bestD = d; best = s; }
+      const gap = d - s.half;
+      if (gap < firstGap) {
+        if (edgeRoad !== s.road) secondGap = firstGap;
+        edgeRoad = s.road;
+        firstGap = gap;
+      } else if (edgeRoad !== s.road && gap < secondGap) secondGap = gap;
     }
     if (!best) return null;
-    for (const [road, gap] of perRoad) if (road !== best.road) otherGap = Math.min(otherGap, gap);
-    return { segment: best, distance: bestD, otherGap };
+    return { segment: best, distance: bestD, otherGap: edgeRoad === best.road ? secondGap : firstGap };
   }
 
   /** Adds lane coordinates to the tile's drive-road meshes (once). */
@@ -163,10 +173,13 @@ export class RoadWear {
       const values = new Float32Array(position.count * 4);
       const index = geometry.index, count = index ? index.count : position.count;
       const east = (v: THREE.Vector3) => v.x + origin[0], north = (v: THREE.Vector3) => -(v.z + origin[2]);
-      const nearCache = new Map<number, ReturnType<RoadWear['nearest']>>();
+      const nearCache = index ? new Array<ReturnType<RoadWear['nearest']> | undefined>(position.count) : undefined;
+      const vertices = [a, b, c], ids = [0, 0, 0];
       for (let t = 0; t + 2 < count; t += 3) {
         if (!eligible(t)) continue;
-        const ids = [index ? index.getX(t) : t, index ? index.getX(t + 1) : t + 1, index ? index.getX(t + 2) : t + 2];
+        ids[0] = index ? index.getX(t) : t;
+        ids[1] = index ? index.getX(t + 1) : t + 1;
+        ids[2] = index ? index.getX(t + 2) : t + 2;
         a.fromBufferAttribute(position, ids[0]).applyMatrix4(relative);
         b.fromBufferAttribute(position, ids[1]).applyMatrix4(relative);
         c.fromBufferAttribute(position, ids[2]).applyMatrix4(relative);
@@ -174,10 +187,10 @@ export class RoadWear {
         const found = this.nearest(cx, cn);
         if (!found || found.distance > found.segment.half + (road ? 1.5 : 7.0)) continue;
         const s = found.segment;
-        for (const [k, v] of [a, b, c].entries()) {
-          const x = east(v), n = north(v);
-          let near = nearCache.get(ids[k]);
-          if (near === undefined) { near = this.nearest(x, n); nearCache.set(ids[k], near); }
+        for (let k = 0; k < 3; k++) {
+          const v = vertices[k], x = east(v), n = north(v);
+          let near = nearCache?.[ids[k]];
+          if (near === undefined) { near = this.nearest(x, n); if (nearCache) nearCache[ids[k]] = near; }
           // The same corner on adjacent triangles must have the same station.
           // A centroid-only tangent cuts manholes in half on bends. At a hairpin
           // or loop closure keep the local frame rather than interpolating an

@@ -322,6 +322,13 @@ export function applyCommercialCompletion(group:THREE.Group,tileId:string,origin
  let extraTriangles=0,extraBytes=0;for(const r of selected)if(r.frames.some(f=>f.recipe==='lake-plaza')){const letters=lakeNameLetters(r,origin);result.group.add(letters);extraTriangles+=2;for(const a of Object.values(letters.geometry.attributes)as THREE.BufferAttribute[])extraBytes+=a.array.byteLength;}
  result.group.traverse(o=>{if(!(o instanceof THREE.Mesh))return;o.name=o.name.replace('Crafted building frontage','Commercial research');o.userData.category='commercial-completion';o.userData.townCrafted=true;});
  group.add(result.group);
- const report:CommercialReport={status:'applied',ids:selected.flatMap(r=>r.frames.map(f=>f.id)).filter((id,i,all)=>all.indexOf(id)===i),buildingIds:selected.map(r=>r.id),facades:selected.reduce((n,r)=>n+r.frames.length,0),triangles:result.triangles+extraTriangles,meshes:result.group.children.length,geometryBytes:result.bytes+extraBytes,removedTriangles:filtered.removedTriangles+retiredGeneric+retiredShops};
+ const report:CommercialReport={status:'applied',ids:selected.flatMap(r=>r.frames.map(f=>f.id)).filter((id,i,all)=>all.indexOf(id)===i),buildingIds:selected.map(r=>r.id),facades:selected.reduce((n,r)=>n+r.frames.length,0),triangles:result.triangles+extraTriangles,meshes:result.group.children.length,geometryBytes:result.bytes+extraBytes,removedTriangles:filtered.removedTriangles+retiredGeneric};
  group.userData.commercialCompletion=report;return report;
+}
+
+/** Final assembly pass. Run once the commissioned facades have been accepted.
+ * This is independent of the Eastern Pearl replacement and its ownership test. */
+export function finishMainStreet(group:THREE.Group,tileId:string,origin:readonly number[],report:CommercialReport|undefined):number{
+ if(tileId!=='-12_-4'||!report||report.status!=='applied'||group.userData.commercialCompletion!==report)return 0;
+ const selected=data.rows.filter(r=>r.tileId===tileId&&report.buildingIds.includes(r.id));
 }

@@ -182,18 +182,32 @@ export class TownGrass {
   private dirty = true;
   private disposed = false;
   private rebuilds = 0;
+  private lastBuildTime = -Infinity;
+  private lastWallTime = -Infinity;
+  private cruising = false;
+
+  /** last is the center of the buffered planting disc, which already extends
+   * one full rebuild distance past the fade. Far scenery streaming cannot
+   * affect this disc until the next normal movement-triggered rebuild. */
+  private invalidate(mask: GrassMask): void {
+    if (this.dirty || this.lastLow) return;
+    const [x0, z0, x1, z1] = mask.core;
+    const dx = Math.max(x0 - this.last.x, 0, this.last.x - x1);
+    const dz = Math.max(z0 - this.last.z, 0, this.last.z - z1);
+    if (dx * dx + dz * dz <= GRASS_LIMITS.selectionRadius ** 2) this.dirty = true;
+  }
 
   register(group: THREE.Object3D, id: string, mask: GrassMask, terrain: THREE.Mesh[]): void {
     this.release(group);
     this.tiles.set(group, { group, id, mask, terrain });
-    this.dirty = true;
+    this.invalidate(mask);
   }
 
   exclude(group: THREE.Object3D, polygons: readonly (readonly (readonly number[])[])[]): boolean {
     const tile = this.tiles.get(group);
     if (!tile) return false;
     tile.mask = excludeGrassPolygons(tile.mask, polygons);
-    this.dirty = true;
+    this.invalidate(tile.mask);
     return true;
   }
 
@@ -238,7 +252,18 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
     this.uniforms.townGrassCamera.value.fromArray(position);
     this.uniforms.townGrassTime.value = Number.isFinite(time) ? time : 0;
     const moved = Math.hypot(position[0] - this.last.x, position[2] - this.last.z);
-    if (!this.dirty && low === this.lastLow && moved < GRASS_LIMITS.rebuildDistance) return;
+    // Steady camera freezes decorative animation while the car keeps moving.
+    const now = performance.now() * .001;
+    const elapsed = time === this.lastBuildTime ? now - this.lastWallTime : time - this.lastBuildTime;
+    // Reduce the fine blade layer only while covering ground at driving
+    // speed. Retain the same rooted subset, full woodland fronds and the
+    // textured ground. Restore on stopping even without another 6 m move.
+    const stopped = this.cruising && elapsed > 1.25;
+    if (!this.dirty && low === this.lastLow && moved < GRASS_LIMITS.rebuildDistance && !stopped) return;
+    if (low || this.lastLow || stopped || moved > GRASS_LIMITS.selectionRadius || elapsed < 0) this.cruising = false;
+    else if (moved >= GRASS_LIMITS.rebuildDistance && elapsed > 0) this.cruising = moved / elapsed > (this.cruising ? 5 : 8);
+    this.lastBuildTime = time;
+    this.lastWallTime = now;
     this.dirty = false; this.lastLow = low; this.last.fromArray(position); this.rebuilds++;
     if (low) {
       for (const tile of this.tiles.values()) { this.removeMesh(tile); tile.index = undefined; }
@@ -254,6 +279,7 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
       .filter(tile => { if (seen.has(tile.id)) return false; seen.add(tile.id); return true; }).slice(0, GRASS_LIMITS.tiles);
     for (const tile of this.tiles.values()) if (!active.includes(tile)) { this.removeMesh(tile); tile.index = undefined; }
     const candidates: Candidate[] = [];
+    let requested = 0;
     const radius = GRASS_LIMITS.selectionRadius, spacing = GRASS_LIMITS.spacing;
     for (const tile of active) {
       tile.index ??= new GrassTerrain(tile.terrain);
@@ -261,10 +287,12 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
       const x0 = Math.floor(Math.max(b[0], position[0] - radius) / spacing), x1 = Math.ceil(Math.min(b[2], position[0] + radius) / spacing);
       const z0 = Math.floor(Math.max(b[1], position[2] - radius) / spacing), z1 = Math.ceil(Math.min(b[3], position[2] + radius) / spacing);
       for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
-        const site = grassSite(x, z), d = Math.hypot(site.x - position[0], site.z - position[2]);
-        if (d > radius || site.x < b[0] || site.x >= b[2] || site.z < b[1] || site.z >= b[3]) continue;
+        const sparseLawn = this.cruising && ((x & 1) || (z & 1));
+        if (sparseLawn && (x % 3 || z % 3)) continue;
+        const site = grassSite(x, z), d = (site.x - position[0]) ** 2 + (site.z - position[2]) ** 2;
+        if (d > radius * radius || site.x < b[0] || site.x >= b[2] || site.z < b[1] || site.z >= b[3]) continue;
         let cover: Cover = 'lawn';
-        if (!grassAllowed(tile.mask, site.x, site.z)) {
+        if (sparseLawn || !grassAllowed(tile.mask, site.x, site.z)) {
           // Intermittent clumps within mapped woods. Keep a sparse subset of
           // the same deterministic grid and retain every hardscape exclusion.
           if (x % 3 || z % 3 || !woodlandFloor(tile.mask, site.x, site.z)) continue;
@@ -274,14 +302,17 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
         }
         const ground = tile.index.sample(site.x, site.z);
         if (!ground) continue;
+        requested += cover === 'woodland' ? 4 : 1;
         candidates.push({ tile, cover, x: site.x, z: site.z, y: ground.y, normal: ground.normal, seed: site.seed, distance: d });
       }
     }
-    candidates.sort((a, b) => a.distance - b.distance || a.x - b.x || a.z - b.z);
+    // Most discs fit in full. Only sort by squared distance when the cap
+    // would actually drop a plant. Grid iteration already gives stable order.
+    if (requested > GRASS_LIMITS.tufts) candidates.sort((a, b) => a.distance - b.distance || a.x - b.x || a.z - b.z);
     // The 132-triangle woodland spray replaces four grass slots. Neither
     // mixed cover nor a tile boundary can increase the global triangle cap.
     let slots = GRASS_LIMITS.tufts as number;
-    const selected = candidates.filter(row => {
+    const selected = requested <= slots ? candidates : candidates.filter(row => {
       const cost = row.cover === 'woodland' ? 4 : 1;
       if (slots < cost) return false;
       slots -= cost;
@@ -350,7 +381,7 @@ transformed = townBladeRoot + (transformed-townBladeRoot) * townTuftGrowth;
     if (!tile) return;
     this.removeMesh(tile);
     this.tiles.delete(group);
-    this.dirty = true;
+    this.invalidate(tile.mask);
   }
 
   resources(): { tufts: number; triangles: number; bytes: number; indexedTiles: number; bins: number; rebuilds: number; materials: number } {

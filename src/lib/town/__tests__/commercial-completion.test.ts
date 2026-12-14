@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { applyCommercialCompletion, COMMERCIAL_COMPLETION as data, storefrontDisplaySpans } from '../commercial-completion';
+import { finishMainStreet, applyCommercialCompletion, COMMERCIAL_COMPLETION as data, storefrontDisplaySpans } from '../commercial-completion';
 import { applyCraftedFrontages } from '../crafted-frontages';
 import { applyEvidenceBuildings } from '../evidence-buildings';
 import { landmarkRows } from '../evidence-landmarks';
@@ -27,6 +27,8 @@ describe('commercial research completion',()=>{
   expect(old.children.length).toBeGreaterThan(0);
   const result=applyCommercialCompletion(group,row.tileId,origin,level,row.lods[level].sha256)!;
   expect(result.buildingIds).toContain(row.id);
+  expect(finishMainStreet(group,row.tileId,origin,result)).toBeGreaterThan(0);
+  expect(finishMainStreet(group,row.tileId,origin,result)).toBe(0);
   // This tile has only the four superseded commercial rows after the civic exclusion.
   const oldIds=old.children.flatMap(c=>c.userData.sourceIds??[]);
   expect(oldIds.filter(id=>prior.commercialIds.includes(id))).toEqual([]);

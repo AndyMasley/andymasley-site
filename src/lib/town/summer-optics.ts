@@ -36,7 +36,23 @@ export function softenSunShadows(original: string): string {
   const a = original.indexOf(start, original.indexOf('float getShadow('));
   const b = original.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', a);
   if (a < 0 || b < 0) return original;
-  return original.slice(0, a) + start + `
+  // Automatic uses a small interpolated depth comparison. High alone needs
+  // the blocker search and the additional sunlight integration below.
+  const fast=original.indexOf('#if defined( SHADOWMAP_TYPE_PCF )',original.indexOf('float getShadow('));
+  const prefix=fast<0||fast>a?original.slice(0,a):original.slice(0,fast)+`
+  #if defined( SHADOWMAP_TYPE_PCF )
+    vec2 townSubpixel = shadowCoord.xy * shadowMapSize - 0.5;
+    vec2 townBase = (floor(townSubpixel)+0.5) / shadowMapSize;
+    vec2 townPart = fract(townSubpixel);
+    vec2 townTex = 1.0 / shadowMapSize;
+    float aa=texture2DCompare(shadowMap,townBase,shadowCoord.z);
+    float ab=texture2DCompare(shadowMap,townBase+vec2(townTex.x,0.),shadowCoord.z);
+    float ba=texture2DCompare(shadowMap,townBase+vec2(0.,townTex.y),shadowCoord.z);
+    float bb=texture2DCompare(shadowMap,townBase+townTex,shadowCoord.z);
+    vec2 townEdge=min(shadowCoord.xy,1.-shadowCoord.xy);
+    shadow=mix(1.0,mix(mix(aa,ab,townPart.x),mix(ba,bb,townPart.x),townPart.y),smoothstep(0.,.08,min(townEdge.x,townEdge.y)));
+  `;
+  return prefix + start + `
     vec2 townShadowStep = 1.0 / ${extent};
     vec2 townProbe = townShadowStep * 0.075;
     vec4 townDepths = vec4(
@@ -65,7 +81,7 @@ export function softenSunShadows(original: string): string {
 export function streetScattering(sun: Vector3): string {
   const [x, y, z] = shadowBasis(sun);
   return `
-#if defined(STANDARD) && defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+#if defined(STANDARD) && defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0 && defined(SHADOWMAP_TYPE_PCF_SOFT)
   float townFacing = max(0.0,dot(townFogDir,${glsl3(sun.clone().normalize())}));
   float townForward = smoothstep(0.54,0.99,townFacing);
   float townPath = min(townFogDistance,110.0);
