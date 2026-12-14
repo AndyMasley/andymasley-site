@@ -506,6 +506,10 @@
       }
       reg.hf = { n: nF, b: fb, p: fp, k: fk, len: fl, dv };
     }
+    if (DECKS) {
+      separateCrossings(reg);
+      nDeck = reg.nDeck;
+    }
     clearLawrenceRamp(reg);
     const gw = reg.gw = Math.ceil((RS2 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
@@ -560,6 +564,7 @@
       snapTunnelJoints(reg);
       easePortals(reg);
       snapTunnelMerges(reg);
+      joinTunnelForks(reg);
     }
     if (nDeck) {
       easeRims(reg);
@@ -1380,6 +1385,16 @@
     if (Math.abs(h12 - hw) > 0.15 && L2 - s < T) out += (h12 - hw) / 2 * (1 - smoothstep(0, T, L2 - s));
     return out;
   }
+  function deckHalfWidth(reg, ri, s) {
+    const hw = reg.rHw[ri], en = reg.rEnd[ri];
+    if (!en || en === 7 || reg.rCls[ri] > 13) return hw;
+    const a = reg.rStart[ri], len = reg.cum[a + reg.rCount[ri] - 1] - reg.cum[a];
+    const d = s - reg.cum[a], e = d < len * 0.5 ? 0 : 1;
+    if (en & 1 << e || Math.min(d, len - d) >= Math.min(40, 0.45 * len)) return hw;
+    if (!reg.endHw) endHw(reg);
+    const next = reg.endWay[ri * 2 + e];
+    return next >= 0 && reg.rEnd[next] ? paintHw(reg, ri, d) : hw;
+  }
   function parseTone(e, nRoads) {
     if (e.length < 8) return null;
     const dv = new DataView(e.buffer, e.byteOffset, e.byteLength), n = dv.getUint32(4, true);
@@ -1691,6 +1706,71 @@
     cum[deck] = cum[deck - 1] + Math.hypot(X - px[deck - 1], Y - py[deck - 1]);
     cum[a] = cum[b] - Math.hypot(X - px[b], Y - py[b]);
     return true;
+  }
+  var crossings = [
+    // class, vertices, first xyz, last xyz, upper span (2) or underpass (4)
+    [3, 8, 220774.15, 143870.1, 41.65, 220748.95, 143892.7, 41.65, 2],
+    // Route 129 over US 1
+    [6, 3, 220817.4, 143909.1, 41.5, 220768.1, 143910.7, 41.55, 2],
+    // Salem Street above both carriageways
+    [7, 8, 220813.35, 143956.55, 41.25, 220846.9, 143940.7, 41.15, 2],
+    // north return ramp over the same cut
+    [6, 2, 209540.8, 130814.95, 2.2, 209566.55, 130822.55, 2, 4],
+    // Alewife station access
+    [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
+    // Storrow Drive ramp
+    [1, 5, 216440.75, 125314.1, -2.5, 216455.95, 125358.95, 2.05, 2],
+    // South Bay rising link
+    [1, 15, 216455.95, 125358.95, 2.05, 216492.2, 125589.5, 2.75, 2],
+    [1, 7, 199286.6, 124600.05, 25.8, 199259.65, 124551.5, 28.4, 2],
+    // ramp over the Pike approach
+    [0, 12, 215649.1, 127492.15, 1.9, 215552.7, 127455.3, 0.7, 4]
+    // Route 3 beneath Route 28
+  ];
+  function separateCrossings(reg) {
+    const { px, py, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
+    for (const [cls, n, x, y, z, u, v, h, kind] of crossings) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS2 + RM || Y > RS2 + RM) continue;
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (rEnd[i] || rTun[i] || rCount[i] !== n || rCls[i] !== cls) continue;
+        const a = rStart[i], b = a + n - 1;
+        if (Math.hypot(px[a] - X, py[a] - Y, pz[a] - z) > 0.09 || Math.hypot(px[b] + reg.x0 - u, py[b] + reg.y0 - v, pz[b] - h) > 0.09) continue;
+        rFlags[i] |= kind;
+        if (kind === 2) {
+          rEnd[i] = 4;
+          reg.nDeck++;
+        } else {
+          rTun[i] = 1;
+          reg.nTun++;
+        }
+      }
+    }
+  }
+  function joinTunnelForks(reg) {
+    const { rTun, rCls, rStart, rCount, px, py, pz, cum } = reg;
+    for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS2 + RM || Y > RS2 + RM) continue;
+      const branches = [];
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
+        const a = rStart[i], b = a + rCount[i] - 1;
+        for (const q of [a, b]) if (Math.hypot(px[q] - X, py[q] - Y) < 0.06)
+          branches.push({ a, b, q, i, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
+      }
+      if (branches.length !== 3 || counts.some((n) => !branches.some((r) => r.n === n))) continue;
+      const heights = branches.map((r) => r.z), gap = Math.max(...heights) - Math.min(...heights);
+      if (gap < 1.2 || gap > 3 || branches.some((r) => r.len < 40 || r.z > -2.5 || r.z < -7)) continue;
+      const joint = heights.reduce((a, b) => a + b) / 3;
+      for (const r of branches) {
+        reg.rTunJ[r.i] |= r.q === r.a ? 1 : 2;
+        for (let k = r.a; k <= r.b; ++k) {
+          const d = Math.abs(cum[k] - cum[r.q]);
+          if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
+        }
+      }
+    }
   }
   function highwayBed(reg, lx, ly, main, scratch) {
     const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
@@ -2263,7 +2343,8 @@
         if (tun && (t < 0 || t > 1) && pastDeckEnd(reg, ri2, lx, ly, DECK_JOINT, ~reg.rTunJ[ri2] & 3)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex = ux - dx2 * t, ey = uy - dy2 * t;
-        const d = Math.sqrt(ex * ex + ey * ey), edge = d - rHw[ri2] - (tun ? WALL_GAP : 0);
+        const width = en ? deckHalfWidth(reg, ri2, reg.cum[pi] + Math.sqrt(l2) * t) : rHw[ri2];
+        const d = Math.sqrt(ex * ex + ey * ey), edge = d - width - (tun ? WALL_GAP : 0);
         if (!deck && edge < 0 && rCls[ri2] <= 9) {
           if (rCls[ri2] <= 3) highway = true;
           if (firstRoad < 0) firstRoad = ri2;
@@ -2300,6 +2381,7 @@
       o.side = bside;
       o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * bt;
       o.s = reg.cum[bi] + len * bt;
+      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
       o.tx = dx * il;
       o.ty = dy * il;
       return best;
@@ -2799,7 +2881,8 @@
         if (t < 0 && en & 1 && pi === a0 || t > 1 && en & 2 && pi + 1 === b0) continue;
         if ((t < 0 || t > 1) && pastDeckEnd(reg, ri, lx, ly)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex = ux - dx * t, ey = uy - dy * t, ed = Math.sqrt(ex * ex + ey * ey) - rHw[ri];
+        const sAt = cum[pi] + Math.sqrt(l2) * t;
+        const ex = ux - dx * t, ey = uy - dy * t, ed = Math.sqrt(ex * ex + ey * ey) - deckHalfWidth(reg, ri, sAt);
         if (ed >= 2.6) continue;
         if (ed > 0 && gi.edge < 0) continue;
         const z = pz[pi] + (pz[pi + 1] - pz[pi]) * t;
@@ -2808,7 +2891,6 @@
           gi.deckRoad = ri;
           gi.deckReg = reg;
         }
-        const sAt = cum[pi] + Math.sqrt(l2) * t;
         let along2 = 1e9;
         if (en & 1) along2 = sAt - cum[a0];
         if (en & 2) along2 = Math.min(along2, cum[b0] - sAt);
@@ -2914,6 +2996,7 @@
       o.side = bside;
       o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * bt;
       o.s = reg.cum[bi] + len * bt;
+      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
       o.tx = dx * il;
       o.ty = dy * il;
       return o.d;
@@ -2923,7 +3006,7 @@
     onWayZ(reg, ri, mx, my) {
       const lx = mx - reg.x0, ly = my - reg.y0, a = reg.rStart[ri], n = reg.rCount[ri], px = reg.px, py = reg.py, pz = reg.pz, en = reg.rEnd[ri];
       if (pastDeckEnd(reg, ri, lx, ly, 0.3)) return null;
-      let best = 1e18, z = null;
+      let best = 1e18, z = null, station = 0;
       for (let q = a; q < a + n - 1; q++) {
         const dx = px[q + 1] - px[q], dy = py[q + 1] - py[q], l2 = dx * dx + dy * dy;
         if (l2 < 1e-6) continue;
@@ -2934,10 +3017,11 @@
         const ex = lx - px[q] - dx * t, ey = ly - py[q] - dy * t, d2 = ex * ex + ey * ey;
         if (d2 < best) {
           best = d2;
+          station = reg.cum[q] + Math.sqrt(l2) * t;
           z = pz[q] + (pz[q + 1] - pz[q]) * t;
         }
       }
-      return z !== null && Math.sqrt(best) - reg.rHw[ri] < 0.35 ? z : null;
+      return z !== null && Math.sqrt(best) - deckHalfWidth(reg, ri, station) < 0.35 ? z : null;
     }
     // The floor of tunnel way ri of region reg under (mx, my), or null where the point is off its roadway (more than
     // 0.35 m past its edge) or past one of its ends (a portal, or a joint's width past where the next tunnel way runs
@@ -3005,6 +3089,379 @@
       return sign | (m >> 114 - e) + (m >> 113 - e & 1);
     }
     return (sign | e - 112 << 10 | m >> 1) + (m & 1);
+  }
+
+  // src/webster_civic.js
+  var BRICK = [123, 72, 62, 1];
+  var CLAY = [143, 78, 56, 1];
+  var GREY = [93, 96, 100, 1];
+  var LIMESTONE = [209, 202, 181, 2];
+  var GRANITE = [166, 159, 143, 2];
+  var LIGHT = [222, 220, 210, 2];
+  var DARK = [43, 46, 46];
+  var FRAME = [35, 44, 48];
+  var METAL = [152, 159, 160];
+  var COPPER = [72, 99, 88];
+  var WOOD = [105, 64, 48, 3];
+  var OAK = [156, 100, 62, 3];
+  var ROOF = [91, 92, 95, 4];
+  var GLASS = [36, 57, 64, 5];
+  var FRIT = [38, 65, 79, 6];
+  var SASH = [48, 57, 59, 7];
+  var DIAL = [226, 222, 211, 8];
+  var SIGN = [237, 224, 194];
+  var PI = Math.PI;
+  var letters = {
+    A: "082048 1434",
+    B: "080030414334043445473808",
+    C: "401001071848",
+    D: "08002041472808",
+    E: "40000848 0434",
+    F: "080040 0434",
+    G: "401001071838474424",
+    H: "0008 4048 0444",
+    I: "0040 2028 0848",
+    K: "0008 400448",
+    L: "000848",
+    N: "08004840",
+    O: "103041473818070110",
+    P: "08003041433404",
+    R: "08003041433404 2448",
+    S: "40100103143445473808",
+    T: "0040 2028",
+    U: "000718384740",
+    W: "0008244840",
+    Y: "002440 2428"
+  };
+  function civicSite(e, n, yaw, vertices) {
+    if (Math.abs(e - 148530) > 70 || Math.abs(n - 92286) > 66) return "";
+    const at = (x, y, a, nv) => vertices === nv && Math.abs(e - x) < 0.3 && Math.abs(n - y) < 0.3 && Math.abs(yaw - a) < 3e-3;
+    if (at(148569.84, 92282.19, 0.2426, 6)) return "library";
+    if (at(148511.52, 92226.13, 0.3329, 26)) return "hall";
+    if (at(148493.21, 92348.7, 0.6154, 19)) return "station";
+    return "";
+  }
+  function civicMesh(M2, name, env, seed) {
+    const mm = M2.M, ww = M2.W, state = [M2.ox, M2.oz, M2.ux, M2.uz, M2.vx, M2.vz];
+    M2.M = [39, 0, 10, seed];
+    M2.W = [0, 0, 0, 0];
+    let pane = 1;
+    function frame2(x, z, a) {
+      const [ox, oz, u, w, v, t] = state, c = Math.cos(a), s = Math.sin(a);
+      M2.ox = ox + x * u + z * v;
+      M2.oz = oz + x * w + z * t;
+      M2.ux = -c * u - s * v;
+      M2.uz = -c * w - s * t;
+      M2.vx = c * v - s * u;
+      M2.vz = c * t - s * w;
+    }
+    function paint(c) {
+      M2.M[0] = 39;
+      M2.M[1] = c[3] || 0;
+      for (let i = 0; i < 3; i++) M2.W[i] = Math.pow(c[i] / 255, 2.2);
+      M2.W[3] = 0;
+    }
+    function box2(c, x0, x1, y0, y1, z0, z1, f = 63) {
+      paint(c);
+      M2.box(x0, x1, y0, y1, z0, z1, f);
+    }
+    function quad5(c, a, b, d, e, n) {
+      paint(c);
+      const u = Math.abs(n[0]) > 0.65 ? [0, 0, 1] : [1, 0, 0], v = Math.abs(n[1]) > 0.6 ? [0, 0, 1] : [0, 1, 0];
+      if (e) M2.face(a, b, d, e, n, u, v);
+      else {
+        const pt = (p) => M2.v(...p, ...n, p[0] * u[0] + p[2] * u[2], p[1] * v[1] + p[2] * v[2]);
+        M2.tri(pt(a), pt(b), pt(d));
+      }
+    }
+    function panel(c, x0, x1, y0, y1, z) {
+      paint(c);
+      M2.W[3] = pane++;
+      const v = (x, y, s, t) => M2.v(x, y, z, 0, 0, 1, s, t);
+      M2.quad(v(x0, y0, 0, 0), v(x1, y0, 1, 0), v(x1, y1, 1, 1), v(x0, y1, 0, 1));
+    }
+    function stroke(c, x, y, u, v, z, t) {
+      const k = 0.5 * t / Math.max(1e-3, Math.hypot(u - x, v - y)), dx = (v - y) * k, dy = (x - u) * k;
+      quad5(c, [x - dx, y - dy, z], [x + dx, y + dy, z], [u + dx, v + dy, z], [u - dx, v - dy, z], [0, 0, 1]);
+    }
+    function label(word, c, x, y, z, h) {
+      const b = h / 8;
+      x -= (word.length * 6.6 - 2.6) * b / 2;
+      for (const ch of word) {
+        for (const path of (letters[ch] || "").split(" ")) for (let i = 2; i < path.length; i += 2) {
+          const x1 = x + path[i - 2] * b, y1 = y - path[i - 1] * b, x2 = x + path[i] * b, y2 = y - path[i + 1] * b;
+          stroke(c, x1, y1, x2, y2, z, b * 0.94);
+        }
+        x += b * 6.6;
+      }
+    }
+    function drum(c, x, z, y, h, r, t = r, n = 12) {
+      const d = PI / n;
+      for (let i = 0; i < n; i++) {
+        const a = 2 * i * d, pt = (a2, r2, y2) => [x + Math.sin(a2) * r2, y2, z + Math.cos(a2) * r2];
+        quad5(
+          c,
+          pt(a - d, r, y),
+          pt(a + d, r, y),
+          pt(a + d, t, y + h),
+          pt(a - d, t, y + h),
+          [Math.sin(a), (r - t) / h, Math.cos(a)]
+        );
+      }
+    }
+    function arch(c, x, y, z, r, w, full = false) {
+      for (let j = 0; j < 12; j++) {
+        const a = j * PI / 12, b = (j + 1) * PI / 12, p = (a2, r2) => [x + r2 * Math.cos(a2), y + r2 * Math.sin(a2), z];
+        quad5(c, p(a, r), p(b, r), full ? [x, y, z] : p(b, r + w), full ? null : p(a, r + w), [0, 0, 1]);
+      }
+    }
+    function sash(x, y, z, w, h, arched = false) {
+      const l = x - w / 2, r = x + w / 2;
+      box2(DARK, l - 0.07, r + 0.07, y - 0.065, y + h + 0.065, z - 0.04, z + 0.085, 31);
+      panel(SASH, l, r, y, y + h, z + 0.097);
+      box2(LIMESTONE, l - 0.14, r + 0.14, y - 0.18, y - 0.055, z - 0.03, z + 0.25, 31);
+      if (arched) {
+        arch(FRAME, x, y + h, z + 0.1, w * 0.5, 0, true);
+        arch(CLAY, x, y + h, z + 0.13, w * 0.5, 0.22);
+        for (let k = 1; k < 6; k++) stroke(METAL, x, y + h, x + w * 0.49 * Math.cos(PI * k / 6), y + h + w * 0.49 * Math.sin(PI * k / 6), z + 0.14, 0.025);
+      } else box2(BRICK, l - 0.17, r + 0.17, y + h + 0.07, y + h + 0.32, z, z + 0.11, 31);
+      const head = y + h + (arched ? w / 2 : 0);
+      box2(LIMESTONE, x - 0.12, x + 0.12, head + 0.06, head + 0.48, z + 0.04, z + 0.16, 31);
+    }
+    function curtain(c, l, r, a, b, z, n, depth = 0.16) {
+      const dx = (r - l) / n;
+      for (let i = 0; i <= n; i++) {
+        const x = l + dx * i;
+        box2(FRAME, x - 0.046, x + 0.046, a - 0.04, b + 0.04, z - 0.05, z + depth, 31);
+        if (i < n) panel(c, x, x + dx, a, b, z + 0.018);
+      }
+      for (const y of [a, b]) box2(FRAME, l, r, y - 0.054, y + 0.054, z - 0.04, z + 0.095, 31);
+    }
+    function stairs(x, w, z, y, base, n) {
+      const rise = Math.max(0.06, (y - base) / n);
+      for (let i = 0; i < n; i++) box2(GRANITE, x - w / 2, x + w / 2, base - 1, y - i * rise, z + i * 0.39, z + i * 0.39 + 0.39, 23);
+      for (const x0 of [x - w * 0.27, x + w * 0.27]) {
+        for (const i of [0, n - 1]) box2(DARK, x0 - 0.035, x0 + 0.035, y - i * rise - 0.16, y - i * rise + 0.91, z + i * 0.39, z + i * 0.39 + 0.07);
+        const a = y + 0.89, b = a - (n - 1) * rise, d = z + (n - 1) * 0.39 + 0.07;
+        for (const u of [x0 - 0.028, x0 + 0.028]) quad5(DARK, [u, a, z], [u, a + 0.07, z], [u, b + 0.07, d], [u, b, d], [u > x0 ? 1 : -1, 0, 0]);
+        quad5(DARK, [x0 - 0.028, a + 0.07, z], [x0 + 0.028, a + 0.07, z], [x0 + 0.028, b + 0.07, d], [x0 - 0.028, b + 0.07, d], [0, 1, rise / 0.39]);
+      }
+    }
+    if (name === "library") {
+      frame2(0, 0, PI / 2);
+      const y = env.groundAt(-15, -4) + 0.94;
+      box2(GREY, -11.18, 28, -3, 10.32, -15.05, 6.82);
+      box2(GREY, -16.825, -11.18, -3, 10.29, 1.625, 9.7, 59);
+      box2(GRANITE, -16.825, 1.52, -3, y, 9.68, 12.7);
+      box2(DARK, -16.825, 1.52, y, 9.63, 6.82, 12.53);
+      curtain(FRIT, -16.82, 1.52, y, 9.59, 12.56, 12, 0.36);
+      box2(FRAME, -16.82, 1.52, y + 4.04, y + 4.16, 12.56, 12.64);
+      curtain(GLASS, 1.55, 9.6, y, 9.51, 6.87, 6);
+      for (const x of [4.13, 5.55, 6.97]) box2(DARK, x - 0.06, x + 0.06, y, y + 2.8, 6.95, 7.12);
+      box2(FRAME, 1.5, 9.6, y + 2.72, y + 2.85, 6.88, 7.16);
+      box2(WOOD, 1.52, 9.65, y + 3.09, y + 5.57, 6.95, 7.23);
+      label("GLADYS E KELLY", SIGN, 5.59, y + 5.04, 7.26, 0.42);
+      label("PUBLIC LIBRARY", SIGN, 5.59, y + 4.1, 7.26, 0.42);
+      box2(GREY, 9.62, 28, -3, 9.6, 6.81, 9.63, 31);
+      curtain(GLASS, 19.54, 28, y, y + 3.25, 9.69, 5);
+      curtain(GLASS, 16.9, 23.7, y + 5.05, 9.23, 9.69, 4);
+      box2(GRANITE, 1.5, 28, -3, y, 6.65, 13.45, 23);
+      stairs(6.4, 9.8, 13.45, y, env.groundAt(-15.8, -6.4), 6);
+      for (const x of [24.3, 25.22]) drum(OAK, x, 12.29, y, 9.72 - y, 0.23, 0.23, 10);
+      box2(GRANITE, 14.45, 23.42, y - 0.12, y + 0.33, 12.72, 13.56);
+      box2(OAK, 14.51, 23.36, y + 0.33, y + 0.39, 12.7, 13.6);
+      for (const x of [-13.2, -6.1, 1.55, 14.48, 25.3]) {
+        const base = env.groundAt(-16.75, -x);
+        drum(DARK, x, 16.75, base - 0.08, 0.83, 0.085, 0.085, 8);
+        drum(LIGHT, x, 16.75, base + 0.75, 0.13, 0.08, 0.08, 8);
+        drum(DARK, x, 16.75, base + 0.88, 0.042, 0.09, 0.012, 8);
+      }
+      box2(WOOD, -17.16, 28.18, 9.51, 9.7, 6.65, 13.77);
+      box2(METAL, -17.17, 28.22, 9.7, 10.4, -1.63, 13.78);
+      for (const h of [9.78, 10.09, 10.34]) box2(FRAME, -17.18, 28.24, h, h + 0.045, -1.63, 13.81, 19);
+      box2(ROOF, -11.17, 28, 10.32, 10.47, -15.05, 9.48, 55);
+      box2(ROOF, -17.18, 28.24, 10.4, 10.5, -1.64, 13.77, 55);
+      box2(METAL, -2.475, 22.025, 10.5, 14.33, -8.05, 2.625);
+      box2(METAL, -2.51, 22.09, 10.51, 10.65, -8.06, 2.73);
+      curtain([122, 145, 146, 5], -2.47, 22.02, 10.58, 14.29, 2.67, 10, 0.08);
+      box2(LIGHT, -2.62, 22.17, 14.35, 14.56, -8.19, 2.78);
+      frame2(0, 0, 0);
+      curtain(GLASS, 1.63, 12.53, y, 9.52, 16.85, 7);
+      curtain([122, 145, 146, 5], -8, 2.6, 10.58, 14.29, 2.51, 5);
+      for (const x of [-13, -10.8, -8.6, -6.4, -4.2]) curtain(GLASS, x - 0.62, x + 0.62, 4.57, 8.5, 11.23, 1);
+      frame2(0, 0, PI);
+      curtain(GLASS, -9.64, -6.81, y, y + 3.24, 28.05, 2);
+      for (const x of [-4, -1, 2, 5, 8, 11]) curtain(GLASS, x - 0.65, x + 0.65, 4.9, 8.94, 28.06, 1);
+      frame2(0, 0, -PI / 2);
+      for (const x of [-22, -15, -8, -1, 6]) curtain(GLASS, x - 1.64, x + 1.64, 5.1, 9.6, 15.1, 3);
+    }
+    if (name === "station") {
+      frame2(0, 0, PI);
+      const y = env.groundAt(-0.5, -17) + 0.17;
+      box2(CLAY, -16.04, 13.72, -3, 11.44, -7.69, 12.39);
+      box2(CLAY, -8.4, 7.32, -3, 11.43, 12.38, 14.22, 31);
+      box2(CLAY, -19.71, -16.02, -3, 10.4, -3.69, 3.4);
+      box2(CLAY, 13.71, 16.52, -3, 11.68, 1.11, 7.73);
+      box2(CLAY, 1.74, 13.6, -3, 8.32, -16.04, -7.68);
+      for (const [x, z, w] of [[-0.54, 14.22, 15.72], [-12.22, 12.39, 7.64], [10.52, 12.39, 6.39]]) {
+        const a = x - w / 2, b = x + w / 2;
+        for (const h of [5.6, 8.39, 10.19]) box2(LIMESTONE, a, b, h, h + (h === 5.6 ? 0.29 : 0.13), z - 0.08, z + 0.115, 31);
+        box2(DARK, a - 0.07, b + 0.07, 11.34, 11.56, z - 1.97, z + 0.13, 31);
+        const m = w > 10 ? 7 : 2;
+        for (let i = 0; i < m; i++) {
+          const u = a + (i + 0.5) * w / m;
+          panel(SASH, u - 0.65, u + 0.65, 5.89, 8.47, z + 0.16);
+          arch(FRAME, u, 8.47, z + 0.16, 0.65, 0, true);
+          arch(LIMESTONE, u, 8.47, z + 0.18, 0.66, 0.43);
+          if (Math.abs(u + 0.5) < 3.9) continue;
+          panel(SASH, u - 0.68, u + 0.68, y + 1.01, y + 3.21, z + 0.09);
+          for (const h of [y + 0.88, y + 3.21]) box2(LIMESTONE, u - 0.81, u + 0.81, h, h + 0.17, z, z + 0.18, 31);
+        }
+      }
+      curtain(GLASS, -4.78, 3.73, y, 5.5, 14.29, 6);
+      for (const x of [-4.42, -3, 2.06, 3.39]) drum(LIMESTONE, x, 16.84, y - 1, 4.78, 0.25);
+      box2(LIMESTONE, -4.85, 3.79, 4.98, 5.56, 14.28, 17.32);
+      for (const x of [-4.85, 2.02]) box2(LIMESTONE, x, x + 1.77, 3.53, 4.98, 14.4, 17.32);
+      for (let i = 0; i < 18; i++) {
+        const x = -3.08 + 5.1 * i / 18, u = x + 5.1 / 18;
+        const rise = (x2) => 3.45 + 1.39 * Math.sqrt(Math.max(0, 1 - ((x2 + 0.53) / 2.55) ** 2));
+        quad5(LIMESTONE, [x, 5, 17.32], [u, 5, 17.32], [u, rise(u), 17.32], [x, rise(x), 17.32], [0, 0, 1]);
+      }
+      box2(DARK, -4.95, 3.89, 5.54, 5.78, 14.25, 17.44);
+      label("WEBSTER POLICE", DARK, -0.53, 5.43, 17.36, 0.364);
+      box2(ROOF, -16.06, 13.73, 11.44, 11.5, -7.73, 12.48);
+      box2(ROOF, -8.43, 7.33, 11.43, 11.53, 12.45, 14.24);
+      for (const side of [-1, 1]) {
+        frame2(0, 0, side * PI / 2);
+        for (const x of [-5, 0, 5]) for (const a of [1.5, 6.2]) sash(x, a, side > 0 ? 16.06 : 13.74, 1.26, 2.25);
+      }
+    }
+    if (name === "hall") {
+      let wing = function(x0, x1, z0, z1, h, levels) {
+        box2(BRICK, x0, x1, -4, h, z0, z1, 11);
+        M2.M[0] = 0;
+        M2.M[1] = 1;
+        for (const s of [-1, 1]) {
+          const z2 = s < 0 ? z0 : z1;
+          M2.W = [x1 - x0, h, levels, -1];
+          const q = (x, y2) => M2.v(x, y2, z2, 0, 0, s, x - x0, y2);
+          M2.quad(q(x0, -4), q(x1, -4), q(x1, h), q(x0, h));
+        }
+        box2(LIMESTONE, x0 - 0.16, x1 + 0.16, h - 0.62, h - 0.19, z0 - 0.16, z1 + 0.16, 51);
+        box2(ROOF, x0 - 0.22, x1 + 0.22, h - 0.2, h, z0 - 0.22, z1 + 0.22, 55);
+        box2(METAL, x0 - 0.2, x1 + 0.2, h, h + 0.12, z1 + 0.06, z1 + 0.2, 55);
+      };
+      frame2(0, 0, 0);
+      wing(-45.78, 55.58, -29.58, -10.28, 20.88, 4);
+      wing(-37.13, -15, -10.31, -6.63, 20.88, 4);
+      wing(-8.75, 14.4, -10.27, 12.92, 12.58, 2);
+      const y = env.groundAt(-3.3, 39.35) + 0.85, mid = 3.33, z = 33.8;
+      box2(BRICK, -16.675, 23.38, -4, 12.87, 12.88, z);
+      box2(GRANITE, -16.73, 23.44, -4, y, 12.81, z + 0.08, 51);
+      for (const side of [-1, 1]) {
+        const x = mid + side * 19.67;
+        for (const u of [x, mid + side * 9.6]) {
+          box2(LIMESTONE, u - 0.38, u + 0.38, y, 12.12, z, z + 0.27, 31);
+          for (let v = y + 0.6; v < 12; v += 0.6) box2(GRANITE, u - 0.38, u + 0.38, v, v + 0.028, z + 0.27, z + 0.28, 16);
+        }
+        frame2(0, 0, side * PI / 2);
+        for (const a2 of [15, 19, 23, 27, 31]) for (const b2 of [y + 0.94, 6.73])
+          sash(-side * a2, b2, side > 0 ? 23.39 : 16.69, 1.48, 3.16);
+        for (const a2 of [-7, -3, 1, 5, 9]) for (const b2 of [1.75, 6.12])
+          sash(-side * a2, b2, side > 0 ? 14.42 : 8.77, 1.32, 2.86, b2 > 4);
+        frame2(0, 0, 0);
+      }
+      for (let i = -5; i <= 5; i++) {
+        const x = mid + i * 3.67;
+        if (Math.abs(i) <= 1) {
+          box2(LIMESTONE, x - 1.28, x + 1.28, y, y + 3.04, z - 0.05, z + 0.33, 31);
+          arch(LIMESTONE, x, y + 3.02, z + 0.34, 1.28, 0, true);
+          arch(GRANITE, x, y + 3.02, z + 0.35, 1.02, 0, true);
+          box2(DARK, x - 0.96, x + 0.96, y, y + 2.85, z + 0.26, z + 0.39, 31);
+          for (const side of [-1, 1]) {
+            const m = x + side * 0.48;
+            panel(GLASS, m - 0.39, m + 0.39, y + 0.51, y + 2.59, z + 0.42);
+            box2(METAL, x + side * 0.12 - 0.023, x + side * 0.12 + 0.023, y + 0.8, y + 1.38, z + 0.42, z + 0.49);
+          }
+          arch(LIGHT, x, y + 3.41, z + 0.38, 0.19, 0, true);
+        } else sash(x, y + 1.03, z, 1.49, 3.06);
+        sash(x, 6.74, z, 1.56, Math.abs(i) < 3 ? 3.42 : 3.18, Math.abs(i) < 3);
+        if (Math.abs(i) > 2) box2(LIMESTONE, x - 0.86, x + 0.86, 10.76, 11.35, z, z + 0.135, 31);
+      }
+      for (const [h, d2, t] of [[11.86, 0.19, 0.63], [12.45, 0.34, 0.17], [12.61, 0.53, 0.27], [12.88, 0.61, 0.16]])
+        box2(LIGHT, -16.67 - d2, 23.38 + d2, h, h + t, 12.88 - d2, z + d2, 51);
+      for (let x = -16.31; x < 23.36; x += 0.56) box2(LIGHT, x, x + 0.17, 12.22, 12.51, z + 0.18, z + 0.46, 23);
+      const a = [-17.28, 13.02, 34.41], b = [23.99, 13.02, 34.41], d = [23.99, 13.02, 12.27], e = [-17.28, 13.02, 12.27];
+      const l = [-6.21, 16.6, 23.34], r = [12.92, 16.6, 23.34];
+      quad5(ROOF, a, b, r, l, [0, 1, 0.324]);
+      quad5(ROOF, d, e, l, r, [0, 1, -0.324]);
+      quad5(ROOF, b, d, r, null, [0.324, 1, 0]);
+      quad5(ROOF, e, a, l, null, [-0.324, 1, 0]);
+      for (const x of [mid - 14.52, mid + 14.52]) {
+        arch(ROOF, x, 13, 33.34, 1.08, 0, true);
+        arch(FRAME, x, 13, 33.36, 0.77, 0, true);
+        for (let i = -1; i <= 1; i++) stroke(METAL, x + i * 0.34, 13, x + i * 0.34, 13.69, 33.4, 0.05);
+      }
+      box2(LIMESTONE, mid - 9.69, mid + 9.69, -3, y, z, 36.71);
+      stairs(mid, 19.38, 36.71, y, env.groundAt(-mid, 39.35), 7);
+      for (let i = -2.5; i <= 2.5; i++) {
+        const x = mid + i * 3.67;
+        box2(LIMESTONE, x - 0.81, x + 0.81, y, y + 0.23, 34.81, 36.43);
+        drum(LIGHT, x, 35.62, y + 0.23, 0.22, 0.78, 0.68);
+        drum(LIGHT, x, 35.62, y + 0.45, 10.59 - y, 0.64, 0.51, 20);
+        drum(LIGHT, x, 35.62, 11.04, 0.19, 0.55, 0.72);
+        box2(LIGHT, x - 0.81, x + 0.81, 11.22, 11.64, 34.86, 36.38);
+        for (const s of [-1, 1]) arch(LIMESTONE, x + 0.51 * s, 11.21, 36.4, 0.19, 0.096);
+      }
+      box2(LIMESTONE, mid - 9.92, mid + 9.92, 11.63, 12.55, z - 0.1, 36.59);
+      box2(LIGHT, mid - 10.11, mid + 10.11, 12.55, 13.04, z - 0.12, 36.81);
+      for (let x = mid - 9.87; x < mid + 10; x += 0.52) box2(LIGHT, x, x + 0.16, 12.31, 12.58, 36.55, 36.78, 23);
+      quad5(LIGHT, [mid - 10, 13, 36.57], [mid + 10, 13, 36.57], [mid, 16.63, 36.57], null, [0, 0, 1]);
+      for (const s of [-1, 1]) {
+        const x = mid + s * 10.26;
+        quad5(ROOF, [x, 13.12, 36.84], [mid, 16.83, 36.84], [mid, 16.83, 23.33], [x, 13.12, 23.33], [s * 0.36, 1, 0]);
+        stroke(LIMESTONE, mid, 16.66, x, 12.98, 36.86, 0.4);
+      }
+      label("TOWN OF WEBSTER", DARK, mid, 14.66, 36.64, 0.59);
+      const cz = 31.95;
+      box2(LIGHT, mid - 2.22, mid + 2.22, 13.06, 19.84, cz - 2.22, cz + 2.22);
+      for (const h of [16.19, 19.52, 19.81, 20.89]) box2(LIMESTONE, mid - 2.44, mid + 2.44, h, h + 0.18, cz - 2.44, cz + 2.44);
+      for (let i = 0; i < 4; i++) {
+        frame2(-mid, cz, i * PI / 2);
+        panel(DIAL, -1.42, 1.42, 16.56, 19.4, 2.24);
+        for (const s of [-1, 1]) box2(LIGHT, s * 2 - 0.13, s * 2 + 0.13, 15.76, 19.64, 2.21, 2.32, 31);
+        for (let j = -8; j <= 8; j++) box2(LIGHT, j * 0.27 - 0.055, j * 0.27 + 0.055, 19.95, 20.92, 2.2, 2.34, 51);
+        box2(LIGHT, 2, 2.4, 19.95, 21.39, 2, 2.4);
+        drum(LIGHT, 2.2, 2.2, 21.39, 0.39, 0.16, 0.025, 8);
+      }
+      frame2(0, 0, 0);
+      for (const [v, h, b2, t, c] of [
+        [19.97, 2.07, 1.96, 1.91, LIGHT],
+        [22, 3.36, 1.83, 1.83, DARK],
+        [25.35, 0.31, 2.04, 2.04, LIGHT],
+        [25.66, 0.53, 2.04, 1.28, COPPER],
+        [26.17, 2.36, 1.23, 1.23, DARK],
+        [28.52, 0.26, 1.42, 1.42, LIGHT],
+        [28.77, 0.49, 1.45, 0.98, COPPER],
+        [29.25, 0.81, 0.98, 0.71, COPPER],
+        [30.05, 0.41, 0.71, 0.11, COPPER],
+        [30.45, 0.35, 0.22, 0.06, [188, 155, 84]],
+        [30.8, 1.5, 0.04, 0.025, DARK]
+      ])
+        drum(c, mid, cz, v, h, b2, t, 8);
+      for (let i = 0; i < 8; i++) {
+        frame2(-mid, cz, i * PI / 4);
+        for (const [radius, h, low, top] of [[1.71, 0.56, 22.1, 24.72], [1.15, 0.34, 26.16, 28.14]]) {
+          box2(LIGHT, h, h + 0.32, low - 0.03, top + 0.61, radius - 0.23, radius + 0.06, 51);
+          arch(LIGHT, 0, top, radius + 0.04, h, 0.21);
+          for (let j = 0; j < 8; j++) stroke(METAL, -h, low + j * 0.24, h, low + j * 0.24, radius + 0.04, 0.045);
+          if (low < 25) for (let j = -1; j <= 1; j++) stroke(METAL, 0.27 * j, low, 0.27 * j, top, radius + 0.06, 0.04);
+        }
+      }
+    }
+    [M2.ox, M2.oz, M2.ux, M2.uz, M2.vx, M2.vz] = state;
+    M2.M = mm;
+    M2.W = ww;
   }
 
   // src/cars.js
@@ -3256,7 +3713,7 @@
 
   // src/houses.js
   var CLS = { HOUSE: 0, CAPE: 1, RANCH: 2, TRIPLE: 3, GARAGE: 4, BARN: 5, APART: 6, COMM: 7, INDUS: 8, CHURCH: 9, CIVIC: 10, TOWER: 11, CANOPY: 12, RETAIL: 13, ROW: 14, MULTI: 15 };
-  var ROOF = { FLAT: 0, GABLE: 1, HIP: 2, GAMBREL: 3 };
+  var ROOF2 = { FLAT: 0, GABLE: 1, HIP: 2, GAMBREL: 3 };
   var MAT = {
     WALL: 0,
     ROOF: 1,
@@ -3303,7 +3760,8 @@
     DISH: 36,
     CART: 37,
     // a shop's awning (awnings; HOUSE_FS)
-    AWNING: 38
+    AWNING: 38,
+    CIVIC_DETAIL: 39
   };
   var FLOOR = [2.75, 2.6, 2.7, 3, 2.6, 5, 3, 3.7, 7, 8, 3.9, 3.9, 4.6, 6, 3.1, 2.8];
   var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
@@ -3651,8 +4109,8 @@
     const y0 = clamp2(gmax - g, 0, 2.5);
     const yb = env.raised ? 0 : Math.min(gmin - g, 0) - 0.6;
     const found = FOUND[cls];
-    const flat2 = roof === ROOF.FLAT;
-    const pitch = PITCH[cls] * (0.9 + 0.25 * r1) * (roof === ROOF.HIP ? 0.8 : 1);
+    const flat2 = roof === ROOF2.FLAT;
+    const pitch = PITCH[cls] * (0.9 + 0.25 * r1) * (roof === ROOF2.HIP ? 0.8 : 1);
     const par = flat2 ? cls === CLS.TRIPLE || cls === CLS.ROW ? 0 : cls === CLS.CANOPY ? 0 : 0.5 + 0.5 * r2 : 0;
     const He = y0 + wallH, top = He + par;
     const rise = flat2 ? 0 : w / 2 * pitch;
@@ -3686,7 +4144,7 @@
     const gwR = isHome(cls) ? gb(yardOf(env.reg, id)) : 0;
     for (let s = 0; s < 4; s++) {
       const [p0u, p0v, p1u, p1v, nu, nv, len] = W4[s];
-      const gableEnd = !flat2 && roof !== ROOF.HIP && (s === 1 || s === 3);
+      const gableEnd = !flat2 && roof !== ROOF2.HIP && (s === 1 || s === 3);
       const front = s === side;
       let flags = (gableEnd ? 1 : 0) | (front ? 2 : 0);
       let door = -1;
@@ -3730,7 +4188,7 @@
       }
       if (gableEnd) {
         const t = M2.v((p0u + p1u) / 2, Hr, (p0v + p1v) / 2, nu, 0, nv, len / 2, Hr - y0);
-        if (roof === ROOF.GAMBREL) {
+        if (roof === ROOF2.GAMBREL) {
           const ku = len * 0.22, ky = He + rise * 0.72;
           const k0 = M2.v(p0u + (p1u - p0u) * 0.22, ky, p0v + (p1v - p0v) * 0.22, nu, 0, nv, ku, ky - y0);
           const k1 = M2.v(p0u + (p1u - p0u) * 0.78, ky, p0v + (p1v - p0v) * 0.78, nu, 0, nv, len - ku, ky - y0);
@@ -3739,6 +4197,7 @@
           M2.tri(k0, k1, t);
         } else M2.tri(e, c, t);
       }
+      if ((front || lay) && !LF) windowProfiles(M2, cls, mat, p0u, p0v, (p1u - p0u) / len, (p1v - p0v) / len, len, 0, len, y0, lay);
       if (flat2 && par > 0) {
         setM(MAT.CONCRETE);
         M2.W[3] = -1;
@@ -3783,7 +4242,7 @@
           M2.box(cu - sz / 2, cu + sz / 2, He, He + 0.9 + 0.9 * a, cv - sz * 0.4, cv + sz * 0.4, 55);
         }
       }
-    } else if (roof === ROOF.HIP) {
+    } else if (roof === ROOF2.HIP) {
       const a = w / 2 + ov, b = d / 2 + ov, ye = He - ov * pitch, rl = Math.max(d / 2 - w / 2, 0);
       const sl = Math.hypot(1, pitch), nu = pitch / sl, ny = 1 / sl;
       setM(MAT.ROOF);
@@ -3800,7 +4259,7 @@
       M2.box(-a, a, ye - th, ye, -b, b, 51 | 8);
     } else {
       const a = w / 2 + ov, b = d / 2 + rk;
-      const prof = roof === ROOF.GAMBREL ? [[a, He - ov * pitch * 1.6], [w * 0.28, He + rise * 0.72], [0, Hr]] : [[a, He - ov * pitch], [0, Hr]];
+      const prof = roof === ROOF2.GAMBREL ? [[a, He - ov * pitch * 1.6], [w * 0.28, He + rise * 0.72], [0, Hr]] : [[a, He - ov * pitch], [0, Hr]];
       for (const s of [1, -1]) {
         for (let i = 0; i + 1 < prof.length; i++) {
           const [u0, ya] = prof[i], [u1, yb2] = prof[i + 1];
@@ -3824,7 +4283,7 @@
     }
     if (chimney && !flat2) {
       setM(MAT.BRICK);
-      const cv = (r2 - 0.5) * 0.55 * d, cu = roof === ROOF.HIP ? 0 : (r3 - 0.5) * 0.3 * w;
+      const cv = (r2 - 0.5) * 0.55 * d, cu = roof === ROOF2.HIP ? 0 : (r3 - 0.5) * 0.3 * w;
       const yc = Hr - Math.abs(cu) * pitch;
       M2.box(cu - 0.32, cu + 0.32, yc - 0.9, yc + 0.95, cv - 0.42, cv + 0.42, 55);
     } else if (chimney && flat2) {
@@ -4260,6 +4719,14 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
       if (H > 1.4) {
+        if (brickCore(cls, mat, env) && land > 0.5) {
+          const bottomY = Math.max(yb, bottom - 0.13);
+          for (const x of [du - 0.65, du + 0.65]) {
+            wbox(x - 0.205, x + 0.205, land - 0.355, land + 0.055, bottomY, bottom + 0.21, 55);
+            wbox(x - 0.19, x + 0.19, land - 0.34, land + 0.04, floorY - 0.49, floorY - 0.306, 63);
+          }
+          wbox(du - 0.838, du + 0.838, 0.01, land + 0.048, floorY - 0.105, floorY + 8e-3, 63);
+        }
         wbox(du - 0.8, du + 0.8, 0, land, floorY - 0.32, floorY, 55);
         wbox(du - 0.8, du - 0.5, land - 0.3, land, yb, floorY - 0.32, 55);
         wbox(du + 0.5, du + 0.8, land - 0.3, land, yb, floorY - 0.32, 55);
@@ -4272,6 +4739,30 @@
         } else {
           const a0 = turn > 0 ? du + 0.8 + (i - 1) * tread : du - 0.8 - i * tread;
           wbox(a0, a0 + tread, 0.05, land - 0.1, base, top, open ? 63 : 55);
+        }
+      }
+      if (open && run > 0.08 && (!turn || land > 0.38)) {
+        const along2 = turn || 1, width = turn ? land - 0.15 : 1.6;
+        const unit = turn ? [tu * along2, 0, tv * along2] : [nu, 0, nv];
+        const cross = turn ? [nu, 0, nv] : [tu, 0, tv], up = [0, 1, 0];
+        const origin = turn ? du + turn * 0.8 : du - 0.8, out = turn ? 0.05 : land;
+        const point = (x, z, y) => [
+          p0u + tu * origin + nu * out + x * unit[0] + z * cross[0],
+          y,
+          p0v + tv * origin + nv * out + x * unit[2] + z * cross[2]
+        ];
+        const t0 = floorY - 0.028, t1 = bottom + rise - 0.028;
+        const depth2 = Math.max(0.29, rise + 0.115);
+        const floorN = [-(t0 - t1) * unit[0], -run, -(t0 - t1) * unit[2]].map((v) => v / Math.hypot(run, t0 - t1));
+        for (const lo of [0.025, width - 0.159]) {
+          const hi = lo + 0.134;
+          const p = point(0, lo, t0 - depth2), q = point(run, lo, t1 - depth2), r = point(run, hi, t1 - depth2), s = point(0, hi, t0 - depth2);
+          const a = point(0, lo, t0), b = point(run, lo, t1), c = point(run, hi, t1), d = point(0, hi, t0);
+          M2.face(p, q, b, a, cross.map((x) => -x), unit, up);
+          M2.face(s, r, c, d, cross, unit, up);
+          M2.face(p, q, r, s, floorN, unit, cross);
+          M2.face(a, b, c, d, floorN.map((x) => -x), unit, cross);
+          M2.face(q, r, c, b, unit, cross, up);
         }
       }
       walkFrom = turn ? 0.1 : reach;
@@ -5057,6 +5548,71 @@
     return out;
   }
   var _T = [];
+  function wallStoreys(cls, eave, record, rows = null) {
+    const guess = clamp2(Math.round((eave - FOUND[cls] - 0.3) / FLOOR[cls]), 1, 60);
+    const home = isHome(cls);
+    if (!home && cls !== 6 && cls !== 7 && cls !== 10 && cls !== 11 && cls !== 13) return guess;
+    const usable = eave - FOUND[cls] - KNEE[cls];
+    const min = home ? cls === 14 ? 2.5 : 2.3 : cls === 6 ? 2.5 : 2.6;
+    const max = home ? 3.9 : cls === 6 || cls === 11 ? 4.6 : cls === 13 ? 6 : 5.5;
+    const seen = !rows ? 0 : rows[2].length ? 3 : rows[1].length ? 2 : rows[0].length ? 1 : 0;
+    const wanted = Math.max(seen, record);
+    if (wanted >= 1 && wanted <= 63 && usable >= min * wanted && usable <= max * wanted) return wanted;
+    if (seen > guess && usable >= min * seen && usable <= max * seen) return seen;
+    return guess;
+  }
+  function windowProfiles(M2, cls, mat, u, v, tu, tv, len, a, b, y0, lay) {
+    const [, eave, bits, door] = M2.W, flags = bits >> 6 & 127;
+    if (!(flags & 2) && !lay || flags & 48 || mat === 3 || mat === 4 || mat === 7 || !isHome(cls) && cls !== CLS.APART && cls !== CLS.COMM || len < 1.52 || b - a < 1.19 || lay && lay.bays.length) return;
+    const levels = bits & 63;
+    if (levels < 1 || levels > 8) return;
+    const found = FOUND[cls], fh = Math.max((eave - found - KNEE[cls]) / levels, 2.2);
+    const bp = (M2.T[3] >> 4 & 255) * 0.1;
+    const nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls)));
+    if (!lay && nb > 16) return;
+    const bw = len / nb, w = cls === 6 || cls === 7 || cls === 14 ? 0.56 : 0.46;
+    const masonry = mat === 1 || mat === 2 || mat === 6;
+    const sill = cls === 1 || cls === 2 ? 0.9 : w > 0.5 ? 0.85 : 0.82;
+    const head = cls === 1 || cls === 2 ? 2.1 : w > 0.5 ? 2.45 : 2.22;
+    const put2 = wallBox(M2, u, v, tu, tv, tv, -tu);
+    const prev = M2.M[0];
+    M2.M[0] = MAT.TRIM;
+    if ((cls === CLS.ROW || cls === CLS.MULTI) && masonry && door > a + 0.798 && door < b - 0.798 && eave > found + 2.84 && !(flags & 8) && (!lay || lay.doors.length === 1)) {
+      const y = y0 + found;
+      for (const sign of [-1, 1]) {
+        const x = door + sign * 0.578;
+        put2(x - 0.075, x + 0.075, -8e-3, 0.098, y, y + 2.51, 31);
+        put2(x - 0.094, x + 0.094, 0.01, 0.135, y, y + 0.245, 31);
+        put2(x - 0.099, x + 0.099, 0.01, 0.136, y + 2.34, y + 2.525, 31);
+      }
+      put2(door - 0.694, door + 0.694, -0.012, 0.16, y + 2.512, y + 2.68, 31);
+      put2(door - 0.781, door + 0.781, -0.012, 0.237, y + 2.678, y + 2.765, 31);
+    }
+    for (let floor = 0; floor < Math.min(4, levels); floor++) {
+      if (!floor && flags & 8) continue;
+      const height = found + floor * fh;
+      const mask = lay ? M2.L[Math.min(floor, 2)] : 0;
+      const count = lay ? 24 : nb;
+      for (let slot = 0; slot < count; slot++) {
+        if (lay && !(mask & 1 << slot)) continue;
+        const centre2 = (slot + 0.5) * len / count;
+        if (centre2 < a + w + 0.14 || centre2 > b - w - 0.14) continue;
+        if (!floor && door >= 0 && Math.abs(centre2 - door) < (lay ? 0.92 : bw * 0.5 - 1e-3)) continue;
+        if (lay) {
+          if (!floor && lay.doors.some((d) => Math.abs(centre2 - d) < 1.08)) continue;
+          if (height + sill < 2.46 && lay.gar.some(([x, dbl]) => Math.abs(centre2 - x) < w + (dbl ? 2.51 : 1.4))) continue;
+          const gap = Math.min(23, Math.ceil((2 * w + 0.32) * 24 / len) - 1);
+          if (gap && mask & ((1 << Math.min(23, slot + gap) + 1) - 1 & ~((1 << Math.max(0, slot - gap)) - 1)) & ~(1 << slot)) continue;
+        }
+        const left = centre2 - w, right = centre2 + w, low = y0 + height + sill, top = y0 + height + head;
+        if (low > y0 + eave - 0.36) continue;
+        put2(left - 0.124, right + 0.124, -0.015, masonry ? 0.13 : 0.083, low - (masonry ? 0.153 : 0.094), low - 0.019, 31);
+        if (height + head + (masonry ? 0.24 : 0.104) < eave && height + head + 0.1 < found + (floor + 1) * fh)
+          put2(left - 0.107, right + 0.107, -0.015, masonry ? 0.073 : 0.055, top + 0.021, top + (masonry ? 0.218 : 0.098), 31);
+      }
+    }
+    M2.M[0] = prev;
+  }
   function wallOf(M2, u0, v0, u1, v1, ta, tb, over, yb, lift, len, info2) {
     const nu = (v1 - v0) / len, nv = -(u1 - u0) / len;
     const all = [];
@@ -5098,7 +5654,7 @@
     const wi = info2 ? info2(lo, hi - lo > 0.6, (tb - ta) * len) : null;
     M2.W[0] = len;
     M2.W[1] = wi ? wi[0] : 0;
-    M2.W[2] = wi ? wi[1] : 1;
+    M2.W[2] = wi ? wi[1] : 1 + 64 * 16;
     M2.W[3] = wi ? wi[2] : -1;
     const y0 = wi ? wi[3] : 0;
     for (let k = 0; k + 1 < ts.length; k++) {
@@ -5109,6 +5665,7 @@
       const c = M2.v(ub, hs[k + 1], vb, nu, 0, nv, len * t1, hs[k + 1] - y0), e = M2.v(ua, hs[k], va, nu, 0, nv, len * t0, hs[k] - y0);
       M2.quad(a, b, c, e);
     }
+    return wi;
   }
   function liftFrame(L2, reg, mx, my, ca, sa, g) {
     if (!L2) return null;
@@ -5453,10 +6010,35 @@
     const dv = real.dv, o = real.base + real.off[id];
     const nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
     if (!ns || nv < 3) return false;
+    if (B[k + 6] === CLS.CIVIC && !env.lift) {
+      const site3 = civicSite(env.mx, env.my, theta, nv);
+      if (site3) {
+        civicMesh(M2, site3, env, B[k + 13]);
+        if (site3 === "hall" || site3 === "library") {
+          const mat0 = M2.M, w0 = M2.W;
+          M2.M = [0, 0, CLS.CIVIC, B[k + 13]];
+          M2.W = [0, 0, 0, 0];
+          for (let i = 0; i < 16; i++) {
+            const r = h1(i, 317), t = h1(i, 886);
+            if (site3 === "hall") {
+              const u = -3.33 + (i % 2 ? 1 : -1) * (11.1 + (i >> 1) * 1.05);
+              shrub(M2, u, 35, env.groundAt(u, 35), 1, 0, 0, 1, 0.85, 0.71, 0.76 + 0.6 * r, 1, t);
+            } else {
+              const v = 16.02 - i * 0.91;
+              shrub(M2, -13.63, v, env.groundAt(-13.63, v), 0, 1, -1, 0, 0.65, 0.54, 0.51 + 0.48 * r, i % 3 ? 1 : 2, t);
+            }
+          }
+          M2.M = mat0;
+          M2.W = w0;
+        }
+        return true;
+      }
+    }
     const cls = B[k + 6], side = B[k + 8], mat = B[k + 12], seed = B[k + 13], yawOld = B[k + 4];
     const r1 = h1(id, seed * 7 + 1), r2 = h1(id * 3 + 5, seed + 11), r3 = h1(id + 77, seed * 3 + 2);
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
-    const y0 = clamp2(gmax - g, 0, 2.5), yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND[cls];
+    let y0 = clamp2(gmax - g, 0, 2.5);
+    const yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND[cls];
     M2.C[1] = M2.oy;
     const setM = (m) => {
       M2.M[0] = m;
@@ -5554,6 +6136,18 @@
       }
     }
     const frontLay = lays && front >= 0 ? lays.get(front) || null : null;
+    if (!LF && y0 > 0.65 && front >= 0 && isHome(cls) && (!frontLay || frontLay.doors.length)) {
+      const a = 3 * front, b = 3 * ((front + 1) % nv), dx = P2[b] - P2[a], dy = P2[b + 1] - P2[a + 1];
+      const len = Math.hypot(dx, dy);
+      if (len > 2.5) {
+        const d = frontLay ? frontLay.doors[0] : doorAt(len, cls, seed, M2.T[3]);
+        if (d > 0 && d < len) {
+          const grade = env.groundAt(P2[a] + (d * dx + 0.36 * dy) / len, P2[a + 1] + (d * dy - 0.36 * dx) / len);
+          const clearance = brickCore(cls, mat, env) ? 1.52 : split ? 0.65 : 0.89;
+          if (Number.isFinite(grade)) y0 = clamp2(grade + clearance, 0, y0);
+        }
+      }
+    }
     const yd = isHome(cls) ? yardOf(env.reg, id) : null, gw = gb(yd);
     const porches = isHome(cls) && !LF && !brickCore(cls, mat, env) ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay, mat) : null;
     const edgeDoor = /* @__PURE__ */ new Map();
@@ -5613,8 +6207,8 @@
               drop = pv.drop;
             }
           }
-          wallOf(M2, u0, v0, u1, v1, ta, tb, over, foot, lift, len, (lo, varies, plen) => {
-            if (plen < 1.2) return null;
+          const piece = wallOf(M2, u0, v0, u1, v1, ta, tb, over, foot, lift, len, (lo, varies, plen) => {
+            if (len < 1.2 && !lay) return null;
             const eave = Math.max(lo - y0 - (varies ? 0 : drop), 0.3);
             let flags = varies && plen > 3 ? 1 : 0;
             if (isFront) {
@@ -5625,7 +6219,7 @@
             if (plainRec) flags |= 16;
             if (lay) flags |= 64;
             if (split) return [eave, clamp2(Math.round((eave - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) + 64 * (flags | 32 | gw), door, y0];
-            const lev = clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60);
+            const lev = wallStoreys(cls, eave, B[k + 9], lay?.win);
             if (R3 === P2) {
               if (y0 + eave < edgeEave[i]) edgeEave[i] = y0 + eave;
               if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave, lev, y0 });
@@ -5633,6 +6227,8 @@
             }
             return [eave, lev + 64 * (flags | gw), door, y0];
           });
+          if (piece && (lay || isFront) && !LF && R3 === P2)
+            windowProfiles(M2, cls, mat, u0, v0, (u1 - u0) / len, (v1 - v0) / len, len, ta * len, tb * len, y0, lay);
         }
       }
     };
@@ -5707,7 +6303,7 @@
     const stepInfo = (lo, varies, plen) => {
       if (plen < 1.2) return null;
       const eave = Math.max(lo - y0, 0.3);
-      return [eave, clamp2(Math.round((eave - found - 0.3) / FLOOR[cls]), 1, 60) + 64 * ((varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0)), -1, y0];
+      return [eave, wallStoreys(cls, eave, B[k + 9]) + 64 * ((varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0)), -1, y0];
     };
     for (const [Q, pl] of clipped) {
       const n = Q.length / 3;
@@ -6143,10 +6739,10 @@
       }
     }
     if (!parsed) {
-      const roof = cap2 < 1e8 ? ROOF.FLAT : list[k + 7], wallH = cap2 < 1e8 ? Math.min(list[k + 5], cap2 - 0.6) : list[k + 5];
+      const roof = cap2 < 1e8 ? ROOF2.FLAT : list[k + 7], wallH = cap2 < 1e8 ? Math.min(list[k + 5], cap2 - 0.6) : list[k + 5];
       const r1 = h1(id, seed * 7 + 1);
-      const flat2 = roof === ROOF.FLAT;
-      const pitch = PITCH[cls] * (0.9 + 0.25 * r1) * (roof === ROOF.HIP ? 0.8 : 1);
+      const flat2 = roof === ROOF2.FLAT;
+      const pitch = PITCH[cls] * (0.9 + 0.25 * r1) * (roof === ROOF2.HIP ? 0.8 : 1);
       const He = y0 + wallH;
       if (cls === CLS.CANOPY) boxes.push([0, 0, w, d, He, 0, 0, He - 0.45]);
       else boxes.push([0, 0, w, d, He, flat2 ? 0 : w / 2 * pitch, 0]);
@@ -6334,7 +6930,7 @@
         if (cap2 < 1e8) {
           measured2 = false;
           list[k + 5] = Math.min(list[k + 5], cap2 - 0.6);
-          list[k + 7] = ROOF.FLAT;
+          list[k + 7] = ROOF2.FLAT;
           list[k + 11] = 0;
           list[k + 9] = clamp2(Math.floor(list[k + 5] / 3), 1, Math.max(1, list[k + 9]));
         }
@@ -11498,7 +12094,7 @@
   // src/stations.js
   var TILE = RS2 / 32;
   var GC = 64;
-  var COPPER = [134, 188, 162, 255];
+  var COPPER2 = [134, 188, 162, 255];
   var COPPER_ROOF = [104, 150, 128, 255];
   var STEEL_ROOF = [84, 86, 88, 255];
   var TACTILE = [222, 182, 38, 255];
@@ -11694,9 +12290,9 @@
       }
       plain();
       if (it.f & 8) {
-        M2.J[0] = COPPER[0];
-        M2.J[1] = COPPER[1];
-        M2.J[2] = COPPER[2];
+        M2.J[0] = COPPER2[0];
+        M2.J[1] = COPPER2[1];
+        M2.J[2] = COPPER2[2];
         M2.J[3] = 255;
         set(MAT.WALL, 4, 7);
         for (const i of back) {
@@ -12772,7 +13368,7 @@
   }
 
   // src/landmarks.js
-  var ROOF2 = { FLAT: 0, GABLED: 1, HIPPED: 2, PYRAMIDAL: 3, DOME: 4, ONION: 5, CONE: 6, SKILLION: 7 };
+  var ROOF3 = { FLAT: 0, GABLED: 1, HIPPED: 2, PYRAMIDAL: 3, DOME: 4, ONION: 5, CONE: 6, SKILLION: 7 };
   function landmarksIn(world2, ix, iy, s) {
     const S = world2.landmarks;
     if (!S) return false;
@@ -12966,11 +13562,11 @@
     M2.J[0] = M2.J[1] = M2.J[2] = M2.J[3] = 0;
   }
   function roofPlanes(q, p, zE, rh) {
-    if (q.r === ROOF2.FLAT || rh < 0.05) return [[0, 0, zE]];
+    if (q.r === ROOF3.FLAT || rh < 0.05) return [[0, 0, zE]];
     const o = obb2(p);
     if (!o) return [[0, 0, zE]];
     let { cx, cy, ux, uy, hl, hw } = o;
-    if (q.ro === 1 && (q.r === ROOF2.GABLED || q.r === ROOF2.HIPPED)) {
+    if (q.ro === 1 && (q.r === ROOF3.GABLED || q.r === ROOF3.HIPPED)) {
       [ux, uy] = [-uy, ux];
       [hl, hw] = [hw, hl];
     }
@@ -12978,10 +13574,10 @@
     const dv = [vx, vy, -(vx * cx + vy * cy)], eu = [ux, uy, -(ux * cx + uy * cy)];
     const plane = (k, f, z0) => [k * f[0], k * f[1], k * f[2] + z0];
     const s = rh / hw;
-    if (q.r === ROOF2.GABLED) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh)];
-    if (q.r === ROOF2.HIPPED) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh), plane(-s, eu, zE + s * hl), plane(s, eu, zE + s * hl)];
-    if (q.r === ROOF2.PYRAMIDAL) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh), plane(-rh / hl, eu, zE + rh), plane(rh / hl, eu, zE + rh)];
-    if (q.r === ROOF2.SKILLION) {
+    if (q.r === ROOF3.GABLED) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh)];
+    if (q.r === ROOF3.HIPPED) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh), plane(-s, eu, zE + s * hl), plane(s, eu, zE + s * hl)];
+    if (q.r === ROOF3.PYRAMIDAL) return [plane(-s, dv, zE + rh), plane(s, dv, zE + rh), plane(-rh / hl, eu, zE + rh), plane(rh / hl, eu, zE + rh)];
+    if (q.r === ROOF3.SKILLION) {
       if (q.rd === null || q.rd === void 0) return [plane(-rh / (2 * hw), dv, zE + rh / 2)];
       const sx = Math.sin(q.rd * Math.PI / 180), sy = Math.cos(q.rd * Math.PI / 180);
       let s0 = 1e9, s1 = -1e9;
@@ -13022,7 +13618,7 @@
     const gq = g + (q.g || 0);
     const zb = gq + q.b - (q.b > 0.05 ? 0 : 1 + (q.g || 0)), zt = gq + q.t;
     const rh = Math.max(0, Math.min(q.rh || 0, q.t - q.b - 0.3));
-    const zE = q.r === ROOF2.FLAT ? zt : zt - rh;
+    const zE = q.r === ROOF3.FLAT ? zt : zt - rh;
     const pl = roofPlanes(q, p, zE, rh);
     const cxp = p.reduce((s, v) => s + v[0], 0) / p.length, cyp = p.reduce((s, v) => s + v[1], 0) / p.length;
     let u = 0;
@@ -13088,7 +13684,7 @@
       }
       acc += L2;
     }
-    const prof = (s) => q.r === ROOF2.CONE ? [1 - s, s] : q.r === ROOF2.ONION ? [(1 + 0.32 * Math.sin(Math.min(1, s * 1.6) * Math.PI)) * Math.cos(s * Math.PI / 2), s] : [Math.cos(s * Math.PI / 2), Math.sin(s * Math.PI / 2)];
+    const prof = (s) => q.r === ROOF3.CONE ? [1 - s, s] : q.r === ROOF3.ONION ? [(1 + 0.32 * Math.sin(Math.min(1, s * 1.6) * Math.PI)) * Math.cos(s * Math.PI / 2), s] : [Math.cos(s * Math.PI / 2), Math.sin(s * Math.PI / 2)];
     for (let r = 0; r <= R3; r++) {
       const [f, hz] = prof(r / R3), row = [];
       for (const v of pts) row.push([cxp + (v[0] - cxp) * f, cyp + (v[1] - cyp) * f, zE + rh * hz]);

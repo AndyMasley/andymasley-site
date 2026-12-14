@@ -15423,6 +15423,10 @@ void main() {
       }
       reg.hf = { n: nF, b: fb, p: fp2, k: fk, len: fl, dv: dv2 };
     }
+    if (DECKS) {
+      separateCrossings(reg);
+      nDeck = reg.nDeck;
+    }
     clearLawrenceRamp(reg);
     const gw = reg.gw = Math.ceil((RS3 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
@@ -15477,6 +15481,7 @@ void main() {
       snapTunnelJoints(reg);
       easePortals(reg);
       snapTunnelMerges(reg);
+      joinTunnelForks(reg);
     }
     if (nDeck) {
       easeRims(reg);
@@ -16241,6 +16246,16 @@ void main() {
     if (Math.abs(h1 - hw) > 0.15 && L2 - s30 < T) out += (h1 - hw) / 2 * (1 - smoothstep(0, T, L2 - s30));
     return out;
   }
+  function deckHalfWidth(reg, ri2, s30) {
+    const hw = reg.rHw[ri2], en2 = reg.rEnd[ri2];
+    if (!en2 || en2 === 7 || reg.rCls[ri2] > 13) return hw;
+    const a = reg.rStart[ri2], len = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a];
+    const d = s30 - reg.cum[a], e = d < len * 0.5 ? 0 : 1;
+    if (en2 & 1 << e || Math.min(d, len - d) >= Math.min(40, 0.45 * len)) return hw;
+    if (!reg.endHw) endHw(reg);
+    const next = reg.endWay[ri2 * 2 + e];
+    return next >= 0 && reg.rEnd[next] ? paintHw(reg, ri2, d) : hw;
+  }
   function onOtherWay(reg, lx2, ly2, z, ri2, deckOnly) {
     const gw = reg.gw, cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
     if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return false;
@@ -16366,6 +16381,71 @@ void main() {
     cum[deck] = cum[deck - 1] + Math.hypot(X - px2[deck - 1], Y - py2[deck - 1]);
     cum[a] = cum[b] - Math.hypot(X - px2[b], Y - py2[b]);
     return true;
+  }
+  var crossings = [
+    // class, vertices, first xyz, last xyz, upper span (2) or underpass (4)
+    [3, 8, 220774.15, 143870.1, 41.65, 220748.95, 143892.7, 41.65, 2],
+    // Route 129 over US 1
+    [6, 3, 220817.4, 143909.1, 41.5, 220768.1, 143910.7, 41.55, 2],
+    // Salem Street above both carriageways
+    [7, 8, 220813.35, 143956.55, 41.25, 220846.9, 143940.7, 41.15, 2],
+    // north return ramp over the same cut
+    [6, 2, 209540.8, 130814.95, 2.2, 209566.55, 130822.55, 2, 4],
+    // Alewife station access
+    [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
+    // Storrow Drive ramp
+    [1, 5, 216440.75, 125314.1, -2.5, 216455.95, 125358.95, 2.05, 2],
+    // South Bay rising link
+    [1, 15, 216455.95, 125358.95, 2.05, 216492.2, 125589.5, 2.75, 2],
+    [1, 7, 199286.6, 124600.05, 25.8, 199259.65, 124551.5, 28.4, 2],
+    // ramp over the Pike approach
+    [0, 12, 215649.1, 127492.15, 1.9, 215552.7, 127455.3, 0.7, 4]
+    // Route 3 beneath Route 28
+  ];
+  function separateCrossings(reg) {
+    const { px: px2, py: py2, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
+    for (const [cls, n, x, y, z, u, v, h, kind] of crossings) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS3 + RM || Y > RS3 + RM) continue;
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (rEnd[i] || rTun[i] || rCount[i] !== n || rCls[i] !== cls) continue;
+        const a = rStart[i], b = a + n - 1;
+        if (Math.hypot(px2[a] - X, py2[a] - Y, pz[a] - z) > 0.09 || Math.hypot(px2[b] + reg.x0 - u, py2[b] + reg.y0 - v, pz[b] - h) > 0.09) continue;
+        rFlags[i] |= kind;
+        if (kind === 2) {
+          rEnd[i] = 4;
+          reg.nDeck++;
+        } else {
+          rTun[i] = 1;
+          reg.nTun++;
+        }
+      }
+    }
+  }
+  function joinTunnelForks(reg) {
+    const { rTun, rCls, rStart, rCount, px: px2, py: py2, pz, cum } = reg;
+    for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS3 + RM || Y > RS3 + RM) continue;
+      const branches = [];
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
+        const a = rStart[i], b = a + rCount[i] - 1;
+        for (const q of [a, b]) if (Math.hypot(px2[q] - X, py2[q] - Y) < 0.06)
+          branches.push({ a, b, q, i, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
+      }
+      if (branches.length !== 3 || counts.some((n) => !branches.some((r) => r.n === n))) continue;
+      const heights = branches.map((r) => r.z), gap = Math.max(...heights) - Math.min(...heights);
+      if (gap < 1.2 || gap > 3 || branches.some((r) => r.len < 40 || r.z > -2.5 || r.z < -7)) continue;
+      const joint = heights.reduce((a, b) => a + b) / 3;
+      for (const r of branches) {
+        reg.rTunJ[r.i] |= r.q === r.a ? 1 : 2;
+        for (let k = r.a; k <= r.b; ++k) {
+          const d = Math.abs(cum[k] - cum[r.q]);
+          if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
+        }
+      }
+    }
   }
   function highwayBed(reg, lx2, ly2, main, scratch) {
     const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
@@ -16938,7 +17018,8 @@ void main() {
         if (tun && (t < 0 || t > 1) && pastDeckEnd(reg, ri3, lx2, ly2, DECK_JOINT, ~reg.rTunJ[ri3] & 3)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ux2 - dx3 * t, ey2 = uy2 - dy3 * t;
-        const d = Math.sqrt(ex2 * ex2 + ey2 * ey2), edge = d - rHw[ri3] - (tun ? WALL_GAP : 0);
+        const width = en2 ? deckHalfWidth(reg, ri3, reg.cum[pi2] + Math.sqrt(l2) * t) : rHw[ri3];
+        const d = Math.sqrt(ex2 * ex2 + ey2 * ey2), edge = d - width - (tun ? WALL_GAP : 0);
         if (!deck && edge < 0 && rCls[ri3] <= 9) {
           if (rCls[ri3] <= 3) highway = true;
           if (firstRoad < 0) firstRoad = ri3;
@@ -16975,6 +17056,7 @@ void main() {
       o.side = bside;
       o.z = reg.pz[bi2] + (reg.pz[bi2 + 1] - reg.pz[bi2]) * bt2;
       o.s = reg.cum[bi2] + len * bt2;
+      if (reg.rEnd[ri2]) o.hw = deckHalfWidth(reg, ri2, o.s);
       o.tx = dx2 * il;
       o.ty = dy2 * il;
       return best;
@@ -17474,7 +17556,8 @@ void main() {
         if (t < 0 && en2 & 1 && pi2 === a02 || t > 1 && en2 & 2 && pi2 + 1 === b02) continue;
         if ((t < 0 || t > 1) && pastDeckEnd(reg, ri2, lx2, ly2)) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex2 = ux2 - dx2 * t, ey2 = uy2 - dy2 * t, ed2 = Math.sqrt(ex2 * ex2 + ey2 * ey2) - rHw[ri2];
+        const sAt = cum[pi2] + Math.sqrt(l2) * t;
+        const ex2 = ux2 - dx2 * t, ey2 = uy2 - dy2 * t, ed2 = Math.sqrt(ex2 * ex2 + ey2 * ey2) - deckHalfWidth(reg, ri2, sAt);
         if (ed2 >= 2.6) continue;
         if (ed2 > 0 && gi2.edge < 0) continue;
         const z = pz[pi2] + (pz[pi2 + 1] - pz[pi2]) * t;
@@ -17483,7 +17566,6 @@ void main() {
           gi2.deckRoad = ri2;
           gi2.deckReg = reg;
         }
-        const sAt = cum[pi2] + Math.sqrt(l2) * t;
         let along = 1e9;
         if (en2 & 1) along = sAt - cum[a02];
         if (en2 & 2) along = Math.min(along, cum[b02] - sAt);
@@ -17589,6 +17671,7 @@ void main() {
       o.side = bside;
       o.z = reg.pz[bi2] + (reg.pz[bi2 + 1] - reg.pz[bi2]) * bt2;
       o.s = reg.cum[bi2] + len * bt2;
+      if (reg.rEnd[ri2]) o.hw = deckHalfWidth(reg, ri2, o.s);
       o.tx = dx2 * il;
       o.ty = dy2 * il;
       return o.d;
@@ -17598,7 +17681,7 @@ void main() {
     onWayZ(reg, ri2, mx2, my2) {
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n = reg.rCount[ri2], px2 = reg.px, py2 = reg.py, pz = reg.pz, en2 = reg.rEnd[ri2];
       if (pastDeckEnd(reg, ri2, lx2, ly2, 0.3)) return null;
-      let best = 1e18, z = null;
+      let best = 1e18, z = null, station = 0;
       for (let q = a; q < a + n - 1; q++) {
         const dx2 = px2[q + 1] - px2[q], dy2 = py2[q + 1] - py2[q], l2 = dx2 * dx2 + dy2 * dy2;
         if (l2 < 1e-6) continue;
@@ -17609,10 +17692,11 @@ void main() {
         const ex2 = lx2 - px2[q] - dx2 * t, ey2 = ly2 - py2[q] - dy2 * t, d2 = ex2 * ex2 + ey2 * ey2;
         if (d2 < best) {
           best = d2;
+          station = reg.cum[q] + Math.sqrt(l2) * t;
           z = pz[q] + (pz[q + 1] - pz[q]) * t;
         }
       }
-      return z !== null && Math.sqrt(best) - reg.rHw[ri2] < 0.35 ? z : null;
+      return z !== null && Math.sqrt(best) - deckHalfWidth(reg, ri2, station) < 0.35 ? z : null;
     }
     // The floor of tunnel way ri of region reg under (mx, my), or null where the point is off its roadway (more than
     // 0.35 m past its edge) or past one of its ends (a portal, or a joint's width past where the next tunnel way runs
@@ -19194,6 +19278,31 @@ void main() {
 }
 `
   );
+  var SURVEY = (
+    /* glsl */
+    `
+uniform vec4 uSurvey;
+uniform vec3 uSurveyA, uSurveyB;
+uniform float uSurveyOk[16];
+float sampleSurvey(vec2 offset, out vec2 coord) {
+  vec3 q = vec3(offset,1.);
+  vec2 box = vec2(dot(q,uSurveyA),dot(q,uSurveyB));
+  vec2 limitG = min(box,4.-box);
+  vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
+  coord = cell*.25;
+  vec2 side = fract(cell)-.5;
+  ivec2 ij = clamp(ivec2(cell),ivec2(0),ivec2(3));
+  int i = ij.x, j = 4*ij.y;
+  int ix = (i+(side.x<0.?3:1))%4, jy = (j+(side.y<0.?12:4))%16;
+  vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
+  float have = uSurveyOk[i+j];
+  have = min(have, mix(1.,uSurveyOk[ix+j],seam.x));
+  have = min(have, mix(1.,uSurveyOk[i+jy],seam.y));
+  have = min(have, mix(1.,uSurveyOk[ix+jy],seam.x*seam.y));
+  return have*smoothstep(.06,.46,min(limitG.x,limitG.y));
+}
+`
+  );
   var TERRAIN_FS = (
     /* glsl */
     `
@@ -19237,13 +19346,28 @@ void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,in
   surfaceG=mix(surfaceG,vec3(.25,.108,.067)*(.85+.3*grain+.15*joints),red);
   surfaceG=mix(surfaceG,stone,1.-smoothstep(5.-aa,5.+aa,court));
   // Painted bays across Main Street. Align both rows to the aisle.
+  // Concrete aprons and walk connections, with a square end against
+  // the curb. Keep the old land cover from cutting through the common.
+  vec2 rG=p-vec2(442.,467.);
+  vec2 lawnPt=vec2(dot(rG,vec2(.947,-.321)),dot(rG,vec2(.321,.947)));
+  float grass=min(min(lawnPt.x+161.,160.-lawnPt.x),min(lawnPt.y+24.,102.-lawnPt.y));
+  float green=smoothstep(-aa,aa,grass);
+  land=mix(land,vec3(.103,.151,.046)*(.71+.53*grain),green);
+  lawn=mix(lawn,1.,green); paving*=1.-green;
+  float link=min(pathTo(p,vec2(387.,436.),vec2(410.,467.))-4.2,pathTo(p,vec2(334.,482.),vec2(358.,553.))-8.);
+  link=min(link,pathTo(p,vec2(580.,615.),vec2(665.,595.))-5.);
+  link=min(link,pathTo(p,vec2(650.,604.),vec2(664.,653.))-18.);
+  float aprons=1.-smoothstep(-aa,aa,link);
+  surfaceG=mix(surfaceG,stone,aprons*(1.-walkG));walkG=max(walkG,aprons);
   vec2 a=p-vec2(294.,302.);
   vec2 lot=vec2(dot(a,vec2(.819,-.574)),dot(a,vec2(.574,.819)));
   float span=min(min(lot.x,197.-lot.x),min(lot.y,78.-lot.y));
   float lots=smoothstep(-aa,aa,span);
+  float apron=1.-smoothstep(-aa,aa,pathTo(p,vec2(267.,210.),vec2(421.,124.))-11.);
+  lots=max(lots,apron);
   float edge=min(lot.y,78.-lot.y);
   float stripe=abs(fract((lot.x+1.)/11.6)-.5)*11.6;
-  float paint=(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
+  float paint=(1.-apron)*(1.-smoothstep(.23-aa,.23+aa,stripe))*(1.-smoothstep(22.-aa,22.+aa,edge))*min(1.,.58/aa);
   vec3 bay=mix(vec3(.116,.114,.11)*(.91+.18*grain),vec3(.68,.65,.56),paint);
   float k=max(walkG,lots);
   land=mix(land,mix(surfaceG,bay,lots),k);
@@ -19253,9 +19377,7 @@ void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,in
 uniform sampler2D uZone;          // metres into the hull's glass, on a square-root scale
 uniform float uZoneRange;
 uniform sampler2DArray uGndTex;   // grass, forest floor, soil (the Webster drive's ground tiles)
-uniform vec4 uSurvey;
-uniform vec3 uSurveyA, uSurveyB;
-uniform float uSurveyOk[16];
+${SURVEY}
 uniform sampler2DArray uMatTex;   // the surface set: asphalt is layer 2, concrete 3, granite 4
 uniform vec2 uTex0;               // this chunk's corner, modulo 48 m, so texture coordinates stay small and exact
 uniform vec2 uUvScale;            // 1 / the map's size: a map point's place on the whole-map textures (cover, sdf)
@@ -20087,24 +20209,11 @@ void main() {
   // Use relative contrast to keep parked cars and the original sun's
   // shadows subdued. Do this before road paint, curbs, wear and snow.
   if (uSurvey.w > .5 && dist < 133. && kLc > 0. && lc < 20 && paved < .99) {
-    vec3 relG = vec3(m-uSurvey.xy,1.);
-    vec2 box = vec2(dot(relG,uSurveyA),dot(relG,uSurveyB));
-    vec2 limitG = min(box,4.-box);
-    float amount = smoothstep(.06,.46,min(limitG.x,limitG.y)) *
+    vec2 coordG;
+    float amount = sampleSurvey(m-uSurvey.xy,coordG) *
         smoothstep(.06,.22,uSunCol.r)*(1.-uWinter)*(1.-smoothstep(90.,133.,dist));
     if (amount > .001) {
-      vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
-      vec2 side = fract(cell)-.5;
-      ivec2 indexG = ivec2(cell);
-      int k = indexG.x+indexG.y*4;
-      float have = uSurveyOk[k];
-      int kx = (indexG.x+(side.x<0.?3:1))%4, ky = (indexG.y+(side.y<0.?3:1))%4;
-      vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
-      have = min(have, mix(1.,uSurveyOk[kx+4*indexG.y],seam.x));
-      have = min(have, mix(1.,uSurveyOk[indexG.x+4*ky],seam.y));
-      amount *= have;
-      // This texture uses the material set's existing sRGB decode.
-      vec3 sampleG = vec3(cell*.25,8.);
+      vec3 sampleG = vec3(coordG,8.);
       float lodG = clamp(log2(max(.22,fp)/.22),0.,3.);
       vec3 sig = textureLod(uMatTex,sampleG,lodG).rgb;
       vec4 contextG = textureLod(uMatTex,sampleG,4.);
@@ -20489,27 +20598,65 @@ void main() {
 // The falloff and the broad highlights model rough glass and clear coat.
 uniform sampler2D uStreetscape;
 uniform vec4 uGridEye;
+// One local texture for the horizon and wall/leaf colour. Look up the
+// highest obstruction over each 3 m square, and reject the air below a
+// tree crown. Coordinates stay in the local tangent frame.
+vec2 gridUV(vec2 metres) {
+  return clamp(metres,vec2(1.5),vec2(382.5))/vec2(384.,768.);
+}
 vec3 localMirror(vec3 ray, vec3 rel, vec3 up, vec3 sky, float tilt) {
-  vec3 north = vec3(0.,up.z,-up.y);
-  vec3 o = uGridEye.xyz + vec3(rel.x, dot(rel,north), dot(rel,up));
-  vec3 d = vec3(ray.x,dot(ray,north),dot(ray,up)+tilt);
-  float k = smoothstep(-0.23,0.36,d.z);
-  vec3 env = mix(vec3(.32,.235,.155),vec3(1.48,1.41,1.34),k);
-  if (uGridEye.w>0. && d.z>-.4 && d.z<.94) {
-    float hit = 0., leaf = 0.;
+  vec3 north=vec3(0.,up.z,-up.y);
+  vec3 o=uGridEye.xyz+vec3(rel.x,dot(rel,north),dot(rel,up));
+  vec3 d=vec3(ray.x,dot(ray,north),dot(ray,up)+tilt);
+  float k=smoothstep(-.23,.36,d.z);
+  vec3 env=mix(vec3(.32,.235,.155),vec3(1.48,1.41,1.34),k);
+  if(uGridEye.w>0. && d.z>-.48 && d.z<.94) {
+    float hit=0.,leaf=0.;
+    vec3 tint=vec3(0.);
     for(int i=0;i<13;i++) {
-      float t = 3.2+float(i)*(2.2+.265*float(i));
-      vec3 q = o + t*d;
-      vec2 h = texture2D(uStreetscape,q.xy/384.).rg;
-      float f = smoothstep(-1.35,1.35,h.r*127.5-q.z) * smoothstep(0.,.05,h.r)
-              * (1.-smoothstep(26.,72.,t)) * (1.-hit);
-      hit += f; leaf += f*h.g;
+      float t=3.2+float(i)*(2.2+.265*float(i));
+      vec3 q=o+t*d;
+      vec2 cell=gridUV(q.xy);
+      vec4 h=texture2D(uStreetscape,cell);
+      float above=q.z-h.b*127.5;
+      float f=smoothstep(-1.35,1.35,h.r*127.5-q.z)*smoothstep(0.,.05,h.r)
+             *(1.-smoothstep(26.,72.,t))*(1.-hit)*mix(1.,smoothstep(-1.,1.,above),h.g);
+      if(f>.004) {
+        vec4 c=texture2D(uStreetscape,cell+vec2(0.,.5));
+        vec3 color=c.rgb/max(c.a,.25);
+        float storey=fract(above/max(2.4,h.a*7.96875));
+        float glazing=smoothstep(.17,.37,storey)*(1.-smoothstep(.68,.89,storey));
+        vec3 wall=(vec3(.105)+.92*color*color)*(1.-.35*glazing);
+        tint+=mix(wall,vec3(.17,.246,.095),h.g)*f;
+        hit+=f;
+        if(hit>.985) break;
+      }
     }
-    vec3 built = vec3(.43,.29,.215), foliage = vec3(.19,.255,.105);
-    env = mix(env, built, hit*uGridEye.w);
-    env += (foliage-built)*leaf*uGridEye.w;
+    env=env*(1.-hit*uGridEye.w)+tint*uGridEye.w;
   }
-  return sky * env;
+  return sky*env;
+}
+// The sky visible to a window varies from the foot of a street canyon
+// to its cornices. Three azimuths, three distances. Each gets the
+// maximum elevation, so one tall building cannot shade a wall twice.
+float streetEnclosure(vec3 N,vec3 rel,vec3 up) {
+  vec3 north=vec3(0.,up.z,-up.y);
+  vec3 o=uGridEye.xyz+vec3(rel.x,dot(rel,north),dot(rel,up));
+  vec2 dir=vec2(N.x,dot(N,north));
+  vec2 side=vec2(-dir.y,dir.x);
+  float cover=0.;
+  for(int i=-1;i<=1;i++) {
+    vec2 axis=(dir+float(i)*side)*(i==0?1.:.7071);
+    float skyline=0.;
+    for(int j=0;j<3;j++) {
+      float d=j==0?6.:(j==1?15.:32.);
+      vec2 h=texture2D(uStreetscape,gridUV(o.xy+d*axis)).rg;
+      float rise=max(0.,127.5*h.r-o.z);
+      skyline=max(skyline,rise*inversesqrt(d*d+rise*rise)*(1.-.52*h.g));
+    }
+    cover+=skyline*(i==0?.44:.28);
+  }
+  return cover;
 }
 `
   );
@@ -21032,6 +21179,18 @@ void main() {
         alb *= mix(1.0, 0.6 + 0.62 * smoothstep(0.22, 0.78, cln), detail);
         N = normalize(mix(N, Nb, 0.8 * detail));
         leafK = mix(1.0, smoothstep(0.04, 0.2, abs(dot(N, V)) + (cln - 0.56) * 0.5), detail);
+        // Break up the broad smooth lobes, especially when full leaf
+        // geometry is disabled. World space grain stays put in motion.
+        float fine=1.-smoothstep(.09,.36,length(fwidth(vRel)));
+        if (fine>.01 && uSunCol.x>.06) {
+          vec2 pLeaf=vec2(P.x+.54*P.z,P.y-.76*P.z);
+          float spray=fNoise(pLeaf*3.6);
+          float tips=fNoise(pLeaf*8.15+spray*1.24);
+          float amount=fine*detail*smoothstep(.06,.22,uSunCol.x);
+          alb*=1.+amount*(.83*(spray-.5)+.49*(tips-.5));
+          float thin=smoothstep(.21,.57,cln*.52+spray*.30+tips*.18);
+          leafK*=mix(1.,thin,amount*(1.-smoothstep(.08,.82,abs(dot(N,V)))));
+        }
       }
     #endif
     float sd; vec3 Ts = sunTrans(P, Ld, sd); sunE = uSunCol * Ts;
@@ -21784,6 +21943,7 @@ void main() {
   vNor = normalize(mat3(modelMatrix) * normal);
   vUV = aUV; vW = aW; vM = aM;
   float mat = aM.x, clad = aM.y, cls = aM.z, seed = aM.w;
+  if (mat==1. || mat==3.) vW.w=aK.w;
   bool pitched = mat < 1.5;
   int tb = int(aT.w + 0.5);
   vColB = (tb & 1) != 0 ? photoWall(rgb565(aT.x)) : trimColor(clad, cls, seed);
@@ -21831,6 +21991,9 @@ ${SURFACE_SHADING}
 ${STREET_PAINT}
 ${PAVEMENT}
 ${COAST}
+${SURVEY}
+uniform vec2 uSurveyNorth;
+uniform float uLocalHour;
 uniform sampler2DArray uMatTex;      // clapboard, shingles, asphalt, concrete, granite, foundation, cedar, brick
 uniform float uLights;
 uniform vec3 uSkyRefl;
@@ -21972,7 +22135,7 @@ void main() {
     float sw = len / 24.0, layGap = 1e3;
     if (lay) {
       float mf = fl < 0.5 ? vL.x : (fl < 1.5 ? vL.y : vL.z);
-      uint m = uint(mf + 0.5);
+      uint m = uint(mf);
       int si = int(clamp(floor(u / sw), 0.0, 23.0)), best = -1;
       float bd = 1e3;
       for (int k = -4; k <= 4; k++) {
@@ -22053,7 +22216,7 @@ void main() {
     float auc = len * 0.5;
     bool attic = gableEnd;
     if (lay) {
-      uint am = uint(vL.w + 0.5);
+      uint am = uint(vL.w);
       attic = gableEnd && am != 0u;
       if (attic) {
         int si = int(clamp(floor(u / sw), 0.0, 23.0));
@@ -22113,7 +22276,18 @@ void main() {
       alb *= 1.+daySurface*detailK*lip*(.24*ledge-.46*line-.25*headShade);
     }
     if (shut > 0.0) alb = mix(alb, vColD * (0.75 + 0.25 * step(0.5, fract(fv / 0.07))), shut);
-    alb = mix(alb, trim, clamp(frame, 0.0, 1.0));
+    // Rolled edge of a jamb, a thin shadow in the return and reflected
+    // sky on the sill. The actual measured opening is unchanged.
+    vec3 frameColor=trim;
+    if(daySurface>0. && frame>.001 && !plain) {
+      float jambEdge=abs(abs(wp.x)-ww);
+      float bevel=seg(jambEdge,.014,.039,px.x);
+      float rebate=seg(jambEdge,.042,.065,px.x);
+      float under=seg(wp.y,head,head+.10,px.y);
+      float strength=(1.-smoothstep(.02,.09,max(px.x,px.y)))*daySurface;
+      frameColor*=1.+strength*(.19*bevel-.38*rebate-.22*under);
+    }
+    alb = mix(alb, frameColor, clamp(frame, 0.0, 1.0));
     // foundation
     float fnd = 1.0 - seg(v, found, 1e3, px.y);
     if (deep) fnd *= seg(v, found - 0.7, found + 1.0, px.y);
@@ -22578,6 +22752,78 @@ void main() {
     alb = ac * (0.9 + 0.1 * vnoise(uv * vec2(3.0, 9.0)));
     alb = mix(alb, SNOW, uWinter * step(0.6, dot(N, up)));
     relief = 0.0; reliefMask = 0.0; finishMask = 0.4; roughness = 0.85;
+  } else if (mat == 39) {
+    // The three Webster elevations. w.xyz carries linear reflectance.
+    alb=vW.xyz;
+    if (clad==1 || clad==2 || clad==4) {
+      vec3 detail=surf(clad==1 ? 7 : (clad==4 ? 1 : 3),uv);
+      alb*=mix(vec3(1.),detail,clad==2?.48:.82);
+      relief=surfaceHeight(detail,.006);
+      reliefMask=1.; finishMask=1.;
+      if (clad==1) {
+        vec2 brick=uv/vec2(.204,.07);
+        brick.x+=.5*mod(floor(brick.y),2.);
+        vec2 edge=(.5-abs(fract(brick)-.5))*vec2(.204,.07);
+        float joint=1.-smoothstep(.001,.006+px.y,min(edge.x,edge.y));
+        float k=1.-smoothstep(.017,.079,max(px.x,px.y));
+        alb*=1.+k*.23*(hash2(ivec2(floor(brick)))-.5);
+        alb=mix(alb,vec3(.32,.29,.23),joint*k*.43);
+        relief-=joint*k*.005;
+      }
+    } else if(clad==3) {
+      float grain=vnoise(uv*vec2(1.9,66.));
+      alb*=.8+.39*grain;
+      alb*=1.-.43*seg(fract(uv.y/.19),0.,.032,.03)*(1.-smoothstep(.02,.09,px.y));
+    } else if(clad>=5 && clad<=7) {
+      float wh=hash2(ivec2(int(seed),int(vW.w)));
+      float wh2=hash2(ivec2(7,int(vW.w)*3+int(seed)));
+      vec2 g=2.*uv-1.;
+      paneTilt=(wh-.5)*.4;
+      float bars=0.;
+      if(clad==7) {
+        vec2 pitch=vec2(4.,6.);
+        vec2 bar=abs(fract(uv*pitch+.5)-.5)/pitch;
+        bars=max(1.-smoothstep(.006,.012+px.x,bar.x),1.-smoothstep(.003,.008+px.y,bar.y));
+        bars*=1.-smoothstep(.024,.105,max(px.x,px.y));
+        bars=max(bars,1.-smoothstep(.012,.017+px.y,abs(uv.y-.5)));
+      }
+      glass=1.-bars;
+      vec2 room=uv-vec2(dot(V,cross(up,N)),dot(V,up))*.48/max(.3,dot(N,V));
+      float ceiling=smoothstep(.6,1.,room.y);
+      vec3 roomWall=mix(vec3(.018,.017,.014),vec3(.146,.122,.093),ceiling);
+      alb=mix(alb,roomWall,.44+.31*wh2)*(.62+.38*uv.y);
+      if(clad==6) {
+        // The library's reading rooms are stacked behind the printed
+        // glass. Their slab, shelves and ceiling strips recede together.
+        vec2 dir=vec2(dot(V,cross(up,N)),dot(V,up))/max(.24,dot(N,V));
+        vec2 floorUV=vec2(uv.x+vW.w,uv.y*2.);
+        vec2 back=floorUV-dir*vec2(1.7,.63);
+        float lights=seg(fract(back.y),.80,.837,.034)*seg(fract(back.x*.46),.12,.89,.046);
+        float library=seg(fract(back.y),.06,.46,.03)*seg(fract(back.x*.67),.12,.78,.06);
+        float shelf=fract(back.y*9.);
+        vec3 books=mix(vec3(.058,.038,.026),vec3(.17,.105,.062),fract(floor(back.x*11.)*.387));
+        alb=mix(vec3(.016,.032,.039),books*(.5+.5*seg(shelf,.12,.89,.14)),library*.57);
+        alb+=vec3(.37,.289,.166)*lights+vec3(.014,.019,.023)*smoothstep(.16,.83,uv.y);
+        alb*=1.-.51*seg(uv.y,.461,.511,.01);
+        glass*=.93;
+      }
+      alb=mix(alb,vec3(.085,.08,.07),bars);
+      vec3 lamp=mix(vec3(1.,.70,.36),vec3(.95,.90,.78),step(.8,wh2))*(.55+.45*wh2);
+      vec2 lq=vec2(g.x-(wh2-.5)*.9,(g.y-.38)*1.6);
+      float glow=.42+.58*exp(-dot(lq,lq)*1.3);
+      emis+=lamp*dark*step(.58,wh)*glass*glow*mix(.5,1.,smoothstep(25.,170.,dist));
+    } else if(clad==8) {
+      vec2 d=2.*uv-1.;
+      float rC=length(d);
+      float hr=uLocalHour*6.2831853;
+      vec2 a=vec2(sin(hr),cos(hr)), b=vec2(sin(hr/12.),cos(hr/12.));
+      float tick=abs(fract(atan(d.x,d.y+.00001)*1.9098593+.5)-.5);
+      float aa=min(.15,max(px.x,px.y)*1.6);
+      float ink=max(seg(rC,.90,1.,aa),seg(rC,.64,.87,aa)*(1.-smoothstep(.07,.12+aa,tick)));
+      ink=max(ink,seg(dot(a,d),-.1,.74,aa)*(1.-smoothstep(.022,.041+aa,abs(dot(a,d.yx*vec2(-1.,1.))))));
+      ink=max(ink,seg(dot(b,d),-.1,.52,aa)*(1.-smoothstep(.041,.062+aa,abs(dot(b,d.yx*vec2(-1.,1.))))));
+      alb=mix(alb,vec3(.014,.012,.009),ink);
+    }
   } else if (mat >= 20) {
     alb = coastSurface(mat, uv, RC - r, vW, seed, vRel, N, roughness);
   } else if (mat >= 11) {
@@ -22586,7 +22832,12 @@ void main() {
 
   float ndl = max(dot(N, Ld), 0.0);
   float sh = sunShadow(vRel, N, Ld);
-  vec3 E = sunE0 * ndl * sh + ambient(N, up) * occ;
+  float enclosure=0.;
+  if (daySurface>0. && uGridEye.w>0. && (mat==0 || mat==39) && dist<107. && abs(dot(N,up))<.24)
+    enclosure=streetEnclosure(N,vRel,up)*daySurface*uGridEye.w*(1.-smoothstep(68.,107.,dist));
+  // Obstructed sky reduces indirect light, not sunlight. Retain a
+  // warmer contribution from the road and surrounding walls.
+  vec3 E = sunE0 * ndl * sh + ambient(N, up) * occ * (1.-vec3(.43,.49,.55)*enclosure);
   if (mat == 18 || mat == 19) {
     // inside a tunnel the daylight from the nearest portal (uv.x: metres to it along the tunnels) dies away within a few
     // tens of metres, and the lamps light the rest, day and night (less after dark, when eyes have adapted)
@@ -22595,10 +22846,37 @@ void main() {
     float lamps = 0.16 * dot(sunE0 + uAmbIrr, vec3(0.333)) * (1.0 - dark) + 0.30 * dark;
     E = E * day + vec3(1.0, 0.91, 0.76) * lamps * (mat == 19 && int(vW.x + 0.5) == 2 ? 0.45 : 1.0);
   }
+  // In the existing daytime cache, resolve the roof itself. Keep the
+  // measured median as albedo. Suppress vegetation, deep shade and the
+  // low frequency illumination of the source flight. The extrapolation
+  // of the map tangent over 140 m errs by less than a centimetre.
+  bool civicRoof=mat==39 && clad==4;
+  if ((civicRoof || ((mat==1 || mat==3) && vW.w>.5)) &&
+      uSurvey.w>.5 && dist<140. && daySurface>0. && dot(up,N)>.45) {
+    vec2 offset=vec2(P.x+${(L / 2).toFixed(3)}-uSurvey.x,dot(P.yz,uSurveyNorth)*(RC/r));
+    vec2 coord;
+    float amount=sampleSurvey(offset,coord)*daySurface*(1.-uWinter)*(1.-smoothstep(94.,140.,dist));
+    if(amount>.001) {
+      vec3 addr=vec3(coord,9.);
+      float footprint=max(length(relDx),length(relDy));
+      float lod=clamp(log2(max(.22,footprint)/.22),0.,3.6);
+      vec3 fine=textureLod(uMatTex,addr,lod).rgb;
+      vec3 broad=textureLod(uMatTex,addr,4.).rgb;
+      vec3 Y=vec3(.2126,.7152,.0722);
+      float y=dot(fine,Y), mean=dot(broad,Y);
+      float green=fine.g-max(fine.r,fine.b);
+      float confidence=(1.-smoothstep(.018,.065,green))*smoothstep(.009,.042,y);
+      float ratio=clamp((y+.032)/(mean+.032),.32,3.2);
+      vec3 pigment=clamp((fine+.06)/(y+.06),vec3(.76),vec3(1.24));
+      float weight=amount*confidence*(mat==1?.65:.84);
+      alb*=mix(vec3(1.),mix(vec3(1.),pigment,.57)*ratio*clamp(.78+mean, .80,1.26),weight);
+      if (mat!=1) relief+=weight*clamp(ratio-1.,-.7,.7)*.085;
+    }
+  }
   // after rain: roofs and paving soaked and darker, walls a little (the eaves keep most of the rain off them); the
   // sky's sheen on the roofs below
   // winter: snow on the roofs pitched under about 55 degrees and on the flat ones, drifting a little
-  if (uWinter > 0.0 && (mat == 1 || mat == 3)) alb = mix(alb, SNOW * (0.9 + 0.2 * fract(sin(dot(floor(uv * 0.7), vec2(12.9898, 78.233))) * 43758.5453)), uWinter * smoothstep(0.5, 0.78, dot(N, up)));
+  if (uWinter > 0.0 && (mat == 1 || mat == 3 || civicRoof)) alb = mix(alb, SNOW * (0.9 + 0.2 * fract(sin(dot(floor(uv * 0.7), vec2(12.9898, 78.233))) * 43758.5453)), uWinter * smoothstep(0.5, 0.78, dot(N, up)));
   float wetRoof = 0.0;
   if (uWet > 0.0 && mat != 19) {
     wetRoof = mat == 1 ? uWet : 0.0;
@@ -22622,10 +22900,10 @@ void main() {
       // fabricated reflected streetscape. Close windows also catch the sun.
       float sky = 0.55 + 0.80 * smoothstep(-0.25, 0.75, dot(reflect(-V, N), up) + paneTilt * 0.22);
       col += uSkyRefl * (sky - 1.0) * fres * glass * (0.9 * daySurface * finishK);
-      if (mat == 0 && dist < 85.0 && uGridEye.w>0.) {
+      if ((mat == 0 || mat == 39) && dist < 85.0 && uGridEye.w>0.) {
         vec3 refl = localMirror(reflect(-V,N),vRel,up,uSkyRefl,paneTilt*.09);
         float mask = (1.-smoothstep(42.,85.,dist))*daySurface*glass*uGridEye.w;
-        col += (refl*(.085+.43*fres) - uSkyRefl*fres*.40) * mask;
+        col += (refl*(.138+.61*fres) - uSkyRefl*fres*.52) * mask;
       }
       if (mat == 0) col += sunE0 * sh * pow(max(dot(N, (Ld + V) / max(length(Ld + V), 1e-5)), 0.0), 220.0) * glass * (0.70 * daySurface * finishK) * step(0.0, dot(N, Ld));
     }
@@ -28103,7 +28381,8 @@ void main() {
     DISH: 36,
     CART: 37,
     // a shop's awning (awnings; HOUSE_FS)
-    AWNING: 38
+    AWNING: 38,
+    CIVIC_DETAIL: 39
   };
   var BREC = 12;
   function cellBuildings(reg, cx2, cy2) {
@@ -30280,7 +30559,7 @@ vec3 tangentAt(vec3 p, vec2 stepUV) {
   vec3 a = positionAt(st + stepUV) - p, b = p - positionAt(st - stepUV);
   return abs(a.z) < abs(b.z) ? a : b;
 }
-float obscurance(vec3 p) {
+float obscurance(vec3 p, out vec3 bounced) {
   vec3 dx = tangentAt(p, vec2(texel.x, 0.));
   vec3 dy = tangentAt(p, vec2(0., texel.y));
   vec3 n = cross(dx, dy);
@@ -30292,13 +30571,21 @@ float obscurance(vec3 p) {
   float a = 1.9 * fract(dot(mod(gl_FragCoord.xy,2.0), vec2(.5,.25)));
   vec2 v = vec2(cos(a),sin(a));
   float occ = 0.;
+  bounced=vec3(0.);
   for(int i=0;i<12;i++){
     float x = (float(i)+0.5)/12.0;
     vec2 pixel = floor(v * (1.5 + reach*x*x) + 0.5);
     vec3 d = positionAt(st + pixel * texel) - p;
     float r2 = dot(d,d);
     float along = (dot(d,n) - 0.006 - 0.16 * metres) * inversesqrt(max(r2,1.e-6));
-    occ += max(0.,along - 0.065) * max(0.,1.-r2*0.42);
+    float cosine=max(0.,along-.065);
+    occ += cosine * max(0.,1.-r2*0.42);
+    // Integrate nearby reflected light on the outer spiral. Clamp
+    // bright sources and skip sky, silhouettes and opposite pavements.
+    if (i>=6 && cosine>.06 && r2<3.8) {
+      vec3 c=texture2D(sceneLight,st+pixel*texel).rgb;
+      bounced+=min(c,vec3(1.7))*cosine*max(0.,1.-r2*.263);
+    }
     v = mat2(-.73737,.67549,-.67549,-.73737) * v;
   }
   return min(occ * (2.2/12.0),0.51) * (1.-smoothstep(42.,130.,-p.z));
@@ -30314,8 +30601,22 @@ void main() {
     vec3 mean = (texture2D(sceneLight, st+e).rgb + texture2D(sceneLight, st-e).rgb
       + texture2D(sceneLight,st+vec2(e.x,-e.y)).rgb + texture2D(sceneLight,st+vec2(-e.x,e.y)).rgb)*.25;
     c += fade * clamp((c-mean)*.23,-c*.082,c*.12);
-    float ao = p.z > -130. ? obscurance(p) : 0.;
-    c *= 1. - fade*ao*vec3(.94, .982, 1.);
+    vec3 bounced=vec3(0.);
+    float ao=0.;
+    if(p.z > -130.) ao=obscurance(p,bounced);
+    c *= 1. - fade*ao*vec3(.94,.982,1.);
+    c += fade*min(c*.22,bounced*.037*sqrt(max(vec3(.007),c)));
+
+    // Compensate the high chroma and crushed detail of the display
+    // transform on sunlit brick, grass and facades in shade. Operate in
+    // scene linear space. Leave the sky, distant hull and night alone.
+    float y=dot(c,vec3(.2126,.7152,.0722));
+    float chroma=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+    float saturated=smoothstep(.38,1.17,chroma/max(.033,y));
+    vec3 daylight=mix(c,vec3(y),.052+.116*saturated);
+    daylight*=1.+.22*(1.-smoothstep(.008,.19,y));
+    daylight*=1.-.075*smoothstep(.4,1.3,y);
+    c=mix(c,daylight,fade);
   }
   gl_FragColor=vec4(max(c,vec3(0.)),1.);
   #include <tonemapping_fragment>
@@ -30645,10 +30946,18 @@ void main() {
       const G = this.blockedGrid(), cm2 = g.camMap, texture = g.U.uStreetscape.value;
       if (G.version !== this.mirrorVersion) {
         const bytes = texture.image.data;
-        G.base = cm2[2] - 36;
+        G.base = Math.floor(cm2[2]) - 36;
         for (let i = 0; i < G.top.length; i++) {
-          bytes[i * 2] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
-          bytes[i * 2 + 1] = G.tree[i];
+          const k = i * 4, j = k + 4 * G.top.length, leaf = G.tree[i] !== 0;
+          bytes[k] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
+          bytes[k + 1] = G.tree[i];
+          bytes[k + 2] = clamp2(Math.round((G.bottom[i] - G.base) * 2), 0, 255);
+          bytes[k + 3] = G.pitch[i];
+          const c = G.walls[i];
+          bytes[j] = leaf ? 83 : (c >> 11) * 255 / 31;
+          bytes[j + 1] = leaf ? 108 : (c >> 5 & 63) * 255 / 63;
+          bytes[j + 2] = leaf ? 53 : (c & 31) * 255 / 31;
+          bytes[j + 3] = c || leaf ? 255 : 0;
         }
         texture.needsUpdate = true;
         this.mirrorVersion = G.version;
@@ -30658,16 +30967,31 @@ void main() {
     }
     blockedGrid() {
       const g = this.g, cm2 = g.camMap, now = performance.now();
-      const G = this.og || (this.og = { top: new Float32Array(128 * 128), tree: new Uint8Array(128 * 128), version: 0, x0: 0, y0: 0, t: -1e9, cx: 1e12, cy: 1e12 });
+      const G = this.og || (this.og = {
+        top: new Float32Array(128 * 128),
+        bottom: new Float32Array(128 * 128),
+        pitch: new Uint8Array(128 * 128),
+        walls: new Uint16Array(128 * 128),
+        tree: new Uint8Array(128 * 128),
+        version: 0,
+        x0: 0,
+        y0: 0,
+        t: -1e9,
+        cx: 1e12,
+        cy: 1e12
+      });
       let dyc = cm2[1] - G.cy;
       if (dyc > C2 / 2) dyc -= C2;
       else if (dyc < -C2 / 2) dyc += C2;
       if (Math.hypot(cm2[0] - G.cx, dyc) < 32 && now - G.t < 4e3) return G;
-      G.cx = cm2[0];
-      G.cy = cm2[1];
+      G.cx = 3 * Math.round(cm2[0] / 3);
+      G.cy = 3 * Math.round(cm2[1] / 3);
       G.t = now;
-      G.x0 = cm2[0] - 192;
-      G.y0 = cm2[1] - 192;
+      G.x0 = G.cx - 192;
+      G.y0 = G.cy - 192;
+      G.walls.fill(0);
+      G.pitch.fill(0);
+      G.bottom.fill(-1e9);
       const top = G.top, w = g.world, cs2 = RS3 / 32;
       G.tree.fill(0);
       G.version++;
@@ -30688,9 +31012,18 @@ void main() {
           const tp2 = w.groundH(bx2, l[k + 1], false) + l[k + 5], ca2 = Math.cos(a), sa2 = Math.sin(a);
           const gx0 = Math.max(0, Math.floor((bx2 - r - G.x0) / 3)), gx1 = Math.min(127, Math.floor((bx2 + r - G.x0) / 3));
           const gy0 = Math.max(0, Math.floor((by2 - r - G.y0) / 3)), gy1 = Math.min(127, Math.floor((by2 + r - G.y0) / 3));
+          const packed = reg.wall?.[l[k + 14]];
+          const tint = packed || [48565, 33318, 42292, 21325, 38066, 35854, 48597][l[k + 12]] || 0;
+          const pitch = clamp2(Math.round(32 * l[k + 5] / Math.max(1, l[k + 9])), 75, 240);
           for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
             const px2 = G.x0 + gx2 * 3 + 1.5 - bx2, py2 = G.y0 + gy2 * 3 + 1.5 - by2, u = px2 * ca2 + py2 * sa2, v = -px2 * sa2 + py2 * ca2;
-            if (Math.abs(u) <= hw && Math.abs(v) <= hd && tp2 > top[gy2 * 128 + gx2]) top[gy2 * 128 + gx2] = tp2;
+            if (Math.abs(u) <= hw && Math.abs(v) <= hd && tp2 > top[gy2 * 128 + gx2]) {
+              const j2 = gy2 * 128 + gx2;
+              top[j2] = tp2;
+              G.bottom[j2] = tp2 - l[k + 5];
+              G.walls[j2] = tint;
+              G.pitch[j2] = pitch;
+            }
           }
         }
       }
@@ -30721,8 +31054,11 @@ void main() {
             for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx2 = gx0; gx2 <= gx1; gx2++) {
               const px2 = gx2 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
               if (px2 * px2 + py2 * py2 <= r * r && tp2 > top[gy2 * 128 + gx2]) {
-                top[gy2 * 128 + gx2] = tp2;
-                G.tree[gy2 * 128 + gx2] = 255;
+                const j = gy2 * 128 + gx2;
+                top[j] = tp2;
+                G.tree[j] = 255;
+                G.bottom[j] = q[2] + (tp2 - q[2]) * 0.26;
+                G.pitch[j] = 0;
               }
             }
           }
@@ -35073,6 +35409,7 @@ void main() {
         const [a, b] = tilePoint(e, n), [ax2, bx2] = tilePoint(e + 50, n), [ay2, by2] = tilePoint(e, n + 50);
         const left = Math.round(a) - 2, top = Math.round(b) - 2;
         u.uSurvey.value.set(x, y, left % 4, top % 4 + 1);
+        u.uSurveyNorth.value.set(Math.sin(y / g.meta.R), -Math.cos(y / g.meta.R));
         u.uSurveyA.value.set((ax2 - a) / 50, (ay2 - a) / 50, a - left);
         u.uSurveyB.value.set((bx2 - b) / 50, (by2 - b) / 50, b - top);
         const targets = [];
@@ -35111,6 +35448,7 @@ void main() {
         if (bmp.width !== 256 || bmp.height !== 256) throw Error("Tile size");
         this.ctx.drawImage(bmp, 0, 0);
         const data = this.ctx.getImageData(0, 0, 256, 256);
+        const roof = tileLevels(data.data.slice());
         groundSignal(data.data);
         const t = this.U.uMatTex.value, r = this.g.renderer;
         const levels = tileLevels(data.data), auto = t.mipmapsAutoUpdate;
@@ -35122,6 +35460,9 @@ void main() {
             const src = new an(pixels, size, size);
             const offset = new C(s30.k % 4 * size, (s30.k >> 2) * size, 8);
             r.copyTextureToTexture(src, t, null, offset, 0, mip);
+            const colour = new an(roof[mip], size, size);
+            offset.z = 9;
+            r.copyTextureToTexture(colour, t, null, offset, 0, mip);
           });
         } finally {
           t.mipmapsAutoUpdate = auto;
@@ -37292,7 +37633,7 @@ void main() {
         aux2[i * 2 + 1] = png.aux.data[i * 3 + 1];
       }
       const wb = meta.webster;
-      const skylineGrid = new an(new Uint8Array(128 * 128 * 2), 128, 128, bi);
+      const skylineGrid = new an(new Uint8Array(128 * 256 * 4), 128, 256, on);
       skylineGrid.magFilter = skylineGrid.minFilter = ye;
       skylineGrid.needsUpdate = true;
       this.U = {
@@ -37365,6 +37706,8 @@ void main() {
         uAer0Block: { value: new et(-99, -99) },
         uAer0Ok: { value: new Float32Array(16) },
         uAerFar: { value: new et(5e3, 1e4) },
+        uLocalHour: { value: 12 },
+        uSurveyNorth: { value: new et() },
         uSurvey: { value: new de(0, 0, 0, 0) },
         uSurveyA: { value: new C() },
         uSurveyB: { value: new C() },
@@ -37727,7 +38070,7 @@ void main() {
     loadMaterials() {
       const names = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
       const mean = [[0.884, 0.884, 0.884], [0.059, 0.059, 0.06], [0.128, 0.128, 0.129], [0.387, 0.383, 0.37], [0.268, 0.263, 0.253], [0.295, 0.289, 0.274], [0.827, 0.823, 0.815], [0.517, 0.5, 0.483]];
-      const layers = names.length + (this.ortho ? 1 : 0);
+      const layers = names.length + (this.ortho ? 2 : 0);
       const mk = (data, S3) => {
         const t = new Rs(data, S3, S3, layers);
         t.format = on;
@@ -38382,6 +38725,7 @@ void main() {
       {
         const hr2 = this.sky.hours, day = smooth01((hr2 - 6) / 3) * (1 - smooth01((hr2 - 16) / 5));
         U.uParked.value = 1 - 0.2 * day;
+        U.uLocalHour.value = hr2;
       }
       const lum = this.sky.update(this.paused && !this.title ? 0 : dt, camC);
       let target = clamp2(1.25 / (Math.pow(lum, 0.62) + 0.14), 0.9, 8);
