@@ -34,29 +34,21 @@ async function view(p,name,o,ms=140000){
 }
 try{
  const scene=process.env.SCENE;
- const p=await boot(scene==='ramp'?'&q=med&at=220768.85,143865.47,48&shadow=2048&fresh=1':'&q=med&leaves=1&shadow=2048&fresh=1&at=148480,92275.5,57.65625');
- p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,135),r.failure().errorText));
- await p.setViewport({width:1100,height:619});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.85;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
+ const at=scene==='beacon'?'215754.3,126413.3,250':scene==='centre'?'148480,92275.5,57.65625':'209650,165368,36&h=16.9';
+ const p=await boot('&q=med&leaves=1&shadow=2048&at='+at);
+ await p.setViewport({width:960,height:540});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.68;g.resize();g.play();g.sky.hours=14;g.sky.running=false;g.ui.labelsOn=false;document.querySelector('#hud').style.display='none';});
  const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
- if(scene==='ramp') {
-  await shot('usone',220742,143842,31,32,-27,135000);
-  await shot('crossing',220748,143860,2.3,48,4,40000);
-  await shot('alewife',209521,130786,25,43,-26,120000);
- }else if(scene==='square') {
-   await shot('square',148511,92295,3.5,146,7,82000);
-   await shot('library',148527,92270,2,86,6);
-   await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,pitch:0,drive:true,snap:true,hours:14.5,run:false},20000);
- }else if(scene==='hall') {
-   await shot('hall',148512,92294,2,199,14,86000,11.5);
-   await shot('station',148515,92312,2,329,6);
-   await shot('overhead',148536,92354,89,182,-49);
- }else if(scene==='evening'){
-   await shot('dusk',148500,92290,5,163,9,88000,18.5);
-   await shot('nightSquare',148520,92297,7,176,4,30000,21);
- }else{
-   await shot('night',214500,124500,420,55,6,135000,21);
-   await shot('beacon',214655,124550,30,230,-16,110000,13.25);
+ if(scene==='beacon') {
+   await view(p,'beacon',{mx:215754.3,my:126413.3,hdg:250,cam:1,pitch:0,drive:true,snap:true,hours:15,run:false},100000);
+   await shot('steps',215747,126410,2.3,284,13,56000);
+ }else if(scene==='centre') {
+   await shot('centre',148512,92294,3.5,199,14,87000,11.5);
+   await shot('library',148527,92270,2,86,6,43000);
+ }else {
+   await view(p,'ramp',{mx:209650,my:165368,h:16.9,hdg:36,cam:1,pitch:0,drive:true,snap:false,hours:14.5,run:false},75000);
+   await p.keyboard.down('w');await pause(7000);await p.keyboard.up('w');await pause(6000);
+   await pic(p,'rolling');
  }
  console.log('ORTHO',await p.evaluate(()=>[window.__oneill.ortho?.slots.filter(s=>s.ready).length,window.__oneill.renderer.getContext().getError()]));
  assert.equal(await p.evaluate(()=>document.getElementById('fatal').textContent),'');

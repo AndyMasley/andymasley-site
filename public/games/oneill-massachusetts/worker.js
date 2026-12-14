@@ -541,6 +541,7 @@
       if (!deckRunsOn(reg, i, a, a + 1)) rEnd[i] |= 1;
       if (!deckRunsOn(reg, i, b, b - 1)) rEnd[i] |= 2;
     }
+    if (nTun) joinTunnelForks(reg);
     const rTunJ = reg.rTunJ = new Uint8Array(nR);
     for (let i = 0; i < nR; i++) {
       if (!rTun[i]) continue;
@@ -1714,8 +1715,13 @@
     // Alewife station access
     [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
     // Storrow Drive ramp
-    [1, 6, 216435.6, 125319.6, -2.25, 216474.45, 125404.7, -1.05, 4]
-    // South Bay interchange
+    [1, 5, 216440.75, 125314.1, -2.5, 216455.95, 125358.95, 2.05, 2],
+    // South Bay rising link
+    [1, 15, 216455.95, 125358.95, 2.05, 216492.2, 125589.5, 2.75, 2],
+    [1, 7, 199286.6, 124600.05, 25.8, 199259.65, 124551.5, 28.4, 2],
+    // ramp over the Pike approach
+    [0, 12, 215649.1, 127492.15, 1.9, 215552.7, 127455.3, 0.7, 4]
+    // Route 3 beneath Route 28
   ];
   function separateCrossings(reg) {
     const { px, py, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
@@ -1734,6 +1740,28 @@
           rTun[i] = 1;
           reg.nTun++;
         }
+      }
+    }
+  }
+  function joinTunnelForks(reg) {
+    const { rTun, rCls, rStart, rCount, px, py, pz, cum } = reg;
+    for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS2 + RM || Y > RS2 + RM) continue;
+      const branches = [];
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
+        const a = rStart[i], b = a + rCount[i] - 1;
+        for (const q of [a, b]) if (Math.hypot(px[q] - X, py[q] - Y) < 0.06)
+          branches.push({ a, b, q, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
+      }
+      if (branches.length !== 3 || counts.some((n) => !branches.some((r) => r.n === n))) continue;
+      const heights = branches.map((r) => r.z), gap = Math.max(...heights) - Math.min(...heights);
+      if (gap < 1.2 || gap > 3 || branches.some((r) => r.len < 40 || r.z > -2.5 || r.z < -7)) continue;
+      const joint = heights.reduce((a, b) => a + b) / 3;
+      for (const r of branches) for (let k = r.a; k <= r.b; ++k) {
+        const d = Math.abs(cum[k] - cum[r.q]);
+        if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
       }
     }
   }
@@ -4684,6 +4712,14 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
       if (H > 1.4) {
+        if (brickCore(cls, mat, env) && land > 0.5) {
+          const bottomY = Math.max(yb, bottom - 0.13);
+          for (const x of [du - 0.65, du + 0.65]) {
+            wbox(x - 0.205, x + 0.205, land - 0.355, land + 0.055, bottomY, bottom + 0.21, 55);
+            wbox(x - 0.19, x + 0.19, land - 0.34, land + 0.04, floorY - 0.49, floorY - 0.306, 63);
+          }
+          wbox(du - 0.838, du + 0.838, 0.01, land + 0.048, floorY - 0.105, floorY + 8e-3, 63);
+        }
         wbox(du - 0.8, du + 0.8, 0, land, floorY - 0.32, floorY, 55);
         wbox(du - 0.8, du - 0.5, land - 0.3, land, yb, floorY - 0.32, 55);
         wbox(du + 0.5, du + 0.8, land - 0.3, land, yb, floorY - 0.32, 55);
@@ -4696,6 +4732,30 @@
         } else {
           const a0 = turn > 0 ? du + 0.8 + (i - 1) * tread : du - 0.8 - i * tread;
           wbox(a0, a0 + tread, 0.05, land - 0.1, base, top, open ? 63 : 55);
+        }
+      }
+      if (open && run > 0.08 && (!turn || land > 0.38)) {
+        const along2 = turn || 1, width = turn ? land - 0.15 : 1.6;
+        const unit = turn ? [tu * along2, 0, tv * along2] : [nu, 0, nv];
+        const cross = turn ? [nu, 0, nv] : [tu, 0, tv], up = [0, 1, 0];
+        const origin = turn ? du + turn * 0.8 : du - 0.8, out = turn ? 0.05 : land;
+        const point = (x, z, y) => [
+          p0u + tu * origin + nu * out + x * unit[0] + z * cross[0],
+          y,
+          p0v + tv * origin + nv * out + x * unit[2] + z * cross[2]
+        ];
+        const t0 = floorY - 0.028, t1 = bottom + rise - 0.028;
+        const depth2 = Math.max(0.29, rise + 0.115);
+        const floorN = [-(t0 - t1) * unit[0], -run, -(t0 - t1) * unit[2]].map((v) => v / Math.hypot(run, t0 - t1));
+        for (const lo of [0.025, width - 0.159]) {
+          const hi = lo + 0.134;
+          const p = point(0, lo, t0 - depth2), q = point(run, lo, t1 - depth2), r = point(run, hi, t1 - depth2), s = point(0, hi, t0 - depth2);
+          const a = point(0, lo, t0), b = point(run, lo, t1), c = point(run, hi, t1), d = point(0, hi, t0);
+          M2.face(p, q, b, a, cross.map((x) => -x), unit, up);
+          M2.face(s, r, c, d, cross, unit, up);
+          M2.face(p, q, r, s, floorN, unit, cross);
+          M2.face(a, b, c, d, floorN.map((x) => -x), unit, cross);
+          M2.face(q, r, c, b, unit, cross, up);
         }
       }
       walkFrom = turn ? 0.1 : reach;
@@ -5510,6 +5570,17 @@
     const put2 = wallBox(M2, u, v, tu, tv, tv, -tu);
     const prev = M2.M[0];
     M2.M[0] = MAT.TRIM;
+    if ((cls === CLS.ROW || cls === CLS.MULTI) && masonry && door > a + 0.798 && door < b - 0.798 && eave > found + 2.84 && !(flags & 8) && (!lay || lay.doors.length === 1)) {
+      const y = y0 + found;
+      for (const sign of [-1, 1]) {
+        const x = door + sign * 0.578;
+        put2(x - 0.075, x + 0.075, -8e-3, 0.098, y, y + 2.51, 31);
+        put2(x - 0.094, x + 0.094, 0.01, 0.135, y, y + 0.245, 31);
+        put2(x - 0.099, x + 0.099, 0.01, 0.136, y + 2.34, y + 2.525, 31);
+      }
+      put2(door - 0.694, door + 0.694, -0.012, 0.16, y + 2.512, y + 2.68, 31);
+      put2(door - 0.781, door + 0.781, -0.012, 0.237, y + 2.678, y + 2.765, 31);
+    }
     for (let floor = 0; floor < Math.min(4, levels); floor++) {
       if (!floor && flags & 8) continue;
       const height = found + floor * fh;
@@ -5959,7 +6030,8 @@
     const cls = B[k + 6], side = B[k + 8], mat = B[k + 12], seed = B[k + 13], yawOld = B[k + 4];
     const r1 = h1(id, seed * 7 + 1), r2 = h1(id * 3 + 5, seed + 11), r3 = h1(id + 77, seed * 3 + 2);
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
-    const y0 = clamp2(gmax - g, 0, 2.5), yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND[cls];
+    let y0 = clamp2(gmax - g, 0, 2.5);
+    const yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND[cls];
     M2.C[1] = M2.oy;
     const setM = (m) => {
       M2.M[0] = m;
@@ -6057,6 +6129,18 @@
       }
     }
     const frontLay = lays && front >= 0 ? lays.get(front) || null : null;
+    if (!LF && y0 > 0.65 && front >= 0 && isHome(cls) && (!frontLay || frontLay.doors.length)) {
+      const a = 3 * front, b = 3 * ((front + 1) % nv), dx = P2[b] - P2[a], dy = P2[b + 1] - P2[a + 1];
+      const len = Math.hypot(dx, dy);
+      if (len > 2.5) {
+        const d = frontLay ? frontLay.doors[0] : doorAt(len, cls, seed, M2.T[3]);
+        if (d > 0 && d < len) {
+          const grade = env.groundAt(P2[a] + (d * dx + 0.36 * dy) / len, P2[a + 1] + (d * dy - 0.36 * dx) / len);
+          const clearance = brickCore(cls, mat, env) ? 1.52 : split ? 0.65 : 0.89;
+          if (Number.isFinite(grade)) y0 = clamp2(grade + clearance, 0, y0);
+        }
+      }
+    }
     const yd = isHome(cls) ? yardOf(env.reg, id) : null, gw = gb(yd);
     const porches = isHome(cls) && !LF && !brickCore(cls, mat, env) ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay, mat) : null;
     const edgeDoor = /* @__PURE__ */ new Map();

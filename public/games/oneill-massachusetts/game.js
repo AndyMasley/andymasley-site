@@ -15458,6 +15458,7 @@ void main() {
       if (!deckRunsOn(reg, i, a, a + 1)) rEnd[i] |= 1;
       if (!deckRunsOn(reg, i, b, b - 1)) rEnd[i] |= 2;
     }
+    if (nTun) joinTunnelForks(reg);
     const rTunJ = reg.rTunJ = new Uint8Array(nR);
     for (let i = 0; i < nR; i++) {
       if (!rTun[i]) continue;
@@ -16389,8 +16390,13 @@ void main() {
     // Alewife station access
     [1, 5, 215126, 126282.8, -1.35, 215157.6, 126309.6, -1.4, 4],
     // Storrow Drive ramp
-    [1, 6, 216435.6, 125319.6, -2.25, 216474.45, 125404.7, -1.05, 4]
-    // South Bay interchange
+    [1, 5, 216440.75, 125314.1, -2.5, 216455.95, 125358.95, 2.05, 2],
+    // South Bay rising link
+    [1, 15, 216455.95, 125358.95, 2.05, 216492.2, 125589.5, 2.75, 2],
+    [1, 7, 199286.6, 124600.05, 25.8, 199259.65, 124551.5, 28.4, 2],
+    // ramp over the Pike approach
+    [0, 12, 215649.1, 127492.15, 1.9, 215552.7, 127455.3, 0.7, 4]
+    // Route 3 beneath Route 28
   ];
   function separateCrossings(reg) {
     const { px: px2, py: py2, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
@@ -16409,6 +16415,28 @@ void main() {
           rTun[i] = 1;
           reg.nTun++;
         }
+      }
+    }
+  }
+  function joinTunnelForks(reg) {
+    const { rTun, rCls, rStart, rCount, px: px2, py: py2, pz, cum } = reg;
+    for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
+      const X = x - reg.x0, Y = y - reg.y0;
+      if (X < -RM || Y < -RM || X > RS3 + RM || Y > RS3 + RM) continue;
+      const branches = [];
+      for (let i = 0; i < reg.nRoads; i++) {
+        if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
+        const a = rStart[i], b = a + rCount[i] - 1;
+        for (const q of [a, b]) if (Math.hypot(px2[q] - X, py2[q] - Y) < 0.06)
+          branches.push({ a, b, q, n: rCount[i], z: pz[q], len: Math.min(65, cum[b] - cum[a]) });
+      }
+      if (branches.length !== 3 || counts.some((n) => !branches.some((r) => r.n === n))) continue;
+      const heights = branches.map((r) => r.z), gap = Math.max(...heights) - Math.min(...heights);
+      if (gap < 1.2 || gap > 3 || branches.some((r) => r.len < 40 || r.z > -2.5 || r.z < -7)) continue;
+      const joint = heights.reduce((a, b) => a + b) / 3;
+      for (const r of branches) for (let k = r.a; k <= r.b; ++k) {
+        const d = Math.abs(cum[k] - cum[r.q]);
+        if (d < r.len) pz[k] += (joint - r.z) * (1 - smoothstep(0, r.len, d));
       }
     }
   }
