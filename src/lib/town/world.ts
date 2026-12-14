@@ -1,3 +1,4 @@
+import { VehicleSun } from './vehicle-sun';
 import { prepareWallHeights } from './wall-heights';
 import { groundTreeRows, resolveTreeGroundGaps, type TreeGroundSampler } from './tree-grounding';
 import { foundationWallAsset, validFoundationWallPacket } from './foundation-wall-finish';
@@ -121,6 +122,7 @@ export class TownWorld {
   private commerce?: RoadsideCommerce;
   private readonly stageTimings: Record<string, number> = {};
   private readonly timings = { tiles: 0, parseMs: 0, assemblyMs: 0, maxParseMs: 0, maxAssemblyMs: 0, dressingMs: 0, maxDressingMs: 0, detailRetries: 0, detailRecovered: 0, treeInstanceAllocations: 0, treeInstanceReuses: 0 };
+  readonly vehicleSun = new VehicleSun();
   private readonly artClock = { value: 0 };
   private readonly boundaryContext: BoundaryContext;
   private readonly distantTown?: TownOverview;
@@ -1111,6 +1113,7 @@ export class TownWorld {
           if (standard.isMeshStandardMaterial) {
             if (!standard.userData.townCrafted) standard.envMapIntensity = 0.12;
             applyArtMaterial(standard, this.artClock);
+            this.vehicleSun?.bind(standard);
             if (REFERENCE_GLAZING.has(standard.name)) { standard.envMapIntensity = 0.6; installOpeningMaterial(standard, 'glass'); }
           }
           entry = { material: input, refs: 0, textures };
