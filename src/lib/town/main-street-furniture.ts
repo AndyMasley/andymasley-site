@@ -4,6 +4,7 @@ import release from '../../../data/derived/town/release.json';
 import { Batch, type Frame, type Role } from './crafted-frontages';
 import { PavementIndex, clipRoadPaintPolygon, roadPaintHeightAt } from './road-finish';
 import { subtractStreetPolygon } from './street-geometry';
+import { civicGardens } from './civic-gardens';
 import type { V3 } from './contracts';
 
 type Lamp = typeof catalog.lamps[number];
@@ -55,8 +56,8 @@ function supports(group: THREE.Group, origin: V3) {
           const v = new THREE.Vector3().fromBufferAttribute(p, ix?.getX(i + k) ?? i + k).applyMatrix4(matrix);
           return [v.x + origin[0], -v.z - origin[2], v.y + origin[1]];
         });
-        if (Math.max(...tri.map(v => v[0])) < -2928 || Math.min(...tri.map(v => v[0])) > -2806
-          || Math.max(...tri.map(v => v[1])) < -960 || Math.min(...tri.map(v => v[1])) > -917 || Math.abs(cross(...tri as [number[], number[], number[]])) < 1e-8) continue;
+        if (Math.max(...tri.map(v => v[0])) < -2928 || Math.min(...tri.map(v => v[0])) > -2790
+          || Math.max(...tri.map(v => v[1])) < -960 || Math.min(...tri.map(v => v[1])) > -892 || Math.abs(cross(...tri as [number[], number[], number[]])) < 1e-8) continue;
         if (isTerrain || isWalk) {
           // Vertical curb faces and steep unsupported wedges cannot anchor furniture.
           const a = new THREE.Vector3(tri[1][0] - tri[0][0], tri[1][2] - tri[0][2], -tri[1][1] + tri[0][1]);
@@ -208,5 +209,12 @@ export function applyMainStreetFurniture(group: THREE.Group, tileId: string, ori
   const built=batch.finish();built.group.name='Main Street photo furniture';materials(built.group);
   report.status='applied';report.triangles=built.triangles;report.meshes=built.group.children.length;report.geometryBytes=built.bytes;
   group.add(built.group);if(hedgeRing)group.userData.environmentGrassExclusions=[...(group.userData.environmentGrassExclusions??[]),hedgeRing];
+  const gardens=civicGardens(group,origin,level,ring=>{
+    if(!supported(ring,source.terrain)||blocked(ring,source.walk)||blocked(ring,source.obstacles))return;
+    const levels=ring.map(p=>sample(source.terrain,p));
+    if(levels.some(h=>h===undefined))return;
+    return {min:Math.min(...levels as number[]),max:Math.max(...levels as number[])};
+  });
+  if(gardens)group.userData.civicGardens=gardens;
   group.userData.mainStreetFurniture=report;return report;
 }

@@ -1,3 +1,4 @@
+import { prepareWallHeights } from './wall-heights';
 import { groundTreeRows, resolveTreeGroundGaps, type TreeGroundSampler } from './tree-grounding';
 import { foundationWallAsset, validFoundationWallPacket } from './foundation-wall-finish';
 import { railCorridorAsset, validRailCorridorPacket } from './rail-corridor';
@@ -1127,6 +1128,7 @@ export class TownWorld {
         return entry.material;
       };
       object.material = Array.isArray(object.material) ? object.material.map(replace) : replace(object.material);
+      prepareWallHeights(object);
     });
     this.leases.set(group, keys);
   }

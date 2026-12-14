@@ -1,3 +1,4 @@
+import { SHRUB_FINISH_GLSL } from './vegetation-finish';
 import * as THREE from 'three';
 import { applyFacadeWeather } from './facade-weather';
 import data from '../../../data/derived/town/crafted-frontages.json';
@@ -15,7 +16,7 @@ const LIBRARY_ROLES: Partial<Record<string, { use: SurfaceUse; albedo: string }>
 };
 
 type V2 = readonly number[];
-type Glazing = 'library' | 'display';
+type Glazing = 'library' | 'display' | 'postal';
 export type Frame = { paneStyle?: Glazing; start: V2; tangent: V2; outward: V2; structId: string; tileId: string };
 type School = typeof data.school[number];
 type Commercial = typeof data.commercial[number];
@@ -53,18 +54,21 @@ function decode(value: string): Float32Array {
 
 // A ground role may be a walk, mineral hardstanding or an earth planting bed.
 // Only fine construction texture is authored here; its source hue stays intact.
-const pavingNoise = `
-float craftedGroundHash(vec2 p) {
+const surfaceNoise = (prefix: string) => `
+float ${prefix}Hash(vec2 p) {
   vec3 q=fract(vec3(p.xyx)*.1031);
   q+=dot(q,q.yzx+33.33);
   return fract((q.x+q.y)*q.z);
 }
-float craftedGroundNoise(vec2 p) {
+float ${prefix}Noise(vec2 p) {
   vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
-  return mix(mix(craftedGroundHash(i),craftedGroundHash(i+vec2(1.,0.)),f.x),
-    mix(craftedGroundHash(i+vec2(0.,1.)),craftedGroundHash(i+vec2(1.)),f.x),f.y);
+  return mix(mix(${prefix}Hash(i),${prefix}Hash(i+vec2(1.,0.)),f.x),
+    mix(${prefix}Hash(i+vec2(0.,1.)),${prefix}Hash(i+vec2(1.)),f.x),f.y);
 }
 `;
+
+const pavingNoise = surfaceNoise('craftedGround');
+const shrubNoise = surfaceNoise('townShrub');
 
 /** Shutters without an observed colour: black, Webster's most common. */
 const SHUTTER = '#1f2123';
@@ -83,7 +87,8 @@ export function frontageMaterial(role: Role, color: string, kept = false, glazin
       // foundation texture replace the procedural rows for these roles.
       const library = !!librarySpec && surfaceLibraryState(librarySpec.use.set) !== 'off';
       shader.vertexShader = `varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.vertexShader}`.replace('#include <project_vertex>', '#include <project_vertex>\nvCraftedWorld = (modelMatrix * vec4(transformed,1.0)).xyz;\nvCraftedWorldNormal = inverseTransformDirection(transformedNormal,viewMatrix);');
-      shader.fragmentShader = `${role==='paving'?pavingNoise:''}varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.fragmentShader}`.replace('#include <map_fragment>', `
+      const plantedShrub = role === 'leaf' && !result.userData.mainStreetFurniture;
+      shader.fragmentShader = `${role==='paving'?pavingNoise:plantedShrub?shrubNoise:''}varying vec3 vCraftedWorld;\nvarying vec3 vCraftedWorldNormal;\n${shader.fragmentShader}`.replace('#include <map_fragment>', `
 #include <map_fragment>
 float craftedNear = 1.0-smoothstep(25.0,110.0,length(cameraPosition-vCraftedWorld));
 float craftedRow = fract(vCraftedWorld.y/${role === 'brick' ? '0.085' : '0.145'});
@@ -102,7 +107,7 @@ float craftedRelief=(craftedPavingGrain-.5)*.0007*craftedPavingResolved*craftedN
 `:`float craftedNoise = sin(vCraftedWorld.x*4.41+vCraftedWorld.z*2.35)*sin(vCraftedWorld.z*7.63-vCraftedWorld.x*1.14);
 diffuseColor.rgb *= 1.0+craftedNoise*0.025;
 float craftedRelief = 0.0;`}
-${role === 'wall' ? (library ? '' : 'diffuseColor.rgb *= 1.0-craftedJoint*0.16; craftedRelief=craftedRow*0.003*craftedNear;') : role === 'leaf' ? 'diffuseColor.rgb *= 0.90+0.12*sin(vCraftedWorld.x*17.1+vCraftedWorld.y*12.7)*sin(vCraftedWorld.z*16.8-vCraftedWorld.y*6.2);' : ''}
+${role === 'wall' ? (library ? '' : 'diffuseColor.rgb *= 1.0-craftedJoint*0.16; craftedRelief=craftedRow*0.003*craftedNear;') : plantedShrub ? SHRUB_FINISH_GLSL : role === 'leaf' ? 'diffuseColor.rgb *= 0.90+0.12*sin(vCraftedWorld.x*17.1+vCraftedWorld.y*12.7)*sin(vCraftedWorld.z*16.8-vCraftedWorld.y*6.2);' : ''}
 ${['brick','stone','shingle','roof'].includes(role) && !(library && ['roof','shingle','brick'].includes(role)) ? `
 // A stable vertex normal avoids differentiating large world coordinates: tiny
 // raster errors in that derivative rotated the brick grid and caused stippling.
@@ -154,7 +159,8 @@ outgoingLight -= totalDiffuse * .42;
     if (glazing) {
       result.defines = { ...result.defines, TOWN_PUBLIC_GLASS: 1 };
       if (glazing === 'library') result.defines.TOWN_READING_ROOM = 1;
-      result.userData.glazing = glazing;
+      if (glazing === 'postal') result.defines.TOWN_POST_LOBBY = 1;
+      result.userData.glazing = glazing === 'postal' ? 'display' : glazing;
     }
   }
   // An observed door keeps its photographed colour under the panel relief.
@@ -183,7 +189,10 @@ export class Batch {
   geometry(frame: Frame, role: Role, position: ArrayLike<number>, normal: ArrayLike<number>, color = PALETTE[role]): void {
     // 168571_866677 is Kelly's registered footprint. Keep the roof lantern
     // and doors clear of the shelf treatment, which is height gated in GLSL.
-    const glazing = role !== 'glass' ? undefined : frame.structId === '168571_866677' ? 'library' : frame.paneStyle;
+    const glazing = role !== 'glass' ? undefined
+      : frame.structId === '168571_866677' ? 'library'
+      : frame.structId === '168461_866703' && frame.paneStyle === 'display' ? 'postal'
+      : frame.paneStyle;
     const kept = role === 'door' && this.keepOpeningColor;
     const key = `${role}:${color}${kept ? ':kept' : ''}${glazing ? ':'+glazing : ''}`;
     let chunk = this.chunks.get(key);

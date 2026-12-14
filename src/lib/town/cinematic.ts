@@ -17,7 +17,7 @@ export const FILM = {
   multisampling: 4,
   maxRadiance: 24,
   ao: { radius: 1.55, distanceFalloff: 1.0, intensity: 1.6, color: '#101824', samples: 16, denoiseSamples: 8, denoiseRadius: 12 },
-  bloom: { threshold: 3.0, smoothing: 0.5, intensity: 0.2, radius: 0.72, levels: 6 },
+  bloom: { threshold: 1.62, smoothing: 0.53, intensity: 0.23, radius: 0.72, levels: 6 },
   // ACES retains the warm sunlit midtones; a restrained grade and smaller
   // contact-occlusion radius keep shade readable without broad dark halos.
   tone: 'aces' as 'aces' | 'agx',
@@ -28,10 +28,10 @@ export const FILM = {
   // Contrast-adaptive sharpening restores the texture detail that multisampling
   // and the half-float resolve soften; 0 is off, 1 the strongest setting.
   sharpen: 0.5,
-  // Camera motion blur: a 180-degree shutter over the frame's own camera
+  // Camera motion blur: a short shutter over the frame's own camera
   // motion, capped in pixels. The player's car moves with the camera and is
   // masked out; nothing blurs while paused or with the steady camera.
-  motion: { shutter: 0.5, maxPixels: 22, samples: 9 },
+  motion: { shutter: 0.24, maxPixels: 10, samples: 7 },
 } as const;
 
 const GRADE = /* glsl */ `

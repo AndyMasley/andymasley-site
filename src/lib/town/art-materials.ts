@@ -247,15 +247,27 @@ float townAsphaltValue = dot(diffuseColor.rgb,vec3(0.2126,0.7152,0.0722));
 diffuseColor.rgb = mix(diffuseColor.rgb,vec3(townAsphaltValue)*vec3(0.94,1.0,1.07),0.96);
 ` : '') + mineralFragment(kind) + (kind === 'asphalt' ? ROAD_WEAR_GLSL : kind === 'concrete' ? WALK_WEAR_GLSL : '');
   if (kind === 'bark') return BARK_START + BARK_FINISH_GLSL;
+  if (kind === 'leaf') return start + `
+#ifdef USE_MAP
+// The authored PNG stores blue gray RGB under the transparent texels.
+// As the card minifies this bleeds into the edge of every leaf, eventually
+// tinting entire boughs gray. Isolate the spill in the filtered sample.
+// Preserve the alpha contour, real gaps, dark twig veins and fully opaque tips.
+float townLeafSpill = (1.0 - sampledDiffuseColor.a) * 1.55;
+diffuseColor.b -= max(0.0, diffuseColor.b - diffuseColor.g*.27) * min(1.0,townLeafSpill);
+#endif
+`;
   if (kind === 'far-leaf') return start + `
 // Sparse distant hulls represent groups of leaves, not polished green solids.
 // Both fields live in metres, remain still, and filter out before subpixel size.
 vec2 townCrownP = vTownArtWorld.xz + vec2(vTownArtWorld.y*.71,vTownArtWorld.y*.39);
 float townCrownCoarse = townArtNoise(townCrownP*.77);
-float townCrownFine = townArtNoise(townCrownP*2.6+vec2(23.7,8.1));
+// Rotate the finer sprays across the larger branches to break the
+// repeated diagonal projection on the shaded side of a dense tree line.
+float townCrownFine = townArtNoise(townCrownP*2.6 + vec2(23.7,8.1) - vTownArtWorld.y*vec2(2.7,2.4));
 float townCrownResolved = 1.0-smoothstep(.12,.48,townArtFootprint);
 float townCrownMass = mix(townCrownCoarse,townCrownFine,.32*townCrownResolved);
-diffuseColor.rgb *= mix(vec3(.70,.78,.66),vec3(1.24,1.18,1.06),smoothstep(.12,.88,townCrownMass));
+diffuseColor.rgb *= mix(vec3(.57,.67,.67),vec3(1.36,1.31,1.03),smoothstep(.18,.82,townCrownMass));
 townArtHeight = (townCrownCoarse-.5)*.20*(1.0-smoothstep(.3,.9,townArtFootprint))
   +(townCrownFine-.5)*.045*townCrownResolved;
 `;
@@ -308,6 +320,15 @@ function leafTransmission(kind: ArtKind): string {
 #if NUM_DIR_LIGHTS == 1
 float townLeafForward = pow(max(0.0,dot(geometryViewDir,-directLight.direction)),3.0);
 float townLeafThrough = max(0.0,dot(-normal,directLight.direction));
+${kind === 'leaf' ? `
+// A leaf transmits some sunlight across its full reverse hemisphere.
+// The stronger forward lobe below remains for looking into the sun.
+// Sun shadow is already in directLight.color, so this cannot brighten
+// a fully shaded leaf or require a second tree shadow pass.
+vec3 townLeafSun = diffuseColor.rgb * min(directLight.color,vec3(6.0));
+reflectedLight.directDiffuse += townLeafSun * vec3(.082,.092,.039)
+  * townLeafThrough * (1.0-.72*townLeafForward);
+` : ''}
 reflectedLight.directDiffuse += diffuseColor.rgb * min(directLight.color,vec3(6.0))
   * townLeafForward * townLeafThrough * ${kind === 'leaf' ? '.22' : '.04*(1.0-abs(dot(normal,geometryViewDir)))'};
 #endif
@@ -326,6 +347,13 @@ const LEAF_SWAY = `
 vec3 townSwayOrigin = (modelMatrix * instanceMatrix[3]).xyz;
 #else
 vec3 townSwayOrigin = modelMatrix[3].xyz;
+#endif
+// Crown crests pick up yellow green light while inner branches stay
+// cooler. Tint once per vertex on the existing instanced color channel.
+// Fixed crown coordinates keep the gradient attached in a breeze.
+#ifdef USE_COLOR
+  float townLeafHeight = smoothstep(-.34,.98,position.y);
+  vColor.rgb *= mix(vec3(.78,.88,1.02),vec3(1.22,1.31,.96),townLeafHeight);
 #endif
 float townSwayPhase = townArtTime * 1.1 + dot(townSwayOrigin.xz, vec2(0.37, 0.23));
 float townSwayReach = clamp(transformed.y + 0.45, 0.0, 1.5);
@@ -493,13 +521,18 @@ export function removeArtMaterial(material: THREE.MeshStandardMaterial): void {
   material.removeEventListener('dispose', onMaterialDispose); registrations.delete(material); material.needsUpdate = true;
 }
 
-const treePalette = [[1.04,1.03,0.92],[0.93,1.035,0.99],[1.015,0.97,1.035],[1.065,1.025,0.87]];
+// Muted olive, cool maple greens and blue green evergreens overlap in
+// August. These are color variations only, independent of species inference.
+const treePalette = [
+  [1.09,1.04,.88], [.87,1.035,1.055], [.97,.945,1.11], [1.12,1.005,.86],
+  [.945,1.10,.90], [.86,.98,1.08], [1.05,1.09,.985], [.94,.90,.91],
+];
 
 /** Linear multiplicative crown color, stable across tile loads and near/far LODs. */
 export function treeArtColor(x: number, z: number, target: THREE.Color): THREE.Color {
   if (!Number.isFinite(x) || !Number.isFinite(z)) return target.setRGB(1,1,1);
   let seed = (Math.imul(Math.round(x*10)^0x45d9f3b,0x27d4eb2d)^Math.imul(Math.round(z*10)^0x119de1f3,0x85ebca6b))>>>0;
   seed = Math.imul(seed^(seed>>>16),0x45d9f3b)>>>0;
-  const color = treePalette[seed%treePalette.length], light = 0.96+((seed>>>8)/0xffffff)*0.08;
+  const color = treePalette[seed%treePalette.length], light = 0.94+((seed>>>8)/0xffffff)*0.12;
   return target.setRGB(color[0]*light,color[1]*light,color[2]*light);
 }

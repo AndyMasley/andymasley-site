@@ -27,6 +27,25 @@ diffuseColor.rgb *= 1.0+(0.12*(townBarkPlates-0.5)-0.29*townBarkFissure)*townBar
 townArtHeight = (0.0012*(townBarkPlates-0.5)-0.0032*townBarkFissure)*townBarkDetail;
 `;
 
+/** Existing planted shrubs use a warped, continuous branch field. The
+ * coarser layer bridges several leaves, the finer layer gives fleshy leaf
+ * relief. Both are authored world coordinates and fall away with distance.
+ * Main Street's clipped hedge retains its own measured framing. */
+export const SHRUB_FINISH_GLSL = `
+vec2 townSprayUV = vCraftedWorld.xz + vCraftedWorld.y*vec2(.37,-.81);
+float townSprayPixel = max(length(dFdx(vCraftedWorld)),length(dFdy(vCraftedWorld)));
+float townSprayResolved = 1.0-smoothstep(.035,.18,townSprayPixel);
+float townBudResolved = 1.0-smoothstep(.007,.043,townSprayPixel);
+float townSpray = townShrubNoise(townSprayUV*4.5);
+float townBud = townShrubNoise((vCraftedWorld.xz + vCraftedWorld.y*vec2(-.65,.59))*vec2(34.,22.) + townSpray*1.9);
+float townShoot = (smoothstep(.21,.79,townSpray)-.5)*townSprayResolved;
+float townLeaflet = (smoothstep(.28,.73,townBud)-.5)*townBudResolved;
+float townHedgeExposure = smoothstep(-.75,.95,vCraftedWorldNormal.y);
+diffuseColor.rgb *= mix(vec3(.48,.57,.61),vec3(1.12,1.15,.92),townHedgeExposure)
+                  * (1.0+townShoot*.52+townLeaflet*.43);
+craftedRelief = townShoot*.021 + townLeaflet*.007;
+`;
+
 /** Replace one existing wetland shrub, never create a planting domain. Bounds
  * stay within its old 0.95m horizontal envelope. Flower counts/placement inferred. */
 export function wetMarginFlowers(batch:Batch,frame:Frame,ground:number,seed:number):void {
