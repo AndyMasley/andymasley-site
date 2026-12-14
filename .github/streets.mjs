@@ -43,13 +43,14 @@ try{
  if(scene==='ramp'){
    await drive('road',220748,143860,50,14.5,36.7);
    console.log("DEBUG",await p.evaluate(()=>{const g=window.__oneill;let c=g.player.car;return [c.mx,c.my,c.h,c.tun,c.deck,c.hdg,g.player.camMap,g.groundUnderCam]}));
-   await shot('foot',220748,143860,2.2,50,-5,32000);
+   await shot('foot',220748,143860,2.2,50,-5,14.5,32000);
  }else if(scene==='above'){
    await shot('above',220737,143845,44,47,-39);
-   await shot('reverse',220805,143919,23,229,-26,30000);
+   await shot('reverse',220805,143919,23,229,-26,14.5,30000);
  }else if(scene==='city'||scene==='wet'){
    await drive(scene,215754.3,126413.3,250,15);
    await shot('corner',215741,126409,1.75,282,8,15,42000);
+   if(scene==='city')await shot('facade',215730,126401,4,340,15,12,12000);
  }else if(scene==='green'){
    await drive('green',148480,92275.5,57.65625,14.5);
    await shot('civic',148512,92294,2,199,14,11.5,32000);
