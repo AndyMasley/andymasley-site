@@ -34,7 +34,7 @@ async function view(p,name,o,ms=140000){
 }
 try{
  const scene=process.env.SCENE;
- const loc={wet:'215754.3,126413.3,250',city:'215754.3,126413.3,250',ramp:'220748,143860,50&h=36.7',green:'148480,92275.5,57.65625',night:'214500,124500,55',building:'148480,92275.5,57.65625'};
+ const loc={wet:'215754.3,126413.3,250',city:'215754.3,126413.3,250',above:'220748,143860,50&h=36.7',ramp:'220748,143860,50&h=36.7',green:'148480,92275.5,57.65625',night:'214500,124500,55',building:'148480,92275.5,57.65625'};
  const p=await boot((scene==='night'?'':'&q=med&leaves=1&shadow=2048')+'&at='+loc[scene]+(scene==='wet'?'&wet=1':''));
  await p.setViewport({width:1060,height:596});
  await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.78;g.resize();g.play();g.sky.hours=14;g.sky.running=false;g.ui.labelsOn=false;document.querySelector('#hud').style.display='none';});
@@ -42,6 +42,11 @@ try{
  const drive=(name,mx,my,hdg,hours=14,h)=>view(p,name,{mx,my,hdg,h,cam:1,pitch:0,drive:true,snap:!h,hours,run:false},110000);
  if(scene==='ramp'){
    await drive('road',220748,143860,50,14.5,36.7);
+   console.log("DEBUG",await p.evaluate(()=>{const g=window.__oneill;let c=g.player.car;return [c.mx,c.my,c.h,c.tun,c.deck,c.hdg,g.player.camMap,g.groundUnderCam]}));
+   await shot('foot',220748,143860,2.2,50,-5,32000);
+ }else if(scene==='above'){
+   await shot('above',220737,143845,44,47,-39);
+   await shot('reverse',220805,143919,23,229,-26,30000);
  }else if(scene==='city'||scene==='wet'){
    await drive(scene,215754.3,126413.3,250,15);
    await shot('corner',215741,126409,1.75,282,8,15,42000);
