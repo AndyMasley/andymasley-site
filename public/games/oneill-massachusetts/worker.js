@@ -3817,7 +3817,7 @@
       this.k = new Uint8Array(this.cap * 4);
       this.j = new Uint8Array(this.cap * 4);
       this.t = new Uint16Array(this.cap * 4);
-      this.l = new Float32Array(this.cap * 4);
+      this.rows = [];
       this.dd = new Uint16Array(this.cap * 4);
       this.idx = new Uint32Array(this.icap);
       this.W = [0, 0, 0, -1];
@@ -3827,7 +3827,8 @@
       this.J = [0, 0, 0, 0];
       this.T = [0, 0, 0, 0];
       this.anyLay = false;
-      this.L = [0, 0, 0, 0];
+      this.L = new Uint32Array(16);
+      this.packs = 0;
       this.D = [0, 0, 0, 0];
       this.ox = 0;
       this.oy = 0;
@@ -3852,9 +3853,17 @@
       this.k = g(this.k, 4);
       this.j = g(this.j, 4);
       this.t = g(this.t, 4);
-      this.l = g(this.l, 4);
       this.dd = g(this.dd, 4);
+      for (let k = 0; k < this.rows.length; k++) this.rows[k] = g(this.rows[k], 4);
       this.cap *= 2;
+    }
+    // Most tiles need no window stream. Each additional group of three
+    // columns only costs memory on a tile with a wider measured row.
+    layoutStream() {
+      if (!this.anyLay) return null;
+      const n = this.n * 4, stream = new Float32Array(n * Math.max(1, this.rows.length));
+      for (let k = 0; k < this.rows.length; k++) stream.set(this.rows[k].subarray(0, n), k * n);
+      return stream;
     }
     // a vertex given in the building's frame (u along the footprint's yaw, y up, v across), with its normal there.  The
     // normal is stored as three signed bytes, so it is brought to unit length first: a longer one (a mitred offset passed
@@ -3877,7 +3886,7 @@
       this.k.set(this.K, i * 4);
       this.j.set(this.J, i * 4);
       this.t.set(this.T, i * 4);
-      this.l.set(this.L, i * 4);
+      for (let k = 0; k < this.packs; k++) this.rows[k].set(this.L.subarray(4 * k, 4 * k + 4), i * 4);
       this.dd.set(this.D, i * 4);
       return i;
     }
@@ -4606,22 +4615,25 @@
     }
     return out;
   }
+  function openings(M2, floor, row, len) {
+    const n = Math.min(floor === 3 ? 4 : 12, row.length);
+    for (let i = 0; i < n; i++) {
+      const q = 1 + clamp2(Math.round(row[i] * 250 / len), 0, 250);
+      M2.L[floor + 4 * Math.floor(i / 3)] |= q << i % 3 * 8;
+    }
+    M2.packs = Math.max(M2.packs, Math.ceil(n / 3));
+    while (M2.rows.length < M2.packs) M2.rows.push(new Float32Array(M2.cap * 4));
+  }
   function layoutAttrs(M2, lay, len) {
+    M2.packs = 0;
+    M2.L.fill(0);
     if (!lay) {
-      M2.L[0] = M2.L[1] = M2.L[2] = M2.L[3] = 0;
-      M2.D[0] = M2.D[1] = M2.D[2] = M2.D[3] = 0;
+      M2.D.fill(0);
       return;
     }
     M2.anyLay = true;
-    const slot = (u) => clamp2(Math.floor(u / len * 24), 0, 23);
-    for (let f = 0; f < 3; f++) {
-      let m = 0;
-      for (const u of lay.win[f]) m |= 1 << slot(u);
-      M2.L[f] = m;
-    }
-    let a = 0;
-    for (const u of lay.attic) a |= 1 << slot(u);
-    M2.L[3] = a;
+    for (let f = 0; f < 3; f++) openings(M2, f, lay.win[f], len);
+    openings(M2, 3, lay.attic, len);
     M2.D[0] = lay.doors.length > 1 ? 32768 | Math.min(Math.round(lay.doors[1] * 10), 16383) : 0;
     for (let g = 0; g < 2; g++) {
       const G = lay.gar[g];
@@ -5600,24 +5612,32 @@
     for (let floor = 0; floor < Math.min(4, levels); floor++) {
       if (!floor && flags & 8) continue;
       const height = found + floor * fh;
-      const mask = lay ? M2.L[Math.min(floor, 2)] : 0;
-      const count = lay ? 24 : nb;
+      const row = Math.min(floor, 2);
+      const at = (i) => len / 250 * ((M2.L[row + 4 * Math.floor(i / 3)] >>> i % 3 * 8 & 255) - 1);
+      const count = lay ? Math.min(12, lay.win[row].length) : nb;
       for (let slot = 0; slot < count; slot++) {
-        if (lay && !(mask & 1 << slot)) continue;
-        const centre2 = (slot + 0.5) * len / count;
+        const centre2 = lay ? at(slot) : (slot + 0.5) * len / count;
         if (centre2 < a + w + 0.14 || centre2 > b - w - 0.14) continue;
         if (!floor && door >= 0 && Math.abs(centre2 - door) < (lay ? 0.92 : bw * 0.5 - 1e-3)) continue;
+        let left = centre2 - w - 0.124, right = centre2 + w + 0.124;
         if (lay) {
           if (!floor && lay.doors.some((d) => Math.abs(centre2 - d) < 1.08)) continue;
           if (height + sill < 2.46 && lay.gar.some(([x, dbl]) => Math.abs(centre2 - x) < w + (dbl ? 2.51 : 1.4))) continue;
-          const gap = Math.min(23, Math.ceil((2 * w + 0.32) * 24 / len) - 1);
-          if (gap && mask & ((1 << Math.min(23, slot + gap) + 1) - 1 & ~((1 << Math.max(0, slot - gap)) - 1)) & ~(1 << slot)) continue;
+          let prev2 = -Infinity, next = Infinity;
+          for (let k = 0; k < count; k++) {
+            const x = at(k);
+            if (x < centre2 || x === centre2 && k < slot) prev2 = Math.max(prev2, x);
+            else if (x > centre2 || k > slot && x === centre2) next = Math.min(next, x);
+          }
+          if (centre2 - prev2 < 2 * w + 0.32) left = (prev2 + centre2) * 0.5;
+          if (next - centre2 < 2 * w + 0.32) right = (next + centre2) * 0.5;
+          if (right - left < 0.02) continue;
         }
-        const left = centre2 - w, right = centre2 + w, low = y0 + height + sill, top = y0 + height + head;
+        const low = y0 + height + sill, top = y0 + height + head;
         if (low > y0 + eave - 0.36) continue;
-        put2(left - 0.124, right + 0.124, -0.015, masonry ? 0.13 : 0.083, low - (masonry ? 0.153 : 0.094), low - 0.019, 31);
+        put2(left, right, -0.015, masonry ? 0.13 : 0.083, low - (masonry ? 0.153 : 0.094), low - 0.019, 31);
         if (height + head + (masonry ? 0.24 : 0.104) < eave && height + head + 0.1 < found + (floor + 1) * fh)
-          put2(left - 0.107, right + 0.107, -0.015, masonry ? 0.073 : 0.055, top + 0.021, top + (masonry ? 0.218 : 0.098), 31);
+          put2(left + (lay ? 0 : 0.017), right - (lay ? 0 : 0.017), -0.015, masonry ? 0.073 : 0.055, top + 0.021, top + (masonry ? 0.218 : 0.098), 31);
       }
     }
     M2.M[0] = prev;
@@ -6454,11 +6474,10 @@
       const A = P2(pts[f][0], pts[f][1]), Bq = P2(pts[f + 1][0], pts[f + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
       if (fl < 0.3) continue;
       const fnu = (Bq[1] - A[1]) / fl, fnv = -(Bq[0] - A[0]) / fl;
-      const m = f === 1 && fl > 2.2 ? 1 << 6 | 1 << 17 : 1 << 12;
-      M2.L[0] = m;
-      M2.L[1] = st2 >= 2 ? m : 0;
-      M2.L[2] = st2 >= 3 ? m : 0;
-      M2.L[3] = 0;
+      const centres = f === 1 && fl > 2.2 ? [0.27, 0.73] : [0.5];
+      M2.L.fill(0);
+      M2.packs = 0;
+      for (let floor = 0; floor < Math.min(3, st2); floor++) openings(M2, floor, centres, 1);
       M2.W[0] = fl;
       M2.W[1] = eaveW;
       M2.W[2] = st2 + 64 * (64 | gw);
@@ -6470,7 +6489,7 @@
         M2.v(A[0], top, A[1], fnu, 0, fnv, 0, top - y0)
       );
     }
-    M2.L[0] = M2.L[1] = M2.L[2] = M2.L[3] = 0;
+    layoutAttrs(M2, null);
     setM(MAT.TRIM);
     M2.W[0] = 0;
     M2.W[1] = 0;
@@ -6985,7 +7004,7 @@
       plainRec = false;
       count++;
     }
-    return { n: M2.n, count, pos: M2.pos.slice(0, M2.n * 3), nor: M2.nor.slice(0, M2.n * 4), uv: M2.uv.slice(0, M2.n * 2), w: M2.w.slice(0, M2.n * 4), m: M2.m.slice(0, M2.n * 4), c: M2.c.slice(0, M2.n * 3), k: M2.k.slice(0, M2.n * 4), j: M2.j.slice(0, M2.n * 4), t: M2.t.slice(0, M2.n * 4), l: M2.anyLay ? M2.l.slice(0, M2.n * 4) : null, dd: M2.anyLay ? M2.dd.slice(0, M2.n * 4) : null, idx: M2.idx.slice(0, M2.ni) };
+    return { n: M2.n, count, pos: M2.pos.slice(0, M2.n * 3), nor: M2.nor.slice(0, M2.n * 4), uv: M2.uv.slice(0, M2.n * 2), w: M2.w.slice(0, M2.n * 4), m: M2.m.slice(0, M2.n * 4), c: M2.c.slice(0, M2.n * 3), k: M2.k.slice(0, M2.n * 4), j: M2.j.slice(0, M2.n * 4), t: M2.t.slice(0, M2.n * 4), l: M2.layoutStream(), dd: M2.anyLay ? M2.dd.slice(0, M2.n * 4) : null, idx: M2.idx.slice(0, M2.ni) };
   }
 
   // src/feat.js
@@ -14353,11 +14372,25 @@
       const q = P2(x + wn[0] * e, y + wn[1] * e, h);
       return M2.v(q[0], q[1], q[2], nx, nz, -ny, tu, tv);
     };
+    const cutConcrete = mat !== 2 && sw && Math.max(capA - fA, capB - fB) > 0.58;
+    if (cutConcrete) {
+      M2.M[1] = 253;
+      const grade = (fB - fA) / len, topGrade = (capB - capA) / len;
+      M2.W[0] = fA - grade * s0;
+      M2.W[1] = grade;
+      M2.W[2] = capA - topGrade * s0;
+      M2.W[3] = topGrade;
+    }
     {
       const fx = -(wnA[0] / nA2 + wnB[0] / nB2) / 2, fy = -(wnA[1] / nA2 + wnB[1] / nB2) / 2, fl = Math.hypot(fx, fy) || 1;
       const i0 = v(xA, yA, e0, botA, wnA, fx / fl, fy / fl, 0, s0, botA), i1 = v(xB, yB, e0, botB, wnB, fx / fl, fy / fl, 0, s1, botB);
       const i2 = v(xB, yB, e0, capB, wnB, fx / fl, fy / fl, 0, s1, capB), i3 = v(xA, yA, e0, capA, wnA, fx / fl, fy / fl, 0, s0, capA);
       M2.quad(i0, i1, i2, i3);
+    }
+    if (cutConcrete) {
+      M2.M[1] = 0;
+      M2.W[0] = M2.W[1] = M2.W[2] = 0;
+      M2.W[3] = -1;
     }
     {
       const i0 = v(xA, yA, e0, capA, wnA, 0, 0, 1, s0, 0), i1 = v(xB, yB, e0, capB, wnB, 0, 0, 1, s1, 0);
