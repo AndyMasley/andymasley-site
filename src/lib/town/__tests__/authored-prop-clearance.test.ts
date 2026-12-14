@@ -72,3 +72,27 @@ describe('inferred utility wire endpoints', () => {
     expect(clearAuthoredWireEnd(end, {})).toBe(end);
   });
 });
+
+describe('Main Street parking aprons', () => {
+  const sources = [
+    ['pole', -3236.234, -988.977, 30.6770], ['pole', -3205.690, -996.146, 31.3705],
+    ['pole', -3164.542, -1004.930, 32.3612], ['pole', -3074.149, -1008.256, 34.9983],
+    ['pole', -2896.191, -958.971, 36.4757], ['pole', -2801.048, -919.865, 38.4263],
+    ['hydrant', -3250.174, -973.315, 30.5775], ['hydrant', -3156.968, -994.743, 32.3925],
+    ['hydrant', -2919.408, -952.938, 36.1784], ['hydrant', -2807.614, -910.218, 38.4642],
+  ] as const;
+  it('moves every overlapping prop to the upper sidewalk plane and clears the civic block tree', () => {
+    for (const [kind, x, n, surface] of sources) {
+      const anchor = { x, n, z: surface - .25 };
+      const moved = clearAuthoredProp(kind, anchor)!;
+      expect(moved.z).toBeCloseTo(surface, 3);
+      expect(moved.sidewalkTop).toBe(moved.z);
+      const shift = Math.hypot(x - moved.x, n - moved.n);
+      expect(shift).toBeGreaterThan(2.2);
+      expect(shift).toBeLessThan(4.0);
+      expect(Math.hypot(moved.x + 2799, moved.n + 923)).toBeGreaterThan(3.5);
+      expect(clearAuthoredProp(kind, anchor, {})).toBe(anchor);
+      expect(clearAuthoredProp('utility', anchor)).toBe(anchor);
+    }
+  });
+});

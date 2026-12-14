@@ -2,13 +2,18 @@ import * as THREE from 'three';
 
 export const FOLIAGE_CLUSTER_BASIS = 'VC-0184/0205/0207: authored late-summer branch-cluster shading, with rounded bough lighting, darker interiors and light-catching leaf tips. Existing twig/card locations, atlas UVs, topology, crown envelope and habitat inference remain unchanged; no individual species is asserted.';
 
-type Card = { ids: number[]; center: THREE.Vector3; normal: THREE.Vector3; radius: number; cluster: THREE.Vector3 };
+type Card = { ids: number[]; center: THREE.Vector3; normal: THREE.Vector3; radius: number; cluster: THREE.Vector3; depth: number };
+
+// Light cools through interleaved, shaded layers. The darker pine tint applies
+// to both detailed leaf cards and distant crown hulls. It is a palette choice,
+// not an identification of the source tree or a claim of needle geometry.
+export const EVERGREEN_TINT = [0.94, 0.965, 1.045] as const;
 
 /** Bake curved cluster lighting into an OWNED copy of an existing leaf mesh.
  * The original leaf atlas supplies the leaf edges. This supplies the volume:
  * normals vary across each card and neighboring twig cards share a light field.
  * No per-frame shader work, new vertices, texture, material, or draw call. */
-export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE.Box3): { cards: number; vertices: number } {
+export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE.Box3, evergreen = false): { cards: number; vertices: number } {
   const position = geometry.getAttribute('position'), uv = geometry.getAttribute('uv'), normal = geometry.getAttribute('normal');
   if (!position || !uv || !normal || !position.count) return { cards: 0, vertices: 0 };
   const parent = Array.from({ length: position.count }, (_, i) => i), index = geometry.index;
@@ -31,7 +36,7 @@ export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE
     direction.normalize();
     const radius = Math.max(...ids.map(id => point.fromBufferAttribute(position, id).distanceTo(center)));
     if (!Number.isFinite(radius) || radius < 1e-6) continue;
-    cards.push({ ids, center, normal: direction, radius, cluster: center.clone() });
+    cards.push({ ids, center, normal: direction, radius, cluster: center.clone(), depth: 0 });
   }
   if (!cards.length) return { cards: 0, vertices: 0 };
   // The source places five cards around each authored twig. Nearest-card groups
@@ -40,6 +45,17 @@ export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE
     const neighbors: { other: Card; distance: number }[] = [];
     for (const other of cards) {
       const distance = other.center.distanceToSquared(card.center);
+      // Integrate the projected upper hemisphere while visiting card pairs.
+      // The squared angular radius saturates for close, overlapping sprays.
+      // Coverage is an approximation of the porous leaf atlas. No raycasts,
+      // sun direction, shadow-map samples or per-instance data are needed.
+      const rise = other.center.y - card.center.y;
+      if (rise > 0 && distance > 1e-10) {
+        const dx = other.center.x - card.center.x, dz = other.center.z - card.center.z;
+        const facing = Math.abs(other.normal.x * dx + other.normal.y * rise + other.normal.z * dz);
+        const area = other.radius * other.radius;
+        card.depth += .09 * area / (distance + .65 * area) * rise * (.55 / Math.sqrt(distance) + .90 * facing / distance);
+      }
       if (neighbors.length === 5 && distance >= neighbors[4].distance) continue;
       let at = neighbors.findIndex(n => n.distance > distance); if (at < 0) at = neighbors.length;
       neighbors.splice(at, 0, { other, distance }); if (neighbors.length > 5) neighbors.pop();
@@ -63,7 +79,10 @@ export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE
     // cards share a tone while the individual source leaf edges remain intact.
     const cx = (card.cluster.x - center.x) / size.x, cy = (card.cluster.y - center.y) / size.y, cz = (card.cluster.z - center.z) / size.z;
     const clusterTone = Math.sin(cx * 7.1 + cy * 2.3) * Math.cos(cz * 6.7 - cy * 3.1);
-    const shade = (.82 + .32 * exposure) * (1 + .045 * clusterTone);
+    // A sheltered spray has reflected ground/sky fill even when directly below
+    // several opaque-looking branches. Never turn the interior into black cards.
+    const sky = Math.exp(-card.depth);
+    const shade = (.82 + .32 * exposure) * (1 + .045 * clusterTone) * (.74 + .34 * sky);
     for (const id of card.ids) {
       point.fromBufferAttribute(position, id);
       lobe.copy(point).sub(card.cluster); lobe.y += card.radius * .30; lobe.normalize();
@@ -75,9 +94,9 @@ export function finishLeafClusters(geometry: THREE.BufferGeometry, bounds: THREE
       direction.multiplyScalar(.90).addScaledVector(card.normal, .10).normalize();
       normal.setXYZ(id, direction.x, direction.y, direction.z);
       const tip = .965 + .075 * THREE.MathUtils.clamp(.5 + (point.y - card.center.y) / (2 * card.radius), 0, 1);
-      colors[id * 3] *= shade * tip * (1.005 + t * .012 + .025 * clusterTone);
-      colors[id * 3 + 1] *= shade * tip * 1.025;
-      colors[id * 3 + 2] *= shade * tip * (.98 + (1 - t) * .02 - .012 * clusterTone);
+      colors[id * 3] *= shade * tip * (.969 + .056 * sky + t * .012 + .025 * clusterTone) * (evergreen ? EVERGREEN_TINT[0] : 1);
+      colors[id * 3 + 1] *= shade * tip * 1.025 * (evergreen ? EVERGREEN_TINT[1] : 1);
+      colors[id * 3 + 2] *= shade * tip * (1.055 - .09 * sky + (1 - t) * .02 - .012 * clusterTone) * (evergreen ? EVERGREEN_TINT[2] : 1);
     }
   }
   normal.needsUpdate = true;

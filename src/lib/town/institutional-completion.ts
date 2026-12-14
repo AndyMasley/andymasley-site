@@ -35,11 +35,10 @@ function arched(b:Batch,f:Frame,u:number,bottom:number,w:number,h:number):void{
  if(b.level<2){b.box(f,'metal',u,bottom+h/2,.19,.04,h,.04,'#b6bbaf');b.box(f,'metal',u,bottom+h*.45,.19,w,.04,.04,'#b6bbaf');}
 }
 function portal(b:Batch,r:Row,w:number,canopy:'flat'|'gable'|'curve'='flat'):void{
- const f=frame(r,r.frame),u=r.frame.width/2,y=r.floor,trim=r.recipe==='middle'?TEAL:PALE,h=r.recipe==='post'?3.45:2.75;
+ const f=frame(r,r.frame),u=r.frame.width/2,y=r.floor,trim=r.recipe==='middle'?TEAL:PALE,h=2.75;
  b.box(f,'recess',u,y+h/2,.075,w+.22,h+.22,.14,'#303f3f');pane(b,f,u,y+.04,w,h,trim,4);
  for(const v of[-1,1])b.box(f,'stone',u+v*(w/2+.18),y+h/2,.18,.24,h+.25,.34,trim);
  b.box(f,'metal',u,y+1.05,.23,w*.8,.06,.06,trim);
- if(r.recipe==='post')b.box(f,'metal',u,y+2.30,.23,w,.075,.06,trim);
  if(canopy==='flat'){b.box(f,'roof',u,y+h+.25,.33,w+.85,.18,.92,SLATE);b.box(f,'trim',u,y+h+.20,.72,w+.9,.15,.15,trim);}
  else if(canopy==='gable'){
   const half=w*.65,peak=y+h+1.03,edge=y+h+.12;
@@ -61,9 +60,75 @@ function shell(b:Batch,r:Row):void{
   for(const p of part.roofPolygons)polygon(b,world(r),'roof',p,r.recipe==='park'?'#a2aca8':SLATE,true);
  }
 }
+// Main Street elevation reference viewed Dec 2026
+// https://cdn.mapsof.net/images/495/4954677/webster-image_282832.jpg
+// Broad silver sections, a continuous head and pale lettering on brick are
+// visible. Bay spacing, the door hardware and the letterforms are estimates.
+function postOfficeFront(b:Batch,r:Row):void{
+ const f:Frame={...frame(r,r.frame),paneStyle:'display'};
+ const w=r.frame.width, y=r.floor, span=w-1.42, pitch=span/14;
+ const left=.71, top=y+4.61, bottom=y+.46, center=w/2;
+ const aluminum='#c5cac6', letters='#e7e6d9';
+ b.box(f,'recess',center,(top+bottom)/2,.042,span+.14,top-bottom+.12,.10,'#303f3f');
+ b.box(f,'stone',center,y+.19,.096,span+.25,.53,.25,'#939284');
+ for(let i=0;i<14;i++){
+  const u=left+(i+.5)*pitch, entry=i===7;
+  const sill=bottom+(entry?.02:.68);
+  b.box(f,'glass',u,(sill+top)/2,.127,pitch-.047,top-sill,.035,GLASS);
+  b.box(f,'metal',u,y+3.045,.183,pitch,.075,.106,aluminum);
+  if(!entry){
+   b.box(f,'metal',u,y+.795,.133,pitch,.668,.082,SLATE);
+   b.box(f,'metal',u,sill,.195,pitch,.07,.12,aluminum);
+   b.box(f,'metal',u,y+1.93,.173,pitch,.044,.06,aluminum);
+  }else{
+   b.box(f,'metal',u,y+1.756,.21,.096,2.57,.112,aluminum);
+   for(const sign of [-1,1]){
+    const x=u+sign*pitch*.25;
+    b.box(f,'metal',x,y+.59,.198,pitch*.5,.218,.092,aluminum);
+    b.box(f,'metal',x,y+1.45,.212,pitch*.5,.078,.095,aluminum);
+    b.box(f,'metal',u+sign*.147,y+1.50,.286,.034,.48,.044,aluminum);
+    for(const a of [-.205,.205])b.box(f,'metal',u+sign*.147,y+1.50+a,.238,.036,.036,.096,aluminum);
+   }
+   b.box(f,'stone',u,bottom-.045,.295,pitch+.14,.09,.64,'#939284');
+  }
+ }
+ for(let i=0;i<=14;i++){
+  const major=i%3===1||i===0||i===14;
+  b.box(f,'metal',left+i*pitch,(top+bottom)/2,.19,major?.146:.071,top-bottom+.05,major?.205:.12,aluminum);
+ }
+ b.box(f,'metal',center,top+.068,.188,span+.22,.155,.36,aluminum);
+ b.box(f,'metal',center,top+.174,.088,span+.18,.057,.205,SLATE);
+ b.box(f,'metal',center,r.eave-.045,.113,w,.097,.26,SLATE);
+
+ // Cast letters share a single material and mesh at every viewing distance.
+ // Each stroke runs on a 4 by 6 grid, from the bottom left of its glyph.
+ const paths:Record<string,string>={
+  U:'060110304146',N:'0600 0640 4046',I:'2620',T:'0646 2620',E:'46060040 0333',
+  D:'00063645413000',S:'46160504133342413000',A:'002640 1333',P:'00063645443303',
+  O:'103041453616050110',F:'000646 0333',C:'4536160501103041',
+ };
+ const phrase='UNITED STATES POST OFFICE', step=.512;
+ let x=1.56;
+ for(const c of phrase){
+  if(c===' '){x+=step*.6;continue;}
+  for(const path of paths[c].split(' '))for(let k=2;k<path.length;k+=2){
+   const a=x+Number(path[k-2])*.082, h=y+5.24+Number(path[k-1])*.092;
+   const dx=x+Number(path[k])*.082-a, dy=y+5.24+Number(path[k+1])*.092-h;
+   const scale=.031/Math.hypot(dx,dy), ex=dx*scale, ey=dy*scale;
+   const corners=[[a-ex+ey,h-ey-ex],[a+dx+ex+ey,h+dy+ey-ex],[a+dx+ex-ey,h+dy+ey+ex],[a-ex-ey,h-ey+ex]];
+   b.polygon(f,'trim',corners.map(([u,v])=>[u,v,.084]),letters);
+   if(b.level===0)for(let j=0;j<4;j++){
+    const p=corners[j],q=corners[(j+1)%4];
+    b.polygon(f,'trim',[[...p,0],[...q,0],[...q,.084],[...p,.084]],letters);
+   }
+  }
+  x+=step;
+ }
+}
 function windows(b:Batch,r:Row):void{
  if(['holy','emanuel','lodge','siegel','zion'].includes(r.recipe))return;
  for(const part of r.parts)for(const s of part.frames){if(!s.exterior||s.width<3.0)continue;const f=frame(r,s),w=s.width,h=part.eave-r.floor,front=s.outward[0]*r.frame.outward[0]+s.outward[1]*r.frame.outward[1]>.92;
+  if(r.recipe==='post'&&front&&Math.abs(w-r.frame.width)<.01){postOfficeFront(b,r);continue;}
   let stories=r.recipe==='post'?1:r.recipe==='anne'?3:(r.recipe==='legion'||r.recipe==='parish')?2:r.recipe==='park'&&h>8.5?3:h>6.7?2:1;
   const height=r.recipe==='post'?Math.min(3.90,h-1.10):stories===1?Math.min(2.1,h-1.5):Math.min(2.35,h/stories-1.35),step=h/stories;
   let count=Math.max(1,Math.floor((w-.7)/(r.recipe==='rock'?3.2:r.recipe==='anne'?2.3:r.recipe==='bartlett'?5.5:r.recipe==='park'?4.8:r.recipe==='police'?4.5:4.2)));
@@ -196,7 +261,8 @@ function detail(b:Batch,r:Row):void{
  if(r.recipe==='rectory'||r.recipe==='parish'){residentialInstitutionDetails(b,r);return;}
  if(r.recipe==='rock'){rockDetails(b,r);return;}
  if(r.recipe==='middle'){middleDetails(b,r);return;}
- portal(b,r,r.recipe==='post'?5.7:r.recipe==='bartlett'?5:r.recipe==='police'?3.0:r.recipe==='anne'?1.65:3.2,r.recipe==='park'?'gable':'flat');
+ if(r.recipe==='post')return;
+ portal(b,r,r.recipe==='bartlett'?5:r.recipe==='police'?3.0:r.recipe==='anne'?1.65:3.2,r.recipe==='park'?'gable':'flat');
  if(r.recipe==='anne'){
   const f=frame(r,r.frame),u=r.frame.width/2,top=r.eave;
   for(let i=0;i<4;i++)b.box(f,'stone',u,r.floor-.15*(i+1),.12+.16*i,3.8,.15,.20,PALE);

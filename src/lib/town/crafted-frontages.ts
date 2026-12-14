@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { applyFacadeWeather } from './facade-weather';
 import data from '../../../data/derived/town/crafted-frontages.json';
 import { registerHardscapeGrassExclusions } from './hardscape-grass-exclusions';
 import { installSurfaceChunks, surfaceLibraryState, SURFACE_ALBEDO, type SurfaceUse } from './surface-library';
@@ -14,11 +15,12 @@ const LIBRARY_ROLES: Partial<Record<string, { use: SurfaceUse; albedo: string }>
 };
 
 type V2 = readonly number[];
-export type Frame = { start: V2; tangent: V2; outward: V2; structId: string; tileId: string };
+type Glazing = 'library' | 'display';
+export type Frame = { paneStyle?: Glazing; start: V2; tangent: V2; outward: V2; structId: string; tileId: string };
 type School = typeof data.school[number];
 type Commercial = typeof data.commercial[number];
 export type Role = 'wall' | 'roof' | 'foundation' | 'trim' | 'glass' | 'recess' | 'door' | 'metal' | 'paving' | 'stone' | 'leaf' | 'brick' | 'shingle' | 'stucco';
-type Chunk = { positions: number[]; normals: number[]; ids: Set<string>; role: Role; color: string; kept?: boolean };
+type Chunk = { glazing?: Glazing; positions: number[]; normals: number[]; ids: Set<string>; role: Role; color: string; kept?: boolean };
 export type RetainingWallPlacement = { structId: string; number: string; status: 'placed' | 'omitted-no-sidewalk' | 'omitted-no-ground'; wallV?: number; sidewalkV?: number; segments: number[][]; geometryRanges?: { key: string; start: number; count: number }[] };
 export type ConstructionDetail = {structId:string;gutterMeters:number;downspouts:number;porchFixtures:number;basis:string;geometryRanges:{key:string;start:number;count:number}[]};
 export type FrontageReport = { retainingWalls: RetainingWallPlacement[]; constructionDetails: ConstructionDetail[]; version: number; tileId: string; schoolIds: string[]; commercialIds: string[]; removedTriangles: number; addedTriangles: number; addedMeshes: number; geometryBytes: number };
@@ -67,7 +69,7 @@ float craftedGroundNoise(vec2 p) {
 /** Shutters without an observed colour: black, Webster's most common. */
 const SHUTTER = '#1f2123';
 
-export function frontageMaterial(role: Role, color: string, kept = false): THREE.MeshStandardMaterial {
+export function frontageMaterial(role: Role, color: string, kept = false, glazing?: Glazing): THREE.MeshStandardMaterial {
   const result = new THREE.MeshStandardMaterial({ color, roughness: role === 'glass' ? 0.14 : role === 'metal' ? 0.6 : 0.87, metalness: role === 'metal' ? 0.35 : 0 });
   result.name = `Crafted frontage | ${role} | ${color}`;
   result.userData.surfaceRole = role;
@@ -133,7 +135,9 @@ if(abs(craftedDet)>0.0000000001){
   normal=normalize(abs(craftedDet)*normal-craftedGradient);
 }
 `);
-      if (library && librarySpec) installSurfaceChunks(shader, librarySpec.use, 'vCraftedWorld', librarySpec.albedo, 'vCraftedWorldNormal');
+      if (library && librarySpec && installSurfaceChunks(shader, librarySpec.use, 'vCraftedWorld', librarySpec.albedo, 'vCraftedWorldNormal')) {
+        applyFacadeWeather(shader, librarySpec.use.set);
+      }
     };
     result.customProgramCacheKey = () => role==='paving'?'crafted-frontages-v4:paving':`crafted-frontages-v3:${role}${librarySpec ? `|surface-library-v1:${surfaceLibraryState(librarySpec.use.set)}` : ''}`;
   }
@@ -145,6 +149,13 @@ outgoingLight -= totalDiffuse * .42;
 `);};result.customProgramCacheKey=()=> 'crafted-frontages-v4:glass';
     // Every pane then opens onto a shallow authored room behind the glass.
     installOpeningMaterial(result, 'glass');
+    // A curtain wall light can be narrower than a bedroom sash. Keep the
+    // program identity and material pool separate from domestic glazing.
+    if (glazing) {
+      result.defines = { ...result.defines, TOWN_PUBLIC_GLASS: 1 };
+      if (glazing === 'library') result.defines.TOWN_READING_ROOM = 1;
+      result.userData.glazing = glazing;
+    }
   }
   // An observed door keeps its photographed colour under the panel relief.
   if (role === 'door') installOpeningMaterial(result, 'door', kept);
@@ -170,9 +181,13 @@ export class Batch {
   constructor(readonly origin: THREE.Vector3, readonly level: number, readonly terrain = new Map<string, number[][][]>()) {}
 
   geometry(frame: Frame, role: Role, position: ArrayLike<number>, normal: ArrayLike<number>, color = PALETTE[role]): void {
-    const kept = role === 'door' && this.keepOpeningColor, key = `${role}:${color}${kept ? ':kept' : ''}`;
+    // 168571_866677 is Kelly's registered footprint. Keep the roof lantern
+    // and doors clear of the shelf treatment, which is height gated in GLSL.
+    const glazing = role !== 'glass' ? undefined : frame.structId === '168571_866677' ? 'library' : frame.paneStyle;
+    const kept = role === 'door' && this.keepOpeningColor;
+    const key = `${role}:${color}${kept ? ':kept' : ''}${glazing ? ':'+glazing : ''}`;
     let chunk = this.chunks.get(key);
-    if (!chunk) { chunk = { positions: [], normals: [], ids: new Set(), role, color, ...(kept ? { kept } : {}) }; this.chunks.set(key, chunk); }
+    if (!chunk) { chunk = { positions: [], normals: [], ids: new Set(), role, color, ...(glazing ? { glazing } : {}), ...(kept ? { kept } : {}) }; this.chunks.set(key, chunk); }
     chunk.ids.add(frame.structId);
     const [tx, ty] = frame.tangent, [nx, ny] = frame.outward;
     // East/north facade frames can have either orientation. Converting north
@@ -263,7 +278,7 @@ export class Batch {
       geometry.setAttribute('position',new THREE.Float32BufferAttribute(chunk.positions,3));
       geometry.setAttribute('normal',new THREE.Float32BufferAttribute(chunk.normals,3));
       geometry.computeBoundingBox(); geometry.computeBoundingSphere();
-      const mesh=new THREE.Mesh(geometry,frontageMaterial(chunk.role,chunk.color,chunk.kept));
+      const mesh=new THREE.Mesh(geometry,frontageMaterial(chunk.role,chunk.color,chunk.kept,chunk.glazing));
       mesh.name=`Crafted building frontage | ${chunk.role}`; mesh.userData.sourceIds=[...chunk.ids].sort(); mesh.userData.category='crafted-frontages';
       mesh.userData.townCrafted=true;
       mesh.castShadow=!['glass','paving'].includes(chunk.role);mesh.receiveShadow=true;

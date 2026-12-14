@@ -18,9 +18,9 @@ import { StreetSigns } from './street-signs';
  * (buried service) gets none. Painted centre lines are cleared from streets
  * photographed without them (data/derived/town/street-context.json).
  */
-type Pole = { x: number; n: number; z: number; ox: number; on: number; tx: number; tn: number; light: boolean; transformer: boolean; omitted?: boolean };
+type Pole = { sidewalkTop?: number; x: number; n: number; z: number; ox: number; on: number; tx: number; tn: number; light: boolean; transformer: boolean; omitted?: boolean };
 type Span = { a: number; b: number };
-type Hydrant = { x: number; n: number; z: number; ox: number; on: number; omitted?: boolean };
+type Hydrant = { sidewalkTop?: number; x: number; n: number; z: number; ox: number; on: number; omitted?: boolean };
 export type DressingReport = { poles: number; spans: number; hydrants: number; signs: number; triangles: number; bytes: number; skippedMapped: number };
 
 const TILE = 250;
@@ -216,6 +216,7 @@ export class StreetDressing {
       signPost: standard('galvanized sign post', '#a3a8a4', 0.42, 0.75),
       wire: wireMaterial(this.viewport),
     };
+    weatheredTimber(this.materials.wood);
   }
 
   private indexRoad(line: number[][], width: number, type: number): void {
@@ -267,7 +268,8 @@ export class StreetDressing {
     for (const id of poleIds) {
       const pole = this.poles[id];
       if (mapped.some(m => Math.hypot(m[0] - pole.x, m[1] - pole.n) < 22)) { skipped.add(id); report.skippedMapped++; continue; }
-      const base = groundAt(pole.x, pole.n, pole.z) - 0.6, top = pole.z + POLE_TOP;
+      // As with the conductors, heights are relative to the owning tile.
+      const base = (pole.sidewalkTop ?? groundAt(pole.x, pole.n, pole.z)) - 0.6 - origin[1], top = pole.z + POLE_TOP - origin[1];
       const c = local(pole.x, 0, pole.n);
       // Tapered, slightly leaning pole.
       builder.cylinder('wood', [c[0], base, c[2]], [c[0] + pole.ox * 0.06, top, c[2] - pole.on * 0.06], 0.145, 0.105, level ? 6 : 8);
@@ -280,10 +282,29 @@ export class StreetDressing {
       // Braces.
       builder.beam('metal', arm(-0.7), [c[0] + pole.ox * 0.05, top - 1.05, c[2] - pole.on * 0.05], 0.018, 4);
       builder.beam('metal', arm(0.7), [c[0] + pole.ox * 0.05, top - 1.05, c[2] - pole.on * 0.05], 0.018, 4);
+      if (!level) {
+        // Threaded pins, porcelain skirts and three lower cable standoffs.
+        for (const t of [-1, -.35, 1]) {
+          const [x,y,z] = arm(t);
+          builder.cylinder('porcelain', [x,y+.1,z], [x,y+.145,z], .071,.045,6);
+        }
+        for (const [drop,reach] of [[1.35,.12],[3.4,.14],[3.75,.14]]) {
+          const end = arm(reach);
+          builder.beam('metal', [c[0],top-drop,c[2]], [end[0],top-drop,end[2]], .03,5);
+        }
+      }
       if (pole.transformer) {
         const tx = c[0] + pole.ox * 0.38, tz = c[2] - pole.on * 0.38;
-        builder.cylinder('metal', [tx, top - 2.35, tz], [tx, top - 1.45, tz], 0.27, 0.27, 10);
+        builder.cylinder('metal', [tx, top - 2.35, tz], [tx, top - 1.45, tz], 0.27, 0.27, 10, true);
         builder.cylinder('metal', [tx, top - 1.45, tz], [tx, top - 1.38, tz], 0.29, 0.2, 10);
+        if (!level) {
+          builder.cylinder('metal', [tx,top-2.36,tz], [tx,top-2.31,tz], .281,.283,10,true);
+          for (const drop of [1.58,2.22]) builder.box('metal',[c[0]+ax*.16,top-drop,c[2]+az*.16],[ax,az],.3,.055,.115);
+          for (const t of [-.115,.115]) {
+            const x=tx+az*t, z=tz-ax*t;
+            builder.cylinder('porcelain',[x,top-1.39,z],[x,top-1.21,z],.048,.029,6);
+          }
+        }
       }
       if (pole.light) {
         // Cobra-head light reaching over the street.
@@ -291,8 +312,17 @@ export class StreetDressing {
         const bend: [number, number, number] = [sx + rx * 1.3, top - 2.55, sz + rz * 1.3];
         builder.beam('metal', [sx, top - 2.9, sz], bend, 0.03, 5);
         builder.beam('metal', bend, [sx + rx * 2.1, top - 2.5, sz + rz * 2.1], 0.03, 5);
-        builder.box('metal', [sx + rx * 2.35, top - 2.52, sz + rz * 2.35], [rx, rz], 0.62, 0.14, 0.28);
-        builder.box('lamp', [sx + rx * 2.38, top - 2.6, sz + rz * 2.38], [rx, rz], 0.46, 0.02, 0.2);
+        if (!level) {
+          // Tapered head and milky refractor. The mounting fork meets the
+          // curved mast; no point lights or extra draw calls per fixture.
+          builder.beam('metal', [sx,top-3.14,sz], bend, .021,5);
+          builder.cylinder('metal',[sx+rx*2.04,top-2.51,sz+rz*2.04],[sx+rx*2.36,top-2.51,sz+rz*2.36],.065,.15,8,true);
+          builder.cylinder('metal',[sx+rx*2.36,top-2.51,sz+rz*2.36],[sx+rx*2.63,top-2.51,sz+rz*2.63],.15,.094,8);
+          builder.cylinder('lamp',[sx+rx*2.42,top-2.69,sz+rz*2.42],[sx+rx*2.42,top-2.555,sz+rz*2.42],.084,.148,10,true);
+        } else {
+          builder.box('metal', [sx + rx * 2.35, top - 2.52, sz + rz * 2.35], [rx, rz], 0.62, 0.14, 0.28);
+          builder.box('lamp', [sx + rx * 2.38, top - 2.6, sz + rz * 2.38], [rx, rz], 0.46, 0.02, 0.2);
+        }
       }
       report.poles++;
     }
@@ -315,7 +345,7 @@ export class StreetDressing {
       report.spans++;
     }
     for (const id of hydrantIds) {
-      const h = this.hydrants[id], y = groundAt(h.x, h.n, h.z) - 0.05, c = local(h.x, 0, h.n);
+      const h = this.hydrants[id], y = (h.sidewalkTop ?? groundAt(h.x, h.n, h.z)) - 0.05 - origin[1], c = local(h.x, 0, h.n);
       builder.cylinder('hydrant', [c[0], y, c[2]], [c[0], y + 0.1, c[2]], 0.16, 0.16, 10);
       builder.cylinder('hydrant', [c[0], y + 0.1, c[2]], [c[0], y + 0.62, c[2]], 0.115, 0.105, 10);
       builder.cylinder('cap', [c[0], y + 0.62, c[2]], [c[0], y + 0.74, c[2]], 0.13, 0.06, 10);
@@ -324,6 +354,19 @@ export class StreetDressing {
       builder.cylinder('hydrant', [c[0], y + 0.46, c[2]], [c[0] + rx * 0.2, y + 0.46, c[2] + rz * 0.2], 0.055, 0.055, 8);
       builder.cylinder('hydrant', [c[0] - rz * 0.02, y + 0.42, c[2] + rx * 0.02], [c[0] + rz * 0.17, y + 0.42, c[2] - rx * 0.17], 0.04, 0.04, 8);
       builder.cylinder('hydrant', [c[0] + rz * 0.02, y + 0.42, c[2] - rx * 0.02], [c[0] - rz * 0.17, y + 0.42, c[2] + rx * 0.17], 0.04, 0.04, 8);
+      if (!level) {
+        // Flanges, bolt heads and cast caps catch light at curb height.
+        builder.cylinder('hydrant',[c[0],y+.585,c[2]],[c[0],y+.621,c[2]],.141,.139,12);
+        for (let i=0;i<6;i++) {
+          const a = i*Math.PI/3, x = c[0]+Math.cos(a)*.13, z = c[2]+Math.sin(a)*.13;
+          builder.cylinder('cap',[x,y+.097,z],[x,y+.124,z],.016,.016,6);
+        }
+        for (const [x,z,h0,d,r] of [[rx,rz,.46,.2,.078],[rz,-rx,.42,.17,.058],[-rz,rx,.42,.17,.058]]) {
+          const pt=(v:number)=>[c[0]+x*v,y+h0,c[2]+z*v];
+          builder.cylinder('cap',pt(d-.025),pt(d+.012),r,r*.9,10,true);
+          builder.cylinder('hydrant',pt(d+.012),pt(d+.045),.027,.025,5);
+        }
+      }
       report.hydrants++;
     }
     for (const sign of signs) {
@@ -392,7 +435,7 @@ export class Builder {
 
   private target(role: Role) { let t = this.solid.get(role); if (!t) this.solid.set(role, t = { p: [], n: [] }); return t; }
 
-  cylinder(role: Role, a: number[], b: number[], r0: number, r1: number, sides: number): void {
+  cylinder(role: Role, a: number[], b: number[], r0: number, r1: number, sides: number, bottom = false): void {
     const t = this.target(role);
     const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), axis = B.clone().sub(A);
     const len = axis.length(); if (len < 1e-5) return;
@@ -407,6 +450,7 @@ export class Builder {
       const n0 = d0.clone().addScaledVector(axis, slope).normalize(), n1 = d1.clone().addScaledVector(axis, slope).normalize();
       // Counter-clockwise from outside (u, v, axis is right-handed).
       for (const [p, n] of [[p00, n0], [p11, n1], [p10, n0], [p00, n0], [p01, n1], [p11, n1]] as [THREE.Vector3, THREE.Vector3][]) { t.p.push(p.x, p.y, p.z); t.n.push(n.x, n.y, n.z); }
+      if (bottom) for (const p of [A,p01,p00]) { t.p.push(p.x,p.y,p.z); t.n.push(-axis.x,-axis.y,-axis.z); }
       // Top cap.
       for (const p of [B, p10, p11]) { t.p.push(p.x, p.y, p.z); t.n.push(axis.x, axis.y, axis.z); }
     }
@@ -516,6 +560,27 @@ export class Builder {
   }
 }
 
+/** Filter the grain before the weather checks become subpixel. Keep the
+ * pattern in metres so poles on a sloping street do not shimmer on approach. */
+function weatheredTimber(material: THREE.MeshStandardMaterial): void {
+  material.onBeforeCompile = shader => {
+    const varying = 'varying vec3 vTimberPoint;\n';
+    shader.vertexShader = varying + shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nvTimberPoint = (modelMatrix * vec4(position, 1.)).xyz;');
+    shader.fragmentShader = varying + shader.fragmentShader.replace('#include <color_fragment>', `
+#include <color_fragment>
+vec3 pt = vTimberPoint;
+float grain = dot(pt.xz, vec2(153.7,117.3)) + .87*pt.y + sin(pt.y*2.4);
+float fiber = dot(pt.xz, vec2(339.5,-211.3)) + 3.8*pt.y;
+float checks = pow(max(0.,cos(grain)),6.) * (1.-smoothstep(.5,3.,fwidth(grain)));
+float streak = sin(fiber) * (1.-smoothstep(.5,3.,fwidth(fiber)));
+float fade = .5 + .25*cos(pt.x*7.1 + pt.z*4.8 + pt.y*.8) + .25*sin(pt.y*3.3 + pt.z*11.);
+diffuseColor.rgb *= .93 + .53*fade + .16*streak - .32*checks;
+`);
+  };
+  material.customProgramCacheKey = () => 'webster-weathered-timber-v1';
+}
+
 /** Conductors stay at least ~1.3 px wide and fade by their true coverage, so
  * thin wires neither vanish nor shimmer at distance. Unlit dark cable. */
 function wireMaterial(viewport: THREE.Vector2): THREE.ShaderMaterial {
@@ -546,9 +611,10 @@ void main() {
     }
   }
   vec4 clip = projectionMatrix * mvPosition;
-  vec4 ahead = projectionMatrix * (modelViewMatrix * vec4(point + townWireDir * 0.5, 1.0));
-  vec2 ndc = clip.xy / clip.w, ndcAhead = ahead.xy / ahead.w;
-  vec2 along = (ndcAhead - ndc) * townViewport * 0.5;
+  // Project a tangent, not an arbitrary point half a segment ahead.
+  // The homogeneous derivative cannot flip or divide by zero at the eye.
+  vec4 delta = projectionMatrix * modelViewMatrix * vec4(townWireDir, 0.0);
+  vec2 along = (delta.xy * clip.w - clip.xy * delta.w) * townViewport;
   float alongLength = length(along);
   vec2 across = alongLength > 1e-5 ? vec2(-along.y, along.x) / alongLength : vec2(0.0, 1.0);
   float pixelsPerMetre = townViewport.y * 0.5 * projectionMatrix[1][1] / max(depth, 0.05);

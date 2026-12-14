@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { applyFacadeWeather } from './facade-weather';
 import { BARK_FINISH_GLSL } from './vegetation-finish';
 import { applySiteArtMaterial, removeSiteArtMaterial } from './site-surface-finish';
 import { mineralFragment, MINERAL_ROUGHNESS } from './mineral-finish';
 import { surfaceSet, surfaceUniforms, surfaceDeclarations, surfaceSampling, SURFACE_NORMAL, SURFACE_ROUGHNESS, SURFACE_OCCLUSION, type SurfaceKind, type ProjectionMode } from './surface-library';
 import { OPENING_ATTRIBUTE, GLASS_NORMAL_GLSL, WINDOW_INTERIOR_GLSL, DOOR_PANEL_GLSL, DOOR_PANEL_NORMAL } from './opening-detail';
-import { ROAD_LANE_ATTRIBUTE, ROAD_WEAR_GLSL, WALK_WEAR_GLSL } from './road-wear';
+import { ROAD_LANE_ATTRIBUTE, ROAD_PAINT_GLSL, ROAD_WEAR_GLSL, WALK_WEAR_GLSL } from './road-wear';
 
 type ArtKind = 'siding' | 'roof' | 'flat-roof' | 'brick' | 'trim' | 'glass' | 'door' | 'foundation' | 'concrete' | 'granite' | 'asphalt' | 'shoulder' | 'road-paint' | 'leaf' | 'far-leaf' | 'bark' | 'car-paint' | 'car-glass' | 'rubber' | 'water';
 
@@ -238,13 +239,7 @@ float townTab = townArtNoise(vec2(floor(vTownArtWorld.y/0.14)*3.1, (vTownArtWorl
 diffuseColor.rgb *= 1.0 - townCourseDetail*(townCourseLine*0.22 + (townTab-0.5)*0.08);
 townArtHeight = -townCourseLine*0.004*townCourseDetail;
 `;
-  if (kind === 'road-paint') return start + `
-// At most nine percent reflectance loss: retain every white/yellow source
-// polygon and its opacity. This is material wear, never a missing dash or sign.
-float townPaintWear=townArtNoise(vTownArtWorld.xz*1.7);
-float townPaintGrain=townArtNoise(vTownArtWorld.xz*61.0);
-diffuseColor.rgb*=mix(.92,1.0,townPaintWear)*(1.0-.01*townPaintGrain*townArtClose);
-`;
+  if (kind === 'road-paint') return start + ROAD_PAINT_GLSL;
   if (kind === 'asphalt' || kind === 'concrete' || kind === 'granite' || kind === 'foundation' || kind === 'shoulder') return start + (kind === 'asphalt' ? `
 // map_fragment already supplies linear reflectance. Keep its aggregate luminance,
 // remove the brown source cast, and give asphalt a restrained cool mineral tone.
@@ -438,6 +433,7 @@ ${lanes ? `vTownRoadLane = ${ROAD_LANE_ATTRIBUTE};` : ''}
     if (kind === 'glass') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', GLASS_NORMAL_GLSL);
     if (kind === 'door') shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', DOOR_PANEL_NORMAL);
     if (use && set) {
+      applyFacadeWeather(shader, use.set);
       Object.assign(shader.uniforms, surfaceUniforms(set, use.normal, use.roughness, use.occlusion));
       if (!shader.fragmentShader.includes('#include <aomap_fragment>') || !shader.fragmentShader.includes('#include <roughnessmap_fragment>')) throw new Error('Town surface library shader anchors changed.');
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_maps>', SURFACE_NORMAL)

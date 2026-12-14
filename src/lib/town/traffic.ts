@@ -235,9 +235,9 @@ export class Traffic {
       this.matrix.makeBasis(this.right, this.up, this.forward.negate());
       this.matrix.scale(this.size.setScalar(car.scale));
       this.matrix.setPosition(p[0], p[2], -p[1]);
-      this.fleet.set(i++, this.matrix, car.color);
+      this.fleet.set(i++, this.matrix, car.color, car.id);
       // Brake lamps while slowing, and while held at a junction or in a queue.
-      if (car.engine.acceleration < -0.6 || (car.engine.speed < 0.4 && car.engine.leadLimit < 0.5)) this.fleet.setBrake(lit++, this.matrix);
+      if (car.engine.acceleration < -0.6 || (car.engine.speed < 0.4 && car.engine.leadLimit < 0.5)) this.fleet.setBrake(lit++, this.matrix, car.id);
     }
     this.fleet.commit(i);
     this.fleet.commitBrakes(lit);

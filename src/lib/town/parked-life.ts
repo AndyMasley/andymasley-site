@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { fitBrightwork, fitLamps, fitTrim, fitWheels, fleetBodyMatrix } from './fleet-finish';
+import { contactGeometry, finishContact } from './vehicle-contact';
 import template from '../../../data/derived/town/parked-vehicle-template.json';
 import clearance from '../../../data/derived/town/parked-clearance.json';
 import type { ParkingBay } from './parking-finish';
@@ -44,19 +46,50 @@ function decode(value: string): Uint8Array {
 type TemplatePart = (typeof template.parts)[number];
 
 /** One part of the packed parked-car template as renderable geometry. */
-function partGeometry(part: TemplatePart): { geometry: THREE.BufferGeometry; painted: boolean; triangles: number } {
+function unpack(part: TemplatePart): THREE.BufferGeometry {
   const packed = decode(part.positions), normals = decode(part.normals), indices = decode(part.indices);
   const source = new Int16Array(packed.buffer), nn = new Int8Array(normals.buffer);
   const positions = Float32Array.from(source, v => v / template.positionScale), normal = Float32Array.from(nn, v => v / template.normalScale);
   const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3)); geometry.setAttribute('normal', new THREE.BufferAttribute(normal, 3)); geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(indices.buffer), 1));
-  geometry.normalizeNormals(); geometry.computeBoundingBox(); geometry.computeBoundingSphere();
-  return { geometry, painted: /deep teal/.test(part.name), triangles: indices.byteLength / 2 / 3 };
+  geometry.normalizeNormals(); return geometry;
+}
+
+const isContact = (part: TemplatePart) => /LED lamps/.test(part.name);
+const unsprung = (part: TemplatePart) => isContact(part) || /rubber/.test(part.name);
+
+function partGeometry(part: TemplatePart, distant = false) {
+  let geometry = isContact(part) ? contactGeometry() : unpack(part);
+  if (/aluminum/.test(part.name)) geometry = fitBrightwork(geometry, unpack(template.parts.find(isContact)!));
+  if (/soft black/.test(part.name)) geometry = fitTrim(geometry);
+  if (/tail lamps/.test(part.name)) geometry = fitLamps(geometry);
+  if (/rubber/.test(part.name)) geometry = fitWheels(geometry, distant);
+  if (/glass/.test(part.name)) {
+    // The packed roof overlaps the upper third of the back window. Bring
+    // just the top pair of vertices forward to meet the new window seals.
+    const positions = geometry.getAttribute('position');
+    for (let i = 0; i < positions.count; i++) {
+      if (positions.getY(i) > 1.45 && positions.getZ(i) > 1.07) positions.setZ(i, 1.105);
+    }
+  }
+  geometry.computeBoundingBox();
+  if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+  const triangles = (geometry.index?.count ?? geometry.getAttribute('position').count) / 3;
+  return { geometry, painted: /deep teal/.test(part.name), triangles };
 }
 
 function partMaterial(part: TemplatePart): THREE.MeshStandardMaterial {
   const painted = /deep teal/.test(part.name), glass = /glass/.test(part.name);
   const material = new THREE.MeshStandardMaterial({ color: painted ? 0xffffff : part.color, roughness: glass ? .2 : part.roughness, metalness: part.metalness, envMapIntensity: glass ? .7 : .45 });
   material.name = painted ? 'Parked | graphite' : part.name;
+  material.userData.townCrafted = true;
+  if (isContact(part)) {
+    material.name = 'Fleet | soft contact shade';
+    finishContact(material);
+  } else if (/rubber|aluminum/.test(part.name)) {
+    material.color.setHex(0xffffff); material.vertexColors = true;
+    if (/aluminum/.test(part.name)) { material.metalness = .46; material.roughness = .32; }
+  } else if (/tail lamps/.test(part.name)) material.color.setHex(0x971e20);
+  else if (glass) material.color.setHex(0x213039);
   return material;
 }
 
@@ -70,13 +103,15 @@ export class TemplateFleet {
   readonly materials: THREE.MeshStandardMaterial[] = [];
   /** Lit tail lamps, drawn over the lamps of braking or stopped cars only. */
   readonly brakes: THREE.InstancedMesh;
+  private readonly body = new THREE.Matrix4();
   constructor(readonly capacity: number, label: string) {
     this.group.name = label;
     for (const part of template.parts) {
       const { geometry, painted } = partGeometry(part), material = partMaterial(part);
       const mesh = new THREE.InstancedMesh(geometry, material, capacity);
       mesh.name = label; mesh.count = 0; mesh.frustumCulled = false;
-      mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.townCrafted = true; mesh.userData.category = 'cars';
+      mesh.userData.unsprung = unsprung(part);
+      mesh.castShadow = !isContact(part); mesh.receiveShadow = !isContact(part); mesh.userData.townCrafted = true; mesh.userData.category = 'cars';
       mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       if (painted) { mesh.userData.painted = true; for (let i = 0; i < capacity; i++) mesh.setColorAt(i, new THREE.Color(1, 1, 1)); }
       this.meshes.push(mesh); this.materials.push(material); this.group.add(mesh);
@@ -91,11 +126,12 @@ export class TemplateFleet {
     this.group.add(this.brakes);
   }
   /** Lights the tail lamps of brake slot `i` at a car's matrix. */
-  setBrake(i: number, matrix: THREE.Matrix4): void { this.brakes.setMatrixAt(i, matrix); }
+  setBrake(i: number, matrix: THREE.Matrix4, id = 1): void { this.brakes.setMatrixAt(i, fleetBodyMatrix(this.body, matrix, id)); }
   commitBrakes(count: number): void { this.brakes.count = count; this.brakes.instanceMatrix.needsUpdate = true; }
   /** Places car `i`; the painted body takes `color`. */
-  set(i: number, matrix: THREE.Matrix4, color: THREE.Color): void {
-    for (const mesh of this.meshes) { mesh.setMatrixAt(i, matrix); if (mesh.userData.painted) mesh.setColorAt(i, color); }
+  set(i: number, matrix: THREE.Matrix4, color: THREE.Color, id = 1): void {
+    fleetBodyMatrix(this.body, matrix, id);
+    for (const mesh of this.meshes) { mesh.setMatrixAt(i, mesh.userData.unsprung ? matrix : this.body); if (mesh.userData.painted) mesh.setColorAt(i, color); }
   }
   /** Shows the first `count` cars. */
   commit(count: number): void {
@@ -124,15 +160,17 @@ export function addParkedLife(group: THREE.Group, origin: V3, level: number, pla
     matrix.scale(new THREE.Vector3(p.scale, p.scale, p.scale)); matrix.setPosition(p.center[0] - origin[0], p.center[2] - origin[1], -p.center[1] - origin[2]);
     return matrix;
   });
+  const bodies = matrices.map((m, i) => fleetBodyMatrix(new THREE.Matrix4(), m,
+    hash(placements[i].center.slice(0, 2).map(v => v.toFixed(1)).join('|'))));
   let triangles = 0, draws = 0;
   for (const part of template.parts) {
     if (level >= 2 && /aluminum|lamps|soft black/.test(part.name)) continue;
-    const { geometry, painted, triangles: count } = partGeometry(part);
+    const { geometry, painted, triangles: count } = partGeometry(part, level >= 2);
     let material = shared?.get(part.name);
     if (!material) { material = partMaterial(part); shared?.set(part.name, material); }
     const mesh = new THREE.InstancedMesh(geometry, material, placements.length); mesh.name = label;
-    mesh.castShadow = true; mesh.receiveShadow = true; mesh.userData.townCrafted = true; mesh.userData.category = 'cars'; mesh.userData.appearanceBasis = template.basis;
-    matrices.forEach((m, i) => { mesh.setMatrixAt(i, m); if (painted) mesh.setColorAt(i, new THREE.Color(placements[i].color)); });
+    mesh.castShadow = !isContact(part); mesh.receiveShadow = !isContact(part); mesh.userData.townCrafted = true; mesh.userData.category = 'cars'; mesh.userData.appearanceBasis = template.basis;
+    (unsprung(part) ? matrices : bodies).forEach((m, i) => { mesh.setMatrixAt(i, m); if (painted) mesh.setColorAt(i, new THREE.Color(placements[i].color)); });
     mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true; mesh.computeBoundingBox(); mesh.computeBoundingSphere(); group.add(mesh);
     triangles += count * placements.length; draws++;
   }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { contactGeometry, finishContact } from './vehicle-contact';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /** Authored, unbranded compact touring car. Metres, Y up, forward -Z; origin is the road contact plane. */
@@ -69,7 +70,7 @@ function roundedPlate(width: number, height: number, radius: number, depth = 0.0
 
 export function createTouringCar(): TouringCar {
   const root = new THREE.Group();
-  root.name = 'Your car'; root.userData.vehicleVersion = 'webster-touring-v2'; root.userData.dimensions = TOURING_CAR_DIMENSIONS;
+  root.name = 'Your car'; root.userData.vehicleVersion = 'webster-touring-v3'; root.userData.dimensions = TOURING_CAR_DIMENSIONS;
   const materials = new Set<THREE.Material>(), geometries = new Set<THREE.BufferGeometry>();
   const material = (name: string, color: number, roughness: number, metalness = 0): Material => {
     const m = new THREE.MeshStandardMaterial({ name, color, roughness, metalness }); materials.add(m); return m;
@@ -99,31 +100,19 @@ diffuseColor.a = mix(opacity, 0.96, pow(touringGlassAngle, 5.0));
   const led = material('Touring | warm white running lamps', 0xe2e8df, 0.21, 0.22); led.emissive.setHex(0xfff4d8); led.emissiveIntensity = 0.65;
   const amber = material('Touring | amber reflectors', 0xc67d27, 0.29, 0.13);
   const plate = material('Touring | ivory registration plate', 0xd4d8ca, 0.5, 0.06);
+  const enamel = material('Touring | registration enamel', 0x951f26, 0.48);
   const caliperMaterial = material('Touring | brake caliper', 0x62676a, 0.65, 0.5);
   let disposed = false;
 
   // Ambient contact beneath the chassis and tyres remains on the road plane,
   // independent of sprung-body lean and directional-shadow quality. No atlas,
   // render target or per-frame allocation is needed for this six-vertex patch.
-  const contactMaterial = new THREE.MeshBasicMaterial({ name: 'Touring | soft contact shade', color: 0x080b0c,
-    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-  contactMaterial.onBeforeCompile = (shader) => {
-    if (!shader.vertexShader.includes('#include <begin_vertex>') || !shader.fragmentShader.includes('#include <opaque_fragment>')) throw new Error('Touring contact shader anchors changed.');
-    shader.vertexShader = `varying vec2 touringContact;\n${shader.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\ntouringContact = uv * 2.0 - 1.0;');
-    shader.fragmentShader = `varying vec2 touringContact;\n${shader.fragmentShader}`.replace('#include <opaque_fragment>', `
-vec2 touringContactM = touringContact * vec2(1.08, 2.21);
-float touringUnderbody = 1.0 - smoothstep(0.45, 1.0, length(touringContactM / vec2(1.05, 2.2)));
-vec2 touringTyreD = (abs(touringContactM) - vec2(0.814, 1.325)) / vec2(0.22, 0.40);
-float touringTyreContact = exp(-dot(touringTyreD, touringTyreD) * 2.0);
-diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
-  * (1.0 - smoothstep(0.9, 1.0, max(abs(touringContact.x), abs(touringContact.y))));
-#include <opaque_fragment>`);
-  };
-  contactMaterial.customProgramCacheKey = () => 'touring-contact-v1';
-  const contactPlane = new THREE.PlaneGeometry(2.16, 4.42), contactGeometry = contactPlane.toNonIndexed(); contactPlane.dispose();
-  contactGeometry.rotateX(-Math.PI / 2); contactGeometry.translate(0, 0.008, 0);
-  const contact = new THREE.Mesh(contactGeometry, contactMaterial); contact.name = contactMaterial.name; contact.userData.vehicleRole = 'road-contact';
-  root.add(contact); materials.add(contactMaterial); geometries.add(contactGeometry);
+  const contactMaterial = new THREE.MeshBasicMaterial({ name: 'Touring | soft contact shade' });
+  finishContact(contactMaterial);
+  const footprint = contactGeometry();
+  const contact = new THREE.Mesh(footprint, contactMaterial);
+  contact.name = contactMaterial.name; contact.userData.vehicleRole = 'road-contact';
+  root.add(contact); materials.add(contactMaterial); geometries.add(footprint);
 
   function add(batch: Batch, g: THREE.BufferGeometry, m: Material, position: Point = [0, 0, 0], rotation: Point = [0, 0, 0], scale: Point = [1, 1, 1]): void {
     g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...position), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rotation)), new THREE.Vector3(...scale)));
@@ -156,7 +145,7 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
     [0, 0.92, 1.055], [0.65, 0.924, 1.04], [1.325, 0.925, 1.04], [1.84, 0.905, 0.992], [2.13, 0.843, 0.895], [2.23, 0.755, 0.80]];
   const width = (z: number) => profile(z, stations, 1), top = (z: number) => profile(z, stations, 2);
   const arch = (z: number) => {
-    let base = 0.285;
+    let base = 0.285 + .174 * THREE.MathUtils.smoothstep(z, 1.683, 2.14);
     for (const axle of [-1.325, 1.325]) { const d = z - axle; if (Math.abs(d) < 0.393) base = Math.max(base, 0.337 + Math.sqrt(0.393 ** 2 - d ** 2)); }
     return base;
   };
@@ -211,6 +200,8 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
       [v(0.80, 1.069, -0.73), v(0.817, 1.069, 0.33), v(0.894, 0.997, 0.33), v(0.89, 0.997, -0.73)],
       [v(0.817, 1.069, 0.33), v(0.782, 1.069, 1.54), v(0.897, 0.988, 1.54), v(0.894, 0.997, 0.33)],
     ]) add(body, panel(side > 0 ? points : [...points].reverse(), 0.003), paint);
+    const cPillar = [v(.805, 1.07, 1.19), v(.646, 1.446, .925), v(.65, 1.426, 1.011), v(.80, 1.07, 1.254)];
+    add(body, panel(side > 0 ? cPillar : [...cPillar].reverse()), trim);
     const bPillar = [v(0.822, 1.059, 0.29), v(0.655, 1.468, 0.29), v(0.655, 1.468, 0.369), v(0.822, 1.059, 0.369)];
     add(body, panel(side > 0 ? bPillar : [...bPillar].reverse()), trim);
     tube(body, [v(0.781, 1.056, -0.78), v(0.826, 1.053, -0.35), v(0.833, 1.053, 0.50), v(0.801, 1.053, 1.55)], 0.009, chrome);
@@ -222,11 +213,20 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
       const liner: Point[] = points.map((p) => [p[0] * 0.954, p[1] + 0.012, p[2]]);
       tube(body, liner, 0.025, trim);
     }
-    // Door shut lines stop at the sill/arch instead of being stamped across the tyre cutout.
-    for (const points of [
-      [[-0.66, 1.006], [-0.615, 0.74], [-0.55, 0.353], [0.282, 0.353], [0.302, 0.78], [0.30, 1.002]],
-      [[0.385, 1.002], [0.385, 0.72], [0.402, 0.353], [0.842, 0.363], [0.985, 0.60], [1.18, 0.775], [1.30, 1.00]],
-    ]) tube(body, points.map(([z, y]) => { const w = width(z), h = top(z); const x = y > h - 0.08 ? THREE.MathUtils.lerp(0.82 * w, 0.97 * w, THREE.MathUtils.clamp((h - 0.019 - y) / 0.061, 0, 1)) : y > h - 0.17 ? THREE.MathUtils.lerp(0.97 * w, w, (h - 0.08 - y) / 0.09) : w; return v(x + 0.003, y, z); }), 0.0032, shadowPaint);
+    // Sample seams against the changing cross section so they do not
+    // disappear into the metal at the rolled shoulder or flare over an arch.
+    const seam = (z: number, y: number): Point => {
+      const w = width(z), down = top(z) - y;
+      const radius = down < .08 ? THREE.MathUtils.lerp(.82, .97, (down - .019) / .061)
+        : down < .17 ? THREE.MathUtils.lerp(.97, 1, (down - .08) / .09) : .999;
+      return v(w * radius + .002, y, z);
+    };
+    const shoulder = (z: number) => [.04, .068, .08, .12, .17].map(down => seam(z, top(z) - down));
+    tube(body, [...shoulder(-.66), seam(-.66, .72), seam(-.61, .41), seam(-.55, .353),
+      seam(-.15, .353), seam(.275, .353), seam(.327, .396), seam(.327, .66),
+      ...shoulder(.327).reverse()], .003, trim);
+    tube(body, [seam(.327, .353), seam(.76, .353), seam(.84, .385), seam(.937, .588),
+      seam(1.119, .776), ...shoulder(1.167).reverse()], .003, trim);
     tube(body, [v(0.90, 0.315, -0.89), v(0.929, 0.304, -0.45), v(0.93, 0.304, 0.62), v(0.907, 0.328, 0.89)], 0.022, shadowPaint);
     for (const z of [0.045, 0.94]) {
       add(body, roundedPlate(0.125, 0.036, 0.018, 0.009), shadowPaint, v(0.929, 0.94, z), [0, side * Math.PI / 2, 0]);
@@ -244,7 +244,7 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
 
   // The interior is shallow and inexpensive but gives the glazing real dark volumes to reflect over.
   add(body, new THREE.BoxGeometry(1.43, 0.07, 1.94), interior, [0, 1.019, 0.28]);
-  add(body, new THREE.BoxGeometry(1.40, 0.17, 0.27), interior, [0, 1.105, -0.57]);
+  add(body, new THREE.BoxGeometry(1.30, 0.10, 0.24), interior, [0, 1.079, -0.47]);
   for (const side of [-1, 1]) {
     add(body, new THREE.SphereGeometry(1, 12, 8), interior, [side * 0.36, 1.145, 0.29], [0.11, 0, 0], [0.23, 0.235, 0.075]);
     add(body, new THREE.SphereGeometry(1, 12, 8), interior, [side * 0.36, 1.37, 0.30], [0, 0, 0], [0.13, 0.078, 0.058]);
@@ -252,7 +252,32 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
   tube(body, [[-0.57, 1.072, -0.765], [-0.37, 1.103, -0.72], [-0.13, 1.11, -0.704]], 0.006, trim);
   tube(body, [[0.06, 1.072, -0.765], [0.28, 1.10, -0.723], [0.53, 1.099, -0.729]], 0.006, trim);
 
+  // The hatch glass follows the same bilinear patch as the pane above.
+  // Thin heating traces are on its inside, while the wiper sits above it.
+  const hatch = (u: number, t: number, offset: number): Point => {
+    const bow = .009 * Math.cos(Math.PI * u / 2) * Math.sin(Math.PI * t);
+    return [u * (.779 - .172 * t), 1.066 + .398 * t + .813 * bow, 1.56 - .555 * t + .583 * bow + offset];
+  };
+  for (let row = 1; row <= 9; row++) {
+    const trace = [-.93, -.5, 0, .5, .93].map(u => hatch(u, .085 + .084 * row, -.004));
+    // A ribbon avoids a round tube's excess triangles at this scale.
+    const v = trace.flatMap(([x, y, z]) => [x, y, z, x, y + .0014, z - .002]);
+    const indices = [0, 2, 4, 6].flatMap(i => [i, i + 2, i + 1, i + 1, i + 2, i + 3]);
+    add(body, meshData(v, indices), shadowPaint);
+  }
+  add(body, new THREE.CylinderGeometry(.026, .027, .04, 12), trim, hatch(0, .049, .018), [1.0, 0, 0]);
+  tube(body, [hatch(0, .05, .04), hatch(.19, .087, .04), hatch(.43, .128, .028)], .011, trim);
+  tube(body, [-.01, .26, .53, .83].map(u => hatch(u, .128, .018)), .007, trim);
+  // Roof lip over the high stop light and a small, swept radio aerial.
+  add(body, roundedPlate(1.235, .041, .02, .133), paint, [0, 1.47, 1.033], [.054, 0, 0]);
+  add(body, roundedPlate(.438, .027, .013), trim, [0, 1.456, 1.104]);
+  add(body, new THREE.SphereGeometry(1, 12, 8), paint, [0, 1.508, .779], [.18, 0, 0], [.036, .032, .117]);
+
   // Front air opening and recessed running-light units, with continuous bumper rather than stacked boxes.
+  add(body, roundedPlate(1.166, .082, .027, .037), trim, [0, .356, -2.227]);
+  add(body, roundedPlate(.338, .137, .013), trim, [0, .493, -2.246]);
+  add(body, roundedPlate(.309, .116, .009), plate, [0, .493, -2.258]);
+  for (const x of [-.102, -.066, -.03, .048, .084]) add(body, new THREE.BoxGeometry(.015, .053, .002), enamel, [x, .493, -2.267]);
   add(body, roundedPlate(0.92, 0.155, 0.057), trim, [0, 0.586, -2.229]);
   for (const y of [0.545, 0.584, 0.623]) tube(body, [[-0.414, y, -2.239], [0, y - 0.002, -2.244], [0.414, y, -2.239]], 0.005, darkAlloy);
   tube(body, [[-0.76, 0.41, -2.119], [-0.50, 0.397, -2.205], [0, 0.395, -2.232], [0.50, 0.397, -2.205], [0.76, 0.41, -2.119]], 0.024, shadowPaint);
@@ -262,21 +287,49 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
     add(body, panel(side > 0 ? [...head].reverse() : head), trim);
     tube(body, [v(0.42, 0.791, -2.242), v(0.60, 0.779, -2.238), v(0.747, 0.785, -2.21), v(0.794, 0.816, -2.156)], 0.011, led);
     tube(body, [v(0.79, 0.758, -2.13), v(0.825, 0.781, -2.08)], 0.006, amber);
-    const tail: Point[] = [v(0.41, 0.731, 2.237), v(0.765, 0.718, 2.234), v(0.828, 0.847, 2.158), v(0.443, 0.865, 2.18)];
-    add(body, panel(side < 0 ? [...tail].reverse() : tail), trim);
-    tube(body, [v(0.446, 0.812, 2.224), v(0.67, 0.804, 2.226), v(0.787, 0.817, 2.18), v(0.817, 0.844, 2.098)], 0.012, red);
-    tube(body, [v(0.451, 0.757, 2.246), v(0.67, 0.749, 2.246), v(0.756, 0.764, 2.218)], 0.008, red);
-    tube(body, [v(0.46, 0.788, 2.239), v(0.65, 0.781, 2.24)], 0.004, led);
-    tube(body, [v(0.63, 0.454, 2.214), v(0.78, 0.467, 2.151)], 0.008, red);
+    // Prismatic, inset tail clusters. The stepped lens fully covers the
+    // curved body shoulder, including the outboard end of each light.
+    add(body, roundedPlate(.344, .107, .027, .025), trim, v(.556, .769, 2.236), [0, 0, side * -.028]);
+    add(body, roundedPlate(.318, .086, .022, .012), enamel, v(.556, .769, 2.249), [0, 0, side * -.028]);
+    tube(body, [v(.41, .801, 2.259), v(.571, .796, 2.259), v(.682, .79, 2.259),
+      v(.696, .763, 2.259), v(.674, .737, 2.259), v(.428, .743, 2.259)], .009, red);
+    add(body, new THREE.BoxGeometry(.183, .014, .006), plate, v(.516, .77, 2.261), [0, 0, side * -.028]);
   }
-  tube(body, [[-0.19, 1.463, 1.032], [0, 1.472, 1.037], [0.19, 1.463, 1.032]], 0.008, red);
-  tube(body, [[-0.72, 0.43, 2.14], [-0.45, 0.393, 2.207], [0, 0.384, 2.239], [0.45, 0.393, 2.207], [0.72, 0.43, 2.14]], 0.033, trim);
+  tube(body, [[-.196, 1.457, 1.113], [0, 1.457, 1.113], [.196, 1.457, 1.113]], .008, red);
+  // Tailgate reveal, lower valance and flush reflectors.
+  add(body, roundedPlate(1.318, .118, .039, .119), trim, [0, .409, 2.173]);
+  for (const side of [-1, 1]) {
+    tube(body, [[side * .694, 1.025, 1.555], [side * .706, .99, 1.823], [side * .68, .931, 2.028],
+      [side * .604, .88, 2.135], [side * .445, .87, 2.168], [side * .412, .82, 2.221]], .004, trim);
+    tube(body, [[side * .408, .721, 2.233], [side * .404, .543, 2.233], [side * .357, .502, 2.233], [0, .502, 2.233]], .0038, trim);
+    for (const x of [.13, .305]) add(body, new THREE.BoxGeometry(.015, .072, .028), darkAlloy, [side * x, .396, 2.228]);
+    add(body, roundedPlate(.124, .024, .01), enamel, [side * .55, .423, 2.24]);
+  }
+
   add(body, roundedPlate(0.348, 0.148, 0.012), trim, [0, 0.612, 2.237]);
   add(body, roundedPlate(0.303, 0.119, 0.008), plate, [0, 0.616, 2.246]);
-  // Invented registration marks, not a real plate/brand or a raster dependency.
-  for (let i = 0; i < 5; i++) {
-    const x = -0.10 + i * 0.05;
-    tube(body, [[x, 0.591, 2.255], [x, 0.638, 2.255], [x + 0.023, 0.638, 2.255], [x + 0.023, 0.592, 2.255]], 0.0025, trim);
+  // Fictional WEB 32 plate. Raised strokes, blue rules and screw heads
+  // stay in existing material batches and require no text or texture loader.
+  const glyphs = [
+    [[0, 1], [.2, 0], [.5, .55], [.8, 0], [1, 1]],
+    [[1, 1], [0, 1], [0, .5], [.9, .5], [0, .5], [0, 0], [1, 0]],
+    [[0, 0], [0, 1], [.8, 1], [1, .83], [1, .64], [.8, .5], [0, .5], [.8, .5], [1, .36], [1, .16], [.8, 0], [0, 0]],
+    [[0, 1], [.85, 1], [1, .84], [1, .62], [.8, .5], [.24, .5], [.8, .5], [1, .34], [1, .16], [.85, 0], [0, 0]],
+    [[0, .79], [.18, 1], [.82, 1], [1, .8], [1, .62], [0, 0], [1, 0]],
+  ];
+  glyphs.forEach((path, i) => {
+    for (let j = 1; j < path.length; j++) {
+      const [x, y] = path[j - 1], [u, v] = path[j];
+      // Skip retracing the E, B and 3 crossbars.
+      if (j > 1 && path[j - 2][0] === u && path[j - 2][1] === v) continue;
+      const dx = (u - x) * .032, dy = (v - y) * .056;
+      add(body, new THREE.BoxGeometry(Math.hypot(dx, dy) + .004, .0065, .002), enamel,
+        [-.12 + i * .046 + (i > 2 ? .021 : 0) + (x + u) * .016, .588 + (y + v) * .028, 2.255], [0, 0, Math.atan2(dy, dx)]);
+    }
+  });
+  for (const side of [-1, 1]) {
+    add(body, new THREE.BoxGeometry(.203, .004, .002), shadowPaint, [0, .616 + side * .044, 2.255]);
+    add(body, new THREE.CylinderGeometry(.005, .005, .004, 8), darkAlloy, [side * .113, .66, 2.255], [Math.PI / 2, 0, 0]);
   }
   tube(body, [[-0.102, 0.677, 2.235], [0.102, 0.677, 2.235]], 0.009, chrome);
   // Small abstract round manufacturer's medallion, intentionally unbranded.
@@ -293,6 +346,7 @@ diffuseColor.a = max(touringUnderbody * 0.28, touringTyreContact * 0.46)
   for (const g of geometries) { const a = g.getAttribute('position'); for (let i = 0; i < a.count; i++) extremity = Math.max(extremity, Math.abs(a.getZ(i))); }
   const overhangScale = (2.23 - 1.73) / (extremity - 1.73);
   for (const g of geometries) {
+    if (g === footprint) continue;
     const a = g.getAttribute('position'), n = g.getAttribute('normal');
     for (let i = 0; i < a.count; i++) if (Math.abs(a.getZ(i)) > 1.73) {
       const z = a.getZ(i); a.setZ(i, Math.sign(z) * (1.73 + (Math.abs(z) - 1.73) * overhangScale));

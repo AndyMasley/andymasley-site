@@ -58,7 +58,7 @@ function arch(batch: Batch, f: CivicFrame, u: number, bottom: number, width: num
       for(let i=1;i<5;i++)batch.box(f,'metal',u,bottom+(spring-bottom)*i/5,v+.14,width,.035,.04,FRAME);
     }
   }
-  if(batch.level<2)for(const angle of[Math.PI/4,Math.PI/2,Math.PI*3/4]){
+  if(batch.level<2 && !(entrance && f.recipe==='town-hall-side'))for(const angle of[Math.PI/4,Math.PI/2,Math.PI*3/4]){
     const dx=radius*Math.cos(angle),dy=radius*Math.sin(angle),length=Math.hypot(dx,dy),nx=-dy/length*.016,ny=dx/length*.016;
     batch.polygon(f,'metal',[[u+nx,spring+ny,v+.15],[u+dx+nx,spring+dy+ny,v+.15],[u+dx-nx,spring+dy-ny,v+.15],[u-nx,spring-ny,v+.15]],FRAME);
   }
@@ -75,17 +75,66 @@ function quoins(batch:Batch,f:CivicFrame,bottom:number,top:number):void {
   for(const sign of[-1,1])for(let y=bottom+.32,i=0;y<top-.4;y+=.64,i++){
     const w=i%2?.67:.80,u=sign<0?w/2:f.width-w/2;
     batch.box(f,'trim',u,y,.095,w,.60,.18,PALE);
+    if (!batch.level) {
+      batch.box(f,'trim',u,y,.201,w-.16,.45,.032,PALE);
+      batch.box(f,'trim',u,y-.24,.198,w-.125,.035,.043,PALE);
+    }
   }
+}
+/** NPS 12000152, section 7. The side entrances have blind fanlights and
+ * swags above the doors. The curves, joints and relief depths are inferred.
+ * The Main Street portico remains entirely in the retained source mesh. */
+function sideEntrance(batch: Batch, f: CivicFrame, u: number): void {
+  arch(batch,f,u,38.85,2.25,4.30,true,true);
+  const spring = 42.025;
+  const arc = (a: number, r: number, v: number) => [u+r*Math.cos(a),spring+r*Math.sin(a),v];
+  const n = batch.level === 2 ? 10 : 20;
+  for (let i = 0; i < n; i++) {
+    const a = i*Math.PI/n, b = (i+1)*Math.PI/n;
+    batch.polygon(f,'trim',[[u,spring,.24],arc(a,1.125,.24),arc(b,1.125,.24)], PALE);
+    if (batch.level < 2) {
+      batch.polygon(f,'trim',[arc(a,1.04,.315),arc(a,1.13,.315),arc(b,1.13,.315),arc(b,1.04,.315)], PALE);
+      batch.polygon(f,'trim',[arc(a,1.04,.23),arc(a,1.04,.315),arc(b,1.04,.315),arc(b,1.04,.23)], PALE);
+    }
+  }
+  batch.box(f,'trim',u,spring,.25,2.72,.17,.29,PALE);
+  batch.box(f,'trim',u,spring+.12,.23,2.82,.09,.42,PALE);
+  if (batch.level === 2) return;
+  // A pair of shallow stone garlands suspended from the three bosses.
+  for (const shift of [-.75,.75]) {
+    const edge = (i: number, height: number, v: number) => {
+      const t = i/12;
+      return [u+shift+1.5*(t-.5),44.40-.47*Math.sin(t*Math.PI)+height,v];
+    };
+    for (let i = 0; i < 12; i++) {
+      batch.polygon(f,'trim',[edge(i,0,.24),edge(i+1,0,.24),edge(i+1,.13,.24),edge(i,.13,.24)],PALE);
+      batch.polygon(f,'trim',[edge(i,0,.03),edge(i+1,0,.03),edge(i+1,0,.24),edge(i,0,.24)],PALE);
+      batch.polygon(f,'trim',[edge(i,.13,.24),edge(i+1,.13,.24),edge(i+1,.13,.03),edge(i,.13,.03)],PALE);
+    }
+  }
+  for (const shift of [-1.5,0,1.5]) batch.box(f,'trim',u+shift,44.42,.16,.20,.28,.26,PALE);
+}
+
+function splayedLintel(batch: Batch, f: CivicFrame, u: number, bottom: number, width: number): void {
+  const n = batch.level === 0 ? 11 : 1;
+  for (let i=0;i<n;i++) {
+    const s = (i/n-.5), t = ((i+1)/n-.5);
+    batch.polygon(f,'brick',[
+      [u+s*width+.009,bottom,.084],[u+t*width-.009,bottom,.084],
+      [u+t*(width+.39)-.009,bottom+.34,.084],[u+s*(width+.39)+.009,bottom+.34,.084]
+    ],BRICK);
+  }
+  keystone(batch,f,u,bottom,.22);
 }
 function hall(batch:Batch,f:CivicFrame):void {
   cornice(batch,f,50.64);
   quoins(batch,f,38.65,50.3);
   for(let i=0;i<f.bays;i++){
     const u=(i+.5)*f.width/f.bays;
-    pane(batch,f,u,45.20,1.62,3.52,4,6);keystone(batch,f,u,48.86);
+    pane(batch,f,u,45.20,1.62,3.52,4,6);splayedLintel(batch,f,u,48.86,1.82);
     batch.box(f,'trim',u,49.74,.12,2.10,.48,.15,PALE);
-    if(f.recipe==='town-hall-side'&&i===2)arch(batch,f,u,38.85,2.25,4.30,true,true);
-    else {pane(batch,f,u,39.45,1.62,3.34,4,6);keystone(batch,f,u,42.91);}
+    if(f.recipe==='town-hall-side'&&i===2)sideEntrance(batch,f,u);
+    else {pane(batch,f,u,39.45,1.62,3.34,4,6);splayedLintel(batch,f,u,42.91,1.82);}
   }
 }
 function auditorium(batch:Batch,f:CivicFrame):void {
@@ -98,24 +147,40 @@ function auditorium(batch:Batch,f:CivicFrame):void {
       batch.box(f,'door',u,floor+1.47,.15,2.0,2.94,.09,FRAME);
       batch.box(f,'metal',u,floor+1.47,.205,.05,2.94,.05,'#46514c');
       keystone(batch,f,u,floor+3.06,.2);count.entrances++;
-    }else{pane(batch,f,u,39.2,1.66,2.35,3,4);keystone(batch,f,u,41.68);}
+    }else{pane(batch,f,u,39.2,1.66,2.35,3,4);splayedLintel(batch,f,u,41.68,1.86);}
   }
 }
 function clock(batch:Batch,f:CivicFrame,u:number,y:number):void {
-  const radius=.53,n=batch.level===2?16:32;
-  const disk=[[u,y,.45],...Array.from({length:n+1},(_,i)=>[u+radius*Math.cos(i*2*Math.PI/n),y+radius*Math.sin(i*2*Math.PI/n),.45])];
-  for(let i=1;i<disk.length-1;i++)batch.polygon(f,'trim',[disk[0],disk[i],disk[i+1]],'#c6c8be');
-  for(let i=0;i<12;i++){
-    const a=i*Math.PI/6,r=radius*.82;
-    batch.box(f,'metal',u+r*Math.sin(a),y+r*Math.cos(a),.47,.035,.08,.03,FRAME);
+  const radius=.53,n=batch.level===2?24:48;
+  const p=(a:number,r:number,v:number)=>[u+Math.cos(a)*r,y+Math.sin(a)*r,v];
+  for(let i=0;i<n;i++) {
+    const a=i*2*Math.PI/n, b=(i+1)*2*Math.PI/n;
+    batch.polygon(f,'trim',[[u,y,.45],p(a,radius,.45),p(b,radius,.45)],'#c6c8be');
+    batch.polygon(f,'metal',[p(a,radius,.465),p(a,.565,.465),p(b,.565,.465),p(b,radius,.465)],FRAME);
+    batch.polygon(f,'trim',[p(a,.565,.465),p(a,.64,.465),p(b,.64,.465),p(b,.565,.465)],PALE);
+    batch.polygon(f,'trim',[p(a,.64,.465),p(a,.64,.23),p(b,.64,.23),p(b,.64,.465)],PALE);
   }
-  batch.box(f,'metal',u,y+.15,.49,.035,.30,.03,FRAME);
-  batch.box(f,'metal',u+.115,y,.49,.23,.035,.03,FRAME);
-  // Stylized paired scroll relief preserves the documented floral surround's
-  // place and scale without inventing an exact sculptural reproduction.
-  if(batch.level===0)for(const sign of[-1,1])for(let i=0;i<6;i++){
-    const a=.25+i*.40,rr=.12+i*.026;
-    batch.box(f,'trim',u+sign*(.70+Math.sin(a)*.35),y-.30+Math.cos(a)*.51,.35,rr,.14,.13,PALE,sign*.45);
+  // Radial hour and minute indices. Use a fixed architectural clock face,
+  // independent of the player's device time and the solar lighting preset.
+  for(let i=0;i<60;i++){
+    if (i%5 && batch.level) continue;
+    const a=i*Math.PI/30, length=i%5 ? .043 : i%15 ? .087 : .128, w=i%5 ? .012 : .041;
+    const r=radius-.026;
+    batch.polygon(f,'metal',[p(a-w,r-length,.469),p(a-w,r,.469),p(a+w,r,.469),p(a+w,r-length,.469)],FRAME);
+  }
+  for(const [angle,length] of [[2.53,.28],[.54,.41]]) {
+    batch.polygon(f,'metal',[p(angle-Math.PI/2,.028,.48),p(angle,length,.48),p(angle+Math.PI/2,.028,.48),p(angle+Math.PI,.08,.48)],FRAME);
+  }
+  // Raised botanical ornament is documented. The petal pattern is a
+  // restrained approximation within the measured width of the pediment.
+  if(batch.level===0) for(const sign of [-1,1]) {
+    for(let i=0;i<6;i++) {
+      const a=-.49+i*.229, x=u+sign*(.75+.14*Math.cos(a)), yy=y+.88*Math.sin(a);
+      const leaf=(dx:number,dy:number,v:number)=>[x+sign*(dx*Math.cos(a)-dy*Math.sin(a)),yy+dx*Math.sin(a)+dy*Math.cos(a),v];
+      const outline=[leaf(-.19,0,.30),leaf(.09,-.08,.32),leaf(.25,0,.28),leaf(.09,.08,.32)];
+      if (sign===-1) outline.reverse();
+      for(let j=0;j<4;j++)batch.polygon(f,'trim',[outline[j],outline[(j+1)%4],leaf(.035,0,.48)],PALE);
+    }
   }
 }
 function school(batch:Batch,f:CivicFrame):void {
@@ -143,6 +208,13 @@ function school(batch:Batch,f:CivicFrame):void {
       batch.polygon(f,'trim',[[x0+nx,base+ny,.39],[f.width/2+nx,apex+ny,.39],[f.width/2-nx,apex-ny,.39],[x0-nx,base-ny,.39]],'#dfdccf');
     }
     clock(batch,f,f.width/2,59.54);
+    if (batch.level < 2) for (const side of [-1,1]) {
+      const half = f.width/2-.5;
+      for (let i=0;i<30;i++) {
+        const t=(i+.5)/30;
+        batch.box(f,'trim',f.width/2+side*half*t,apex-(apex-base)*t-.17,.32,.145,.145,.19,PALE);
+      }
+    }
     for(let i=0;i<=5;i++){
       const u=.62+i*(f.width-1.24)/5;
       batch.box(f,'trim',u,52.04,.14,.69,10.78,.22,PALE);
@@ -163,7 +235,7 @@ function school(batch:Batch,f:CivicFrame):void {
       pane(batch,f,u,54.03,w,2.26,4,4,.17);
     }else{
       if(f.recipe==='school-north-arched')arch(batch,f,u,47.53,w*1.25,4.12);
-      else{pane(batch,f,u,47.67,w,3.33,4,6);keystone(batch,f,u,51.13);}
+      else{pane(batch,f,u,47.67,w,3.33,4,6);splayedLintel(batch,f,u,51.13,w+.20);}
       pane(batch,f,u,53.23,w,3.20,4,6);
     }
   }

@@ -1,0 +1,43 @@
+// @vitest-environment node
+import { expect, it, vi } from 'vitest';
+import * as THREE from 'three';
+import { StreetMirror } from '../street-reflections';
+import { createTouringCar } from '../vehicle';
+import type { TownWorld } from '../world';
+
+it('uses local roof and canopy heights, follows the moving car and releases the field', () => {
+  const car = createTouringCar();
+  const mirror = new StreetMirror(car.root);
+  const material = (car.root.getObjectByName('Touring | smoked automotive glass') as THREE.Mesh).material as THREE.Material;
+  const shader = { uniforms: {}, fragmentShader: THREE.ShaderLib.physical.fragmentShader } as Parameters<THREE.Material['onBeforeCompile']>[0];
+  material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+  expect(shader.fragmentShader).toContain('float touringGlassAngle');
+  expect(shader.fragmentShader).toContain('streetHeights');
+  const field = shader.uniforms.streetHeights.value as THREE.DataTexture;
+  const root = new THREE.Group(), group = new THREE.Group();
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute([-7,9,-7, 7,9,-7, 0,9,7],3));
+  g.setAttribute('townOverviewTile',new THREE.Uint16BufferAttribute([3,3,3],1));
+  g.setIndex([0,1,2]);
+  const block = new THREE.Mesh(g,new THREE.MeshBasicMaterial()); block.name = 'Distant town buildings'; root.add(block);
+  const loaded: TownWorld['loaded'] = new Map();
+  loaded.set('0_0',{group,lastUsed:0,level:0,treeRows:[[12,8,-3,3,3,3,0],[-12,8,-3,3,3,3,0]],treeExcluded:new Set([1])});
+  const world = { root, loaded };
+  const eye = new THREE.Vector3();
+  const sample = (x:number,z:number,c:number) => field.image.data[4*((64+z)*128+64+x)+c];
+  mirror.update(world,eye,0,true);
+  expect(sample(0,0,1)).toBe(100);
+  expect(sample(16,-4,3)).toBe(255);
+  expect(sample(-16,-4,3)).toBe(0);
+  const v = field.version;
+  mirror.update(world,eye.set(2,0,0),50,true);
+  expect(field.version).toBe(v);
+  mirror.update(world,eye.set(200,0,0),100,true);
+  expect(sample(0,0,1)).toBe(0);
+  expect(sample(16,-4,3)).toBe(0);
+  mirror.update(world,eye,120,false);
+  expect(shader.uniforms.streetActive.value).toBe(0);
+  const dispose = vi.spyOn(field,'dispose');
+  mirror.dispose(); mirror.dispose(); expect(dispose).toHaveBeenCalledTimes(1);
+  car.dispose(); g.dispose(); block.material.dispose();
+});

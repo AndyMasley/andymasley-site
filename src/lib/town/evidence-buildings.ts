@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { StairRoadClearance, type StairBlock } from './stair-road-clearance';
 import { roofPanelRows } from './roof-panels';
+import { furnishPorch, supportPositions } from './porch-life';
 import { wallCoverage } from './wall-coverage';
 import { Batch, frontageMaterial, type Frame, type Role } from './crafted-frontages';
 import type { EvidenceBuilding, EvidenceReport, EvidenceRoof, PhotoLayout, SetbackWall } from './evidence-types';
@@ -908,6 +909,22 @@ function frontDoor(batch:Batch,f:Frame,home:EvidenceBuilding,u:number,floor:numb
   const storm=!!home.layout?.doors.length&&home.door===undefined;
   batch.door(f,u,floor,.025,width,storm?'#e7e6e0':color,storm||home.door!==undefined);
   if(storm)batch.box(f,'glass',u,floor+1.3,.215,width*.74,1.18,.02);
+  if(batch.level===0){
+    // The old handle vanished behind the larger storm pane. Put its latch on
+    // the stile, and catch the light on a metal sill and the glazed sash.
+    batch.box(f,'metal',u,floor+.024,.237,width+.045,.048,.18);
+    if(storm){
+      for(const sign of [-1,1]){
+        batch.box(f,'trim',u+sign*(width*.37+.021),floor+1.3,.235,.042,1.27,.041,'#e7e6e0');
+        batch.box(f,'trim',u,floor+1.3+sign*.605,.238,width*.74,.04,.04,'#e7e6e0');
+      }
+      batch.box(f,'trim',u,floor+1.24,.237,width*.74,.035,.032,'#e7e6e0');
+      batch.box(f,'metal',u+width*.445,floor+1.018,.253,.043,.145,.04);
+      batch.box(f,'metal',u+width*.41,floor+1.04,.291,.107,.026,.04);
+    }else{
+      batch.box(f,'metal',u+width*.356,floor+1.04,.251,.077,.058,.057);
+    }
+  }
 }
 
 /** An open porch cut from a measured body: a deck at the floor from the house
@@ -939,7 +956,14 @@ function openPorch(batch:Batch,home:EvidenceBuilding):void{
       porchRail(batch,side,home,.1,depth-.1,y,0,upperRail);
     }
   }
-  const posts=Math.max(2,Math.round(width/2.4)+1),at=(i:number)=>.12+i*(width-.24)/(posts-1),postFoot=decks[0];
+  if(!decks.length)return;
+  // Recesses often taper or turn a corner. Use only the widest strip and
+  // project every entrance into the porch frame, including secondary doors.
+  const strip=porch.strips.reduce((a,b)=>b.u1-b.u0>a.u1-a.u0?b:a);
+  const passages=[door,...(home.layout?.doors??[]).filter(d=>porch.strips.some(s=>s.frameIndex===d.frameIndex)).map(d=>along(d.frameIndex,d.u))];
+  for(const y of decks)if(ceiling-y>1.5)furnishPorch(batch,f,{left:strip.u0-u0,right:strip.u1-u0,back:-strip.depth,front:0,y:y+(y<floor+.5?-.02:.02),passages});
+  const xs=supportPositions(.12,width-.12,Math.max(2,Math.round(width/2.4)+1),door);
+  const posts=xs.length,at=(i:number)=>xs[i],postFoot=decks[0];
   for(let i=0;i<posts;i++)porchPost(batch,f,at(i),postFoot,ceiling,-.14,trim);
   batch.box(f,'trim',width/2,ceiling-.11,-.14,width,.22,.22);
   for(const y of decks){
@@ -1284,8 +1308,10 @@ function deck(batch:Batch,f:Frame,home:EvidenceBuilding,u0:number,u1:number,y:nu
   batch.box(f,'trim',u,y-.08,depth/2,W,.16,depth,wood);
   // A deck is railed where the photograph shows a railing, and wherever it stands high.
   const railed=!!trim?.rail&&trim.rail!=='n'||y-ground>.5,posts=Math.max(2,Math.ceil(W/2.4)+1);
-  for(let i=0;i<posts;i++){
-    const x=u0+.1+i*(W-.2)/(posts-1);
+  const passages=[u,...(home.layout?.doors??[]).filter(d=>home.frames[d.frameIndex].start===f.start).map(d=>d.u)];
+  if(home.entry&&home.frames[home.entry.frameIndex].start===f.start)passages.push(home.entry.u);
+  furnishPorch(batch,f,{left:u0,right:u1,back:0,front:depth,y,passages});
+  for(const x of supportPositions(u0+.1,u1-.1,posts,u)){
     if(y-ground>.25)batch.box(f,'trim',x,(ground+y)/2-.08,depth-.1,.14,y-ground-.16,.14,wood);
     if(railed)batch.box(f,'trim',x,y+.5,depth-.1,.1,1,.1,railPaint(home,trim)??wood);
   }
@@ -1388,7 +1414,9 @@ function homePorch(batch:Batch,home:EvidenceBuilding,f:Frame,w:number,door:numbe
     return;
   }
   const posts=broad?Math.max(3,Math.ceil(width/3)+1):2;
-  for(let i=0;i<posts;i++)porchPost(batch,f,u-width/2+.14+i*(width-.28)/(posts-1),home.floor,home.floor+2.48,depth-.1,trim);
+  for(const x of supportPositions(u-width/2+.14,u+width/2-.14,posts,door))porchPost(batch,f,x,home.floor,home.floor+2.48,depth-.1,trim);
+  if(broad)furnishPorch(batch,f,{left:u-width/2,right:u+width/2,back:0,front:depth,y:home.floor+.045,
+    passages:[door,...(home.layout?.doors??[]).filter(d=>home.frames[d.frameIndex]===edge).map(d=>d.u)]});
   if(broad&&(home.floor-ground>.4||trim?.rail&&trim.rail!=='n'))for(const sign of [-1,1]){
     const a=sign<0?u-width/2:door+.7,b=sign<0?door-.7:u+width/2;
     porchRail(batch,f,home,a,b,home.floor,depth-.1,trim);
@@ -1428,7 +1456,10 @@ function stackedPorch(batch:Batch,home:EvidenceBuilding,f:Frame,ground:number,u:
       continue;
     }
     const posts=Math.max(3,Math.ceil(width/3)+1);
-    for(let i=0;i<posts;i++)porchPost(batch,f,a+.14+i*(width-.28)/(posts-1),y,y+h,depth-.1,trim);
+    for(const x of supportPositions(a+.14,b-.14,posts,u))porchPost(batch,f,x,y,y+h,depth-.1,trim);
+    const passages=[u,...(home.layout?.doors??[]).filter(d=>home.frames[d.frameIndex].start===f.start).map(d=>d.u)];
+    if(home.entry&&home.frames[home.entry.frameIndex].start===f.start)passages.push(home.entry.u);
+    furnishPorch(batch,f,{left:a,right:b,back:0,front:depth,y:y+(k?0:.045),passages});
     if(k===0&&floor-ground<=.4)continue;
     // Upper rails run the full width; the ground rail leaves the steps open.
     for(const [s0,s1]of k?[[a,b]]:[[a,u-.7],[u+.7,b]])porchRail(batch,f,home,s0,s1,y,depth-.1,k?{...trim,rail:trim?.rail==='n'?'b':trim?.rail}:trim);

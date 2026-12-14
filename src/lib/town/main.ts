@@ -18,7 +18,9 @@ import { RoadWear } from './road-wear';
 import type { CurbParking } from './curb-parking';
 import type { Traffic } from './traffic';
 import { startupPosition } from './startup';
+import { LIGHT_FRAME } from './summer-optics';
 import { createSummerHaze, createSummerSky, createShadowAnchor, installAerialPerspective, SUMMER_LIGHT } from './atmosphere';
+import { StreetMirror } from './street-reflections';
 import type { TouringCar } from './vehicle';
 import { applyMeasuredBridgeGrades } from './bridge-grade';
 import release from '../../../data/derived/town/release.json';
@@ -47,11 +49,11 @@ const WORLD_URL = `${ASSET_ROOT}manifest.json`;
 const NETWORK_URL = `${ASSET_ROOT}network.json`;
 const SUN_OFFSET = new THREE.Vector3(-290, 118, -65);
 const BASE_FOV = 57;
-const SHADOW_MAP = 4096;
-const SHADOW_SPAN = 250;
+const SHADOW_MAP = LIGHT_FRAME.size;
+const SHADOW_SPAN = LIGHT_FRAME.width;
 // At the lower afternoon sun, 170 light-space metres cover about 461 ground
 // metres, matching the previous higher sun's 460 m footprint at a 250 m span.
-const SHADOW_HEIGHT = 170;
+const SHADOW_HEIGHT = LIGHT_FRAME.height;
 const SHADOW_LEAD = 55;
 const CINEMATIC_FRAME_MS = 21;
 const toWorld = (p: readonly number[]): V3 => [p[0], p[2], -p[1]];
@@ -134,6 +136,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
   let regionalCanopy: RegionalCanopy | undefined;
   let scene: THREE.Scene | undefined;
   let car: THREE.Group | undefined;
+  let mirror: StreetMirror | undefined;
   let vehicle: TouringCar | undefined;
   const audio = new RoadAudio();
   const cameraObstruction = new CameraObstruction();
@@ -224,6 +227,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       held.clear();
       footHeld.clear();
       audio.dispose();
+      mirror?.dispose();
       vehicle?.dispose();
       cinematic?.dispose();
       cinematic = undefined;
@@ -310,8 +314,8 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     sun.shadow.camera.right = SHADOW_SPAN / 2;
     sun.shadow.camera.top = SHADOW_HEIGHT / 2;
     sun.shadow.camera.bottom = -SHADOW_HEIGHT / 2;
-    sun.shadow.camera.near = 10;
-    sun.shadow.camera.far = 900;
+    sun.shadow.camera.near = LIGHT_FRAME.near;
+    sun.shadow.camera.far = LIGHT_FRAME.far;
     sun.shadow.bias = -0.00012;
     sun.shadow.normalBias = 0.035;
     const shadowAnchor=createShadowAnchor(SUN_OFFSET,SHADOW_SPAN,sun.shadow.mapSize.x,SHADOW_HEIGHT);
@@ -392,6 +396,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
     await world.prepareAt(toWorld(engine.pose()[0]));
     if (disposed) return session;
     car.name = 'Your car';
+    if (!mobile) mirror = new StreetMirror(car);
     scene.add(car);
     await commerceReady;
     const neighborhood = await world.prepareNeighborhood(toWorld(engine.pose()[0]), toWorld(engine.pose(100)[0]), {
@@ -1077,6 +1082,7 @@ export async function startTown(root: HTMLElement): Promise<Session> {
       // owns a bounded offscreen pass; the following main render keeps the
       // regular world draw/triangle counters and never waits for new assets.
       if (drawCount >= 3) waterReflection.update(renderer!, scene!, camera, now, { quality, mobile });
+      mirror?.update(world!, car!.position, now, car!.visible && quality !== 'low' && renderer!.shadowMap.enabled);
       renderer!.info.reset();
       updateDressingViewport(dressing, renderer!);
       if (cinematic) {
