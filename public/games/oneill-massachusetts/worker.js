@@ -1822,6 +1822,31 @@
     }
     return weight > 1e-8 ? height / weight : main.z;
   }
+  function medianGrade(reg, lx, ly, main, z) {
+    const { px, py, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
+    const i0 = main.road, edge = main.d - main.hw;
+    if (main.side !== -1 || !(rFlags[i0] & 1) || main.hw < 3.4 || edge < -1.2 || edge > 1.6 || Math.abs(z - main.z) > 5e-3) return z;
+    const cell = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
+    let near = Infinity, other = z;
+    for (let k = gstart[cell]; k < gstart[cell + 1]; k++) {
+      const j = gitems[k], i = segR[j];
+      if (i === i0 || rCls[i] !== rCls[i0] || rEnd[i] || rTun[i] || !(rFlags[i] & 1) || rHw[i] < 3.4) continue;
+      const dx = px[j + 1] - px[j], dy = py[j + 1] - py[j];
+      const x = lx - px[j], y = ly - py[j], l2 = dx * dx + dy * dy;
+      const dot = dx * main.tx + dy * main.ty;
+      if (l2 < 0.01 || dot >= 0 || dot * dot < 0.94 * l2 || x * dy >= y * dx) continue;
+      const t = clamp2((x * dx + y * dy) / l2, 0, 1);
+      const ex = x - t * dx, ey = y - t * dy, d = Math.sqrt(ex * ex + ey * ey) - rHw[i];
+      if (d >= near) continue;
+      near = d;
+      other = pz[j] + (pz[j + 1] - pz[j]) * t;
+    }
+    if (near === Infinity || near - edge >= 2.1) return z;
+    const width = 1 - smoothstep(1.6, 3.12, edge + near);
+    const same = 1 - smoothstep(0.44, 0.78, Math.abs(other - z));
+    const core = smoothstep(-1.2, -0.88, Math.min(edge, near));
+    return z + (other - z) * 0.5 * width * same * core * (1 - smoothstep(0, 2.1, Math.abs(near - edge)));
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
@@ -2839,6 +2864,8 @@
             }
           } else if (wgt > 0) {
             let zr = nr.hwOverlap && edge < 0 ? highwayBed(nr.reg, mx - nr.reg.x0, my - nr.reg.y0, nr, this._bed) : nr.z;
+            if ((cls === 0 || cls === 2) && !water && !(wl && wl.d < 1.5) && edge >= -1.2 && edge < 1.6)
+              zr = medianGrade(nr.reg, mx - nr.reg.x0, my - nr.reg.y0, nr, zr);
             if (water) {
               const z0 = Math.max(zr, lev + 0.3);
               const raised = z0 + Math.max(0, lev + 3.5 - z0) * smoothstep(4, 30, -s);
@@ -4617,6 +4644,10 @@
   }
   function openings(M2, floor, row, len) {
     const n = Math.min(floor === 3 ? 4 : 12, row.length);
+    for (let i = 1; i < n; i++) if (row[i] < row[i - 1]) {
+      row = row.slice(0, n).sort((a, b) => a - b);
+      break;
+    }
     for (let i = 0; i < n; i++) {
       const q = 1 + clamp2(Math.round(row[i] * 250 / len), 0, 250);
       M2.L[floor + 4 * Math.floor(i / 3)] |= q << i % 3 * 8;

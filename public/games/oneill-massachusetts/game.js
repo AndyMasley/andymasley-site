@@ -16497,6 +16497,31 @@ void main() {
     }
     return weight > 1e-8 ? height / weight : main.z;
   }
+  function medianGrade(reg, lx2, ly2, main, z) {
+    const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
+    const i0 = main.road, edge = main.d - main.hw;
+    if (main.side !== -1 || !(rFlags[i0] & 1) || main.hw < 3.4 || edge < -1.2 || edge > 1.6 || Math.abs(z - main.z) > 5e-3) return z;
+    const cell = Math.floor((ly2 + RM) / RCELL) * gw + Math.floor((lx2 + RM) / RCELL);
+    let near2 = Infinity, other = z;
+    for (let k = gstart[cell]; k < gstart[cell + 1]; k++) {
+      const j = gitems[k], i = segR[j];
+      if (i === i0 || rCls[i] !== rCls[i0] || rEnd[i] || rTun[i] || !(rFlags[i] & 1) || rHw[i] < 3.4) continue;
+      const dx2 = px2[j + 1] - px2[j], dy2 = py2[j + 1] - py2[j];
+      const x = lx2 - px2[j], y = ly2 - py2[j], l2 = dx2 * dx2 + dy2 * dy2;
+      const dot = dx2 * main.tx + dy2 * main.ty;
+      if (l2 < 0.01 || dot >= 0 || dot * dot < 0.94 * l2 || x * dy2 >= y * dx2) continue;
+      const t = clamp2((x * dx2 + y * dy2) / l2, 0, 1);
+      const ex2 = x - t * dx2, ey2 = y - t * dy2, d = Math.sqrt(ex2 * ex2 + ey2 * ey2) - rHw[i];
+      if (d >= near2) continue;
+      near2 = d;
+      other = pz[j] + (pz[j + 1] - pz[j]) * t;
+    }
+    if (near2 === Infinity || near2 - edge >= 2.1) return z;
+    const width = 1 - smoothstep(1.6, 3.12, edge + near2);
+    const same = 1 - smoothstep(0.44, 0.78, Math.abs(other - z));
+    const core = smoothstep(-1.2, -0.88, Math.min(edge, near2));
+    return z + (other - z) * 0.5 * width * same * core * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge)));
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
@@ -17514,6 +17539,8 @@ void main() {
             }
           } else if (wgt > 0) {
             let zr2 = nr2.hwOverlap && edge < 0 ? highwayBed(nr2.reg, mx2 - nr2.reg.x0, my2 - nr2.reg.y0, nr2, this._bed) : nr2.z;
+            if ((cls === 0 || cls === 2) && !water && !(wl2 && wl2.d < 1.5) && edge >= -1.2 && edge < 1.6)
+              zr2 = medianGrade(nr2.reg, mx2 - nr2.reg.x0, my2 - nr2.reg.y0, nr2, zr2);
             if (water) {
               const z02 = Math.max(zr2, lev + 0.3);
               const raised = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s30);
@@ -19884,7 +19911,8 @@ void main() {
           float alg = phs * 12.192, age2 = toneKnown > 0.5 ? smoothstep(0.80, 1.30, roadTone) : 0.45;
           float wkL = (1.0 - smoothstep(0.12, 0.45, fp)) * (1.0 - smoothstep(-1.5, 1.5, jAll)) * step(2.0, lwd);
           float brk = vnoise(vec2(alg * 0.55, ts * 2.3)), wp = min(0.82, lwd * 0.25);
-          float wheel = exp(-pow((fl - wp) / 0.30, 2.0)), travelled = 1.0 - smoothstep(1.2, 1.8, fl);
+          float trackDist = (fl - wp) / .30;
+          float wheel = exp(-trackDist*trackDist), travelled = 1.0 - smoothstep(1.2, 1.8, fl);
           float drip = exp(-pow(fl / 0.28, 2.0)) * smoothstep(0.35, 0.85, vnoise(vec2(alg * 2.1, ts * 6.0 + 3.7)));
           float gut = smoothstep(hw - 0.55, hw - 0.05, dc) * townK, marg = smoothstep(1.3, 2.0, fl) * (1.0 - gut);
           float lwear = (1.0 - wheel * mix(0.06, 0.11, age2) * mix(0.55, 1.0, brk) - travelled * 0.03) * (1.0 - drip * 0.14) * (1.0 + 0.05 * marg) * (1.0 - gut * 0.10 * mix(0.5, 1.0, brk));
@@ -20232,7 +20260,10 @@ void main() {
       float strengthG = max(lcPave,max(lcSoil,fieldG*.8));
       vec3 tintG = mix(vec3(1.05,.98,.91),vec3(.87,1.07,.89),grassG)*(.84+.16*contrastG);
       vec3 fineG = land*mix(1.,toneG*contrastG,.68)*mix(vec3(1.),tintG,fieldG);
-      float paintG = min(1.,sig.b*1.6)*lcPave*(1.-grassG);
+      // A mip filtered accumulation of a few isolated highlights
+      // should not draw a second row of cars into the parking lot.
+      float paintG = smoothstep(.032,.7,sig.b)*lcPave*(1.-grassG);
+      fineG = mix(fineG,land*mix(1.,toneG,.6),.52*lcPave);
       fineG = mix(fineG,vec3(.54,.53,.48),.76*paintG);
       land = mix(land,fineG,amount*strengthG*(1.-water));
     }
@@ -23374,6 +23405,11 @@ void main() {
   vec3 alb = vCol;
   bool leaf = vUV.x > -0.5;
   float cov = 1.0;
+  // Resolve fine shape in daylight only. Use camera relative positions
+  // for the gradient so it remains stable all along the cylinder.
+  float closeDay = smoothstep(.06,.22,uSunCol.r)*(1.-smoothstep(18.,58.,dist));
+  vec3 dpX=dFdx(vRel),dpY=dFdy(vRel);
+  float thin=0.;
   #if defined(GRASS) && !defined(CORN)
     float gpx = fwidth(vUV.x);
   #endif
@@ -23408,6 +23444,20 @@ void main() {
     cov = clamp((t.a - cut) / max(fwidth(t.a), 1e-4) + 0.5, 0.0, 1.0);
     // (a bare crown's twigs, too fine to draw one by one: a thin grey haze where its sprays were, from a little way off)
     if (bareW) cov = textureLod(uLeafTex, vUV, 4.0).a * 0.45 * smoothstep(8.0, 45.0, dist);
+    #if !defined(GRASS) && !defined(CORN)
+      if (!bareW && closeDay>0.) {
+        // Leaves near the edges of a spray transmit more light. The
+        // atlas supplies both the silhouette and the veins. Cap the
+        // slope so the envelope still carries the crown's lighting.
+        float h=dot(t.rgb,vec3(.21,.68,.11))*.62+.38*t.a;
+        vec3 rx=cross(dpY,N),ry=cross(N,dpX);
+        float det=dot(dpX,rx);
+        vec3 grad=(dFdx(h)*rx+dFdy(h)*ry)*(.007*sign(det)/max(abs(det),1.e-7));
+        float gain=closeDay*(1.-uWinter)*smoothstep(.16,.61,edge);
+        N=normalize(N-grad*(.32/max(.32,length(grad)))*gain);
+        thin=gain*(1.-smoothstep(.43,.94,t.a))*(1.-aut.x*.5);
+      }
+    #endif
     if (cov <= 0.01) discard;
     alb *= t.rgb * mix(vec3(1.10, 1.03, 0.84), vec3(0.88, 0.97, 1.06), vAux);
     // its own leaves' light and dark kept on its autumn colour; and through the thinning crown, its bare twigs
@@ -23419,7 +23469,16 @@ void main() {
       if (uWinter > 0.0) { float gl = dot(alb, vec3(0.2126, 0.7152, 0.0722)); alb = mix(alb, gl * vec3(1.5, 1.0, 0.55), uWinter * 0.9); }    // (dormant, straw)
     #endif
   } else {
-    alb *= bark(-vUV.x - 1.0, vUV.y);
+    vec3 wood=bark(-vUV.x - 1.0, vUV.y);
+    alb *= wood;
+    if(closeDay>0.){
+      // Furrows in the existing species pattern catch raking light.
+      vec3 rx=cross(dpY,N),ry=cross(N,dpX);
+      float det=dot(dpX,rx);
+      vec3 grad=(dFdx(wood.g)*rx+dFdy(wood.g)*ry)*(.009*sign(det)/max(abs(det),1.e-7));
+      N=normalize(N-grad*(.4/max(.4,length(grad)))*closeDay);
+      alb*=1.-.12*closeDay*(1.-smoothstep(.36,.79,wood.g));
+    }
   }
   vec3 Ld = normalize(vLd), sunE = vSunE;
   float sh = leaf ? sunShadowFast(vRel, N, Ld) : sunShadow(vRel, N, Ld);
@@ -23440,6 +23499,8 @@ void main() {
       float towards = max(0.,dot(-V,Ld));
       col += alb*sunE*vec3(1.24,1.32,.66)*daylight*sh*edgeLight*(.08+.49*towards*towards);
       col *= 1.-daylight*.16*(1.-smoothstep(-.62,.25,dot(N,up)));
+      col += thin*sh*sunE*alb*vec3(.51,.63,.23)*(.14+.86*towards*towards);
+      col *= 1.-.15*closeDay*(1.-uWinter)*(1.-sh)*(1.-.5*edgeLight);
     #endif
     col += sunE * spec * sh;
   } else {
@@ -27284,6 +27345,13 @@ void main() {
         uniforms: Object.assign({}, this.U, { uHouseFade: { value: new et(this.houseR - 16, this.houseR) } }),
         alphaToCoverage: true
         // (a house's share of its coverage as it goes: HOUSE_VS)
+      });
+      Object.assign(this.houseMat.defaultAttributeValues, {
+        aL: [0, 0, 0, 0],
+        aL1: [0, 0, 0, 0],
+        aL2: [0, 0, 0, 0],
+        aL3: [0, 0, 0, 0],
+        aD: [0, 0, 0, 0]
       });
       this.deckMat = this.game.meta.tiles && this.game.meta.tiles.decks && q.deckR ? new Rn({
         vertexShader: HOUSE_VS,
@@ -35598,19 +35666,26 @@ void main() {
     ];
     for (let i = 0, j = 0; i < y.length; i++, j += 4) {
       const v = y[i], x = i & 255;
-      let paint = 0;
-      if (v > 103 && x >= 5 && x < 251 && i >= 1280 && i < 64256) {
-        for (const [d, w] of dirs) {
-          const floor = Math.max(y[i - w], y[i + w]);
-          if (v - floor < 13) continue;
-          const ridge = Math.min(v, (y[i - d] + y[i + d]) * 0.5);
-          paint = Math.max(paint, ridge - floor - 9);
+      let paint = 0, tone = v;
+      if (x >= 6 && x < 250 && i >= 1536 && i < 64e3) {
+        const a = y[i - 5] + y[i + 5], b = y[i - 1280] + y[i + 1280];
+        const avg = (a + b + y[i - 1020] + y[i + 1020] + y[i - 1028] + y[i + 1028]) * 0.125;
+        tone = avg + Math.min(22, Math.max(-22, v - avg));
+        if (v > 103) for (let k = 0; k < dirs.length; k++) {
+          const d = dirs[k][0], w = dirs[k][1];
+          const flank = Math.max(y[i - w], y[i + w]);
+          if (v - flank < 16) continue;
+          const ridge = Math.min(v, y[i - d] + 8, y[i + d] + 8);
+          if (ridge - flank < 16) continue;
+          const line = Math.min(ridge, (y[i - 2 * d] + y[i + 2 * d]) * 0.5 + 16);
+          const wide = Math.max((y[i - d - w] + y[i + d - w]) * 0.5, (y[i - d + w] + y[i + d + w]) * 0.5);
+          paint = Math.max(paint, line - Math.max(flank, wide) - 14);
         }
       }
       const green = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
       const range = Math.max(p[j], p[j + 1], p[j + 2]) - Math.min(p[j], p[j + 1], p[j + 2]);
       const neutral = Math.max(0, Math.min(1, (21 - range) / 11, (v - 83) / 48, (246 - v) / 30));
-      p[j] = Math.min(182, Math.max(60, v));
+      p[j] = Math.min(182, Math.max(60, tone));
       p[j + 1] = 125 + 2 * green;
       p[j + 2] = Math.min(255, paint * 5);
       p[j + 3] = Math.round(255 * neutral);
