@@ -43,6 +43,15 @@ const src=fs.readFileSync(root+'worker.js','utf8').split('// src/feat.js')[0];
 const {cellBuildings,buildHouseTile,parseReal}=Function('return '+src+'return {cellBuildings,buildHouseTile,parseReal};})()')();
 
 const inspect=world.regionAt(215754,126413);
+for(const [name,x,y,dx,dy,door] of [[39,215749.23,126416.31,13.42,3.91,2.19],[40,215735.22,126412.23,14.01,4.09,12.40]]){
+ const l=Math.hypot(dx,dy); let gap=Infinity;
+ for(let i=-1.228;i<=1.23;i+=.04){
+   const X=x+dx*(door+i)/l+dy*2.451/l,Y=y+dy*(door+i)/l-dx*2.451/l;
+   gap=Math.min(gap,world.nearestRoad(X,Y));
+ }
+ console.log('SIDEWALK',name,gap);
+ if(gap<0)throw Error('Step extends into a lane');
+}
 const fcode=src.replace(/const edgeDoor = /, `if(Math.hypot(env.mx-215734,env.my-126421)<59) {
  let poly=[];for(let l=0;l<nv;l++){
   let u=P2[l*3],v=P2[l*3+1];poly.push([env.mx+u*env.ca-v*env.sa,env.my+u*env.sa+v*env.ca]);

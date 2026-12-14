@@ -1847,95 +1847,107 @@
     const core = smoothstep(-1.2, -0.88, Math.min(edge, near));
     return z + (other - z) * 0.5 * width * same * core * (1 - smoothstep(0, 2.1, Math.abs(near - edge)));
   }
-// US 1 at Salem Street. After separating the return ramps from the cut,
-// the original bake has a hole between two retaining walls and none on
-// the opposite side. These sections follow the gap between the surveyed
-// carriageway and surface road edges. Heights interpolate both grades.
-// Recess the coping beneath the three spans. Endpoints on the east side
-// share the baked wall nodes. Never add a second face after a rebake.
-function salemCut(list) {
-  let south=null,north=false;
-  for(const w of list) {
-    const a=w.p[0], b=w.p[w.p.length-1];
-    if (w.src==='cut' && w.s===-1 && w.p.length===46 && b[0]===220775.04 && b[1]===143879.68 && b[2]===35.91) south=w;
-    else if (w.src==='cut' && w.s===-1 && w.p.length===32 && a[0]===220858.93 && a[1]===143969.72 && a[2]===36.78) north=true;
-    else if (w.p.some(([x,y])=>x>220676 && x<220865 && y>143824 && y<143988 &&
-      Math.abs((x-220748)*.643-(y-143860)*.766+8)<27)) return list;
+  function salemCut(list) {
+    let south = null, north = false;
+    for (const w of list) {
+      const a = w.p[0], b = w.p[w.p.length - 1];
+      if (w.src === "cut" && w.s === -1 && w.p.length === 46 && b[0] === 220775.04 && b[1] === 143879.68 && b[2] === 35.91) south = w;
+      else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north = true;
+      else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list;
+    }
+    if (!south || !north) return list;
+    const west = [
+      [220684.02, 143830.44, 38.62, 41.29],
+      [220687.1, 143833, 38.51, 41.32],
+      [220693.25, 143838.12, 38.28, 41.39],
+      [220699.39, 143843.24, 38.03, 41.46],
+      [220705.54, 143848.36, 37.77, 41.51],
+      [220711.7, 143853.47, 37.5, 41.57],
+      [220717.84, 143858.59, 37.24, 41.62],
+      [220723.99, 143863.71, 36.97, 41.66],
+      [220730.14, 143868.83, 36.71, 41.69],
+      [220736.29, 143873.95, 36.44, 41.72],
+      [220742.44, 143879.07, 36.2, 41.75],
+      [220748.45, 143884.35, 36, 41.71],
+      [220751.45, 143887, 35.89, 41.69],
+      [220754.44, 143889.66, 35.79, 41.14],
+      [220757.43, 143892.32, 35.68, 41.12],
+      [220760.43, 143894.97, 35.58, 41.1],
+      [220763.4, 143897.65, 35.54, 41.08],
+      [220766.38, 143900.33, 35.53, 41.28],
+      [220769.35, 143903.01, 35.51, 41.57],
+      [220772.76, 143905.17, 35.5, 41.02],
+      [220775.59, 143908.02, 35.46, 40.99],
+      [220778.6, 143910.65, 35.44, 40.97],
+      [220781.43, 143913.51, 35.43, 40.94],
+      [220784.26, 143916.36, 35.42, 41.13],
+      [220787.09, 143919.21, 35.4, 41.41],
+      [220789.92, 143922.06, 35.39, 41.39],
+      [220792.75, 143924.91, 35.38, 41.37],
+      [220795.58, 143927.76, 35.37, 41.35],
+      [220798.41, 143930.61, 35.35, 41.34],
+      [220801.19, 143933.52, 35.34, 41.32],
+      [220803.96, 143936.44, 35.33, 41.3],
+      [220806.64, 143939.47, 35.33, 41.29],
+      [220809.32, 143942.5, 35.32, 40.75],
+      [220812, 143945.54, 35.31, 40.74],
+      [220814.82, 143948.39, 35.26, 40.73],
+      [220817.5, 143951.43, 35.34, 40.72],
+      [220820.29, 143954.36, 35.42, 41.2],
+      [220825.68, 143960.35, 35.68, 41.15],
+      [220830.64, 143966.91, 36.04, 41.14],
+      [220837.88, 143976.61, 36.36, 41.15]
+    ];
+    const east = [
+      [220776.6, 143877.97, 35.91, 41.14],
+      [220778.86, 143879.2, 35.94, 41.12],
+      [220781.47, 143882.35, 35.92, 41.12],
+      [220784.49, 143884.98, 35.9, 41.65],
+      [220787.5, 143887.6, 35.87, 41.64],
+      [220790.52, 143890.23, 35.85, 41.62],
+      [220793.47, 143892.94, 35.83, 41.6],
+      [220796.41, 143895.66, 35.81, 41.58],
+      [220799.35, 143898.39, 35.78, 41.56],
+      [220802.19, 143901.22, 35.76, 41.54],
+      [220804.97, 143904.13, 35.73, 41],
+      [220807.76, 143907.03, 35.71, 40.99],
+      [220810.54, 143909.94, 35.68, 40.98],
+      [220813.32, 143912.84, 35.66, 40.97],
+      [220815.84, 143916.07, 35.64, 41.17],
+      [220818.54, 143919.08, 35.62, 41.46],
+      [220821.24, 143922.08, 35.6, 41.44],
+      [220823.93, 143925.09, 35.59, 41.42],
+      [220826.63, 143928.1, 35.57, 40.87],
+      [220829.33, 143931.11, 35.55, 40.85],
+      [220831.96, 143934.2, 35.62, 40.83],
+      [220834.65, 143937.21, 35.7, 40.81],
+      [220837.34, 143940.23, 35.79, 40.79],
+      [220842.56, 143946.46, 35.97, 41.29],
+      [220847.6, 143952.89, 36.17, 41.26],
+      [220852.65, 143959.33, 36.45, 41.23],
+      [220855.53, 143963.69, 36.67, 41.21],
+      [220858.93, 143969.72, 36.78, 41.2]
+    ];
+    const joined = list.map((w) => {
+      if (w === south) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east[0]]) };
+      return w;
+    });
+    return joined.concat([{ p: west, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east, s: -1, m: 0, c: 0.28, src: "cut" }]);
   }
-  if (!south || !north) return list;
-  const west=[
-    [220684.02,143830.44,38.62,41.29], [220687.1,143833,38.51,41.32],
-    [220693.25,143838.12,38.28,41.39], [220699.39,143843.24,38.03,41.46],
-    [220705.54,143848.36,37.77,41.51], [220711.7,143853.47,37.5,41.57],
-    [220717.84,143858.59,37.24,41.62], [220723.99,143863.71,36.97,41.66],
-    [220730.14,143868.83,36.71,41.69], [220736.29,143873.95,36.44,41.72],
-    [220742.44,143879.07,36.2,41.75], [220748.45,143884.35,36,41.71],
-    [220751.45,143887,35.89,41.69], [220754.44,143889.66,35.79,41.14],
-    [220757.43,143892.32,35.68,41.12], [220760.43,143894.97,35.58,41.1],
-    [220763.4,143897.65,35.54,41.08], [220766.38,143900.33,35.53,41.28],
-    [220769.35,143903.01,35.51,41.57], [220772.76,143905.17,35.5,41.02],
-    [220775.59,143908.02,35.46,40.99], [220778.6,143910.65,35.44,40.97],
-    [220781.43,143913.51,35.43,40.94], [220784.26,143916.36,35.42,41.13],
-    [220787.09,143919.21,35.4,41.41], [220789.92,143922.06,35.39,41.39],
-    [220792.75,143924.91,35.38,41.37], [220795.58,143927.76,35.37,41.35],
-    [220798.41,143930.61,35.35,41.34], [220801.19,143933.52,35.34,41.32],
-    [220803.96,143936.44,35.33,41.3], [220806.64,143939.47,35.33,41.29],
-    [220809.32,143942.5,35.32,40.75], [220812,143945.54,35.31,40.74],
-    [220814.82,143948.39,35.26,40.73], [220817.5,143951.43,35.34,40.72],
-    [220820.29,143954.36,35.42,41.2], [220825.68,143960.35,35.68,41.15],
-    [220830.64,143966.91,36.04,41.14], [220837.88,143976.61,36.36,41.15]
-  ];
-  const east=[
-    [220776.6,143877.97,35.91,41.14], [220778.86,143879.2,35.94,41.12],
-    [220781.47,143882.35,35.92,41.12], [220784.49,143884.98,35.9,41.65],
-    [220787.5,143887.6,35.87,41.64], [220790.52,143890.23,35.85,41.62],
-    [220793.47,143892.94,35.83,41.6], [220796.41,143895.66,35.81,41.58],
-    [220799.35,143898.39,35.78,41.56], [220802.19,143901.22,35.76,41.54],
-    [220804.97,143904.13,35.73,41], [220807.76,143907.03,35.71,40.99],
-    [220810.54,143909.94,35.68,40.98], [220813.32,143912.84,35.66,40.97],
-    [220815.84,143916.07,35.64,41.17], [220818.54,143919.08,35.62,41.46],
-    [220821.24,143922.08,35.6,41.44], [220823.93,143925.09,35.59,41.42],
-    [220826.63,143928.1,35.57,40.87], [220829.33,143931.11,35.55,40.85],
-    [220831.96,143934.2,35.62,40.83], [220834.65,143937.21,35.7,40.81],
-    [220837.34,143940.23,35.79,40.79], [220842.56,143946.46,35.97,41.29],
-    [220847.6,143952.89,36.17,41.26], [220852.65,143959.33,36.45,41.23],
-    [220855.53,143963.69,36.67,41.21], [220858.93,143969.72,36.78,41.2]
-  ];
-  // The last two original tips bend back into the traffic lanes.
-  // Ease them to the new joins. Keep the source list immutable.
-  const joined=list.map(w=>{
-    if(w===south) return {...w,p:w.p.slice(0,44).concat([[220774.03,143876.21,35.97,41.48],east[0]])};
-    return w;
-  });
-  return joined.concat([{p:west,s:1,m:0,c:.28,src:'cut'},{p:east,s:-1,m:0,c:.28,src:'cut'}]);
-}
-
-// Route 12 crosses the impoundment above Hunts Pond Dam. The 92 m
-// raster borrows Whitney Pond's level (294.50) beyond the dam mask,
-// higher than the 292.16 m bridge. Carry the lower pool's measured level
-// across this reach. Preserve the spillway step, and leave the next dam
-// and any cells already below the pool alone.
-function huntsLevel(x,y,level,pool) {
-  if (!(pool>0) || level<=pool || x<134900 || x>135600 || y<162000 || y>162700) return level;
-  const u=x-135245, v=y-162350;
-  const along=.75*u+.66144*v, cross=.75*v-.66144*u;
-  const weight=(1-smoothstep(215,296,Math.abs(along)))*(1-smoothstep(121,158,Math.abs(cross)));
-  return level+(pool-level)*weight;
-}
-
-// The long approaches are packed as ground ways. Keep the surveyed
-// bridge grade across their shared shore mask, including the deck ends.
-// This also leaves room for the water below the bridge. Avoid applying
-// the general 3.5 m causeway rule to this low crossing.
-function huntsApproach(x,y,z,grade,lev) {
-  if (x<135035 || x>135342 || y<162218 || y>162442 || Math.abs(lev-291.91)>.05 ||
-      grade<291.55 || grade>293.4) return z;
-  const dx=x-135178, dy=y-162343;
-  const d=Math.abs(.54*dx+.842*dy);
-  const k=(1-smoothstep(12,24,d))*(1-smoothstep(99,143,Math.abs(.842*dx-.54*dy)));
-  return z+(Math.max(lev+.1,grade)-z)*k;
-}
-
+  function huntsLevel(x, y, level, pool) {
+    if (!(pool > 0) || level <= pool || x < 134900 || x > 135600 || y < 162e3 || y > 162700) return level;
+    const u = x - 135245, v = y - 162350;
+    const along2 = 0.75 * u + 0.66144 * v, cross = 0.75 * v - 0.66144 * u;
+    const weight = (1 - smoothstep(215, 296, Math.abs(along2))) * (1 - smoothstep(121, 158, Math.abs(cross)));
+    return level + (pool - level) * weight;
+  }
+  function huntsApproach(x, y, z, grade, lev) {
+    if (x < 135035 || x > 135342 || y < 162218 || y > 162442 || Math.abs(lev - 291.91) > 0.05 || grade < 291.55 || grade > 293.4) return z;
+    const dx = x - 135178, dy = y - 162343;
+    const d = Math.abs(0.54 * dx + 0.842 * dy);
+    const k = (1 - smoothstep(12, 24, d)) * (1 - smoothstep(99, 143, Math.abs(0.842 * dx - 0.54 * dy)));
+    return z + (Math.max(lev + 0.1, grade) - z) * k;
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
@@ -2015,7 +2027,7 @@ function huntsApproach(x,y,z,grade,lev) {
       const a = b[j * W + i], c = b[j * W + i + 1], d = b[j1 * W + i], e = b[j1 * W + i + 1];
       let L0 = (a + (c - a) * tx + (d - a) * ty + (a - c - d + e) * tx * ty) * this.hScale - this.hOff;
       if (this.dams) {
-        if (mx>134900 && mx<135600) L0=huntsLevel(mx,my,L0,this.huntsPool);
+        if (mx > 134900 && mx < 135600) L0 = huntsLevel(mx, my, L0, this.huntsPool);
         const l = this.dams.cells.get(Math.floor(wrapY(my) / DCELL) * 65536 + Math.floor(mx / DCELL));
         if (l) return this._damLevel(mx, wrapY(my), L0, l);
       }
@@ -2030,14 +2042,15 @@ function huntsApproach(x,y,z,grade,lev) {
     // line.  Each: X, Y, S (the centre line and metres along it), w (crest width), sd (+1 where the downstream side is left
     // of the line's direction), up, dn, top, sp (the spillway's stretches along the line), the grid (x0, y0, nx, ny, lab).
     setDams(list) {
-      this.huntsPool=0;
+      this.huntsPool = 0;
       if (!list || !list.length) {
         this.dams = null;
         return;
       }
       const D2 = [], cells = /* @__PURE__ */ new Map();
       for (const e of list) {
-        if (e.id===247781197 && Math.abs(e.up-291.91)<.02 && Math.abs(e.x[0]-135019.76)<.1) this.huntsPool=e.up;
+        if (e.id === 247781197 && Math.abs(e.up - 291.91) < 0.02 && Math.abs(e.x[0] - 135019.76) < 0.1)
+          this.huntsPool = e.up;
         const n = e.x.length, X = Float64Array.from(e.x), Y = Float64Array.from(e.y), S = new Float64Array(n);
         for (let k = 1; k < n; k++) S[k] = S[k - 1] + Math.hypot(X[k] - X[k - 1], Y[k] - Y[k - 1]);
         const [x0, y0, nx, ny] = e.b, lab = new Uint8Array(nx * ny);
@@ -2652,7 +2665,7 @@ function huntsApproach(x,y,z,grade,lev) {
     // concrete, 1 stone, 2 brick).  ws holds five numbers a wall: first point, points, s, m, and the ends that run on into
     // another wall (1 its start, 2 its end).
     setWalls(list) {
-      list=salemCut(list);
+      list = salemCut(list);
       let n = 0;
       for (const w of list) n += w.p.length;
       const X = new Float64Array(n), Y = new Float64Array(n), F = new Float32Array(n), T = new Float32Array(n), Wi = new Int32Array(n);
@@ -2962,9 +2975,9 @@ function huntsApproach(x,y,z,grade,lev) {
             if (water) {
               const z0 = Math.max(zr, lev + 0.3);
               const raised = z0 + Math.max(0, lev + 3.5 - z0) * smoothstep(4, 30, -s);
-              const grade=zr;
+              const grade = zr;
               zr += (raised - zr) * (cls <= 3 ? smoothstep(2, 22, -s) : 1);
-              if (cls===2 && this.huntsPool) zr=huntsApproach(mx,my,zr,grade,lev);
+              if (cls === 2 && this.huntsPool) zr = huntsApproach(mx, my, zr, grade, lev);
             }
             h = h + (zr - h) * wgt;
             if (wgt > 0.5) water = false;
@@ -3211,6 +3224,211 @@ function huntsApproach(x,y,z,grade,lev) {
       return sign | (m >> 114 - e) + (m >> 113 - e & 1);
     }
     return (sign | e - 112 << 10 | m >> 1) + (m & 1);
+  }
+
+  // src/beacon.js
+  function beaconSite(env, P2) {
+    if (env.mx < 215736 || env.mx > 215755 || env.my < 126425 || env.my > 126437 || P2.length !== 12) return 0;
+    const near = (i, x, y) => Math.hypot(
+      env.mx + env.ca * P2[i] - env.sa * P2[i + 1] - x,
+      env.my + env.sa * P2[i] + env.ca * P2[i + 1] - y
+    ) < 0.18;
+    if (near(3, 215749.23, 126416.31) && near(6, 215762.65, 126420.22)) return 39;
+    if (near(3, 215735.22, 126412.23) && near(6, 215749.23, 126416.32)) return 40;
+    return 0;
+  }
+  function beaconFront(M2, env, P2, no, eave, seed) {
+    const save = [M2.ox, M2.oz, M2.ux, M2.uz, M2.vx, M2.vz, M2.M, M2.W];
+    const [ox, oz, ux, uz, vx, vz] = save;
+    const len = Math.hypot(P2[6] - P2[3], P2[7] - P2[4]);
+    const u = (P2[6] - P2[3]) / len, v = (P2[7] - P2[4]) / len;
+    const ax = ux * u + vx * v, az = uz * u + vz * v, bx = ux * v - vx * u, bz = uz * v - vz * u;
+    const X = ox + ux * P2[3] + vx * P2[4], Z = oz + uz * P2[3] + vz * P2[4];
+    const ground = (x, z) => env.g + env.groundAt(P2[3] + u * x + v * z, P2[4] + v * x - u * z);
+    function frame2(x, z, c = 1, s = 0) {
+      M2.ox = X + ax * x + bx * z;
+      M2.oz = Z + az * x + bz * z;
+      M2.ux = ax * c + bx * s;
+      M2.uz = az * c + bz * s;
+      M2.vx = bx * c - ax * s;
+      M2.vz = bz * c - az * s;
+    }
+    const g = env.g, east = no === 39, handed = east ? 1 : -1;
+    const door = east ? 2.19 : len - 2.19;
+    const floor = 18.03;
+    const roof = Math.min(34.8, Math.max(28.9, Number.isFinite(eave) ? eave + g : 31));
+    const cap2 = Math.min(29.92, roof - 0.17);
+    const paint = (kind, rgb) => [kind, ...rgb.map((v2) => Math.pow(v2 / 255, 2.2))];
+    const brick = paint(1, east ? [137, 68, 51] : [126, 62, 48]), stone = paint(2, [154, 148, 137]);
+    const white = paint(2, [222, 215, 191]), sill = paint(2, [197, 188, 167]), ashlar = paint(2, [126, 120, 111]);
+    const shadow = paint(0, [42, 35, 31]), iron = paint(0, [35, 39, 37]), gold = paint(0, [205, 159, 80]);
+    const panel = paint(0, east ? [44, 59, 52] : [75, 39, 24]), glass = paint(9, [51, 62, 68]);
+    const m = [39, 0, 10, seed], w = [0, 0, 0, 0];
+    M2.M = m;
+    M2.W = w;
+    function tint(col, id = 0) {
+      m[0] = 39;
+      m[1] = col[0];
+      w[0] = col[1];
+      w[1] = col[2];
+      w[2] = col[3];
+      w[3] = id;
+    }
+    function box2(col, x, W, lo, hi, back, front, faces = 31) {
+      if (hi <= lo || front <= back) return;
+      tint(col);
+      M2.box(x - W / 2, x + W / 2, lo - g, hi - g, back, front, faces);
+    }
+    function sheet(a2, b2, y, h, z, span = 1) {
+      const p = (x, Y, U, V3) => M2.v(x, Y - g, z, 0, 0, 1, U, V3);
+      M2.quad(p(a2, y, 0, 0), p(b2, y, span, 0), p(b2, y + h, span, 1), p(a2, y + h, 0, 1));
+    }
+    function rail(x, width, y, z) {
+      m[0] = 7;
+      m[1] = 1;
+      w[0] = w[1] = w[2] = 0;
+      w[3] = -2;
+      sheet(x - width / 2, x + width / 2, y, 0.96, z, width);
+      box2(iron, x, width + 0.023, y + 0.9, y + 0.949, z - 0.032, z + 0.032, 63);
+      box2(iron, x, width + 0.023, y + 0.08, y + 0.11, z - 0.024, z + 0.024, 63);
+    }
+    let pane = 0;
+    function windowAt(x, y, h, width = 1.25) {
+      const r = width * 0.5;
+      box2(shadow, x, width + 0.18, y - 0.025, y + h + 0.05, 0.014, 0.076);
+      tint(glass, ++pane);
+      sheet(x - r, x + r, y, h, 0.081);
+      for (const k of [-1, 1]) box2(white, x + k * (r - 0.012), 0.066, y, y + h, 0.074, 0.128);
+      box2(sill, x, width + 0.37, y - 0.139, y, 0.034, 0.252);
+      box2(white, x, width + 0.28, y + h - 0.022, y + h + 0.175, 0.034, 0.165);
+      box2(white, x, width + 0.04, y + 0.49 * h, y + 0.49 * h + 0.058, 0.08, 0.135);
+      if (h > 1.4) box2(sill, x, 0.19, y + h - 0.046, y + h + 0.202, 0.144, 0.194);
+    }
+    const a = east ? 5.76 : 0.38, b = east ? len - 0.38 : len - 5.76, centre2 = (a + b) / 2;
+    const radius = (b - a) * 0.5, depth = 1.17;
+    const bow = (x) => depth * (1 - Math.pow((x - centre2) / radius, 2));
+    const n = east ? 3 : 2, segments = n * 3;
+    function section(x, z, x1, z1, curve, k) {
+      const l = Math.hypot(x1 - x, z1 - z), r = l / 2;
+      frame2((x + x1) / 2, (z + z1) / 2, (x1 - x) / l, (z1 - z) / l);
+      const top = curve ? cap2 : roof;
+      box2(brick, 0, l + 0.012, floor - 0.12, top, -0.042, 0.044);
+      box2(ashlar, 0, l + 0.012, 13.26, floor, -0.046, 0.081);
+      for (let i = 0; i < 8; i++) box2(stone, 0, l + 0.018, floor - 0.37 * (i + 1), floor - 0.37 * i - 0.018, 0.075, 0.11);
+      box2(sill, 0, l + 0.048, floor - 0.202, floor + 0.036, 0.018, 0.238);
+      box2(sill, 0, l + 0.046, 21.54, 21.68, 0.021, 0.191);
+      box2(shadow, 0, l + 0.055, cap2 - 0.37, cap2 - 0.236, 0.018, 0.173);
+      box2(sill, 0, l + 0.065, cap2 - 0.3, cap2 - 0.121, 0.01, 0.265);
+      box2(white, 0, l + 0.125, cap2 - 0.131, cap2 + 0.032, -0.04, 0.4);
+      if (l > 0.6) for (let t = 0.14; t < l; t += 0.3) box2(white, t - r, 0.12, cap2 - 0.356, cap2 - 0.196, 0.144, 0.244);
+      if (curve) {
+        box2(stone, 0, l + 0.19, 21.48, 21.66, -0.01, 0.74);
+        box2(iron, 0, l + 0.19, 21.65, 21.717, 0, 0.75);
+        rail(0, l + 0.15, 21.69, 0.7);
+        box2(iron, -r, 0.052, 21.62, 22.67, 0.66, 0.737, 63);
+        box2(iron, 0, 0.078, 21.09, 21.55, 0.032, 0.37);
+        if (k % 3 === 1) {
+          windowAt(0, 18.59, 2.41);
+          windowAt(0, 21.88, 2.87, 1.34);
+          windowAt(0, 26.31, 1.87, 1.19);
+          if (ground((x + x1) / 2, (z + z1) / 2 + 0.21) < 16.88) windowAt(0, 16.37, 0.99, 1.04);
+        }
+      }
+    }
+    section(0, 0, a, 0, false, 0);
+    section(b, 0, len, 0, false, 0);
+    for (let i = 0; i < segments; i++) {
+      const x = a + i * (b - a) / segments, q = a + (i + 1) * (b - a) / segments;
+      section(x, bow(x), q, bow(q), true, i);
+    }
+    frame2(0, 0);
+    tint(stone);
+    for (let i = 0; i < segments; i++) {
+      const x = a + i * (b - a) / segments, q = a + (i + 1) * (b - a) / segments;
+      M2.face(
+        [x, cap2 - g, -0.07],
+        [q, cap2 - g, -0.07],
+        [q, cap2 - g, bow(q) + 0.05],
+        [x, cap2 - g, bow(x) + 0.05],
+        [0, 1, 0],
+        [1, 0, 0],
+        [0, 0, 1]
+      );
+    }
+    box2(brick, centre2, b - a + 0.01, cap2 - 0.12, roof, -0.04, 0.038);
+    if (roof > cap2 + 1.81) for (let i = 0; i < 5; i++)
+      windowAt((0.115 + 0.192 * i) * len, cap2 + 0.45, Math.min(1.46, roof - cap2 - 0.77), 1.01);
+    for (const x of [a, b]) {
+      frame2(x, 0, 0, 1);
+      rail(0.37, 0.7, 21.69, 0);
+    }
+    frame2(0, 0);
+    const windowX = door + 2.32 * handed;
+    windowAt(windowX, 18.59, 2.41, 1.13);
+    for (const x of [door, windowX]) {
+      windowAt(x, 21.88, 2.87, 1.24);
+      windowAt(x, 26.31, 1.87, 1.14);
+    }
+    const base = Math.min(floor - 0.15, ground(door, 2.38));
+    const count = Math.max(1, Math.round((floor - base) / 0.174));
+    const land = 1.09, run = Math.min(1.31, (count - 1) * 0.292);
+    const step = run / Math.max(1, count - 1), rise = (floor - base) / count;
+    for (let k = 0; k < count; k++) {
+      const y = floor - k * rise, z = land + k * step;
+      box2(ashlar, door, 2.39, base - 0.51, y - 0.072, k ? z - step - 0.012 : -0.01, z);
+      box2(sill, door, 2.456, y - 0.076, y, k ? z - step - 0.01 : -0.01, z + 0.051);
+    }
+    for (const k of [-1, 1]) {
+      const x = door + k * 1.045;
+      box2(white, x, 0.364, floor, 21.12, 0.041, 0.214);
+      box2(white, x, 0.415, floor, floor + 0.27, 0.57, 0.986, 63);
+      box2(white, x, 0.344, floor + 0.27, floor + 0.37, 0.61, 0.95, 63);
+      box2(white, x, 0.371, 20.87, 21.04, 0.59, 0.964, 63);
+      box2(white, x, 0.446, 21.04, 21.15, 0.55, 1.004, 63);
+      tint(white);
+      for (let i = 0; i < 14; i++) {
+        const vert = (j, y, r) => {
+          const t = j * Math.PI / 7, c = Math.cos(t), s = Math.sin(t);
+          return M2.v(x + c * r, y - g, 0.777 + s * r, c, 0, s, j * 0.07, y);
+        };
+        M2.quad(vert(i, floor + 0.35, 0.148), vert(i + 1, floor + 0.35, 0.148), vert(i + 1, 20.9, 0.119), vert(i, 20.9, 0.119));
+      }
+      if (run > 0.12) {
+        const postZ = land + run - 0.05;
+        box2(iron, x, 0.061, base - 0.075, base + rise + 0.91, postZ - 0.03, postZ + 0.03, 63);
+        box2(gold, x, 0.076, base + rise + 0.904, base + rise + 0.962, postZ - 0.038, postZ + 0.038, 63);
+        m[0] = 7;
+        m[1] = 1;
+        w[3] = -2;
+        const q = (z, y, t) => M2.v(x, y + t - g, z, k, 0, 0, z, t);
+        M2.quad(q(0.91, floor, 0), q(postZ, base + rise, 0), q(postZ, base + rise, 0.96), q(0.91, floor, 0.96));
+      }
+    }
+    box2(shadow, door, 1.89, floor, 20.24, 0.046, 0.138);
+    box2(panel, door, 1.43, floor, 20.2, 0.128, 0.173);
+    for (const sign of [-1, 1]) {
+      const x = door + 0.346 * sign;
+      for (const [y, h] of [[18.19, 0.47], [18.82, 0.42], [19.38, 0.681]]) {
+        box2(shadow, x, 0.549, y, y + h, 0.169, 0.191);
+        box2(panel, x, 0.472, y + 0.03, y + h - 0.03, 0.184, 0.219);
+      }
+      box2(gold, door + sign * 0.102, 0.071, 19, 19.134, 0.178, 0.252);
+      box2(white, door + sign * 0.815, 0.145, floor, 20.28, 0.126, 0.241);
+    }
+    box2(white, door, 1.91, 20.169, 20.273, 0.12, 0.313);
+    const arch = (i, r) => [door + r * Math.cos(Math.PI * i / 24), 20.26 - g + r * Math.sin(Math.PI * i / 24)];
+    const V2 = (i, r, z) => M2.v(...arch(i, r), z, 0, 0, 1, i * 0.03, r);
+    for (let i = 0; i < 24; i++) {
+      tint(shadow);
+      M2.tri(V2(0, 0, 0.176), V2(i, 0.78, 0.176), V2(i + 1, 0.78, 0.176));
+      tint(white);
+      M2.quad(V2(i, 0.765, 0.216), V2(i + 1, 0.765, 0.216), V2(i + 1, 0.891, 0.216), V2(i, 0.891, 0.216));
+      if (i % 3 === 0) M2.quad(V2(i, 0.035, 0.19), V2(i + 0.33, 0.035, 0.19), V2(i + 0.33, 0.783, 0.19), V2(i, 0.783, 0.19));
+    }
+    box2(sill, door, 2.63, 21.13, 21.443, 0.036, 1.117);
+    box2(white, door, 2.73, 21.427, 21.54, 0.035, 1.21);
+    box2(iron, door, 2.775, 21.53, 21.617, 0.03, 1.232);
+    [M2.ox, M2.oz, M2.ux, M2.uz, M2.vx, M2.vz, M2.M, M2.W] = save;
   }
 
   // src/webster_civic.js
@@ -3832,196 +4050,6 @@ function huntsApproach(x,y,z,grade,lev) {
     }
     return { pos: new Float32Array(P2), nor: new Float32Array(N), mat: new Uint8Array(M2), n: M2.length, len: st2[ns - 1] - st2[0], wheel: W, wheelStart, plates };
   }
-
-  // src/beacon.js
-// Beacon at Walnut, looking across the Common. The two individual parcel
-// outlines are rectangular, so attach the missing bows to their street
-// edges. Match both endpoints in state metres, never regional record IDs.
-// The existing rear, flanks and measured roof stay in the building mesh.
-// Boston Landmarks Commission, 39 Beacon submission; NPS Beacon Hill
-// district documentation. Dimensions of ornament and colours estimated.
-function beaconSite(env,P) {
-  if (env.mx<215736 || env.mx>215755 || env.my<126425 || env.my>126437 || P.length!==12) return 0;
-  const near=(i,x,y)=>Math.hypot(env.mx+env.ca*P[i]-env.sa*P[i+1]-x,
-    env.my+env.sa*P[i]+env.ca*P[i+1]-y)<.18;
-  if(near(3,215749.23,126416.31) && near(6,215762.65,126420.22)) return 39;
-  if(near(3,215735.22,126412.23) && near(6,215749.23,126416.32)) return 40;
-  return 0;
-}
-
-function beaconFront(M,env,P,no,eave,seed) {
-  const save=[M.ox,M.oz,M.ux,M.uz,M.vx,M.vz,M.M,M.W];
-  const [ox,oz,ux,uz,vx,vz]=save;
-  const len=Math.hypot(P[6]-P[3],P[7]-P[4]);
-  const u=(P[6]-P[3])/len,v=(P[7]-P[4])/len;
-  const ax=ux*u+vx*v,az=uz*u+vz*v,bx=ux*v-vx*u,bz=uz*v-vz*u;
-  const X=ox+ux*P[3]+vx*P[4], Z=oz+uz*P[3]+vz*P[4];
-  const ground=(x,z)=>env.g+env.groundAt(P[3]+u*x+v*z,P[4]+v*x-u*z);
-  // x to the viewer's right, z towards the Common. Every chord gets
-  // its own orthonormal frame, including the projecting sills and iron.
-  function frame(x,z,c=1,s=0) {
-    M.ox=X+ax*x+bx*z; M.oz=Z+az*x+bz*z;
-    M.ux=ax*c+bx*s; M.uz=az*c+bz*s; M.vx=bx*c-ax*s; M.vz=bz*c-az*s;
-  }
-  const g=env.g, east=no===39, handed=east?1:-1;
-  const door=east?2.19:len-2.19;
-  const floor=18.03;
-  const roof=Math.min(34.8,Math.max(28.9,Number.isFinite(eave)?eave+g:31));
-  const cap=Math.min(29.92,roof-.17);
-  const paint=(kind,rgb)=>[kind,...rgb.map(v=>Math.pow(v/255,2.2))];
-  const brick=paint(1,east?[137,68,51]:[126,62,48]),stone=paint(2,[154,148,137]);
-  const white=paint(2,[222,215,191]),sill=paint(2,[197,188,167]),ashlar=paint(2,[126,120,111]);
-  const shadow=paint(0,[42,35,31]),iron=paint(0,[35,39,37]),gold=paint(0,[205,159,80]);
-  const panel=paint(0,east?[44,59,52]:[75,39,24]),glass=paint(9,[51,62,68]);
-  const m=[39,0,10,seed],w=[0,0,0,0];M.M=m;M.W=w;
-  function tint(col,id=0){
-    m[0]=39;m[1]=col[0];w[0]=col[1];w[1]=col[2];w[2]=col[3];w[3]=id;
-  }
-  function box(col,x,W,lo,hi,back,front,faces=31) {
-    if(hi<=lo || front<=back)return;
-    tint(col);
-    M.box(x-W/2,x+W/2,lo-g,hi-g,back,front,faces);
-  }
-  function sheet(a,b,y,h,z,span=1) {
-    const p=(x,Y,U,V)=>M.v(x,Y-g,z,0,0,1,U,V);
-    M.quad(p(a,y,0,0),p(b,y,span,0),p(b,y+h,span,1),p(a,y+h,0,1));
-  }
-  function rail(x,width,y,z) {
-    m[0]=7;m[1]=1;w[0]=w[1]=w[2]=0;w[3]=-2;
-    sheet(x-width/2,x+width/2,y,.96,z,width);
-    box(iron,x,width+.023,y+.9,y+.949,z-.032,z+.032,63);
-    box(iron,x,width+.023,y+.08,y+.11,z-.024,z+.024,63);
-  }
-  let pane=0;
-  function windowAt(x,y,h,width=1.25) {
-    const r=width*.5;
-    box(shadow,x,width+.18,y-.025,y+h+.05,.014,.076);
-    tint(glass,++pane);sheet(x-r,x+r,y,h,.081);
-    for(const k of [-1,1])box(white,x+k*(r-.012),.066,y,y+h,.074,.128);
-    box(sill,x,width+.37,y-.139,y,.034,.252);
-    box(white,x,width+.28,y+h-.022,y+h+.175,.034,.165);
-    box(white,x,width+.04,y+.49*h,y+.49*h+.058,.08,.135);
-    if(h>1.4)box(sill,x,.19,y+h-.046,y+h+.202,.144,.194);
-  }
-  // Build in shared absolute heights: the street descends nearly two
-  // metres across the pair. Banded granite conceals the change in grade.
-  const a=east?5.76:.38, b=east?len-.38:len-5.76, centre=(a+b)/2;
-  const radius=(b-a)*.5, depth=1.17;
-  const bow=x=>depth*(1-Math.pow((x-centre)/radius,2));
-  const n=east?3:2, segments=n*3;
-  function section(x,z,x1,z1,curve,k) {
-    const l=Math.hypot(x1-x,z1-z), r=l/2;
-    frame((x+x1)/2,(z+z1)/2,(x1-x)/l,(z1-z)/l);
-    const top=curve?cap:roof;
-    box(brick,0,l+.012,floor-.12,top,-.042,.044);
-    box(ashlar,0,l+.012,13.26,floor,-.046,.081);
-    for(let i=0;i<8;i++)box(stone,0,l+.018,floor-.37*(i+1),floor-.37*i-.018,.075,.11);
-    box(sill,0,l+.048,floor-.202,floor+.036,.018,.238);
-    box(sill,0,l+.046,21.54,21.68,.021,.191);
-    box(shadow,0,l+.055,cap-.37,cap-.236,.018,.173);
-    box(sill,0,l+.065,cap-.30,cap-.121,.01,.265);
-    box(white,0,l+.125,cap-.131,cap+.032,-.04,.40);
-    if(l>.6)for(let t=.14;t<l;t+=.30)box(white,t-r,.12,cap-.356,cap-.196,.144,.244);
-    if(curve) {
-      // Sweep each ledge through the arc. Mitred front ends avoid
-      // radiating cracks in the outer rim of the gallery.
-      box(stone,0,l+.19,21.48,21.66,-.01,.74);
-      box(iron,0,l+.19,21.65,21.717,0,.75);
-      rail(0,l+.15,21.69,.70);
-      box(iron,-r,.052,21.62,22.67,.66,.737,63);
-      box(iron,0,.078,21.09,21.55,.032,.37);
-      if(k%3===1) {
-        windowAt(0,18.59,2.41);
-        windowAt(0,21.88,2.87,1.34);
-        windowAt(0,26.31,1.87,1.19);
-        if(ground((x+x1)/2,(z+z1)/2+.21)<16.88)windowAt(0,16.37,.99,1.04);
-      }
-    }
-  }
-  section(0,0,a,0,false,0);
-  section(b,0,len,0,false,0);
-  for(let i=0;i<segments;i++){
-    const x=a+i*(b-a)/segments, q=a+(i+1)*(b-a)/segments;
-    section(x,bow(x),q,bow(q),true,i);
-  }
-  frame(0,0);
-  // Roof of bow up to the main parapet, between the curved wall and
-  // the original straight footprint. Upper windows sit behind the rail.
-  tint(stone);
-  for(let i=0;i<segments;i++){
-    const x=a+i*(b-a)/segments,q=a+(i+1)*(b-a)/segments;
-    M.face([x,cap-g,-.07],[q,cap-g,-.07],[q,cap-g,bow(q)+.05],[x,cap-g,bow(x)+.05],
-      [0,1,0],[1,0,0],[0,0,1]);
-  }
-  box(brick,centre,b-a+.01,cap-.12,roof,-.04,.038);
-  if(roof>cap+1.81)for(let i=0;i<5;i++)
-    windowAt((.115+.192*i)*len,cap+.45,Math.min(1.46,roof-cap-.77),1.01);
-  for(const x of [a,b]){
-    frame(x,0,0,1);rail(.37,.70,21.69,0);
-  }
-  frame(0,0);
-  const windowX=door+2.32*handed;
-  windowAt(windowX,18.59,2.41,1.13);
-  for(const x of [door,windowX]){
-    windowAt(x,21.88,2.87,1.24);
-    windowAt(x,26.31,1.87,1.14);
-  }
-  // Classical portico, two fielded leaves, brass buttons and a radial
-  // fanlight. The columns have polygonal shafts, plinths and capitals.
-  const base=Math.min(floor-.15,ground(door,2.38));
-  const count=Math.max(1,Math.round((floor-base)/.174));
-  const land=1.09, run=Math.min(1.31,(count-1)*.292);
-  const step=run/Math.max(1,count-1),rise=(floor-base)/count;
-  for(let k=0;k<count;k++) {
-    const y=floor-k*rise,z=land+k*step;
-    box(ashlar,door,2.39,base-.51,y-.072,k?z-step-.012:-.01,z);
-    box(sill,door,2.456,y-.076,y,k?z-step-.01:-.01,z+.051);
-  }
-  for(const k of [-1,1]){
-    const x=door+k*1.045;
-    box(white,x,.364,floor,21.12,.041,.214);
-    box(white,x,.415,floor,floor+.27,.57,.986,63);
-    box(white,x,.344,floor+.27,floor+.37,.61,.95,63);
-    box(white,x,.371,20.87,21.04,.59,.964,63);
-    box(white,x,.446,21.04,21.15,.55,1.004,63);
-    tint(white);
-    for(let i=0;i<14;i++){
-      const vert=(j,y,r)=>{const t=j*Math.PI/7,c=Math.cos(t),s=Math.sin(t);
-        return M.v(x+c*r,y-g,.777+s*r,c,0,s,j*.07,y)};
-      M.quad(vert(i,floor+.35,.148),vert(i+1,floor+.35,.148),vert(i+1,20.9,.119),vert(i,20.9,.119));
-    }
-    if(run>.12){
-      const postZ=land+run-.05;
-      box(iron,x,.061,base-.075,base+rise+.91,postZ-.03,postZ+.03,63);
-      box(gold,x,.076,base+rise+.904,base+rise+.962,postZ-.038,postZ+.038,63);
-      m[0]=7;m[1]=1;w[3]=-2;
-      const q=(z,y,t)=>M.v(x,y+t-g,z,k,0,0,z,t);
-      M.quad(q(.91,floor,0),q(postZ,base+rise,0),q(postZ,base+rise,.96),q(.91,floor,.96));
-    }
-  }
-  box(shadow,door,1.89,floor,20.24,.046,.138);
-  box(panel,door,1.43,floor,20.20,.128,.173);
-  for(const sign of [-1,1]){
-    const x=door+.346*sign;
-    for(const [y,h] of [[18.19,.47],[18.82,.42],[19.38,.681]]){
-      box(shadow,x,.549,y,y+h,.169,.191);box(panel,x,.472,y+.03,y+h-.03,.184,.219);
-    }
-    box(gold,door+sign*.102,.071,19,19.134,.178,.252);
-    box(white,door+sign*.815,.145,floor,20.28,.126,.241);
-  }
-  box(white,door,1.91,20.169,20.273,.12,.313);
-  const arch=(i,r)=>[door+r*Math.cos(Math.PI*i/24),20.26-g+r*Math.sin(Math.PI*i/24)];
-  const V=(i,r,z)=>M.v(...arch(i,r),z,0,0,1,i*.03,r);
-  for(let i=0;i<24;i++){
-    tint(shadow);M.tri(V(0,0,.176),V(i,.78,.176),V(i+1,.78,.176));
-    tint(white);M.quad(V(i,.765,.216),V(i+1,.765,.216),V(i+1,.891,.216),V(i,.891,.216));
-    if(i%3===0)M.quad(V(i,.035,.19),V(i+.33,.035,.19),V(i+.33,.783,.19),V(i,.783,.19));
-  }
-  box(sill,door,2.63,21.13,21.443,.036,1.117);
-  box(white,door,2.73,21.427,21.54,.035,1.21);
-  box(iron,door,2.775,21.53,21.617,.03,1.232);
-  [M.ox,M.oz,M.ux,M.uz,M.vx,M.vz,M.M,M.W]=save;
-}
 
   // src/houses.js
   var CLS = { HOUSE: 0, CAPE: 1, RANCH: 2, TRIPLE: 3, GARAGE: 4, BARN: 5, APART: 6, COMM: 7, INDUS: 8, CHURCH: 9, CIVIC: 10, TOWER: 11, CANOPY: 12, RETAIL: 13, ROW: 14, MULTI: 15 };
@@ -4991,12 +5019,12 @@ function beaconFront(M,env,P,no,eave,seed) {
   }
   var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
   function rulePorch(cls, id, seed, tb, mat) {
-    if ((tb | 0) & 2) return -1;
+    if ((tb | 0) & 2 || mat === 1 && cls === CLS.ROW) return -1;
     const r = RULE_PORCH[cls];
     if (!r || h1(id * 13 + 7, seed + 41) >= (mat === 1 ? r[2] : r[0])) return -1;
     return h1(id * 17 + 3, seed + 59) < r[1] ? 2 : 0;
   }
-  var brickCore = (cls, mat, env) => mat === 1 && !!env && (cls === CLS.ROW || (cls === CLS.MULTI && env.core(0, 0) >= 0.6));
+  var brickCore = (cls, mat, env) => mat === 1 && (cls === CLS.ROW || cls === CLS.MULTI) && !!env && env.core(0, 0) >= 0.6;
   function porchesOf(reg, id, P2, nv, front, cls, seed, tb, lay, mat) {
     if (front < 0) return null;
     let type = -1;
@@ -5069,13 +5097,21 @@ function beaconFront(M,env,P,no,eave,seed) {
         wbox(du + 0.5, du + 0.8, land - 0.3, land, yb, floorY - 0.32, 55);
       } else wbox(du - 0.8, du + 0.8, 0, land, yb, floorY, 55);
       const open = H > 1.12;
+      const lip = brickCore(cls, mat, env) && tread > 0.145 && rise > 0.105 && land > 0.43;
       for (let i = 1; i <= tr; i++) {
         const top = floorY - i * rise, base = open && i < tr ? top - rise - 0.13 : Math.min(yb, bottom - 0.1);
         if (!turn) {
-          wbox(du - 0.8, du + 0.8, land + (i - 1) * tread, land + i * tread, base, top, open ? 63 : 55);
+          const p = land + (i - 1) * tread, q = land + i * tread;
+          if (lip) {
+            wbox(du - 0.773, du + 0.773, p, q - 0.035, base, top - 0.057, open ? 59 : 51);
+            wbox(du - 0.8, du + 0.8, p, q, top - 0.057, top, 63);
+          } else wbox(du - 0.8, du + 0.8, p, q, base, top, open ? 63 : 55);
         } else {
           const a0 = turn > 0 ? du + 0.8 + (i - 1) * tread : du - 0.8 - i * tread;
-          wbox(a0, a0 + tread, 0.05, land - 0.1, base, top, open ? 63 : 55);
+          if (lip) {
+            wbox(a0 + (turn < 0 ? 0.035 : 0), a0 + tread - (turn > 0 ? 0.035 : 0), 0.077, land - 0.127, base, top - 0.057, open ? 59 : 51);
+            wbox(a0, a0 + tread, 0.05, land - 0.1, top - 0.057, top, 63);
+          } else wbox(a0, a0 + tread, 0.05, land - 0.1, base, top, open ? 63 : 55);
         }
       }
       if (open && run > 0.08 && (!turn || land > 0.38)) {
@@ -5952,8 +5988,13 @@ function beaconFront(M,env,P,no,eave,seed) {
         const low = y0 + height + sill, top = y0 + height + head;
         if (low > y0 + eave - 0.36) continue;
         put2(left, right, -0.015, masonry ? 0.13 : 0.083, low - (masonry ? 0.153 : 0.094), low - 0.019, 31);
-        if (height + head + (masonry ? 0.24 : 0.104) < eave && height + head + 0.1 < found + (floor + 1) * fh)
+        if (height + head + (masonry ? 0.24 : 0.104) < eave && height + head + 0.1 < found + (floor + 1) * fh) {
           put2(left + (lay ? 0 : 0.017), right - (lay ? 0 : 0.017), -0.015, masonry ? 0.073 : 0.055, top + 0.021, top + (masonry ? 0.218 : 0.098), 31);
+          if (mat === 1 && cls === CLS.ROW && !lay && left > a + 0.05 && right < b - 0.05 && bw > 1.56) {
+            put2(left - 0.031, right + 0.031, 0.017, 0.122, top + 0.165, top + 0.228, 31);
+            put2(left + 0.078, right - 0.078, -6e-3, 0.078, low - 0.205, low - 0.149, 31);
+          }
+        }
       }
     }
     M2.M[0] = prev;
@@ -6480,9 +6521,9 @@ function beaconFront(M,env,P,no,eave,seed) {
         lays = faceLayouts(F, env, E);
       }
     }
-    const beacon = !LF && !lays ? beaconSite(env,P2) : 0;
-  if (beacon) front = -1;
-  const frontLay = lays && front >= 0 ? lays.get(front) || null : null;
+    const beacon = !LF && !lays ? beaconSite(env, P2) : 0;
+    if (beacon) front = -1;
+    const frontLay = lays && front >= 0 ? lays.get(front) || null : null;
     if (!LF && y0 > 0.65 && front >= 0 && isHome(cls) && (!frontLay || frontLay.doors.length)) {
       const a = 3 * front, b = 3 * ((front + 1) % nv), dx = P2[b] - P2[a], dy = P2[b + 1] - P2[a + 1];
       const len = Math.hypot(dx, dy);
@@ -6496,7 +6537,7 @@ function beaconFront(M,env,P,no,eave,seed) {
       }
     }
     const yd = isHome(cls) ? yardOf(env.reg, id) : null, gw = gb(yd);
-    const porches = !beacon && isHome(cls) && !LF && (frontLay?.porch || !brickCore(cls, mat, env)) ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay, mat) : null;
+    const porches = !beacon && isHome(cls) && !LF && !brickCore(cls, mat, env) ? porchesOf(env.reg, id, P2, nv, front, cls, seed, M2.T[3], frontLay, mat) : null;
     const edgeDoor = /* @__PURE__ */ new Map();
     if (porches) for (const pc of porches) {
       const i = pc.edge, j = (i + 1) % nv, len = Math.hypot(P2[j * 3] - P2[i * 3], P2[j * 3 + 1] - P2[i * 3 + 1]);
@@ -6537,7 +6578,7 @@ function beaconFront(M,env,P,no,eave,seed) {
           frontDoor = door;
         }
         setM(beacon && R3 === P2 && i === 1 ? MAT.BRICK : MAT.WALL);
-      layoutAttrs(M2, lay, len);
+        layoutAttrs(M2, lay, len);
         for (let c = 0; c + 1 < cuts.length; c++) {
           const ta = cuts[c], tb = cuts[c + 1];
           if (tb - ta < 1e-4) continue;
@@ -6580,8 +6621,8 @@ function beaconFront(M,env,P,no,eave,seed) {
       }
     };
     ringWalls(P2, front);
-  layoutAttrs(M2, null);
-  if (beacon) beaconFront(M2,env,P2,beacon,edgeEave[1],seed);
+    layoutAttrs(M2, null);
+    if (beacon) beaconFront(M2, env, P2, beacon, edgeEave[1], seed);
     M2.W[0] = 0;
     M2.W[1] = 0;
     M2.W[2] = 0;
