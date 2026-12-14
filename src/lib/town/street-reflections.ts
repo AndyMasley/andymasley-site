@@ -36,7 +36,7 @@ export class StreetMirror {
       StreetMirror.owners.set(renderer,this);
     }
     this.field.name = 'Webster nearby roofs and crowns';
-    this.field.magFilter = this.field.minFilter = THREE.NearestFilter;
+    this.field.magFilter = this.field.minFilter = THREE.LinearFilter;
     this.field.generateMipmaps = false;
     this.field.needsUpdate = true;
     const seen = new Set<THREE.MeshPhysicalMaterial>();
@@ -88,10 +88,14 @@ export class StreetMirror {
   private stamp(i: number, low: number, high: number, shade: number, leaf: number): void {
     const top = Math.min(255, Math.round(4 * (high - this.center.y) + 64));
     if (top <= this.pixels[i+1]) return;
-    this.pixels[i] = Math.max(0, Math.min(top, Math.round(4 * (low - this.center.y) + 64)));
+    // Alpha is occupancy. Empty texels are transparent black, so hardware
+    // filtering now supplies fractional edge coverage as the camera turns.
+    // Roof columns extend to the base of the field. Reserve floor zero for
+    // those columns, retaining an open interval below hanging leaf clusters.
+    this.pixels[i] = leaf ? Math.max(1, Math.min(top, Math.round(4 * (low - this.center.y) + 64))) : 0;
     this.pixels[i+1] = top;
     this.pixels[i+2] = shade;
-    this.pixels[i+3] = leaf;
+    this.pixels[i+3] = 255;
   }
 
   /** Conservative roof raster. Discard vertical walls and take the top
@@ -184,6 +188,17 @@ uniform vec3 streetCenter;
 uniform float streetActive;
 const float streetWidth = ${(HALF*2).toFixed(1)};
 const float streetReach = ${(HALF-13*PITCH).toFixed(2)};
+// Resolve coverage before height. Otherwise a small, distant part of a
+// branch will appear lower than its height, stretching down to the road.
+vec2 streetSpan(vec4 cell) {
+  return cell.rg*(63.75/max(cell.a,.003922))-16.;
+}
+float streetShade(vec4 cell) {
+  return cell.b/max(cell.a,.003922);
+}
+float streetFoliage(vec4 cell) {
+  return smoothstep(0.,.12*max(cell.a,.003922),cell.r);
+}
 `;
 // Only attenuate the indirect sky lobe. Sun, brake lamps, direct reflections
 // and the car's own pigment survive an obstruction in the distant environment.
@@ -205,10 +220,10 @@ if (streetActive > 0.5) {
                                  : 1.6 + mirrorStep*(.85+.12*mirrorStep);
       vec3 mirrorPoint = mirrorOrigin + mirrorT*mirrorRay;
       vec4 mirrorCell = texture2D(streetHeights,mirrorPoint.xz/streetWidth+0.5);
-      vec2 mirrorSpan = mirrorCell.rg * 63.75 - 16.0;
+      vec2 mirrorSpan = streetSpan(mirrorCell);
       float mirrorEdge = min(mirrorSpan.y-mirrorPoint.y,mirrorPoint.y-mirrorSpan.x);
       float mirrorFeather = mirrorQuick ? .68 : .39;
-      float mirrorHit = smoothstep(-mirrorFeather,mirrorFeather,mirrorEdge) * (1.0-smoothstep(21.0,34.0,mirrorT));
+      float mirrorHit = smoothstep(-mirrorFeather,mirrorFeather,mirrorEdge) * (1.0-smoothstep(21.0,34.0,mirrorT)) * mirrorCell.a;
       if (mirrorHit > mirrorAmount) {
         mirrorAmount = mirrorHit;
         // A dark eave and alternating bays break up the reflected facade.
@@ -220,7 +235,7 @@ if (streetActive > 0.5) {
         float windowMask = smoothstep(.16,.32,bay)*(1.-smoothstep(.65,.84,bay))
           * smoothstep(.14,.29,floorY)*(1.-smoothstep(.75,.88,floorY));
         vec3 masonry = mix(vec3(.32,.216,.163),vec3(.077,.105,.14),windowMask);
-        mirrorColor = mix(masonry,vec3(.056,.106,.049),mirrorCell.a)*mirrorCell.b;
+        mirrorColor = mix(masonry,vec3(.056,.106,.049),streetFoliage(mirrorCell))*streetShade(mirrorCell);
       }
       if (mirrorAmount>.98) break;
     }

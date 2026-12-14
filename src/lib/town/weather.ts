@@ -5,7 +5,8 @@ import { SUMMER_LIGHT } from './atmosphere';
 /** Shared uniforms. Changing light neither invalidates a material nor reloads a tile. */
 export const wetness = { value: 0 };
 export const twilight = { value: 0 };
-export const weatherNames = ['After rain', 'Blue hour', 'Golden hour'] as const;
+export const rainfall = { value: 0 };
+export const weatherNames = ['After rain', 'Blue hour', 'Golden hour', 'Summer rain'] as const;
 export type Weather = typeof weatherNames[number];
 export const nextWeather = (mode: Weather): Weather => weatherNames[(weatherNames.indexOf(mode) + 1) % weatherNames.length];
 export const weatherFrom = (value: string | null | undefined): Weather =>
@@ -21,6 +22,9 @@ const cloudSun = new THREE.Color(0xffc68c);
 const duskSun = new THREE.Color(0xff9890);
 const duskFill = new THREE.Color(0xaabeff);
 const duskGround = new THREE.Color(0x907d90);
+const cloudFill = new THREE.Color(0xc8deef);
+const cloudGround = new THREE.Color(0x989999);
+const cloudKey = new THREE.Color(0xd3e3f0);
 const lerp = THREE.MathUtils.lerp;
 
 /** Haze near and far distances are also used by the common aerial shader.
@@ -28,6 +32,7 @@ const lerp = THREE.MathUtils.lerp;
 export class StreetLight {
   private damp = 0;
   private dusk = 0;
+  private shower = 0;
   private initial = true;
 
   constructor(readonly sun: THREE.DirectionalLight, readonly fill: THREE.HemisphereLight,
@@ -35,20 +40,25 @@ export class StreetLight {
 
   set(mode: Weather, dt: number, instant: boolean): boolean {
     const nextDamp = mode === 'Golden hour' ? 0 : 1;
-    const nextDusk = mode === 'Blue hour' ? 1 : 0;
-    if (!this.initial && this.damp === nextDamp && this.dusk === nextDusk) return false;
+    const nextRain = mode === 'Summer rain' ? 1 : 0;
+    const nextDusk = mode === 'Blue hour' ? 1 : .68*nextRain;
+    if (!this.initial && this.damp === nextDamp && this.dusk === nextDusk && this.shower === nextRain) return false;
     const t = this.initial || instant ? 1 : 1 - Math.exp(-Math.min(.25,Math.max(dt,0))*4.8);
     this.initial = false;
     const fade = (a:number,b:number) => Math.abs(a-b) < .003 ? b : lerp(a,b,t);
     this.damp = wetness.value = fade(this.damp,nextDamp);
     this.dusk = twilight.value = fade(this.dusk,nextDusk);
-    const wet = this.damp, dark = this.dusk;
-    this.sun.intensity = lerp(lerp(SUMMER_LIGHT.sunIntensity,6.65,wet),.31,dark);
-    this.sun.color.copy(sunColor).lerp(cloudSun,wet).lerp(duskSun,dark);
-    this.fill.color.copy(fillColor).lerp(duskFill,dark);
-    this.fill.groundColor.copy(groundColor).lerp(duskGround,dark);
-    this.fill.intensity = lerp(SUMMER_LIGHT.fillIntensity+.11*wet,.47,dark);
-    this.haze.near = lerp(380,125,wet);
+    this.shower = rainfall.value = fade(this.shower,nextRain);
+    const wet = this.damp, dark = this.dusk, rain = this.shower;
+    this.sun.intensity = lerp(lerp(lerp(SUMMER_LIGHT.sunIntensity,6.65,wet),.31,dark),.77,rain);
+    this.sun.color.copy(sunColor).lerp(cloudSun,wet).lerp(duskSun,dark).lerp(cloudKey,rain);
+    this.fill.color.copy(fillColor).lerp(duskFill,dark).lerp(cloudFill,rain);
+    this.fill.groundColor.copy(groundColor).lerp(duskGround,dark).lerp(cloudGround,rain);
+    this.fill.intensity = lerp(SUMMER_LIGHT.fillIntensity+.11*wet,.47,dark)+rain*.93;
+    // The interval below 125 is reserved for falling rain. It lets all
+    // late loaded surfaces see the same storm front through Three's fog.
+    this.haze.near = lerp(380,125,wet)-105*rain;
+    this.sky.uniforms.townShower.value = rain;
     this.haze.far = lerp(2400,1150,dark);
     this.sky.uniforms.townTwilight.value = dark;
     this.sky.uniforms.townDamp.value = wet;
@@ -60,7 +70,7 @@ export class StreetLight {
     beamBasis.value.setFromMatrix4(orientation.makeRotationFromQuaternion(car.quaternion)).transpose();
   }
   dispose():void {
-    twilight.value = wetness.value = beamOrigin.value.w = 0;
+    twilight.value = wetness.value = rainfall.value = beamOrigin.value.w = 0;
   }
 }
 

@@ -74,6 +74,17 @@ export function installAerialPerspective(sunDirection: THREE.Vector3): () => voi
   chunks.lights_fragment_end = previous.lights_fragment_end + `
 #if defined(STANDARD) && defined(USE_FOG) && !defined(FOG_EXP2)
   float townSkyFade = clamp((2400.-fogFar)/1250.,0.,1.);
+  // The covered sky is a broad, cool emitter. Remove the hard warm solar
+  // lobe from the captured panorama without rebuilding PMREM during play.
+  float townStorm = clamp((125.-fogNear)/105.,0.,1.);
+  if (townStorm > .001) {
+    vec3 wetSpec = reflectedLight.indirectSpecular;
+    float energy = dot(wetSpec,vec3(.2126,.7152,.0722));
+    reflectedLight.indirectSpecular = mix(wetSpec,vec3(.71,.89,1.04)*energy/(1.+energy*1.44),townStorm);
+    #ifdef USE_CLEARCOAT
+      clearcoatSpecularIndirect *= mix(vec3(1.),vec3(.63,.81,.94),townStorm);
+    #endif
+  }
   reflectedLight.indirectDiffuse *= mix(vec3(1.),vec3(.25,.31,.48),townSkyFade);
   reflectedLight.indirectSpecular *= mix(vec3(1.),vec3(.135,.20,.37),townSkyFade);
   #ifdef USE_CLEARCOAT
@@ -118,8 +129,10 @@ float townVeil = smoothstep(9.0,165.0,townFogDistance)
   * (0.024+0.066*pow(townAirFacing,7.0));
 float townRainAir = 0.;
 float townBlueAir = 0.;
+float townDownpour = 0.;
 #ifndef FOG_EXP2
   townRainAir = clamp((380.-fogNear)/255.,0.,1.);
+  townDownpour = clamp((125.-fogNear)/105.,0.,1.);
   townBlueAir = clamp((2400.-fogFar)/1250.,0.,1.);
 #endif
 float townLowMist = townRainAir*smoothstep(14.,260.,townFogDistance)
@@ -129,6 +142,13 @@ float fogFactor = 1.0 - exp(-max(townFogOptical*(1.+.48*townRainAir)+townVeil+to
 // space for HDR targets. Start from the sky's authored linear color in both.
 vec3 townFogColor = townEveningSky(vec3(${SUMMER_SKY.horizon.map(f).join(', ')}), townFogDir, vec3(${f(sun.x)}, ${f(sun.y)}, ${f(sun.z)}));
 townFogColor = mix(townFogColor,vec3(.096,.14,.27)+vec3(.34,.079,.04)*pow(townAirFacing,5.),townBlueAir);
+// Keep the foreground clear with rapidly increasing extinction beyond a
+// few car lengths. Rain scatters skylight from a low slate cloud deck.
+if (townDownpour > 0.) {
+  float waterPath = max(0.,townFogDistance-5.)*(1.-smoothstep(120.,1100.,cameraPosition.y));
+  fogFactor = 1.-(1.-fogFactor)*exp(-waterPath*.0052*townDownpour);
+  townFogColor = mix(townFogColor,vec3(.35,.434,.532)+vec3(.21,.19,.145)*pow(townAirFacing,5.),townDownpour);
+}
 gl_FragColor.rgb = mix(gl_FragColor.rgb, townFogColor, fogFactor);
 ${streetScattering(sun)}
 #endif
@@ -165,6 +185,8 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
   Object.assign(sky.material.uniforms, {
     townTwilight: { value: 0 },
     townDamp: { value: 0 },
+    townShower: { value: 0 },
+    townWindTime: { value: 0 },
     summerZenith: { value: linearColor(SUMMER_SKY.zenith) },
     summerHorizon: { value: linearColor(SUMMER_SKY.horizon) },
     summerCloud: { value: linearColor(SUMMER_SKY.cloud) },
@@ -176,7 +198,7 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
     varying vec3 vWorldPosition;
     varying vec3 vSunDirection;
     uniform vec3 summerZenith, summerHorizon, summerCloud, summerGround, summerTreeline;
-    uniform float summerSurroundings, townTwilight, townDamp;
+    uniform float summerSurroundings, townTwilight, townDamp, townShower, townWindTime;
     ${HORIZON_LIGHT}
     float cloudHash(vec2 p) { return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float cloudNoise(vec2 p) {
@@ -242,6 +264,20 @@ export function createSummerSky(sunDirection: THREE.Vector3, { surroundings = fa
         vec3 vapor = vec3(.036,.045,.084)+vec3(.08,.034,.049)*cloudLine;
         vapor += vec3(.89,.245,.13)*west*cloudLine*(.19+silver*.8);
         color = mix(color,mix(dusk,vapor,cloudBody*bank*.88),townTwilight);
+      }
+      if (townShower > .001) {
+        // Low billows slip under the upper deck, retaining the outline
+        // of the existing cloud photograph where thin light leaks through.
+        vec2 wind = vec2(.012,.0045)*townWindTime;
+        vec2 place = direction.xz/(.17+elevation)*1.21-wind;
+        float layer = cloudNoise(place+vec2(13.3,8.4))*.64
+          + cloudNoise(place*2.31-wind)*.25 + cloudNoise(place*5.71+wind)*.11;
+        float shade = smoothstep(.13,.87,.74*layer+.26*cloudBody);
+        vec3 sheet = mix(vec3(.075,.113,.154),vec3(.366,.442,.536),shade);
+        float breakLight = pow(sunFacing,5.);
+        sheet += vec3(.255,.222,.151)*breakLight*(.17+.83*silver)*(.34+.66*shade);
+        vec3 veil = vec3(.35,.434,.532)+vec3(.21,.19,.145)*breakLight;
+        color = mix(color,mix(veil,sheet,smoothstep(.0,.265,elevation)),townShower);
       }
       // Only the reflection source needs an inferred ground hemisphere. The
       // visible sky stays in horizon haze beneath distant terrain silhouettes.

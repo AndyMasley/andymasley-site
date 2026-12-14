@@ -20,6 +20,7 @@ export class RoadAudio {
   private tire?: GainNode;
   private tireFilter?: BiquadFilterNode;
   private wind?: GainNode;
+  private rain?: GainNode;
   private shore?: GainNode;
   private noise?: AudioBufferSourceNode;
   private disposed = false;
@@ -47,6 +48,12 @@ export class RoadAudio {
     this.wind = c.createGain(); this.wind.gain.value = 0; this.noise.connect(windFilter).connect(this.wind).connect(this.master);
     const shoreFilter = c.createBiquadFilter(); shoreFilter.type = 'bandpass'; shoreFilter.frequency.value = 380; shoreFilter.Q.value = 0.55;
     this.shore = c.createGain(); this.shore.gain.value = 0; this.noise.connect(shoreFilter).connect(this.shore).connect(this.master);
+    // Diffuse impact hiss on the roof and a brighter trail at road speed.
+    // Ride the existing engine master so silence, focus and volume still apply.
+    const roof = c.createBiquadFilter(); roof.type='bandpass';
+    roof.frequency.value=2250; roof.Q.value=.56;
+    this.rain=c.createGain(); this.rain.gain.value=0;
+    this.noise.connect(roof).connect(this.rain).connect(this.master);
     this.noise.start();
   }
 
@@ -60,13 +67,14 @@ export class RoadAudio {
     return this.pending;
   }
 
-  update(speed: number, paused: boolean, acceleration = 0, surface = 6, shore = 0): void {
+  update(speed: number, paused: boolean, acceleration = 0, surface = 6, shore = 0, rain = 0): void {
     if (!this.context || !this.master || !this.engine || !this.harmonic || this.disposed) return;
     const now = this.context.currentTime, sound = drivingSound(speed, acceleration, surface, shore);
     this.master.gain.setTargetAtTime(this.enabled && !paused ? clamp(this.volume, 0, 1) : 0, now, 0.08);
     this.engine.frequency.setTargetAtTime(sound.pulseHz, now, 0.18); this.harmonic.frequency.setTargetAtTime(sound.pulseHz * 2 - 0.2, now, 0.18);
     this.engineGain!.gain.setTargetAtTime(sound.engineGain, now, 0.16);
     this.tire!.gain.setTargetAtTime(sound.tireGain, now, 0.25); this.tireFilter!.frequency.setTargetAtTime(sound.tireHz, now, 0.4);
+    this.rain!.gain.setTargetAtTime(clamp(rain,0,1)*(.017+.00062*clamp(speed,0,28))*(1+.085*Math.sin(.74*now)),now,.22);
     this.wind!.gain.setTargetAtTime(sound.windGain, now, 0.3);
     this.shore!.gain.setTargetAtTime(sound.shoreGain * (0.75 + 0.25 * Math.sin(now * 0.73)), now, 0.8);
   }

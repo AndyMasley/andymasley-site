@@ -49,7 +49,10 @@ export function sub(a: Vec3, b: Vec3): Vec3 { return [a[0] - b[0], a[1] - b[1], 
 export function mul(a: Vec3, k: number): Vec3 { return [a[0] * k, a[1] * k, a[2] * k]; }
 export function length(a: Vec3): number { return Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]); }
 export function xyLength(a: Vec3): number { return Math.hypot(a[0], a[1]); }
-export function lerp(a: Vec3, b: Vec3, t: number): Vec3 { return add(mul(a, 1 - t), mul(b, t)); }
+export function lerp(a: Vec3, b: Vec3, t: number): Vec3 {
+  const u = 1 - t;
+  return [a[0] * u + b[0] * t, a[1] * u + b[1] * t, a[2] * u + b[2] * t];
+}
 export function clamp(v: number, lo: number, hi: number): number { return Math.min(hi, Math.max(lo, v)); }
 export function normalized(a: Vec3): Vec3 { const n = length(a); return n > 1e-9 ? mul(a, 1 / n) : [0, 1, 0]; }
 export function headingAngle(a: Vec3, b: Vec3): number {
@@ -86,7 +89,13 @@ export class Path {
     const i = Math.min(this.points.length - 2, Math.max(0, lo - 1));
     const a = this.points[i], b = this.points[i + 1];
     const fraction = (s - this.distance[i]) / (this.distance[i + 1] - this.distance[i]);
-    return [lerp(a, b, fraction), normalized(sub(b, a))];
+    // Pose callers own both vectors. Avoid allocating intermediate vectors
+    // on the many forward samples used by neighbouring drivers.
+    const direction = sub(b, a), n = length(direction);
+    if (n <= 1e-9) return [lerp(a, b, fraction), [0, 1, 0]];
+    const inverse = 1 / n;
+    direction[0] *= inverse; direction[1] *= inverse; direction[2] *= inverse;
+    return [lerp(a, b, fraction), direction];
   }
 
   curvature(s: number, radius = 4): number {
@@ -147,6 +156,7 @@ export class RoadGraph {
   blockedTurns = new Set<string>();
   grid = new Map<string, Set<number>>();
   choiceCache = new Map<number, Choice[]>();
+  private readonly turns = new Map<string, Connector>();
 
   constructor(data: NetworkData) {
     this.data = data;
@@ -215,6 +225,12 @@ export class RoadGraph {
   }
 
   connector(edgeId: number, nextId: number): Connector {
+    // Player previews and nearby traffic share the same static junction
+    // geometry. Keep a bounded working set instead of retaining the whole
+    // road network's curves. Driver state lives on DriveEngine.
+    const key = `${edgeId}:${nextId}`;
+    const known = this.turns.get(key);
+    if (known) return known;
     const a = required(this.paths, edgeId, 'path'), b = required(this.paths, nextId, 'path');
     const angle = Math.abs(headingAngle(a.sample(a.length)[1], b.sample(0)[1]));
     const fromTrim = Math.min(a.length * 0.32, 11), trim = Math.min(b.length * 0.32, 11);
@@ -244,7 +260,10 @@ export class RoadGraph {
     for (let i = 1; i < 30; i++) curvature = Math.max(curvature, Math.abs(path.curvature(path.length * i / 30, 1.5)));
     let speed = clamp(Math.sqrt(1.7 / Math.max(0.004, curvature)), 2.1, 16);
     if (angle > 150) speed = Math.min(speed, 2.4);
-    return { path, trim, fromTrim, speed, angle, nextId };
+    const connector = { path, trim, fromTrim, speed, angle, nextId };
+    if (this.turns.size >= 128) this.turns.delete(this.turns.keys().next().value!);
+    this.turns.set(key, connector);
+    return connector;
   }
 
   nearest(xy: XY | readonly number[], preferConnected = true): [edgeId: number, s: number, distance: number] {
@@ -292,7 +311,10 @@ export class DriveEngine {
   endOfRoute = false;
   lastMessage = 'Press Up to cruise. Choose turns with Left / Right.';
   history: [number, number][] = [];
-  private planKey: string | null = null;
+  private plannedEdge: number | null = null;
+  private plannedRequest: TurnRequest = null;
+  private plannedBranch: number | null = null;
+  private plannedJunction: number | null = null;
   private planValue: PlannedConnection | null = null;
   private previewLengths = new Map<string, { length: number; trim: number; fromTrim: number }>();
 
@@ -307,11 +329,13 @@ export class DriveEngine {
   plan(): PlannedConnection | null {
     if (this.obstacleAhead() !== undefined || this.graph.boundaryStops.has(this.edgeId)) return null;
     const requested = this.graph.choices(this.edgeId).length > 1 ? this.queued : null;
-    const key = `${this.edgeId},${requested},${this.queuedEdge},${this.queuedJunction}`;
-    if (this.planKey === key) return this.planValue;
+    if (this.plannedEdge === this.edgeId && this.plannedRequest === requested &&
+      this.plannedBranch === this.queuedEdge && this.plannedJunction === this.queuedJunction) return this.planValue;
     const choice = (this.queuedJunction === this.edgeId ? this.graph.choices(this.edgeId).find(choice => choice.edgeId === this.queuedEdge) : undefined) ?? this.graph.choose(this.edgeId, requested);
     const plan = choice ? { ...this.graph.connector(this.edgeId, choice.edgeId), choice } : null;
-    this.planKey = key; this.planValue = plan; return plan;
+    this.plannedEdge = this.edgeId; this.plannedRequest = requested;
+    this.plannedBranch = this.queuedEdge; this.plannedJunction = this.queuedJunction;
+    this.planValue = plan; return plan;
   }
 
   queue(direction: TurnRequest): void {
@@ -344,7 +368,7 @@ export class DriveEngine {
     this.edgeId = target.edgeId;
     this.s = target.s;
     this.phase = 'ROAD'; this.connection = null; this.connectionS = 0;
-    this.planKey = null; this.planValue = null;
+    this.plannedEdge = null; this.planValue = null;
     this.queued = null; this.queuedEdge = null; this.queuedJunction = null;
     this.acceleration = 0; this.endOfRoute = false;
     this.lastMessage = `Turned around on ${displayRoadName(this.edge.name)}.`;
@@ -462,7 +486,7 @@ export class DriveEngine {
           const previous = this.edgeId;
           this.edgeId = connection.nextId; this.s = connection.trim;
           this.history.push([previous, this.edgeId]); this.history = this.history.slice(-1000);
-          this.phase = 'ROAD'; this.connection = null; this.planKey = null; transitions++;
+          this.phase = 'ROAD'; this.connection = null; this.plannedEdge = null; transitions++;
         }
       } else {
         const plan = this.plan(), end = this.obstacleAhead() ?? this.graph.boundaryStops.get(this.edgeId) ?? this.path.length - (plan?.fromTrim ?? 0);

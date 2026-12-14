@@ -1443,6 +1443,10 @@ body:has(.town-game.town-expanded) {
   background: linear-gradient(155deg,#8aa5cc 15%,#ffdba0 68%,#d99657);
   box-shadow: inset 0 0 0 1px #ffffff45;
 }
+.town-game[data-sky="Summer rain"] [data-town-weather]::before {
+  background: linear-gradient(155deg, #a8c9da, #516b85 52%, #233954);
+  box-shadow: inset 0 0 0 1px rgba(211,234,255,.45);
+}
 .town-game[data-sky="Blue hour"] [data-town-weather]::before {
   background: linear-gradient(155deg,#325ab4,#aa99ce 55%,#ff9f73);
 }

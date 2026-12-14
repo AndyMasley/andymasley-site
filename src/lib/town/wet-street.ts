@@ -1,6 +1,7 @@
 import type * as THREE from 'three';
 import { StreetMirror, STREET_UNIFORMS } from './street-reflections';
 import { twilight, wetness } from './weather';
+import { rippleShader } from './rain';
 
 type Paving = 'asphalt' | 'concrete' | 'granite' | 'road-paint' | 'shoulder';
 
@@ -40,7 +41,7 @@ if (townPavementWet > 0.) {
 // The environment gives a broad sky response on every device. Only in
 // nearby pools, trace the ray reflected in the wet surface against the
 // existing block raster, attenuating sky where a roof or tree blocks it.
-// Nearest filtering keeps detached branches distinct from the ground.
+// Decode the filtered silhouettes before testing the vertical interval.
 // Explicit level zero is safe inside nonuniform control flow. Never sample
 // the unused outer rim, including while the raster centre shifts.
 const localReflection = /* glsl */ `
@@ -60,10 +61,10 @@ if (townPavementWet > 0. && streetActive > .5 && townPool > .025 && townArtDista
     float margin = reach - max(abs(point.x),abs(point.z));
     if (margin <= 0.) break;
     vec4 cell = textureLod(streetHeights,point.xz/streetWidth+.5,0.);
-    vec2 span = cell.rg*63.75-16.;
+    vec2 span = streetSpan(cell);
     float edge = min(point.y-span.x,span.y-point.y);
     float feather = .23+t*.032;
-    float hit = smoothstep(-feather,feather,edge)*smoothstep(.0,6.,margin)*step(.001,cell.g);
+    float hit = smoothstep(-feather,feather,edge)*smoothstep(.0,6.,margin)*cell.a;
     if (hit > blockage) {
       blockage = hit;
       // Recessed bays on the reflected wall alternate with masonry. At
@@ -76,14 +77,14 @@ if (townPavementWet > 0. && streetActive > .5 && townPool > .025 && townArtDista
       wall *= 1.-.78*townPavementDusk;
       wall += vec3(.66,.29,.073)*glass*townPavementDusk*step(.67,townArtHash(floor(grid)));
       vec3 leaves = vec3(.035,.079,.035)*(1.-.78*townPavementDusk);
-      reflected = mix(wall,leaves,cell.a)*cell.b;
+      reflected = mix(wall,leaves,streetFoliage(cell))*streetShade(cell);
     }
     if (blockage > .99) break;
   }
   float weight = blockage * smoothstep(.025,.94,townPool) * townPavementWet
     * (1.-smoothstep(17.,32.,townArtDistance)) * smoothstep(.0,.15,ray.y);
   float fresnel = .021+.979*pow(1.-clamp(dot(geometryViewDir,normal),0.,1.),5.);
-  outgoingLight += weight*(reflected*fresnel-reflectedLight.indirectSpecular*.94);
+  totalSpecular += weight*(reflected*fresnel-reflectedLight.indirectSpecular*.94);
 }
 #endif
 `;
@@ -107,12 +108,41 @@ if (townPavementWet>0.) {
 }`;
 }
 
+/** Modulate only reflected radiance. Direct sunlight is almost parallel
+ * to the road on Main. The slick surface's GGX response can reach over
+ * a thousand in linear light, well beyond the camera's white point.
+ * One broad lobe preserves aggregate and tyre tracks. A smaller, slower
+ * shoulder keeps a bright sun core on open water. Both scale RGB together
+ * to preserve the colour of the reflection. We leave shadows, diffuse
+ * paint, emissive lamps and the subsequent car headlights independent. */
+function wetHighlights(kind:Paving):string {
+  const surface = kind === 'asphalt' ? `
+    float grit = clamp(.50*townRoadGrit+.31*townRoadMottle+.23*townAggregateValue,-.32,.32);
+    float broad = .235*(1.+grit);
+    float glint = .188+.62*townPool;`
+    : kind === 'road-paint' ? `
+    float broad = .115+.034*townPaintWear;
+    float glint = .12;` : `
+    float broad = .227+townMineralRoughness;
+    float glint = .19;`;
+  return `
+if (townPavementWet > 0.) {
+  float peak = max(max(totalSpecular.r,totalSpecular.g),totalSpecular.b);
+  if (peak > .034) {${surface}
+    float over = (peak-.034)*townPavementWet;
+    float retention = .976*broad/(broad+over) + .024*glint/(glint+.024*over);
+    totalSpecular *= retention;
+  }
+}
+`;
+}
+
 /** Late in the normal stage, after all road and surface wrappers, before
  * the physical model evaluates sunlight and the filtered sky. */
 export function installWetStreet(shader: THREE.WebGLProgramParametersWithUniforms, renderer: THREE.WebGLRenderer, kind: Paving): void {
   const lighting = '#include <lights_physical_fragment>';
-  const output = '#include <opaque_fragment>';
-  if (!shader.fragmentShader.includes(lighting)) throw new Error('Wet pavement lighting anchor changed.');
+  const combine = '#include <transmission_fragment>';
+  if (!shader.fragmentShader.includes(lighting) || !shader.fragmentShader.includes(combine)) throw new Error('Wet pavement lighting anchor changed.');
   const street = kind === 'asphalt' ? StreetMirror.pavement(renderer) : undefined;
   shader.uniforms.townPavementWet = wetness;
   const finish = kind === 'asphalt' ? asphalt : dampFinish(kind);
@@ -120,7 +150,10 @@ export function installWetStreet(shader: THREE.WebGLProgramParametersWithUniform
   if (street) {
     Object.assign(shader.uniforms,street);
     shader.uniforms.townPavementDusk = twilight;
-    shader.fragmentShader = STREET_UNIFORMS+'uniform float townPavementDusk;\n'
-      +shader.fragmentShader.replace(output,localReflection+output);
+    shader.fragmentShader = STREET_UNIFORMS+'uniform float townPavementDusk;\n'+shader.fragmentShader;
   }
+  // Resolve silhouettes before glare. Working on totalSpecular directly
+  // avoids subtracting a bright highlight from already rounded HDR output.
+  shader.fragmentShader = shader.fragmentShader.replace(combine,(street ? localReflection : '')+wetHighlights(kind)+combine);
+  if (kind === 'asphalt') rippleShader(shader);
 }

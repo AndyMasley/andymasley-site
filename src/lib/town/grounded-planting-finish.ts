@@ -51,9 +51,14 @@ export function groundedShrubProfiles(level: number): THREE.BufferGeometry[] {
     const position = geometry.getAttribute('position'), phase = variant * 2.094395;
     for (let i = 0; i < position.count; i++) {
       const x = position.getX(i), y = position.getY(i), z = position.getZ(i), angle = Math.atan2(z, x);
-      const radial = .90 + .075 * Math.cos(angle * 3 + y * 2.3 + phase);
-      const rise = .035 * (1 - y * y) * Math.sin(angle * 2 + phase);
-      position.setXYZ(i, x * radial, y + rise, z * radial);
+      // Narrow leaders, spreading shoulders and asymmetric sprays break
+      // the repeated round balls. Keep every displacement inside the exact
+      // existing horizontal radius so walk and entrance clearances hold.
+      const whorl = .65*Math.cos(angle*3+y*2.1+phase) + .35*Math.sin(angle*2-phase);
+      const skirt = (variant-1)*y;
+      const radial = .86 + .093*whorl + .045*skirt;
+      const rise = (1-y*y) * (.105*Math.sin(angle*2+phase) + .051*whorl + (variant-1)*.064);
+      position.setXYZ(i, x*radial, y+rise, z*radial);
     }
     geometry.computeVertexNormals();
     // Sphere seam/pole duplicates must share their recomputed smooth normal.

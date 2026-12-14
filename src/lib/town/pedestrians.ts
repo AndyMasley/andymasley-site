@@ -16,7 +16,7 @@ interface Seed { point: THREE.Vector3; direction: THREE.Vector3 }
 interface SidewalkIndex { terrain: SidewalkTerrain; seeds: Seed[]; cursor: number; nextScan: number; sortedFor?: THREE.Vector3; routes: Map<Seed, SidewalkPath | null>; retryAt: Map<Seed, number> }
 interface PendingPath { path: SidewalkPath; samples: THREE.Vector3[]; cursor: number; index: SidewalkIndex; seed: Seed; group: THREE.Group }
 export interface PedestrianUpdateOptions { suspendPlanning?: boolean }
-interface Walker { path: SidewalkPath; distance: number; direction: number; pause: number; yaw: number; position: THREE.Vector3; appearance: HumanoidAppearance; speed: number; phase: number; lastGround: number; supported: boolean; groundOffset: number }
+interface Walker { path: SidewalkPath; distance: number; direction: number; pause: number; yaw: number; position: THREE.Vector3; appearance: HumanoidAppearance; speed: number; pace: number; phase: number; grade: number; lastGround: number; supported: boolean; groundOffset: number }
 export const PEDESTRIAN_LIMITS = { high: 24, low: 10, radius: 150, retireRadius: 190, pathMinimum: 6, pathMaximum: 24, footRadius: .29, geometryPerFrame: 1, indexTrianglesPerFrame: 256, indexNodesPerFrame: 64, attemptsPerFrame: 1, planningInterval: .25, validationPerFrame: 1, routeSeparation: 2.4, rejectedRetrySeconds: 12 } as const;
 
 function seeded(value: string): number { let n = 2166136261; for (let i = 0; i < value.length; i++) n = Math.imul(n ^ value.charCodeAt(i), 16777619); return n >>> 0; }
@@ -179,11 +179,12 @@ function pathsOverlap(a: SidewalkPath, b: SidewalkPath): boolean {
   return a.points.some(point => b.points.some(other => distanceXZ(point, other) < PEDESTRIAN_LIMITS.routeSeparation));
 }
 
-function pathPoint(path: SidewalkPath, distance: number): { point: THREE.Vector3; tangent: THREE.Vector3 } {
+function pathPoint(path: SidewalkPath, distance: number): { point: THREE.Vector3; tangent: THREE.Vector3; grade: number } {
   const s = Math.max(0, Math.min(path.length, distance)); let i = 1;
   while (i < path.lengths.length - 1 && path.lengths[i] < s) i++;
   const a = path.points[i - 1], b = path.points[i], t = (s - path.lengths[i - 1]) / Math.max(.001, path.lengths[i] - path.lengths[i - 1]);
-  return { point: a.clone().lerp(b, t), tangent: b.clone().sub(a).setY(0).normalize() };
+  const grade = THREE.MathUtils.clamp((b.y-a.y) / Math.max(.001,distanceXZ(a,b)), -.16, .16);
+  return { point: a.clone().lerp(b, t), tangent: b.clone().sub(a).setY(0).normalize(), grade };
 }
 
 export class Pedestrians {
@@ -303,7 +304,7 @@ export class Pedestrians {
           const path = pending.path, value = seeded(path.id), distance = path.length * ((value % 61) + 20) / 100, at = pathPoint(path, distance);
           if ((preparing || !this.visible(at.point)) && this.walkers.length < this.capacity && !this.walkers.some(walker => pathsOverlap(path, walker.path))) {
             this.walkers.push({ path, distance, direction: 1, pause: 0, yaw: Math.atan2(-at.tangent.x, -at.tangent.z), position: at.point,
-              appearance: humanoidAppearance(value), speed: .82 + (value % 29) * .013, phase: (value % 43) / 7, lastGround: time, supported: true, groundOffset: 0 });
+              appearance: humanoidAppearance(value), speed: .82 + (value % 29) * .013, phase: (value % 43) / 7, pace: 1, grade: at.grade, lastGround: time, supported: true, groundOffset: 0 });
           }
           this.pending = undefined;
         }
@@ -313,9 +314,13 @@ export class Pedestrians {
     this.batch.begin();
     for (const walker of this.walkers) {
       let speed = 0;
+      const remaining = walker.direction > 0 ? walker.path.length - walker.distance : walker.distance;
       walker.pause = Math.max(0, walker.pause - dt);
       if (!walker.pause) {
-        const distance = Math.max(0, Math.min(walker.path.length, walker.distance + walker.direction * walker.speed * dt)), next = pathPoint(walker.path, distance);
+        // Slow before reversing. At a stop the head turns first, then the
+        // shoulders and finally the stride come around to the new bearing.
+        const approach = Math.min(walker.speed, Math.max(.17, Math.sqrt(remaining*2.8)), walker.pace + 2.1*dt);
+        const distance = Math.max(0, Math.min(walker.path.length, walker.distance + walker.direction * approach * dt)), next = pathPoint(walker.path, distance);
         const occupied = distanceXZ(next.point, focus) < .9 || this.walkers.some(other => other !== walker && distanceXZ(next.point, other.position) < .8 && distanceXZ(next.point, other.position) < distanceXZ(walker.position, other.position));
         if (!preparing && canPlan && time >= this.nextWalkerProbe && time - walker.lastGround > 1 && validations < PEDESTRIAN_LIMITS.validationPerFrame) {
           validations++; this.validationSamples++; this.nextWalkerProbe = time + .10;
@@ -323,12 +328,25 @@ export class Pedestrians {
           walker.supported = !!ground && !ground.water && Math.abs(ground.y - next.point.y) < .22 && this.options.clear(next.point, .30, 1.86);
           if (walker.supported && ground) walker.groundOffset = ground.y + .012 - next.point.y;
         }
-        if (!occupied && walker.supported) { walker.distance = distance; walker.position.copy(next.point).add(new THREE.Vector3(0, walker.groundOffset, 0)); speed = walker.speed; walker.phase += dt; }
-        if (walker.distance <= 0 || walker.distance >= walker.path.length) { walker.direction *= -1; walker.pause = .85; }
+        if (!occupied && walker.supported) {
+          walker.phase += Math.abs(distance - walker.distance);
+          walker.distance = distance;
+          walker.position.copy(next.point);
+          walker.position.y += walker.groundOffset;
+          walker.grade = next.grade;
+          speed = approach;
+        }
+        if (walker.distance <= 0 || walker.distance >= walker.path.length) { walker.direction *= -1; walker.pause = 1.12; }
       }
       const direction = pathPoint(walker.path, walker.distance).tangent.multiplyScalar(walker.direction), target = Math.atan2(-direction.x, -direction.z);
       const angle = Math.atan2(Math.sin(target - walker.yaw), Math.cos(target - walker.yaw)); walker.yaw += Math.max(-dt * 3.2, Math.min(dt * 3.2, angle));
-      this.batch.set({ position: walker.position, yaw: walker.yaw, appearance: walker.appearance, speed, time: walker.phase });
+      walker.pace = Math.max(walker.pace-dt*3.5, speed);
+      this.batch.set({
+        position: walker.position, yaw: walker.yaw, appearance: walker.appearance,
+        speed: walker.pace, time, distance: walker.phase, grade: walker.grade * walker.direction * Math.cos(angle),
+        look: THREE.MathUtils.clamp(angle*.64,-.46,.46),
+        far: distanceXZ(walker.position,focus) > (this.options.low ? 29 : 54),
+      });
     }
     this.batch.commit();
     const elapsed = performance.now() - started; this.planningTime += elapsed; this.maxPlanningTime = Math.max(this.maxPlanningTime, elapsed);
