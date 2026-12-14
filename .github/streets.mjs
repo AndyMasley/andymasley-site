@@ -17,7 +17,7 @@ async function boot(extra=''){
  return p;
 }
 async function pic(p,name){
- const str=await p.screenshot({type:'jpeg',quality:86,encoding:'base64'});
+ const str=await p.screenshot({type:'jpeg',quality:92,encoding:'base64'});
  for(let i=0;i<str.length;i+=6000) console.log('FRAME.'+name+'.'+i+' '+str.slice(i,i+6000));
 }
 async function view(p,name,o,ms=140000){
@@ -33,16 +33,25 @@ async function view(p,name,o,ms=140000){
  await pic(p,name);
 }
 try{
-
- const p=await boot('&q=med&leaves=1&shadow=2048&fresh=1');
- p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,140),r.failure().errorText));
- await p.setViewport({width:960,height:540});
- await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.51;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;});
-
- await view(p,'square',{mx:148511,my:92295,agl:3.5,yaw:146,pitch:7,hours:14.5,run:false},67000);
+ const scene=process.env.SCENE;
+ const p=await boot(scene==='city'?'': '&q=med&leaves=1&shadow=2048&fresh=1');
+ p.on('requestfailed',r=>console.log("load failed",r.url().slice(0,135),r.failure().errorText));
+ await p.setViewport({width:1100,height:619});
+ await p.evaluate(()=>{const g=window.__oneill;g.pixelRatio=.72;g.resize();g.play();g.sky.hours=14.5;g.sky.running=false;document.querySelector('#hud').style.display='none';});
+ const shot=(name,mx,my,agl,yaw,pitch,ms=28000,hours=14.5)=>view(p,name,{mx,my,agl,yaw,pitch,hours,run:false},ms);
+ if(scene==='green') {
+   await shot('square',148511,92295,3.5,146,7,82000);
+   await shot('library',148527,92270,2,86,6);
+   await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,pitch:0,drive:true,snap:true,hours:14.5,run:false},20000);
+ }else if(scene==='hall') {
+   await shot('hall',148512,92294,2,199,14,86000,11.5);
+   await shot('station',148515,92312,2,329,6);
+   await shot('overhead',148536,92354,89,182,-49);
+ }else{
+   await shot('night',214500,124500,420,55,6,135000,21);
+   await shot('beacon',214655,124550,30,230,-16,110000,13.25);
+ }
  console.log('ORTHO',await p.evaluate(()=>[window.__oneill.ortho?.slots.filter(s=>s.ready).length,window.__oneill.renderer.getContext().getError()]));
- await view(p,'webster',{mx:148480,my:92275.5,hdg:57.65625,cam:1,pitch:0,drive:true,snap:true,hours:14.5,run:false},12000);
- await view(p,'night',{mx:214500,my:124500,agl:420,yaw:55,pitch:6,hours:21,run:false},78000);
  assert.equal(await p.evaluate(()=>document.getElementById('fatal').textContent),'');
  assert.deepEqual(errors,[]);
 }finally{await browser.close()}

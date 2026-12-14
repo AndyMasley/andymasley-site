@@ -19194,6 +19194,31 @@ void main() {
 }
 `
   );
+  var SURVEY = (
+    /* glsl */
+    `
+uniform vec4 uSurvey;
+uniform vec3 uSurveyA, uSurveyB;
+uniform float uSurveyOk[16];
+float sampleSurvey(vec2 offset, out vec2 coord) {
+  vec3 q = vec3(offset,1.);
+  vec2 box = vec2(dot(q,uSurveyA),dot(q,uSurveyB));
+  vec2 limitG = min(box,4.-box);
+  vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
+  coord = cell*.25;
+  vec2 side = fract(cell)-.5;
+  ivec2 ij = clamp(ivec2(cell),ivec2(0),ivec2(3));
+  int i = ij.x, j = 4*ij.y;
+  int ix = (i+(side.x<0.?3:1))%4, jy = (j+(side.y<0.?12:4))%16;
+  vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
+  float have = uSurveyOk[i+j];
+  have = min(have, mix(1.,uSurveyOk[ix+j],seam.x));
+  have = min(have, mix(1.,uSurveyOk[i+jy],seam.y));
+  have = min(have, mix(1.,uSurveyOk[ix+jy],seam.x*seam.y));
+  return have*smoothstep(.06,.46,min(limitG.x,limitG.y));
+}
+`
+  );
   var TERRAIN_FS = (
     /* glsl */
     `
@@ -19253,9 +19278,7 @@ void townGreen(vec2 m,float fp,float grain,inout vec3 land,inout float paving,in
 uniform sampler2D uZone;          // metres into the hull's glass, on a square-root scale
 uniform float uZoneRange;
 uniform sampler2DArray uGndTex;   // grass, forest floor, soil (the Webster drive's ground tiles)
-uniform vec4 uSurvey;
-uniform vec3 uSurveyA, uSurveyB;
-uniform float uSurveyOk[16];
+${SURVEY}
 uniform sampler2DArray uMatTex;   // the surface set: asphalt is layer 2, concrete 3, granite 4
 uniform vec2 uTex0;               // this chunk's corner, modulo 48 m, so texture coordinates stay small and exact
 uniform vec2 uUvScale;            // 1 / the map's size: a map point's place on the whole-map textures (cover, sdf)
@@ -20087,24 +20110,11 @@ void main() {
   // Use relative contrast to keep parked cars and the original sun's
   // shadows subdued. Do this before road paint, curbs, wear and snow.
   if (uSurvey.w > .5 && dist < 133. && kLc > 0. && lc < 20 && paved < .99) {
-    vec3 relG = vec3(m-uSurvey.xy,1.);
-    vec2 box = vec2(dot(relG,uSurveyA),dot(relG,uSurveyB));
-    vec2 limitG = min(box,4.-box);
-    float amount = smoothstep(.06,.46,min(limitG.x,limitG.y)) *
+    vec2 coordG;
+    float amount = sampleSurvey(m-uSurvey.xy,coordG) *
         smoothstep(.06,.22,uSunCol.r)*(1.-uWinter)*(1.-smoothstep(90.,133.,dist));
     if (amount > .001) {
-      vec2 cell = mod(box + vec2(uSurvey.z,uSurvey.w-1.),4.);
-      vec2 side = fract(cell)-.5;
-      ivec2 indexG = ivec2(cell);
-      int k = indexG.x+indexG.y*4;
-      float have = uSurveyOk[k];
-      int kx = (indexG.x+(side.x<0.?3:1))%4, ky = (indexG.y+(side.y<0.?3:1))%4;
-      vec2 seam = smoothstep(vec2(.38),vec2(.49),abs(side));
-      have = min(have, mix(1.,uSurveyOk[kx+4*indexG.y],seam.x));
-      have = min(have, mix(1.,uSurveyOk[indexG.x+4*ky],seam.y));
-      amount *= have;
-      // This texture uses the material set's existing sRGB decode.
-      vec3 sampleG = vec3(cell*.25,8.);
+      vec3 sampleG = vec3(coordG,8.);
       float lodG = clamp(log2(max(.22,fp)/.22),0.,3.);
       vec3 sig = textureLod(uMatTex,sampleG,lodG).rgb;
       vec4 contextG = textureLod(uMatTex,sampleG,4.);
@@ -21784,6 +21794,7 @@ void main() {
   vNor = normalize(mat3(modelMatrix) * normal);
   vUV = aUV; vW = aW; vM = aM;
   float mat = aM.x, clad = aM.y, cls = aM.z, seed = aM.w;
+  if (mat==1. || mat==3.) vW.w=aK.w;
   bool pitched = mat < 1.5;
   int tb = int(aT.w + 0.5);
   vColB = (tb & 1) != 0 ? photoWall(rgb565(aT.x)) : trimColor(clad, cls, seed);
@@ -21831,6 +21842,9 @@ ${SURFACE_SHADING}
 ${STREET_PAINT}
 ${PAVEMENT}
 ${COAST}
+${SURVEY}
+uniform vec2 uSurveyNorth;
+uniform float uLocalHour;
 uniform sampler2DArray uMatTex;      // clapboard, shingles, asphalt, concrete, granite, foundation, cedar, brick
 uniform float uLights;
 uniform vec3 uSkyRefl;
@@ -22578,6 +22592,69 @@ void main() {
     alb = ac * (0.9 + 0.1 * vnoise(uv * vec2(3.0, 9.0)));
     alb = mix(alb, SNOW, uWinter * step(0.6, dot(N, up)));
     relief = 0.0; reliefMask = 0.0; finishMask = 0.4; roughness = 0.85;
+  } else if (mat == 39) {
+    // The three Webster elevations. w.xyz carries linear reflectance.
+    alb=vW.xyz;
+    if (clad==1 || clad==2 || clad==4) {
+      vec3 detail=surf(clad==1 ? 7 : (clad==4 ? 1 : 3),uv);
+      alb*=mix(vec3(1.),detail,clad==2?.48:.82);
+      relief=surfaceHeight(detail,.006);
+      reliefMask=1.; finishMask=1.;
+      if (clad==1) {
+        vec2 brick=uv/vec2(.204,.07);
+        brick.x+=.5*mod(floor(brick.y),2.);
+        vec2 edge=(.5-abs(fract(brick)-.5))*vec2(.204,.07);
+        float joint=1.-smoothstep(.001,.006+px.y,min(edge.x,edge.y));
+        float k=1.-smoothstep(.017,.079,max(px.x,px.y));
+        alb*=1.+k*.23*(hash2(ivec2(floor(brick)))-.5);
+        alb=mix(alb,vec3(.32,.29,.23),joint*k*.43);
+        relief-=joint*k*.005;
+      }
+    } else if(clad==3) {
+      float grain=vnoise(uv*vec2(1.9,66.));
+      alb*=.8+.39*grain;
+      alb*=1.-.43*seg(fract(uv.y/.19),0.,.032,.03)*(1.-smoothstep(.02,.09,px.y));
+    } else if(clad>=5 && clad<=7) {
+      float wh=hash2(ivec2(int(seed),int(vW.w)));
+      float wh2=hash2(ivec2(7,int(vW.w)*3+int(seed)));
+      vec2 g=2.*uv-1.;
+      paneTilt=(wh-.5)*.4;
+      float bars=0.;
+      if(clad==7) {
+        vec2 pitch=vec2(4.,6.);
+        vec2 bar=abs(fract(uv*pitch+.5)-.5)/pitch;
+        bars=max(1.-smoothstep(.006,.012+px.x,bar.x),1.-smoothstep(.003,.008+px.y,bar.y));
+        bars*=1.-smoothstep(.024,.105,max(px.x,px.y));
+        bars=max(bars,1.-smoothstep(.012,.017+px.y,abs(uv.y-.5)));
+      }
+      glass=1.-bars;
+      vec2 room=uv-vec2(dot(V,cross(up,N)),dot(V,up))*.48/max(.3,dot(N,V));
+      float ceiling=smoothstep(.6,1.,room.y);
+      vec3 roomWall=mix(vec3(.018,.017,.014),vec3(.146,.122,.093),ceiling);
+      alb=mix(alb,roomWall,.44+.31*wh2)*(.62+.38*uv.y);
+      if(clad==6) {
+        // The printed dots become a single graduated tint from the curb.
+        float screen=(.5+.5*cos(uv.y*42.))*(1.-smoothstep(.01,.061,px.y));
+        alb+=vec3(.024,.038,.045)*(.55+screen);
+        glass*=.86;
+      }
+      alb=mix(alb,vec3(.085,.08,.07),bars);
+      vec3 lamp=mix(vec3(1.,.70,.36),vec3(.95,.90,.78),step(.8,wh2))*(.55+.45*wh2);
+      vec2 lq=vec2(g.x-(wh2-.5)*.9,(g.y-.38)*1.6);
+      float glow=.42+.58*exp(-dot(lq,lq)*1.3);
+      emis+=lamp*dark*step(.58,wh)*glass*glow*mix(.5,1.,smoothstep(25.,170.,dist));
+    } else if(clad==8) {
+      vec2 d=2.*uv-1.;
+      float rC=length(d);
+      float hr=uLocalHour*6.2831853;
+      vec2 a=vec2(sin(hr),cos(hr)), b=vec2(sin(hr/12.),cos(hr/12.));
+      float tick=abs(fract(atan(d.x,d.y+.00001)*1.9098593+.5)-.5);
+      float aa=min(.15,max(px.x,px.y)*1.6);
+      float ink=max(seg(rC,.90,1.,aa),seg(rC,.64,.87,aa)*(1.-smoothstep(.07,.12+aa,tick)));
+      ink=max(ink,seg(dot(a,d),-.1,.74,aa)*(1.-smoothstep(.022,.041+aa,abs(dot(a,d.yx*vec2(-1.,1.))))));
+      ink=max(ink,seg(dot(b,d),-.1,.52,aa)*(1.-smoothstep(.041,.062+aa,abs(dot(b,d.yx*vec2(-1.,1.))))));
+      alb=mix(alb,vec3(.014,.012,.009),ink);
+    }
   } else if (mat >= 20) {
     alb = coastSurface(mat, uv, RC - r, vW, seed, vRel, N, roughness);
   } else if (mat >= 11) {
@@ -22595,10 +22672,37 @@ void main() {
     float lamps = 0.16 * dot(sunE0 + uAmbIrr, vec3(0.333)) * (1.0 - dark) + 0.30 * dark;
     E = E * day + vec3(1.0, 0.91, 0.76) * lamps * (mat == 19 && int(vW.x + 0.5) == 2 ? 0.45 : 1.0);
   }
+  // In the existing daytime cache, resolve the roof itself. Keep the
+  // measured median as albedo. Suppress vegetation, deep shade and the
+  // low frequency illumination of the source flight. The extrapolation
+  // of the map tangent over 140 m errs by less than a centimetre.
+  bool civicRoof=mat==39 && clad==4;
+  if ((civicRoof || ((mat==1 || mat==3) && vW.w>.5)) &&
+      uSurvey.w>.5 && dist<140. && daySurface>0. && dot(up,N)>.45) {
+    vec2 offset=vec2(P.x+${(L / 2).toFixed(3)}-uSurvey.x,dot(P.yz,uSurveyNorth)*(RC/r));
+    vec2 coord;
+    float amount=sampleSurvey(offset,coord)*daySurface*(1.-uWinter)*(1.-smoothstep(94.,140.,dist));
+    if(amount>.001) {
+      vec3 addr=vec3(coord,9.);
+      float footprint=max(length(relDx),length(relDy));
+      float lod=clamp(log2(max(.22,footprint)/.22),0.,3.6);
+      vec3 fine=textureLod(uMatTex,addr,lod).rgb;
+      vec3 broad=textureLod(uMatTex,addr,4.).rgb;
+      vec3 Y=vec3(.2126,.7152,.0722);
+      float y=dot(fine,Y), mean=dot(broad,Y);
+      float green=fine.g-max(fine.r,fine.b);
+      float confidence=(1.-smoothstep(.018,.065,green))*smoothstep(.009,.042,y);
+      float ratio=clamp((y+.032)/(mean+.032),.32,3.2);
+      vec3 pigment=clamp((fine+.06)/(y+.06),vec3(.76),vec3(1.24));
+      float weight=amount*confidence*(mat==1?.65:.84);
+      alb*=mix(vec3(1.),mix(vec3(1.),pigment,.57)*ratio*clamp(.78+mean, .80,1.26),weight);
+      if (mat!=1) relief+=weight*clamp(ratio-1.,-.7,.7)*.085;
+    }
+  }
   // after rain: roofs and paving soaked and darker, walls a little (the eaves keep most of the rain off them); the
   // sky's sheen on the roofs below
   // winter: snow on the roofs pitched under about 55 degrees and on the flat ones, drifting a little
-  if (uWinter > 0.0 && (mat == 1 || mat == 3)) alb = mix(alb, SNOW * (0.9 + 0.2 * fract(sin(dot(floor(uv * 0.7), vec2(12.9898, 78.233))) * 43758.5453)), uWinter * smoothstep(0.5, 0.78, dot(N, up)));
+  if (uWinter > 0.0 && (mat == 1 || mat == 3 || civicRoof)) alb = mix(alb, SNOW * (0.9 + 0.2 * fract(sin(dot(floor(uv * 0.7), vec2(12.9898, 78.233))) * 43758.5453)), uWinter * smoothstep(0.5, 0.78, dot(N, up)));
   float wetRoof = 0.0;
   if (uWet > 0.0 && mat != 19) {
     wetRoof = mat == 1 ? uWet : 0.0;
@@ -22622,7 +22726,7 @@ void main() {
       // fabricated reflected streetscape. Close windows also catch the sun.
       float sky = 0.55 + 0.80 * smoothstep(-0.25, 0.75, dot(reflect(-V, N), up) + paneTilt * 0.22);
       col += uSkyRefl * (sky - 1.0) * fres * glass * (0.9 * daySurface * finishK);
-      if (mat == 0 && dist < 85.0 && uGridEye.w>0.) {
+      if ((mat == 0 || mat == 39) && dist < 85.0 && uGridEye.w>0.) {
         vec3 refl = localMirror(reflect(-V,N),vRel,up,uSkyRefl,paneTilt*.09);
         float mask = (1.-smoothstep(42.,85.,dist))*daySurface*glass*uGridEye.w;
         col += (refl*(.085+.43*fres) - uSkyRefl*fres*.40) * mask;
@@ -28103,7 +28207,8 @@ void main() {
     DISH: 36,
     CART: 37,
     // a shop's awning (awnings; HOUSE_FS)
-    AWNING: 38
+    AWNING: 38,
+    CIVIC_DETAIL: 39
   };
   var BREC = 12;
   function cellBuildings(reg, cx2, cy2) {
@@ -35073,6 +35178,7 @@ void main() {
         const [a, b] = tilePoint(e, n), [ax2, bx2] = tilePoint(e + 50, n), [ay2, by2] = tilePoint(e, n + 50);
         const left = Math.round(a) - 2, top = Math.round(b) - 2;
         u.uSurvey.value.set(x, y, left % 4, top % 4 + 1);
+        u.uSurveyNorth.value.set(Math.sin(y / g.meta.R), -Math.cos(y / g.meta.R));
         u.uSurveyA.value.set((ax2 - a) / 50, (ay2 - a) / 50, a - left);
         u.uSurveyB.value.set((bx2 - b) / 50, (by2 - b) / 50, b - top);
         const targets = [];
@@ -35111,6 +35217,7 @@ void main() {
         if (bmp.width !== 256 || bmp.height !== 256) throw Error("Tile size");
         this.ctx.drawImage(bmp, 0, 0);
         const data = this.ctx.getImageData(0, 0, 256, 256);
+        const roof = tileLevels(data.data.slice());
         groundSignal(data.data);
         const t = this.U.uMatTex.value, r = this.g.renderer;
         const levels = tileLevels(data.data), auto = t.mipmapsAutoUpdate;
@@ -35122,6 +35229,9 @@ void main() {
             const src = new an(pixels, size, size);
             const offset = new C(s30.k % 4 * size, (s30.k >> 2) * size, 8);
             r.copyTextureToTexture(src, t, null, offset, 0, mip);
+            const colour = new an(roof[mip], size, size);
+            offset.z = 9;
+            r.copyTextureToTexture(colour, t, null, offset, 0, mip);
           });
         } finally {
           t.mipmapsAutoUpdate = auto;
@@ -37365,6 +37475,8 @@ void main() {
         uAer0Block: { value: new et(-99, -99) },
         uAer0Ok: { value: new Float32Array(16) },
         uAerFar: { value: new et(5e3, 1e4) },
+        uLocalHour: { value: 12 },
+        uSurveyNorth: { value: new et() },
         uSurvey: { value: new de(0, 0, 0, 0) },
         uSurveyA: { value: new C() },
         uSurveyB: { value: new C() },
@@ -37727,7 +37839,7 @@ void main() {
     loadMaterials() {
       const names = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
       const mean = [[0.884, 0.884, 0.884], [0.059, 0.059, 0.06], [0.128, 0.128, 0.129], [0.387, 0.383, 0.37], [0.268, 0.263, 0.253], [0.295, 0.289, 0.274], [0.827, 0.823, 0.815], [0.517, 0.5, 0.483]];
-      const layers = names.length + (this.ortho ? 1 : 0);
+      const layers = names.length + (this.ortho ? 2 : 0);
       const mk = (data, S3) => {
         const t = new Rs(data, S3, S3, layers);
         t.format = on;
@@ -38382,6 +38494,7 @@ void main() {
       {
         const hr2 = this.sky.hours, day = smooth01((hr2 - 6) / 3) * (1 - smooth01((hr2 - 16) / 5));
         U.uParked.value = 1 - 0.2 * day;
+        U.uLocalHour.value = hr2;
       }
       const lum = this.sky.update(this.paused && !this.title ? 0 : dt, camC);
       let target = clamp2(1.25 / (Math.pow(lum, 0.62) + 0.14), 0.9, 8);
