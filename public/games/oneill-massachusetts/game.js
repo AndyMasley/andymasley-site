@@ -6708,6 +6708,22 @@
   ue.prototype.GetterByBindingType = [ue.prototype._getValue_direct, ue.prototype._getValue_array, ue.prototype._getValue_arrayElement, ue.prototype._getValue_toArray];
   ue.prototype.SetterByBindingTypeAndVersioning = [[ue.prototype._setValue_direct, ue.prototype._setValue_direct_setNeedsUpdate, ue.prototype._setValue_direct_setMatrixWorldNeedsUpdate], [ue.prototype._setValue_array, ue.prototype._setValue_array_setNeedsUpdate, ue.prototype._setValue_array_setMatrixWorldNeedsUpdate], [ue.prototype._setValue_arrayElement, ue.prototype._setValue_arrayElement_setNeedsUpdate, ue.prototype._setValue_arrayElement_setMatrixWorldNeedsUpdate], [ue.prototype._setValue_fromArray, ue.prototype._setValue_fromArray_setNeedsUpdate, ue.prototype._setValue_fromArray_setMatrixWorldNeedsUpdate]];
   var K_ = new Float32Array(1);
+  var Zh = class extends Ls {
+    constructor(t, e, n = 1) {
+      super(t, e), this.isInstancedInterleavedBuffer = true, this.meshPerAttribute = n;
+    }
+    copy(t) {
+      return super.copy(t), this.meshPerAttribute = t.meshPerAttribute, this;
+    }
+    clone(t) {
+      let e = super.clone(t);
+      return e.meshPerAttribute = this.meshPerAttribute, e;
+    }
+    toJSON(t) {
+      let e = super.toJSON(t);
+      return e.isInstancedInterleavedBuffer = true, e.meshPerAttribute = this.meshPerAttribute, e;
+    }
+  };
   var Mf = new Ht();
   var _a7;
   var eu = (_a7 = class {
@@ -17900,6 +17916,130 @@ void main() {
   var _f32 = new Float32Array(1);
   var _u32 = new Uint32Array(_f32.buffer);
 
+  // src/road_finish.js
+  var ROAD_FINISH = (
+    /* glsl */
+    `
+// Break up the saw cut of an existing utility repair. Move the edge and
+// its seal together. Blend to the original line before the chips alias.
+float roadCut(vec2 metres, float footprint, float day) {
+  float fade = day * (1. - smoothstep(.045, .175, footprint));
+  if (fade < .001) return 0.;
+  return fade * (.134 * (vnoise(metres * 3.17 + 7.) - .5)
+              + .054 * (vnoise(metres * 8.5 - 3.) - .5)
+                * (1. - smoothstep(.026, .07, footprint)));
+}
+
+// The darker, finer aggregate of recent repairs meets the oxidised,
+// stone rich original pavement. Ravelled margins and tyre depressions
+// retain water. Sealed seams sit proud of the surrounding road.
+void finishAsphalt(vec2 metres, float footprint, float weight, float age,
+                   float inset, float track, float seal, float paint,
+                   float rain, float grit, float coarse, inout vec3 base,
+                   inout float heightM, inout float rough) {
+  float nearK = 1. - smoothstep(.045, .195, footprint);
+  float grainK = 1. - smoothstep(.029, .092, footprint);
+  float bed = vnoise(metres * .173 + 23.);
+  vec2 diag = mat2(.61, .79, -.79, .61) * metres;
+  float wash = vnoise(diag * .912 + 4.);
+  float flake = (vnoise(metres * 3.85 + 3.8) - .5) * nearK;
+  float chips = clamp(.73 * coarse + grit * .46, -.67, .88);
+  float irregular = flake * .18 + chips * .076 * grainK;
+  float edge = 1. - smoothstep(.07, .74, inset + irregular + .32 * (wash - .5));
+  float load = clamp(.43 * age + .35 * edge + .21 * track, 0., 1.);
+  float wear = smoothstep(.28, .77, wash * .41 + bed * .36 + load * .47 + irregular);
+  // Sparse resurfacing islands. A thin bitumen lip surrounds each infill.
+  float border = .67 * bed + .33 * wash + .43 * irregular - (.242 + .092 * load);
+  float aa = .009 + .15 * footprint;
+  float infill = 1. - smoothstep(-aa, aa, border);
+  float lip = (1. - smoothstep(0., .014 + aa, abs(border))) * nearK;
+  float broken = smoothstep(.35, .83, .62 * wear + .31 * load + flake * .48);
+  // Short irregular fissures in stressed patches. Filter both their width
+  // and their contrast so grazing views resolve to a darker, rougher strip.
+  float split = abs(wash - .475 + .25 * flake + .043 * chips * grainK);
+  float fatigue = broken * (1. - smoothstep(.006, .024 + footprint * .44, split))
+                 * nearK * (1. - infill);
+  float stone = smoothstep(.12, .61, chips + .41 * flake) * grainK;
+  float recess = clamp(.54 * fatigue + .25 * lip + .17 * broken + .21 * track, 0., 1.);
+  float wet = rain * smoothstep(.22, .65, recess + .18 * edge + (wash - .5) * .32);
+  float exposed = weight * (1. - paint);
+  vec3 tone = mix(vec3(.914, .94, .968), vec3(1.165, 1.125, 1.067), wear);
+  tone *= mix(vec3(1.), vec3(.677, .718, .766), infill);
+  tone *= 1. + coarse * (.29 + .26 * broken) + .183 * flake - .19 * lip;
+  tone *= 1. - .54 * fatigue - .14 * wet;
+  tone = mix(tone, vec3(.87, .884, .91), seal);
+  vec3 minerals = vec3(.028, .025, .021) * stone * (.21 + broken + edge * .4);
+  base = mix(base, base * max(vec3(.29), tone) + minerals * (1. - track) * (1. - seal), exposed);
+  // Binder loss also exposes small clusters of aggregate through paint.
+  float pits = smoothstep(.28, .63, -chips - .25 * flake) * grainK;
+  float missing = weight * paint * (.34 * pits + .53 * fatigue + .11 * broken);
+  base = mix(base, vec3(.071, .07, .068), missing);
+  heightM += exposed * (1. - wet * .84) *
+    (.0026 * coarse + .0022 * stone + .0036 * seal - .009 * recess - .0023 * pits);
+  float gloss = clamp(.43 * infill + .23 * track + .55 * seal, 0., 1.);
+  rough = mix(rough, mix(clamp(rough - .31 * gloss + .058 * broken, .39, .97),
+                         .23, wet), exposed);
+}
+`
+  );
+  var ROAD_FINISH_TERRAIN = (
+    /* glsl */
+    `
+      float asphaltK = roadLight * kT * (1. - uWinter) * (1. - bed) *
+        (1. - water) * (1. - max(walk, kerb)) * (1. - smoothstep(.12, .32, fp));
+      if (surf == 0 && asphaltK > .001 && streetEdge < 2.) {
+        // A second, rotated sample of the existing asphalt at a wider
+        // scale. Its lattice closes over the same 48 m texture origin.
+        float coarse = textureGrad(uMatTex, vec3(tr, 2.), trx, try2).g / .128;
+        float age = mix(.45, smoothstep(.8, 1.3, roadTone), toneKnown);
+        finishAsphalt(m, fp, asphaltK, age, -streetEdge, wheelPath, wearSeal,
+          mark, uWet, stone, clamp(coarse - 1., -.78, .95), land, relief, surfaceRoughness);
+      }
+`
+  );
+  var ROAD_FINISH_DECK = (
+    /* glsl */
+    `
+    float deckPixel = max(px.x, px.y);
+    float deckK = daySurface * (1. - uWinter) * reliefMask *
+                  (1. - smoothstep(.12, .32, deckPixel));
+    if (mat == 16 && style != 3 && deckK > .001) {
+      int bikes = vW.w > 0. ? int(vW.w + .5) : 0;
+      float widthM;
+      float across = laneMid(kd, 0., float((kv >> 8) & 7), float((kv >> 11) & 1),
+        bikes & 255, bikes >> 8, dRS, dLS, ts, hw, widthM);
+      float roll = (abs(across) - min(.82, widthM * .25)) / .32;
+      float track = exp(-roll * roll) * smoothstep(1.75, 2.4, widthM);
+      float longitudinal = vnoise(uv * vec2(.31, 2.35)) - .5;
+      track *= .87 + .26 * longitudinal;
+      float inset = hw - dc + (ts > 0. ? noR : noL) * 1.2;
+      mat2 turn = mat2(.8, -.6, .6, .8) / 4.8;
+      float coarse = textureGrad(uMatTex, vec3(turn * uv, 2.), turn * uvDx, turn * uvDy).g / .128;
+      float seam = abs(abs(across) - .5 * widthM + .038 * longitudinal);
+      float seal = .41 * (1. - smoothstep(.008, .035 + px.y, seam))
+                   * (1. - smoothstep(.032, .13, px.y));
+      alb *= 1. - deckK * (1. - mark) * (.18 * track + .37 * seal);
+      roughness = mix(roughness, .45, deckK * track);
+      finishAsphalt(uv, deckPixel, deckK, .48, inset, track, seal, mark, uWet,
+        clamp(.55 * (tex.g - 1.), -.6, .78), clamp(coarse - 1., -.78, .95), alb, relief, roughness);
+    }
+`
+  );
+  var ROAD_FINISH_DECAL = (
+    /* glsl */
+    `
+      // Contiguous paint loss on exposed crossing bars. At a distance
+      // the pits average into patches of faded pigment.
+      if (lightPaint * wearK > .001) {
+        float pressure = vnoise(surfaceXY * .39 - 37.);
+        float bleach = .54 * dust + .46 * age + .23 * (pit - .5) * fine;
+        float bare = smoothstep(.59, .77, bleach + .35 * (pressure - .5));
+        float loss = grip * lightPaint * wearK * (.11 * pressure + .72 * bare);
+        alb = mix(alb, vec3(.084, .081, .078) * (.73 + .48 * dust), loss);
+      }
+`
+  );
+
   // src/palette_webster.js
   var WEBSTER_PALETTE = (
     /* glsl */
@@ -19490,6 +19630,7 @@ ${SHADOW}
 ${SPACE}
 ${SURFACE_SHADING}
 ${STREET_PAINT}
+${ROAD_FINISH}
 ${PAVEMENT}
 
 // Main Street by the Webster town hall. Source coordinates in square.js.
@@ -19931,6 +20072,7 @@ void main() {
           float pl = mix(1.4, 7.0, h2), pw = min(mix(0.8, 3.2, h3), 2.0 * lim);
           float pa = 0.5 + (11.19 - pl) * h4, pt = (h5 * 2.0 - 1.0) * max(lim - 0.5 * pw, 0.0);
           float e = max(abs(wal - pa - 0.5 * pl) - 0.5 * pl, abs(ts - pt) - 0.5 * pw);
+          e += roadCut(m,fp,surfaceDaylight()*(1.-uWinter));
           float pin = 1.0 - smoothstep(-wa, wa, e);
           wearMul = mix(1.0, h3 > 0.45 ? 0.74 : 1.16, pin * wk);
           // its saw-cut seam poured with sealant on about three patches in five, a hand's width or less and wavering
@@ -19942,6 +20084,7 @@ void main() {
         else if (h1 > 1.0 - mix(0.03, 0.06, age)) {
           float tw = mix(0.6, 1.3, h2), ta = 0.8 + 10.0 * h4;
           float e = max(abs(wal - ta) - 0.5 * tw, h5 < 0.5 ? (h3 < 0.5 ? -ts : ts) : -1.0);      // (half the road, or all of it)
+          e += roadCut(m,fp,surfaceDaylight()*(1.-uWinter));
           float tin = 1.0 - smoothstep(-wa, wa, e);
           wearMul = mix(1.0, 0.78, tin * wk);
           wearSeal = max(wearSeal, (1.0 - smoothstep(0.03 - wa, 0.03 + wa, abs(e))) * 0.7 * wk);
@@ -19952,6 +20095,7 @@ void main() {
         if (g1 < mix(0.06, 0.14, age)) {
           float lt = (hash2(lkey + ivec2(5, 31)) * 2.0 - 1.0) * max(lim - 0.6, 0.0), lw2 = mix(0.6, 1.0, hash2(lkey + ivec2(9, 1)));
           float e = abs(ts - lt) - 0.5 * lw2;
+          e += roadCut(m,fp,surfaceDaylight()*(1.-uWinter));
           float lin = 1.0 - smoothstep(-wa, wa, e);
           wearMul *= mix(1.0, 0.82, lin * wk);
           wearSeal = max(wearSeal, (1.0 - smoothstep(0.03 - wa, 0.03 + wa, abs(e))) * 0.6 * wk);
@@ -20536,6 +20680,7 @@ void main() {
       relief+=fade*gritK*((grain-.5)*.0013+loose*.00055);
       relief*=1.-polish*.46;
       surfaceRoughness=mix(surfaceRoughness,.435,polish);
+${ROAD_FINISH_TERRAIN}
     }
   }
 
@@ -20743,6 +20888,38 @@ void main() {
       sl += wd * (sa * keep * cos(ph));
       crest+=sa*keep*sin(ph);
       var += 0.5 * sa * sa * (1.0 - keep * keep);
+    }
+    // Crossing swells break up the regular grid in harbours. Their
+    // phases use whole cycles per tile and travel at the speed of their
+    // own wavelength. Warp the fronts by a different, drifting current
+    // from the primary waves. Transfer unresolved energy to the lobe.
+    float swell=daySurface*(1.-smoothstep(690.,1780.,dist));
+    if(swell>.001) {
+      vec2 drift=m-vec2(.92,.55)*uTime;
+      vec2 bend=vec2(vnoise(drift/13.4+vec2(3.2,5.4)),vnoise(drift/8.7+vec2(1.4,7.9)))-.5;
+      vec2 sw=tm+2.65*bend+vec2(.62,-.42)*(vnoise(drift*.314)-.5);
+      const vec2 CROSS_SEA[8]=vec2[8](vec2(1.,4.),vec2(7.,1.),vec2(-3.,8.),vec2(14.,-5.),
+        vec2(7.,18.),vec2(21.,16.),vec2(-10.,35.),vec2(48.,13.));
+      vec2 sl2=vec2(0.);
+      float crest2=0.,var2=.004*mix(.5,1.,open)*gust*gust;
+      for(int i=0;i<8;i++){
+        vec2 wk=CROSS_SEA[i];
+        float lam=48./length(wk);
+        vec2 wd=normalize(wk);
+        float spread=abs(dot(wd,tmx))+abs(dot(wd,tmy))+.082*fp;
+        float detail=1.-smoothstep(.15,.44,spread/lam);
+        float ph=dot(sw,wk)*(6.2831853/48.)-sqrt(61.638/lam)*uTime+float(i)*4.391;
+        float amplitude=s0*mix(1.,.25+.9*(1.-smoothstep(4.,13.,lam)),fresh);
+        sl2+=wd*(amplitude*detail*cos(ph));
+        crest2+=amplitude*detail*sin(ph);
+        var2+=.5*amplitude*amplitude*(1.-detail*detail);
+      }
+      // Sum variances, not amplitudes, so a change of scale doesn't
+      // calm the surface. Short windlets broaden small solar glints.
+      float share=.48*swell;
+      sl=sl*sqrt(1.-share)+sl2*sqrt(share);
+      crest=crest*sqrt(1.-share)+crest2*sqrt(share);
+      var=mix(var,var2,share)+swell*.0027*gust*gust;
     }
     vec3 Nw = normalize(up - east * sl.x - north * sl.y);
     float cv = max(dot(V, Nw), 0.02);
@@ -21433,7 +21610,7 @@ void main() {
     // Surveyed surfaces and zebra crossings are separate meshes drawn
     // over the road. Weather and wear must continue across that depth.
     vec2 surfaceXY=vec2(P.x,atan(P.z,P.y)*30000.);
-    float pixel=length(fwidth(surfaceXY));
+    float pixel=length(fwidth(vRel));
     float sunlit=smoothstep(.06,.22,uSunCol.r);
     float grip=sunlit*(1.-smoothstep(47.,112.,length(vRel)));
     if(grip>0. && dot(N,up)>.70) {
@@ -21450,6 +21627,7 @@ void main() {
       float wearK=1.-smoothstep(.08,.25,pixel);
       float flecks=lightPaint*(.12+.36*age)*chipped*wearK;
       alb*=mix(1.,wear*(.81+.22*dust+.078*age)*(1.-flecks),grip);
+${ROAD_FINISH_DECAL}
       if(uWet>.001) {
         float fres=.02+.98*pow(1.-clamp(dot(N,V),0.,1.),5.);
         alb*=1.-grip*uWet*(.34-.13*lightPaint);
@@ -21631,7 +21809,20 @@ void main() {
         float skin=dayB*sf*wall;
         float rim=smoothstep(.17,.86,max(edgeM.x,edgeM.y));
         float bandB=1.-.31*cornice-.16*visible*spandrel-.15*(1.-rim);
-        float reflected=glazing*(.034+.16*curtain+.068*tower);
+        // Continuous bands of reflected light across curtain wall
+        // panels, broken by vertical mullions and individual blinds.
+        vec3 reflectedRay=reflect(-V,N);
+        float vista=smoothstep(-.185,.28,dot(reflectedRay,up)+.05*bayK);
+        float fresnelB=pow(1.-clamp(dot(N,V),0.,1.),4.);
+        float glazedTower=curtain*.78+tower*.22;
+        float reflected=glazing*(.042+.27*curtain+.095*tower);
+        float lampGlint=pow(max(.0,dot(reflectedRay,Ld)),89.);
+        float windowMood=.64+.36*vista;
+        emis+=skin*glazing*(sunE*lampGlint*(.10+.54*glazedTower)+
+                uSkyRefl*(.07+.52*fresnelB)*windowMood*(.19+.81*glazedTower));
+        float vertical=1.-smoothstep(.025,.084+fwB.x,min(fract(uvB.x),1.-fract(uvB.x)));
+        float belt=1.-smoothstep(.08,.22+fwB.y,min(fract(uvB.y),1.-fract(uvB.y)));
+        bandB*=1.-visible*glazedTower*(.25*vertical+.21*belt);
         vec3 glassTint=uSkyRefl*(.49+facingB)*(.56+.44*y);
         alb*=mix(1.,baseShade*bandB*(.86+.093*vAux),skin);
         emis+=skin*glassTint*reflected*(1.+visible*(bayK-.5)*.83);
@@ -22472,6 +22663,7 @@ ${NOISE}
 ${SHADOW}
 ${SURFACE_SHADING}
 ${STREET_PAINT}
+${ROAD_FINISH}
 ${PAVEMENT}
 ${COAST}
 ${SURVEY}
@@ -23218,6 +23410,7 @@ void main() {
     }
     float chip=daySurface*(1.-smoothstep(.045,.19,max(px.x,px.y)))*(1.-smoothstep(.53,.94,tex.g));
     alb = mix(alb, markCol*(1.-.38*chip), mark);
+${ROAD_FINISH_DECK}
     reliefMask *= 1.0 - mark; finishMask *= 1.0 - mark;
     // after dark a bridge is lit like the streets: a lamp every 36 m on alternate sides, a point of light from far
     // off and a pool of light on the roadway close by
@@ -23636,7 +23829,7 @@ varying float vRim;        // 1 where the envelope's surface turns edge-on to th
 #endif
 void main() {
   #ifdef BOX
-    float keep = aPart > 1.5 ? 1.0 : 0.0;
+    float keep = aPart > 1.5 && aPart < 2.5 ? 1.0 : 0.0;
   #elif defined(POLE)
     float keep = ((aPart > 1.5 && aPart < 2.5) || abs(aPart - aInst.y) < 0.5 || (aPart > 2.5 && aInst.z > 0.5)) ? 1.0 : 0.0;
   #else
@@ -24292,9 +24485,27 @@ void main() {
       }
       for (let k = 1; k < rings.length; k++) for (let i = 0; i < sides2; i++) this.quad(rings[k - 1][i], rings[k - 1][i + 1], rings[k][i + 1], rings[k][i]);
     }
+    // Tapered root buttresses reach out from the stem into the soil.
+    // Keep the ends buried even on a slight slope and within the crown.
+    buttresses(stem) {
+      if (this.sp === SHRUB) return;
+      const r = rng(15423 + this.sp * 43), radius = stem.rads[0] / 1.55;
+      const n = this.sp === 2 ? 3 : this.S.conifer ? 4 : 5;
+      const dark = (P3) => 0.48 + 0.4 * smooth(-0.09, 0.43, P3.y);
+      for (let i = 0; i < n; i++) {
+        const direction = dirFrom((i + 0.45 * r()) * TAU / n, Math.PI / 2);
+        const run = radius * (2.2 + 1.2 * r());
+        const start = pathAt(stem.pts, radius * (1.8 + r()));
+        const join = pathAt(stem.pts, 0.065).addScaledVector(direction, run * 0.62);
+        const end = pathAt(stem.pts, -0.18).addScaledVector(direction, run);
+        this.limb([start, join, end], [radius * 0.75, radius * 0.61, radius * 0.22], 3, dark);
+      }
+    }
     // a spray on a card: its stem at base, reaching h along U, its face F (a unit vector across U); bend lifts its middle
     card(base, U, F, w, h, cell, flip, crown, bend = 0, ao2 = 1) {
       const S2 = V().crossVectors(U, F).normalize(), cx2 = cell % 4, cy2 = cell >> 2, ids = [];
+      const outer = smooth(0.35, 1, crown.e(base));
+      const bud = Math.sin(3.4 * base.x + 2.5 * base.z + 1.7 * base.y);
       const rows = bend ? [[0, 0], [0.5, bend], [1, bend * 0.3]] : [[0, 0], [1, 0]];
       for (const [t, off] of rows) {
         const row = [];
@@ -24302,11 +24513,13 @@ void main() {
           const O = V().addScaledVector(U, h * t).addScaledVector(S2, (side - 0.5) * w).addScaledVector(F, h * off);
           const P3 = V().copy(base).add(O), cn2 = crown.normal(P3);
           const Fo2 = F.dot(cn2) < 0 ? V().copy(F).negate() : F;
-          const N = V().copy(cn2).multiplyScalar(0.72).addScaledVector(Fo2, 0.28).normalize();
+          const N = V().copy(cn2).multiplyScalar(0.6).addScaledVector(Fo2, 0.4).addScaledVector(S2, (side - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
           const a = ao2 * (0.36 + 0.64 * smooth(0.2, 1, crown.e(P3))) * (0.8 + 0.2 * smooth(-1, 1, (P3.y - crown.C.y) / (crown.ry || (crown.y1 - crown.y0) / 2)));
           let su = side ? 0.996 : 4e-3;
           if (flip) su = 1 - su;
-          row.push(this.vert(base, O, N, [a, a, a], (cx2 + su) / 4, (1 - cy2) / 2 + (4e-3 + 0.99 * t) / 2, t));
+          const flush = (t - 0.5) * 0.64 + (outer - 0.5) * 0.53 + bud * 0.23;
+          const lum = a * (0.85 + t * 0.28 + bud * 0.092);
+          row.push(this.vert(base, O, N, [lum * (1 + 0.23 * flush), lum * (1 + 0.072 * flush), lum * (1 - 0.21 * flush)], (cx2 + su) / 4, (1 - cy2) / 2 + (4e-3 + 0.99 * t) / 2, t));
           this.leaf.push(row[row.length - 1]);
         }
         ids.push(row);
@@ -24318,7 +24531,7 @@ void main() {
     // far level of detail takes the near one's scale (fit), so the two share their limbs.
     finish(cell, fit) {
       const { H, R: R2, leaf } = this.S, n = this.p.length / 3, k = [1, 1];
-      for (let it = 0; it < (fit ? 1 : 5); it++) {
+      for (let it = 0; it < (fit ? 1 : 11); it++) {
         let top = 0, reach = 0;
         for (let i = 0; i < n; i++) {
           const j = i * 3;
@@ -24336,10 +24549,20 @@ void main() {
         }
       }
       this.fit = k;
-      let ao2 = 0;
-      for (const i of this.leaf) ao2 += this.c[i * 3];
-      ao2 /= Math.max(this.leaf.length, 1);
-      const m = CELL_MEAN[cell], gain = [0, 1, 2].map((k2) => leaf[k2] / (m[k2] * ao2 * TINT_MEAN[k2]));
+      let leader = 0;
+      for (const i of this.leaf) leader = Math.max(leader, this.p[i * 3 + 1] + this.o[i * 3 + 1]);
+      for (const i of this.leaf) {
+        const j = i * 3, x = this.p[j] + this.o[j], z = this.p[j + 2] + this.o[j + 2];
+        const scale = Math.min(1, R2 / Math.max(1e-5, Math.hypot(x, z)));
+        this.o[j] = x * scale - this.p[j];
+        this.o[j + 2] = z * scale - this.p[j + 2];
+        const y = this.p[j + 1] + this.o[j + 1];
+        this.o[j + 1] += (H - leader) * smooth(H * 0.73, leader, y);
+        this.w[i * 2] = Math.pow(Math.max(this.p[j + 1] + this.o[j + 1], 0) / H, 1.5);
+      }
+      const ao2 = [0, 0, 0];
+      for (const i of this.leaf) for (let k2 = 0; k2 < 3; k2++) ao2[k2] += this.c[i * 3 + k2];
+      const m = CELL_MEAN[cell], gain = [0, 1, 2].map((k2) => leaf[k2] * this.leaf.length / (m[k2] * ao2[k2] * TINT_MEAN[k2]));
       for (const i of this.leaf) for (let k2 = 0; k2 < 3; k2++) this.c[i * 3 + k2] *= gain[k2];
       const g = new Yt();
       g.setAttribute("position", new me(new Float32Array(this.p), 3));
@@ -24400,6 +24623,18 @@ void main() {
         const tipD = V().subVectors(lp2[3], lp2[2]).normalize();
         sk.clusters.push({ Q: end, D: tipD, level: 1, tip: true });
         sk.clusters.push({ Q: lp2[2].clone(), D: V().copy(d).add(V(0, 0.25, 0)).normalize(), level: 1, tip: false });
+        if (sp !== SHRUB) {
+          const side = across(d).multiplyScalar((s30 + k) % 2 ? -1 : 1);
+          const joint = pathAt3(lp2, 0.46 + 0.12 * Math.sin(az2 * 2.4));
+          const outward = V().copy(d).addScaledVector(side, 1.12).addScaledVector(UP, -0.58).normalize();
+          const length = Math.min(lim.exit(joint, outward, 1.08), R2 * (0.44 + 0.13 * Math.cos(az2)));
+          if (length > 0.19 * R2) {
+            const elbow = joint.clone().addScaledVector(outward, length * 0.53).addScaledVector(UP, -0.082 * length);
+            const tip = joint.clone().addScaledVector(outward, length);
+            sk.limbs.push({ pts: [joint, elbow, tip], rads: [lr2 * 0.46, lr2 * 0.25, 0.011], level: 2, fork: true });
+            sk.clusters.push({ Q: tip, D: V().subVectors(tip, elbow).normalize(), level: 2, tip: true, fork: true });
+          }
+        }
         for (let j = 0; j < o.sec; j++) {
           const t = 0.32 + 0.58 * (j + 0.3 * r()) / o.sec, Q = pathAt3(lp2, t), side = across(d).multiplyScalar(j % 2 ? 1 : -1);
           const bd2 = V().copy(d).addScaledVector(side, 0.8 + 0.4 * r()).addScaledVector(UP, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
@@ -24514,23 +24749,37 @@ void main() {
       const pts = lod ? [s30.pts[0], s30.pts[3], s30.pts[s30.pts.length - 1]] : s30.pts, rads = lod ? [s30.rads[0], s30.rads[3], s30.rads[s30.rads.length - 1]] : s30.rads;
       b.limb(pts, rads, lod ? 5 : sp === SHRUB ? 4 : 8, barkShade);
     }
+    if (!lod) for (const s30 of sk.stems) b.buttresses(s30);
     for (const L2 of sk.limbs) {
       if (lod && L2.level > 1) continue;
       if (lod) b.limb([L2.pts[0], L2.pts[L2.pts.length - 1]], [L2.rads[0], L2.rads[L2.rads.length - 1]], 3, barkShade, 0.3);
-      else if (L2.level === 1) b.limb(L2.pts, L2.rads, sp === SHRUB ? 3 : 5, barkShade, 0.25);
+      else if (L2.fork) b.limb(L2.pts, L2.rads, 3, barkShade, 0.4);
+      else if (L2.level === 1) b.limb(L2.pts, L2.rads, sp === SHRUB ? 3 : 4, barkShade, 0.25);
       else b.limb([L2.pts[0], L2.pts[L2.pts.length - 1]], [L2.rads[0], L2.rads[L2.rads.length - 1]], 3, barkShade, 0.6);
     }
     const clumpy = o.clumpy ? 0.65 : 1;
     for (const c of sk.clusters) {
       if (!lod) {
         if (c.top) sprays(b, c, 6, o.h, 0.9, o.cell, crown, r, { fan: true });
-        else if (c.level === 2) sprays(b, c, 5, o.h, 0.95 * clumpy, o.cell, crown, r, { rise: o.droop ? -0.1 : 0.25 });
+        else if (c.fork) sprays(
+          b,
+          c,
+          4,
+          o.h * 0.92,
+          1.18,
+          o.cell,
+          crown,
+          r,
+          { fan: true, rise: o.droop ? -0.34 : -0.14, roll: 1.62, bend: 0.5, w: 1.12 }
+        );
+        else if (c.level === 2) sprays(b, c, 5, o.h, 0.95 * clumpy, o.cell, crown, r, { rise: o.droop ? -0.1 : 0.25, bend: 0.19 });
         else if (c.tip) sprays(b, c, 5, o.h, 0.9 * clumpy, o.cell, crown, r);
         else sprays(b, c, 3, o.h * 1.1, 1.2, o.cell, crown, r, { ao: 0.9 });
       } else {
+        if (c.fork) sprays(b, c, 2, o.h * 1.32, 1.15, o.cell, crown, r, { fan: true, rise: -0.13, back: 0.48, bend: 0.04 });
         if (c.level === 2) continue;
         if (c.top) sprays(b, c, 4, o.h * 1.7, 0.9, o.cell, crown, r, { fan: true, back: 0.55 });
-        else if (c.tip) sprays(b, c, 5, o.h * 1.75, 0.95, o.cell, crown, r, { back: 0.58 });
+        else if (c.tip) sprays(b, c, 5, o.h * 1.68, 0.95, o.cell, crown, r, { back: 0.55, bend: 0.12 });
         else sprays(b, c, 3, o.h * 1.8, 1.25, o.cell, crown, r, { ao: 0.9, back: 0.5 });
       }
     }
@@ -24542,6 +24791,7 @@ void main() {
     const barkShade = (P3) => P3.y < crown.y0 ? 1 : 0.55 + 0.45 * smooth(0.2, 1, crown.e(P3));
     const s30 = sk.stems[0];
     b.limb(lod ? [s30.pts[0], s30.pts[2], s30.pts[5], s30.pts[7]] : s30.pts, lod ? [s30.rads[0], s30.rads[2], s30.rads[5], s30.rads[7]] : s30.rads, lod ? 5 : 8, barkShade);
+    if (!lod) b.buttresses(s30);
     if (sp === 4 && !lod) for (let j = 0; j < 9; j++) {
       const y = crown.y0 * (0.3 + 0.68 * j / 9), at = pathAt(s30.pts, y), az = j * 2.1 + r(), d = V(Math.cos(az), 0.05, Math.sin(az));
       b.limb([at, V().copy(at).addScaledVector(d, 0.5 + 0.9 * r())], [0.03, 8e-3], 3, () => 0.9);
@@ -24664,6 +24914,306 @@ void main() {
     return { hi: hi2, mid };
   }
 
+  // src/facade_detail.js
+  var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
+  var STRIDE = 10;
+  var LIMIT = 16384;
+  var CASING = 0;
+  var SHUTTER = 1;
+  var LEDGE = 2;
+  var PILASTER = 3;
+  var FASCIA = 4;
+  var CROWN = 5;
+  function bayHash(x, y) {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return Math.fround(((h ^ h >>> 16) >>> 0) / 4294967296);
+  }
+  function facadeInstances(h) {
+    const { idx, pos, uv: uv2, w, m, nor, t, l, dd } = h;
+    const row = new Float32Array(24);
+    let data = new Float32Array(STRIDE * 256), used = 0;
+    for (let p = 0; p + 5 < idx.length; p += 3) {
+      let put = function(x, width, bottom, top, depth, kind) {
+        if (x - width * 0.5 < lo2 - 1e-3 || x + width * 0.5 > hi2 + 1e-3 || top > eave + 1e-3 || top - bottom < 0.016 || width < 0.016 || used === STRIDE * LIMIT) return;
+        if (used === data.length) {
+          const next = new Float32Array(used * 2);
+          next.set(data);
+          data = next;
+        }
+        data[used++] = pos[A * 3] + tx2 * (x - lo2);
+        data[used++] = y + (bottom + top) * 0.5;
+        data[used++] = pos[A * 3 + 2] + tz * (x - lo2);
+        data[used++] = tx2 * sign;
+        data[used++] = tz * sign;
+        data[used++] = width;
+        data[used++] = top - bottom;
+        data[used++] = depth;
+        data[used++] = kind === SHUTTER ? accent : paint;
+        data[used++] = kind;
+      };
+      const A = idx[p], a = A * 4;
+      if (m[a] !== 0 || nor[a + 1] !== 0 || idx[p + 3] !== A || uv2[2 * A + 1] > 0.2) continue;
+      const B = uv2[2 * idx[p + 1] + 1] === uv2[2 * A + 1] ? idx[p + 1] : idx[p + 2];
+      const C3 = idx[p + 1] === B ? idx[p + 2] : idx[p + 1];
+      const D = idx[p + 4] === C3 ? idx[p + 5] : idx[p + 4];
+      const lo2 = uv2[A * 2], hi2 = uv2[B * 2], span = hi2 - lo2;
+      const len = w[a], eave = w[a + 1], bits = w[a + 2], door = w[a + 3];
+      if (span < 1.15 || len < 1.5 || len > 90 || eave < 2.65 || uv2[B * 2 + 1] !== uv2[A * 2 + 1] || uv2[C3 * 2] !== hi2 || uv2[D * 2] !== lo2 || Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]) < eave - 0.04) continue;
+      p += 3;
+      const clad = m[a + 1], cls = m[a + 2], seed = m[a + 3];
+      const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
+      const home = cls <= 3 || cls === 14 || cls === 15;
+      if (!home && cls !== 6 && cls !== 7 || clad === 3 || clad === 4 || clad === 7 || flags & 52 || !floors || floors > 8 || measured && !l) continue;
+      const front = flags & 2, wood = home && (clad === 0 || clad === 5);
+      const tx2 = (pos[B * 3] - pos[A * 3]) / span, tz = (pos[B * 3 + 2] - pos[A * 3 + 2]) / span;
+      const sign = tx2 * nor[a + 2] - tz * nor[a] < 0 ? -1 : 1;
+      const y = pos[A * 3 + 1] - uv2[A * 2 + 1];
+      const tb = t ? t[a + 3] : 0;
+      const paint = tb & 1 ? t[a] : -1 - (clad * 4096 + cls * 256 + seed);
+      const accent = tb & 4 ? t[a + 1] : -1 - seed;
+      const found = FOUND[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
+      const fh2 = Math.max(2.2, (eave - found - knee) / floors);
+      const pitch = (tb >> 4 & 255) * 0.1;
+      const grid = cls === 3 || cls >= 14 ? 2.5 : cls >= 6 ? 3.4 : 2.9;
+      const nb = Math.max(1, pitch ? Math.round(len / pitch) : Math.floor((len - 0.6) / grid));
+      const bw = len / nb;
+      if (!measured && (nb > row.length || bw < 1.35)) continue;
+      const shutter = home && (tb & 2 ? tb & 4 : (seed * 0.5698403 + 0.713) % 1 < 0.42);
+      const doors = [], garages = [];
+      if (door >= 0) doors.push(door);
+      if (measured && dd) {
+        if (dd[a] & 32768) doors.push((dd[a] & 32767) * 0.1);
+        for (let k = 1; k <= 2; k++) {
+          const v = dd[a + k];
+          if (v & 32768) garages.push([(v & 16383) * 0.1, v & 16384 ? 2.45 : 1.3]);
+        }
+      }
+      const blocks = (x, half) => doors.some((d) => Math.abs(x - d) < half + (home ? 0.59 : 0.97)) || garages.some(([g, r]) => Math.abs(x - g) < half + r + 0.12);
+      const broad = cls === 6 || cls === 7 || cls === 14;
+      const low = cls === 1 || cls === 2;
+      const sill = low ? 0.9 : broad ? 0.85 : 0.82, head = low ? 2.1 : broad ? 2.45 : 2.22;
+      let leftClear = !blocks(0, 0.16), rightClear = !blocks(len, 0.16);
+      for (let fl = 0; fl < Math.min(floors, 4); fl++) {
+        if (fl === 0 && flags & 8) continue;
+        const base = found + fl * fh2, bottom = base + sill, top = base + head;
+        if (top > Math.min(eave - 0.06, base + fh2)) continue;
+        let n = 0;
+        if (measured) {
+          for (let i = 0; i < 12; i++) {
+            const word = l[a + Math.min(fl, 2) + Math.floor(i / 3) * 4 * h.n];
+            const code = word >>> i % 3 * 8 & 255;
+            if (!code) break;
+            row[n++] = (code - 1) * len / 250;
+          }
+        } else {
+          for (let i = 0; i < nb; i++) row[n++] = (i + 0.5) * bw;
+        }
+        for (let i = 0; i < n; i++) {
+          const x = row[i];
+          if (x < 0.74) leftClear = false;
+          if (len - x < 0.74) rightClear = false;
+          if (!measured && home && !front && bayHash(i + seed * 7 + flags * 31, fl + Math.floor(Math.fround(len * 13))) > 0.86) continue;
+          let gap = measured ? 1e3 : bw;
+          if (measured) {
+            for (let j = 0; j < n; j++) if (i !== j) gap = Math.min(gap, Math.abs(x - row[j]));
+          }
+          if (gap < 0.37) continue;
+          const half = Math.min(broad ? 0.56 : 0.46, gap * 0.5 - 0.045);
+          const trim = Math.min(0.084, gap * 0.5 - half - 2e-3);
+          if (x - half - trim < lo2 || x + half + trim > hi2 || !fl && blocks(x, half + trim)) continue;
+          const panels = shutter && gap > 2 * half + (measured ? 0.9 : 1) && x - half - 0.44 > lo2 && x + half + 0.44 < hi2 && (fl || !blocks(x, half + 0.44));
+          for (let side = -1; side <= 1; side += 2) {
+            put(x + side * (half + trim * 0.5), trim, bottom - 0.023, top + 0.023, 0.048, CASING);
+            if (panels) put(x + side * (half + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
+          }
+          if (!front && !measured) {
+            put(x, 2 * half + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
+            put(x, 2 * half + 0.184, top + 0.018, top + 0.098, 0.071, LEDGE);
+          }
+        }
+      }
+      if (wood) {
+        if (leftClear) put(0.065, 0.13, found, eave - 0.024, 0.037, PILASTER);
+        if (rightClear) put(len - 0.065, 0.13, found, eave - 0.024, 0.037, PILASTER);
+        if (!(flags & 8)) for (const d of doors) {
+          const top = found + (cls === 3 || cls >= 14 ? 2.51 : 2.05);
+          if (top + 0.207 > eave || d - 0.727 < lo2 || d + 0.727 > hi2 || garages.some(([g, r]) => Math.abs(d - g) < r + 0.84) || doors.some((other) => other !== d && Math.abs(d - other) < 1.46)) continue;
+          for (let side = -1; side <= 1; side += 2) {
+            const x = d + side * 0.53;
+            put(x, 0.109, found, top, 0.087, PILASTER);
+            put(x, 0.14, found, found + 0.23, 0.119, LEDGE);
+            put(x, 0.149, top - 0.113, top, 0.125, LEDGE);
+          }
+          put(d, 1.286, top, top + 0.123, 0.113, FASCIA);
+          put(d, 1.403, top + 0.123, top + 0.206, 0.176, CROWN);
+        }
+      }
+      if (!(flags & 1) && (wood || cls === 14) && fh2 + knee - head > 0.26) {
+        put((lo2 + hi2) * 0.5, span, eave - 0.183, eave - 0.092, 0.063, FASCIA);
+        put((lo2 + hi2) * 0.5, span, eave - 0.092, eave - 0.019, 0.118, CROWN);
+      }
+      if (used === STRIDE * LIMIT) break;
+    }
+    return data.slice(0, used);
+  }
+  var VERT = (
+    /* glsl */
+    `
+attribute vec3 iCentre, iSize;
+attribute vec2 iTangent, iFinish;
+uniform vec3 uSunCol;
+uniform float uDetailRange;
+${PALETTE}
+varying vec3 vRel, vLocal;
+flat varying vec3 vT, vY, vPaint;
+flat varying vec4 vSize;
+void main() {
+  vec3 origin = (modelMatrix*vec4(iCentre,1.)).xyz;
+  float ease = (1.-smoothstep(.67*uDetailRange,uDetailRange,length(origin))) *
+    smoothstep(.06,.22,uSunCol.r);
+  if (ease < .035) { gl_Position = vec4(2.,2.,2.,1.); return; }
+  vT = normalize(mat3(modelMatrix)*vec3(iTangent.x,0.,iTangent.y));
+  vY = normalize(modelMatrix[1].xyz);
+  vec3 outward = cross(vT,vY);
+  vLocal = position*iSize;
+  // Pull back into the original painted trim as its depth becomes subpixel.
+  vLocal.z = mix(-.007,vLocal.z,ease);
+  vRel = origin + vLocal.x*vT + vLocal.y*vY + vLocal.z*outward;
+  vSize = vec4(iSize,iFinish.y);
+  float code = -1.-iFinish.x;
+  if (iFinish.x >= 0.) vPaint = photoWall(rgb565(iFinish.x));
+  else if (iFinish.y == 1.) vPaint = accentColor(code);
+  else vPaint = trimColor(floor(code/4096.),mod(floor(code/256.),16.),mod(code,256.));
+  gl_Position = projectionMatrix*viewMatrix*vec4(vRel,1.);
+}
+`
+  );
+  var FRAG = (
+    /* glsl */
+    `
+precision highp float;
+${ATMOS}
+${SHADOW}
+uniform float uWet, uWinter;
+varying vec3 vRel, vLocal;
+flat varying vec3 vT, vY, vPaint;
+flat varying vec4 vSize;
+void main() {
+  // Local space derivatives keep the normal stable even on the narrow
+  // returns. Round the lit arris analytically on the front face.
+  vec3 n = normalize(cross(dFdx(vLocal),dFdy(vLocal)));
+  vec2 d = .5*vSize.xy-abs(vLocal.xy);
+  vec2 px = max(fwidth(vLocal.xy),vec2(.0004));
+  vec2 edge = 1.-smoothstep(vec2(0.),vec2(.009)+px,d);
+  vec2 sharp = 1.-smoothstep(vec2(.005),vec2(.032),px);
+  float k = vSize.w;
+  vec3 alb = vPaint;
+  if (n.z>.5) {
+    n.xy += sign(vLocal.xy)*edge*sharp*.65;
+    if (k==1.) {
+      // Recessed louver field, stiles and solid central rail. Integrate
+      // the grooves to their mean when several slats enter one pixel.
+      float inset = min(min(d.x-.039,d.y-.059),abs(vLocal.y)-.031);
+      float aa = min(.016,max(px.x,px.y));
+      float field = smoothstep(-aa,aa,inset);
+      float phase = fract((vLocal.y+.5*vSize.y)/.053);
+      float slat = smoothstep(0.,.81,phase)*(1.-smoothstep(.84,1.,phase));
+      alb *= 1.-field*(.19+sharp.y*(.26-.49*slat));
+      alb *= 1.-.25*(1.-smoothstep(.0,.011+aa,abs(inset)))*sharp.x;
+      n.y += field*sharp.y*(.92*slat-.16);
+    } else {
+      // Routing in the casing and a projecting round on the cornice.
+      float vertical = float(k==0. || k==3.);
+      float run = mix(vLocal.y,vLocal.x,vertical);
+      float groove = mix(d.y,d.x,vertical)-.016;
+      float level = mix(sharp.y,sharp.x,vertical);
+      alb *= 1.-level*.24*(1.-smoothstep(0.,.005,abs(groove)));
+      n.xy += vec2(vertical,1.-vertical)*sign(run)*level*sign(groove)*
+        (1.-smoothstep(0.,.007,abs(groove)))*.32;
+      if (k==5.) n.y += .85*sin(vLocal.y*107.)*sharp.y;
+      if (k==3.) alb *= 1.-.08*sharp.x*(1.-smoothstep(.022,.031,abs(run)));
+    }
+  } else {
+    // Occlusion where the return meets the clapboard.
+    alb *= mix(.49,.96,smoothstep(.0,.85,vLocal.z/vSize.z));
+  }
+  vec3 N = normalize(mat3(vT,vY,cross(vT,vY))*n);
+  vec3 P = uCam+vRel, up = normalize(vec3(0.,-P.y,-P.z));
+  vec3 L, sunE;
+  vec3 E = irradiance(P,N,up,L,sunE);
+  float visibility = sunShadow(vRel,N,L);
+  E -= sunE*max(dot(N,L),0.)*(1.-visibility);
+  float gloss = pow(max(dot(N,normalize(L-normalize(vRel))),0.),38.);
+  alb *= 1.-.35*uWet;
+  alb = mix(alb,vec3(.81,.845,.88),uWinter*smoothstep(.65,.98,dot(N,up)));
+  vec3 col = alb*(E+headlamp(vRel,N))*1.55 +
+    sunE*visibility*gloss*(.033+.081*uWet)*max(dot(N,L),0.);
+  vec3 T, S;
+  atmosphere(P,T,S);
+  gl_FragColor = vec4(col*T+S,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+  var materials = /* @__PURE__ */ new WeakMap();
+  function attachFacadeDetail(terrain, t, h) {
+    const range = Math.min(148, terrain.houseR - 58);
+    if (range < 40) return;
+    const records = facadeInstances(h);
+    if (!records.length) return;
+    const g = new gl();
+    g.setAttribute("position", new At([
+      -0.5,
+      -0.5,
+      0,
+      0.5,
+      -0.5,
+      0,
+      0.5,
+      0.5,
+      0,
+      -0.5,
+      0.5,
+      0,
+      -0.5,
+      -0.5,
+      1,
+      0.5,
+      -0.5,
+      1,
+      0.5,
+      0.5,
+      1,
+      -0.5,
+      0.5,
+      1
+    ], 3));
+    g.setIndex([4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]);
+    const buf = new Zh(records, STRIDE);
+    for (const [key3, n, i] of [["iCentre", 3, 0], ["iTangent", 2, 3], ["iSize", 3, 5], ["iFinish", 2, 8]])
+      g.setAttribute(key3, new Wi(buf, n, i));
+    g.instanceCount = records.length / STRIDE;
+    g.boundingSphere = t.mesh.geometry.boundingSphere.clone();
+    let mat = materials.get(terrain);
+    if (!mat) {
+      mat = new Rn({
+        uniforms: { ...terrain.U, uDetailRange: { value: range } },
+        defines: { ...terrain.defines },
+        vertexShader: VERT,
+        fragmentShader: FRAG
+      });
+      materials.set(terrain, mat);
+    }
+    const part = new Ce(g, mat);
+    part.matrixAutoUpdate = false;
+    part.visible = false;
+    part.userData.detailRange = range;
+    (t.parts || (t.parts = [])).push(part);
+    terrain.scene.add(part);
+  }
+
   // src/forest.js
   var V2 = (x, y, z) => new C(x, y, z);
   var TAU2 = Math.PI * 2;
@@ -24693,7 +25243,10 @@ void main() {
         if (id2 === void 0) {
           const x = qx2 * R2.x, z = qz * R2.z, P3 = V2(C3.x + c * x + s30 * z, C3.y + qy2 * R2.y, C3.z - s30 * x + c * z);
           const nx2 = qx2 / R2.x, ny2 = qy2 / R2.y, nz = qz / R2.z, N = V2(c * nx2 + s30 * nz, ny2, -s30 * nx2 + c * nz).normalize();
-          const shade = tint * (0.72 + 0.28 * (qy2 * 0.5 + 0.5));
+          const ripple = Math.sin(qx2 * 7.3 + qz * 4.9 + qy2 * 5.7 + C3.x * 3.6 + C3.z);
+          const k = 1 + ripple * (part === 2 ? 0.1 : 0.081);
+          P3.sub(C3).multiplyScalar(k).add(C3);
+          const shade = tint * (0.86 + 0.19 * qy2 + 0.074 * ripple);
           id2 = this.vertex(P3, N, colour.map((v) => v * shade), part);
           ids.set(key3, id2);
           (this.unit || (this.unit = []))[id2] = [qx2, qy2, qz];
@@ -24736,11 +25289,11 @@ void main() {
       for (let k = 0; k < profile.length; k++) {
         const [y, radius] = profile[k], row = [];
         for (let i = 0; i < sides2; i++) {
-          const angle = i * TAU2 / sides2 + 0.17 + 0.065 * Math.sin(k * 1.2);
-          const r = radius * (0.91 + 0.09 * Math.sin(i * 2.1 + k * 0.8));
+          const angle = i * TAU2 / sides2 + 0.17 + 0.15 * Math.sin(k * 1.2);
+          const r = radius * (0.89 + 0.11 * Math.sin(i * 2.1 + k * 0.8));
           const px2 = Math.cos(angle) * r + 0.045 * Math.sin(k * 0.7), pz = Math.sin(angle) * r + 0.045 * Math.cos(k * 1.1);
           const shade = 0.74 + 0.23 * (y - 3.25) / 11.15;
-          row.push(this.vertex(V2(px2, y + radius * 0.045 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
+          row.push(this.vertex(V2(px2, y + radius * 0.092 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
         }
         rings.push(row);
       }
@@ -24801,13 +25354,17 @@ void main() {
   };
   function plainTreeGeometry() {
     const b = new ForestMesh();
-    for (const [x, y, z, rx2, ry2, rz, yaw, tint] of [
-      [-1.45, 7.25, 0.65, 2.05, 2.25, 1.9, 0.25, 0.94],
-      [1.35, 7.7, 1.05, 2.25, 2.25, 1.95, -0.3, 0.98],
-      [0.7, 8.05, -1.55, 1.9, 2.4, 2.05, 0.6, 0.96],
-      [-1.1, 9.6, -0.35, 2.3, 2.65, 2.1, -0.18, 0.98],
-      [0.6, 10.5, 0.6, 2.1, 2.3, 1.9, 0.45, 1]
-    ]) b.lobe(V2(x, y, z), V2(rx2, ry2, rz), yaw, [0.05, 0.1, 0.029], 0, tint);
+    for (const [x, y, z, rx2, ry2, rz, yaw, tint, facets] of [
+      [-1.43, 7.72, 0.62, 2.07, 2.43, 2.13, 0.23, 0.92, 20],
+      [1.54, 7.94, 1.04, 2.03, 2.37, 2.21, -0.36, 0.97, 20],
+      [0.52, 8.39, -1.52, 2.31, 2.59, 2.14, 0.65, 0.95, 20],
+      [-0.54, 10.17, -0.13, 2.42, 2.66, 2.26, -0.12, 1.06, 20],
+      [-2.43, 6.84, -0.71, 1.35, 1.54, 1.68, 0.62, 0.87, 8],
+      [0.28, 7.39, 2.39, 1.74, 1.76, 1.49, -0.31, 0.91, 8],
+      [2.27, 8.23, -1.14, 1.46, 1.75, 1.39, 0.46, 0.99, 8],
+      [1.14, 10.25, 0.89, 1.61, 1.77, 1.74, -0.41, 1.04, 8],
+      [-1.46, 9.54, -1.45, 1.72, 1.64, 1.38, 0.79, 1.02, 8]
+    ]) b.lobe(V2(x, y, z), V2(rx2, ry2, rz), yaw, [0.05, 0.1, 0.029], 0, tint, facets);
     b.evergreen();
     b.trunk(-0.5, 0.8, 0.52, 0.34, 5);
     b.trunk(0.8, 5.6, 0.34, 0.18, 5);
@@ -24853,8 +25410,10 @@ void main() {
       [5.9, 6.3, -5.5, 8.5, 8.3, 8.6, -0.3, 0.99],
       [-5.7, 7.2, 6.3, 9, 8.4, 8, 0.55, 1],
       [6.3, 6.8, 5.4, 8.7, 8.5, 8.8, -0.2, 0.98],
-      [0.3, 8.9, -0.1, 8, 8.35, 7.8, 0.11, 1]
+      [0.3, 7.9, -0.1, 8, 8.35, 7.8, 0.11, 1]
     ]) b.lobe(V2(x, y, z), V2(rx2, ry2, rz), yaw, [0.034, 0.074, 0.022], 2, tint);
+    b.lobe(V2(-4.7, 10.1, 3.1), V2(4.1, 6.7, 3.8), 0.51, [0.03, 0.069, 0.025], 2, 1.08, 8);
+    b.lobe(V2(4.8, 9.1, -2.4), V2(4.8, 6.1, 4.6), -0.27, [0.042, 0.085, 0.024], 2, 1.02, 8);
     b.fit(2, 16, 17, false);
     return b.geometry();
   }
@@ -27199,6 +27758,8 @@ void main() {
       roof.setAttribute("position", new me(rp, 3));
       roof.computeVertexNormals();
       this.bldGeo = merge([part(col(box, 1, 1, 1), 2), part(col(roof, 0.3, 0.27, 0.26), 1)]);
+      const housing = part(col(box.clone(), 0.25, 0.24, 0.22), 3);
+      this.districtGeo = this.game.qualityName === "low" ? this.bldGeo : merge([this.bldGeo, housing]);
       const mk = (kind, fade, fadeIn, extra) => new Rn({
         vertexShader: SCATTER_VS,
         fragmentShader: LIT_FS,
@@ -28182,7 +28743,7 @@ void main() {
         const on2 = nearPass ? t.d - t.rad < nearFar : t.d + t.rad > nearFar;
         t.mesh.visible = on2 && t.plain !== false;
         if (t.far) t.far.visible = t.mesh.visible;
-        if (t.parts) for (const pm of t.parts) pm.visible = t.mesh.visible;
+        if (t.parts) for (const pm of t.parts) pm.visible = t.mesh.visible && (!pm.userData.detailRange || t.d - t.rad < pm.userData.detailRange);
         if (t.near && t.nm) for (const m of t.nm) m.visible = on2 && m.userData.want;
       }
     }
@@ -28310,6 +28871,7 @@ void main() {
         t.rad = rad2 + 2;
         t.kind = m.kind;
         this.scene.add(mesh2);
+        if (m.kind === "houses") attachFacadeDetail(this, t, h);
         return;
       }
       const n = m.data.length / m.stride;
@@ -28392,7 +28954,7 @@ void main() {
       }
       const d = m.data, st = m.stride;
       const inv = new Ht().copy(basis).transpose();
-      const geo = m.kind === "trees" ? this.treeGeo : m.kind === "ftrees" ? this.farTreeGeo : m.kind === "under" ? this.leafGeos.hi[7] : m.kind === "grass" ? this.grassGeo : m.kind === "corn" ? this.cornGeo : m.kind === "clumps" ? this.clumpGeo : m.kind === "poles" ? this.poleGeo : m.kind === "cars" ? this.carGeo : m.kind === "signs" ? this.signGeo : m.kind === "power" ? this.towerGeo : m.kind === "boards" ? this.boardGeo : this.bldGeo;
+      const geo = m.kind === "trees" ? this.treeGeo : m.kind === "ftrees" ? this.farTreeGeo : m.kind === "under" ? this.leafGeos.hi[7] : m.kind === "grass" ? this.grassGeo : m.kind === "corn" ? this.cornGeo : m.kind === "clumps" ? this.clumpGeo : m.kind === "poles" ? this.poleGeo : m.kind === "cars" ? this.carGeo : m.kind === "signs" ? this.signGeo : m.kind === "power" ? this.towerGeo : m.kind === "boards" ? this.boardGeo : this.districtGeo;
       const mat = m.kind === "trees" ? this.treeMat : m.kind === "ftrees" ? this.farTreeMat : m.kind === "under" ? this.underMat : m.kind === "grass" ? this.grassMat : m.kind === "corn" ? this.cornMat : m.kind === "clumps" ? this.clumpMat : m.kind === "poles" ? this.poleMat : m.kind === "cars" ? this.carMat : m.kind === "signs" ? this.signMat : m.kind === "power" ? this.towerMat : m.kind === "boards" ? this.boardMat : this.bldMat;
       const mesh = new bo(geo, mat, n);
       const inst = new Float32Array(n * 4);
@@ -28622,6 +29184,7 @@ uniform float uParked;     // the share of the kerbside spaces taken just now (m
 #endif
 attribute vec4 aInst;      // trees: tint, species.  buildings: seed, roof rise (m), cladding, class
 #ifdef BLD
+uniform vec3 uSunCol;
 attribute vec4 aRoof;      // the roof's colour from the aerial (sRGB), w 2 where there is one
 attribute vec4 aWall;      // the walls' colour from the street photos (sRGB), w 2 where there is one
 attribute vec4 aCen;       // the building's origin (tile frame): a box and the detailed model switch at its distance;
@@ -28793,7 +29356,7 @@ void main() {
     float thrB = mix(uFadeIn.x, uFadeIn.y, jit), cB = smoothstep(thrB - 32.0, thrB - 2.0, dc);
     vVeg = vec2(cB, fract(jit * 3.71 + 0.11));
     float f = (cB > 0.002 ? 1.0 : 0.0) * step(dc, mix(uFade.x, uFade.y, jit) * reach);
-    if (aPart > 1.5) pos.xz *= 1.0 + 0.5 / max(sc.xz, vec2(1.0));
+    if (aPart > 1.5 && aPart<2.5) pos.xz *= 1.0 + 0.5 / max(sc.xz, vec2(1.0));
   #elif defined(COVER)
     // a pole, a car, a sign or a tower goes over the 40 m round its own point in uFade, in a share of its coverage, so
     // the street's things thin out where their tiles end instead of switching off
@@ -28858,6 +29421,24 @@ void main() {
     #else
       if (uWinter > 0.5 && aInst.y < 0.5 && aPart < 1.5) vVeg.x *= 0.3;
     #endif
+  #endif
+  #ifdef BLD
+    if(aPart>2.5) {
+      float ratio=fract(jit*37.31+.13), height=fract(jit*63.7+.19);
+      float area=sc.x*sc.z;
+      float show=smoothstep(.06,.22,uSunCol.x)*(1.-smoothstep(850.,1220.,dc));
+      if(aInst.y>.3 || min(sc.x,sc.z)<7. || sc.y<5.1 ||
+          area<145.+175.*ratio || show<.002 || keep*f<.5) {
+        gl_Position=vec4(0.,0.,2.,1.);return;
+      }
+      // Set a narrow unit back from the parapet. Compact fans on
+      // low stores, progressively larger lift rooms on tall blocks.
+      float large=smoothstep(13.,42.,sc.y);
+      vec2 span=min(vec2(5.3,3.1)+large*vec2(10.,6.),sc.xz*vec2(.47,.36));
+      vec2 offset=(fract(jit*vec2(83.41,28.13))-.5)*.8;
+      pos.xz=(pos.xz*span*(.62+.38*ratio)+offset*(sc.xz-span))/sc.xz;
+      pos.y=1.+(pos.y*(.68+.63*height+1.89*large)*show-.084)/sc.y;
+    }
   #endif
   pos *= keep * f;
   #ifdef FOLIAGE
@@ -28982,6 +29563,11 @@ void main() {
     if (aWall.w > 1.5 && aPart > 1.5) vCol = photoWall(aWall.rgb);
     vAux = aInst.x / 255.0;
     vEnvelope=vec4(sc,aInst.z);
+    if(aPart>2.5) {
+      vStyle=1.;
+      vCol=mix(vec3(.19,.196,.193),vec3(.42,.404,.358),fract(aInst.x*.6767))*
+           (normal.y>.5 ? 1. : .59);
+    }
   #endif
   gl_Position = projectionMatrix * viewMatrix * wp;
 }
@@ -30088,58 +30674,263 @@ void main() {
         }
       }
     }
-    const bump = (x) => Math.exp(-x * x);
-    sheet(116, 32, (u, v) => {
-      const a = u * 2 - 1, s30 = Math.abs(a);
-      const f = 0.929 + v * 1.34;
-      const y = 0.956 - 0.089 * v - 0.064 * Math.max(0, (v - 0.78) / 0.22) ** 1.6 - 0.04 * a * a - 0.061 * s30 ** 10 + 0.025 * bump((s30 - 0.68 - 0.062 * v) / 0.102) - 0.011 * bump((s30 - 0.84) / 0.043) + 0.012 * bump((s30 - 0.366 - 0.092 * v) / 0.066) + 0.019 * bump(a / 0.47) * (1 - 0.54 * v);
-      return [a * (0.902 - 0.056 * v * v * v), y, -f];
-    }, (u, v) => [0.48, 0.057, 0.042].map((x) => x * (0.65 + 0.35 * Math.min(1, v * 8))));
-    const dash = (x, f) => 0.944 - 0.042 * x * x + 0.063 * bump((x + 0.31) / 0.239) * bump((f - 0.63) / 0.217);
-    sheet(92, 34, (u, v) => {
-      const x = u * 1.79 - 0.895, f = 0.27 + v * 0.704;
-      return [x, dash(x, f) - 0.083 * (1 - v) ** 6, -f];
-    }, (u, v) => v > 0.94 ? rubber : pad);
-    const strip = (l, r, f, w, z, col) => sheet(60, 4, (u, v) => {
-      const x = l + (r - l) * u, d = f + v * w;
-      return [x, dash(x, d) + z + 13e-4 * Math.sin(v * Math.PI), -d];
-    }, col);
-    strip(-0.88, 0.88, 0.918, 0.03, 7e-3, rubber);
-    strip(-0.88, 0.88, 0.919, 6e-3, 9e-3, trim);
-    strip(-0.8, 0.79, 0.71, 5e-3, 3e-3, rubber);
-    strip(-0.8, 0.79, 0.705, 4e-3, 3e-3, [0.05, 0.047, 0.041]);
-    for (let i = 0; i < 2; i++) {
-      const x = -0.654 + i * 0.681;
-      strip(x, x + 0.622, 0.756, 0.073, 3e-3, rubber);
-      for (let j = 0; j < 4; j++) strip(x, x + 0.622, 0.759 + j * 0.018, 5e-3, 6e-3, trim);
-      for (let j = 0; j < 15; j++) {
-        const at = x + 0.016 + j * 0.042;
-        sheet(1, 4, (u, v) => {
-          const X = at + 3e-3 * u, f = 0.757 + 0.07 * v;
-          return [X, dash(X, f) + 8e-3, -f];
-        }, pad);
+    const tau = 2 * Math.PI, bell = (x) => Math.exp(-x * x), scale = (c, t) => c.map((v) => v * t);
+    const graphite = [0.032, 0.033, 0.036], alloy = [0.165, 0.166, 0.163], thread = [0.212, 0.142, 0.078];
+    const dark = [3e-3, 32e-4, 35e-4], leather = [0.012, 0.012, 0.013];
+    const enamel = (v, t) => scale([0.461, 0.047, 0.032], (0.83 + 0.17 * Math.min(v * 7, 1)) * t);
+    const gap = (v) => 0.744 - 0.082 * (1.34 * v - 0.071);
+    const width = (v) => 0.905 - 0.062 * v ** 4;
+    const bonnet = (x, v, z = 0) => {
+      const r = Math.abs(x), a = r / width(v), f = 0.929 + v * 1.34;
+      const c = r - (0.52 - 0.05 * (f - 1));
+      const y = 0.953 - 0.085 * v - 0.073 * Math.max(0, (v - 0.76) / 0.24) ** 1.65 - 0.032 * a * a - 0.067 * a ** 12 + 0.019 * bell(c / 0.075) - 8e-3 * bell((c - 0.082) / 0.042) + 0.014 * bell((r - 0.295 - 0.091 * v) / 0.094) + 0.016 * bell(r / 0.38) * (1 - 0.6 * v) + 0.026 * bell((a - 0.89) / 0.087);
+      return [x, y + z, -f];
+    };
+    sheet(96, 28, (u, v) => bonnet((2 * u - 1) * (gap(v) - 9e-3), v), (u, v) => enamel(v, 1));
+    for (const sign of [-1, 1]) {
+      sheet(
+        20,
+        28,
+        (u, v) => bonnet(sign * (gap(v) + 9e-3 + (width(v) - gap(v) - 9e-3) * u), v),
+        (u, v) => enamel(v, 0.94 - 0.19 * u ** 3)
+      );
+      for (const wing of [-1, 1]) {
+        sheet(
+          6,
+          28,
+          (u, v) => bonnet(sign * (gap(v) + wing * (27e-4 + 63e-4 * u)), v, -4e-3 * (1 - u) ** 3),
+          (u, v) => enamel(v, 0.87 + 0.13 * u)
+        );
+      }
+      sheet(1, 28, (u, v) => bonnet(sign * (gap(v) + 8e-3 * (u - 0.5)), v, -39e-4), dark);
+    }
+    const mask = (x) => bell((x + 0.31) / 0.243);
+    const dash = (x, f) => 0.947 - 0.041 * x * x + 0.059 * mask(x) * bell((f - 0.628) / 0.195) - 0.013 * bell((f - 0.841) / 0.061) - 0.076 * Math.max(0, (0.61 - f) / 0.35) ** 4;
+    const base = (x) => 0.957 - 0.091 * x * x;
+    const seat = (x, f, z) => [x, dash(x, f) + z, -f];
+    sheet(88, 32, (u, v) => {
+      const x = 1.84 * u - 0.92;
+      return seat(x, 0.26 + v * (base(x) - 0.26), 0);
+    }, (u, v) => scale(pad, 0.64 + 0.52 * bell((v - 0.68) / 0.19)));
+    function rail(n, profile, path, col, turn = false) {
+      sheet(n, profile.length - 1, (u, v) => {
+        const [b, h] = profile[Math.round(v * (profile.length - 1))];
+        return path(u, b, h);
+      }, typeof col === "function" ? (u, v) => col(Math.round(v * (profile.length - 1)), u) : col, turn);
+    }
+    rail(
+      64,
+      [[0, -0.018], [0, 1e-3], [-0.012, 0.01], [-0.026, 0.011], [-0.032, 3e-3], [-0.048, -5e-3]],
+      (u, b, h) => {
+        const x = u * 1.84 - 0.92;
+        return seat(x, base(x) + b, h);
+      },
+      (i) => i === 3 ? trim : rubber
+    );
+    const arc = (x) => 0.674 + 0.037 * mask(x) - 0.034 * x * x;
+    rail(
+      112,
+      [[-0.032, -3e-3], [-0.013, 4e-3], [-6e-3, 7e-3], [0, 6e-3], [4e-3, 2e-3], [6e-3, 1e-3], [0.011, 3e-3], [0.015, 0]],
+      (u, b, h) => {
+        const x = 1.8 * u - 0.9;
+        return seat(x, arc(x) + b, h);
+      },
+      (i) => [pad, leather, graphite, pad, rubber, alloy, trim, dark][i]
+    );
+    for (const offset of [-0.022, -0.03]) {
+      rail(
+        100,
+        [[-17e-4, -1e-3], [0, 18e-4], [17e-4, 0]],
+        (u, b, h) => {
+          const x = u * 1.48 - 0.74;
+          return seat(x, arc(x) + offset + b, h + 2e-3);
+        },
+        rubber
+      );
+      for (let j = 0; j < 134; j++) {
+        const at = -0.738 + j * 0.011;
+        sheet(3, 2, (u, v) => {
+          const x = at + 77e-4 * u;
+          return seat(
+            x,
+            arc(x) + offset + 18e-4 * (v - 0.5) + 7e-4 * u,
+            2e-3 + 35e-4 * Math.sin(Math.PI * u) + 5e-4 * Math.sin(Math.PI * v)
+          );
+        }, thread);
       }
     }
-    function wiper(point, radius, col) {
-      sheet(28, 8, (u, v) => {
-        const p = point(u), t = v * Math.PI * 2, w = radius(u);
-        return [p[0], p[1] + w * Math.cos(t), p[2] + w * 1.23 * Math.sin(t)];
-      }, col);
+    for (const side of [-1, 1]) {
+      const jet = (u, b, z) => {
+        const x = side * (0.051 + 0.669 * u);
+        const f = 0.797 + 0.027 * mask(x) - 0.039 * u * u + b * (1 - 0.33 * (2 * u - 1) ** 8);
+        return seat(x, f, z);
+      };
+      rail(
+        48,
+        [
+          [-0.054, -2e-3],
+          [-0.049, 5e-3],
+          [-0.044, 0.01],
+          [-0.039, 9e-3],
+          [-0.036, 3e-3],
+          [0.036, 3e-3],
+          [0.039, 9e-3],
+          [0.044, 0.01],
+          [0.049, 4e-3],
+          [0.054, -1e-3]
+        ],
+        jet,
+        (i) => [leather, trim, graphite, rubber, dark, dark, rubber, graphite, trim, leather][i]
+      );
+      for (let i = 0; i <= 4; i++) {
+        const b = (i - 2) * 0.015;
+        rail(
+          38,
+          [[b - 6e-3, 3e-3], [b - 3e-3, 0.01], [b + 1e-3, 0.011], [b + 2e-3, 4e-3]],
+          jet,
+          (j) => [dark, trim, graphite, dark][j]
+        );
+      }
+      for (let j = 0; j <= 16; j++) {
+        const at = 3e-3 + j * 0.062;
+        rail(
+          6,
+          [[-3e-3, 4e-3], [0, 0.012], [3e-3, 4e-3]],
+          (u, b, z) => jet(at + b, u * 0.081 - 0.0405, z),
+          (i) => i === 1 ? trim : rubber
+        );
+      }
+      rail(
+        20,
+        [[0.778, -2e-3], [0.81, 0.011], [0.843, 0.025], [0.848, 0.024], [0.854, 0.017], [0.92, 0.029], [0.936, -0.025]],
+        (u, x, z) => seat(side * x, 0.31 + u * (base(x) - 0.31), z),
+        (i) => [pad, graphite, trim, rubber, dark, pad, leather][i]
+      );
     }
-    for (const x of [-0.727, -0.022]) {
-      const base = (u) => 0.976 - 0.041 * (x + 0.678 * u) ** 2 + 0.012 * Math.sin(Math.PI * u);
-      const z = (u) => -0.993 + 0.062 * (1 - u) ** 2;
-      wiper((u) => [x + 0.678 * u, base(u), z(u)], () => 6e-3, rubber);
-      wiper((u) => [x + 0.678 * u, base(u) + 7e-3, z(u) + 3e-3], (u) => 25e-4 + 4e-3 * Math.sin(Math.PI * u), pad);
-      wiper((u) => [x + 0.308 + 0.374 * u, base(0.454 + 0.54 * u) + 0.016 - 0.023 * u, z(0.46) + 0.019 + 0.061 * u], (u) => 5e-3 + 3e-3 * u, trim);
-      wiper((u) => [x + 0.288 + 0.063 * u, base(0.46) + 0.012, z(0.46) + 9e-3], () => 0.012, rubber);
-      wiper((u) => [x + 0.306 + 0.028 * u, base(0.46) + 0.022, z(0.46) + 9e-3], () => 4e-3, trim);
+    rail(
+      24,
+      [[0.032, 0], [0.029, 4e-3], [0.023, 7e-3], [0.021, 2e-3], [0.017, 0.013], [9e-3, 0.018], [1e-3, 0.019]],
+      (u, r, h) => seat(r * Math.cos(u * tau), 0.835 + r * Math.sin(u * tau), h),
+      (i) => [rubber, trim, pad, dark, rubber, graphite, trim][i]
+    );
+    sheet(58, 6, (u, v) => {
+      const x = 1.822 * u - 0.911, f = base(x) - 0.018 + v * (1.038 - base(x));
+      return [x, 0.938 - 0.051 * x * x + 0.013 * Math.sin(v * Math.PI), -f];
+    }, rubber);
+    sheet(128, 2, (u, v) => bonnet((u - 0.5) * 1.808, 0, -0.092 * v), rubber);
+    function fastener(x, y, f, r, depth, metal) {
+      rail(
+        14,
+        [[1, -0.25], [1, 0.72], [0.86, 1], [0.52, 1], [0.42, 0.66], [1e-3, 0.66]],
+        (u, t, h) => [x + r * t * Math.cos(tau * u), y + h * depth, -f + r * t * Math.sin(tau * u)],
+        (i) => i === 2 || i === 3 ? metal : i === 1 ? trim : dark
+      );
     }
-    sheet(192, 18, (u, v) => {
-      const t = u * Math.PI * 2, a = v * Math.PI * 2;
-      const r = 0.176 + 0.0178 * Math.cos(a);
-      return [r * Math.sin(t), r * Math.cos(t), 0.019 * Math.sin(a)];
-    }, (u, v) => u < 9e-3 || u > 0.991 ? [0.21, 0.178, 0.124] : v > 0.35 && v < 0.42 && Math.floor(192 * u) % 2 === 0 ? [0.12, 0.087, 0.052] : [8e-3, 8e-3, 9e-3], true);
+    for (const [start, length] of [[-0.735, 0.68], [-0.018, 0.642]]) {
+      const blade = (u, b, z2) => {
+        const x2 = start + length * u, lift = Math.sin(Math.PI * u);
+        return [x2, 0.975 - 0.048 * x2 * x2 + 0.013 * lift + z2, -1.002 + 0.081 * x2 * x2 - 4e-3 * lift + b];
+      };
+      rail(24, [[-8e-3, 0], [-4e-3, 3e-3], [6e-3, 5e-3], [8e-3, -3e-3], [0, -6e-3], [-8e-3, 0]], blade, rubber);
+      rail(
+        24,
+        [[-0.011, 3e-3], [-6e-3, 0.013], [-3e-3, 0.015], [4e-3, 0.012], [9e-3, 5e-3], [8e-3, 3e-3]],
+        (u, b, h) => blade(u, b, h * (0.44 + 0.56 * Math.sin(Math.PI * u))),
+        (i) => [rubber, pad, trim, leather, rubber, dark][i]
+      );
+      for (const c of [0.032, 0.215, 0.758, 0.964]) {
+        rail(
+          3,
+          [[-0.01, -1e-3], [-8e-3, 0.012], [-2e-3, 0.015], [6e-3, 0.013], [0.01, 2e-3]],
+          (u, b, h) => blade(c + 0.015 * (u - 0.5), b, h * (0.68 + 0.32 * Math.sin(c * Math.PI))),
+          pad
+        );
+      }
+      const pin = 0.457;
+      rail(
+        6,
+        [[-0.016, -2e-3], [-0.016, 0.014], [-0.012, 0.025], [8e-3, 0.028], [0.014, 0.024], [0.016, 8e-3], [0.012, -3e-3]],
+        (u, b, h) => blade(pin + (u - 0.5) * 0.103, b, h * (0.57 + 0.43 * Math.sin(Math.PI * u))),
+        (i) => [rubber, leather, pad, graphite, trim, leather, dark][i]
+      );
+      const arm = (u, b, h) => {
+        const x2 = start + length * pin + 0.369 * u;
+        const d = 0.989 - 0.083 * x2 * x2 - 0.067 * u;
+        const y2 = 0.998 - 0.056 * x2 * x2 - 0.026 * u + 4e-3 * Math.sin(Math.PI * u);
+        return [x2, y2 + h, -d + b * (0.69 + 0.52 * u)];
+      };
+      rail(
+        20,
+        [[-0.011, -5e-3], [-0.011, 3e-3], [-8e-3, 6e-3], [6e-3, 6e-3], [0.011, 3e-3], [0.011, -4e-3], [0, -7e-3], [-0.011, -5e-3]],
+        arm,
+        (i) => [rubber, graphite, trim, pad, trim, rubber, rubber, rubber][i]
+      );
+      rail(
+        6,
+        [[-0.014, -7e-3], [-0.012, 8e-3], [-9e-3, 0.011], [0.01, 0.011], [0.013, 6e-3], [0.015, -8e-3]],
+        (u, b, h) => arm(0.63 + 0.27 * u, b, h),
+        (i) => i === 2 ? trim : pad
+      );
+      const [x, y, z] = arm(1, 0, 0);
+      fastener(x, y - 0.051, -z, 0.025, 0.057, pad);
+      fastener(x, y + 6e-3, -z, 0.011, 4e-3, graphite);
+      const [x1, y1, z1] = blade(pin, 0, 0.026);
+      fastener(x1, y1, -z1, 5e-3, 3e-3, alloy);
+    }
+    const rim = (u, v, gain = 0) => {
+      const t = u * tau, a = v * tau;
+      const swell = 33e-4 * bell((Math.abs(Math.cos(t)) - 0.35) / 0.22);
+      const r = 0.176 + (0.0183 + gain) * Math.cos(a) - swell * Math.max(-Math.cos(a), 0);
+      return [r * Math.sin(t), r * Math.cos(t), (0.0192 + gain + 0.24 * swell) * Math.sin(a)];
+    };
+    sheet(192, 20, rim, (u, v) => scale(leather, (0.83 + 0.29 * Math.sin(tau * v)) * (Math.abs(Math.cos(tau * u)) > 0.74 ? 1.32 : 0.81)), true);
+    sheet(8, 20, (u, v) => rim((u - 0.5) * 0.014, v, 9e-4), [0.119, 0.049, 0.022], true);
+    for (const side of [-1, 1]) {
+      sheet(
+        4,
+        20,
+        (u, v) => rim(side * 7e-3 + (u - 0.5) * 3e-3, v, 5e-4 + 13e-4 * Math.sin(u * Math.PI)),
+        (u, v) => u === 0.5 ? thread : leather,
+        true
+      );
+    }
+    for (let j = 0; j < 137; j++) {
+      sheet(2, 2, (u, v) => rim(
+        (j + 0.76 * u) / 137,
+        0.32 + 0.034 * v + 0.026 * u,
+        5e-4 + 16e-4 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v)
+      ), [0.145, 0.098, 0.057], true);
+    }
+    for (const angle of [-1.48, 1.48, Math.PI]) {
+      rail(
+        8,
+        [[-1, -0.011], [-1, 3e-3], [-0.82, 8e-3], [-0.72, 3e-3], [0.72, 3e-3], [0.82, 8e-3], [1, 3e-3], [1, -0.011]],
+        (u, w, z) => {
+          const t = 0.047 + 0.13 * u, a = w * (0.032 - 0.013 * Math.sin(Math.PI * u));
+          return [t * Math.sin(angle) + a * Math.cos(angle), t * Math.cos(angle) - a * Math.sin(angle), z - 0.017 * (1 - u)];
+        },
+        (i) => i === 2 || i === 5 ? alloy : graphite,
+        true
+      );
+    }
+    rail(
+      48,
+      [
+        [2e-3, -0.055],
+        [0.067, -0.052],
+        [0.083, -0.018],
+        [0.083, 4e-3],
+        [0.072, 0.01],
+        [0.068, 0.011],
+        [0.066, 9e-3],
+        [0.063, 0.014],
+        [0.039, 0.019],
+        [2e-4, 0.021]
+      ],
+      (u, r, h) => [r * Math.sin(tau * u), 0.835 * r * Math.cos(tau * u), h],
+      (i) => i === 5 ? trim : i === 6 ? rubber : pad,
+      true
+    );
     const geo = new Yt();
     geo.setAttribute("position", new At(pos, 3));
     geo.setAttribute("aCol", new At(color, 3));
@@ -31583,9 +32374,18 @@ void main() {
   #endif
   gl_FragColor=vec4(light,lit);
 }`;
+  var DISTANCE_FS = `
+uniform sampler2D nearDepth;
+uniform vec2 farPlanes;
+varying vec2 st;
+void main(){
+  float z=texture2D(nearDepth,st).r;
+  gl_FragColor=vec4(min(8192.,farPlanes.x/max(1.e-6,1.-z*farPlanes.y)),0.,0.,1.);
+}`;
   var DAYLIGHT_FS = `
 uniform sampler2D sceneLight;
-uniform sampler2D nearDepth, air;
+uniform sampler2D nearDepth, air, distant;
+uniform float hasDistance;
 uniform mat3 toWorld;
 uniform vec3 eye, sunTint;
 uniform float clockTime, wet, exposure;
@@ -31597,6 +32397,7 @@ varying vec2 st;
 vec3 positionAt(vec2 uv) {
   float z = texture2D(nearDepth, uv).x;
   float d = planes.x / (1.0 - z * planes.y);
+  if(z>=.99999994 && hasDistance>.5) d=texture2D(distant,uv).r;
   return vec3((uv * 2.0 - 1.0) * extent, -1.0) * d;
 }
 // A depth discontinuity to one side of a pixel is not its slope. Pick the
@@ -31620,7 +32421,8 @@ float obscurance(vec3 p, vec3 n, out vec3 bounced) {
   // the air. Move from joinery to an entire street instead of losing
   // the contact between adjacent buildings above the first few floors.
   float context=smoothstep(16.,285.,-p.z);
-  float radius=mix(1.65,17.,context);
+  float radius=mix(1.65,18.,context)+smoothstep(260.,1650.,-p.z)*34.;
+  float enclosure=0.;
   float reach = clamp(radius / metres, 3., 56.);
   float a = 1.9 * fract(dot(mod(gl_FragCoord.xy,2.0), vec2(.5,.25)));
   vec2 v = vec2(cos(a),sin(a));
@@ -31636,18 +32438,23 @@ float obscurance(vec3 p, vec3 n, out vec3 bounced) {
     // Include soft contact across a doorway and below a canopy.
     occ += cosine * (max(0.,1.-r2*.42)+.24*max(0.,1.-r2*.096));
     wide += cosine*max(0.,1.-r2/(radius*radius*1.7));
+    // The outer taps subtend separate portions of sky. A tall
+    // neighbour removes light over considerably more than a sill.
+    if(i>=5) enclosure+=cosine*max(0.,1.-r2/(radius*radius*4.3));
     // Integrate nearby reflected light on the outer spiral. Clamp
     // bright sources and skip sky, silhouettes and opposite pavements.
-    if (i>=6 && cosine>.06 && r2<3.8+context*88.) {
+    float exchange=radius*radius*1.93;
+    if (i>=4 && cosine>.036 && r2<exchange) {
       vec3 c=texture2D(sceneLight,st+pixel*texel).rgb;
-      bounced+=min(c,vec3(1.7))*cosine*max(0.,1.-r2/(3.8+context*88.));
+      vec3 neighbour=min(c,vec3(1.55));
+      bounced+=neighbour*cosine*max(0.,1.-r2/exchange);
     }
     v = mat2(-.73737,.67549,-.67549,-.73737) * v;
   }
   float nearWeight=1.-smoothstep(29.,129.,-p.z);
   float closeAO=occ*.201*nearWeight;
   float wideAO=wide*(.066+.169*context);
-  return min(closeAO+wideAO,.59);
+  return min(closeAO+wideAO+enclosure*.051,.645);
 }
 
 vec2 projectPoint(vec3 p) { return .5 - .5*p.xy/(extent*p.z); }
@@ -31682,13 +32489,38 @@ float shortShadow(vec3 p, vec3 n) {
   }
   return best*smoothstep(.12,.54,cosine)*(1.-smoothstep(28.,62.,-p.z));
 }
+// Project a segment towards the sun beyond the two light maps. Its
+// length scales with the projected footprint. Fade open edges and
+// thin occluders rather than shadowing everything behind a silhouette.
+float cityShadow(vec3 p,vec3 n) {
+  float lit=smoothstep(.12,.43,dot(n,viewLight));
+  if(lit==0. || viewLight.z>.97) return 0.;
+  float metres=max(.001,-2.*p.z*extent.y*texel.y);
+  float reach=clamp(metres*30.,28.,126.);
+  vec3 start=p+n*metres*.91;
+  float block=0.;
+  for(int j=1;j<=11;j++) {
+    float u=float(j)/11.;
+    float t=metres*1.18+reach*u*u;
+    vec3 q=start+t*viewLight;
+    vec2 uv=projectPoint(q);
+    if(border(uv)<.001) break;
+    vec3 hit=positionAt(uv);
+    float dz=hit.z-q.z;
+    float thickness=.39*t+metres*3.;
+    float covered=smoothstep(.39*metres,1.23*metres,dz)*
+      (1.-smoothstep(thickness*.51,thickness,dz))*smoothstep(.23*metres,1.46*metres,dot(hit-p,n));
+    block=max(block,covered*(1.-.76*u*u)*smoothstep(.001,.04,border(uv)));
+  }
+  return lit*block;
+}
 // An alpha above one is a material tag in the linear floating point
 // target. It saturates to opaque on the direct render path. A miss
 // retains the directional environment already shaded in the first pass.
 vec3 sceneReflection(vec3 c, vec3 p, vec3 n, float tag, float fade) {
   bool pane=tag>=5., hood=tag>=4. && !pane, water=tag>=3. && tag<4.;
   float amount=clamp(tag-floor(tag),0.,1.);
-  if(amount<.014 || -p.z>105. || (hood && -p.z>3.2)) return c;
+  if(amount<.014 || -p.z>(water?450.:(pane?220.:108.)) || (hood && -p.z>3.2)) return c;
   float slope=dot(n,viewUp);
   if (pane ? abs(slope)>.28 : slope<.74) return c;
   if (water) {
@@ -31697,9 +32529,15 @@ vec3 sceneReflection(vec3 c, vec3 p, vec3 n, float tag, float fade) {
     vec3 up=toWorld*viewUp;
     vec3 north=vec3(0.,up.z,-up.y);
     vec3 point=eye+toWorld*p;
-    vec2 m=vec2(point.x,atan(-point.y,-point.z)*30000.);
-    vec2 s=sin(vec2(dot(m,vec2(1.7,3.4))-clockTime*3.2,dot(m,vec2(-3.1,5.7))-clockTime*4.8));
-    n=transpose(toWorld)*normalize(up+(north*s.x+vec3(s.y,0.,0.))*(.013+.009*wet));
+    vec2 m=mod(vec2(point.x,atan(-point.z,-point.y)*30000.),256.)*.0245436926;
+    // The small ripples average away as they leave the pixel footprint.
+    // Use integer frequencies for a continuous wrap at 256 metres.
+    vec2 s=sin(vec2(dot(m,vec2(14.,9.)),dot(m,vec2(-6.,21.)))-clockTime*vec2(2.0,2.3));
+    vec2 chop=sin(vec2(dot(m,vec2(39.,68.)),dot(m,vec2(121.,-32.)))+
+      s-clockTime*vec2(4.3,5.4));
+    s=.74*s+chop*(1.-smoothstep(44.,193.,-p.z));
+    float surface=mix(.012+.007*wet,.0042,smoothstep(32.,325.,-p.z));
+    n=transpose(toWorld)*normalize(up+(north*s.x+vec3(s.y,0.,0.))*surface);
   }
   if(!water && !hood && !pane && wet>.01) {
     // Water rests in shallow hollows. Break up the road's reflected
@@ -31717,11 +32555,12 @@ vec3 sceneReflection(vec3 c, vec3 p, vec3 n, float tag, float fade) {
   if(dir.z>-.045 || (!pane && dot(dir,viewUp)<.016)) return c;
   float pixel=-2.*p.z*extent.y*texel.y;
   vec3 start=p+n*max(.018,pixel*.55);
-  float prev=0., t=max(.086,.012*(-p.z));
-  for(int i=0;i<16;i++){
+  float limit=water ? 1780. : (pane ? 320. : 129.);
+  float prev=0., t=max(.086,.02*(-p.z));
+  for(int i=0;i<21;i++){
     vec3 q=start+dir*t;
     vec2 at=projectPoint(q);
-    if(border(at)<=0. || t>115.) break;
+    if(border(at)<=0. || t>limit) break;
     float d=positionAt(at).z-q.z;
     if(d>0.) {
       float lo=prev, hi=t;
@@ -31737,16 +32576,23 @@ vec3 sceneReflection(vec3 c, vec3 p, vec3 n, float tag, float fade) {
       float tolerance=.08+.035*hi+pixel*3.;
       float confidence=1.-smoothstep(.28*tolerance,tolerance,abs(hit.z-b.z));
       confidence*=smoothstep(.002,.046,border(uv))*smoothstep(.015,.14,dot(hit-p,n));
-      confidence*=smoothstep(.06,.37,hi)*(1.-smoothstep(65.,112.,hi));
+      confidence*=smoothstep(.06,.37,hi)*(1.-smoothstep(.54*limit,limit,hi));
       if(confidence<.001) break;
       // Rough asphalt spreads highlights more than clear coat and
       // standing water. Neighbouring taps are stable as the view moves.
       float blur=pane?.56:(hood?.66:(water?.88:mix(2.25,.72,amount)));
       vec2 w=texel*blur;
       if(!hood && !water && !pane) w.y*=1.+min(.93,.053*hi);
+      if(water) w.y*=1.+min(3.8,.017*hi);
       vec3 rgb=texture2D(sceneLight,uv).rgb*.36;
       rgb+=.16*(texture2D(sceneLight,uv+w).rgb+texture2D(sceneLight,uv-w).rgb+
         texture2D(sceneLight,uv+vec2(w.x,-w.y)).rgb+texture2D(sceneLight,uv+vec2(-w.x,w.y)).rgb);
+      if(water) {
+        float distantK=smoothstep(30.,540.,hi);
+        vec3 scattering=textureLod(air,uv,.22+distantK*1.45).rgb;
+        rgb=mix(rgb,scattering,.14+.48*distantK)*vec3(.84,.92,.98);
+        amount=min(.84,amount*1.28);
+      }
       return mix(c,min(rgb,vec3(4.)),amount*fade*confidence);
     }
     prev=t; t=t*1.48+.079;
@@ -31781,17 +32627,22 @@ void main() {
     float k=mix(.44,.16,smoothstep(.38,1.4,coherence));
     c+=strength*k*edge*clamp(along-c,-.5*c,c*.65+vec3(.017));
   }
-  float contact=strength*(1.-smoothstep(380.,692.,-p.z));
+  float horizon=hasDistance*smoothstep(236.,580.,-p.z);
+  float contact=strength*(1.-smoothstep(1080.,2700.,-p.z));
   if(contact>.001) {
     vec3 bounced=vec3(0.);
     vec3 n=normalAt(p);
     float ao=obscurance(p,n,bounced);
-    if(p.z > -130.) {
-      if (scene.a>1.99) c=sceneReflection(c,p,n,scene.a,fade);
-      if (p.z< -1.9) c*=1.-vec3(.37,.34,.30)*fade*shortShadow(p,n);
+    if (scene.a>1.99 && p.z> -450.) {
+      float reach=scene.a>=3. && scene.a<4. ? 450. : 220.;
+      c=sceneReflection(c,p,n,scene.a,strength*(1.-smoothstep(.61*reach,reach,-p.z)));
     }
+    if (p.z< -1.9 && p.z> -63.) c*=1.-vec3(.37,.34,.30)*fade*shortShadow(p,n);
+    if (horizon>.001)
+      c*=1.-vec3(.52,.49,.42)*horizon*contact*cityShadow(p,n)*(1.-.47*wet);
     c *= 1. - contact*ao*vec3(1.,.97,.90);
-    c += contact*min(c*.28,bounced*.059*sqrt(max(vec3(.007),c)));
+    // Diffuse interreflection. Keep the receiving surface's pigment.
+    c += contact*min(c*.38,bounced*.073*sqrt(max(vec3(.007),c)));
   }
   if(fade>.001) {
 
@@ -31807,8 +32658,7 @@ void main() {
     c=mix(c,daylight,fade);
   }
   // Resolve the adjacent streets, the far terrain AND the visible
-  // opposite coast in the same exposure. No depth assumptions on the
-  // far pass. Its depth was cleared before rendering the foreground.
+  // opposite coast in the same exposure.
   vec4 inner=textureLod(air,st,.35);
   vec4 middle=textureLod(air,st,2.05);
   vec3 outer=textureLod(air,st,4.2).rgb;
@@ -31835,6 +32685,16 @@ void main() {
   float intensity=max(.0,dot(result,Y)*exposure);
   float shoulder=smoothstep(.32,1.85,intensity)*(1.-smoothstep(2.,5.,intensity));
   result*=1.-.14*shoulder;
+  // Preserve the colour of open shade. Hold sunlit red masonry
+  // inside the display gamut, especially in dense urban aerials.
+  float red=smoothstep(.035,.27,result.r-max(result.g,result.b));
+  float earth=red*smoothstep(4.,58.,-p.z)*(1.-smoothstep(2550.,6200.,-p.z));
+  result=mix(result,vec3(dot(result,Y)),.22*earth);
+  result*=1.-.105*earth;
+  float shade=1.-smoothstep(.038,.29,intensity);
+  result*=mix(vec3(1.019,1.008,.985),vec3(.975,1.034,1.073),shade);
+  float glow=smoothstep(.55,2.1,dot(middle.rgb,Y)*exposure);
+  result+=glow*.073*max(middle.rgb-result,vec3(0.));
   c=mix(c,result,strength);
   #ifdef ACCUMULATE
     vec3 lo=min(min(nw,ne),min(sw,se)), hi=max(max(nw,ne),max(sw,se));
@@ -31855,6 +32715,9 @@ void main() {
     const geo = new Yt();
     geo.setAttribute("position", new At([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
     const U = {
+      distant: { value: null },
+      farPlanes: { value: new et() },
+      hasDistance: { value: 0 },
       air: { value: null },
       toWorld: { value: new Wt() },
       eye: { value: null },
@@ -31900,16 +32763,25 @@ void main() {
       depthTest: false,
       toneMapped: false
     });
+    const saveDistance = new Rn({
+      uniforms: U,
+      vertexShader: vertex,
+      fragmentShader: DISTANCE_FS,
+      depthWrite: false,
+      depthTest: false,
+      toneMapped: false
+    });
     const plane = new Ce(geo, material);
     plane.frustumCulled = false;
     const scene = new xo(), camera = new Gs(-1, 1, 1, -1, 0, 1);
     scene.add(plane);
-    let rt, air, failed = false;
+    let rt, air, range, failed = false;
     function valid() {
       if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) === gl2.FRAMEBUFFER_COMPLETE) return true;
       renderer.setRenderTarget(null);
       rt?.dispose();
       air.dispose();
+      if (range) range.dispose();
       history?.dispose();
       failed = true;
       return false;
@@ -31927,6 +32799,9 @@ void main() {
         if (!rt || rt.width !== w || rt.height !== h) {
           rt?.dispose();
           air?.dispose();
+          if (range) range.dispose();
+          range = null;
+          U.distant.value = null;
           rt = null;
           if (history && !history.allocate(renderer, w, h)) history = null;
           material.defines = history ? { ACCUMULATE: 1 } : {};
@@ -31952,7 +32827,34 @@ void main() {
           renderer.setRenderTarget(rt);
           if (!valid()) return false;
         } else renderer.setRenderTarget(rt);
+        U.hasDistance.value = 0;
         U.strength.value = strength;
+        return true;
+      },
+      saveFar(cam) {
+        if (range === false) return false;
+        if (!range) {
+          range = new je(rt.width, rt.height, {
+            type: Pn,
+            format: Rl,
+            magFilter: Te,
+            minFilter: Te,
+            depthBuffer: false
+          });
+          renderer.setRenderTarget(range);
+          if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
+            renderer.setRenderTarget(rt);
+            range.dispose();
+            range = false;
+            return false;
+          }
+          U.distant.value = range.texture;
+        } else renderer.setRenderTarget(range);
+        U.farPlanes.value.set(cam.near, 1 - cam.near / cam.far);
+        plane.material = saveDistance;
+        renderer.render(scene, camera);
+        U.hasDistance.value = 1;
+        renderer.setRenderTarget(rt);
         return true;
       },
       finish(cam, world) {
@@ -31981,6 +32883,7 @@ void main() {
         plane.material = material;
         if (history) {
           renderer.setRenderTarget(history.prepare(cam));
+          if (U.hasDistance.value) U.endOfRange.value = 8192;
           renderer.render(scene, camera);
           history.commit();
           plane.material = display;
@@ -40100,6 +41003,7 @@ void main() {
         this.story.pass(false, split);
         r.render(this.scene, cam);
         const calls = r.info.render.calls, tris = r.info.render.triangles;
+        const saved = post && this.dayPass.saveFar(cam);
         r.clearDepth();
         cam.near = p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5, 40);
         cam.far = nearFar;
@@ -40116,7 +41020,7 @@ void main() {
         this.drawTris = tris + r.info.render.triangles;
         if (post) {
           this.dayPass.finish(cam, U);
-          const resolves = this.dayPass.accumulating ? 3 : 2;
+          const resolves = (this.dayPass.accumulating ? 3 : 2) + (saved ? 1 : 0);
           this.drawCalls += resolves;
           this.drawTris += resolves;
         }
