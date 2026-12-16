@@ -5345,6 +5345,7 @@
   }
   function roofExtrema(plan, planes, x0, y0, x1, y1, c2, s2) {
     let low = Infinity, peak2 = -Infinity, left, right, near, far;
+    let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
     const p = planes.slice();
     for (let i = 0; i < p.length; i += 3) {
       p[i] = c2 * planes[i] + s2 * planes[i + 1];
@@ -5353,6 +5354,10 @@
     function visit(x, y, boundary) {
       if (x < x0 - 1e-7 || x > x1 + 1e-7 || y < y0 - 1e-7 || y > y1 + 1e-7) return;
       if (!boundary && plan && !inside(plan, c2 * x - s2 * y, s2 * x + c2 * y)) return;
+      xmin = Math.min(xmin, x);
+      xmax = Math.max(xmax, x);
+      ymin = Math.min(ymin, y);
+      ymax = Math.max(ymax, y);
       let h = Infinity;
       for (let i = 0; i < p.length; i += 3) h = Math.min(h, p[i] * x + p[i + 1] * y + p[i + 2]);
       low = Math.min(low, h);
@@ -5405,7 +5410,14 @@
     }
     if (!Number.isFinite(peak2)) return null;
     const turn = Math.max(right - left, far - near) > 0.15 ? Number(right - left > far - near) : null;
-    return { low, peak: peak2, turn };
+    return { low, peak: peak2, turn, xmin, xmax, ymin, ymax };
+  }
+  function supportedSection(fit, x0, y0, x1, y1) {
+    if (!fit) return null;
+    const l = fit.xmin > x0 + 0.1 ? fit.xmin : x0, r = fit.xmax < x1 - 0.1 ? fit.xmax : x1;
+    const b = fit.ymin > y0 + 0.1 ? fit.ymin : y0, t = fit.ymax < y1 - 0.1 ? fit.ymax : y1;
+    if (l === x0 && r === x1 && b === y0 && t === y1 || r - l < 0.8 || t - b < 0.8) return null;
+    return [(l + r) / 2, (b + t) / 2, r - l, t - b];
   }
   function flatWings(plan, x0, y0, x1, y1) {
     if (!plan || plan.length === 1 && plan[0].length < 12 || plan.length > 6) return null;
@@ -8979,6 +8991,8 @@
       const nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
       if (ns && nv >= 3) {
         const plan = L2 ? null : districtPlan(dv, o, nv, ns);
+        const market = cls === CLS.COMM && !L2 && isQuincyMarket(mx, my, a, dv, o);
+        const trim2 = withProfile === "planes" && plan && !market;
         let p = o + 16 + nv * 4;
         for (let s2 = 0; s2 < ns; s2++) {
           const x0 = dv.getInt16(p, true) * 0.025, v0 = dv.getInt16(p + 2, true) * 0.025, x1 = dv.getInt16(p + 4, true) * 0.025, v1 = dv.getInt16(p + 6, true) * 0.025;
@@ -8994,9 +9008,9 @@
           if (x1 - x0 < 0.8 || v1 - v0 < 0.8 || !npl) continue;
           const rc2 = Math.cos(rot), rs = Math.sin(rot);
           const z = (qu, qv) => {
-            const u = rc2 * qu - rs * qv, v = rs * qu + rc2 * qv;
+            const u2 = rc2 * qu - rs * qv, v2 = rs * qu + rc2 * qv;
             let h = Infinity;
-            for (let q = 0; q < pl.length; q += 3) h = Math.min(h, pl[q] * u + pl[q + 1] * v + pl[q + 2]);
+            for (let q = 0; q < pl.length; q += 3) h = Math.min(h, pl[q] * u2 + pl[q + 1] * v2 + pl[q + 2]);
             return h;
           };
           const qm = (x0 + x1) / 2, vq = (v0 + v1) / 2, um = rc2 * qm - rs * vq, vm = rs * qm + rc2 * vq;
@@ -9013,16 +9027,38 @@
               continue;
             }
           }
-          const fit = !L2 && !flat2 ? roofExtrema(plan, pl, x0, v0, x1, v1, rc2, rs) : null;
+          const fit = !L2 && (!flat2 || trim2) ? roofExtrema(plan, pl, x0, v0, x1, v1, rc2, rs) : null;
           const eave2 = Math.max(fit?.low ?? Math.min(...corners), 2);
           const top = fit ? Math.max(fit.peak, Math.min(2.2, oldTop)) : oldTop, rise = top - eave2;
           const turn = fit?.turn ?? Number(Math.abs(zc - (zu0 + zu1) / 2) < Math.abs(zc - (zv0 + zv1) / 2));
-          const profile = withProfile === "planes" && fit && planeProfile(pl, rc2, rs, um, vm, x1 - x0, v1 - v0, turn, eave2, top);
-          if (profile) boxes.push([um, vm, x1 - x0, v1 - v0, eave2 + lift, rise, turn, yb, rot, profile]);
-          else if (rise < 1) boxes.push([um, vm, x1 - x0, v1 - v0, top + lift, 0, 0, yb, rot]);
-          else boxes.push([um, vm, x1 - x0, v1 - v0, eave2 + lift, rise, turn, yb, rot]);
+          let u = um, v = vm, width = x1 - x0, depth2 = v1 - v0;
+          let profile = withProfile === "planes" && fit && !flat2 && planeProfile(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
+          const cut = trim2 && supportedSection(fit, x0, v0, x1, v1);
+          if (cut) {
+            let [x, y, w2, d2] = cut;
+            const shape = !flat2 && planeProfile(pl, rc2, rs, rc2 * x - rs * y, rs * x + rc2 * y, w2, d2, turn, eave2, top);
+            if (shape || !profile) {
+              if (!shape && rise >= 1) {
+                if (turn) {
+                  y = vq;
+                  d2 = depth2;
+                } else {
+                  x = qm;
+                  w2 = width;
+                }
+              }
+              u = rc2 * x - rs * y;
+              v = rs * x + rc2 * y;
+              width = w2;
+              depth2 = d2;
+              profile = shape;
+            }
+          }
+          if (profile) boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot, profile]);
+          else if (rise < 1) boxes.push([u, v, width, depth2, top + lift, 0, 0, yb, rot]);
+          else boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot]);
         }
-        if (cls === CLS.COMM && !L2 && isQuincyMarket(mx, my, a, dv, o)) marketDistrict(boxes, lift, yb);
+        if (market) marketDistrict(boxes, lift, yb);
         parsed = boxes.length > 0;
       }
     }
@@ -9285,6 +9321,57 @@
       count++;
     }
     return { n: M2.n, count, pos: M2.pos.slice(0, M2.n * 3), nor: M2.nor.slice(0, M2.n * 4), uv: M2.uv.slice(0, M2.n * 2), w: M2.w.slice(0, M2.n * 4), m: M2.m.slice(0, M2.n * 4), c: M2.c.slice(0, M2.n * 3), k: M2.k.slice(0, M2.n * 4), j: M2.j.slice(0, M2.n * 4), t: M2.t.slice(0, M2.n * 4), l: M2.layoutStream(), dd: M2.anyLay ? M2.dd.slice(0, M2.n * 4) : null, idx: M2.idx.slice(0, M2.ni) };
+  }
+
+  // src/boston_colours.js
+  var colours = [
+    [47087, 9710, 37509, 4163576980, 1618565018, 15658700, null],
+    // way 241045785
+    [47328, 15724, 38161, 3028013183, 984024360, 6710835, null],
+    // way 241953128
+    [47329, 15824, 38265, 2043713338, 3419285195, 4465152, null],
+    // way 241953123
+    [49384, 21903, 39073, 2076928604, 72515345, 2236962, null],
+    // way 203020490
+    [50084, 19841, 41687, 1418107743, 483754309, 14540202, null],
+    // way 240390129
+    [50184, 20698, 42332, 907255184, 1464553700, 15658734, null],
+    // way 244539286
+    [51457, 20306, 42539, 2772912993, 1164320226, 15658734, null],
+    // way 408746620
+    [52226, 5031, 44722, 875971685, 2822096098, 9013390, null],
+    // way 132600548
+    [52259, 7032, 44705, 332211653, 3606798864, 12893614, null],
+    // way 32526782
+    [52305, 8212, 44643, 4277092961, 1991213162, 13683890, 6447967],
+    // way 32517839
+    [52306, 9132, 44761, 1880282307, 1504902789, 13615010, null],
+    // way 29650662
+    [52312, 7450, 44368, 2789257653, 3421684572, 11575688, null],
+    // way 32517290
+    [53095, 21059, 45359, 2859783545, 3219286083, 14540202, null],
+    // way 29740970
+    [54304, 7778, 46839, 2241029176, 4072217414, null, 15856622]
+    // way 29575544
+  ];
+  function rgb565(rgb) {
+    return Math.round((rgb >> 16) * 31 / 255) << 11 | Math.round((rgb >> 8 & 255) * 63 / 255) << 5 | Math.round((rgb & 255) * 31 / 255);
+  }
+  function applyBostonColours(reg, world2) {
+    if (reg.rx !== 18 || reg.ry !== 10 || reg.nBld !== 75870) return;
+    const { b, wall: wall3, roof, real, nBld } = reg;
+    if (!real || real.n !== nBld || real.off.length !== nBld + 1 || b?.length !== nBld * 12 || wall3?.length !== nBld || roof?.length !== nBld) return;
+    const { dv, base, off: off2 } = real;
+    const records = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    const fits = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+    const overrides = world2.overrides?.get(regionKey(reg.rx, reg.ry));
+    for (const [i, x, y, row, fit, paint, top] of colours) {
+      const p = i * 12, start = base + off2[i], end = base + off2[i + 1];
+      if (records.getUint16(p, true) !== x || records.getUint16(p + 2, true) !== y || checksum(b.subarray(p, p + 12)) !== row || end <= start || end > fits.length || checksum(fits.subarray(start, end)) !== fit) continue;
+      if (world2.isHidden(reg, i) || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
+      if (paint !== null && !wall3[i]) wall3[i] = rgb565(paint);
+      if (top !== null && !roof[i]) roof[i] = rgb565(top);
+    }
   }
 
   // src/feat.js
@@ -17682,8 +17769,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const r = await all[i];
         if (r.err) throw r.err;
         const e = r.e;
-        if (dir === "b3") reg.real = parseReal(e.buffer.slice(e.byteOffset, e.byteOffset + e.byteLength));
-        else if (dir === "g3") reg.ground = parseGround(e);
+        if (dir === "b3") {
+          reg.real = parseReal(e.buffer.slice(e.byteOffset, e.byteOffset + e.byteLength));
+          applyBostonColours(reg, world);
+        } else if (dir === "g3") reg.ground = parseGround(e);
         else if (dir === "f1") reg.feat = parseFeat(e);
         else if (dir === "s1") reg.streets = parseStreets(e);
         else if (dir === "tone") reg.tone = parseTone(e, reg.nRoads);

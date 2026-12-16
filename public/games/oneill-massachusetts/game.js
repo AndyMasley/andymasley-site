@@ -20783,24 +20783,28 @@ vec3 skyPopulation(vec3 v, int plane, float footprint, float dustLight) {
     // Also test the adjacent cell when the light footprint crosses a
     // boundary. The pattern never depends on camera position or time.
     float support = min(.48,scale*(tier==0 ? .010 : tier==1 ? .0042 : .0026));
-    vec2 edge = min(f,1.-f);
+    // A star centre is inset .045 cells, even across the nearest
+    // boundary. Bound its projected disk before hashing its neighbour.
+    vec2 edge = min(f,1.-f) + .044;
     ivec2 toward = ivec2(sign(f-.5));
     for (int n=0; n<4; ++n) {
       if ((n==1 && edge.x>support) || (n==2 && edge.y>support) ||
-          (n==3 && max(edge.x,edge.y)>support)) continue;
+          (n==3 && dot(edge,edge)>support*support)) continue;
       ivec2 stepCell = toward * ivec2(n&1,n>>1);
       ivec2 key = cell+stepCell+ivec2(salt,tier*17011);
       float take = hash2(key+ivec2(7,43));
       if (take > density*min(1.,z+.05)) continue;
       vec2 location = .045+.91*vec2(hash2(key+ivec2(13,7)),hash2(key+ivec2(5,31)));
       vec2 uv = (vec2(cell+stepCell)+location)/scale;
+      vec2 offset = uv-v.xy;
+      float stop = support/scale;
+      if (dot(offset,offset) >= stop*stop) continue;
       float zz = 1.-dot(uv,uv);
       if (zz<=.0256) continue;
       float zs = sqrt(zz);
       if (take > density*zs) continue;
-      vec3 delta = vec3(uv-v.xy,zs-z);
+      vec3 delta = vec3(offset,zs-z);
       float d2 = dot(delta,delta);
-      float stop = support/scale;
       if (d2>=stop*stop) continue;
       float m = hash2(key+ivec2(99,67));
       float m2=m*m, m4=m2*m2;
@@ -22853,7 +22857,8 @@ ${ROAD_FINISH_TERRAIN}
     float frame = max(f0, max(f1, f2));
     float cosi = max(dot(V, up), 0.0);
     float fres = 0.04 + 0.96 * pow(1.0 - cosi, 5.0);
-    vec3 pane = spaceSkyAt(P, dirOut, pixA) * (1.0 - fres) * 0.92 + uSkyRefl * fres * 0.7
+    vec3 outside = frame < 1.0 && fres < 1.0 ? spaceSkyAt(P, dirOut, pixA) : vec3(0.0);
+    vec3 pane = outside * (1.0 - fres) * 0.92 + uSkyRefl * fres * 0.7
               + sunE * pow(max(dot(up, normalize(Ld + V)), 0.0), 700.0) * 1.2
               + vec3(0.008, 0.010, 0.012) * (sunE * max(dot(up, Ld), 0.0) + uAmbIrr);          // a film on the pane takes the lamp's light
     vec3 steel = mix(vec3(0.30, 0.31, 0.33), vec3(0.22, 0.225, 0.24), f2 * (1.0 - max(f0, f1))) * (0.9 + 0.2 * nB);
@@ -24081,7 +24086,9 @@ void main() {
   float frame = clamp(max(max(spokes, rings), max(hub, rim)), 0.0, 1.0) * (1.0 - open);
   // the sky through the glass, wheeling about the axis once per rotation
   vec3 dirOut = normalize(vRel);
-  vec3 glass = vec3(0.0015, 0.002, 0.004) + spaceSkyAt(P, dirOut, length(fwidth(dirOut)));
+  float footprint = length(fwidth(dirOut));
+  vec3 glass = vec3(0.0015, 0.002, 0.004);
+  if (frame < 1.0) glass += spaceSkyAt(P, dirOut, footprint);
   vec3 up = vec3(0.0, -P.y, -P.z) / max(length(P.yz), 1.0);
   vec3 Ld, sunE;
   vec3 E = irradiance(P, vec3(-uCapSign, 0.0, 0.0), up, Ld, sunE);
@@ -27618,8 +27625,9 @@ void main() {
       float k = rise / max(sc.y, 0.3) / 0.42;
       pos.y = 1.0 + (pos.y - 1.0) * k;
       nl.y /= max(k, 0.02);
+      nl /= max(sc, vec3(.0001));
     } else {
-      pos = vec3(pos.x * (0.5 / 0.54), 1.0, pos.z * (0.5 / 0.54));
+      pos.y = 1.0;
       nl = vec3(0.0, 1.0, 0.0);
       part = 2.0;
     }
@@ -27638,14 +27646,15 @@ void main() {
   // its colours, as the tiles give them (SCATTER_VS BLD)
   float seed = aK.x, cls = mod(aK.y, 16.0), clad = floor(aK.y / 16.0);
   vStyle = part < 1.5 ? 1.0 : 0.0;
-  vCol = part < 1.5 ? roofColor(cls, 1.0, seed) : claddingColor(clad, cls, seed);
+  bool roofPart = part < 1.5 && normal.y > .01;
+  vCol = roofPart ? roofColor(cls, 1.0, seed) : claddingColor(clad, cls, seed);
   vCol2 = roofColor(cls, 0.0, seed);
   if (aC.x > 0.5) {
     vec3 rc = aerialRoof(rgb565(aC.x));
-    if (part < 1.5) vCol = rc;
+    if (roofPart) vCol = rc;
     vCol2 = rc;
   }
-  if (aC.y > 0.5 && part > 1.5) vCol = photoWall(rgb565(aC.y));
+  if (aC.y > 0.5 && !roofPart) vCol = photoWall(rgb565(aC.y));
   vAux = seed / 255.0;
   vEnvelope=vec4(sc,clad);
   vProfile=vec4(0.);  // the regional atlas predates the streamed tile floor profiles
@@ -28882,6 +28891,37 @@ void main() {
     if (w.length > 1 && SIGN_ABBR[w[w.length - 1]]) w[w.length - 1] = SIGN_ABBR[w[w.length - 1]];
     return w.join(" ");
   }
+  function districtRoof() {
+    const a = [-0.5, 1, -0.5], b = [0.5, 1, -0.5], c2 = [0.5, 1, 0.5], d = [-0.5, 1, 0.5];
+    const near2 = [0, 1.42, -0.5], far = [0, 1.42, 0.5];
+    const faces = [
+      a,
+      near2,
+      b,
+      d,
+      c2,
+      far,
+      // two ends
+      d,
+      near2,
+      a,
+      d,
+      far,
+      near2,
+      // left slope
+      b,
+      far,
+      c2,
+      b,
+      near2,
+      far
+      // right slope
+    ];
+    const roof = new Yt();
+    roof.setAttribute("position", new At(faces.flat(), 3));
+    roof.computeVertexNormals();
+    return roof;
+  }
   var Terrain = class {
     constructor(game2) {
       this.game = game2;
@@ -28897,6 +28937,7 @@ void main() {
       this.frame = 0;
       this.workers = game2.workers;
       this.inflight = new Array(this.workers.length).fill(0);
+      this.inbox = [];
       this.nextId = 1;
       this.drawn = [];
       this.pendingCount = 0;
@@ -28946,13 +28987,12 @@ void main() {
       return a;
     }
     onMessage(m, wi2) {
-      if (m.type === "chunk") {
-        this.inflight[wi2]--;
-        this.adopt(m);
-        this.pump();
-      } else if (m.type === "scatter") {
-        this.inflight[wi2]--;
-        this.adoptScatter(m);
+      if (m.type === "chunk" || m.type === "scatter") {
+        if (this.game.started && !this.game.software && this.inbox && (this.inbox.length || this.buildMs >= 3.5)) {
+          this.inbox.push([m, wi2]);
+          return;
+        }
+        this.installTile(m, wi2);
         this.pump();
       } else if (m.type === "warn") console.warn("terrain worker:", m.message);
       else if (m.type === "error") {
@@ -28966,6 +29006,17 @@ void main() {
         const s31 = this.scatter.get(m.key);
         if (s31 && s31.state === "pending") this.scatter.delete(m.key);
       }
+    }
+    installTile(m, wi2) {
+      const start = performance.now();
+      this.inflight[wi2]--;
+      if (m.type === "chunk") this.adopt(m);
+      else this.adoptScatter(m);
+      this.buildMs = (this.buildMs || 0) + performance.now() - start;
+    }
+    flushTiles() {
+      this.buildMs = 0;
+      while (this.inbox.length && this.buildMs < 3.5) this.installTile(...this.inbox.shift());
     }
     adopt(m) {
       const c2 = this.chunks.get(m.key);
@@ -29064,11 +29115,13 @@ void main() {
       const agl = Math.max(0, cm2[2] - (this.game.groundUnderCam || 0));
       cyl(cm2[0], cm2[1], agl, this.lodEye);
       this.U.uLodEye.value.fromArray(this.lodEye);
+      let jump = !this.camPrev || !!this.game.arriving;
       if (this.camPrev) {
         let dx2 = cm2[0] - this.camPrev[0], dy2 = cm2[1] - this.camPrev[1];
         if (dy2 > C2 / 2) dy2 -= C2;
         else if (dy2 < -C2 / 2) dy2 += C2;
-        if (Math.hypot(dx2, dy2) > 2e3) {
+        if (jump || Math.hypot(dx2, dy2) > 2e3) {
+          jump = true;
           this.vel[0] = this.vel[1] = 0;
         } else {
           const k = Math.min(1, dt * 3);
@@ -29076,6 +29129,10 @@ void main() {
           this.vel[1] += (dy2 / dt - this.vel[1]) * k;
         }
       }
+      if (jump) this.arrivalUntil = agl < 160 ? performance.now() + 2200 : 0;
+      this.justArrived = jump;
+      this.atStreet = this.arrivalUntil > 0 && performance.now() < this.arrivalUntil && agl < 160;
+      if (!this.atStreet) this.arrivalUntil = 0;
       this.camPrev = [cm2[0], cm2[1]];
       const LOOK = 3, LOOK_MAX = 2500;
       let ax3 = this.vel[0] * LOOK, ay2 = this.vel[1] * LOOK;
@@ -29138,8 +29195,22 @@ void main() {
     pump() {
       if (!this.queue.length && !this.scatterQueue.length) return;
       if (this.look && this.ranked !== this.frame) {
-        for (const q of this.queue) q.prio = q.level > 0 ? this.rank(q.level - 1, q.ix >> 1, q.iy >> 1) : this.rank(q.level, q.ix, q.iy);
-        for (const q of this.scatterQueue) q.prio = this.rank(q.level, q.ix, q.iy) - (DETAIL.has(q.kind) ? 80 : 0);
+        for (const q of this.queue) {
+          q.prio = q.level > 0 ? this.rank(q.level - 1, q.ix >> 1, q.iy >> 1) : this.rank(q.level, q.ix, q.iy);
+          if (this.atStreet && q.level > 0) {
+            const s31 = ROOT / (1 << q.level - 1);
+            if (q.ix >> 1 === Math.floor(this.look[0] / s31) && q.iy >> 1 === Math.floor(wrapY(this.look[1]) / s31))
+              q.prio += (q.level <= 6 ? 480 : q.level <= 8 ? 215 : 90) - q.level;
+          }
+        }
+        for (const q of this.scatterQueue) {
+          q.prio = this.rank(q.level, q.ix, q.iy) - (DETAIL.has(q.kind) ? 80 : 0);
+          if (this.atStreet && q.prio >= -120) {
+            if (q.kind === "houses") q.prio += 285;
+            else if (q.kind === "buildings") q.prio += 185;
+            else if (q.kind === "trees") q.prio += 60;
+          }
+        }
         this.ranked = this.frame;
         this.dirty = true;
       }
@@ -29184,18 +29255,20 @@ void main() {
     }
     // camC: camera in cylinder space (Float64Array 3)
     update(camC) {
+      this.flushTiles();
       this.frame++;
       this.track();
       this.prefetchT -= this.game.dt || 0.016;
-      if ((this.frame & 7) === 0) this.prefetch();
+      if (this.justArrived || (this.frame & 7) === 0) this.prefetch();
       const drawn = this.drawn;
       drawn.length = 0;
       const K = this.K, maxLevel = this.maxLevel, chunks = this.chunks, frame2 = this.frame, ahead = this.aheadC;
       const eye = this.lodEye;
       this.starved = 0;
       const cm2 = this.game.camMap;
-      if (cm2[2] - (this.game.groundUnderCam || 0) < 48 && cm2[0] >= 0 && cm2[0] < L) {
-        for (let level = 4; level <= maxLevel; level++) {
+      if ((this.atStreet || cm2[2] - (this.game.groundUnderCam || 0) < 48) && cm2[0] >= 0 && cm2[0] < L) {
+        const startLevel = this.justArrived ? 1 : 4;
+        for (let level = startLevel; level <= maxLevel; level++) {
           const width = ROOT / (1 << level), x02 = Math.floor(cm2[0] / width) & ~1, y02 = Math.floor(wrapY(cm2[1]) / width) & ~1;
           for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
             const x = x02 + i, y = y02 + j, key3 = this.keyOf(level, x, y);
@@ -29437,65 +29510,7 @@ void main() {
       this.clumpGeo = canopyGeometry();
       const box = new qi(1, 1, 1);
       box.translate(0, 0.5, 0);
-      const roof = new Yt();
-      const rp = new Float32Array([
-        -0.54,
-        1,
-        -0.54,
-        0.54,
-        1,
-        -0.54,
-        0,
-        1.42,
-        -0.54,
-        0.54,
-        1,
-        0.54,
-        -0.54,
-        1,
-        0.54,
-        0,
-        1.42,
-        0.54,
-        -0.54,
-        1,
-        0.54,
-        -0.54,
-        1,
-        -0.54,
-        0,
-        1.42,
-        -0.54,
-        -0.54,
-        1,
-        0.54,
-        0,
-        1.42,
-        -0.54,
-        0,
-        1.42,
-        0.54,
-        0.54,
-        1,
-        -0.54,
-        0.54,
-        1,
-        0.54,
-        0,
-        1.42,
-        0.54,
-        0.54,
-        1,
-        -0.54,
-        0,
-        1.42,
-        0.54,
-        0,
-        1.42,
-        -0.54
-      ]);
-      roof.setAttribute("position", new me(rp, 3));
-      roof.computeVertexNormals();
+      const roof = districtRoof();
       this.bldGeo = merge([part(col(box, 1, 1, 1), 2), part(col(roof, 0.3, 0.27, 0.26), 1)]);
       const mk = (kind, fade, fadeIn, extra) => new Rn({
         vertexShader: SCATTER_VS,
@@ -30359,7 +30374,7 @@ void main() {
               t.nameTex.dispose();
               t.nameMat = t.nameTex = null;
             }
-            for (const m of [t.mesh].concat(t.nm || [], t.far || [], t.parts || [])) {
+            for (const m of [t.mesh].concat(t.nm || [], t.parts || [])) {
               this.scene.remove(m);
               if (m.dispose) m.dispose();
               if (t.own) {
@@ -30382,6 +30397,10 @@ void main() {
           if (t.show) {
             t.d = Math.hypot(t.mid[0] - camC[0], t.mid[1] - camC[1], t.mid[2] - camC[2]);
             vis.push(t);
+            if (t.kind === "cars" && t.parts) {
+              this._cam.set(camC[0] - t.center[0], camC[1] - t.center[1], camC[2] - t.center[2]).applyMatrix4(this._inv.copy(t.basis).transpose());
+              this.parkedFill(t, this._cam);
+            }
             if (t.kind === "ftrees") {
               const dn2 = Math.max(1, t.d - t.rad);
               t.plain = t.d + t.rad > q.treeR * 0.7 - 25;
@@ -30408,7 +30427,7 @@ void main() {
                 const hi2 = t.d - t.rad < this.U.uLod.value.y + 14;
                 this._cam.set(camC[0] - t.center[0], camC[1] - t.center[1], camC[2] - t.center[2]).applyMatrix4(this._inv.copy(t.basis).transpose());
                 this.nearFill(t, this._cam);
-                for (const m of t.nm) m.visible = m.userData.want = m.userData.lod === "mid" || hi2 && m.count > 0;
+                for (const m of t.nm) m.visible = m.userData.want = m.count > 0 && (hi2 || m.userData.lod === "mid");
               } else if (t.nm) for (const m of t.nm) m.visible = m.userData.want = false;
             }
           } else if (t.nm) for (const m of t.nm) m.visible = m.userData.want = false;
@@ -30420,11 +30439,6 @@ void main() {
           if (t.nm && t.near) for (const m of t.nm) {
             m.matrix.copy(t.mesh.matrix);
             m.matrixWorld.copy(m.matrix);
-          }
-          if (t.far) {
-            t.far.visible = t.mesh.visible;
-            t.far.matrix.copy(t.mesh.matrix);
-            t.far.matrixWorld.copy(t.mesh.matrix);
           }
           if (t.parts) for (const pm of t.parts) {
             pm.matrix.copy(t.mesh.matrix);
@@ -30479,15 +30493,50 @@ void main() {
       for (const t of this.visScatter) {
         const on2 = nearPass ? t.d - t.rad < nearFar : t.d + t.rad > nearFar;
         t.mesh.visible = on2 && t.plain !== false;
-        if (t.far) t.far.visible = t.mesh.visible;
+        if (t.kind === "cars" && t.parts) {
+          t.mesh.visible = false;
+          for (const m of t.parts) m.visible = on2 && m.count > 0;
+          continue;
+        }
         if (t.parts) for (const pm of t.parts) pm.visible = t.mesh.visible && (!pm.userData.detailRange || t.d - t.rad < pm.userData.detailRange);
         if (t.near && t.nm) for (const m of t.nm) m.visible = on2 && m.userData.want;
+      }
+    }
+    // COVER measures to instance origins, including those of parking
+    // rows extending past a tile edge. Keep the entire 20 m fade on
+    // either side of the random switch, 4 m of travel and 1 m of slack.
+    parkedFill(t, cam) {
+      if (t.fillAt && t.fillAt.distanceToSquared(cam) < 16) return;
+      t.fillAt = (t.fillAt || new C()).copy(cam);
+      const src = t.mesh.instanceMatrix.array, inst = t.mesh.geometry.attributes.aInst.array;
+      for (const m of t.parts) {
+        const u = m.material.uniforms, lo2 = Math.max(0, u.uFadeIn.value.x - 5), hi2 = u.uFade.value.y + 25;
+        const indices = m.userData.drawn, mats = m.instanceMatrix, attr = m.geometry.attributes.aInst;
+        let n = 0, changed = false;
+        for (let i = 0; i < t.n; i++) {
+          const p = 16 * i, x = src[p + 12] - cam.x, y = src[p + 13] - cam.y, z = src[p + 14] - cam.z;
+          const d2 = x * x + y * y + z * z;
+          if (d2 < lo2 * lo2 || d2 > hi2 * hi2) continue;
+          if (n >= m.count || indices[n] !== i) {
+            indices[n] = i;
+            for (let j = 0; j < 16; j++) mats.array[16 * n + j] = src[p + j];
+            for (let j = 0; j < 4; j++) attr.array[4 * n + j] = inst[4 * i + j];
+            changed = true;
+          }
+          n++;
+        }
+        m.count = n;
+        if (changed) for (const a of [mats, attr]) {
+          a.clearUpdateRanges();
+          a.addUpdateRange(0, n * a.itemSize);
+          a.needsUpdate = true;
+        }
       }
     }
     // A tile of trees near the camera: for each species in it, one instanced mesh of its full model (the understory
     // too) and one of its simpler one, sharing the species' vertex buffers.  Each draws its trees on its side of uLod.
     nearTrees(t) {
-      const src = t.mesh.instanceMatrix.array, inst = t.inst, n = t.n, byS = SPECIES.map(() => []);
+      const inst = t.inst, n = t.n, byS = SPECIES.map(() => []);
       for (let i = 0; i < n; i++) byS[inst[i * 4 + 2] - 1].push(i);
       t.nm = [];
       for (let s31 = 0; s31 < byS.length; s31++) for (const lod of ["hi", "mid"]) {
@@ -30497,11 +30546,7 @@ void main() {
         g.setIndex(geo.index);
         for (const name in geo.attributes) g.setAttribute(name, geo.attributes[name]);
         g.setAttribute("aInst", new vi(ia2, 4));
-        const m = new bo(g, this.leafMat[lod], L2.length), mats = m.instanceMatrix.array;
-        for (let k = 0; k < L2.length; k++) {
-          mats.set(src.subarray(L2[k] * 16, L2[k] * 16 + 16), k * 16);
-          ia2.set(inst.subarray(L2[k] * 4, L2[k] * 4 + 4), k * 4);
-        }
+        const m = new bo(g, this.leafMat[lod], L2.length);
         g.boundingSphere = t.mesh.geometry.boundingSphere;
         m.boundingSphere = t.mesh.boundingSphere;
         m.frustumCulled = true;
@@ -30509,45 +30554,58 @@ void main() {
         m.visible = false;
         m.userData.lod = lod;
         m.userData.want = false;
-        if (lod === "hi") {
-          m.userData.all = { mats: mats.slice(), inst: ia2.slice(), n: L2.length };
-          m.count = 0;
-        }
+        m.userData.list = Uint32Array.from(L2);
+        m.userData.drawn = new Uint32Array(L2.length);
+        m.count = 0;
         this.scene.add(m);
         t.nm.push(m);
       }
       t.fillAt = null;
     }
-    // Refill a near tile's full models, when the camera has moved 4 m (cam: the camera in the tile's frame), with only the
-    // trees within reach of their distance (uLod.y and a margin), nearest first.
+    // TREE_POS tests distance to the origin, including for shadow
+    // casters. Keep all of each fade plus 4 m of camera travel and 1 m
+    // for rounding. The unsplit shadow path has no outer mid cutoff.
     nearFill(t, cam) {
-      if (t.fillAt && t.fillAt.distanceToSquared(cam) < 16) return;
+      const lod = this.U.uLod.value, band3 = this.U.uVegBand.value, split = this.game.shadowSplit !== false;
+      if (t.fillAt && t.fillSplit === split && t.fillLo === lod.x && t.fillHi === lod.y && t.fillStart === band3.x && t.fillEnd === band3.y && t.fillAt.distanceToSquared(cam) < 16) return;
       t.fillAt = (t.fillAt || new C()).copy(cam);
-      const R2 = (this.U.uLod.value.y + 22) ** 2, order = this._order || (this._order = []);
+      t.fillSplit = split;
+      t.fillLo = lod.x;
+      t.fillHi = lod.y;
+      t.fillStart = band3.x;
+      t.fillEnd = band3.y;
+      const src = t.mesh.instanceMatrix.array, inst = t.inst, order = this._order || (this._order = []);
       for (const m of t.nm) {
-        const src = m.userData.all;
-        if (!src) continue;
-        const mats = m.instanceMatrix.array, ia2 = m.geometry.attributes.aInst.array;
+        const { list, drawn, lod: level } = m.userData, hi2 = level === "hi";
         order.length = 0;
-        for (let i = 0; i < src.n; i++) {
-          const dx2 = src.mats[i * 16 + 12] - cam.x, dy2 = src.mats[i * 16 + 13] - cam.y, dz = src.mats[i * 16 + 14] - cam.z, d2 = dx2 * dx2 + dy2 * dy2 + dz * dz;
-          if (d2 > R2) continue;
-          order.push(Math.floor(d2) * 65536 + i);
+        for (let j = 0; j < list.length; j++) {
+          const i = list[j], p = i * 16;
+          const dx2 = src[p + 12] - cam.x, dy2 = src[p + 13] - cam.y, dz = src[p + 14] - cam.z, d2 = dx2 * dx2 + dy2 * dy2 + dz * dz;
+          const f = inst[i * 4] * 7.77 + 0.31, h = f - Math.floor(f), wrap = h < 1e-3 || h > 0.999;
+          const inner = lod.x + h * (lod.y - lod.x);
+          const outer = hi2 ? (wrap ? lod.y : inner) + 15 : (wrap ? band3.y : band3.x + h * (band3.y - band3.x)) + 29;
+          if ((hi2 || split) && d2 > outer * outer) continue;
+          if (!hi2 && d2 < Math.max(0, (wrap ? lod.x : inner) - 15) ** 2) continue;
+          order.push(hi2 ? Math.floor(d2) * t.n + i : i);
         }
-        order.sort((a, b) => a - b);
-        for (let k2 = 0; k2 < order.length; k2++) {
-          const i = order[k2] % 65536;
-          mats.set(src.mats.subarray(i * 16, i * 16 + 16), k2 * 16);
-          ia2.set(src.inst.subarray(i * 4, i * 4 + 4), k2 * 4);
+        if (hi2) order.sort((a, b) => a - b);
+        const mats = m.instanceMatrix.array, ab = m.geometry.attributes.aInst;
+        let changed = false;
+        for (let k = 0; k < order.length; k++) {
+          const i = hi2 ? order[k] % t.n : order[k];
+          if (k < m.count && drawn[k] === i) continue;
+          drawn[k] = i;
+          for (let c2 = 0; c2 < 16; c2++) mats[16 * k + c2] = src[16 * i + c2];
+          for (let c2 = 0; c2 < 4; c2++) ab.array[4 * k + c2] = inst[4 * i + c2];
+          changed = true;
         }
-        const k = order.length;
-        m.count = k;
+        m.count = order.length;
+        if (!changed) continue;
         m.instanceMatrix.clearUpdateRanges();
-        m.instanceMatrix.addUpdateRange(0, k * 16);
+        m.instanceMatrix.addUpdateRange(0, m.count * 16);
         m.instanceMatrix.needsUpdate = true;
-        const ab = m.geometry.attributes.aInst;
         ab.clearUpdateRanges();
-        ab.addUpdateRange(0, k * 4);
+        ab.addUpdateRange(0, m.count * 4);
         ab.needsUpdate = true;
       }
     }
@@ -30909,15 +30967,22 @@ void main() {
         for (const name in this.carFarGeo.attributes) gf.setAttribute(name, this.carFarGeo.attributes[name]);
         gf.setAttribute("aInst", g2.attributes.aInst);
         gf.boundingSphere = mesh.geometry.boundingSphere;
-        const fm = new bo(gf, this.carFarMat, n);
-        fm.instanceMatrix = mesh.instanceMatrix;
-        fm.boundingSphere = mesh.boundingSphere;
-        fm.frustumCulled = true;
-        fm.matrixAutoUpdate = false;
-        fm.visible = false;
-        t.far = fm;
         t.geoShadow = gf;
-        this.scene.add(fm);
+        t.parts = [this.carGeo, this.carFarGeo].map((base, i) => {
+          const g = new Yt();
+          g.setIndex(base.index);
+          for (const name in base.attributes) g.setAttribute(name, base.attributes[name]);
+          g.setAttribute("aInst", new vi(new Float32Array(4 * n), 4));
+          g.boundingSphere = mesh.geometry.boundingSphere;
+          const pm = new bo(g, i ? this.carFarMat : this.carMat, n);
+          pm.userData.drawn = new Uint32Array(n);
+          pm.boundingSphere = mesh.boundingSphere;
+          pm.count = 0;
+          pm.matrixAutoUpdate = false;
+          pm.visible = false;
+          this.scene.add(pm);
+          return pm;
+        });
       }
     }
   };
@@ -31070,10 +31135,9 @@ void main() {
         if(pos.y>1.1) { pos.x=aPitch.z-.5; pos.y=1.+h; }
         else pos.y=1.+h*mix(aPitch.x,aPitch.y,pos.x+.5);
         if(abs(nl.x)>.001) {
-          // The shared gable mesh is wound inward. Preserve the sign
-          // for the fragment shader's double sided normal correction.
-          float dx=nl.x*nl.y<0. ? (aPitch.x-1.)/aPitch.z : (1.-aPitch.y)/(1.-aPitch.z);
-          nl=sign(nl.y)*vec3(dx*h,1.,0.);
+          // Recompute each outward normal from the offset ridge.
+          float dx=nl.x<0. ? (aPitch.x-1.)/aPitch.z : (1.-aPitch.y)/(1.-aPitch.z);
+          nl=vec3(dx*h,1.,0.);
         }
       } else if(pos.y>.5) pos.y+=h*mix(aPitch.x,aPitch.y,pos.x+.5);
     } else
@@ -31239,8 +31303,10 @@ void main() {
     #endif
   #endif
   vObj = pos * sc;
-  #if defined(BLD) && !defined(SKY)
-    if (aPitch.z!=0.) nl/=sc;
+  #ifdef BLD
+    // The instance matrix scales again below. Use inverse transpose
+    // for every pitch, including roofs without surveyed coefficients.
+    nl/=max(sc,vec3(.0001));
   #endif
   vec4 wp = modelMatrix * (instanceMatrix * vec4(pos, 1.0));
   vRel = wp.xyz;
@@ -31339,8 +31405,10 @@ void main() {
   #endif
   #ifdef BLD
     // the same colours the detailed house would have (the roof piece is part 1)
-    bool roofPart=aPart<1.5 || surveyTop;
-    vStyle = roofPart ? 1.0 : 0.0;
+    // Paint vertical gable ends with the wall pigment, keeping the
+    // triangular area free of the procedural window grid.
+    bool roofPart=(aPart<1.5 && normal.y>.01) || surveyTop;
+    vStyle = aPart<1.5 || surveyTop ? 1.0 : 0.0;
     vCol = roofPart ? roofColor(aInst.w, 1.0, aInst.x) : claddingColor(aInst.z, aInst.w, aInst.x);
     vCol2 = roofColor(aInst.w, 0.0, aInst.x);
     if (aRoof.w > 1.5) {
@@ -34859,7 +34927,8 @@ void main() {
     if (!gl2.getExtension("EXT_color_buffer_float") || !gl2.getExtension("OES_texture_float_linear")) return null;
     const samples = (fmt) => Array.from(gl2.getInternalformatParameter(gl2.RENDERBUFFER, fmt, gl2.SAMPLES) || []);
     const depths = samples(gl2.DEPTH_COMPONENT24), colors = samples(gl2.RGBA16F);
-    const count = [4, 2].find((n) => depths.includes(n) && colors.includes(n));
+    const counts = temporal && !high ? [2, 4] : [4, 2];
+    const count = counts.find((n) => depths.includes(n) && colors.includes(n));
     if (!count) return null;
     const geo = new Yt();
     geo.setAttribute("position", new At([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
@@ -35066,6 +35135,7 @@ void main() {
     { id: "stars", name: "Starry sky", road: webster, eye: [149625, 85875, 5, 233, -59], hours: 23.5, spin: Math.PI + 0.35 - 85875 / 3e4 },
     { id: "library", name: "Webster library", road: webster, eye: [148535, 92294, 1.9, 118, 7], hours: 14.5 },
     { id: "roofs", name: "Webster rooftops", road: webster, eye: [148495, 92350, 34, 54, -28], hours: 15.2 },
+    { id: "district", name: "Webster from above", road: webster, eye: [148360, 92110, 480, 40, -60], hours: 15 },
     { id: "bridge", name: "Great Bridge, Webster", road: [147878, 92201, 72], eye: [147923.2, 92183, 6.8, 5, -9], hours: 14 },
     { id: "toDudley", name: "Guided drive to Dudley", road: [148486.55, 92281.32, 238.19], direction: -1, hours: 15 },
     { id: "toWebster", name: "Guided drive to Webster", road: [147455.75, 91939.16, 61.63], direction: 1, hours: 15 },
@@ -35761,6 +35831,14 @@ void main() {
       if (name === "map") {
         this.openAtlas();
         this.drawMap();
+      } else {
+        const row = $("performance"), link = $("quality-link");
+        row.hidden = this.g.story.active || this.g.player.mode === "walk" || this.g.qualityName === "low";
+        if (!row.hidden) {
+          const fast = this.g.qualityName === "fast";
+          link.textContent = fast ? "Return to standard graphics" : "Switch to faster graphics";
+          link.href = this.viewLink(fast ? "med" : "fast") + "&auto=1";
+        }
       }
       const first = el.querySelector("button.close") || el.querySelector("button");
       if (first) first.focus();
@@ -35781,18 +35859,25 @@ void main() {
         (o && o.isConnected && o !== document.body ? o : this.g.canvas).focus();
       }
     }
+    // Keep the same viewpoint, weather and hour when switching detail.
+    viewLink(quality) {
+      const g = this.g, p = g.player, c2 = p.car, f = p.fly, fly = p.mode === "fly";
+      const deg = 180 / Math.PI, r1 = (v) => v.toFixed(1), d1 = (v) => r1(v * deg);
+      const hdg = (c2.hdg * deg % 360 + 360) % 360;
+      let q = "?at=" + r1(c2.mx) + "," + r1(c2.my) + "," + Math.round(hdg) + "&h=" + c2.h.toFixed(2);
+      if (fly) q += "&fly=" + [r1(f.mx), r1(f.my), r1(f.alt), d1(f.yaw), d1(f.pitch)].join(",");
+      else q += "&cam=" + [p.cam.kind, d1(p.cam.yaw), d1(p.cam.pitch)].join(",");
+      q += "&t=" + g.sky.hours.toFixed(2) + (g.sky.running ? "" : "&run=0") + (g.season ? "&season=" + g.season : "") + (g.U.uWet.value ? "&wet=1" : "") + "&q=" + quality;
+      return location.origin + location.pathname + q;
+    }
     // ---- a report of this spot (item 149 of Andy's list): a link that brings the game back to this place, level, view and
     // time, what is here (the road and the region file's way, a deck or a tunnel), the detail and the build, copied as
     // text, and a picture of the frame saved beside it, so "that bridge looks broken" comes with all it takes to see it
     report() {
       const g = this.g, p = g.player, c2 = p.car, f = p.fly, m = g.meta, fly = p.mode === "fly", walk = p.mode === "walk", w = g.world;
-      const here = p.here(), mx2 = here.mx, my2 = here.my, deg = 180 / Math.PI, r1 = (v) => v.toFixed(1), d1 = (v) => (v * deg).toFixed(1);
+      const here = p.here(), mx2 = here.mx, my2 = here.my, deg = 180 / Math.PI, r1 = (v) => v.toFixed(1);
       const hdg = (c2.hdg * deg % 360 + 360) % 360;
-      let q = "?at=" + r1(c2.mx) + "," + r1(c2.my) + "," + Math.round(hdg) + "&h=" + c2.h.toFixed(2);
-      if (fly) q += "&fly=" + [r1(f.mx), r1(f.my), r1(f.alt), d1(f.yaw), d1(f.pitch)].join(",");
-      else q += "&cam=" + [p.cam.kind, d1(p.cam.yaw), d1(p.cam.pitch)].join(",");
-      q += "&t=" + g.sky.hours.toFixed(2) + (g.sky.running ? "" : "&run=0") + (g.season ? "&season=" + g.season : "") + (g.U.uWet.value ? "&wet=1" : "") + "&q=" + g.qualityName;
-      const url = location.origin + location.pathname + q;
+      const url = this.viewLink(g.qualityName);
       const ti2 = w.townAt(mx2, my2), t = ti2 ? m.towns[ti2 - 1] : null;
       const [lon, lat] = lonLat(mx2 + m.E0, my2 + m.N0);
       const el = here.h;
@@ -41915,7 +42000,8 @@ void main() {
   var $3 = (id2) => document.getElementById(id2);
   var QUAL = {
     low: { height: "heightLo", aerial: "aerialLo", chunkN: 24, lodK: 1.5, maxLevel: 8, atmosMid: 3, atmosFar: 4, sdf: "sdfLo", pr: 1, scatter: true, treeR: 360, clumpR: 1400, bldR: 800, deckR: 1600, houseR: 230, leafR: 0, streetR: 0, signR: 150, powerR: 2200, traffic: 16, boats: 10, matSize: 512, shadow: 0, chunkCache: 380, workers: 1, skyNear: 0, skyFar: 0.5, lightsR: 12e3, farR: 0 },
-    med: { height: "heightHi", aerial: "aerialHi", aerialNear: true, chunkN: 32, lodK: 1.9, maxLevel: 10, atmosMid: 4, atmosFar: 5, sdf: "sdfHi", pr: 1.25, scatter: true, treeR: 540, farTreeR: 2e3, clumpR: 3e3, bldR: 1300, deckR: 4e3, houseR: 420, leafR: 330, leafHiR: 105, streetR: 290, signR: 330, powerR: 4500, traffic: 96, boats: 26, matSize: 1024, shadow: 2048, chunkCache: 620, workers: 3, skyNear: 6e3, skyFar: 1, lightsR: 3e4, farR: 12e3, farPx: 1.5 },
+    fast: { height: "heightHi", aerial: "aerialHi", aerialNear: true, chunkN: 24, lodK: 1.4, maxLevel: 10, atmosMid: 3, atmosFar: 3, sdf: "sdfHi", pr: 1, scatter: true, treeR: 360, farTreeR: 1e3, clumpR: 1600, bldR: 950, deckR: 2600, houseR: 290, leafR: 180, leafHiR: 60, streetR: 180, signR: 190, powerR: 2500, traffic: 48, boats: 14, matSize: 1024, shadow: 1024, chunkCache: 620, workers: 3, skyNear: 3500, skyFar: 0.7, lightsR: 2e4, farR: 8500, farPx: 2.5 },
+    med: { height: "heightHi", aerial: "aerialHi", aerialNear: true, chunkN: 32, lodK: 1.55, maxLevel: 10, atmosMid: 4, atmosFar: 4, sdf: "sdfHi", pr: 1.25, scatter: true, treeR: 450, farTreeR: 1500, clumpR: 2400, bldR: 1300, deckR: 4e3, houseR: 420, leafR: 240, leafHiR: 80, streetR: 230, signR: 260, powerR: 4500, traffic: 96, boats: 26, matSize: 1024, shadow: 2048, chunkCache: 620, workers: 3, skyNear: 6e3, skyFar: 1, lightsR: 3e4, farR: 12e3, farPx: 1.5 },
     high: { height: "heightHi", aerial: "aerialHi", aerialNear: true, chunkN: 32, lodK: 2.3, maxLevel: 10, atmosMid: 4, atmosFar: 6, sdf: "sdfHi", pr: 2, scatter: true, treeR: 700, farTreeR: 2800, clumpR: 4e3, bldR: 1600, deckR: 6e3, houseR: 600, leafR: 440, leafHiR: 140, streetR: 420, signR: 450, powerR: 6500, traffic: 144, boats: 40, matSize: 1024, shadow: 4096, chunkCache: 820, workers: 4, skyNear: 8e3, skyFar: 1.2, lightsR: 45e3, farR: 2e4, farPx: 1 }
   };
   var GAME = null;
@@ -42024,9 +42110,10 @@ void main() {
       }
       renderer.toneMapping = Ru;
       renderer.autoClear = false;
-      if (qn2 !== "low" && !coarse && params.get("contact") !== "0") this.dayPass = daylightPass(renderer, qn2 === "high", params.get("temporal") !== "0");
+      if (qn2 !== "low" && !coarse && params.get("contact") !== "0" && (qn2 !== "fast" || params.get("contact") === "1")) this.dayPass = daylightPass(renderer, qn2 === "high", params.get("temporal") !== "0");
       renderer.setClearColor(0, 1);
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, this.quality.pr) * (this.software ? 0.5 : 1);
+      const startScale = this.software || qn2 === "high" || params.get("res") ? this.quality.pr : qn2 === "fast" ? 0.8 : 1;
+      this.pixelRatio = Math.min(window.devicePixelRatio || 1, startScale, this.quality.pr) * (this.software ? 0.5 : 1);
       this.scene = new xo();
       this.scene.matrixWorldAutoUpdate = false;
       this.camera = new Oe(62, 1, 0.35, 45e4);
@@ -42889,8 +42976,7 @@ void main() {
     }
     resize() {
       const w = window.innerWidth, h = window.innerHeight;
-      this.renderer.setPixelRatio(this.pixelRatio);
-      this.renderer.setSize(w, h, false);
+      this.renderer.setDrawingBufferSize(w, h, this.pixelRatio);
       this.camera.aspect = w / h;
       this.vw = w;
       this.vh = h;
@@ -43254,6 +43340,10 @@ void main() {
     }
     frame(now) {
       requestAnimationFrame((t) => this.frame(t));
+      if (document.hidden && this.ready && !this.software && !this.shotCb) {
+        this.last = now;
+        return;
+      }
       const t02 = performance.now(), raw = now - this.last;
       const dt = Math.min(raw / 1e3, 0.1);
       this.last = now;
@@ -43309,9 +43399,11 @@ void main() {
         const woods = this.world.coverBilinear(cm2[0], cm2[1], 1), road = this.world.nearestRoad(cm2[0], cm2[1]);
         target *= 1 + 0.8 * this.sky.dayness * smoothstep(0.3, 0.85, woods) * (1 - smoothstep(8, 22, above)) * smoothstep(5, 18, road);
       }
-      this.exposure += (target - this.exposure) * Math.min(1, dt * 1.6);
+      if (this.arriving) this.exposure = target;
+      else this.exposure += (target - this.exposure) * Math.min(1, dt * 1.6);
       this.renderer.toneMappingExposure = this.exposure;
       this.terrain.update(camC);
+      this.arriving = 0;
       p.placeCar();
       this.ui.reflectStreet(above);
       if (this.traffic) this.traffic.update(this.title || this.paused ? 0 : dt, p.camMap, p.viewYaw, camC, p.camMap[2] - this.groundUnderCam);
@@ -43335,7 +43427,8 @@ void main() {
       const agl = p.camMap[2] - this.groundUnderCam;
       const split = clamp2(agl * 0.5, (this.quality.treeR + 160) / 1.5, 4e3), nearFar = split * 1.5;
       this.skip = (this.skip || 0) + 1;
-      const drawNow = !(this.software && !this.terrain.settled() && this.skip % 8);
+      const covered = this.title && !this.ready && !this.terrain.settled();
+      const drawNow = this.software ? this.terrain.settled() || this.skip % 8 === 0 : !covered || this.skip % 8 === 0;
       if (drawNow) this.renderShadow();
       if (drawNow) {
         const post = this.dayPass && this.dayPass.begin(smoothstep(0.06, 0.22, U.uSunCol.value.x) * (1 - smoothstep(820, 2350, agl)));
@@ -43408,84 +43501,63 @@ void main() {
       this.adaptQuality(dt, raw);
       this.cpuMs += (performance.now() - t02 - this.cpuMs) * 0.05;
     }
-    // Hold the display's frame rate by trading resolution: the picture is fill-rate bound in built-up places (Boston
-    // at 1.25x ran at 43 fps on an M4 and at 60 at 0.6x).  Every two seconds: if the frames are running long, take
-    // the resolution down by what a fill-bound frame needs; if they have kept time for ten seconds, try a step back up,
-    // and wait longer before the next try if that step proves too much.
+    // Respond quickly to long frames, then require sustained headroom
+    // before starting a larger framebuffer. Leave the district layers
+    // alone so buildings do not come and go with the frame rate.
     adaptQuality(dt, rawMs) {
-      if (!this.started || this.software || params.get("res")) return;
-      const raw = rawMs === void 0 ? dt * 1e3 : rawMs, A = this.aq || (this.aq = { t: 0, sum: 0, n: 0, good: 0, hold: 0, wait: 10, probe: 0 });
-      if (A.t >= 0 && raw > 3 && raw < 1e3 && !document.hidden) {
-        A.sum += raw;
-        A.n++;
+      if (!this.started || this.software || params.get("res") || this.paused || document.hidden) return;
+      const raw = rawMs === void 0 ? dt * 1e3 : rawMs;
+      if (raw >= 1e3 && this.aq) {
+        this.aq.frames = this.aq.elapsed = this.aq.good = 0;
       }
-      A.t += Math.min(raw, 1e3) / 1e3;
-      if (A.t < 2) return;
-      if (A.n < 4) {
-        A.t = 0;
-        A.sum = 0;
-        A.n = 0;
+      if (!(raw > 3 && raw < 1e3)) return;
+      const a = this.aq || (this.aq = { elapsed: 0, frames: 0, hold: 0, wait: 8e3, good: 0, probe: 0 });
+      a.hold = Math.max(0, a.hold - raw);
+      if (a.elapsed < 0) {
+        a.elapsed = Math.min(0, a.elapsed + raw);
         return;
       }
-      const avg = A.sum / A.n;
-      A.t = 0;
-      A.sum = 0;
-      A.n = 0;
-      const target = 16.7;
-      const base = Math.min(window.devicePixelRatio || 1, this.quality.pr);
-      if (A.step) {
-        const s31 = A.step, k = 1 - (this.pixelRatio / s31.pr) ** 2;
-        A.step = null;
-        if (k > 0.05) {
-          const f = clamp2((s31.avg - avg) / (s31.avg * k), 0, 1);
-          A.fill = A.nf ? (A.fill * A.nf + f) / (A.nf + 1) : f;
-          A.nf = (A.nf || 0) + 1;
+      a.elapsed += raw;
+      if (++a.frames < 6 || a.elapsed < 800) return;
+      const avg = a.elapsed / a.frames, elapsed = a.elapsed;
+      a.frames = a.elapsed = 0;
+      const scale = this.pixelRatio, base = Math.min(window.devicePixelRatio || 1, this.quality.pr);
+      const paced = avg >= 32 && avg <= 34.5;
+      const floor = Math.min(base, Math.max(0.6, base * (avg > 39 ? 0.55 : 0.72)));
+      let next = scale;
+      if (avg > 20.5 && !paced) {
+        a.good = 0;
+        if (a.probe) {
+          next = a.probe;
+          a.probe = 0;
+          a.wait = Math.min(a.wait * 2, 12e4);
+        } else if (scale > floor) {
+          next = Math.max(floor, scale * Math.max(0.67, Math.sqrt(18 / avg)));
+        }
+        a.hold = a.wait;
+      } else if (avg < 18.1) {
+        a.good += elapsed;
+        if (a.probe && a.good >= 2400) {
+          a.probe = 0;
+          a.wait = 8e3;
+        } else if (!a.probe && a.good >= 8e3 && !a.hold && scale < base) {
+          a.probe = scale;
+          a.good = 0;
+          next = Math.min(base, scale * 1.1);
+        }
+      } else {
+        a.good = 0;
+        if (a.probe) {
+          next = a.probe;
+          a.probe = 0;
+          a.hold = a.wait;
         }
       }
-      const daylight = this.dayPass?.accumulating && this.U.uSunCol.value.x > 0.22;
-      if (!daylight || avg > 39) A.keepDetail = false;
-      else if (avg < 29) A.keepDetail = true;
-      const limited = A.nf >= 2 && A.fill < 0.5;
-      const scale = A.keepDetail ? limited ? 0.94 : 0.72 : limited ? 0.8 : 0.55;
-      const floor = Math.max(0.6, base * scale);
-      if (this.pixelRatio < floor - 1e-6) {
-        this.pixelRatio = floor;
-        A.hold = A.wait;
+      if (Math.abs(next - scale) > 1e-4) {
+        this.pixelRatio = next;
         this.resize();
-        A.t = -0.5;
-        return;
+        a.elapsed = -250;
       }
-      A.hold = Math.max(0, A.hold - 2);
-      if (avg > target * 1.18) {
-        A.good = 0;
-        if (A.probe) {
-          this.pixelRatio = A.probe;
-          A.probe = 0;
-          A.wait = Math.min(A.wait * 2, 120);
-          A.hold = A.wait;
-          this.resize();
-          A.t = -0.5;
-          return;
-        }
-        if (this.pixelRatio > floor) {
-          A.step = { pr: this.pixelRatio, avg };
-          this.pixelRatio = Math.max(floor, this.pixelRatio * Math.max(0.8, Math.sqrt(target / avg) * 0.98));
-          A.hold = A.wait;
-          this.resize();
-          A.t = -0.5;
-        }
-      } else if (avg < target * 1.07) {
-        if (A.probe && ++A.good >= 2) {
-          A.probe = 0;
-          A.wait = 10;
-        } else if (!A.probe && ++A.good >= 5 && A.hold <= 0 && this.pixelRatio < base) {
-          A.probe = this.pixelRatio;
-          A.good = 0;
-          this.pixelRatio = Math.min(base, this.pixelRatio * 1.08);
-          this.resize();
-          A.t = -0.5;
-        }
-      } else A.good = 0;
     }
   };
   function slug(s31) {
