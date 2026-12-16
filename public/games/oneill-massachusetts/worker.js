@@ -3894,6 +3894,26 @@
     if (at(148493.21, 92348.7, 0.6154, 19)) return "station";
     return "";
   }
+  function hallDistrict(boxes) {
+    const u = -3.33, v = 31.95;
+    function stage(bottom, top, width, colour, x = u, y = v) {
+      const b = [x, y, width, width, top, 0, 0, bottom, 0];
+      b.solid565 = colour[0] >> 3 << 11 | colour[1] >> 2 << 5 | colour[2] >> 3;
+      boxes.push(b);
+    }
+    stage(13.06, 19.84, 4.44, LIGHT);
+    stage(19.84, 22.12, 3.92, LIGHT);
+    for (let i = 0; i < 8; i++) {
+      const a = (i + 0.5) * PI2 / 4;
+      stage(22.12, 25.35, 0.4, LIMESTONE, u + 1.7 * Math.cos(a), v + 1.7 * Math.sin(a));
+    }
+    stage(25.35, 25.66, 4.08, LIGHT);
+    stage(25.66, 26.19, 3.32, COPPER);
+    stage(26.19, 28.78, 2.46, LIGHT);
+    stage(28.78, 29.96, 1.58, COPPER);
+    stage(29.96, 30.8, 0.64, COPPER);
+    stage(30.8, 32.3, 0.08, DARK);
+  }
   function civicKit(M2, seed) {
     const mm = M2.M, ww = M2.W, state = [M2.ox, M2.oz, M2.ux, M2.uz, M2.vx, M2.vz];
     M2.M = [39, 0, 10, seed];
@@ -5456,6 +5476,56 @@
       if (active) return null;
     }
     return parts.length && parts.every((p) => p[2] - p[0] >= 0.8 && p[3] - p[1] >= 0.8) ? parts : null;
+  }
+  function splitFlatWing(ring2, c2, s2, u, v, w, d) {
+    const n = ring2.length / 2;
+    if (n < 5 || n > 40 || w < 4 || d < 4) return null;
+    const x = [], y = [];
+    for (let i = 0; i < ring2.length; i += 2) {
+      x.push(c2 * ring2[i] + s2 * ring2[i + 1] - u);
+      y.push(c2 * ring2[i + 1] - s2 * ring2[i] - v);
+    }
+    let gain = Math.max(24, 0.09 * w * d), result = null;
+    for (let axis = 0; axis < 2; axis++) {
+      const a = axis ? y : x, b = axis ? x : y, half2 = (axis ? d : w) / 2, span = (axis ? w : d) / 2;
+      for (let k = 0; k <= n; k++) {
+        const cut = k === n ? 0 : a[k];
+        if (Math.abs(cut) > half2 - 2) continue;
+        let lo = Infinity, hi = -Infinity, lo2 = Infinity, hi2 = -Infinity;
+        for (let i = 0, j = n - 1; i < n; j = i++) {
+          if (a[i] < cut) {
+            lo = Math.min(lo, b[i]);
+            hi = Math.max(hi, b[i]);
+          }
+          if (a[i] > cut) {
+            lo2 = Math.min(lo2, b[i]);
+            hi2 = Math.max(hi2, b[i]);
+          }
+          if (a[i] !== a[j] && cut >= Math.min(a[i], a[j]) && cut <= Math.max(a[i], a[j])) {
+            const r = b[i] + (b[j] - b[i]) * ((cut - a[i]) / (a[j] - a[i]));
+            if (a[i] < cut || a[j] < cut) {
+              lo = Math.min(lo, r);
+              hi = Math.max(hi, r);
+            }
+            if (a[i] > cut || a[j] > cut) {
+              lo2 = Math.min(lo2, r);
+              hi2 = Math.max(hi2, r);
+            }
+          }
+        }
+        lo = Math.max(-span, lo - 0.025);
+        hi = Math.min(span, hi + 0.025);
+        lo2 = Math.max(-span, lo2 - 0.025);
+        hi2 = Math.min(span, hi2 + 0.025);
+        if (hi - lo < 2 || hi2 - lo2 < 2 || Math.min(hi, hi2) - Math.max(lo, lo2) < 1) continue;
+        const saved = w * d - (cut + half2) * (hi - lo) - (half2 - cut) * (hi2 - lo2);
+        if (saved <= gain) continue;
+        gain = saved;
+        const box2 = (i, j, l, h) => axis ? [u + (l + h) / 2, v + (i + j) / 2, h - l, j - i] : [u + (i + j) / 2, v + (l + h) / 2, j - i, h - l];
+        result = [box2(-half2, cut, lo, hi), box2(cut, half2, lo2, hi2)];
+      }
+    }
+    return result;
   }
 
   // src/yard_access.js
@@ -8952,7 +9022,7 @@
     }
   }
   var _sec = [];
-  function farBoxes(world2, list, k, reg, cx, cy, cz, out, minSize = 0, withProfile = false) {
+  function farBoxes(world2, list, k, reg, cx, cy, cz, out, minSize = 0, withProfile = false, refine = false) {
     const real = reg && reg.real ? reg.real : null;
     let mx = list[k], my = list[k + 1], a = list[k + 4];
     const w = list[k + 2], d = list[k + 3], id = list[k + 14], cls = list[k + 6], seed = list[k + 13], mat = list[k + 12], rc = list[k + 15];
@@ -9054,11 +9124,19 @@
               profile = shape;
             }
           }
+          if (refine && flat2 && trim2 && fit && width * depth2 >= 180) {
+            const parts = splitFlatWing(plan[0], rc2, rs, rc2 * u + rs * v, rc2 * v - rs * u, width, depth2);
+            if (parts) {
+              for (const [x, y, w2, d2] of parts) boxes.push([rc2 * x - rs * y, rs * x + rc2 * y, w2, d2, top + lift, 0, 0, yb, rot]);
+              continue;
+            }
+          }
           if (profile) boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot, profile]);
           else if (rise < 1) boxes.push([u, v, width, depth2, top + lift, 0, 0, yb, rot]);
           else boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot]);
         }
         if (market) marketDistrict(boxes, lift, yb);
+        if (refine && withProfile === "planes" && !L2 && cls === CLS.CIVIC && ns === 3 && boxes.length && civicSite(mx, my, a, nv) === "hall") hallDistrict(boxes);
         parsed = boxes.length > 0;
       }
     }
@@ -9120,13 +9198,13 @@
       cyl(fx, fy, g + foot, P2);
       const a2 = a + (b.length > 8 ? b[8] : 0);
       const yaw = turn ? a2 + Math.PI / 2 : a2, W = turn ? bd : bw, D2 = turn ? bw : bd;
-      out.push(P2[0] - cx, P2[1] - cy, P2[2] - cz, yaw, W, D2, Math.min(eave2, cap2) - foot, cap2 < 1e8 ? 0 : rise, seed, cls, mat, rc, B[0] - cx, B[1] - cy, B[2] - cz, mul, wc);
+      out.push(P2[0] - cx, P2[1] - cy, P2[2] - cz, yaw, W, D2, Math.min(eave2, cap2) - foot, cap2 < 1e8 ? 0 : rise, seed, cls, mat, b.solid565 || rc, B[0] - cx, B[1] - cy, B[2] - cz, mul, b.solid565 || wc);
       if (withProfile) {
         const h = Math.min(eave2, cap2) - foot;
         const bottom = clamp2(y0 - foot + FOUND[cls], 0, Math.max(0, h - 0.4));
         const usable = Math.max(0.4, h - bottom - KNEE[cls]);
         const levels = parsed ? wallStoreys(cls, Math.max(0.3, Math.min(eave2, cap2) - y0), list[k + 9]) : Math.max(1, list[k + 9]);
-        out.push(bp > 0 ? bp : -bayWidth(cls), plain || cls === CLS.CANOPY ? -1 : levels, bottom, usable);
+        out.push(bp > 0 ? bp : -bayWidth(cls), b.solid565 ? -2 : plain || cls === CLS.CANOPY ? -1 : levels, bottom, usable);
         if (withProfile === "planes") {
           if (b[9]) out.push(...b[9]);
           else out.push(0, 0, 0);
@@ -17491,13 +17569,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     rootsReady ?? (rootsReady = fetch(vurl(anchorKey), { signal: AbortSignal.timeout(8e3) }).then((r) => r.ok ? r.arrayBuffer() : null).then((b) => b ? readAnchors(new Uint8Array(b)) : null).catch(() => null));
     return rootsReady.then((regions) => attachRoots(regions, key2, bytes, n));
   }
+  function workerArray(Type, view) {
+    return view instanceof Type ? view : new Type(view);
+  }
   function init(m) {
     const meta = m.meta;
-    const parts = { sdf: new Uint8Array(m.sdf), sdfW: m.sdfW, sdfH: m.sdfH, cover: new Uint8Array(m.cover), aux: new Uint8Array(m.aux) };
-    if (m.cover2) parts.cover2 = new Uint8Array(m.cover2);
-    Object.assign(parts, { base: new Uint16Array(m.base), bw: m.bw, bh: m.bh, bScale: m.bScale, level: new Uint16Array(m.level), lw: m.lw, lh: m.lh });
-    Object.assign(parts, { webH: new Float32Array(m.webH), webW: new Uint8Array(m.webW), webWater: new Uint8Array(m.webWater), webFoot: new Uint8Array(m.webFoot) });
-    if (m.zone) Object.assign(parts, { zone: new Uint8Array(m.zone), zoneW: m.zoneW, zoneH: m.zoneH, zoneRange: m.zoneRange });
+    const parts = { sdf: workerArray(Uint8Array, m.sdf), sdfW: m.sdfW, sdfH: m.sdfH, cover: workerArray(Uint8Array, m.cover), aux: workerArray(Uint8Array, m.aux) };
+    if (m.cover2) parts.cover2 = workerArray(Uint8Array, m.cover2);
+    Object.assign(parts, { base: workerArray(Uint16Array, m.base), bw: m.bw, bh: m.bh, bScale: m.bScale, level: workerArray(Uint16Array, m.level), lw: m.lw, lh: m.lh });
+    Object.assign(parts, { webH: workerArray(Float32Array, m.webH), webW: workerArray(Uint8Array, m.webW), webWater: workerArray(Uint8Array, m.webWater), webFoot: workerArray(Uint8Array, m.webFoot) });
+    if (m.zone) Object.assign(parts, { zone: workerArray(Uint8Array, m.zone), zoneW: m.zoneW, zoneH: m.zoneH, zoneRange: m.zoneRange });
     setVersions(meta.versions);
     useRoots = !!meta.versions?.[anchorKey] && typeof AbortSignal !== "undefined" && !!AbortSignal.timeout;
     rootsReady = null;
@@ -18970,7 +19051,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     if (realBuildings) {
       const cs = RS2 / 32;
       const list = reg ? cellBuildings(reg, Math.round((mx0 - reg.x0) / cs), Math.round((my0 - reg.y0) / cs)) : null;
-      if (list) for (let k = 0; k < list.length; k += 16) farBoxes(world, list, k, reg, cx, cy, cz, out, 0, "planes");
+      if (list) for (let k = 0; k < list.length; k += 16) farBoxes(world, list, k, reg, cx, cy, cz, out, 0, "planes", true);
       const arr2 = new Float32Array(out);
       postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 24 }, [arr2.buffer]);
       return;
