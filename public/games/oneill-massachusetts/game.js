@@ -27179,7 +27179,9 @@ void main() {
       const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
       const home = cls <= 3 || cls === 14 || cls === 15;
       const shop = (cls === 7 || cls === 13) && flags & 8;
-      if (!home && cls !== 6 && cls !== 7 && !shop || !shop && (clad === 3 || clad === 4) || clad === 7 || flags & 20 || !floors || floors > 8 || measured && !l) continue;
+      const mapped = !!(bits >> 6 & 2048) && cls >= 6 && cls <= 13 && door >= 0 && flags & 2 && !measured;
+      const panels = (home || cls === 6 || cls === 7 || shop) && (shop || clad !== 3 && clad !== 4) && clad !== 7 && floors <= 8;
+      if (!(panels || mapped) || flags & 20 || !floors || measured && !l) continue;
       const front = flags & 2, wood = home && (clad === 0 || clad === 5);
       const split = (flags & 32) !== 0;
       if (split && (!home || !front && !measured)) continue;
@@ -27197,7 +27199,8 @@ void main() {
       const grid = cls === 3 || cls >= 14 ? 2.5 : cls >= 6 ? 3.4 : 2.9;
       const nb = Math.max(1, pitch ? Math.round(len / pitch) : Math.floor((len - 0.6) / grid));
       const bw = len / nb;
-      if (!measured && (nb > row.length || bw < 1.35)) continue;
+      const bays = measured || nb <= row.length && bw >= 1.35;
+      if (!mapped && !bays) continue;
       const shutter = home && (tb & 2 ? tb & 4 : (seed * 0.5698403 + 0.713) % 1 < 0.42);
       const doors = [], garages = [];
       if (door >= 0) doors.push(door);
@@ -27214,13 +27217,23 @@ void main() {
       }
       const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured ? 0.92 : home ? 0.59 : 0.97;
       const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
+      if (mapped && door-.965 >= lo2 && door+.965 <= hi2 && found+2.158 <= eave) {
+        for (const dir of [-1,1]) {
+          put(door+dir*.904,.105,found,found+2.05,.117,PILASTER);
+          put(door+dir*.144,.032,found+.756,found+1.3,.099,HANDLE);
+        }
+        put(door,.052,found,found+2.05,.076,MULLION);
+        put(door,1.914,found+2.05,found+2.158,.141,FASCIA);
+        put(door,1.93,found-.045,found+.002,.152,LEDGE);
+      }
+      if (!panels || !bays) continue;
       if (shop && !measured && fh2 >= 2.97 && bw >= 2.55) {
         const sill2 = found + 0.55, head2 = found + Math.min(fh2 - 0.75, 2.9);
         const cap = head2 - 0.397;
         for (let i = 0; i < nb; i++) {
           const x = (i + 0.5) * bw, r = bw * 0.5 - 0.22;
           if (x - r - 0.115 < lo2 || x + r + 0.115 > hi2) continue;
-          const entry = door >= 0 && Math.abs(x - door) < 0.025;
+          const entry = !mapped && door >= 0 && Math.abs(x - door) < 0.025;
           if (!entry && blocks(x, r + 0.09)) continue;
           const rail = entry ? found + 2.05 : cap;
           for (const dir of [-1, 1]) {
