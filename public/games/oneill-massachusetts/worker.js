@@ -1,4 +1,260 @@
 (() => {
+  // src/tile_bounds.js
+  function streetSphere(data, stride) {
+    let x = 0, y = 0, z = 0;
+    for (let i = 0; i < data.length; i += stride) {
+      x += data[i];
+      y += data[i + 1];
+      z += data[i + 2];
+    }
+    const scale = stride / data.length;
+    x *= scale;
+    y *= scale;
+    z *= scale;
+    let r2 = 0;
+    for (let i = 0; i < data.length; i += stride) {
+      r2 = Math.max(r2, (data[i] - x) ** 2 + (data[i + 1] - y) ** 2 + (data[i + 2] - z) ** 2);
+    }
+    return [x, y, z, Math.sqrt(r2)];
+  }
+  function solidSphere(h) {
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (const a of [h.pos, h.c]) for (let i = 0; i < a.length; i += 3) {
+      x0 = Math.min(x0, a[i]);
+      y0 = Math.min(y0, a[i + 1]);
+      z0 = Math.min(z0, a[i + 2]);
+      x1 = Math.max(x1, a[i]);
+      y1 = Math.max(y1, a[i + 1]);
+      z1 = Math.max(z1, a[i + 2]);
+    }
+    const x = (x0 + x1) / 2, y = (y0 + y1) / 2, z = (z0 + z1) / 2;
+    let r2 = 0;
+    for (const a of [h.pos, h.c]) for (let i = 0; i < a.length; i += 3) {
+      r2 = Math.max(r2, (a[i] - x) ** 2 + (a[i + 1] - y) ** 2 + (a[i + 2] - z) ** 2);
+    }
+    return [x, y, z, Math.sqrt(r2)];
+  }
+  function houseExtents({ idx, c: c2, pos }) {
+    const rows = [];
+    let p = -1;
+    for (let i = 0; i < idx.length; i++) {
+      const v = 3 * idx[i], x = c2[v], y = c2[v + 1], z = c2[v + 2];
+      if (p < 0 || x !== rows[p] || y !== rows[p + 1] || z !== rows[p + 2]) {
+        if (i % 3) return null;
+        p = rows.length;
+        rows.push(x, y, z, x, y, z, x, y, z, i, i);
+      }
+      rows[p + 3] = Math.min(rows[p + 3], pos[v]);
+      rows[p + 6] = Math.max(rows[p + 6], pos[v]);
+      rows[p + 4] = Math.min(rows[p + 4], pos[v + 1]);
+      rows[p + 7] = Math.max(rows[p + 7], pos[v + 1]);
+      rows[p + 5] = Math.min(rows[p + 5], pos[v + 2]);
+      rows[p + 8] = Math.max(rows[p + 8], pos[v + 2]);
+      rows[p + 10] = i + 1;
+    }
+    return new Float64Array(rows);
+  }
+
+  // src/facade_instances.js
+  var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
+  var STRIDE = 10;
+  var LIMIT = 16384;
+  var CASING = 0;
+  var SHUTTER = 1;
+  var LEDGE = 2;
+  var PILASTER = 3;
+  var FASCIA = 4;
+  var CROWN = 5;
+  var MULLION = 6;
+  var HANDLE = 7;
+  var JOIN = 8;
+  function bayHash(x, y) {
+    let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) | 0;
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return Math.fround(((h ^ h >>> 16) >>> 0) / 4294967296);
+  }
+  function facadeInstances(h) {
+    const { idx, pos, uv, w, m, nor, t, l, dd } = h;
+    const row = new Float32Array(24);
+    const widths = new Float32Array(12);
+    let data = new Float32Array(STRIDE * 256), used = 0;
+    for (let p = 0; p + 5 < idx.length; p += 3) {
+      let put2 = function(x, width, bottom, top, depth2, kind) {
+        if (x - width * 0.5 < lo - 1e-3 || x + width * 0.5 > hi + 1e-3 || top > eave2 + 1e-3 || top - bottom < 0.016 || width < 0.016 || used === STRIDE * LIMIT) return;
+        if (used === data.length) {
+          const next = new Float32Array(used * 2);
+          next.set(data);
+          data = next;
+        }
+        data[used++] = pos[A * 3] + tx * (x - lo);
+        data[used++] = y + (bottom + top) * 0.5;
+        data[used++] = pos[A * 3 + 2] + tz * (x - lo);
+        data[used++] = tx * sign;
+        data[used++] = tz * sign;
+        data[used++] = width;
+        data[used++] = top - bottom;
+        data[used++] = depth2;
+        data[used++] = kind === SHUTTER ? accent : paint;
+        data[used++] = kind;
+      };
+      const A = idx[p], a = A * 4;
+      if (m[a] !== 0 || nor[a + 1] !== 0 || idx[p + 3] !== A || uv[2 * A + 1] > 0.2) continue;
+      const B = uv[2 * idx[p + 1] + 1] === uv[2 * A + 1] ? idx[p + 1] : idx[p + 2];
+      const C2 = idx[p + 1] === B ? idx[p + 2] : idx[p + 1];
+      const D2 = idx[p + 4] === C2 ? idx[p + 5] : idx[p + 4];
+      const lo = uv[A * 2], hi = uv[B * 2], span = hi - lo;
+      const len = w[a], eave2 = w[a + 1], bits = w[a + 2], door = w[a + 3];
+      if (span < 1.15 || len < 1.5 || len > 90 || eave2 < 2.65 || uv[B * 2 + 1] !== uv[A * 2 + 1] || uv[C2 * 2] !== hi || uv[D2 * 2] !== lo || Math.min(uv[C2 * 2 + 1], uv[D2 * 2 + 1]) < eave2 - 0.04) continue;
+      p += 3;
+      const clad = m[a + 1], cls = m[a + 2], seed = m[a + 3];
+      const floors = bits & 63, flags = bits >> 6 & 127, measured2 = flags & 64;
+      const home = cls <= 3 || cls === 14 || cls === 15;
+      const shop = (cls === 7 || cls === 13) && flags & 8;
+      if (!home && cls !== 6 && cls !== 7 && !shop || !shop && (clad === 3 || clad === 4) || clad === 7 || flags & 52 || !floors || floors > 8 || measured2 && !l) continue;
+      const front = flags & 2, wood = home && (clad === 0 || clad === 5);
+      const tx = (pos[B * 3] - pos[A * 3]) / span, tz = (pos[B * 3 + 2] - pos[A * 3 + 2]) / span;
+      const sign = tx * nor[a + 2] - tz * nor[a] < 0 ? -1 : 1;
+      const y = pos[A * 3 + 1] - uv[A * 2 + 1];
+      const tb = t ? t[a + 3] : 0;
+      const paint = tb & 1 ? t[a] : -1 - (clad * 4096 + cls * 256 + seed);
+      const accent = tb & 4 ? t[a + 1] : -1 - seed;
+      const found = FOUND[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
+      const fh = Math.max(2.2, (eave2 - found - knee) / floors);
+      const pitch = (tb >> 4 & 255) * 0.1;
+      const grid = cls === 3 || cls >= 14 ? 2.5 : cls >= 6 ? 3.4 : 2.9;
+      const nb = Math.max(1, pitch ? Math.round(len / pitch) : Math.floor((len - 0.6) / grid));
+      const bw = len / nb;
+      if (!measured2 && (nb > row.length || bw < 1.35)) continue;
+      const shutter = home && (tb & 2 ? tb & 4 : (seed * 0.5698403 + 0.713) % 1 < 0.42);
+      const doors = [], garages = [];
+      if (door >= 0) doors.push(door);
+      if (measured2 && dd) {
+        if (dd[a] & 32768) doors.push((dd[a] & 16383) * 0.1);
+        const extra = l[4 * h.n + a + 3] || 0;
+        const door3 = extra >>> 8 & 255, garage3 = extra >>> 16;
+        if (door3) doors.push((door3 - 1) * len / 250);
+        if (garage3) garages.push([(garage3 - 1) * len / 250, dd[a] & 16384 ? 2.45 : 1.3]);
+        for (let k = 1; k <= 2; k++) {
+          const v = dd[a + k];
+          if (v & 32768) garages.push([(v & 16383) * 0.1, v & 16384 ? 2.45 : 1.3]);
+        }
+      }
+      const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + (home ? 0.59 : 0.97)) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
+      if (shop && !measured2 && fh >= 2.97 && bw >= 2.55) {
+        const sill2 = found + 0.55, head2 = found + Math.min(fh - 0.75, 2.9);
+        const cap2 = head2 - 0.397;
+        for (let i = 0; i < nb; i++) {
+          const x = (i + 0.5) * bw, r = bw * 0.5 - 0.22;
+          if (x - r - 0.115 < lo || x + r + 0.115 > hi) continue;
+          const entry = door >= 0 && Math.abs(x - door) < 0.025;
+          if (!entry && blocks(x, r + 0.09)) continue;
+          const rail = entry ? found + 2.05 : cap2;
+          for (const dir of [-1, 1]) {
+            put2(x + dir * (r + 0.043), 0.085, sill2 - 0.092, head2, 0.064, CASING);
+            if (entry) {
+              put2(door + dir * 0.904, 0.105, found, rail, 0.117, PILASTER);
+              put2(door + dir * 0.144, 0.032, found + 0.756, found + 1.3, 0.099, HANDLE);
+            }
+          }
+          put2(x, 2 * r + 0.216, head2, head2 + 0.128, 0.122, LEDGE);
+          if (entry) {
+            put2(door, 0.052, found, rail, 0.076, MULLION);
+            put2(door, 1.914, rail, rail + 0.108, 0.141, FASCIA);
+            put2(door, 1.93, found - 0.045, found + 2e-3, 0.152, LEDGE);
+          } else {
+            put2(x, 2 * r + 0.2, sill2 - 0.121, sill2, 0.134, LEDGE);
+            if (rail > sill2 + 1.19) put2(x, 2 * r, rail - 0.027, rail + 0.027, 0.047, MULLION);
+          }
+        }
+      }
+      if (shop && (cls === 13 || clad === 3 || clad === 4)) continue;
+      if (measured2 && home && eave2 > 2.43) for (const [x, r] of garages) {
+        if (x - r - 0.14 < lo || x + r + 0.14 > hi || doors.some((d) => Math.abs(x - d) < r + 0.69) || garages.some(([p2, w2]) => p2 !== x && Math.abs(p2 - x) < r + w2 + 0.25)) continue;
+        for (const dir of [-1, 1]) put2(x + dir * (r + 0.057), 0.113, 8e-3, 2.15, 0.097, PILASTER);
+        put2(x, 2 * r + 0.23, 2.15, 2.28, 0.12, FASCIA);
+        put2(x, 2 * r + 0.28, 2.28, 2.32, 0.166, CROWN);
+      }
+      const broad = cls === 6 || cls === 7 || cls === 14;
+      const low = cls === 1 || cls === 2;
+      const sill = low ? 0.9 : broad ? 0.85 : 0.82, head = low ? 2.1 : broad ? 2.45 : 2.22;
+      let leftClear = !blocks(0, 0.16), rightClear = !blocks(len, 0.16);
+      for (let fl = 0; fl < Math.min(floors, 4); fl++) {
+        if (fl === 0 && flags & 8) continue;
+        const base = found + fl * fh, bottom = base + sill, top = base + head;
+        if (top > Math.min(eave2 - 0.06, base + fh)) continue;
+        let n = 0;
+        if (measured2) {
+          for (let i = 0; i < 12; i++) {
+            const word = l[a + Math.min(fl, 2) + Math.floor(i / 3) * 4 * h.n];
+            const code = word >>> i % 3 * 8 & 255;
+            if (!code) break;
+            row[n++] = (code - 1) * len / 250;
+          }
+        } else {
+          for (let i = 0; i < nb; i++) row[n++] = (i + 0.5) * bw;
+        }
+        if (measured2) for (let i = 0; i < n; i++) {
+          const x = row[i];
+          const gap = Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n ? row[i + 1] - x : 1e3);
+          const half2 = Math.min(broad ? 0.56 : 0.46, gap * 0.5 - 0.045);
+          const r = half2 + Math.min(0.084, gap * 0.5 - half2 - 2e-3);
+          widths[i] = gap >= 0.37 && x - r >= lo && x + r <= hi && (fl || !blocks(x, r)) ? half2 : 0;
+        }
+        let joinedLeft = false;
+        for (let i = 0; i < n; i++) {
+          const x = row[i];
+          if (x < 0.74) leftClear = false;
+          if (len - x < 0.74) rightClear = false;
+          if (!measured2 && home && !front && bayHash(i + seed * 7 + flags * 31, fl + Math.floor(Math.fround(len * 13))) > 0.86) continue;
+          if (measured2 && !widths[i]) continue;
+          const gap = measured2 ? Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n ? row[i + 1] - x : 1e3) : bw;
+          const half2 = measured2 ? widths[i] : Math.min(broad ? 0.56 : 0.46, gap * 0.5 - 0.045);
+          const trim2 = Math.min(0.084, gap * 0.5 - half2 - 2e-3);
+          if (!measured2 && (x - half2 - trim2 < lo || x + half2 + trim2 > hi || !fl && blocks(x, half2 + trim2))) continue;
+          const between = measured2 && i + 1 < n && widths[i + 1] ? row[i + 1] - widths[i + 1] - x - half2 : 0;
+          const joinedRight = between > 0.078 && between <= 0.172;
+          const panels = shutter && gap > 2 * half2 + (measured2 ? 0.9 : 1) && x - half2 - 0.44 > lo && x + half2 + 0.44 < hi && (fl || !blocks(x, half2 + 0.44));
+          for (let side = -1; side <= 1; side += 2) {
+            if (side < 0 && joinedLeft) continue;
+            if (side > 0 && joinedRight) {
+              put2(x + half2 + between * 0.5, between, bottom - 0.019, top + 0.021, 0.065, JOIN);
+              continue;
+            }
+            put2(x + side * (half2 + trim2 * 0.5), trim2, bottom - 0.023, top + 0.023, 0.048, CASING);
+            if (panels) put2(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
+          }
+          joinedLeft = joinedRight;
+          if (!front && !measured2) {
+            put2(x, 2 * half2 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
+            put2(x, 2 * half2 + 0.184, top + 0.018, top + 0.098, 0.071, LEDGE);
+          }
+        }
+      }
+      if (wood) {
+        if (leftClear) put2(0.065, 0.13, found, eave2 - 0.024, 0.037, PILASTER);
+        if (rightClear) put2(len - 0.065, 0.13, found, eave2 - 0.024, 0.037, PILASTER);
+        if (!(flags & 8)) for (const d of doors) {
+          const top = found + (cls === 3 || cls >= 14 ? 2.51 : 2.05);
+          if (top + 0.207 > eave2 || d - 0.727 < lo || d + 0.727 > hi || garages.some(([g, r]) => Math.abs(d - g) < r + 0.84) || doors.some((other) => other !== d && Math.abs(d - other) < 1.46)) continue;
+          for (let side = -1; side <= 1; side += 2) {
+            const x = d + side * 0.53;
+            put2(x, 0.109, found, top, 0.087, PILASTER);
+            put2(x, 0.14, found, found + 0.23, 0.119, LEDGE);
+            put2(x, 0.149, top - 0.113, top, 0.125, LEDGE);
+          }
+          put2(d, 1.286, top, top + 0.123, 0.113, FASCIA);
+          put2(d, 1.403, top + 0.123, top + 0.206, 0.176, CROWN);
+        }
+      }
+      if (!(flags & 1) && (wood || cls === 14) && fh + knee - head > 0.26) {
+        put2((lo + hi) * 0.5, span, eave2 - 0.183, eave2 - 0.092, 0.063, FASCIA);
+        put2((lo + hi) * 0.5, span, eave2 - 0.092, eave2 - 0.019, 0.118, CROWN);
+      }
+      if (used === STRIDE * LIMIT) break;
+    }
+    return data.slice(0, used);
+  }
+
   // src/tree_anchors.js
   var treeRegions = ["17_10", "18_10", "17_11", "18_11"];
   var anchorKey = "data/cambridge.bin";
@@ -509,7 +765,7 @@
       } else throw new Error("bad PNG filter");
     }
     if (bits === 16) {
-      const o16 = new Uint16Array(w * h * ch);
+      const o16 = new Uint16Array(out.buffer);
       for (let i = 0, j = 0; i < o16.length; i++, j += 2) o16[i] = out[j] << 8 | out[j + 1];
       return { w, h, ch, bits, data: o16 };
     }
@@ -5527,6 +5783,66 @@
     }
     return result;
   }
+  function refinedFlatWings(plan, c2, s2, u, v, w, d) {
+    const previous = splitFlatWing(plan[0], c2, s2, u, v, w, d);
+    if (plan.length === 1 && plan[0].length < 10 || plan.reduce((n, r) => n + r.length, 0) > 128) return previous;
+    const parts = previous || [[u, v, w, d]];
+    const rings = plan.map((r) => r.map((x, i) => i % 2 ? c2 * x - s2 * r[i - 1] : c2 * x + s2 * r[i + 1]));
+    let best = 0, replacement = null;
+    for (const part2 of parts) {
+      const [x, y, width, depth2] = part2;
+      if (width * depth2 < 180 || Math.min(width, depth2) < 6) continue;
+      for (let axis = 0; axis < 2; axis++) {
+        const a = part2[axis], b = part2[1 - axis], da = part2[2 + axis] / 2, db = part2[3 - axis] / 2;
+        const left = a - da, right = a + da, bottom = b - db, top = b + db;
+        const cuts2 = [left, right], edges = [];
+        for (const r of rings) for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
+          const x0 = r[i + axis], y0 = r[i + 1 - axis], x1 = r[j + axis], y1 = r[j + 1 - axis];
+          if (Math.max(x0, x1) <= left || Math.min(x0, x1) >= right || Math.max(y0, y1) <= bottom || Math.min(y0, y1) >= top) continue;
+          if (x0 > left && x0 < right) cuts2.push(x0);
+          if (x1 > left && x1 < right) cuts2.push(x1);
+          edges.push(x0 < x1 ? [x0, y0, x1, y1] : [x1, y1, x0, y0]);
+        }
+        cuts2.sort((l, r) => l - r);
+        for (let i = 1; i < cuts2.length; i++) {
+          const l = cuts2[i - 1], r = cuts2[i];
+          if (r - l < 3 || l > left && l - left < 2 || r < right && right - r < 2) continue;
+          const spans2 = [];
+          for (const [x0, y0, x1, y1] of edges) {
+            if (x0 >= r || x1 <= l) continue;
+            const slope = (y1 - y0) / (x1 - x0);
+            const p = y0 + (l - x0) * slope, q = y1 + (r - x1) * slope;
+            spans2.push([Math.min(p, q) - 0.025, Math.max(p, q) + 0.025]);
+          }
+          spans2.sort((p, q) => p[0] - q[0]);
+          let lo = bottom;
+          for (let k = 0; k <= spans2.length; k++) {
+            if (lo >= top) break;
+            const hi = k === spans2.length ? top : Math.min(top, spans2[k][0]);
+            const area = (r - l) * (hi - lo);
+            const count = +(l > left) + (r < right) + (lo > bottom) + (hi < top);
+            if (hi - lo >= 3 && count >= 2 && area > Math.max(24, 0.04 * width * depth2, best) * (count - 1) && (lo === bottom || lo - bottom >= 2) && (hi === top || top - hi >= 2)) {
+              const p = (l + r) / 2, q = (lo + hi) / 2;
+              if (!inside([rings[0]], axis ? q : p, axis ? p : q) || rings.some((ring2, k2) => k2 && inside([ring2], axis ? q : p, axis ? p : q))) {
+                let add = function(i2, j, m, n) {
+                  if (i2 < j && m < n) out.push(axis ? [(m + n) / 2, (i2 + j) / 2, n - m, j - i2] : [(i2 + j) / 2, (m + n) / 2, j - i2, n - m]);
+                };
+                const out = parts.filter((t) => t !== part2);
+                add(left, l, bottom, top);
+                add(r, right, bottom, top);
+                add(l, r, bottom, lo);
+                add(l, r, hi, top);
+                replacement = out;
+                best = area / (count - 1);
+              }
+            }
+            if (k < spans2.length) lo = Math.max(lo, spans2[k][1]);
+          }
+        }
+      }
+    }
+    return replacement || previous;
+  }
 
   // src/yard_access.js
   function garageAprons(wall3, front, others) {
@@ -5813,7 +6129,7 @@
     CIVIC_DETAIL: 39
   };
   var FLOOR = [2.75, 2.6, 2.7, 3, 2.6, 5, 3, 3.7, 7, 8, 3.9, 3.9, 4.6, 6, 3.1, 2.8];
-  var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
+  var FOUND2 = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
   var KNEE = [0, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6];
   var PITCH = [0.62, 0.95, 0.38, 0.22, 0.5, 0.75, 0, 0.55, 0.25, 1.15, 0.45, 0, 0, 0, 0.5, 0.68];
   var BREC = 12;
@@ -6132,7 +6448,7 @@
     if (len <= 5) return;
     const core = env.core(p0u + tu * len / 2, p0v + tv * len / 2);
     if (h1(id * 3 + 11, seed + 61) >= (core >= 0.3 ? 0.45 : 0.15)) return;
-    const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb, found = FOUND[cls];
+    const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb, found = FOUND2[cls];
     const kind = Math.floor(h1(id, seed + 67) * 9) % 9;
     M2.M[0] = MAT.AWNING;
     M2.W[0] = kind;
@@ -6179,7 +6495,7 @@
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
     const y0 = clamp2(gmax - g, 0, 2.5);
     const yb = env.raised ? 0 : Math.min(gmin - g, 0) - 0.6;
-    const found = FOUND[cls];
+    const found = FOUND2[cls];
     const flat2 = roof === ROOF4.FLAT;
     const pitch = PITCH[cls] * (0.9 + 0.25 * r1) * (roof === ROOF4.HIP ? 0.8 : 1);
     const par = flat2 ? cls === CLS.TRIPLE || cls === CLS.ROW ? 0 : cls === CLS.CANOPY ? 0 : 0.5 + 0.5 * r2 : 0;
@@ -6574,7 +6890,72 @@
     }
     return dep + run;
   }
-  function frontOf(reg, id, B, k) {
+  function readSections(dv, p, ns) {
+    const secs = [];
+    let low = Infinity;
+    for (let s2 = 0; s2 < ns; s2++) {
+      const x0 = dv.getInt16(p, true) * 0.025, yy0 = dv.getInt16(p + 2, true) * 0.025, x1 = dv.getInt16(p + 4, true) * 0.025, yy1 = dv.getInt16(p + 6, true) * 0.025;
+      const mod = dv.getUint8(p + 8), npl = dv.getUint8(p + 9);
+      p += 10;
+      const pl = [];
+      for (let q = 0; q < npl; q++, p += 6) pl.push([dv.getInt16(p, true) / 8192, dv.getInt16(p + 2, true) / 8192, dv.getInt16(p + 4, true) * 0.02]);
+      let rc = 1, rs = 0;
+      if (mod & 64) {
+        const r = dv.getInt16(p, true) / 1e4;
+        p += 2;
+        rc = Math.cos(r);
+        rs = Math.sin(r);
+      }
+      let sl = Infinity, sh = -Infinity;
+      for (const [qu, qv] of [[x0, yy0], [x1, yy0], [x1, yy1], [x0, yy1]]) {
+        const u = rc * qu - rs * qv, v = rs * qu + rc * qv;
+        let h = Infinity;
+        for (const q of pl) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
+        sl = Math.min(sl, h);
+        sh = Math.max(sh, h);
+      }
+      if (sh < 0.5) continue;
+      secs.push([x0, yy0, x1, yy1, pl, rc, rs, sl]);
+      if (sl < low) low = sl;
+    }
+    return { secs, low, end: p };
+  }
+  function sectionCuts(secs, u0, v0, u1, v1, cuts2) {
+    for (const sc of secs) {
+      const rc = sc[5], rs = sc[6];
+      const qu0 = rc * u0 + rs * v0, dqu = rc * (u1 - u0) + rs * (v1 - v0), qv0 = -rs * u0 + rc * v0, dqv = -rs * (u1 - u0) + rc * (v1 - v0);
+      if (Math.abs(dqu) > 1e-6) for (const x of [sc[0], sc[2]]) {
+        const t = (x - qu0) / dqu;
+        if (t > 0.01 && t < 0.99) cuts2.push(t);
+      }
+      if (Math.abs(dqv) > 1e-6) for (const y of [sc[1], sc[3]]) {
+        const t = (y - qv0) / dqv;
+        if (t > 0.01 && t < 0.99) cuts2.push(t);
+      }
+    }
+  }
+  function dropsAtCorner([a, b, c2, d, len], from, to, half2, { secs, low }, minTop) {
+    if (!secs.length) return false;
+    const cuts2 = [0, 1], left = to > from;
+    sectionCuts(secs, a, b, c2, d, cuts2);
+    cuts2.sort((x, y) => left ? x - y : y - x);
+    const width = (left ? to : len - to) + half2 + len / 500;
+    let previous = -Infinity;
+    for (let i = 1; i < cuts2.length; i++) {
+      const start = cuts2[i - 1], end = cuts2[i];
+      if ((left ? start : 1 - start) * len >= width) break;
+      if (Math.abs(end - start) < 1e-4) continue;
+      const t = (start + end) / 2, u = a + (c2 - a) * t, v = b + (d - b) * t;
+      const over = [];
+      for (const sc of secs) if (inSec(sc, u, v, 0.03)) over.push(sc[4]);
+      const at = (q) => over.length ? roofAt(over, a + (c2 - a) * q, b + (d - b) * q) : clamp2(low - 0.15, 2.2, 400);
+      const h = at(start), tail = at(left ? Math.min(end, width / len) : Math.max(end, 1 - width / len));
+      if (h < previous - 0.01 || tail < h - 0.01 || Math.min(h, tail) < minTop || minTop > 0 && previous !== -Infinity && Math.abs(previous - h) > 0.01) return true;
+      previous = tail;
+    }
+    return false;
+  }
+  function frontOf(reg, id, B, k, roof = null) {
     const fs = featsOf(reg, id);
     if (!fs) return null;
     for (const [kind, o, n] of fs) {
@@ -6590,6 +6971,9 @@
         // Standard house windows have a 46 cm half sash and 8.5 cm frame.
         // Keep the wider row house and curtain wall treatments separate.
         rowSash: B[k + 6] === 14 && B[k + 12] !== 3 && B[k + 12] !== 7,
+        // a split foyer's door keeps the windows of both its levels clear (the wall shader's doorBay)
+        split: styleOf(reg, id) === 1,
+        datum: FOUND2[B[k + 6]] + KNEE[B[k + 6]],
         entrySteps: 250,
         sashSteps: (B[k + 6] <= 3 || B[k + 6] === 15) && B[k + 12] !== 3 && B[k + 12] !== 7 ? 250 : 0,
         pf: dv.getUint8(o + 10) / 250,
@@ -6614,6 +6998,11 @@
       const g = take(c2[5]), gw = dv.getUint8(q);
       F.gar = g.map((x, i) => [x, gw >> i & 1]);
       F.garageSteps = g.length <= 2 ? 250 : 0;
+      if (roof) F.roofSections = () => roof;
+      else if (reg.real && id < reg.real.n && reg.real.off[id + 1] > reg.real.off[id]) {
+        const { dv: dv2, base, off: off2 } = reg.real, start = base + off2[id];
+        F.roofSections = () => roof ?? (roof = readSections(dv2, start + 16 + 4 * dv2.getUint8(start), dv2.getUint8(start + 1)));
+      }
       F.bays = [];
       F.dorm = [];
       F.awn = [];
@@ -6741,48 +7130,48 @@
       if (Math.abs(roundTrip - q) * steps >= 0.5 - 1e-8 || Math.min(x, len - x) < guard) return null;
       return exposedOpening(walls, s2.i, x, guard, tu, tv) ? x : null;
     }
-    function place(q, margin, add, kind = "opening") {
+    function place(q, margin, add, kind = "opening", floor = 0) {
       let best = null, rank = -Infinity, x = 0;
       for (const s2 of candidates) {
-        const u = at(s2, q), edge = Math.min(u, s2.lay.len - u);
+        const u2 = at(s2, q), edge = Math.min(u2, s2.lay.len - u2);
         if (edge <= -0.3 || !s2.direct && edge < margin - 1e-7) continue;
-        const depth2 = s2.d0 + (s2.d1 - s2.d0) * u / s2.lay.len;
+        const depth2 = s2.d0 + (s2.d1 - s2.d0) * u2 / s2.lay.len;
         const score = (edge >= 0 ? 16 : 0) + depth2 + 1e-3 * Math.min(edge, margin);
         if (score > rank) {
           rank = score;
           best = s2;
-          x = u;
+          x = u2;
         }
       }
       if (!best) {
         wings ?? (wings = traceWings());
         for (const s2 of wings) {
-          const u = at(s2, q), clear = margin + (margin >= 1.42 ? Math.max(0.05, s2.len / 500) : 0);
-          if (Math.min(u, s2.len - u) < clear || !exposedOpening(walls, s2.i, u, clear, tu, tv)) continue;
+          const u2 = at(s2, q), clear = margin + (margin >= 1.42 ? Math.max(0.05, s2.len / 500) : 0);
+          if (Math.min(u2, s2.len - u2) < clear || !exposedOpening(walls, s2.i, u2, clear, tu, tv)) continue;
           if (best) return;
           best = s2;
-          x = u;
+          x = u2;
         }
         if (!best && kind !== "bay") {
           terminals ?? (terminals = terminalWings(edges, W));
           for (const s2 of terminals) {
-            const u = wingPosition(s2, W, q, margin);
-            if (u == null) continue;
+            const u2 = wingPosition(s2, W, q, margin);
+            if (u2 == null) continue;
             const clear = margin + Math.max(0.05, s2.len / 500);
-            if (best || !exposedOpening(walls, s2.i, u, clear, tu, tv)) return;
+            if (best || !exposedOpening(walls, s2.i, u2, clear, tu, tv)) return;
             best = s2;
-            x = u;
+            x = u2;
           }
           if (best) best.lay ?? (best.lay = out.get(best.i) || layout(best.len));
         }
         const steps = kind === "sash" ? F.sashSteps : kind === "garage" ? F.garageSteps : 0;
         if (!best && steps && Math.round(q * steps) / steps === q) {
           for (const s2 of candidates.concat(wings)) {
-            const u = packedPosition(s2, q, margin, steps, kind === "garage");
-            if (u == null) continue;
+            const u2 = packedPosition(s2, q, margin, steps, kind === "garage");
+            if (u2 == null) continue;
             if (best) return;
             best = s2;
-            x = u;
+            x = u2;
           }
         }
         const rowSash = kind === "sash" && F.rowSash;
@@ -6790,31 +7179,67 @@
         if (!best && intervalSteps === 250 && Math.round(q * 250) / 250 === q) {
           recesses ?? (recesses = recessedEnds(edges, W));
           for (const e of recesses) {
-            const half2 = rowSash ? 0.65 : margin;
-            const u = uniqueRecessPosition(edges, e, W, q, half2);
-            if (u == null) continue;
-            const clear = Math.max(kind === "entry" ? 1 : 0, half2 + Math.max(0.05, e.len / 500));
-            if (Math.min(u, e.len - u) < clear) continue;
-            if (best || !exposedOpening(walls, e.i, u, clear, tu, tv)) return;
+            const half3 = rowSash ? 0.65 : margin;
+            const u2 = uniqueRecessPosition(edges, e, W, q, half3);
+            if (u2 == null) continue;
+            const clear = Math.max(kind === "entry" ? 1 : 0, half3 + Math.max(0.05, e.len / 500));
+            if (Math.min(u2, e.len - u2) < clear) continue;
+            if (best || !exposedOpening(walls, e.i, u2, clear, tu, tv)) return;
             if (kind === "entry") {
               const [a, b, c2, d] = walls[e.i];
-              if (!exposedOpening(walls, e.i, u, clear, (c2 - a) / e.len, (d - b) / e.len)) return;
+              if (!exposedOpening(walls, e.i, u2, clear, (c2 - a) / e.len, (d - b) / e.len)) return;
             }
             e.lay ?? (e.lay = out.get(e.i) || layout(e.len));
             best = e;
-            x = u;
+            x = u2;
           }
         }
         if (!best) return;
       }
       const { lay, i } = best;
       out.set(i, lay);
-      add(lay, clamp2(x, 0, lay.len), best);
+      const from = clamp2(x, 0, lay.len);
+      let u = from;
+      if ((kind === "sash" || kind === "garage") && Math.min(x, lay.len - x) < (kind === "sash" && F.rowSash ? 0.65 : margin) - 1e-9) {
+        const room = kind === "garage" ? margin + 0.02 : sash + 0.14, pitch = kind === "garage" ? 0.1 : lay.len / 250;
+        const lo = Math.ceil(room / pitch - 1e-9) * pitch, hi = Math.floor((lay.len - room) / pitch + 1e-9) * pitch;
+        if (lo <= hi && Math.abs(clamp2(x, lo, hi) - x) <= 0.102 * W + 0.08) u = clamp2(x, lo, hi);
+      }
+      if (kind === "sash" && u !== from && F.roofSections && dropsAtCorner(
+        walls[i],
+        from,
+        u,
+        sash + 0.09,
+        F.roofSections(),
+        floor ? F.split ? 1.25 + floor * 2.3 : (F.datum ?? 0.5) + (floor + 1) * (F.rowSash ? 2.5 : 2.3) : 0
+      )) u = from;
+      add(lay, u, best, from);
     }
-    for (let f = 0; f < 3; f++) for (const q of F.win[f]) place(q, 0.55, (lay, u) => lay.win[f].push(u), "sash");
+    const sash = F.rowSash ? 0.56 : 0.46, half2 = (g) => g[1] ? 2.45 : 1.3, low = (f) => f === 0 || f === 1 && F.split;
+    const moved = [];
+    const keep = (lay, list, entry, u, from) => {
+      if (u !== from) moved.push([lay, list, list.length, from]);
+      list.push(entry);
+    };
+    for (let f = 0; f < 3; f++) for (const q of F.win[f]) place(q, 0.55, (lay, u, s2, from) => keep(lay, lay.win[f], u, u, from), "sash", f);
     for (const q of F.attic) place(q, 0.45, (lay, u) => lay.attic.push(u));
     for (const q of F.doors) place(q, 0.6, (lay, u) => lay.doors.push(clamp2(u, 0.6, lay.len - 0.6)), "entry");
-    for (const [q, d] of F.gar) place(q, d ? 2.57 : 1.42, (lay, u) => lay.gar.push([u, d]), "garage");
+    for (const [q, d] of F.gar) place(q, d ? 2.57 : 1.42, (lay, u, s2, from) => keep(lay, lay.gar, [u, d], u, from), "garage");
+    for (const [lay, list, k, from] of moved) {
+      const car = list === lay.gar, u = car ? list[k][0] : list[k], slack = 0.05 + lay.len / 500;
+      const near = (c2, reach) => Math.abs(u - c2) < reach + slack && Math.abs(u - c2) < Math.abs(from - c2);
+      let crowded;
+      if (car) {
+        const hw = half2(list[k]);
+        crowded = lay.doors.some((c2) => near(c2, hw + 0.7)) || list.some((g, j) => j !== k && near(g[0], hw + half2(g) + 0.24)) || lay.win.some((row, f) => low(f) && row.some((c2) => near(c2, hw + sash + 0.1) && Math.abs(from - c2) >= hw + 0.25));
+      } else {
+        crowded = list.some((c2, j) => j !== k && near(c2, 2 * sash + 0.09)) || low(lay.win.indexOf(list)) && (lay.doors.some((c2) => near(c2, sash + 1.005)) || lay.gar.some((g) => near(g[0], half2(g) + sash + 0.1)));
+      }
+      if (crowded) {
+        if (car) list[k][0] = from;
+        else list[k] = from;
+      }
+    }
     for (const [q0, q1, st2] of F.bays || []) place((q0 + q1) / 2, 0.5, (lay, u, s2) => {
       const a = clamp2(at(s2, q0), 0.1, lay.len - 0.1), b = clamp2(at(s2, q1), 0.1, lay.len - 0.1);
       if (b - a > 1) lay.bays.push([a, b, Math.max(1, st2)]);
@@ -7414,7 +7839,7 @@
     const [p0u, p0v, p1u, p1v, nu, nv, len] = wall3, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
     const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb;
     const sill = cls === CLS.CAPE || cls === CLS.RANCH ? 0.9 : cls === CLS.APART || cls === CLS.ROW ? 0.85 : 0.82;
-    const found = FOUND[cls], knee = cls === CLS.CAPE ? 0.7 : cls === CLS.MULTI ? 0.6 : 0;
+    const found = FOUND2[cls], knee = cls === CLS.CAPE ? 0.7 : cls === CLS.MULTI ? 0.6 : 0;
     for (const pc of pieces) {
       const fh = Math.max((pc.eave - found - knee) / pc.lev, 2.2);
       for (let bi = 0; bi < nb; bi++) {
@@ -7691,10 +8116,10 @@
       ears(F, (i0, i1, i2) => M2.tri(ids[i0], ids[i1], ids[i2]));
     }
   }
-  function inRing(R3, x, y) {
+  function inRing(R3, x, y, stride = 3) {
     let c2 = false;
-    for (let i = 0, n = R3.length / 3, j = n - 1; i < n; j = i++) {
-      const xi = R3[i * 3], yi = R3[i * 3 + 1], xj = R3[j * 3], yj = R3[j * 3 + 1];
+    for (let i = 0, n = R3.length / stride, j = n - 1; i < n; j = i++) {
+      const xi = R3[i * stride], yi = R3[i * stride + 1], xj = R3[j * stride], yj = R3[j * stride + 1];
       if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c2 = !c2;
     }
     return c2;
@@ -7853,10 +8278,10 @@
   }
   var _T = [];
   function wallStoreys(cls, eave2, record, rows = null) {
-    const guess = clamp2(Math.round((eave2 - FOUND[cls] - 0.3) / FLOOR[cls]), 1, 60);
+    const guess = clamp2(Math.round((eave2 - FOUND2[cls] - 0.3) / FLOOR[cls]), 1, 60);
     const home = isHome(cls);
     if (!home && cls !== 6 && cls !== 7 && cls !== 10 && cls !== 11 && cls !== 13) return guess;
-    const usable = eave2 - FOUND[cls] - KNEE[cls];
+    const usable = eave2 - FOUND2[cls] - KNEE[cls];
     const min = home ? cls === 14 ? 2.5 : 2.3 : cls === 6 ? 2.5 : 2.6;
     const max = home ? 3.9 : cls === 6 || cls === 11 ? 4.6 : cls === 13 ? 6 : 5.5;
     const seen = !rows ? 0 : rows[2].length ? 3 : rows[1].length ? 2 : rows[0].length ? 1 : 0;
@@ -7870,7 +8295,7 @@
     if (!(flags & 2) && !lay || flags & 48 || mat === 3 || mat === 4 || mat === 7 || !isHome(cls) && cls !== CLS.APART && cls !== CLS.COMM || len < 1.52 || b - a < 1.19 || lay && lay.bays.length) return;
     const levels = bits & 63;
     if (levels < 1 || levels > 8) return;
-    const found = FOUND[cls], fh = Math.max((eave2 - found - KNEE[cls]) / levels, 2.2);
+    const found = FOUND2[cls], fh = Math.max((eave2 - found - KNEE[cls]) / levels, 2.2);
     const bp = (M2.T[3] >> 4 & 255) * 0.1;
     const nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls)));
     if (!lay && nb > 16) return;
@@ -8389,7 +8814,7 @@
     const r1 = h1(id, seed * 7 + 1), r2 = h1(id * 3 + 5, seed + 11), r3 = h1(id + 77, seed * 3 + 2);
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
     let y0 = clamp2(gmax - g, 0, 2.5);
-    const yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND[cls];
+    const yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND2[cls];
     M2.C[1] = M2.oy;
     const setM = (m) => {
       M2.M[0] = m;
@@ -8410,33 +8835,8 @@
       if (v > maxv) maxv = v;
     }
     const ver = dv.getUint8(o + 2), nch = dv.getUint16(o + 14, true);
-    const secs = [];
-    let low = Infinity;
-    for (let s2 = 0; s2 < ns; s2++) {
-      const x0 = dv.getInt16(p, true) * 0.025, yy0 = dv.getInt16(p + 2, true) * 0.025, x1 = dv.getInt16(p + 4, true) * 0.025, yy1 = dv.getInt16(p + 6, true) * 0.025;
-      const mod = dv.getUint8(p + 8), npl = dv.getUint8(p + 9);
-      p += 10;
-      const pl = [];
-      for (let q = 0; q < npl; q++, p += 6) pl.push([dv.getInt16(p, true) / 8192, dv.getInt16(p + 2, true) / 8192, dv.getInt16(p + 4, true) * 0.02]);
-      let rc = 1, rs = 0;
-      if (mod & 64) {
-        const r = dv.getInt16(p, true) / 1e4;
-        p += 2;
-        rc = Math.cos(r);
-        rs = Math.sin(r);
-      }
-      let sl = Infinity, sh = -Infinity;
-      for (const [qu, qv] of [[x0, yy0], [x1, yy0], [x1, yy1], [x0, yy1]]) {
-        const u = rc * qu - rs * qv, v = rs * qu + rc * qv;
-        let h = Infinity;
-        for (const q of pl) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
-        sl = Math.min(sl, h);
-        sh = Math.max(sh, h);
-      }
-      if (sh < 0.5) continue;
-      secs.push([x0, yy0, x1, yy1, pl, rc, rs, sl]);
-      if (sl < low) low = sl;
-    }
+    const parsed = readSections(dv, p, ns), { secs, low } = parsed;
+    p = parsed.end;
     if (!secs.length) return false;
     const holes = [];
     for (let h = 0, nh = dv.getUint8(o + 3); h < nh; h++) {
@@ -8476,7 +8876,7 @@
     }
     let lays = null;
     if (isHome(cls)) {
-      const F = frontOf(env.reg, id, B, k);
+      const F = frontOf(env.reg, id, B, k, parsed);
       if (F) {
         const E = [];
         for (let i = 0; i < nv; i++) {
@@ -8523,18 +8923,7 @@
         if (len < 0.05) continue;
         cuts2.length = 0;
         cuts2.push(0, 1);
-        for (const sc of secs) {
-          const rc = sc[5], rs = sc[6];
-          const qu0 = rc * u0 + rs * v0, dqu = rc * (u1 - u0) + rs * (v1 - v0), qv0 = -rs * u0 + rc * v0, dqv = -rs * (u1 - u0) + rc * (v1 - v0);
-          if (Math.abs(dqu) > 1e-6) for (const x of [sc[0], sc[2]]) {
-            const t = (x - qu0) / dqu;
-            if (t > 0.01 && t < 0.99) cuts2.push(t);
-          }
-          if (Math.abs(dqv) > 1e-6) for (const y of [sc[1], sc[3]]) {
-            const t = (y - qv0) / dqv;
-            if (t > 0.01 && t < 0.99) cuts2.push(t);
-          }
-        }
+        sectionCuts(secs, u0, v0, u1, v1, cuts2);
         if (LF) corrCuts(LF, u0, v0, u1, v1, cuts2);
         cuts2.sort((x, y) => x - y);
         const lay = R3 === P2 && lays ? lays.get(i) || null : null;
@@ -8575,7 +8964,13 @@
             if (plainRec) flags |= 16;
             if (lay) flags |= 64;
             if (split) return [eave2, clamp2(Math.round((eave2 - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) + 64 * (flags | 32 | gw), door, y0];
-            const lev = wallStoreys(cls, eave2, lay?.storeys || B[k + 9], lay?.win);
+            const record = lay?.storeys || B[k + 9];
+            let lev = wallStoreys(cls, eave2, record, lay?.win);
+            if (drop && !varies && isHome(cls)) {
+              const supported = wallStoreys(cls, Math.max(lo - y0, 0.3), record, lay?.win);
+              if (lev < supported && env.boxOccupied(um + (v1 - v0) * 0.6 / len, vm - (u1 - u0) * 0.6 / len))
+                lev = supported;
+            }
             if (R3 === P2) {
               if (y0 + eave2 < edgeEave[i]) edgeEave[i] = y0 + eave2;
               if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave: eave2, lev, y0 });
@@ -9125,7 +9520,7 @@
             }
           }
           if (refine && flat2 && trim2 && fit && width * depth2 >= 180) {
-            const parts = splitFlatWing(plan[0], rc2, rs, rc2 * u + rs * v, rc2 * v - rs * u, width, depth2);
+            const parts = refinedFlatWings(plan, rc2, rs, rc2 * u + rs * v, rc2 * v - rs * u, width, depth2);
             if (parts) {
               for (const [x, y, w2, d2] of parts) boxes.push([rc2 * x - rs * y, rs * x + rc2 * y, w2, d2, top + lift, 0, 0, yb, rot]);
               continue;
@@ -9201,7 +9596,7 @@
       out.push(P2[0] - cx, P2[1] - cy, P2[2] - cz, yaw, W, D2, Math.min(eave2, cap2) - foot, cap2 < 1e8 ? 0 : rise, seed, cls, mat, b.solid565 || rc, B[0] - cx, B[1] - cy, B[2] - cz, mul, b.solid565 || wc);
       if (withProfile) {
         const h = Math.min(eave2, cap2) - foot;
-        const bottom = clamp2(y0 - foot + FOUND[cls], 0, Math.max(0, h - 0.4));
+        const bottom = clamp2(y0 - foot + FOUND2[cls], 0, Math.max(0, h - 0.4));
         const usable = Math.max(0.4, h - bottom - KNEE[cls]);
         const levels = parsed ? wallStoreys(cls, Math.max(0.3, Math.min(eave2, cap2) - y0), list[k + 9]) : Math.max(1, list[k + 9]);
         out.push(bp > 0 ? bp : -bayWidth(cls), b.solid565 ? -2 : plain || cls === CLS.CANOPY ? -1 : levels, bottom, usable);
@@ -9215,6 +9610,59 @@
   }
   var _p3a = new Float64Array(3);
   var _p3b = new Float64Array(3);
+  function neighbours(reg, list) {
+    const grid = /* @__PURE__ */ new Map(), real = reg?.real;
+    for (let q = 0; q < list.length; q += 16) {
+      const id = list[q + 14];
+      let mx = list[q], my = list[q + 1], angle = list[q + 4], plan = null;
+      if (real && id < real.n && real.off[id + 1] > real.off[id]) {
+        const dv = real.dv, o = real.base + real.off[id], nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
+        if (nv >= 3 && ns) plan = districtPlan(dv, o, nv, ns);
+        if (plan) {
+          mx = reg.x0 + dv.getInt32(o + 4, true) * 0.01;
+          my = reg.y0 + dv.getInt32(o + 8, true) * 0.01;
+          angle = dv.getInt16(o + 12, true) / 1e4;
+        }
+      }
+      const c2 = Math.cos(angle), s2 = Math.sin(angle), w = list[q + 2] / 2, d = list[q + 3] / 2;
+      const dx = Math.abs(c2) * w + Math.abs(s2) * d, dy = Math.abs(c2) * d + Math.abs(s2) * w;
+      let l = plan ? Infinity : mx - dx, r = plan ? -Infinity : mx + dx;
+      let b = plan ? Infinity : my - dy, t = plan ? -Infinity : my + dy;
+      if (plan) for (const ring2 of plan) for (let i = 0; i < ring2.length; i += 2) {
+        const u = ring2[i], v = ring2[i + 1];
+        const x = ring2[i] = mx + c2 * u - s2 * v, y = ring2[i + 1] = my + s2 * u + c2 * v;
+        if (ring2 !== plan[0]) continue;
+        l = Math.min(l, x);
+        b = Math.min(b, y);
+        r = Math.max(r, x);
+        t = Math.max(t, y);
+      }
+      const house = { q, plan, c: c2, s: s2 };
+      for (let y = Math.floor(b / 8); y <= Math.floor(t / 8); y++)
+        for (let x = Math.floor(l / 8); x <= Math.floor(r / 8); x++) {
+          const key2 = x * 65536 + y;
+          let a = grid.get(key2);
+          if (!a) grid.set(key2, a = []);
+          a.push(house);
+        }
+    }
+    return (x, y, self2) => {
+      const a = grid.get(Math.floor(x / 8) * 65536 + Math.floor(y / 8));
+      if (!a) return false;
+      houses: for (const { q, plan, c: c2, s: s2 } of a) {
+        if (q === self2) continue;
+        if (!plan) {
+          const dx = x - list[q], dy = y - list[q + 1];
+          if (Math.abs(dx * c2 + dy * s2) <= list[q + 2] / 2 && Math.abs(dy * c2 - dx * s2) <= list[q + 3] / 2) return true;
+          continue;
+        }
+        if (!inRing(plan[0], x, y, 2)) continue;
+        for (let i = 1; i < plan.length; i++) if (inRing(plan[i], x, y, 2)) continue houses;
+        return true;
+      }
+      return false;
+    };
+  }
   function buildHouseTile(world2, list, sel, cx, cy, cz, th, reg) {
     const real = reg && reg.real ? reg.real : null;
     const M2 = new Mesh();
@@ -9270,33 +9718,18 @@
         }
         return -1;
       },
-      // whether another of the cell's buildings stands at (u, v) (by its record's rectangle): a party wall, for the eaves
+      // Whether another building occupies this point in plan.
       self: -1,
+      boxOccupied(u, v) {
+        if (!boxes) boxes = neighbours(null, list);
+        return boxes(this.mx + this.ca * u - this.sa * v, this.my + this.sa * u + this.ca * v, this.self);
+      },
       occupied(u, v) {
-        if (!occ) {
-          occ = /* @__PURE__ */ new Map();
-          for (let q = 0; q < list.length; q += 16) {
-            const r = Math.hypot(list[q + 2], list[q + 3]) / 2;
-            const x0 = Math.floor((list[q] - r) / 8), x1 = Math.floor((list[q] + r) / 8), y0 = Math.floor((list[q + 1] - r) / 8), y1 = Math.floor((list[q + 1] + r) / 8);
-            for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-              const key2 = x * 65536 + y;
-              let a2 = occ.get(key2);
-              if (!a2) occ.set(key2, a2 = []);
-              a2.push(q);
-            }
-          }
-        }
-        const mx = this.mx + this.ca * u - this.sa * v, my = this.my + this.sa * u + this.ca * v;
-        const a = occ.get(Math.floor(mx / 8) * 65536 + Math.floor(my / 8));
-        if (a) for (const q of a) {
-          if (q === this.self) continue;
-          const dx = mx - list[q], dy = my - list[q + 1], cq = Math.cos(list[q + 4]), sq = Math.sin(list[q + 4]);
-          if (Math.abs(dx * cq + dy * sq) <= list[q + 2] / 2 && Math.abs(dy * cq - dx * sq) <= list[q + 3] / 2) return true;
-        }
-        return false;
+        if (!occ) occ = neighbours(reg, list);
+        return occ(this.mx + this.ca * u - this.sa * v, this.my + this.sa * u + this.ca * v, this.self);
       }
     };
-    let occ = null;
+    let occ = null, boxes = null;
     for (const k of sel) {
       let mx = list[k], my = list[k + 1], a = list[k + 4];
       const w = list[k + 2], d = list[k + 3], id = list[k + 14];
@@ -17837,10 +18270,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     return out;
   }
-  var fetchPart = (dir, rx, ry) => fetch(vurl("data/" + dir + "/" + rx + "_" + ry + ".png")).then((r) => {
+  var firstPacks;
+  async function fetchPart(dir, rx, ry) {
+    const url = vurl("data/" + dir + "/" + rx + "_" + ry + ".png");
+    const shared = firstPacks?.get(url);
+    if (shared) {
+      firstPacks.delete(url);
+      if (!firstPacks.size) firstPacks = null;
+      return (await decodePNG(await shared.arrayBuffer())).data;
+    }
+    const r = await fetch(url);
     if (!r.ok) throw new Error(dir + " " + rx + "_" + ry + " " + r.status);
-    return r.arrayBuffer();
-  }).then(decodePNG).then((p) => p.data);
+    return (await decodePNG(await r.arrayBuffer())).data;
+  }
   async function readParts(reg, rx, ry, which, got) {
     const missing = [];
     const all = which.map((dir) => got && got[dir] || fetchPart(dir, rx, ry).then((e) => ({ e }), (err) => ({ err })));
@@ -17851,7 +18293,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (r.err) throw r.err;
         const e = r.e;
         if (dir === "b3") {
-          reg.real = parseReal(e.buffer.slice(e.byteOffset, e.byteOffset + e.byteLength));
+          reg.real = parseReal(e.buffer);
           applyBostonColours(reg, world);
         } else if (dir === "g3") reg.ground = parseGround(e);
         else if (dir === "f1") reg.feat = parseFeat(e);
@@ -17914,7 +18356,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const d = await fetchPart("r2", rx, ry);
           if (lanesReady) await lanesReady;
           if (landmarksReady) await landmarksReady;
-          const reg = parseRegion(d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength), rx, ry);
+          const reg = parseRegion(d.buffer, rx, ry);
           world.applyOverrides(reg);
           await readParts(reg, rx, ry, parts, got);
           world.addRegion(rx, ry, reg);
@@ -18880,6 +19322,27 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
     }
   }
+  function sendSolid(msg, trim2) {
+    const h = msg.house, buffers = [];
+    if (h && h.n) {
+      h.sphere = solidSphere(h);
+      if (msg.kind === "houses") {
+        h.extents = houseExtents(h);
+        if (trim2) h.trim = facadeInstances(h);
+      }
+      for (const key2 of ["pos", "nor", "uv", "w", "m", "c", "k", "idx", "j", "t", "l", "dd", "extents", "trim"]) {
+        if (h[key2]) buffers.push(h[key2].buffer);
+      }
+    }
+    postMessage(msg, buffers);
+  }
+  function sendStreet(msg) {
+    const { data, kind, stride } = msg;
+    if (data.length && (stride >= 9 || kind === "wires" || kind === "pwires")) {
+      msg.sphere = streetSphere(data, stride === 6 ? 3 : stride);
+    }
+    postMessage(msg, [data.buffer]);
+  }
   function genScatter(q) {
     const { kind, level, ix, iy } = q;
     const s2 = ROOT / (1 << level), mx0 = ix * s2, my0 = iy * s2;
@@ -18890,7 +19353,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const reg = world.regionAt(mx0 + s2 / 2, my0 + s2 / 2);
     if (kind === "poles" || kind === "wires" || kind === "cars") {
       const arr2 = streetItems(world, reg, kind, mx0, my0, s2, cx, cy, cz, kind === "cars" ? lcAt : null);
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: kind === "wires" ? 6 : 5 }, [arr2.buffer]);
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: kind === "wires" ? 6 : 5 });
       return;
     }
     if (kind === "streets") {
@@ -18906,24 +19369,24 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         arr2 = both2;
       }
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 13 }, [arr2.buffer]);
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 13 });
       return;
     }
     if (kind === "kerbs") {
       const arr2 = kerbTris(world, mx0, my0, s2, cx, cy, cz, lcAt);
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 13 }, [arr2.buffer]);
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 13 });
       return;
     }
     if (kind === "boards") {
       const arr2 = reg ? boardItems(world, reg, mx0, my0, s2, cx, cy, cz) : new Float32Array(0);
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 7 }, [arr2.buffer]);
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 7 });
       return;
     }
     if (kind === "signs" || kind === "paint" || kind === "gpaint" || kind === "rails" || kind === "power" || kind === "pwires") {
       const fn = kind === "signs" ? signItems : kind === "paint" ? paintTris : kind === "gpaint" ? groundPaint : kind === "rails" ? railTris : kind === "power" ? powerItems : powerWires;
       const arr2 = reg ? fn(world, reg, mx0, my0, s2, cx, cy, cz, kind === "rails" && lcPacks.size ? lcAt : void 0) : new Float32Array(0);
       const stride = kind === "signs" ? 7 : kind === "paint" || kind === "gpaint" || kind === "rails" ? 9 : kind === "power" ? 5 : 6;
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride }, [arr2.buffer]);
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride });
       return;
     }
     if (kind === "grass") {
@@ -19032,7 +19495,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     if (kind === "decks") {
       const t = buildDeckTile(world, reg, ix, iy, s2, cx, cy, cz, (my0 + s2 / 2) / R, NBI);
       const msg = { type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, house: t, data: new Float32Array(0), stride: 1 };
-      postMessage(msg, t ? [t.pos.buffer, t.nor.buffer, t.uv.buffer, t.w.buffer, t.m.buffer, t.c.buffer, t.k.buffer, t.idx.buffer].concat(t.j ? [t.j.buffer] : [], t.t ? [t.t.buffer] : [], t.l ? [t.l.buffer, t.dd.buffer] : []) : []);
+      sendSolid(msg, q.trim);
       return;
     }
     if (kind === "houses") {
@@ -19045,7 +19508,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       const t = sel.length ? buildHouseTile(world, list, sel, cx, cy, cz, (my0 + s2 / 2) / R, reg) : null;
       const msg = { type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, house: t, data: new Float32Array(0), stride: 1 };
-      postMessage(msg, t ? [t.pos.buffer, t.nor.buffer, t.uv.buffer, t.w.buffer, t.m.buffer, t.c.buffer, t.k.buffer, t.idx.buffer].concat(t.j ? [t.j.buffer] : [], t.t ? [t.t.buffer] : [], t.l ? [t.l.buffer, t.dd.buffer] : []) : []);
+      sendSolid(msg, q.trim);
       return;
     }
     if (realBuildings) {
@@ -19190,6 +19653,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         return;
       }
       if (m.type === "prefetch") {
+        if (m.firstPacks) {
+          firstPacks = m.firstPacks;
+          setTimeout(() => {
+            firstPacks = null;
+          }, 3e4);
+        }
         for (const [rx, ry] of m.regions) {
           const r = world.regions.get(regionKey(rx, ry));
           if (r) r.used = world.tick;

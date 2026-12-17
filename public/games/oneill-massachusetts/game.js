@@ -15321,7 +15321,7 @@ void main() {
       } else throw new Error("bad PNG filter");
     }
     if (bits === 16) {
-      const o16 = new Uint16Array(w * h * ch);
+      const o16 = new Uint16Array(out.buffer);
       for (let i = 0, j = 0; i < o16.length; i++, j += 2) o16[i] = out[j] << 8 | out[j + 1];
       return { w, h, ch, bits, data: o16 };
     }
@@ -18293,6 +18293,63 @@ void main() {
   }
   var _f32 = new Float32Array(1);
   var _u32 = new Uint32Array(_f32.buffer);
+
+  // src/tile_bounds.js
+  function streetSphere(data, stride) {
+    let x = 0, y = 0, z = 0;
+    for (let i = 0; i < data.length; i += stride) {
+      x += data[i];
+      y += data[i + 1];
+      z += data[i + 2];
+    }
+    const scale = stride / data.length;
+    x *= scale;
+    y *= scale;
+    z *= scale;
+    let r2 = 0;
+    for (let i = 0; i < data.length; i += stride) {
+      r2 = Math.max(r2, (data[i] - x) ** 2 + (data[i + 1] - y) ** 2 + (data[i + 2] - z) ** 2);
+    }
+    return [x, y, z, Math.sqrt(r2)];
+  }
+  function solidSphere(h) {
+    let x02 = Infinity, y02 = Infinity, z02 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (const a of [h.pos, h.c]) for (let i = 0; i < a.length; i += 3) {
+      x02 = Math.min(x02, a[i]);
+      y02 = Math.min(y02, a[i + 1]);
+      z02 = Math.min(z02, a[i + 2]);
+      x1 = Math.max(x1, a[i]);
+      y1 = Math.max(y1, a[i + 1]);
+      z1 = Math.max(z1, a[i + 2]);
+    }
+    const x = (x02 + x1) / 2, y = (y02 + y1) / 2, z = (z02 + z1) / 2;
+    let r2 = 0;
+    for (const a of [h.pos, h.c]) for (let i = 0; i < a.length; i += 3) {
+      r2 = Math.max(r2, (a[i] - x) ** 2 + (a[i + 1] - y) ** 2 + (a[i + 2] - z) ** 2);
+    }
+    return [x, y, z, Math.sqrt(r2)];
+  }
+  var RANGE_STRIDE = 11;
+  function houseExtents({ idx, c: c2, pos }) {
+    const rows = [];
+    let p = -1;
+    for (let i = 0; i < idx.length; i++) {
+      const v = 3 * idx[i], x = c2[v], y = c2[v + 1], z = c2[v + 2];
+      if (p < 0 || x !== rows[p] || y !== rows[p + 1] || z !== rows[p + 2]) {
+        if (i % 3) return null;
+        p = rows.length;
+        rows.push(x, y, z, x, y, z, x, y, z, i, i);
+      }
+      rows[p + 3] = Math.min(rows[p + 3], pos[v]);
+      rows[p + 6] = Math.max(rows[p + 6], pos[v]);
+      rows[p + 4] = Math.min(rows[p + 4], pos[v + 1]);
+      rows[p + 7] = Math.max(rows[p + 7], pos[v + 1]);
+      rows[p + 5] = Math.min(rows[p + 5], pos[v + 2]);
+      rows[p + 8] = Math.max(rows[p + 8], pos[v + 2]);
+      rows[p + 10] = i + 1;
+    }
+    return new Float64Array(rows);
+  }
 
   // src/cars.js
   var CM = { PAINT: 0, GLASS: 1, DARK: 2, TYRE: 3, HUB: 4, HEAD: 5, TAIL: 6, PLATE: 7, CLAD: 8 };
@@ -24841,14 +24898,20 @@ ${WALL_FACE}
     if (store) { ww = bw * 0.5 - 0.22; sill = 0.55; head = min(fh - 0.75, 2.9); hasWin = true; }
     // door
     float door = 0.0, doorFrame = 0.0, dw = bigDoor ? ((cls == 8 || cls == 5) ? 1.9 : 1.25) : (cls >= 6 && cls <= 13 ? 0.85 : 0.47), dh = bigDoor ? ((cls == 8 || cls == 5) ? min(fh - 0.6, 3.8) : 2.12) : 2.05;
-    float du = u - doorU;
+    float du = u - doorU, windowU = u - bu, entryGap = abs(windowU - doorU);
     if (lay) {
       // Low byte of vL1.w is the fourth attic window. The other two
       // store the third entrance and third garage, zero for no opening.
       float u2 = float(int(vD.x)&16383)*.1;
       float u3 = (float((int(vL1.w)>>8)&255)-1.)*(len/250.);
-      if (vD.x>32767.5 && abs(u-u2)<abs(du)) du=u-u2;
-      if (u3>=0. && abs(u-u3)<abs(du)) du=u-u3;
+      if (vD.x>32767.5) {
+        entryGap=min(entryGap,abs(windowU-u2));
+        if (abs(u-u2)<abs(du)) du=u-u2;
+      }
+      if (u3>=0.) {
+        entryGap=min(entryGap,abs(windowU-u3));
+        if (abs(u-u3)<abs(du)) du=u-u3;
+      }
     }
     bool doorBay = !plain && doorU >= 0.0 && fl < (split ? 1.5 : 0.5) && abs(du) < (lay ? dw + 0.45 : bw * 0.5) && v > found - 0.05;
     // a transom light over the door of a row house, a two- or multi-family house or a triple-decker, in the same frame
@@ -24858,7 +24921,15 @@ ${WALL_FACE}
       if (tr > 0.0) transom = box2(vec2(du, v - doorBase), vec2(-dw, dh + 0.08), vec2(dw, dh + 0.04 + tr), px);
       doorFrame = box2(vec2(du, v - doorBase), vec2(-dw - 0.11, -0.5), vec2(dw + 0.11, dh + 0.13 + tr), px) - door - transom;
     }
-    if (doorBay && !store) hasWin = false;
+    if (doorBay && !store) {
+      // The general door bay masks 45 cm beyond the leaf. A measured
+      // neighbour can fit much closer. Test its whole frame against
+      // all entrances, then reduce only that daylight mask to the
+      // door casing plus 1 cm. Leave the original shutter cut below.
+      hasWin = hasWin && lay && (cls <= 3 || cls >= 14) && !split && !bigDoor &&
+        clad != 3 && clad != 7 && daySurface > 0. && entryGap >= ww + .085 + dw + .12 &&
+        abs(du) >= dw + .45 - .33 * daySurface;
+    }
     if (doorBay && store && abs(du) < dw + 0.3) hasWin = false;
     // In daylight carry glass continuously above a commercial entrance
     // when there is space for a true transom. Leave the night mask intact.
@@ -24921,7 +24992,7 @@ ${WALL_FACE}
     if (cls == 3 || cls == 14) boards = max(boards, seg(v, eave - 0.55, eave + 0.2, px.y));          // deep cornice band on flat-topped houses
     // shutters on some houses
     float shut = 0.0;
-    if (hasWin && house && cls != 4 && cls != 5 && (vShut < -0.5 ? sr3(seed) < 0.42 : vShut > 0.5) && (lay ? layGap > ww * 2.0 + 0.9 : bw > ww * 2.0 + 1.0))
+    if (hasWin && !doorBay && house && cls != 4 && cls != 5 && (vShut < -0.5 ? sr3(seed) < 0.42 : vShut > 0.5) && (lay ? layGap > ww * 2.0 + 0.9 : bw > ww * 2.0 + 1.0))
       shut = box2(vec2(abs(bu), fv), vec2(ww + 0.10, sill - 0.02), vec2(ww + 0.44, head + 0.02), px);
     // masonry: a band between storeys, the street-floor sign band on shops, and the cap of a parapet
     float band = 0.0;
@@ -27021,7 +27092,7 @@ void main() {
     return { hi: hi2, mid };
   }
 
-  // src/facade_detail.js
+  // src/facade_instances.js
   var FOUND = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
   var STRIDE = 10;
   var LIMIT = 16384;
@@ -27220,6 +27291,8 @@ void main() {
     }
     return data.slice(0, used);
   }
+
+  // src/facade_detail.js
   var VERT = (
     /* glsl */
     `
@@ -27335,7 +27408,7 @@ void main() {
   function attachFacadeDetail(terrain, t, h) {
     const range = Math.min(148, terrain.houseR - 58);
     if (range < 40) return;
-    const records = facadeInstances(h);
+    const records = h.trim ?? facadeInstances(h);
     if (!records.length) return;
     const g = new gl();
     g.setAttribute("position", new At([
@@ -28070,27 +28143,41 @@ void main() {
   var MORPH_IN = 450;
   var DETAIL = /* @__PURE__ */ new Set(["poles", "cars", "wires", "signs", "paint", "gpaint", "streets", "kerbs", "rails", "pwires"]);
   var CAR_LOD = [100, 120];
-  function houseRanges(h) {
-    const { idx, c: c2, pos } = h, ranges = [];
-    let r;
-    for (let i = 0; i < idx.length; i++) {
-      const v = 3 * idx[i], x = c2[v], y = c2[v + 1], z = c2[v + 2];
-      if (!r || x !== r.center.x || y !== r.center.y || z !== r.center.z) {
-        if (i % 3) return null;
-        const center2 = new C(x, y, z);
-        r = { center: center2, box: new Be(center2.clone(), center2.clone()), start: i, end: i, draw: false };
-        ranges.push(r);
-      }
-      const lo2 = r.box.min, hi2 = r.box.max;
-      lo2.x = Math.min(lo2.x, pos[v]);
-      hi2.x = Math.max(hi2.x, pos[v]);
-      lo2.y = Math.min(lo2.y, pos[v + 1]);
-      hi2.y = Math.max(hi2.y, pos[v + 1]);
-      lo2.z = Math.min(lo2.z, pos[v + 2]);
-      hi2.z = Math.max(hi2.z, pos[v + 2]);
-      r.end = i + 1;
+  var TILE_BYTES = 6 * 1024 * 1024;
+  function payloadBytes(m) {
+    if (m.type === "scatter" && !m.house) return m.data?.byteLength || 0;
+    let size = 0;
+    for (const value of Object.values(m.house || m)) {
+      if (ArrayBuffer.isView(value)) size += value.byteLength;
     }
-    for (const a of ranges) a.box.expandByScalar(0.25);
+    return size;
+  }
+  var lattice = ROOT / 16;
+  var hullRows = Array.from({ length: NY * 16 + 1 }, (_, i) => cyl(0, i * lattice, 0, new Float64Array(3)));
+  function coarseDistance(level, ix2, iy2, eye) {
+    const stride = 4 >> level;
+    let dx2 = Infinity, rho2 = Infinity;
+    for (let k = 0; k < 5; k++) {
+      const x = (ix2 * 4 + k) * stride * lattice - L / 2;
+      const row = hullRows[(iy2 * 4 + k) * stride];
+      const y = row[1] - eye[1], z = row[2] - eye[2];
+      dx2 = Math.min(dx2, Math.abs(x - eye[0]));
+      rho2 = Math.min(rho2, y * y + z * z);
+    }
+    return Math.sqrt(dx2 * dx2 + rho2);
+  }
+  function houseRanges(h) {
+    const rows = h.extents === void 0 ? houseExtents(h) : h.extents;
+    if (!rows) return null;
+    const ranges = [];
+    for (let i = 0; i < rows.length; i += RANGE_STRIDE) {
+      const center2 = new C().fromArray(rows, i);
+      const box = new Be(
+        new C().fromArray(rows, i + 3),
+        new C().fromArray(rows, i + 6)
+      ).expandByScalar(0.25);
+      ranges.push({ center: center2, box, start: rows[i + 9], end: rows[i + 10], draw: false });
+    }
     return ranges;
   }
   var houseClip = new Ht();
@@ -29118,11 +29205,13 @@ void main() {
     }
     onMessage(m, wi2) {
       if (m.type === "chunk" || m.type === "scatter") {
-        if (this.game.started && !this.game.software && this.inbox && (this.inbox.length || this.buildMs >= 3.5)) {
-          this.inbox.push([m, wi2]);
+        const playing = this.game.started && !this.game.software;
+        const bytes = playing ? payloadBytes(m) : 0;
+        if (playing && this.inbox && (this.inbox.length || this.buildMs >= 3.5 || this.tileBytes > 0 && this.tileBytes + bytes > TILE_BYTES)) {
+          this.inbox.push([m, wi2, bytes]);
           return;
         }
-        this.installTile(m, wi2);
+        this.installTile(m, wi2, bytes);
         this.pump();
       } else if (m.type === "warn") console.warn("terrain worker:", m.message);
       else if (m.type === "error") {
@@ -29137,7 +29226,8 @@ void main() {
         if (s31 && s31.state === "pending") this.scatter.delete(m.key);
       }
     }
-    installTile(m, wi2) {
+    installTile(m, wi2, bytes = 0) {
+      this.tileBytes = (this.tileBytes || 0) + bytes;
       const start = performance.now();
       this.inflight[wi2]--;
       if (m.type === "chunk") this.adopt(m);
@@ -29146,7 +29236,11 @@ void main() {
     }
     flushTiles() {
       this.buildMs = 0;
-      while (this.inbox.length && this.buildMs < 3.5) this.installTile(...this.inbox.shift());
+      while (this.inbox.length && this.buildMs < 3.5) {
+        if (this.tileBytes > 0 && this.tileBytes + this.inbox[0][2] > TILE_BYTES) break;
+        this.installTile(...this.inbox.shift());
+      }
+      this.tileBytes = 0;
     }
     adopt(m) {
       const c2 = this.chunks.get(m.key);
@@ -29325,6 +29419,8 @@ void main() {
     }
     pump() {
       if (!this.queue.length && !this.scatterQueue.length) return;
+      const JOBS = 6;
+      if (this.inflight.every((n) => n >= JOBS)) return;
       if (this.look && this.ranked !== this.frame) {
         for (const q of this.queue) {
           q.prio = q.level > 0 ? this.rank(q.level - 1, q.ix >> 1, q.iy >> 1) : this.rank(q.level, q.ix, q.iy);
@@ -29369,7 +29465,6 @@ void main() {
         }
         return null;
       };
-      const JOBS = 6;
       for (let wi2 = 0; wi2 < this.workers.length; wi2++) {
         while (this.inflight[wi2] < JOBS) {
           this.turn = (this.turn || 0) + 1;
@@ -29379,6 +29474,7 @@ void main() {
           let job = scatterFirst ? nextScatter() || nextChunk() : nextChunk() || nextScatter();
           if (!job) break;
           job.id = this.nextId++;
+          if (job.kind === "houses") job.trim = this.houseR >= 98;
           this.workers[wi2].postMessage(job);
           this.inflight[wi2]++;
         }
@@ -29414,17 +29510,13 @@ void main() {
         const k = level <= 8 ? key3 : level + "/" + ix2 + "/" + iy2;
         let c2 = chunks.get(k);
         const s31 = ROOT / (1 << level);
-        cyl((ix2 + 0.5) * s31, (iy2 + 0.5) * s31, 0, tmp);
         let d;
         if (level <= 2) {
-          d = 1e12;
-          for (let b = 0; b <= 4; b++) for (let a = 0; a <= 4; a++) {
-            cyl((ix2 + a / 4) * s31, (iy2 + b / 4) * s31, 0, tmp);
-            const dd = Math.hypot(tmp[0] - eye[0], tmp[1] - eye[1], tmp[2] - eye[2]);
-            if (dd < d) d = dd;
-          }
-          d = Math.max(0, d - s31 * 0.18);
-        } else d = Math.max(0, Math.hypot(tmp[0] - eye[0], tmp[1] - eye[1], tmp[2] - eye[2]) - s31 * 0.7072);
+          d = Math.max(0, coarseDistance(level, ix2, iy2, eye) - s31 * 0.18);
+        } else {
+          cyl((ix2 + 0.5) * s31, (iy2 + 0.5) * s31, 0, tmp);
+          d = Math.max(0, Math.hypot(tmp[0] - eye[0], tmp[1] - eye[1], tmp[2] - eye[2]) - s31 * 0.7072);
+        }
         if (!c2) {
           this.request(k, level, ix2, iy2, -d);
           c2 = chunks.get(k);
@@ -30112,7 +30204,7 @@ void main() {
         const T = [];
         const tAdd = (g, c2, p) => T.push(part(col(g, ...c2), p));
         const insul = [0.42, 0.4, 0.36];
-        const lattice = (p, top, arms, peak2) => {
+        const lattice2 = (p, top, arms, peak2) => {
           const b = 3.5, t = 0.8, lv2 = [0, 7, 13, 18.5, top];
           const at = (y) => b + (t - b) * (y / top);
           const corners = (y) => {
@@ -30145,9 +30237,9 @@ void main() {
             tAdd(beam(x, y + 2.2, 0, x, y, 0, 0.16), insul, p);
           }
         };
-        lattice(0, 26.2, [[-7.5, 24], [1e-3, 24], [7.5, 24]], 31.2);
+        lattice2(0, 26.2, [[-7.5, 24], [1e-3, 24], [7.5, 24]], 31.2);
         tAdd(beam(-4.5, 31.2, 0, 4.5, 31.2, 0, 0.14), galv, 0);
-        lattice(3, 31, [[-6.2, 20], [-6.2, 25.6], [-6.2, 31.2], [6.2, 20], [6.2, 25.6], [6.2, 31.2]], 36.6);
+        lattice2(3, 31, [[-6.2, 20], [-6.2, 25.6], [-6.2, 31.2], [6.2, 20], [6.2, 25.6], [6.2, 31.2]], 36.6);
         for (const x of [-2.6, 2.6]) tAdd(cylY(0.15, 0.2, 18, 8, x, -0.5, 0), wood, 1);
         tAdd(beam(-5, 14.9, 0, 5, 14.9, 0, 0.22), wood, 1);
         tAdd(beam(-2.6, 8.5, 0, 2.6, 14, 0, 0.12), wood, 1);
@@ -30518,7 +30610,9 @@ void main() {
                 continue;
               }
               const g2 = m.geometry;
-              for (const name of Object.keys(g2.attributes)) if (name !== "aInst") g2.deleteAttribute(name);
+              for (const [name, attr] of Object.entries(g2.attributes)) {
+                if (!attr.isInstancedBufferAttribute) g2.deleteAttribute(name);
+              }
               g2.setIndex(null);
               g2.dispose();
             }
@@ -30777,21 +30871,8 @@ void main() {
           g.setAttribute("aD", new me(h.dd, 4));
         }
         g.setIndex(new me(h.idx, 1));
-        const pp2 = h.pos;
-        let x02 = 1e9, y02 = 1e9, z02 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
-        for (const arr of [pp2, h.c]) for (let i = 0; i < arr.length; i += 3) {
-          const x = arr[i], y = arr[i + 1], z = arr[i + 2];
-          if (x < x02) x02 = x;
-          if (x > x1) x1 = x;
-          if (y < y02) y02 = y;
-          if (y > y1) y1 = y;
-          if (z < z02) z02 = z;
-          if (z > z1) z1 = z;
-        }
-        const mid2 = new C((x02 + x1) / 2, (y02 + y1) / 2, (z02 + z1) / 2);
-        let r2 = 0;
-        for (const arr of [pp2, h.c]) for (let i = 0; i < arr.length; i += 3) r2 = Math.max(r2, (arr[i] - mid2.x) ** 2 + (arr[i + 1] - mid2.y) ** 2 + (arr[i + 2] - mid2.z) ** 2);
-        const rad2 = Math.sqrt(r2);
+        const bounds = h.sphere ?? solidSphere(h);
+        const mid2 = new C().fromArray(bounds), rad2 = bounds[3];
         g.boundingSphere = new Ie(mid2.clone(), rad2 + 2);
         const mesh2 = new Ce(g, m.kind === "decks" ? this.deckMat : this.houseMat);
         mesh2.matrixAutoUpdate = false;
@@ -30816,38 +30897,15 @@ void main() {
       const n = m.data.length / m.stride;
       if (!n) return;
       if (m.kind === "paint" || m.kind === "gpaint" || m.kind === "streets" || m.kind === "kerbs" || m.kind === "rails") {
-        const st2 = m.stride || 9, nv2 = m.data.length / st2, pos = new Float32Array(nv2 * 3), nor = new Float32Array(nv2 * 3), colr = new Float32Array(nv2 * 3);
-        const wk = st2 >= 13 ? new Float32Array(nv2 * 4) : null;
-        const mid2 = new C();
-        let rad2 = 0;
-        for (let i = 0; i < nv2; i++) {
-          const o = i * st2;
-          pos[i * 3] = m.data[o];
-          pos[i * 3 + 1] = m.data[o + 1];
-          pos[i * 3 + 2] = m.data[o + 2];
-          nor[i * 3] = m.data[o + 3];
-          nor[i * 3 + 1] = m.data[o + 4];
-          nor[i * 3 + 2] = m.data[o + 5];
-          colr[i * 3] = m.data[o + 6];
-          colr[i * 3 + 1] = m.data[o + 7];
-          colr[i * 3 + 2] = m.data[o + 8];
-          if (wk) {
-            wk[i * 4] = m.data[o + 9];
-            wk[i * 4 + 1] = m.data[o + 10];
-            wk[i * 4 + 2] = m.data[o + 11];
-            wk[i * 4 + 3] = m.data[o + 12];
-          }
-          mid2.x += pos[i * 3];
-          mid2.y += pos[i * 3 + 1];
-          mid2.z += pos[i * 3 + 2];
-        }
-        mid2.multiplyScalar(1 / nv2);
-        for (let i = 0; i < nv2; i++) rad2 = Math.max(rad2, Math.hypot(pos[i * 3] - mid2.x, pos[i * 3 + 1] - mid2.y, pos[i * 3 + 2] - mid2.z));
+        const st2 = m.stride || 9, data = m.data, nv2 = data.length / st2;
+        const vertices = new Ls(data, st2);
+        const bounds = m.sphere ?? streetSphere(data, st2);
+        const mid2 = new C().fromArray(bounds), rad2 = bounds[3];
         const g = new Yt();
-        g.setAttribute("position", new me(pos, 3));
-        g.setAttribute("normal", new me(nor, 3));
-        g.setAttribute("aCol", new me(colr, 3));
-        if (wk) g.setAttribute("aWalk", new me(wk, 4));
+        g.setAttribute("position", new Wi(vertices, 3, 0));
+        g.setAttribute("normal", new Wi(vertices, 3, 3));
+        g.setAttribute("aCol", new Wi(vertices, 3, 6));
+        if (st2 >= 13) g.setAttribute("aWalk", new Wi(vertices, 4, 9));
         g.boundingSphere = new Ie(mid2.clone(), rad2 + 1);
         const mesh2 = new Ce(g, m.kind === "rails" ? this.railMat : this.decalMat && this.decalMat[m.kind] || this.paintMat);
         mesh2.matrixAutoUpdate = false;
@@ -30866,15 +30924,8 @@ void main() {
       if (m.kind === "wires" || m.kind === "pwires") {
         const g = new Yt();
         g.setAttribute("position", new me(m.data, 3));
-        const mid2 = new C();
-        let rad2 = 0;
-        for (let i = 0; i < m.data.length; i += 3) {
-          mid2.x += m.data[i];
-          mid2.y += m.data[i + 1];
-          mid2.z += m.data[i + 2];
-        }
-        mid2.multiplyScalar(3 / m.data.length);
-        for (let i = 0; i < m.data.length; i += 3) rad2 = Math.max(rad2, Math.hypot(m.data[i] - mid2.x, m.data[i + 1] - mid2.y, m.data[i + 2] - mid2.z));
+        const bounds = m.sphere ?? streetSphere(m.data, 3);
+        const mid2 = new C().fromArray(bounds), rad2 = bounds[3];
         g.boundingSphere = new Ie(mid2.clone(), rad2 + 2);
         const mesh2 = new _n(g, m.kind === "pwires" ? this.pwireMat : this.wireMat);
         mesh2.matrixAutoUpdate = false;
@@ -30903,7 +30954,8 @@ void main() {
       const pitch = profiles ? new Int16Array(n * 3) : null;
       const wallA = m.kind === "buildings" && st >= 17 ? new Float32Array(n * 4) : null;
       const M = new Ht(), P3 = new C(), Q = new ke(), S2 = new C(), Y = new C(0, 1, 0);
-      let rad = 0, vegetationPad = 0;
+      let rad = 0, vegetationPad = 0, buildingPad2 = 110 * 110;
+      const houseCenter = new C();
       const vegetation = m.kind === "trees" || m.kind === "ftrees" || m.kind === "clumps" || m.kind === "under" || m.kind === "grass" || m.kind === "corn";
       if (vegetation) {
         t.born = performance.now();
@@ -30944,8 +30996,10 @@ void main() {
             roofA[i * 4 + 2] = (rc2 & 31) / 31;
             roofA[i * 4 + 3] = 2;
           }
+          const height = S2.y + Math.max(0, d[o + 7]);
+          buildingPad2 = Math.max(buildingPad2, (0.5 * S2.x + 0.25) ** 2 + (0.5 * S2.z + 0.25) ** 2 + height * height);
           if (cenA) {
-            const C3 = new C(d[o + 12], d[o + 13], d[o + 14]).applyMatrix4(inv);
+            const C3 = houseCenter.fromArray(d, o + 12).applyMatrix4(inv);
             cenA[i * 4] = C3.x;
             cenA[i * 4 + 1] = C3.y;
             cenA[i * 4 + 2] = C3.z;
@@ -31085,7 +31139,7 @@ void main() {
         gs2.setAttribute("aInst", ia2);
         t.geoShadow = gs2;
       }
-      const pad = vegetation ? vegetationPad : m.kind === "poles" || m.kind === "cars" ? 14 : m.kind === "signs" ? 22 : m.kind === "power" ? 45 : 110;
+      const pad = vegetation ? vegetationPad : m.kind === "poles" || m.kind === "cars" ? 14 : m.kind === "signs" ? 22 : m.kind === "power" ? 45 : Math.sqrt(buildingPad2);
       mid.multiplyScalar(1 / n);
       for (let i = 0; i < n; i++) rad = Math.max(rad, Math.hypot(lp2[i * 3] - mid.x, lp2[i * 3 + 1] - mid.y, lp2[i * 3 + 2] - mid.z));
       mesh.boundingSphere = new Ie(mid.clone(), rad + pad);
@@ -31354,7 +31408,14 @@ void main() {
     float thrB = mix(uFadeIn.x, uFadeIn.y, jit), cB = smoothstep(thrB - 32.0, thrB - 2.0, dc);
     vVeg = vec2(cB, fract(jit * 3.71 + 0.11));
     float f = (cB > 0.002 ? 1.0 : 0.0) * step(dc, mix(uFade.x, uFade.y, jit) * reach);
-    if (aPart > 1.5 && aPart<2.5) pos.xz *= 1.0 + 0.5 / max(sc.xz, vec2(1.0));
+    // The detailed house fades completely by thrB + 20. Ease the
+    // overlap back to the measured outline beyond it, so the walls
+    // line up with the gables and meet the distant archive at scale.
+    // Preserve the original overlap under the axis moon.
+    if (aPart > 1.5 && aPart < 2.5) {
+      float ease = smoothstep(20., 80., dc - thrB) * smoothstep(.06, .22, uSunCol.r);
+      pos.xz *= 1.0 + (0.5 - 0.5 * ease) / max(sc.xz, vec2(1.0));
+    }
   #elif defined(COVER)
     // a pole, a car, a sign or a tower goes over the 40 m round its own point in uFade, in a share of its coverage, so
     // the street's things thin out where their tiles end instead of switching off
@@ -31573,6 +31634,42 @@ void main() {
 }
 `
   );
+
+  // src/stream.js
+  function requestRegion(rx2, ry2, parts) {
+    const requests = /* @__PURE__ */ new Map();
+    for (const dir of parts) {
+      const url = vurl("data/" + dir + "/" + rx2 + "_" + ry2 + ".png");
+      requests.set(dir, fetchRetry(url).then(async (response) => {
+        if (!response.ok) throw new Error(dir + " " + rx2 + "_" + ry2 + " " + response.status);
+        return { url, blob: await response.blob() };
+      }).catch((error) => ({ error })));
+    }
+    return requests;
+  }
+  async function readPack(requests, dir, startup) {
+    const result = await requests.get(dir);
+    requests.delete(dir);
+    if ("error" in result) throw result.error;
+    const { url, blob } = result;
+    const { data } = await decodePNG(await blob.arrayBuffer());
+    if (startup && url.includes("?h=")) startup.set(url, blob);
+    return data;
+  }
+  async function loadLayers(names, read) {
+    let next = 0, failure;
+    async function lane2() {
+      while (!failure && next < names.length) {
+        try {
+          await read(next++);
+        } catch (err) {
+          failure = err;
+        }
+      }
+    }
+    await Promise.all([lane2(), lane2(), lane2()]);
+    if (failure) throw failure;
+  }
 
   // src/shadow_grid.js
   function snapShadowGrid(state, c2, X, Y, focus, texel, grid) {
@@ -35331,7 +35428,7 @@ void main() {
   var beacon = [215754.3, 126413.3, 250];
   var visits = [
     { id: "main", name: "Webster Main Street", road: webster, hours: 14.5 },
-    { id: "stars", name: "Starry sky", road: webster, eye: [149625, 85875, 5, 233, -59], hours: 23.5, spin: Math.PI + 0.35 - 85875 / 3e4 },
+    { id: "stars", name: "Starry sky", road: webster, eye: [149625, 85875, 5, 211, -58], hours: 23.5, spin: Math.PI + 0.35 - 85875 / 3e4 },
     { id: "library", name: "Webster library", road: webster, eye: [148535, 92294, 1.9, 118, 7], hours: 14.5 },
     { id: "roofs", name: "Webster rooftops", road: webster, eye: [148495, 92350, 34, 54, -28], hours: 15.2 },
     { id: "district", name: "Webster from above", road: webster, eye: [148360, 92110, 480, 40, -60], hours: 15 },
@@ -35348,13 +35445,23 @@ void main() {
     { id: "ramp", name: "Interstate 190", road: [154722, 120261, 160], hours: 14 },
     { id: "night", name: "North Shore lights", road: beacon, eye: [214500, 124500, 420, 55, 6], hours: 21 }
   ];
-  function visitCamera(s31) {
+  function visitCamera(s31, aspect = 16 / 9) {
     const [mx2, my2, hdg] = s31.road;
     if (!s31.eye) return { drive: true, cam: 1, camYaw: 0, pitch: 0, snap: true, mx: mx2, my: my2, hdg, hours: s31.hours, run: false };
-    const [x, y, agl, yaw, pitch] = s31.eye;
+    let [x, y, agl, yaw, pitch] = s31.eye;
+    if (s31.id === "stars") {
+      if (aspect < 1) {
+        yaw = 171;
+        pitch = -64;
+      } else {
+        const narrow = Math.max(0, 1 - (aspect - 1) / 0.45);
+        yaw += 13 * narrow;
+        pitch -= narrow;
+      }
+    }
     return { mx: x, my: y, agl, yaw, pitch, hours: s31.hours, run: false };
   }
-  async function visit(g, scene, active) {
+  async function visit(g, scene, active, behindCover = false) {
     const allowed = () => active() && !(g.story?.active && !g.story.s.landed);
     if (!allowed()) return false;
     const targets2 = [scene.road, ...scene.eye ? [scene.eye] : []];
@@ -35378,9 +35485,9 @@ void main() {
     }
     g.setSeason(scene.season || 0);
     g.U.uWet.value = scene.wet ? 1 : 0;
-    const view = visitCamera(scene);
+    const view = visitCamera(scene, g.camera?.aspect);
     if (route) Object.assign(view, route.start, { snap: false, exact: true });
-    g.debugView({ ...view, paused: g.paused });
+    g.debugView({ ...view, paused: g.paused }, behindCover);
     if (scene.spin !== void 0) g.sky.spin = scene.spin;
     g.riverDrive = route || null;
     g.arriving = 1;
@@ -40321,9 +40428,11 @@ void main() {
         i,
         block: null,
         slot: new Array(L2.n * L2.n).fill(""),
+        requests: [],
         have: L2.pack ? new Set([...this.pieces.keys()].filter((k) => k.startsWith(L2.dir + "/")).map((k) => k.slice(L2.dir.length + 1))) : new Set(t[L2.dir] || [])
       }));
       this.near = null;
+      this.pending = /* @__PURE__ */ new Map();
       this.ranges = void 0;
       this.probe = null;
       this.packs = /* @__PURE__ */ new Map();
@@ -40377,12 +40486,23 @@ void main() {
         this.near = t;
         this.U.uAerNear.value = t;
         this.U.uAerFar.value.set(1500, 2600);
+        const canvas = this.game.renderer.domElement;
+        canvas.addEventListener("webglcontextlost", () => {
+          this.lost = true;
+          for (const L2 of this.levels) {
+            L2.block = null;
+            for (let s31 = 0; s31 < L2.slot.length; s31++) this.assign(L2, s31, "");
+          }
+        });
+        canvas.addEventListener("webglcontextrestored", () => {
+          t.needsUpdate = true;
+          this.lost = false;
+        });
       }
     }
     // which pieces of each level are round the camera; fetch any that are new to their block
     update(cam) {
-      if (!this.near) return;
-      this.fade();
+      if (!this.near || this.lost) return;
       for (const L2 of this.levels) {
         if (!L2.have.size) continue;
         const cx2 = cam[0] / L2.size, cy2 = (cam[1] % C2 + C2) % C2 / L2.size, h = L2.n / 2;
@@ -40398,12 +40518,21 @@ void main() {
           for (let i = 0; i < L2.n; i++) {
             const x = x02 + i, y = (y02 + j) % L2.per, s31 = (x % L2.n + L2.n) % L2.n + L2.n * (y % L2.n), k = x + "_" + y;
             if (L2.slot[s31] === k) continue;
-            L2.slot[s31] = k;
-            this.setOk(L2, s31, 0);
-            if (L2.have.has(k)) this.fetch(L2, k, s31);
+            this.assign(L2, s31, k);
           }
         }
       }
+      if (this.pending.size) this.upload();
+      this.fade();
+    }
+    assign(L2, s31, k) {
+      const old = L2.requests[s31];
+      this.pending.get(old)?.close?.();
+      this.pending.delete(old);
+      L2.slot[s31] = k;
+      this.setOk(L2, s31, 0);
+      const request = L2.requests[s31] = { L: L2, k, s: s31 };
+      if (L2.have.has(k)) this.fetch(request);
     }
     // A piece that has come in fades in over FADE_IN (fade, from update), so the finer photographs never switch on at
     // once; one that leaves its slot goes at once (the slot's pixels are about to be another place's).
@@ -40429,7 +40558,8 @@ void main() {
         }
       }
     }
-    async fetch(L2, k, s31) {
+    async fetch(request) {
+      const { L: L2, k, s: s31 } = request;
       try {
         let blob;
         if (L2.pack) blob = await this.piece(L2.dir, k);
@@ -40438,17 +40568,66 @@ void main() {
           if (!res.ok) throw new Error(k + " " + res.status);
           blob = await res.blob();
         }
+        if (L2.requests[s31] !== request) return;
         const bmp = await createImageBitmap(blob, { colorSpaceConversion: "none", premultiplyAlpha: "none", imageOrientation: "flipY" });
-        if (L2.slot[s31] !== k) {
-          if (bmp.close) bmp.close();
+        if (L2.requests[s31] !== request) {
+          bmp.close?.();
           return;
         }
-        const src = new Ae(bmp), side = S / L2.n;
-        this.game.renderer.copyTextureToTexture(src, this.near, null, new C(s31 % L2.n * side, Math.floor(s31 / L2.n) * side, L2.i));
-        if (bmp.close) bmp.close();
-        this.setOk(L2, s31, 1);
+        if (bmp.width !== S / L2.n || bmp.height !== S / L2.n) {
+          bmp.close?.();
+          throw Error("Photo size");
+        }
+        this.pending.set(request, bmp);
       } catch (err) {
         console.warn("aerial photographs " + L2.dir + "/" + k + " unavailable:", err);
+      }
+    }
+    // Three rebuilds both 4096² layers' mipmaps after each copy by default. Let only
+    // the final copy do that work. Bound transfers during play to 16 MiB per frame
+    // (one region or four tiles), allowing a full layer under the loading cover.
+    upload() {
+      const t = this.near, auto = t.mipmapsAutoUpdate, batch = [];
+      let budget = this.game.started && !this.game.software ? S * S / 4 : S * S;
+      for (const [request, bmp] of this.pending) {
+        const pixels = bmp.width * bmp.height;
+        if (pixels > budget) break;
+        budget -= pixels;
+        batch.push(request);
+      }
+      const copy = ({ L: L2, k, s: s31 }, bmp) => {
+        const side = S / L2.n;
+        try {
+          this.game.renderer.copyTextureToTexture(
+            new Ae(bmp),
+            t,
+            null,
+            new C(s31 % L2.n * side, Math.floor(s31 / L2.n) * side, L2.i)
+          );
+          return true;
+        } catch (err) {
+          console.warn("aerial photographs " + L2.dir + "/" + k + " unavailable:", err);
+          return false;
+        }
+      };
+      const copied = [];
+      try {
+        for (const req of batch) {
+          const last = req === batch[batch.length - 1];
+          t.mipmapsAutoUpdate = last && auto;
+          if (copy(req, this.pending.get(req))) copied.push(req);
+          else if (last && copied.length) {
+            const prev = copied[copied.length - 1];
+            if (!copy(prev, this.pending.get(prev))) return;
+          }
+        }
+        for (const { L: L2, s: s31 } of copied) this.setOk(L2, s31, 1);
+      } finally {
+        t.mipmapsAutoUpdate = auto;
+        for (const req of batch) {
+          this.pending.get(req).close?.();
+          this.pending.delete(req);
+        }
       }
     }
     // a tile of a packed level: a byte-range request for it, or, where the host sends the whole file instead, the tile
@@ -40488,6 +40667,7 @@ void main() {
     // for tests: whether every piece the blocks want and the data has is in
     complete() {
       if (!this.near) return true;
+      if (this.lost || this.pending.size || !this.levels[0].block) return false;
       return this.levels.every((L2) => L2.slot.every((k, s31) => !L2.have.has(k) || this.getOk(L2, s31) >= 1));
     }
   };
@@ -42419,6 +42599,43 @@ void main() {
         setLanes(M);
       }).catch(() => {
       }) : null;
+      let start = meta.starts[0], named = false;
+      const hash4 = (location.hash || "").replace("#", "").toLowerCase();
+      if (hash4) {
+        const s31 = meta.starts.find((s32) => slug(s32.n).startsWith(hash4));
+        if (s31) {
+          start = s31;
+          named = true;
+        }
+      }
+      if (params.get("at")) {
+        const a = params.get("at").split(",").map(Number);
+        start = { n: "", x: a[0], y: a[1], hdg: a[2] || 0 };
+        named = true;
+      }
+      const num = (v) => v !== null && v !== "" && isFinite(+v), lvl = num(params.get("h")) ? +params.get("h") : NaN;
+      if (named && params.get("at") && lvl === lvl) {
+        start.h = lvl;
+        this.exactStart = true;
+      }
+      const fl = (params.get("fly") || "").split(",");
+      if (named && fl.length === 5 && fl.every(num)) this.reportFly = { fly: true, fx: +fl[0], fy: +fl[1], alt: +fl[2], yaw: +fl[3] * Math.PI / 180, pitch: +fl[4] * Math.PI / 180 };
+      const cm2 = (params.get("cam") || "").split(",");
+      if (named && cm2.length === 3 && cm2.every(num)) this.reportCam = { kind: clamp2(Math.round(+cm2[0]), 0, 2), yaw: +cm2[1] * Math.PI / 180, pitch: +cm2[2] * Math.PI / 180 };
+      if (!named && params.has("view") && !params.has("story")) {
+        const spot = visits.find((s31) => s31.id === params.get("view"));
+        if (spot) {
+          const [x, y, hdg] = spot.road;
+          start = { n: spot.name, x, y, hdg };
+          named = true;
+          this.openView = spot;
+        }
+      }
+      const saved = named || params.get("fresh") ? null : this.loadSaved();
+      if (saved) start = { n: "", x: saved.cx, y: saved.cy, hdg: saved.hdg, h: saved.ch };
+      this.startName = start.n.split(",")[0];
+      const firstPacks = /* @__PURE__ */ new Map();
+      const streetReady = this.loadRegion(Math.floor(start.x / RS3), Math.floor(wrapY(start.y) / RS3), firstPacks);
       if (F.shoulders) fetchRetry(vurl("data/" + F.shoulders.file)).then((r) => r.json()).then((j) => {
         const M = /* @__PURE__ */ new Map();
         for (const [k, v] of Object.entries(j.r || {})) M.set(+k, new Map(Object.entries(v).map(([ri2, rec]) => [+ri2, rec])));
@@ -42607,43 +42824,12 @@ void main() {
       this.farDecks = params.get("far") !== "0" ? new FarDecks(this) : null;
       this.structures = new Structures(this);
       this.nightLights = params.get("lights") !== "0" ? new NightLights(this) : null;
-      let start = meta.starts[0], named = false;
-      const hash4 = (location.hash || "").replace("#", "").toLowerCase();
-      if (hash4) {
-        const s31 = meta.starts.find((s32) => slug(s32.n).startsWith(hash4));
-        if (s31) {
-          start = s31;
-          named = true;
-        }
-      }
-      if (params.get("at")) {
-        const a = params.get("at").split(",").map(Number);
-        start = { n: "", x: a[0], y: a[1], hdg: a[2] || 0 };
-        named = true;
-      }
-      const num = (v) => v !== null && v !== "" && isFinite(+v), lvl = num(params.get("h")) ? +params.get("h") : NaN;
-      if (named && params.get("at") && lvl === lvl) {
-        start.h = lvl;
-        this.exactStart = true;
-      }
-      const fl = (params.get("fly") || "").split(",");
-      if (named && fl.length === 5 && fl.every(num)) this.reportFly = { fly: true, fx: +fl[0], fy: +fl[1], alt: +fl[2], yaw: +fl[3] * Math.PI / 180, pitch: +fl[4] * Math.PI / 180 };
-      const cm2 = (params.get("cam") || "").split(",");
-      if (named && cm2.length === 3 && cm2.every(num)) this.reportCam = { kind: clamp2(Math.round(+cm2[0]), 0, 2), yaw: +cm2[1] * Math.PI / 180, pitch: +cm2[2] * Math.PI / 180 };
-      if (!named && params.has("view") && !params.has("story")) {
-        const spot = visits.find((s31) => s31.id === params.get("view"));
-        if (spot) {
-          const [x, y, hdg] = spot.road;
-          start = { n: spot.name, x, y, hdg };
-          named = true;
-          this.openView = spot;
-        }
-      }
-      const saved = named || params.get("fresh") ? null : this.loadSaved();
-      if (saved) start = { n: "", x: saved.cx, y: saved.cy, hdg: saved.hdg, h: saved.ch };
-      this.startName = start.n.split(",")[0];
       setLoad("Reading the local streets", 0.69);
-      await this.loadRegion(Math.floor(start.x / RS3), Math.floor(wrapY(start.y) / RS3));
+      await streetReady;
+      if (firstPacks.size) {
+        for (const worker of this.workers) worker.postMessage({ type: "prefetch", regions: [], firstPacks });
+        firstPacks.clear();
+      }
       if (saved) this.player.place(start.x, start.y, start.hdg, false, start.h);
       else if (this.exactStart) this.player.place(start.x, start.y, start.hdg, false, start.h, true);
       else this.player.place(start.x, start.y, start.hdg, true);
@@ -42670,6 +42856,14 @@ void main() {
         f.alt = Math.max(saved.alt, this.world.groundH(f.mx, f.my, false) + 300);
       }
       this.title = true;
+      if (params.get("auto")) this.autoPlay = true;
+      if (this.autoPlay && this.openView) {
+        try {
+          if (await visit(this, this.openView, () => true, true)) this.preparedView = this.openView;
+        } catch (err) {
+          console.warn("Initial view still loading", err);
+        }
+      }
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) this.savePlace();
       });
@@ -42679,7 +42873,6 @@ void main() {
       this.loadStart = this.last;
       requestAnimationFrame((t) => this.frame(t));
       $3("play").addEventListener("click", () => this.play());
-      if (params.get("auto")) this.autoPlay = true;
       if (params.get("res")) {
         this.pixelRatio = +params.get("res");
         this.resize();
@@ -42941,7 +43134,7 @@ void main() {
         cv2.width = cv2.height = S2;
         const ctx = cv2.getContext("2d", { willReadFrequently: true });
         const data = new Uint8Array(S2 * S2 * 4 * layers);
-        for (let i = 0; i < names.length; i++) {
+        await loadLayers(names, async (i) => {
           const res = await fetchRetry(vurl("data/mat/" + names[i] + ".webp"));
           if (!res.ok) throw new Error(names[i] + " " + res.status);
           const bmp = await createImageBitmap(await res.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
@@ -42950,7 +43143,7 @@ void main() {
           if (bmp.close) bmp.close();
           const px2 = ctx.getImageData(0, 0, S2, S2).data;
           for (let y = 0; y < S2; y++) data.set(px2.subarray((S2 - 1 - y) * S2 * 4, (S2 - y) * S2 * 4), (i * S2 + y) * S2 * 4);
-        }
+        });
         const old = this.U.uMatTex.value;
         this.U.uMatTex.value = mk(data, S2);
         old.dispose();
@@ -43013,7 +43206,9 @@ void main() {
           ct.needsUpdate = true;
           this.U.uCornTex.value = ct;
         }
-        res = await fetchRetry(vurl("data/mat/ground.png"));
+      })().catch((err) => console.warn("foliage textures unavailable:", err));
+      (async () => {
+        const res = await fetchRetry(vurl("data/mat/ground.png"));
         if (!res.ok) throw new Error("ground " + res.status);
         const gb = await createImageBitmap(await res.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
         const G = gb.height, cv2 = document.createElement("canvas");
@@ -43023,16 +43218,17 @@ void main() {
         ctx.drawImage(gb, 0, 0);
         const data = new Uint8Array(G * G * 4 * 3);
         for (let i = 0; i < 3; i++) data.set(ctx.getImageData(i * G, 0, G, G).data, i * G * G * 4);
+        gb.close?.();
         const old = this.U.uGndTex.value;
         this.U.uGndTex.value = mkG(data, G);
         old.dispose();
-      })().catch((err) => console.warn("tree and ground textures unavailable:", err));
+      })().catch((err) => console.warn("ground textures unavailable:", err));
     }
     // Roads and buildings for one 11.8 km region (the main thread needs them for driving and the HUD), with the LiDAR's
     // ground and the measured buildings' outlines (the car collides with the buildings you see).  A region that could not
     // be read is tried again after 2, 4, 8 ... 60 s, and given up as empty after six failures; an optional part that
     // failed (ground, outlines) is read again the same way while the region is in use.
-    loadRegion(rx2, ry2) {
+    loadRegion(rx2, ry2, firstPacks) {
       const w = this.world, k = regionKey(rx2, ry2);
       if (!w.have.has(k)) return Promise.resolve();
       const have = w.regions.get(k);
@@ -43043,18 +43239,16 @@ void main() {
       if (!pr2) {
         pr2 = (async () => {
           try {
-            const res = await fetchRetry(vurl("data/r2/" + rx2 + "_" + ry2 + ".png"));
-            if (!res.ok) throw new Error("region " + rx2 + "_" + ry2 + " " + res.status);
-            const png = await decodePNG(await res.arrayBuffer());
-            const d = png.data;
-            if (this.lanesReady) await this.lanesReady;
-            const reg = parseRegion(d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength), rx2, ry2);
             const parts = [];
             if (this.groundFiles.has(k)) parts.push("g3");
             if (this.measuredFiles.has(k)) parts.push("b3");
             if (this.streetFiles.has(k)) parts.push("s1");
             if (this.featFiles.has(k)) parts.push("f1");
-            await this.readRegionParts(reg, rx2, ry2, parts);
+            const downloads = requestRegion(rx2, ry2, ["r2", ...parts]);
+            const d = await readPack(downloads, "r2", firstPacks);
+            if (this.lanesReady) await this.lanesReady;
+            const reg = parseRegion(d.buffer, rx2, ry2);
+            await this.readRegionParts(reg, rx2, ry2, parts, downloads, firstPacks);
             w.addRegion(rx2, ry2, reg);
             this.regionFails.delete(k);
           } catch (err) {
@@ -43092,23 +43286,19 @@ void main() {
     // the optional parts of a region: the ground the LiDAR saw (g3), the measured buildings' outlines and roofs (b3), a
     // city's surveyed streets (s1: here for its shoreline, World.sdfAt) and the street features (f1: here for the walls,
     // fences and hedges, which the car meets)
-    async readRegionParts(reg, rx2, ry2, which) {
+    async readRegionParts(reg, rx2, ry2, which, downloads, firstPacks) {
       const key3 = "p" + rx2 + "_" + ry2;
       if (this.regionLoads.get(key3)) return this.regionLoads.get(key3);
       const pr2 = (async () => {
+        downloads ?? (downloads = requestRegion(rx2, ry2, which));
         const missing = [];
         for (const dir of which) {
           try {
-            const r = await fetchRetry(vurl("data/" + dir + "/" + rx2 + "_" + ry2 + ".png"));
-            if (!r.ok) throw new Error(dir + " " + rx2 + "_" + ry2 + " " + r.status);
-            const p = await decodePNG(await r.arrayBuffer());
-            if (dir === "g3") reg.ground = parseGround(p.data);
-            else if (dir === "s1") reg.streets = parseStreets(p.data);
-            else if (dir === "f1") reg.feat = parseFeat(p.data);
-            else {
-              const e = p.data;
-              reg.real = parseReal(e.buffer.slice(e.byteOffset, e.byteOffset + e.byteLength));
-            }
+            const bytes = await readPack(downloads, dir, firstPacks);
+            if (dir === "g3") reg.ground = parseGround(bytes);
+            else if (dir === "s1") reg.streets = parseStreets(bytes);
+            else if (dir === "f1") reg.feat = parseFeat(bytes);
+            else reg.real = parseReal(bytes.buffer);
           } catch (err) {
             console.warn(err);
             missing.push(dir);
@@ -43118,12 +43308,17 @@ void main() {
           const n = reg.partial ? reg.partial.n + 1 : 1;
           reg.partial = n >= 6 ? null : { which: missing, n, next: performance.now() + 1e3 * Math.min(60, 2 ** n) };
         } else reg.partial = null;
-        this.player.bCache = null;
-        this.player.barCache = null;
-        this.regionLoads.delete(key3);
+        if (this.player) {
+          this.player.bCache = null;
+          this.player.barCache = null;
+        }
       })();
       this.regionLoads.set(key3, pr2);
-      return pr2;
+      try {
+        await pr2;
+      } finally {
+        this.regionLoads.delete(key3);
+      }
     }
     // test hook: park a free camera somewhere (map metres, altitude above sea level, degrees)
     // the season (items 125, 126; the Season button): 0 summer, then the first week, the middle and the end of October,
@@ -43133,9 +43328,9 @@ void main() {
       this.U.uAutumn.value = [0, 0.4, 0.7, 1, 0][this.season];
       this.U.uWinter.value = this.season === 4 ? 1 : 0;
     }
-    debugView(o) {
+    debugView(o, behindCover = false) {
       this.riverDrive = null;
-      if (!this.started) {
+      if (!this.started && !behindCover) {
         this.started = true;
         this.title = false;
         this.paused = false;
@@ -43184,13 +43379,20 @@ void main() {
       this.started = true;
       this.paused = false;
       this.title = false;
-      this.player.mode = "drive";
-      const c2 = this.player.car;
-      this.player.place(c2.mx, c2.my, c2.hdg * 180 / Math.PI, false, c2.h, !!this.exactStart);
       $3("cover").classList.add("hidden");
       $3("hud").classList.remove("hidden");
       if (this.touch) $3("touch").classList.remove("hidden");
       this.canvas.focus();
+      if (this.preparedView && this.openView === this.preparedView && !this.story.active) {
+        const name = this.preparedView.name;
+        this.preparedView = this.openView = null;
+        this.ui.modeButtons();
+        this.ui.toast(name);
+        return;
+      }
+      this.player.mode = "drive";
+      const c2 = this.player.car;
+      this.player.place(c2.mx, c2.my, c2.hdg * 180 / Math.PI, false, c2.h, !!this.exactStart);
       const rs2 = this.resume || this.reportFly;
       this.resume = null;
       this.reportFly = null;
@@ -43562,7 +43764,7 @@ void main() {
       }
       const p = this.player, U = this.U;
       if (this.title) {
-        p.fly.yaw += dt * 0.035;
+        if (!this.preparedView) p.fly.yaw += dt * 0.035;
       } else if (!this.paused) {
         if (this.story.cine) {
           this.riverDrive = null;
@@ -43590,7 +43792,8 @@ void main() {
         U.uParked.value = 1 - 0.2 * day;
         U.uLocalHour.value = hr2;
       }
-      const lum = this.sky.update(this.paused && !this.title ? 0 : dt, camC);
+      const holdSky = this.title ? this.preparedView?.spin !== void 0 : this.paused;
+      const lum = this.sky.update(holdSky ? 0 : dt, camC);
       let target = clamp2(1.25 / (Math.pow(lum, 0.62) + 0.14), 0.9, 8);
       const cm2 = p.camMap, above = cm2[2] - this.groundUnderCam;
       if (this.sky.dayness > 0 && above < 22) {
