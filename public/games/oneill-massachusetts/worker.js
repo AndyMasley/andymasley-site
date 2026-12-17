@@ -3941,6 +3941,47 @@
     if (Math.abs(x) > 0.46 || Math.abs(peak2 - top) > 0.012 || Math.abs(Math.min(left, right) - low) > 0.012 || Math.max(left, right) > top - 0.04) return null;
     return [Math.max(0, (left - low) / h), Math.max(0, (right - low) / h), 0.5 + x];
   }
+  function hipProfile(pl, c2, s2, u, v, w, d, turn, low, top) {
+    const rise = top - low;
+    if (pl.length !== 9 && pl.length !== 12 || !(rise >= 1 && rise <= 60 && low >= 2)) return null;
+    const planes = [null, null, null, null], tolerance = Math.min(0.18, 0.1 * rise);
+    for (let i = 0; i < pl.length; i += 3) {
+      const a2 = pl[i], b2 = pl[i + 1], px = (a2 * c2 + b2 * s2) * w, py = (b2 * c2 - a2 * s2) * d;
+      const x2 = turn ? py : px, z = turn ? px : -py, y = pl[i + 2] + a2 * u + b2 * v;
+      const dir = Math.abs(x2) > Math.abs(z) ? x2 > 0 ? 0 : 1 : z > 0 ? 2 : 3;
+      if (planes[dir] || Math.abs(y - 0.5 * (Math.abs(x2) + Math.abs(z)) - low) > tolerance) return null;
+      planes[dir] = [x2, z, y];
+    }
+    const [left, right, near, far] = planes;
+    if (!left || !right) return null;
+    const x = (right[2] - left[2]) / (left[0] - right[0]);
+    if (!(Math.abs(x) < 0.46)) return null;
+    const start = near ? (top - near[2] - x * near[0]) / near[1] : -0.5;
+    const end = far ? (top - far[2] - x * far[0]) / far[1] : 0.5;
+    if (!(start <= end + 5e-3 && (!near || start > -0.48) && (!far || end < 0.48))) return null;
+    const pack = (t) => Math.round(t * 32767) / 32767;
+    const ridge2 = pack((0.5 + x) / 2), a = pack(0.5 + Math.min(start, (start + end) / 2));
+    const b = Math.min(1 - a, pack(0.5 - end));
+    if (!(a >= 0 && b >= 0 && a <= 1 && b <= 1)) return null;
+    const pts = [
+      [-0.5, -0.5, low],
+      [0.5, -0.5, low],
+      [0.5, 0.5, low],
+      [-0.5, 0.5, low],
+      [ridge2 * 2 - 0.5, a - 0.5, top],
+      [ridge2 * 2 - 0.5, 0.5 - b, top]
+    ];
+    const faces = [1 | 8 | 16 | 32, 2 | 4 | 16 | 32, 1 | 2 | 16, 4 | 8 | 32];
+    for (let i = 0; i < 4; i++) {
+      const p = planes[i];
+      if (!p) continue;
+      for (let k = 0; k < 6; k++) {
+        const q = pts[k], diff = p[0] * q[0] + p[1] * q[1] + p[2] - q[2];
+        if (diff < -tolerance || faces[i] & 1 << k && diff > tolerance) return null;
+      }
+    }
+    return [a, b, -ridge2];
+  }
 
   // src/webster_library.js
   var STONE = [85, 85, 83, 2];
@@ -7300,8 +7341,16 @@
     });
     if (!back.length) return null;
     const can = (b, f) => wallStoreys(cls, b.st.eave, storeys, f > 1 ? [[], [0], [0]] : [[], [0], []]) > f;
-    const gableAt = (st2, x) => st2.gable && cls !== 4 && Math.min(x, st2.len - x) > 1.6 + st2.len / 500 + 1e-6 && Math.min(st2.top(x - 0.44), st2.top(x), st2.top(x + 0.44)) >= st2.eave + 1.64;
-    const gableClear = (st2, x) => Math.max(st2.under(x - 0.44), st2.under(x), st2.under(x + 0.44)) <= st2.eave + 0.6 - SILL_CLEARANCE;
+    const packed = (len, x) => Math.round(x * 250 / len) * len / 250;
+    const gableAt = (st2, x) => {
+      if (!st2.gable || cls === 4 || Math.min(x, st2.len - x) <= 1.6 + st2.len / 500 + 1e-6) return false;
+      x = packed(st2.len, x);
+      return Math.min(st2.top(x - 0.44), st2.top(x), st2.top(x + 0.44)) >= st2.eave + 1.64;
+    };
+    const gableClear = (st2, x) => {
+      x = packed(st2.len, x);
+      return Math.max(st2.under(x - 0.44), st2.under(x), st2.under(x + 0.44)) <= st2.eave + 0.6 - SILL_CLEARANCE;
+    };
     const gablePlace = (st2, x) => {
       const pitch = st2.len / 250;
       let at = gableAt(st2, x) ? x : null;
@@ -7349,7 +7398,7 @@
           if (x !== null) best = { b, d, x };
         }
         if (!best) unplaced = true;
-        else if (!best.b.attic.some((c2) => Math.abs(c2 - best.x) < 0.9)) best.b.attic.push(best.x);
+        else if (!best.b.attic.some((c2) => Math.abs(packed(best.b.st.len, c2) - packed(best.b.st.len, best.x)) < 0.9)) best.b.attic.push(best.x);
       });
     }
     let out = null;
@@ -7370,7 +7419,7 @@
         const lev = wallStoreys(cls, st2.eave, storeys, rows), fh = Math.max((st2.eave - found - KNEE[cls]) / lev, 2.2);
         const next = rows.map((row, f) => f >= lev ? [] : row.filter((x) => {
           const top = found + f * fh + sill - SILL_CLEARANCE;
-          const center2 = Math.round(x / pitch) * pitch;
+          const center2 = packed(len, x);
           if (f === 2 && lev > 3) return false;
           return st2.under(center2 - sash) <= top && st2.under(center2) <= top && st2.under(center2 + sash) <= top;
         }));
@@ -8861,7 +8910,7 @@
       }
     }
   }
-  function chimneySeat(secs, P2, holes, base, u, v, width, depth2, centre2) {
+  function chimneyBase(secs, P2, holes, base, u, v, width, depth2, centre2) {
     const old = centre2 - 0.6, du = width * 0.5, dv = depth2 * 0.5;
     let support = base;
     for (const sc of secs) {
@@ -8872,9 +8921,8 @@
       for (const q of sc[4])
         h = Math.min(h, q[0] * u + q[1] * v + q[2] - Math.abs(q[0]) * du - Math.abs(q[1]) * dv);
       support = Math.max(support, h);
-      if (old <= support - 0.02) return old;
+      if (old <= support - 0.02) break;
     }
-    if (old <= support - 0.02) return old;
     function crosses(R3) {
       for (let i = 0, j = R3.length - 3; i < R3.length; j = i, i += 3) {
         const x = R3[j] - u, y = R3[j + 1] - v, X = R3[i] - u, Y = R3[i + 1] - v;
@@ -8883,9 +8931,9 @@
       }
       return false;
     }
-    if (!inRing(P2, u, v) || crosses(P2)) return old;
-    for (const H of holes) if (inRing(H, u, v) || crosses(H)) return old;
-    return support - 0.02;
+    if (!inRing(P2, u, v) || crosses(P2)) return { bottom: old, mask: 63 };
+    for (const H of holes) if (inRing(H, u, v) || crosses(H)) return { bottom: old, mask: 63 };
+    return { bottom: Math.min(old, support - 0.02), mask: 55 };
   }
   function realBuilding(M2, real, id, B, k, g, gmin, gmax, env, theta) {
     const dv = real.dv, o = real.base + real.off[id];
@@ -9067,7 +9115,8 @@
           }
           const piece = wallOf(M2, u0, v0, u1, v1, ta, tb, over, foot, lift, len, (lo, varies, plen) => {
             if (len < 1.2 && !lay) return null;
-            const eave2 = Math.max(lo - y0 - (varies ? 0 : drop), 0.3);
+            const soffit = Math.max(lo - y0 - (varies ? 0 : drop), 0.3);
+            let eave2 = soffit;
             let flags = varies && plen > 3 ? 1 : 0;
             if (isFront) {
               flags |= 2;
@@ -9083,9 +9132,17 @@
               const supported = wallStoreys(cls, Math.max(lo - y0, 0.3), record, lay?.win);
               if (lev < supported && env.boxOccupied(um + (v1 - v0) * 0.6 / len, vm - (u1 - u0) * 0.6 / len))
                 lev = supported;
+              else if (lev < supported && supported === record && supported <= 3 && KNEE[cls] > 0 && drop <= KNEE[cls] && mat !== 3 && mat !== 4 && mat !== 7 && !plainRec && !beacon) {
+                const fh = (lo - y0 - FOUND2[cls] - KNEE[cls]) / supported;
+                const head = cls === CLS.CAPE ? 2.1 : 2.22;
+                if (fh >= 2.3 && FOUND2[cls] + (supported - 1) * fh + head + 0.1 <= eave2) {
+                  lev = supported;
+                  eave2 = lo - y0;
+                }
+              }
             }
             if (R3 === P2) {
-              if (y0 + eave2 < edgeEave[i]) edgeEave[i] = y0 + eave2;
+              if (y0 + soffit < edgeEave[i]) edgeEave[i] = y0 + soffit;
               if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave: eave2, lev, y0 });
               if (lay) layPieces.push({ i, a0: ta * len, a1: tb * len, eave: eave2, lev, gable: (flags & 1) !== 0, top: (a) => {
                 const t = a / len, u = u0 + (u1 - u0) * t, v = v0 + (v1 - v0) * t;
@@ -9259,8 +9316,8 @@
         if (hr === -Infinity) hr = basePl[0][2];
         if (top < hr + 0.3) continue;
         setM(cls <= CLS.TRIPLE || cls >= CLS.ROW ? MAT.BRICK : MAT.CONCRETE);
-        const bottom = env.lift ? hr - 0.6 : chimneySeat(secs, P2, holes, basePl[0][2], cu, cv, su, sv, hr);
-        M2.box(cu - su / 2, cu + su / 2, bottom + lift, top + lift, cv - sv / 2, cv + sv / 2, 55);
+        const { bottom, mask } = env.lift ? { bottom: hr - 0.6, mask: 55 } : chimneyBase(secs, P2, holes, basePl[0][2], cu, cv, su, sv, hr);
+        M2.box(cu - su / 2, cu + su / 2, bottom + lift, top + lift, cv - sv / 2, cv + sv / 2, mask);
       }
       M2.W[0] = 0;
       M2.W[1] = 0;
@@ -9701,6 +9758,8 @@
               continue;
             }
           }
+          if (!profile && trim2 && fit && (npl === 3 || npl === 4))
+            profile = hipProfile(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
           if (profile) boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot, profile]);
           else if (rise < 1) boxes.push([u, v, width, depth2, top + lift, 0, 0, yb, rot]);
           else boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot]);

@@ -31323,6 +31323,24 @@ void main() {
           surveyTop=true;
         }
       }
+    } else if(aPitch.z<0.) {
+      // The same two end triangles can slope up to a shorter ridge.
+      // The corners, whose normals belong to different faces, stay put.
+      if(aPart<1.5) {
+        float h=aInst.y/sc.y, r=-2.*aPitch.z;
+        float inset=position.z<0. ? aPitch.x : aPitch.y;
+        if(pos.y>1.1) {
+          pos.x=r-.5;
+          pos.z=position.z<0. ? aPitch.x-.5 : max(aPitch.x-.5,.5-aPitch.y);
+          pos.y=1.+h;
+        }
+        if(abs(nl.x)>.001) {
+          nl=vec3(nl.x<0. ? -h/r : h/(1.-r),1.,0.);
+        } else if(inset>0.) {
+          nl=vec3(0.,1.,sign(nl.z)*h/inset);
+          surveyTop=true;
+        }
+      }
     } else if(aPitch.z>0.) {
       // Real ridge offset and both eave heights. Middle vertices of
       // the cap move to the same break as the two pitched faces.
