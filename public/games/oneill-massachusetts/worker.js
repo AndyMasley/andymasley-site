@@ -7055,6 +7055,7 @@
     const spans2 = [], out = /* @__PURE__ */ new Map();
     const layout = (len) => ({
       win: [[], [], []],
+      q: [[], [], [], []],
       attic: [],
       doors: [],
       gar: [],
@@ -7221,8 +7222,14 @@
       if (u !== from) moved.push([lay, list, list.length, from]);
       list.push(entry);
     };
-    for (let f = 0; f < 3; f++) for (const q of F.win[f]) place(q, 0.55, (lay, u, s2, from) => keep(lay, lay.win[f], u, u, from), "sash", f);
-    for (const q of F.attic) place(q, 0.45, (lay, u) => lay.attic.push(u));
+    for (let f = 0; f < 3; f++) for (const q of F.win[f]) place(q, 0.55, (lay, u, s2, from) => {
+      keep(lay, lay.win[f], u, u, from);
+      lay.q[f].push(q);
+    }, "sash", f);
+    for (const q of F.attic) place(q, 0.45, (lay, u) => {
+      lay.attic.push(u);
+      lay.q[3].push(q);
+    });
     for (const q of F.doors) place(q, 0.6, (lay, u) => lay.doors.push(clamp2(u, 0.6, lay.len - 0.6)), "entry");
     for (const [q, d] of F.gar) place(q, d ? 2.57 : 1.42, (lay, u, s2, from) => keep(lay, lay.gar, [u, d], u, from), "garage");
     for (const [lay, list, k, from] of moved) {
@@ -7271,6 +7278,112 @@
       }
     }
     return best;
+  }
+  var SILL_CLEARANCE = 0.1;
+  function stepLayouts(F, env, walls, lays, pieces, steps, cls, record) {
+    if (!F || !lays || !steps.length || cls === CLS.ROW && !F.rowSash) return null;
+    const tf = (X, Y) => {
+      const dx = X - env.mx, dy = Y - env.my;
+      return [env.ca * dx + env.sa * dy, -env.sa * dx + env.ca * dy];
+    };
+    const L2 = tf(F.L[0], F.L[1]), R3 = tf(F.R[0], F.R[1]), W = Math.hypot(R3[0] - L2[0], R3[1] - L2[1]);
+    if (W < 2) return null;
+    const tu = (R3[0] - L2[0]) / W, tv = (R3[1] - L2[1]) / W;
+    const onFace = (u, v) => [(u - L2[0]) * tu + (v - L2[1]) * tv, (u - L2[0]) * tv - (v - L2[1]) * tu];
+    const sash = F.rowSash ? 0.56 : 0.46, room = sash + 0.14, most = 0.102 * W + 0.08, limit = Math.min(4, W * 0.28) + 1e-7;
+    const sill = cls === 1 || cls === 2 ? 0.9 : sash > 0.5 ? 0.85 : 0.82, found = FOUND2[cls], storeys = F.storeys || record;
+    const back = [];
+    steps.forEach((st2, n) => {
+      const [s0, d0] = onFace(st2.u0, st2.v0), [s1, d1] = onFace(st2.u1, st2.v1);
+      if (st2.len >= 2 * room && (s1 - s0) / st2.len >= Math.cos(25 * Math.PI / 180) && Math.max(Math.abs(d0), Math.abs(d1)) <= limit)
+        back.push({ n, st: st2, s0, s1, d0, d1, rows: [[], [], []], attic: [] });
+    });
+    if (!back.length) return null;
+    const can = (b, f) => wallStoreys(cls, b.st.eave, storeys, f > 1 ? [[], [0], [0]] : [[], [0], []]) > f;
+    const gableAt = (st2, x) => st2.gable && cls !== 4 && Math.min(x, st2.len - x) > 1.6 + st2.len / 500 + 1e-6 && Math.min(st2.top(x - 0.44), st2.top(x), st2.top(x + 0.44)) >= st2.eave + 1.64;
+    const gableClear = (st2, x) => Math.max(st2.under(x - 0.44), st2.under(x), st2.under(x + 0.44)) <= st2.eave + 0.6 - SILL_CLEARANCE;
+    const gablePlace = (st2, x) => {
+      const pitch = st2.len / 250;
+      let at = gableAt(st2, x) ? x : null;
+      for (let k = 1; at === null && k * pitch <= most; k++) for (const c2 of [x - k * pitch, x + k * pitch]) if (at === null && gableAt(st2, c2)) at = c2;
+      return at !== null && gableClear(st2, at) ? at : null;
+    };
+    let unplaced = false;
+    for (const [i, lay] of lays) {
+      const [u0, v0, u1, v1, len] = walls[i], [s0, d0] = onFace(u0, v0), [s1, d1] = onFace(u1, v1);
+      if (!(s1 - s0 > 1e-6)) continue;
+      for (let f = 1; f < 3; f++) lay.win[f].forEach((u, k) => {
+        const pc = pieces.find((p) => p.i === i && u >= p.a0 - 1e-6 && u <= p.a1 + 1e-6);
+        if (!pc || f < pc.lev) return;
+        const center2 = Math.round(u * 250 / len) * len / 250;
+        if (pieces.some((p) => p.i === i && f < p.lev && p.a0 < center2 + room && p.a1 > center2 - room)) return;
+        const s2 = lay.q[f][k] * W, t = (s2 - s0) / (s1 - s0);
+        if (Math.abs(t * len - u) > most + len / 250) return;
+        const depth2 = d0 + (d1 - d0) * clamp2(t, 0, 1);
+        let best = null;
+        for (const b of back) {
+          if (s2 < b.s0 || s2 > b.s1 || !can(b, f)) continue;
+          const x = (s2 - b.s0) / (b.s1 - b.s0), d = b.d0 + (b.d1 - b.d0) * x;
+          if (d < depth2 - 0.3 && (!best || d > best.d)) best = { b, d, x: x * b.st.len };
+        }
+        if (best) best.b.rows[f].push(best.x);
+      });
+      lay.attic.forEach((u, k) => {
+        const pc = pieces.find((p) => p.i === i && u >= p.a0 - 1e-6 && u <= p.a1 + 1e-6);
+        if (!pc) return;
+        const center2 = Math.round(u * 250 / len) * len / 250;
+        if (pieces.some((p) => p !== pc && p.i === i && p.gable && p.a0 < center2 + 0.44 && p.a1 > center2 - 0.44)) return;
+        if (pc.gable && Math.max(...[center2 - 0.44, center2 - 0.22, center2, center2 + 0.22, center2 + 0.44].map((x) => pc.top(x))) >= pc.eave + 0.6) {
+          if (Math.min(u, len - u) <= 1.6 || pc.top(u) < pc.eave + 1.08) unplaced = true;
+          return;
+        }
+        const s2 = lay.q[3][k] * W, t = (s2 - s0) / (s1 - s0);
+        if (Math.abs(t * len - u) > most + len / 250) return;
+        const depth2 = d0 + (d1 - d0) * clamp2(t, 0, 1);
+        let best = null;
+        for (const b of back) {
+          if (s2 < b.s0 || s2 > b.s1) continue;
+          const k2 = (s2 - b.s0) / (b.s1 - b.s0), d = b.d0 + (b.d1 - b.d0) * k2;
+          if (!(d < depth2 - 0.3) || best && d <= best.d) continue;
+          const x = gablePlace(b.st, k2 * b.st.len);
+          if (x !== null) best = { b, d, x };
+        }
+        if (!best) unplaced = true;
+        else if (!best.b.attic.some((c2) => Math.abs(c2 - best.x) < 0.9)) best.b.attic.push(best.x);
+      });
+    }
+    let out = null;
+    for (const b of back) {
+      const { st: st2 } = b, len = st2.len, pitch = len / 250, slack = 0.05 + len / 500;
+      const lo = Math.ceil(room / pitch - 1e-9) * pitch, hi = Math.floor((len - room) / pitch + 1e-9) * pitch;
+      if (lo > hi || !(b.rows[1].length || b.rows[2].length)) continue;
+      let rows = b.rows.map((row) => {
+        const kept = row.filter((x) => Math.min(x, len - x) >= (F.rowSash ? 0.65 : 0.55) - 1e-9);
+        for (const x of row) {
+          if (kept.includes(x)) continue;
+          const u = clamp2(x, lo, hi);
+          if (Math.abs(u - x) <= most && !kept.some((c2) => Math.abs(u - c2) < 2 * sash + 0.09 + slack && Math.abs(u - c2) < Math.abs(x - c2))) kept.push(u);
+        }
+        return kept.sort((x, y) => x - y);
+      });
+      for (let pass = 0; pass < 4; pass++) {
+        const lev = wallStoreys(cls, st2.eave, storeys, rows), fh = Math.max((st2.eave - found - KNEE[cls]) / lev, 2.2);
+        const next = rows.map((row, f) => f >= lev ? [] : row.filter((x) => {
+          const top = found + f * fh + sill - SILL_CLEARANCE;
+          const center2 = Math.round(x / pitch) * pitch;
+          if (f === 2 && lev > 3) return false;
+          return st2.under(center2 - sash) <= top && st2.under(center2) <= top && st2.under(center2 + sash) <= top;
+        }));
+        const settled = next.every((row, f) => row.length === rows[f].length);
+        rows = next;
+        if (!settled) continue;
+        if (!(rows[1].length || rows[2].length)) break;
+        const attic = b.attic.length ? b.attic.sort((x, y) => x - y).slice(0, 4) : unplaced && gableAt(st2, len / 2) && gableClear(st2, len / 2) ? [len / 2] : [];
+        (out ?? (out = /* @__PURE__ */ new Map())).set(b.n, { win: rows, attic, doors: [], gar: [], bays: [], gcol: 0, storeys: F.storeys, len, eave: st2.eave });
+        break;
+      }
+    }
+    return out;
   }
   function openings(M2, floor, row, len) {
     const n = Math.min(floor === 3 ? 4 : 12, row.length);
@@ -8874,11 +8987,11 @@
         front = i;
       }
     }
-    let lays = null;
+    let lays = null, F = null;
+    const E = [];
     if (isHome(cls)) {
-      const F = frontOf(env.reg, id, B, k, parsed);
+      F = frontOf(env.reg, id, B, k, parsed);
       if (F) {
-        const E = [];
         for (let i = 0; i < nv; i++) {
           const j = (i + 1) % nv;
           E.push([P2[i * 3], P2[i * 3 + 1], P2[j * 3], P2[j * 3 + 1], Math.hypot(P2[j * 3] - P2[i * 3], P2[j * 3 + 1] - P2[i * 3 + 1])]);
@@ -8974,7 +9087,16 @@
             if (R3 === P2) {
               if (y0 + eave2 < edgeEave[i]) edgeEave[i] = y0 + eave2;
               if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave: eave2, lev, y0 });
-              if (lay && lay.bays.length) layPieces.push({ i, a0: ta * len, a1: tb * len, eave: eave2, lev });
+              if (lay) layPieces.push({ i, a0: ta * len, a1: tb * len, eave: eave2, lev, gable: (flags & 1) !== 0, top: (a) => {
+                const t = a / len, u = u0 + (u1 - u0) * t, v = v0 + (v1 - v0) * t;
+                let top = -Infinity;
+                for (const pl of over) {
+                  let h = Infinity;
+                  for (const q of pl) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
+                  if (h > top) top = h;
+                }
+                return top + lift - y0;
+              } });
             }
             return [eave2, lev + 64 * (flags | gw), door, y0];
           });
@@ -9052,21 +9174,74 @@
     if (T) roofOfTris(M2, setM, T, [], basePl, lift);
     else roofOf(M2, setM, P2, basePl, lift);
     setM(MAT.WALL);
+    let up = null;
     const stepInfo = (lo, varies, plen) => {
       if (plen < 1.2) return null;
       const eave2 = Math.max(lo - y0, 0.3);
-      return [eave2, wallStoreys(cls, eave2, B[k + 9]) + 64 * ((varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0)), -1, y0];
+      if (up && eave2 !== up.eave) {
+        up = null;
+        layoutAttrs(M2, null);
+      }
+      const flags = (varies && plen > 3 ? 1 : 0) | (plainRec ? 16 : 0);
+      if (up) return [eave2, wallStoreys(cls, eave2, up.storeys || B[k + 9], up.win) + 64 * (flags | 64 | gw), -1, y0];
+      return [eave2, wallStoreys(cls, eave2, B[k + 9]) + 64 * flags, -1, y0];
     };
+    const steps = [];
     for (const [Q, pl] of clipped) {
       const n = Q.length / 3;
       for (let i = 0; i < n; i++) {
         if (Q[i * 3 + 2] !== CUT) continue;
         const j = (i + 1) % n, len = Math.hypot(Q[j * 3] - Q[i * 3], Q[j * 3 + 1] - Q[i * 3 + 1]);
-        if (len <= 0.05) continue;
-        if (!holes.length) wallOf(M2, Q[i * 3], Q[i * 3 + 1], Q[j * 3], Q[j * 3 + 1], 0, 1, [pl], basePl[0][2] + lift - 0.05, lift, len, stepInfo);
-        else for (const [ta, tb] of outsideHoles(Q[i * 3], Q[i * 3 + 1], Q[j * 3], Q[j * 3 + 1], holes)) wallOf(M2, Q[i * 3], Q[i * 3 + 1], Q[j * 3], Q[j * 3 + 1], ta, tb, [pl], basePl[0][2] + lift - 0.05, lift, len, stepInfo);
+        if (len > 0.05) steps.push([Q[i * 3], Q[i * 3 + 1], Q[j * 3], Q[j * 3 + 1], len, pl]);
       }
     }
+    let ups = null;
+    if (lays && steps.length && !LF && !split && !holes.length && !plainRec && mat !== 3 && mat !== 4 && mat !== 7) ups = stepLayouts(F, env, E, lays, layPieces, steps.map(([u0, v0, u1, v1, len, pl]) => {
+      const roof = (planes, u, v) => {
+        let h = Infinity;
+        for (const q of planes) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
+        return h;
+      };
+      const top = (x) => roof(pl, u0 + (u1 - u0) * (x / len), v0 + (v1 - v0) * (x / len)) + lift - y0;
+      const lo = Math.min(top(0), top(len));
+      let hi = Math.max(top(0), top(len));
+      for (let q = 0; q < pl.length; q++) for (let r = q + 1; r < pl.length; r++) {
+        const da = pl[q][0] - pl[r][0], db = pl[q][1] - pl[r][1], dc = pl[q][2] - pl[r][2];
+        const e0 = da * u0 + db * v0 + dc, e1 = da * u1 + db * v1 + dc;
+        if (e0 < 0 !== e1 < 0 && e0 !== e1) {
+          const t = e0 / (e0 - e1);
+          if (t > 4e-3 && t < 0.996) hi = Math.max(hi, top(t * len));
+        }
+      }
+      return {
+        u0,
+        v0,
+        u1,
+        v1,
+        len,
+        eave: Math.max(lo, 0.3),
+        gable: hi - lo > 0.6 && len > 3,
+        top,
+        // A porch can rise in front of the wall. Check other roof sections
+        // from 5 cm outside the wall through the full 4 m setback allowance.
+        under: (x) => {
+          const du = (u1 - u0) / len, dv2 = (v1 - v0) / len;
+          let h = basePl[0][2];
+          for (let j = 0; j <= 16; j++) {
+            const d = j ? 0.25 * j : 0.05, u = u0 + du * x + dv2 * d, v = v0 + dv2 * x - du * d;
+            for (const sc of secs) if (sc[4] !== pl && inSec(sc, u, v, 0)) h = Math.max(h, roof(sc[4], u, v));
+          }
+          return h + lift - y0;
+        }
+      };
+    }), cls, B[k + 9]);
+    steps.forEach(([u0, v0, u1, v1, len, pl], n) => {
+      up = ups ? ups.get(n) || null : null;
+      if (up) layoutAttrs(M2, up, len);
+      if (holes.length) for (const [ta, tb] of outsideHoles(u0, v0, u1, v1, holes)) wallOf(M2, u0, v0, u1, v1, ta, tb, [pl], basePl[0][2] + lift - 0.05, lift, len, stepInfo);
+      else if (wallOf(M2, u0, v0, u1, v1, 0, 1, [pl], basePl[0][2] + lift - 0.05, lift, len, stepInfo) && up) windowProfiles(M2, cls, mat, u0, v0, (u1 - u0) / len, (v1 - v0) / len, len, 0, len, y0, up);
+      if (up) layoutAttrs(M2, null);
+    });
     M2.W[0] = 0;
     M2.W[1] = 0;
     M2.W[2] = 0;
