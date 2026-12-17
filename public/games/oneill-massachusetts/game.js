@@ -23164,6 +23164,19 @@ void main() {
 }
 `
   );
+  var PANE_SHAPE = (
+    /* glsl */
+    `    float ww = 0.46, sill = 0.82, head = 2.22;
+    if (cls == 1 || cls == 2) { sill = 0.9; head = 2.1; }
+    if (cls == 4) { ww = 0.36; sill = 1.15; head = 1.95; }
+    if (cls == 5) { ww = 0.34; sill = 1.6; head = 2.4; }
+    if (cls == 6 || cls == 7 || cls == 14) { ww = 0.56; sill = 0.85; head = 2.45; }
+    if (cls == 10) { ww = bw * 0.36; sill = 0.9; head = 2.7; }
+    if (cls == 9) { ww = 0.42; sill = 1.4; head = min(fh - 1.2, 5.2); }
+    if (cls == 8 || cls == 13) { ww = bw * 0.38; sill = fh * 0.58; head = fh * 0.74; }
+    if (cls == 11 || clad == 3 || clad == 7) { ww = bw * 0.5 - 0.07; sill = 0.95; head = fh - 0.12; }
+    if (clad == 7) { ww = bw * 0.5 - 0.03; sill = 0.08; head = fh - 0.05; }                // a station's glass runs floor to roof`
+  );
   var WINDOW_SUN = (
     /* glsl */
     `
@@ -23815,8 +23828,10 @@ ${ROAD_FINISH_DECAL}
         bool alongX=edgeM.x>edgeM.y;
         float len=alongX?sizeB.x:sizeB.z;
         float u=(alongX?vObj.x:vObj.z)+len*.5;
-        float brick=1.-step(.4,abs(vEnvelope.w-1.));
-        float curtain=1.-step(.4,abs(vEnvelope.w-3.));
+        int wallCode=int(vEnvelope.w+.5);
+        int clad=wallCode&7;
+        float brick=clad==1 ? 1. : 0.;
+        float curtain=clad==3 ? 1. : 0.;
         float tower=smoothstep(18.,47.,sizeB.y);
         float h=sizeB.y;
         float y=clamp(vObj.y/h,0.,1.);
@@ -23830,15 +23845,35 @@ ${ROAD_FINISH_DECAL}
         if(vProfile.y!=0.) {
           float run=vProfile.x;
           float bays=run>0. ? floor(len/run+.5) : floor((len-.6)/max(.1,-run));
-          float yf=(vObj.y-vProfile.z)/max(.4,vProfile.w);
+          float yf=(vObj.y-abs(vProfile.z))/max(.4,vProfile.w);
           uvB=vec2(u/len*max(1.,bays),yf*max(1.,vProfile.y));
           pitch=vec2(len/max(1.,bays),max(.4,vProfile.w)/max(1.,vProfile.y));
           float edgeF=min(yf,1.-yf)*vProfile.w;
           inStoreys=step(.5,vProfile.y)*smoothstep(-px*.5,px*.5,edgeF);
         }
-        vec2 fwB=clamp(fwidth(uvB),.018,2.);
         vec2 aperture=mix(vec2(.49,.55)+vec2(.08,.05)*brick,vec2(.88,.76),curtain);
-        vec2 inBay=fract(uvB)-vec2(.5,.53);
+        float centreB=.53;
+        if(vProfile.y>0.) {
+          // A wide bay sets the spacing. Its width must not stretch
+          // a house window, or turn factory clerestories into tall panes.
+          int cls=wallCode>>3;
+          // On a split entry grade is the datum for the lower row.
+          // Keep the vertical coordinate continuous across the landing.
+          float aboveBase=vObj.y-abs(vProfile.z);
+          bool splitB=vProfile.z<0.;
+          bool lowerB=splitB && aboveBase<1.25;
+          float bw=pitch.x, fh=max(2.2,pitch.y);
+          if(splitB)fh=lowerB ? 1.25 : (vProfile.w-1.25)/vProfile.y;
+${PANE_SHAPE}
+          if(lowerB) { sill=.35; head=1.05; }
+          pitch.y=fh;
+          uvB.y=(splitB && !lowerB) ? 1.+(aboveBase-1.25)/fh : aboveBase/fh;
+          float topB=min(head,fh);
+          aperture=clamp(vec2(2.*ww,topB-sill)/pitch,0.,1.);
+          centreB=.5*(topB+sill)/fh;
+        }
+        vec2 fwB=clamp(fwidth(uvB),.018,2.);
+        vec2 inBay=fract(uvB)-vec2(.5,centreB);
         vec2 unresolved=smoothstep(vec2(.28),vec2(.92),fwB);
         float glazing=litOpening(inBay,aperture*.5,vec2(0.),fwB,unresolved)*inStoreys;
         float nlB=max(dot(N,Ld),0.);
@@ -23846,7 +23881,7 @@ ${ROAD_FINISH_DECAL}
         if(glazing>0. && nlB>0.) {
           float handed=alongX?sign(vObj.z):-sign(vObj.x);
           vec2 light=vec2(handed*dot(cross(up,N),Ld),dot(up,Ld));
-          vec2 shift=light*revealMetres(int(vEnvelope.w+.5),false)/(pitch*max(.025,nlB));
+          vec2 shift=light*revealMetres(clad,false)/(pitch*max(.025,nlB));
           sunlightB=litOpening(inBay,aperture*.5,shift,fwB,unresolved)*inStoreys;
         }
         float visible=(1.-smoothstep(.26,.94,max(fwB.x,fwB.y)));
@@ -24810,7 +24845,7 @@ void main() {
   if (mat == 0) {
     // ---------------- a wall, laid out from its own length and the building's storeys
     float len = vW.x, eave = vW.y, lf = floor(vW.z / 64.0), levels = max(vW.z - lf * 64.0, 1.0), doorU = vW.w;
-    int flags = int(lf + 0.5) & 127, grille = int(lf + 0.5) >> 7;      // grille: the windows' grilles (houses.js gb)
+    int wallBits = int(lf + 0.5), flags = wallBits & 127, grille = (wallBits >> 7) & 3;      // grille: the windows' grilles (houses.js gb)
     bool gableEnd = (flags & 1) != 0, front = (flags & 2) != 0, bigDoor = (flags & 4) != 0, shop = (flags & 8) != 0;
     bool plain = (flags & 16) != 0;                 // a landmark's plain part (landmarks.js): a column, a monument's shaft
     bool house = cls <= 5 || cls >= 14;
@@ -24873,16 +24908,7 @@ ${WALL_FACE}
     float wh = hash2(ivec2(int(bi) + int(seed) * 7 + flags * 31, int(fl) + int(len * 13.0)));
     float wh2 = hash2(ivec2(int(bi) * 3 + 11 + int(seed), int(fl) * 5 + int(len * 7.0)));
     // window shape by kind of building
-    float ww = 0.46, sill = 0.82, head = 2.22;
-    if (cls == 1 || cls == 2) { sill = 0.9; head = 2.1; }
-    if (cls == 4) { ww = 0.36; sill = 1.15; head = 1.95; }
-    if (cls == 5) { ww = 0.34; sill = 1.6; head = 2.4; }
-    if (cls == 6 || cls == 7 || cls == 14) { ww = 0.56; sill = 0.85; head = 2.45; }
-    if (cls == 10) { ww = bw * 0.36; sill = 0.9; head = 2.7; }
-    if (cls == 9) { ww = 0.42; sill = 1.4; head = min(fh - 1.2, 5.2); }
-    if (cls == 8 || cls == 13) { ww = bw * 0.38; sill = fh * 0.58; head = fh * 0.74; }
-    if (cls == 11 || clad == 3 || clad == 7) { ww = bw * 0.5 - 0.07; sill = 0.95; head = fh - 0.12; }
-    if (clad == 7) { ww = bw * 0.5 - 0.03; sill = 0.08; head = fh - 0.05; }                // a station's glass runs floor to roof
+${PANE_SHAPE}
     if (split && fl < 0.5) { sill = 0.35; head = 1.05; }
     bool hasWin = inFloors && !(cls == 4 && !front && wh > 0.35) && !(cls == 5 && wh > 0.5) && !(clad == 4 && wh > 0.3) && !(house && !front && wh > 0.86);
     if (lay) {
@@ -24914,6 +24940,10 @@ ${WALL_FACE}
       }
     }
     bool doorBay = !plain && doorU >= 0.0 && fl < (split ? 1.5 : 0.5) && abs(du) < (lay ? dw + 0.45 : bw * 0.5) && v > found - 0.05;
+    // A mapped entry can fall between the estimated bays. Reserve
+    // the whole intersecting sash, independent of the fragment's u.
+    if ((wallBits & 2048) != 0 && !plain && doorU >= 0. && fl < (split ? 1.5 : .5) && v > found-.05)
+      doorBay = store ? abs(du)<dw+.31 : entryGap < ww+(house ? .92 : 1.12);
     // a transom light over the door of a row house, a two- or multi-family house or a triple-decker, in the same frame
     float transom = 0.0, tr = (!bigDoor && (cls == 3 || cls == 14 || cls == 15)) ? 0.42 : 0.0;
     if (!plain && doorU >= 0.0 && v < doorBase + dh + 0.3 + tr) {
@@ -24966,7 +24996,9 @@ ${WALL_FACE}
     // attic window in a gable (where the photo showed this face, its gable windows)
     float auc = len * 0.5;
     bool attic = gableEnd;
-    if (lay) {
+    // A gable observation alone leaves the original floor flags and
+    // their bay hash unchanged, as well as the lower joinery.
+    if (lay || (wallBits & 512) != 0) {
       attic = gableEnd && vL.w > 0.;
       if (attic) {
         uvec4 row=uvec4(vL.w,vL1.w,0.,0.);
@@ -27147,16 +27179,20 @@ void main() {
       const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
       const home = cls <= 3 || cls === 14 || cls === 15;
       const shop = (cls === 7 || cls === 13) && flags & 8;
-      if (!home && cls !== 6 && cls !== 7 && !shop || !shop && (clad === 3 || clad === 4) || clad === 7 || flags & 52 || !floors || floors > 8 || measured && !l) continue;
+      if (!home && cls !== 6 && cls !== 7 && !shop || !shop && (clad === 3 || clad === 4) || clad === 7 || flags & 20 || !floors || floors > 8 || measured && !l) continue;
       const front = flags & 2, wood = home && (clad === 0 || clad === 5);
+      const split = (flags & 32) !== 0;
+      if (split && (!home || !front && !measured)) continue;
       const tx2 = (pos[B * 3] - pos[A * 3]) / span2, tz = (pos[B * 3 + 2] - pos[A * 3 + 2]) / span2;
       const sign = tx2 * nor[a + 2] - tz * nor[a] < 0 ? -1 : 1;
       const y = pos[A * 3 + 1] - uv2[A * 2 + 1];
       const tb = t ? t[a + 3] : 0;
       const paint = tb & 1 ? t[a] : -1 - (clad * 4096 + cls * 256 + seed);
       const accent = tb & 4 ? t[a + 1] : -1 - seed;
-      const found = FOUND[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
-      const fh2 = Math.max(2.2, (eave - found - knee) / floors);
+      const found = split ? 0.1 : FOUND[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
+      const main = split ? 1.25 : found;
+      const fh2 = Math.max(2.2, (eave - main - knee) / floors);
+      if (split && fh2 < (cls === 14 ? 2.56 : cls === 1 || cls === 2 ? 2.3 : 2.33) - 1e-4) continue;
       const pitch = (tb >> 4 & 255) * 0.1;
       const grid = cls === 3 || cls >= 14 ? 2.5 : cls >= 6 ? 3.4 : 2.9;
       const nb = Math.max(1, pitch ? Math.round(len / pitch) : Math.floor((len - 0.6) / grid));
@@ -27176,7 +27212,8 @@ void main() {
           if (v & 32768) garages.push([(v & 16383) * 0.1, v & 16384 ? 2.45 : 1.3]);
         }
       }
-      const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + (home ? 0.59 : 0.97)) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
+      const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured ? 0.92 : home ? 0.59 : 0.97;
+      const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
       if (shop && !measured && fh2 >= 2.97 && bw >= 2.55) {
         const sill2 = found + 0.55, head2 = found + Math.min(fh2 - 0.75, 2.9);
         const cap = head2 - 0.397;
@@ -27215,10 +27252,12 @@ void main() {
       const low = cls === 1 || cls === 2;
       const sill = low ? 0.9 : broad ? 0.85 : 0.82, head = low ? 2.1 : broad ? 2.45 : 2.22;
       let leftClear = !blocks(0, 0.16), rightClear = !blocks(len, 0.16);
-      for (let fl = 0; fl < Math.min(floors, 4); fl++) {
+      for (let fl = 0; fl < Math.min(floors + (split ? 1 : 0), 4); fl++) {
         if (fl === 0 && flags & 8) continue;
-        const base = found + fl * fh2, bottom = base + sill, top = base + head;
-        if (top > Math.min(eave - 0.06, base + fh2)) continue;
+        const lower = split && fl === 0, entry = fl === 0 || split && fl === 1;
+        const base = main + (fl - (split ? 1 : 0)) * fh2;
+        const bottom = lower ? 0.35 : base + sill, top = lower ? 1.05 : base + head;
+        if (!lower && top > Math.min(eave - 0.06, base + fh2)) continue;
         let n = 0;
         if (measured) {
           for (let i = 0; i < 12; i++) {
@@ -27235,7 +27274,7 @@ void main() {
           const gap = Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n ? row[i + 1] - x : 1e3);
           const half2 = Math.min(broad ? 0.56 : 0.46, gap * 0.5 - 0.045);
           const r = half2 + Math.min(0.084, gap * 0.5 - half2 - 2e-3);
-          widths[i] = gap >= 0.37 && x - r >= lo2 && x + r <= hi2 && (fl || !blocks(x, r)) ? half2 : 0;
+          widths[i] = gap >= 0.37 && x - r >= lo2 && x + r <= hi2 && (!entry || !blocks(x, r)) ? half2 : 0;
         }
         let joinedLeft = false;
         for (let i = 0; i < n; i++) {
@@ -27247,10 +27286,10 @@ void main() {
           const gap = measured ? Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n ? row[i + 1] - x : 1e3) : bw;
           const half2 = measured ? widths[i] : Math.min(broad ? 0.56 : 0.46, gap * 0.5 - 0.045);
           const trim = Math.min(0.084, gap * 0.5 - half2 - 2e-3);
-          if (!measured && (x - half2 - trim < lo2 || x + half2 + trim > hi2 || !fl && blocks(x, half2 + trim))) continue;
+          if (!measured && (x - half2 - trim < lo2 || x + half2 + trim > hi2 || entry && blocks(x, half2 + trim))) continue;
           const between = measured && i + 1 < n && widths[i + 1] ? row[i + 1] - widths[i + 1] - x - half2 : 0;
           const joinedRight = between > 0.078 && between <= 0.172;
-          const panels = shutter && gap > 2 * half2 + (measured ? 0.9 : 1) && x - half2 - 0.44 > lo2 && x + half2 + 0.44 < hi2 && (fl || !blocks(x, half2 + 0.44));
+          const panels = shutter && gap > 2 * half2 + (measured ? 0.9 : 1) && x - half2 - 0.44 > lo2 && x + half2 + 0.44 < hi2 && (!entry || !blocks(x, half2 + 0.44));
           for (let side = -1; side <= 1; side += 2) {
             if (side < 0 && joinedLeft) continue;
             if (side > 0 && joinedRight) {
@@ -27261,7 +27300,7 @@ void main() {
             if (panels) put(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
           }
           joinedLeft = joinedRight;
-          if (!front && !measured) {
+          if (!front && !measured || split && gap > 2 * half2 + 0.23 && (!entry || !blocks(x, half2 + 0.112))) {
             put(x, 2 * half2 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
             put(x, 2 * half2 + 0.184, top + 0.018, top + 0.098, 0.071, LEDGE);
           }
@@ -27271,12 +27310,13 @@ void main() {
         if (leftClear) put(0.065, 0.13, found, eave - 0.024, 0.037, PILASTER);
         if (rightClear) put(len - 0.065, 0.13, found, eave - 0.024, 0.037, PILASTER);
         if (!(flags & 8)) for (const d of doors) {
-          const top = found + (cls === 3 || cls >= 14 ? 2.51 : 2.05);
+          const threshold = split ? 0.45 : found;
+          const top = threshold + (cls === 3 || cls >= 14 ? 2.51 : 2.05);
           if (top + 0.207 > eave || d - 0.727 < lo2 || d + 0.727 > hi2 || garages.some(([g, r]) => Math.abs(d - g) < r + 0.84) || doors.some((other) => other !== d && Math.abs(d - other) < 1.46)) continue;
           for (let side = -1; side <= 1; side += 2) {
             const x = d + side * 0.53;
-            put(x, 0.109, found, top, 0.087, PILASTER);
-            put(x, 0.14, found, found + 0.23, 0.119, LEDGE);
+            put(x, 0.109, threshold, top, 0.087, PILASTER);
+            put(x, 0.14, threshold, threshold + 0.23, 0.119, LEDGE);
             put(x, 0.149, top - 0.113, top, 0.125, LEDGE);
           }
           put(d, 1.286, top, top + 0.123, 0.113, FASCIA);
@@ -31641,7 +31681,9 @@ void main() {
     }
     if (aWall.w > 1.5 && !roofPart) vCol = photoWall(aWall.rgb);
     vAux = aInst.x / 255.0;
-    vEnvelope=vec4(sc,aInst.z);
+    // Carry class and cladding to the daylight pane rule. The region
+    // stores four and three bits respectively. No extra varying.
+    vEnvelope=vec4(sc,aInst.z+8.*aInst.w);
     #ifdef SKY
       vProfile=vec4(0.);
     #else
