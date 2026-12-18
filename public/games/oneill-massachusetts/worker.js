@@ -148,14 +148,14 @@
       }
       const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured2 ? 0.92 : home ? 0.59 : 0.97;
       const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
-      if (mapped && door-.965 >= lo && door+.965 <= hi && found+2.158 <= eave2) {
-        for (const dir of [-1,1]) {
-          put2(door+dir*.904,.105,found,found+2.05,.117,PILASTER);
-          put2(door+dir*.144,.032,found+.756,found+1.3,.099,HANDLE);
+      if (mapped && door - 0.965 >= lo && door + 0.965 <= hi && found + 2.158 <= eave2) {
+        for (const dir of [-1, 1]) {
+          put2(door + dir * 0.904, 0.105, found, found + 2.05, 0.117, PILASTER);
+          put2(door + dir * 0.144, 0.032, found + 0.756, found + 1.3, 0.099, HANDLE);
         }
-        put2(door,.052,found,found+2.05,.076,MULLION);
-        put2(door,1.914,found+2.05,found+2.158,.141,FASCIA);
-        put2(door,1.93,found-.045,found+.002,.152,LEDGE);
+        put2(door, 0.052, found, found + 2.05, 0.076, MULLION);
+        put2(door, 1.914, found + 2.05, found + 2.158, 0.141, FASCIA);
+        put2(door, 1.93, found - 0.045, found + 2e-3, 0.152, LEDGE);
       }
       if (!panels || !bays) continue;
       if (shop && !measured2 && fh >= 2.97 && bw >= 2.55) {
@@ -233,7 +233,7 @@
           if (!measured2 && (x - half2 - trim2 < lo || x + half2 + trim2 > hi || entry && blocks(x, half2 + trim2))) continue;
           const between = measured2 && i + 1 < n && widths[i + 1] ? row[i + 1] - widths[i + 1] - x - half2 : 0;
           const joinedRight = between > 0.078 && between <= 0.172;
-          const panels = shutter && gap > 2 * half2 + (measured2 ? 0.9 : 1) && x - half2 - 0.44 > lo && x + half2 + 0.44 < hi && (!entry || !blocks(x, half2 + 0.44));
+          const panels2 = shutter && gap > 2 * half2 + (measured2 ? 0.9 : 1) && x - half2 - 0.44 > lo && x + half2 + 0.44 < hi && (!entry || !blocks(x, half2 + 0.44));
           for (let side = -1; side <= 1; side += 2) {
             if (side < 0 && joinedLeft) continue;
             if (side > 0 && joinedRight) {
@@ -241,7 +241,7 @@
               continue;
             }
             put2(x + side * (half2 + trim2 * 0.5), trim2, bottom - 0.023, top + 0.023, 0.048, CASING);
-            if (panels) put2(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
+            if (panels2) put2(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
           }
           joinedLeft = joinedRight;
           if (!front && !measured2 || split && gap > 2 * half2 + 0.23 && (!entry || !blocks(x, half2 + 0.112))) {
@@ -3962,6 +3962,35 @@
     if (Math.abs(x) > 0.46 || Math.abs(peak2 - top) > 0.012 || Math.abs(Math.min(left, right) - low) > 0.012 || Math.max(left, right) > top - 0.04) return null;
     return [Math.max(0, (left - low) / h), Math.max(0, (right - low) / h), 0.5 + x];
   }
+  function recoveredPitch(pl, c, s, u, v, w, d, turn, low, top) {
+    const h = top - low;
+    if (!(h >= 1 && h <= 60 && low >= 2) || pl.length !== 3 && pl.length !== 6) return null;
+    const axis = (i) => {
+      const x = (pl[i] * c + pl[i + 1] * s) * w, y = (pl[i + 1] * c - pl[i] * s) * d;
+      return [turn ? y : x, turn ? x : -y, u * pl[i] + v * pl[i + 1] + pl[i + 2] - low];
+    };
+    const pack = (x) => Math.round(x * 32767) / 32767;
+    const A = axis(0);
+    if (pl.length === 3) {
+      const [x, z, mid] = A, span = Math.abs(x) + Math.abs(z);
+      if (!(span > 0)) return null;
+      const a = pack(x / span), b = Math.sign(z) * (1 - Math.abs(a));
+      const error = Math.abs(mid - 0.5 * h) + 0.5 * (Math.abs(x - a * h) + Math.abs(z - b * h));
+      return error <= 0.08 ? [a, b, -1] : null;
+    }
+    const B = axis(3), left = A[0] > B[0] ? A : B, right = left === A ? B : A;
+    if (!(left[0] > 0 && right[0] < 0)) return null;
+    const p = pack(0.5 + (right[2] - left[2]) / (left[0] - right[0]));
+    if (!(p >= 0.04 && p <= 0.96)) return null;
+    const a = pack(Math.max(0, (left[2] - 0.5 * left[0]) / h)), b = pack(Math.max(0, (right[2] + 0.5 * right[0]) / h));
+    if (Math.max(a, b) > 0.96) return null;
+    const error = Math.max(
+      Math.max(Math.abs(left[2] - 0.5 * left[0] - h * a), Math.abs(left[2] + (p - 0.5) * left[0] - h)) + 0.5 * Math.abs(left[1]),
+      Math.max(Math.abs(right[2] + 0.5 * right[0] - h * b), Math.abs(right[2] + (p - 0.5) * right[0] - h)) + 0.5 * Math.abs(right[1])
+    );
+    const change = 0.5 * h * Math.max(p * a + (1 - p) * b, Math.min(p, 1 - p) * Math.abs(1 - 2 * p));
+    return error <= 0.08 && change > 2 * error ? [a, b, p] : null;
+  }
   function hipProfile(pl, c2, s2, u, v, w, d, turn, low, top) {
     const rise = top - low;
     if (pl.length !== 9 && pl.length !== 12 || !(rise >= 1 && rise <= 60 && low >= 2)) return null;
@@ -6027,46 +6056,6 @@
     }
     return NaN;
   }
-  function entryLanding(env,wall,outline,door,floor) {
-    const [u,v,,,nx,ny,len]=wall;
-    const x=u-ny*door,y=v+nx*door, half=Math.min(1.17,door-.035,len-door-.035);
-    if (!(half>=.99)) return null;
-    const ground=(a,o)=>env.groundAt(x-ny*a+nx*o,y+nx*a+ny*o);
-    const base=ground(0,.12);
-    if (!(floor-base>.13 && floor-base<1.6)) return null;
-    let limit=4.5;
-    for(const a of [-half,0,half]) {
-      const d=env.roadEdge(x-ny*a,y+nx*a,nx,ny,6);
-      if (d<0) continue;
-      const walk=env.back(x-ny*a+nx*Math.max(0,d-.25),y+nx*a+ny*Math.max(0,d-.25));
-      limit=Math.min(limit,d-Math.max(.95,walk));
-    }
-    let best=null,cost=Infinity;
-    for(let count=1;count<=9;count++) {
-      const end=1.1+(count-1)*.30;
-      if (end>limit) break;
-      const foot=ground(0,end), rise=(floor-foot)/count;
-      if (!(rise>=.115 && rise<=.195)) continue;
-      const error=Math.abs(rise-.17);
-      if (error<cost) { best={count,half,rise,end,foot}; cost=error; }
-    }
-    if (!best || obstructed(env,wall,outline,x,y,half+.07,0,best.end+.20)) return null;
-    const {end,foot,rise}=best;
-    let bottom=foot;
-    const n=Math.ceil(end/.28);
-    for(let j=0;j<=n;j++){
-      const o=j ? j*end/n : .035;
-      const step=Math.max(0,Math.ceil((o-1.1)/.30-1e-6));
-      for (const a of [-half,-half*.5,0,half*.5,half]) {
-        const g=ground(a,o);
-        if (!Number.isFinite(g) || env.occupied(x-ny*a+nx*o,y+nx*a+ny*o) ||
-            floor-step*rise-g<.026 || (j===n && Math.abs(g-foot)>.125)) return null;
-        bottom=Math.min(bottom,g);
-      }
-    }
-    best.bottom=bottom-.18;
-    return best;
-  }
   function parkingPose(path, seed) {
     const room = path.last - path.first - 5.3;
     if (room < 0) return null;
@@ -6080,6 +6069,48 @@
       if (deckAt(path, x, o + z) > y + x * cross + z * rise + 0.105) return null;
     }
     return { o, y: y - 0.016, cross, rise };
+  }
+  function entryLanding(env, wall3, outline, door, floor) {
+    const [u, v, , , nx, ny, len] = wall3;
+    const x = u - ny * door, y = v + nx * door, half2 = Math.min(1.17, door - 0.035, len - door - 0.035);
+    if (!(half2 >= 0.99)) return null;
+    const ground = (a, o) => env.groundAt(x - ny * a + nx * o, y + nx * a + ny * o);
+    const base = ground(0, 0.12);
+    if (!(floor - base > 0.13 && floor - base < 1.6)) return null;
+    let limit = 4.5;
+    for (const a of [-half2, 0, half2]) {
+      const d = env.roadEdge(x - ny * a, y + nx * a, nx, ny, 6);
+      if (d < 0) continue;
+      const walk = env.back(x - ny * a + nx * Math.max(0, d - 0.25), y + nx * a + ny * Math.max(0, d - 0.25));
+      limit = Math.min(limit, d - Math.max(0.95, walk));
+    }
+    let best = null, cost = Infinity;
+    for (let count = 1; count <= 9; count++) {
+      const end2 = 1.1 + (count - 1) * 0.3;
+      if (end2 > limit) break;
+      const foot2 = ground(0, end2), rise2 = (floor - foot2) / count;
+      if (!(rise2 >= 0.115 && rise2 <= 0.195)) continue;
+      const error = Math.abs(rise2 - 0.17);
+      if (error < cost) {
+        best = { count, half: half2, rise: rise2, end: end2, foot: foot2 };
+        cost = error;
+      }
+    }
+    if (!best || obstructed(env, wall3, outline, x, y, half2 + 0.07, 0, best.end + 0.2)) return null;
+    const { end, foot, rise } = best;
+    let bottom = foot;
+    const n = Math.ceil(end / 0.28);
+    for (let j = 0; j <= n; j++) {
+      const o = j ? j * end / n : 0.035;
+      const step = Math.max(0, Math.ceil((o - 1.1) / 0.3 - 1e-6));
+      for (const a of [-half2, -half2 * 0.5, 0, half2 * 0.5, half2]) {
+        const g = ground(a, o);
+        if (!Number.isFinite(g) || env.occupied(x - ny * a + nx * o, y + nx * a + ny * o) || floor - step * rise - g < 0.026 || j === n && Math.abs(g - foot) > 0.125) return null;
+        bottom = Math.min(bottom, g);
+      }
+    }
+    best.bottom = bottom - 0.18;
+    return best;
   }
 
   // src/front_extension.js
@@ -6589,6 +6620,11 @@
     M2.W[2] = 0;
     M2.W[3] = -1;
   }
+  function vehicleDoor(cls, door, len, width, depth, trim) {
+    if (cls === CLS.BARN) return true;
+    if (cls !== CLS.GARAGE || Math.min(door, len - door) < 1.36) return false;
+    return !!trim || Math.min(width, depth) >= 2.72 && Math.max(width, depth) >= 4.5;
+  }
   function building(M2, B, k, g, gmin, gmax, env) {
     const w = B[k + 2], d = B[k + 3], wallH = B[k + 5], cls = B[k + 6], roof = B[k + 7], levels = Math.max(1, B[k + 9]);
     const mat = B[k + 12], seed = B[k + 13], id = B[k + 14], chimney = B[k + 11] > 0;
@@ -6641,7 +6677,7 @@
       let door = -1;
       if (front) {
         door = doorAt(len, cls, seed, M2.T[3]);
-        if (cls === CLS.GARAGE || cls === CLS.BARN) flags |= 4;
+        if (vehicleDoor(cls, door, len, w, d, M2.T[3])) flags |= 4;
         if ((cls === CLS.COMM || cls === CLS.RETAIL) && len > 5) flags |= 8;
       } else if (cls === CLS.INDUS && s2 === (side + 2) % 4) {
         door = len * (0.3 + 0.4 * r2);
@@ -7077,6 +7113,7 @@
         split: styleOf(reg, id) === 1,
         datum: FOUND2[B[k + 6]] + KNEE[B[k + 6]],
         entrySteps: 250,
+        stoneEntry: B[k + 6] >= 14 && [1, 2, 6].includes(B[k + 12]),
         sashSteps: (B[k + 6] <= 3 || B[k + 6] === 15) && B[k + 12] !== 3 && B[k + 12] !== 7 ? 250 : 0,
         pf: dv.getUint8(o + 10) / 250,
         pt: dv.getUint8(o + 11) / 250,
@@ -7349,6 +7386,39 @@
         else list[k] = from;
       }
     }
+    if (F.roofSections && !F.split && !F.bays?.length && (F.sashSteps === 250 || F.rowSash)) {
+      for (const span of candidates) {
+        const { lay, i } = span, row = lay.win[0], len = lay.len;
+        if (!span.direct || !row.length || !lay.doors.length || lay.gar.length) continue;
+        const pitch = len / 250, pack = (x) => Math.round(x * 250 / len) * pitch;
+        const doors = lay.doors.map((x, j) => j === 0 ? x : j === 1 ? Math.round(x * 10) * 0.1 : pack(x));
+        for (let k = 0; k < row.length; k++) {
+          const x = pack(row[k]), door = doors.find((u) => Math.abs(u - x) < sash + 0.675);
+          if (door == null) continue;
+          const sign = Math.sign(x - door);
+          const frame = sash + 0.14, room = frame + (F.stoneEntry ? 0.69 : 0.61);
+          const y = sign * Math.ceil((sign * door + room) / pitch) * pitch;
+          const limit = Math.min(0.24, 0.03 * W);
+          const q = lay.q[0][k];
+          const same = (t) => Math.abs(t - q) * 250 < 1.001;
+          if (F.win[1].some(same) || F.win[2].some(same)) continue;
+          if (!sign || Math.abs(y - x) > limit || Math.abs(y - at(span, q)) > limit ||
+              Math.min(y, len - y) < frame || doors.some((u) => Math.abs(y - u) < room - 1e-6 ||
+                Math.abs(y - u) < Math.abs(x - u) && Math.abs(y - u) < sash + 1.005) ||
+              row.some((u, j) => j !== k && (Math.abs(pack(u) - x) < 2 * sash + 0.1 || Math.abs(pack(u) - y) < 2 * sash + 0.18))) continue;
+          const { secs } = F.roofSections(), seams = [];
+          const [a, b, c, e] = walls[i], du = (c - a) / len, dv = (e - b) / len;
+          sectionCuts(secs, a, b, c, e, seams);
+          if (seams.some((t) => t * len > Math.min(x, y) - frame && t * len < Math.max(x, y) + frame) ||
+              !exposedOpening(walls, i, y, frame, tu, tv)) continue;
+          const point = (z) => [a + z * du, b + z * dv];
+          const ends = [point(y - frame), point(y + frame)];
+          if (!secs.some((sc) => ends.every(([u, v]) => inSec(sc, u, v, 0.03) &&
+              sc[4].length && sc[4].every(([A, B, C]) => A * u + B * v + C >= 3.8)))) continue;
+          row[k] = y;
+        }
+      }
+    }
     for (const [q0, q1, st2] of F.bays || []) place((q0 + q1) / 2, 0.5, (lay, u, s2) => {
       const a = clamp2(at(s2, q0), 0.1, lay.len - 0.1), b = clamp2(at(s2, q1), 0.1, lay.len - 0.1);
       if (b - a > 1) lay.bays.push([a, b, Math.max(1, st2)]);
@@ -7603,29 +7673,33 @@
     }
     return [{ edge: front, a0, a1, dep: type === 2 ? 2.1 : 1.9, decks: type === 2 ? 3 : 1, type, door: NaN }];
   }
-  function mappedStairs(M,setM,wall,outline,env,door,floor) {
-    const reach=entryLanding(env,wall,outline,door,floor);
-    if(!reach)return;
-    const {count,half,rise,end,bottom}=reach;
-    const [u,v,,,nx,ny]=wall;
-    const boxes=wallBox(M,u,v,-ny,nx,nx,ny);
-    setM(MAT.CONCRETE); M.W[0]=2*half; M.W[1]=M.W[2]=0; M.W[3]=-1;
-    for(let i=0;i<count;i++){
-      const first=i ? 1.1+(i-1)*.30 : 0;
-      const top=floor-i*rise;
-      boxes(door-half,door+half,first,1.1+i*.30,bottom,top,23);
+  function mappedStairs(M2, setM, wall3, outline, env, door, floor) {
+    const reach = entryLanding(env, wall3, outline, door, floor);
+    if (!reach) return;
+    const { count, half: half2, rise, end, bottom } = reach;
+    const [u, v, , , nx, ny] = wall3;
+    const boxes = wallBox(M2, u, v, -ny, nx, nx, ny);
+    setM(MAT.CONCRETE);
+    M2.W[0] = 2 * half2;
+    M2.W[1] = M2.W[2] = 0;
+    M2.W[3] = -1;
+    for (let i = 0; i < count; i++) {
+      const first = i ? 1.1 + (i - 1) * 0.3 : 0;
+      const top = floor - i * rise;
+      boxes(door - half2, door + half2, first, 1.1 + i * 0.3, bottom, top, 23);
     }
-    if(count>3) {
-      setM(MAT.RAIL); M.W[0]=0;
-      for(const sign of [-1,1]){
-        const a=door+sign*(half-.04);
-        const vertex=(o,h,t)=>M.v(u-ny*a+nx*o,h+t,v+nx*a+ny*o,-sign*ny,0,sign*nx,o,t);
-        const rail=(p,q,h,H)=>M.quad(vertex(p,h,0),vertex(q,H,0),vertex(q,H,.96),vertex(p,h,.96));
-        rail(.04,1.1,floor,floor);
-        rail(1.1,end,floor,floor-rise*(count-1));
+    if (count > 3) {
+      setM(MAT.RAIL);
+      M2.W[0] = 0;
+      for (const sign of [-1, 1]) {
+        const a = door + sign * (half2 - 0.04);
+        const vertex = (o, h, t) => M2.v(u - ny * a + nx * o, h + t, v + nx * a + ny * o, -sign * ny, 0, sign * nx, o, t);
+        const rail = (p, q, h, H) => M2.quad(vertex(p, h, 0), vertex(q, H, 0), vertex(q, H, 0.96), vertex(p, h, 0.96));
+        rail(0.04, 1.1, floor, floor);
+        rail(1.1, end, floor, floor - rise * (count - 1));
       }
     }
-    M.W[0]=0;
+    M2.W[0] = 0;
   }
   function site2(M2, setM, wall3, depth2, cls, levels, seed, porch, found, y0, yb, r1, r2, r3, env, lay, mat, yd, garageWalls, outline, entry) {
     if (!(cls <= CLS.TRIPLE || cls === CLS.ROW || cls === CLS.MULTI)) return;
@@ -9022,21 +9096,22 @@
     for (const H of holes) if (inRing(H, u, v) || crosses(H)) return { bottom: old, mask: 63 };
     return { bottom: Math.min(old, support - 0.02), mask: 55 };
   }
-  function measuredFoot(world, reg, id, mx, my, ca, sa, g, yb) {
-    if (!reg.ground || !world.fineH) return yb;
-    const {dv,base,off}=reg.real, o=base+off[id], n=dv.getUint8(o);
-    let foot=yb, u=dv.getInt16(o+12+4*n,true)*.025, v=dv.getInt16(o+14+4*n,true)*.025;
-    for (let i=0;i<n;i++) {
-      const p=o+16+i*4, x=dv.getInt16(p,true)*.025, y=dv.getInt16(p+2,true)*.025;
-      const du=x-u, dvv=y-v, count=Math.max(1,Math.ceil(Math.max(Math.abs(du),Math.abs(dvv))/5));
-      for (let j=0;j<count;j++) {
-        const s=u+du*j/count, t=v+dvv*j/count, X=mx+ca*s-sa*t, Y=my+sa*s+ca*t;
-        if (world.fineH(reg,X,Y)-g < foot+.1) {
-          const z=world.groundH(X,Y,false)-g;
-          if (z<foot+.1 && !world.g.water) foot=Math.max(-12.6,z-.6);
+  function measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) {
+    if (!reg.ground || !world2.fineH) return yb;
+    const { dv, base, off: off2 } = reg.real, o = base + off2[id], n = dv.getUint8(o);
+    let foot = yb, u = dv.getInt16(o + 12 + 4 * n, true) * 0.025, v = dv.getInt16(o + 14 + 4 * n, true) * 0.025;
+    for (let i = 0; i < n; i++) {
+      const p = o + 16 + i * 4, x = dv.getInt16(p, true) * 0.025, y = dv.getInt16(p + 2, true) * 0.025;
+      const du = x - u, dvv = y - v, count = Math.max(1, Math.ceil(Math.max(Math.abs(du), Math.abs(dvv)) / 5));
+      for (let j = 0; j < count; j++) {
+        const s2 = u + du * j / count, t = v + dvv * j / count, X = mx + ca * s2 - sa * t, Y = my + sa * s2 + ca * t;
+        if (world2.fineH(reg, X, Y) - g < foot + 0.1) {
+          const z = world2.groundH(X, Y, false) - g;
+          if (z < foot + 0.1 && !world2.g.water) foot = Math.max(-12.6, z - 0.6);
         }
       }
-      u=x; v=y;
+      u = x;
+      v = y;
     }
     return foot;
   }
@@ -9081,7 +9156,7 @@
     const split = isHome(cls) && styleOf(env.reg, id) === 1;
     let y0 = clamp2(gmax - g, 0, 2.5);
     const yb = Math.min(gmin - g, 0) - 0.6, lift = Math.min(gmin - g, 0), found = FOUND2[cls];
-    const baseFoot = !env.lift && !env.raised && !plainRec && isHome(cls) ? measuredFoot(env.world, env.reg, id, env.mx, env.my, env.ca, env.sa, g, yb) : yb;
+    const baseFoot = !env.lift && !env.raised && !plainRec && cls !== CLS.CANOPY ? measuredFoot(env.world, env.reg, id, env.mx, env.my, env.ca, env.sa, g, yb) : yb;
     M2.C[1] = M2.oy;
     const setM = (m) => {
       M2.M[0] = m;
@@ -9253,7 +9328,7 @@
             if (isFront) {
               flags |= 2;
               if (entry && R3 === P2) flags |= 2048;
-              if (cls === CLS.GARAGE || cls === CLS.BARN) flags |= 4;
+              if (vehicleDoor(cls, door, len, maxu - minu, maxv - minv, M2.T[3])) flags |= 4;
               if ((cls === CLS.COMM || cls === CLS.RETAIL) && len > 5) flags |= 8;
             }
             if (plainRec) flags |= 16;
@@ -9895,6 +9970,8 @@
           }
           if (!profile && trim2 && fit && (npl === 3 || npl === 4))
             profile = hipProfile(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
+          if (!profile && trim2 && fit && npl <= 2 && rise >= 1)
+            profile = recoveredPitch(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
           if (profile) boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot, profile]);
           else if (rise < 1) boxes.push([u, v, width, depth2, top + lift, 0, 0, yb, rot]);
           else boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot]);
@@ -9954,7 +10031,7 @@
     const bp = withProfile && reg && reg.fac ? (reg.fac[id * 4 + 3] >> 4 & 255) * 0.1 : 0;
     const plain = withProfile && world2.isPlain && world2.isPlain(reg, id);
     const splitEntry = withProfile === "planes" && !L2 && cap2 >= 1e8 && !plain && mat !== 3 && mat !== 7 && isHome(cls) && styleOf(reg, id) === 1;
-    const baseFoot = parsed && withProfile === "planes" && !L2 && !plain && isHome(cls) ? measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) : yb;
+    const baseFoot = parsed && withProfile === "planes" && !L2 && !plain && cls !== CLS.CANOPY ? measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) : yb;
     const P2 = _p3a, B = _p3b;
     cyl(mx, my, g, B);
     for (const b of boxes) {
@@ -10427,18 +10504,21 @@
       if (paint !== null && !wall3[i]) wall3[i] = rgb565(paint);
       if (top !== null && !roof[i]) roof[i] = rgb565(top);
     }
-    if (vurl('data/r2/18_10.png') !== 'data/r2/18_10.png?h=2850e5dd19' ||
-        vurl('data/b3/18_10.png') !== 'data/b3/18_10.png?h=45885e3f0f') return;
-    for (const [i,paint] of [
-      [44995,0xaa9988], [49604,0xae8877], [49606,0xae8877], [49608,0xae8877],
-      [50081,0xddddaa], [50647,0xc4bdae], [51418,0xeeeedd], [54212,0x4e5457]
+    if (vurl("data/r2/18_10.png") !== "data/r2/18_10.png?h=2850e5dd19" || vurl("data/b3/18_10.png") !== "data/b3/18_10.png?h=45885e3f0f") return;
+    for (const [i, paint] of [
+      [44995, 11180424],
+      [49604, 11438199],
+      [49606, 11438199],
+      [49608, 11438199],
+      [50081, 14540202],
+      [50647, 12893614],
+      [51418, 15658717],
+      [54212, 5133399]
     ]) {
-      const p=i*12, x=records.getUint16(p,true), y=records.getUint16(p+2,true);
-      if (world2.isHidden(reg,i) || world2.isPlain?.(reg,i) || world2.liftOf?.(reg,i) ||
-          off2[i+1]<=off2[i] || base+off2[i+1]>fits.length ||
-          overrides?.some(e=>e[1]===x && e[2]===y)) continue;
-      const target=i===54212 ? roof : wall3;
-      if (!target[i]) target[i]=rgb565(paint);
+      const p = i * 12, x = records.getUint16(p, true), y = records.getUint16(p + 2, true);
+      if (world2.isHidden(reg, i) || world2.isPlain?.(reg, i) || world2.liftOf?.(reg, i) || off2[i + 1] <= off2[i] || base + off2[i + 1] > fits.length || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
+      const target = i === 54212 ? roof : wall3;
+      if (!target[i]) target[i] = rgb565(paint);
     }
   }
 

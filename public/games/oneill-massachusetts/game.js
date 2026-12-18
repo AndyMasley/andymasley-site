@@ -27217,14 +27217,14 @@ void main() {
       }
       const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured ? 0.92 : home ? 0.59 : 0.97;
       const blocks = (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
-      if (mapped && door-.965 >= lo2 && door+.965 <= hi2 && found+2.158 <= eave) {
-        for (const dir of [-1,1]) {
-          put(door+dir*.904,.105,found,found+2.05,.117,PILASTER);
-          put(door+dir*.144,.032,found+.756,found+1.3,.099,HANDLE);
+      if (mapped && door - 0.965 >= lo2 && door + 0.965 <= hi2 && found + 2.158 <= eave) {
+        for (const dir of [-1, 1]) {
+          put(door + dir * 0.904, 0.105, found, found + 2.05, 0.117, PILASTER);
+          put(door + dir * 0.144, 0.032, found + 0.756, found + 1.3, 0.099, HANDLE);
         }
-        put(door,.052,found,found+2.05,.076,MULLION);
-        put(door,1.914,found+2.05,found+2.158,.141,FASCIA);
-        put(door,1.93,found-.045,found+.002,.152,LEDGE);
+        put(door, 0.052, found, found + 2.05, 0.076, MULLION);
+        put(door, 1.914, found + 2.05, found + 2.158, 0.141, FASCIA);
+        put(door, 1.93, found - 0.045, found + 2e-3, 0.152, LEDGE);
       }
       if (!panels || !bays) continue;
       if (shop && !measured && fh2 >= 2.97 && bw >= 2.55) {
@@ -27302,7 +27302,7 @@ void main() {
           if (!measured && (x - half2 - trim < lo2 || x + half2 + trim > hi2 || entry && blocks(x, half2 + trim))) continue;
           const between = measured && i + 1 < n && widths[i + 1] ? row[i + 1] - widths[i + 1] - x - half2 : 0;
           const joinedRight = between > 0.078 && between <= 0.172;
-          const panels = shutter && gap > 2 * half2 + (measured ? 0.9 : 1) && x - half2 - 0.44 > lo2 && x + half2 + 0.44 < hi2 && (!entry || !blocks(x, half2 + 0.44));
+          const panels2 = shutter && gap > 2 * half2 + (measured ? 0.9 : 1) && x - half2 - 0.44 > lo2 && x + half2 + 0.44 < hi2 && (!entry || !blocks(x, half2 + 0.44));
           for (let side = -1; side <= 1; side += 2) {
             if (side < 0 && joinedLeft) continue;
             if (side > 0 && joinedRight) {
@@ -27310,7 +27310,7 @@ void main() {
               continue;
             }
             put(x + side * (half2 + trim * 0.5), trim, bottom - 0.023, top + 0.023, 0.048, CASING);
-            if (panels) put(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
+            if (panels2) put(x + side * (half2 + 0.27), 0.34, bottom - 0.02, top + 0.02, 0.068, SHUTTER);
           }
           joinedLeft = joinedRight;
           if (!front && !measured || split && gap > 2 * half2 + 0.23 && (!entry || !blocks(x, half2 + 0.112))) {
