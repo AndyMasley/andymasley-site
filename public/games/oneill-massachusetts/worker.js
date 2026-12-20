@@ -3962,7 +3962,75 @@
     if (Math.abs(x) > 0.46 || Math.abs(peak2 - top) > 0.012 || Math.abs(Math.min(left, right) - low) > 0.012 || Math.max(left, right) > top - 0.04) return null;
     return [Math.max(0, (left - low) / h), Math.max(0, (right - low) / h), 0.5 + x];
   }
-  function recoveredPitch(pl, c, s, u, v, w, d, turn, low, top) {
+  function improvesRoof(missing,upper,lower,loss) {
+    if (upper>.10 || lower<=2*upper) return false;
+    const fraction=missing();
+    return upper<=.10*(1-fraction) && lower-loss*fraction>2*upper;
+  }
+  function hipProfile(pl,c,s,u,v,w,d,turn,low,top,missing) {
+    const rise=top-low;
+    if ((pl.length!==9 && pl.length!==12) || !(rise>=1 && rise<=60 && low>=2)) return null;
+    const planes=[null,null,null,null], strict=Math.min(.18,.10*rise);
+    const tolerance=missing ? Math.min(.3,.15*rise) : strict;
+    let approximate=false;
+    for(let i=0;i<pl.length;i+=3) {
+      const a=pl[i], b=pl[i+1], px=(a*c+b*s)*w, py=(b*c-a*s)*d;
+      const x=turn?py:px, z=turn?px:-py, y=pl[i+2]+a*u+b*v;
+      const dir=Math.abs(x)>Math.abs(z) ? (x>0?0:1) : (z>0?2:3);
+      const delta=Math.abs(y-.5*(Math.abs(x)+Math.abs(z))-low);
+      if (planes[dir] || delta>tolerance) return null;
+      if (delta>strict) approximate=true;
+      planes[dir]=[x,z,y];
+    }
+    const [left,right,near,far]=planes;
+    if(!left || !right) return null;
+    const x=(right[2]-left[2])/(left[0]-right[0]);
+    if(!(Math.abs(x)<.46)) return null;
+    const start=near ? (top-near[2]-x*near[0])/near[1] : -.5;
+    const end=far ? (top-far[2]-x*far[0])/far[1] : .5;
+    if(!(start<=end+.005 && (!near || start>-.48) && (!far || end<.48)))return null;
+    const pack=t=>Math.round(t*32767)/32767;
+    const ridge=pack((.5+x)/2), a=pack(.5+Math.min(start,(start+end)/2));
+    const b=Math.min(1-a,pack(.5-end));
+    if(!(a>=0 && b>=0 && a<=1 && b<=1))return null;
+    const pts=[[-.5,-.5,low],[.5,-.5,low],[.5,.5,low],[-.5,.5,low],
+               [ridge*2-.5,a-.5,top],[ridge*2-.5,.5-b,top]];
+    const faces=[1|8|16|32,2|4|16|32,1|2|16,4|8|32];
+    let overshoot=0;
+    for(let i=0;i<4;i++) {
+      const p=planes[i];
+      if(!p)continue;
+      for(let k=0;k<6;k++) {
+        const q=pts[k], diff=p[0]*q[0]+p[1]*q[1]+p[2]-q[2];
+        const error=faces[i]&(1<<k) ? Math.abs(diff) : -diff;
+        if(error>tolerance) return null;
+        if(error>strict) approximate=true;
+        overshoot=Math.max(overshoot,-diff);
+      }
+    }
+    if (approximate) {
+      let upper=0, lower=0;
+      for(let i=0;i<4;i++) {
+        const p=planes[i];
+        if(!p) continue;
+        let e=overshoot,r=overshoot;
+        for(let k=0;k<6;k++) if(faces[i]&(1<<k)) {
+          const q=pts[k], diff=p[0]*q[0]+p[1]*q[1]+p[2]-q[2];
+          if(k<4)e=Math.max(e,diff);
+          else r=Math.max(r,diff);
+        }
+        if(i<2) upper+=(i===0?2*ridge:1-2*ridge)*((3-a-b)*e+(3-2*(a+b))*r)/6;
+        else {
+          upper+=(i===2?a:b)*(2*e+r)/6;
+          const h=rise-e;
+          lower+=h*h*Math.min(.5,h/Math.abs(p[1]))/(6*rise);
+        }
+      }
+      if(!improvesRoof(missing,upper,lower,rise))return null;
+    }
+    return [a,b,-ridge];
+  }
+  function recoveredPitch(pl, c, s, u, v, w, d, turn, low, top, missing) {
     const h = top - low;
     if (!(h >= 1 && h <= 60 && low >= 2) || pl.length !== 3 && pl.length !== 6) return null;
     const axis = (i) => {
@@ -3976,7 +4044,10 @@
       if (!(span > 0)) return null;
       const a = pack(x / span), b = Math.sign(z) * (1 - Math.abs(a));
       const error = Math.abs(mid - 0.5 * h) + 0.5 * (Math.abs(x - a * h) + Math.abs(z - b * h));
-      return error <= 0.08 ? [a, b, -1] : null;
+      if(error<=.08) return [a,b,-1];
+      if(!missing || error>Math.min(.3,.15*h)) return null;
+      const upper=Math.max(Math.abs(mid-.5*h),.5*(Math.abs(x-a*h)+Math.abs(z-b*h)));
+      return improvesRoof(missing,upper,h*.25,h+error) ? [a,b,-1] : null;
     }
     const B = axis(3), left = A[0] > B[0] ? A : B, right = left === A ? B : A;
     if (!(left[0] > 0 && right[0] < 0)) return null;
@@ -3984,53 +4055,17 @@
     if (!(p >= 0.04 && p <= 0.96)) return null;
     const a = pack(Math.max(0, (left[2] - 0.5 * left[0]) / h)), b = pack(Math.max(0, (right[2] + 0.5 * right[0]) / h));
     if (Math.max(a, b) > 0.96) return null;
-    const error = Math.max(
-      Math.max(Math.abs(left[2] - 0.5 * left[0] - h * a), Math.abs(left[2] + (p - 0.5) * left[0] - h)) + 0.5 * Math.abs(left[1]),
-      Math.max(Math.abs(right[2] + 0.5 * right[0] - h * b), Math.abs(right[2] + (p - 0.5) * right[0] - h)) + 0.5 * Math.abs(right[1])
-    );
+    const leftError=Math.abs(left[2]-.5*left[0]-h*a)+.5*Math.abs(left[1]);
+    const rightError=Math.abs(right[2]+.5*right[0]-h*b)+.5*Math.abs(right[1]);
+    const ridgeError=Math.max(Math.abs(left[2]+(p-.5)*left[0]-h)+.5*Math.abs(left[1]),
+                              Math.abs(right[2]+(p-.5)*right[0]-h)+.5*Math.abs(right[1]));
+    const error=Math.max(leftError,rightError,ridgeError);
     const change = 0.5 * h * Math.max(p * a + (1 - p) * b, Math.min(p, 1 - p) * Math.abs(1 - 2 * p));
-    return error <= 0.08 && change > 2 * error ? [a, b, p] : null;
-  }
-  function hipProfile(pl, c2, s2, u, v, w, d, turn, low, top) {
-    const rise = top - low;
-    if (pl.length !== 9 && pl.length !== 12 || !(rise >= 1 && rise <= 60 && low >= 2)) return null;
-    const planes = [null, null, null, null], tolerance = Math.min(0.18, 0.1 * rise);
-    for (let i = 0; i < pl.length; i += 3) {
-      const a2 = pl[i], b2 = pl[i + 1], px = (a2 * c2 + b2 * s2) * w, py = (b2 * c2 - a2 * s2) * d;
-      const x2 = turn ? py : px, z = turn ? px : -py, y = pl[i + 2] + a2 * u + b2 * v;
-      const dir = Math.abs(x2) > Math.abs(z) ? x2 > 0 ? 0 : 1 : z > 0 ? 2 : 3;
-      if (planes[dir] || Math.abs(y - 0.5 * (Math.abs(x2) + Math.abs(z)) - low) > tolerance) return null;
-      planes[dir] = [x2, z, y];
-    }
-    const [left, right, near, far] = planes;
-    if (!left || !right) return null;
-    const x = (right[2] - left[2]) / (left[0] - right[0]);
-    if (!(Math.abs(x) < 0.46)) return null;
-    const start = near ? (top - near[2] - x * near[0]) / near[1] : -0.5;
-    const end = far ? (top - far[2] - x * far[0]) / far[1] : 0.5;
-    if (!(start <= end + 5e-3 && (!near || start > -0.48) && (!far || end < 0.48))) return null;
-    const pack = (t) => Math.round(t * 32767) / 32767;
-    const ridge2 = pack((0.5 + x) / 2), a = pack(0.5 + Math.min(start, (start + end) / 2));
-    const b = Math.min(1 - a, pack(0.5 - end));
-    if (!(a >= 0 && b >= 0 && a <= 1 && b <= 1)) return null;
-    const pts = [
-      [-0.5, -0.5, low],
-      [0.5, -0.5, low],
-      [0.5, 0.5, low],
-      [-0.5, 0.5, low],
-      [ridge2 * 2 - 0.5, a - 0.5, top],
-      [ridge2 * 2 - 0.5, 0.5 - b, top]
-    ];
-    const faces = [1 | 8 | 16 | 32, 2 | 4 | 16 | 32, 1 | 2 | 16, 4 | 8 | 32];
-    for (let i = 0; i < 4; i++) {
-      const p = planes[i];
-      if (!p) continue;
-      for (let k = 0; k < 6; k++) {
-        const q = pts[k], diff = p[0] * q[0] + p[1] * q[1] + p[2] - q[2];
-        if (diff < -tolerance || faces[i] & 1 << k && diff > tolerance) return null;
-      }
-    }
-    return [a, b, -ridge2];
+    if(error <= .08 && change > 2*error) return [a,b,p];
+    if(!missing || error>Math.min(.3,.15*h)) return null;
+    const e0=Math.max(ridgeError,leftError), e1=Math.max(ridgeError,rightError);
+    const upper=.5*(p*e0+(1-p)*e1+ridgeError);
+    return improvesRoof(missing,upper,change-upper,h) ? [a,b,p] : null;
   }
 
   // src/webster_library.js
@@ -6489,137 +6524,156 @@
   }
   var SIGNED = new Uint8Array(16);
   for (const c2 of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c2] = 1;
-  function shopSigns(M2, setM, walls, front, env, cls, found, y0, wallTop, id) {
+  function shopBand(pieces, a, b, cls, shop, mat, found) {
+    let head = 2.12, top = Infinity, end = a;
+    for (const pc of pieces) {
+      if (pc.a1 <= a || pc.a0 >= b) continue;
+      if (pc.a0 > end + .001 || pc.open) return null;
+      const fh = Math.max((pc.eave - found) / pc.lev, 2.2);
+      const glass = cls === CLS.TOWER || mat === 3 || mat === 7;
+      // A continuous glass facade has no blank wall above its windows.
+      // Mount the sign on the upper glass, below the next floor.
+      const pane = shop || glass ? Math.min(fh - .75, 2.9)
+        : cls === CLS.CIVIC ? 2.7 : cls === CLS.RETAIL ? fh * .74 : 2.45;
+      head = Math.max(head, pane);
+      top = Math.min(top, pc.eave);
+      if (glass && !shop) top = Math.min(top, found + fh);
+      else if (pc.lev > 1) {
+        const sill = mat === 7 ? .08 : glass ? .95 : cls === CLS.CIVIC ? .9 : cls === CLS.RETAIL ? fh * .58 : .85;
+        top = Math.min(top, found + fh + sill);
+      }
+      end = pc.a1;
+    }
+    return end >= b - .001 && Number.isFinite(top) ? {head, top} : null;
+  }
+  // walls: [u0, v0, u1, v1, nu, nv, len] in the building's frame (n out).
+  function shopSigns(M, setM, walls, front, env, cls, found, y0, profiles, mat, id) {
     if (!STORES || !SIGNED[cls]) return null;
-    let R3 = 0;
-    for (const q of walls) R3 = Math.max(R3, Math.hypot(q[0], q[1]));
-    const { X, Y, cells } = STORES, mx = env.mx, my = env.my, r = R3 + 8;
+    let R = 0;
+    for (const q of walls) R = Math.max(R, Math.hypot(q[0], q[1]));
+    const { X, Y, cells } = STORES, mx = env.mx, my = env.my, r = R + 8;
     const near = [];
-    for (let gy = Math.floor((my - r) * 10 / 2e3); gy <= Math.floor((my + r) * 10 / 2e3); gy++)
-      for (let gx = Math.floor((mx - r) * 10 / 2e3); gx <= Math.floor((mx + r) * 10 / 2e3); gx++)
+    for (let gy = Math.floor((my - r) * 10 / 2000); gy <= Math.floor((my + r) * 10 / 2000); gy++)
+      for (let gx = Math.floor((mx - r) * 10 / 2000); gx <= Math.floor((mx + r) * 10 / 2000); gx++)
         for (const i of cells.get(gy * 4096 + gx) || []) {
           const dx = X[i] / 10 - mx, dy = Y[i] / 10 - my;
           if (dx * dx + dy * dy < r * r) near.push(i, env.ca * dx + env.sa * dy, -env.sa * dx + env.ca * dy);
         }
     if (!near.length) return null;
-    const fh = FLOOR[cls], placed = [], faces = /* @__PURE__ */ new Map();
+    const placed = [], faces = new Map();
     const shopWall = (wi) => (cls === CLS.COMM || cls === CLS.RETAIL) && wi === front && walls[wi][6] > 5;
     for (let j = 0; j < near.length; j += 3) {
       const pu = near[j + 1], pv = near[j + 2];
       let best = -1, bs = 1e9, bt = 0;
       for (let wi = 0; wi < walls.length; wi++) {
-        const [u02, v02, u12, v12, nu2, nv2, len2] = walls[wi];
-        if (len2 < 2.8 || cls === CLS.RETAIL && wi !== front) continue;
-        const du2 = (u12 - u02) / len2, dv2 = (v12 - v02) / len2, t = (pu - u02) * du2 + (pv - v02) * dv2, o = (pu - u02) * nu2 + (pv - v02) * nv2;
-        if (t < 0.3 || t > len2 - 0.3 || o < -2.5 || o > 8) continue;
+        const [u0, v0, u1, v1, nu, nv, len] = walls[wi];
+        if (len < 2.8 || (cls === CLS.RETAIL && wi !== front)) continue;
+        const du = (u1 - u0) / len, dv = (v1 - v0) / len, t = (pu - u0) * du + (pv - v0) * dv, o = (pu - u0) * nu + (pv - v0) * nv;
+        if (t < 0.3 || t > len - 0.3 || o < -2.5 || o > 8) continue;
         const sc = Math.abs(o - 2);
-        if (sc < bs) {
-          bs = sc;
-          best = wi;
-          bt = t;
-        }
+        if (sc < bs) { bs = sc; best = wi; bt = t; }
       }
       if (best < 0) continue;
       const [u0, v0, u1, v1, nu, nv, len] = walls[best];
       let faces0 = faces.get(best);
-      if (faces0 === void 0) {
+      if (faces0 === undefined) {
         const mu = (u0 + u1) / 2 + nu * 0.4, mv = (v0 + v1) / 2 + nv * 0.4;
         faces0 = env.roadEdge(mu, mv, nu, nv, 35) >= 0;
         faces.set(best, faces0);
       }
       if (!faces0) continue;
-      const shop = shopWall(best), H = cls === CLS.RETAIL ? 0.9 : 0.7;
-      const head = shop ? Math.min(fh - 0.75, 2.9) : cls === CLS.CIVIC ? 2.7 : cls === CLS.TOWER ? 2.9 : 2.45;
-      const yb0 = y0 + found + head + 0.12, yb1 = yb0 + H;
-      if (yb1 > y0 + wallTop - 0.25) continue;
-      const W = Math.min(clamp2(len * 0.5, 2.2, 5), len - 0.6), tc = clamp2(bt, W / 2 + 0.3, len - W / 2 - 0.3);
+      const width = Math.min(clamp2(len * 0.5, 2.2, 5.0), len - 0.6);
+      let W = width, tc, H = 0, base;
+      // Prefer a narrower board at the observed position to moving it
+      // onto another wing. The shader stores height in whole centimetres.
+      for (;;) {
+        tc = clamp2(bt, W / 2 + .3, len - W / 2 - .3);
+        const band = shopBand(profiles[best] || [], tc - W / 2, tc + W / 2, cls, shopWall(best), mat, found);
+        if (band) {
+          base = found + band.head + .12;
+          H = Math.min(cls === CLS.RETAIL ? 90 : 70, Math.floor((band.top - base - .18 + 1e-6) * 100)) / 100;
+          if (H >= .36) break;
+        }
+        if (W <= 2.2) break;
+        W = Math.max(2.2, W - .5);
+      }
+      if (H < .36) continue;
+      const yb0 = y0 + base, yb1 = yb0 + H;
       let clash = false;
       for (let q = 0; q < placed.length && !clash; q += 3) clash = placed[q] === best && Math.abs(placed[q + 1] - tc) < (W + placed[q + 2]) / 2 + 0.2;
       if (clash) continue;
       placed.push(best, tc, W);
+      // the board: 0.07 m thick, standing 0.02 m off the wall
       const du = (u1 - u0) / len, dv = (v1 - v0) / len;
       const au = u0 + du * (tc - W / 2), av = v0 + dv * (tc - W / 2), bu = u0 + du * (tc + W / 2), bv = v0 + dv * (tc + W / 2);
       const o0 = 0.02, o1 = 0.09;
       const gseed = (id * 7 + j * 13 + Math.round(tc * 10)) % 4096;
       const ci = Math.floor(h1(id * 5 + j + 3, gseed + 17) * 8) % 8;
       setM(MAT.SIGN);
-      M2.W[0] = 0;
-      M2.W[1] = W;
-      M2.W[2] = ci + 8 * Math.round(H * 100) + 1024 * gseed;
-      M2.W[3] = 0;
-      const fa = M2.v(au + nu * o1, yb0, av + nv * o1, nu, 0, nv, 0, 0), fb = M2.v(bu + nu * o1, yb0, bv + nv * o1, nu, 0, nv, W, 0);
-      const fc = M2.v(bu + nu * o1, yb1, bv + nv * o1, nu, 0, nv, W, H), fd = M2.v(au + nu * o1, yb1, av + nv * o1, nu, 0, nv, 0, H);
-      M2.quad(fa, fb, fc, fd);
-      M2.W[1] = 0;
+      M.W[0] = 0; M.W[1] = W; M.W[2] = ci + 8 * Math.round(H * 100) + 1024 * gseed; M.W[3] = 0;
+      const fa = M.v(au + nu * o1, yb0, av + nv * o1, nu, 0, nv, 0, 0), fb = M.v(bu + nu * o1, yb0, bv + nv * o1, nu, 0, nv, W, 0);
+      const fc = M.v(bu + nu * o1, yb1, bv + nv * o1, nu, 0, nv, W, H), fd = M.v(au + nu * o1, yb1, av + nv * o1, nu, 0, nv, 0, H);
+      M.quad(fa, fb, fc, fd);
+      M.W[1] = 0;
       const A0 = [au + nu * o0, av + nv * o0], A1 = [au + nu * o1, av + nv * o1], B0 = [bu + nu * o0, bv + nv * o0], B1 = [bu + nu * o1, bv + nv * o1];
-      const side = (P2, Q, n0, n1, n2) => {
-        const a = M2.v(P2[0], yb0, P2[1], n0, n1, n2, 0, 0), b = M2.v(Q[0], yb0, Q[1], n0, n1, n2, 0, 0);
-        const c2 = M2.v(Q[0], yb1, Q[1], n0, n1, n2, 0, 0), d = M2.v(P2[0], yb1, P2[1], n0, n1, n2, 0, 0);
-        M2.quad(a, b, c2, d);
+      const side = (P, Q, n0, n1, n2) => {
+        const a = M.v(P[0], yb0, P[1], n0, n1, n2, 0, 0), b = M.v(Q[0], yb0, Q[1], n0, n1, n2, 0, 0);
+        const c = M.v(Q[0], yb1, Q[1], n0, n1, n2, 0, 0), d = M.v(P[0], yb1, P[1], n0, n1, n2, 0, 0);
+        M.quad(a, b, c, d);
       };
       side(A0, A1, -du, 0, -dv);
       side(B1, B0, du, 0, dv);
       const lid = (y, ny) => {
-        const a = M2.v(A0[0], y, A0[1], 0, ny, 0, 0, 0), b = M2.v(B0[0], y, B0[1], 0, ny, 0, 0, 0);
-        const c2 = M2.v(B1[0], y, B1[1], 0, ny, 0, 0, 0), d = M2.v(A1[0], y, A1[1], 0, ny, 0, 0, 0);
-        M2.quad(a, b, c2, d);
+        const a = M.v(A0[0], y, A0[1], 0, ny, 0, 0, 0), b = M.v(B0[0], y, B0[1], 0, ny, 0, 0, 0);
+        const c = M.v(B1[0], y, B1[1], 0, ny, 0, 0, 0), d = M.v(A1[0], y, A1[1], 0, ny, 0, 0, 0);
+        M.quad(a, b, c, d);
       };
       lid(yb1, 1);
       lid(yb0, -1);
     }
-    M2.W[0] = 0;
-    M2.W[1] = 0;
-    M2.W[2] = 0;
-    M2.W[3] = -1;
-    const out = /* @__PURE__ */ new Set();
+    M.W[0] = 0; M.W[1] = 0; M.W[2] = 0; M.W[3] = -1;
+    const out = new Set();
     for (let q = 0; q < placed.length; q += 3) out.add(placed[q]);
     return out;
   }
-  function awnings(M2, cls, seed, id, tb, wall3, pieces, env) {
+
+  // Awnings over shop windows, by rule (no map or photo read has them): on the front of 45% of the commercial buildings
+  // whose street floor is shops (HOUSE_FS's storefront: a commercial building's front over 5 m long) where the city or
+  // town is built up (core 0.3 and over), 15% elsewhere, and none on a front that has a sign Mapillary found.  One over
+  // each storefront bay (as HOUSE_FS lays them out), from 0.5 m over the shop window's head, sloping down 0.75 m over
+  // 1.1 m out to a 0.22 m valance, closed at the sides; plain or striped canvas in one of nine colourings, the same along
+  // the building.  wall: [p0u, p0v, p1u, p1v, nu, nv, len]; pieces as windowACs's.
+  function awnings(M, cls, seed, id, tb, wall, pieces, env) {
     if (cls !== CLS.COMM || !pieces.length) return;
-    const [p0u, p0v, p1u, p1v, nu, nv, len] = wall3, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
+    const [p0u, p0v, p1u, p1v, nu, nv, len] = wall, tu = (p1u - p0u) / len, tv = (p1v - p0v) / len;
     if (len <= 5) return;
     const core = env.core(p0u + tu * len / 2, p0v + tv * len / 2);
     if (h1(id * 3 + 11, seed + 61) >= (core >= 0.3 ? 0.45 : 0.15)) return;
     const bp = ((tb | 0) >> 4 & 255) * 0.1, nb = bp > 0 ? Math.max(1, Math.round(len / bp)) : Math.max(1, Math.floor((len - 0.6) / bayWidth(cls))), bw = len / nb, found = FOUND2[cls];
     const kind = Math.floor(h1(id, seed + 67) * 9) % 9;
-    M2.M[0] = MAT.AWNING;
-    M2.W[0] = kind;
-    M2.W[1] = 0;
-    M2.W[2] = 0;
-    M2.W[3] = -1;
-    let lo = Infinity, hi = -Infinity;
-    for (const pc of pieces) {
-      lo = Math.min(lo, pc.a0);
-      hi = Math.max(hi, pc.a1);
-    }
+    M.M[0] = MAT.AWNING; M.W[0] = kind; M.W[1] = 0; M.W[2] = 0; M.W[3] = -1;
     for (let bi = 0; bi < nb; bi++) {
-      const a0 = bi * bw + 0.15, a1 = (bi + 1) * bw - 0.15, am = (a0 + a1) / 2;
-      if (a0 < lo - 0.01 || a1 > hi + 0.01) continue;
-      const pc = pieces.find((q) => am >= q.a0 && am <= q.a1);
-      if (!pc) continue;
-      const fh = Math.max((pc.eave - found) / pc.lev, 2.2), head = Math.min(fh - 0.75, 2.9);
-      if (head < 2.2 || pc.eave < found + head + 1) continue;
-      const yt = pc.y0 + found + head + 0.5, yf = yt - 0.75, yv = yf - 0.22;
+      const a0 = bi * bw + 0.15, a1 = (bi + 1) * bw - 0.15;
+      const band = shopBand(pieces, a0, a1, cls, true, M.M[1], found);
+      if (!band || band.head < 2.2 || band.top < found + band.head + 1.0) continue;
+      const yt = pieces[0].y0 + found + band.head + 0.5, yf = yt - 0.75, yv = yf - 0.22;
       {
-        const P2 = (a, o, y) => [p0u + tu * a + nu * o, y, p0v + tv * a + nv * o];
-        const w0 = P2(a0, 0.02, yt), w1 = P2(a1, 0.02, yt), f0 = P2(a0, 1.1, yf), f1 = P2(a1, 1.1, yf), v0 = P2(a0, 1.1, yv), v1 = P2(a1, 1.1, yv);
+        const P = (a, o, y) => [p0u + tu * a + nu * o, y, p0v + tv * a + nv * o];
+        const w0 = P(a0, 0.02, yt), w1 = P(a1, 0.02, yt), f0 = P(a0, 1.1, yf), f1 = P(a1, 1.1, yf), v0 = P(a0, 1.1, yv), v1 = P(a1, 1.1, yv);
         const sl = Math.hypot(1.08, 0.75), ny = 1.08 / sl, nn = 0.75 / sl, wdt = a1 - a0;
-        const q = (A, n, uu, vv) => M2.v(A[0], A[1], A[2], n[0], n[1], n[2], uu, vv);
+        const q = (A, n, uu, vv) => M.v(A[0], A[1], A[2], n[0], n[1], n[2], uu, vv);
         const ns = [nu * nn, ny, nv * nn], nf = [nu, 0, nv];
-        M2.quad(q(w0, ns, 0, 0), q(w1, ns, wdt, 0), q(f1, ns, wdt, sl), q(f0, ns, 0, sl));
-        M2.quad(q(f0, nf, 0, sl), q(f1, nf, wdt, sl), q(v1, nf, wdt, sl + 0.22), q(v0, nf, 0, sl + 0.22));
-        for (const [A, sg] of [[[w0, f0, P2(a0, 0.02, yf)], -1], [[w1, f1, P2(a1, 0.02, yf)], 1]]) {
+        M.quad(q(w0, ns, 0, 0), q(w1, ns, wdt, 0), q(f1, ns, wdt, sl), q(f0, ns, 0, sl));          // the slope
+        M.quad(q(f0, nf, 0, sl), q(f1, nf, wdt, sl), q(v1, nf, wdt, sl + 0.22), q(v0, nf, 0, sl + 0.22));   // the valance
+        for (const [A, sg] of [[[w0, f0, P(a0, 0.02, yf)], -1], [[w1, f1, P(a1, 0.02, yf)], 1]]) {
           const n = [tu * sg, 0, tv * sg];
-          M2.tri(q(A[0], n, 0, 0), q(A[1], n, 1.1, 0.75), q(A[2], n, 0, 0.75));
+          M.tri(q(A[0], n, 0, 0), q(A[1], n, 1.1, 0.75), q(A[2], n, 0, 0.75));                    // the closed sides
         }
       }
     }
-    M2.W[0] = 0;
-    M2.W[1] = 0;
-    M2.W[2] = 0;
-    M2.W[3] = -1;
+    M.W[0] = 0; M.W[1] = 0; M.W[2] = 0; M.W[3] = -1;
   }
+
   function vehicleDoor(cls, door, len, width, depth, trim) {
     if (cls === CLS.BARN) return true;
     if (cls !== CLS.GARAGE || Math.min(door, len - door) < 1.36) return false;
@@ -6669,6 +6723,7 @@
     const side = entranceWall(lays, B[k + 8]), observed = lays && lays.get(side);
     const porch = allowPorch && (observed?.face === 0 ? [2, 3].includes(observed.porchType) : M2.T[3] & 2 ? B[k + 10] > 0 : rulePorch(cls, id, seed, M2.T[3], mat) >= 0);
     const gwR = isHome(cls) ? gb(yardOf(env.reg, id)) : 0;
+    const signWalls = SIGNED[cls] && STORES ? [] : null;
     for (let s2 = 0; s2 < 4; s2++) {
       const [p0u, p0v, p1u, p1v, nu, nv, len] = W4[s2];
       const gableEnd = !flat2 && roof !== ROOF4.HIP && (s2 === 1 || s2 === 3);
@@ -6691,6 +6746,7 @@
         door = lay.doors.length ? lay.doors[0] : -1;
       }
       const lv = split ? clamp2(Math.round((He - y0 - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) : lay ? wallStoreys(cls, He - y0, lay.storeys || levels, lay.win) : levels;
+      if (signWalls) signWalls[s] = LF ? [] : [{a0:0, a1:len, eave:He-y0, lev:lv}];
       M2.W[0] = len;
       M2.W[1] = He - y0;
       M2.W[2] = lv + 64 * (flags | (plainRec ? 16 : 0) | gwR);
@@ -6707,6 +6763,7 @@
           const ta = ts[q], tb = ts[q + 1];
           if (tb - ta < 1e-4) continue;
           const tm = (ta + tb) / 2, foot = inCorr(LF, p0u + (p1u - p0u) * tm, p0v + (p1v - p0v) * tm, 0.02) ? LF.soff : yb;
+          if (signWalls) signWalls[s].push({a0:ta*len, a1:tb*len, eave:He-y0, lev:lv, open:foot>y0});
           const ua = p0u + (p1u - p0u) * ta, va = p0v + (p1v - p0v) * ta, ub = p0u + (p1u - p0u) * tb, vb = p0v + (p1v - p0v) * tb;
           const a = M2.v(ua, foot, va, nu, 0, nv, len * ta, foot - y0), b = M2.v(ub, foot, vb, nu, 0, nv, len * tb, foot - y0);
           const c22 = M2.v(ub, top, vb, nu, 0, nv, len * tb, top - y0), e2 = M2.v(ua, top, va, nu, 0, nv, len * ta, top - y0);
@@ -6748,7 +6805,7 @@
       M2.W[2] = 0;
       M2.W[3] = -1;
     }
-    const signs = shopSigns(M2, setM, W4, side, env, cls, found, y0, He - y0, id);
+    const signs = shopSigns(M2, setM, W4, side, env, cls, found, y0, signWalls, mat, id);
     if (!LF && !(signs && signs.has(side))) awnings(M2, cls, seed, id, M2.T[3], W4[side], [{ a0: 0, a1: W4[side][6], eave: He - y0, lev: levels, y0 }], env);
     const ov = cls === CLS.GARAGE ? 0.2 : cls === CLS.RANCH ? 0.5 : 0.36, rk = cls === CLS.GARAGE ? 0.15 : 0.26, th = 0.17;
     if (flat2) {
@@ -8952,122 +9009,116 @@
     }
   }
   var _evAll = [];
-  function eaves(M2, setM, P2, nv, pieces, E, lift, home, seed, env) {
-    const N = new Float64Array(nv * 2), endAt = new Uint8Array(nv), startAt = new Uint8Array(nv);
+  function eaves(M, setM, P, nv, pieces, E, lift, home, seed, env) {
+    // the edges' outward normals, and which corners have an eave (or a cornice) on both sides, to mitre there
+    const N = new Float64Array(nv * 2), endAt = new Array(nv), joint = new Array(nv);
     for (let i = 0; i < nv; i++) {
-      const j = (i + 1) % nv, du = P2[j * 3] - P2[i * 3], dv = P2[j * 3 + 1] - P2[i * 3 + 1], l = Math.hypot(du, dv) || 1;
-      N[i * 2] = dv / l;
-      N[i * 2 + 1] = -du / l;
+      const j = (i + 1) % nv, du = P[j * 3] - P[i * 3], dv = P[j * 3 + 1] - P[i * 3 + 1], l = Math.hypot(du, dv) || 1;
+      N[i * 2] = dv / l; N[i * 2 + 1] = -du / l;
     }
+    for (const pc of pieces) if (pc.tb >= 1) endAt[(pc.i + 1) % nv] = pc;
     for (const pc of pieces) {
-      if (pc.tb >= 1) endAt[(pc.i + 1) % nv] |= pc.flat ? 2 : 1;
-      if (pc.ta <= 0) startAt[pc.i] |= pc.flat ? 2 : 1;
-    }
-    const corner = (i, o, flat2) => {
-      const want = flat2 ? 2 : 1;
-      if (!(endAt[i] & want) || !(startAt[i] & want)) return null;
-      const h = (i + nv - 1) % nv, ax2 = N[h * 2], ay = N[h * 2 + 1], bx = N[i * 2], by = N[i * 2 + 1], dt = 1 + ax2 * bx + ay * by;
-      if (dt < 0.3) return null;
-      return [P2[i * 3] + (ax2 + bx) / dt * o, P2[i * 3 + 1] + (ay + by) / dt * o];
-    };
-    const spouts = /* @__PURE__ */ new Set();
-    for (const pc of pieces) {
-      const i = pc.i, j = (i + 1) % nv, u0 = P2[i * 3], v0 = P2[i * 3 + 1], u1 = P2[j * 3], v1 = P2[j * 3 + 1];
-      const len = Math.hypot(u1 - u0, v1 - v0), eu = (u1 - u0) / len, ew = (v1 - v0) / len, nu = N[i * 2], nw = N[i * 2 + 1];
-      const o = pc.flat ? E[2] : E[0], t2 = pc.flat ? E[3] : E[1];
+      const i = pc.i, j = (i + 1) % nv, u0 = P[i * 3], v0 = P[i * 3 + 1], u1 = P[j * 3], v1 = P[j * 3 + 1];
+      // breakpoints: where the planes over it cross, as the wall's top
       _evAll.length = 0;
       for (const pl of pc.over) for (const q of pl) _evAll.push(q);
       const ts = [pc.ta, pc.tb];
       for (let a = 0; a < _evAll.length; a++) for (let b = a + 1; b < _evAll.length; b++) {
         const da = _evAll[a][0] - _evAll[b][0], db = _evAll[a][1] - _evAll[b][1], dc = _evAll[a][2] - _evAll[b][2];
         const d0 = da * u0 + db * v0 + dc, d1 = da * u1 + db * v1 + dc;
-        if (d0 < 0 !== d1 < 0 && d0 !== d1) {
-          const t = d0 / (d0 - d1);
-          if (t > pc.ta + 4e-3 && t < pc.tb - 4e-3) ts.push(t);
-        }
+        if ((d0 < 0) !== (d1 < 0) && d0 !== d1) { const t = d0 / (d0 - d1); if (t > pc.ta + 0.004 && t < pc.tb - 0.004) ts.push(t); }
       }
       ts.sort((a, b) => a - b);
-      let cs = pc.ta <= 0 ? corner(i, o, pc.flat) : null, ce = pc.tb >= 1 ? corner(j, o, pc.flat) : null;
+      pc.ts = ts;
+      // Both pieces must reach the same roof at the wall and at the tip.
+      // Otherwise a step in the survey leaves two open ends at different heights.
+      const left = endAt[i];
+      if (pc.ta > 0 || !left || left.flat !== pc.flat) continue;
+      const h = (i + nv - 1) % nv, ax = N[h * 2], ay = N[h * 2 + 1], bx = N[i * 2], by = N[i * 2 + 1], dt = 1 + ax * bx + ay * by;
+      if (dt < .3) continue;
+      const du = (ax + bx) / dt, dv = (ay + by) / dt;
+      const meets = (u,v) => Math.abs(roofAt(left.over,u,v) - roofAt(pc.over,u,v)) < .001;
+      if (meets(u0,v0) && (pc.flat || meets(u0 + du * E[0], v0 + dv * E[0]))) joint[i] = [du,dv];
+    }
+    // At an inside corner the mitre shortens both pieces. Check the first
+    // and last span, including the gutter. Release the shared joint before
+    // drawing either side so a short return cannot fold or leave an open end.
+    for (const pc of pieces) {
+      const i = pc.i, j = (i + 1) % nv, ts = pc.ts, n = ts.length;
+      const a = pc.ta <= 0 && joint[i], b = pc.tb >= 1 && joint[j];
+      if (!a && !b) continue;
+      const du = P[j * 3] - P[i * 3], dv = P[j * 3 + 1] - P[i * 3 + 1], len = Math.hypot(du, dv);
+      const reach = pc.flat ? E[2] : E[0] + GUT;
+      const sa = a ? Math.max(0, (du*a[0] + dv*a[1]) * reach / len) : 0;
+      const sb = b ? Math.max(0, -(du*b[0] + dv*b[1]) * reach / len) : 0;
+      const tooShort = n === 2 && sa + sb + .01 > (ts[1] - ts[0]) * len;
+      if (sa && (tooShort || sa + .01 > (ts[1] - ts[0]) * len)) joint[i] = null;
+      if (sb && (tooShort || sb + .01 > (ts[n-1] - ts[n-2]) * len)) joint[j] = null;
+    }
+    const corner = (i,o) => joint[i] && [P[i*3] + joint[i][0]*o, P[i*3+1] + joint[i][1]*o];
+    const spouts = new Set();
+    for (const pc of pieces) {
+      const i = pc.i, j = (i + 1) % nv, u0 = P[i * 3], v0 = P[i * 3 + 1], u1 = P[j * 3], v1 = P[j * 3 + 1];
+      const len = Math.hypot(u1 - u0, v1 - v0), eu = (u1 - u0) / len, ew = (v1 - v0) / len, nu = N[i * 2], nw = N[i * 2 + 1];
+      const o = pc.flat ? E[2] : E[0], t2 = pc.flat ? E[3] : E[1];
+      const ts = pc.ts, cs = pc.ta <= 0 ? corner(i,o) : null, ce = pc.tb >= 1 ? corner(j,o) : null;
       const n = ts.length;
-      const at = (k, oo, c0, c1) => {
+      const at = (k, oo, c0, c1) => {                                     // the outer point at breakpoint k, oo out
         if (k === 0 && c0) return c0;
         if (k === n - 1 && c1) return c1;
         const t = ts[k];
         return [u0 + (u1 - u0) * t + nu * oo, v0 + (v1 - v0) * t + nw * oo];
       };
-      if (cs || ce) {
-        const A = at(0, o, cs, ce), B2 = at(n - 1, o, cs, ce);
-        if ((B2[0] - A[0]) * eu + (B2[1] - A[1]) * ew < 0.05) cs = ce = null;
-      }
       const Wu = [], Wv = [], Wh = [], Ou = [], Ov = [], Oh = [];
       for (let k = 0; k < n; k++) {
         const t = ts[k], wu = u0 + (u1 - u0) * t, wv = v0 + (v1 - v0) * t, Q = at(k, o, cs, ce);
-        Wu.push(wu);
-        Wv.push(wv);
-        Wh.push(roofAt(pc.over, wu, wv) + lift);
-        Ou.push(Q[0]);
-        Ov.push(Q[1]);
-        Oh.push(pc.flat ? Wh[k] : roofAt(pc.over, Q[0], Q[1]) + lift);
+        Wu.push(wu); Wv.push(wv); Wh.push(roofAt(pc.over, wu, wv) + lift);
+        Ou.push(Q[0]); Ov.push(Q[1]); Oh.push(pc.flat ? Wh[k] : roofAt(pc.over, Q[0], Q[1]) + lift);
       }
       for (let k = 0; k + 1 < n; k++) {
         if (ts[k + 1] - ts[k] < 1e-4) continue;
         const sa = ts[k] * len, sb = ts[k + 1] * len;
+        // the roof carried on (its texture as the roof's own: along the eave and up the slope)
         roofAt(pc.over, (Wu[k] + Wu[k + 1] + Ou[k] + Ou[k + 1]) / 4, (Wv[k] + Wv[k + 1] + Ov[k] + Ov[k + 1]) / 4);
-        const q = _rq, ga = Math.hypot(q[0], q[1]), flat2 = pc.flat || ga < 0.14, sl = Math.hypot(1, ga);
-        setM(flat2 ? MAT.FLATROOF : MAT.ROOF);
-        const rv = (u, v, h) => M2.v(u, h, v, flat2 ? 0 : -q[0] / sl, flat2 ? 1 : 1 / sl, flat2 ? 0 : -q[1] / sl, flat2 ? u : (-q[1] * u + q[0] * v) / ga, flat2 ? v : (q[0] * u + q[1] * v) / ga * sl);
-        M2.quad(rv(Wu[k], Wv[k], Wh[k]), rv(Wu[k + 1], Wv[k + 1], Wh[k + 1]), rv(Ou[k + 1], Ov[k + 1], Oh[k + 1]), rv(Ou[k], Ov[k], Oh[k]));
+        const q = _rq, ga = Math.hypot(q[0], q[1]), flat = pc.flat || ga < 0.14, sl = Math.hypot(1, ga);
+        setM(flat ? MAT.FLATROOF : MAT.ROOF);
+        const rv = (u, v, h) => M.v(u, h, v, flat ? 0 : -q[0] / sl, flat ? 1 : 1 / sl, flat ? 0 : -q[1] / sl, flat ? u : (-q[1] * u + q[0] * v) / ga, flat ? v : (q[0] * u + q[1] * v) / ga * sl);
+        M.quad(rv(Wu[k], Wv[k], Wh[k]), rv(Wu[k + 1], Wv[k + 1], Wh[k + 1]), rv(Ou[k + 1], Ov[k + 1], Oh[k + 1]), rv(Ou[k], Ov[k], Oh[k]));
+        // the fascia, and the soffit back to the wall
         setM(MAT.TRIM);
-        M2.quad(
-          M2.v(Ou[k], Oh[k] - t2, Ov[k], nu, 0, nw, sa, 0),
-          M2.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], nu, 0, nw, sb, 0),
-          M2.v(Ou[k + 1], Oh[k + 1], Ov[k + 1], nu, 0, nw, sb, t2),
-          M2.v(Ou[k], Oh[k], Ov[k], nu, 0, nw, sa, t2)
-        );
-        M2.quad(
-          M2.v(Wu[k], Math.min(Wh[k], Oh[k]) - t2, Wv[k], 0, -1, 0, sa, 0),
-          M2.v(Wu[k + 1], Math.min(Wh[k + 1], Oh[k + 1]) - t2, Wv[k + 1], 0, -1, 0, sb, 0),
-          M2.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], 0, -1, 0, sb, o),
-          M2.v(Ou[k], Oh[k] - t2, Ov[k], 0, -1, 0, sa, o)
-        );
+        M.quad(M.v(Ou[k], Oh[k] - t2, Ov[k], nu, 0, nw, sa, 0), M.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], nu, 0, nw, sb, 0),
+          M.v(Ou[k + 1], Oh[k + 1], Ov[k + 1], nu, 0, nw, sb, t2), M.v(Ou[k], Oh[k], Ov[k], nu, 0, nw, sa, t2));
+        M.quad(M.v(Wu[k], Math.min(Wh[k], Oh[k]) - t2, Wv[k], 0, -1, 0, sa, 0), M.v(Wu[k + 1], Math.min(Wh[k + 1], Oh[k + 1]) - t2, Wv[k + 1], 0, -1, 0, sb, 0),
+          M.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], 0, -1, 0, sb, o), M.v(Ou[k], Oh[k] - t2, Ov[k], 0, -1, 0, sa, o));
+        // a gutter along an eave: a channel hung on the fascia's top
         if (!pc.flat && Wh[k] - Oh[k] > 0.05 && Wh[k + 1] - Oh[k + 1] > 0.05) {
-          const G02 = at(k, o + GUT, cs && corner(i, o + GUT, false), ce && corner(j, o + GUT, false)), G1 = at(k + 1, o + GUT, cs && corner(i, o + GUT, false), ce && corner(j, o + GUT, false));
+          const G0 = at(k, o + GUT, cs && corner(i, o + GUT), ce && corner(j, o + GUT)), G1 = at(k + 1, o + GUT, cs && corner(i, o + GUT), ce && corner(j, o + GUT));
           const ya = Oh[k] - 0.02, yb2 = Oh[k + 1] - 0.02;
-          M2.quad(
-            M2.v(G02[0], ya - GUT, G02[1], nu, 0, nw, sa, 0),
-            M2.v(G1[0], yb2 - GUT, G1[1], nu, 0, nw, sb, 0),
-            M2.v(G1[0], yb2, G1[1], nu, 0, nw, sb, GUT),
-            M2.v(G02[0], ya, G02[1], nu, 0, nw, sa, GUT)
-          );
-          M2.quad(
-            M2.v(Ou[k], ya - GUT, Ov[k], 0, -1, 0, sa, 0),
-            M2.v(Ou[k + 1], yb2 - GUT, Ov[k + 1], 0, -1, 0, sb, 0),
-            M2.v(G1[0], yb2 - GUT, G1[1], 0, -1, 0, sb, GUT),
-            M2.v(G02[0], ya - GUT, G02[1], 0, -1, 0, sa, GUT)
-          );
+          M.quad(M.v(G0[0], ya - GUT, G0[1], nu, 0, nw, sa, 0), M.v(G1[0], yb2 - GUT, G1[1], nu, 0, nw, sb, 0),
+            M.v(G1[0], yb2, G1[1], nu, 0, nw, sb, GUT), M.v(G0[0], ya, G0[1], nu, 0, nw, sa, GUT));
+          M.quad(M.v(Ou[k], ya - GUT, Ov[k], 0, -1, 0, sa, 0), M.v(Ou[k + 1], yb2 - GUT, Ov[k + 1], 0, -1, 0, sb, 0),
+            M.v(G1[0], yb2 - GUT, G1[1], 0, -1, 0, sb, GUT), M.v(G0[0], ya - GUT, G0[1], 0, -1, 0, sa, GUT));
+          // downspouts on homes: at a corner the eave reaches, one end of the wall or both on a long one, down the wall
           if (home) for (const end of [0, 1]) {
-            const kk = end ? k + 1 : k, vtx5 = end ? j : i;
-            if ((end ? ts[kk] < 1 : ts[kk] > 0) || spouts.has(vtx5)) continue;
-            if (len < 9 && (seed + i & 1) !== end) continue;
-            const sg = end ? -1 : 1, cu = P2[vtx5 * 3] + eu * sg * 0.16 + nu * 0.05, cv = P2[vtx5 * 3 + 1] + ew * sg * 0.16 + nw * 0.05;
+            const kk = end ? k + 1 : k, vtx = end ? j : i;
+            if ((end ? ts[kk] < 1 : ts[kk] > 0) || spouts.has(vtx)) continue;
+            if (len < 9 && ((seed + i) & 1) !== end) continue;
+            const sg = end ? -1 : 1, cu = P[vtx * 3] + eu * sg * 0.16 + nu * 0.05, cv = P[vtx * 3 + 1] + ew * sg * 0.16 + nw * 0.05;
             const top = Oh[kk] - 0.02 - GUT, gy = env.groundAt(cu, cv);
             if (top - gy < 1.2) continue;
-            spouts.add(vtx5);
-            obox(M2, cu, cv, eu, ew, 0.05, 0.04, gy - 0.05, top - 0.28);
-            obox(M2, cu + nu * (o + GUT * 0.5 - 0.05) * 0.5, cv + nw * (o + GUT * 0.5 - 0.05) * 0.5, eu, ew, 0.05, (o + GUT * 0.5) * 0.5, top - 0.28, top);
+            spouts.add(vtx);
+            obox(M, cu, cv, eu, ew, 0.05, 0.04, gy - 0.05, top - 0.28);
+            obox(M, cu + nu * (o + GUT * 0.5 - 0.05) * 0.5, cv + nw * (o + GUT * 0.5 - 0.05) * 0.5, eu, ew, 0.05, (o + GUT * 0.5) * 0.5, top - 0.28, top);
           }
         }
       }
+      // square ends where it is not mitred (a wall with none beside it, or a corner too sharp), closed
       setM(MAT.TRIM);
       for (const end of [0, 1]) {
         if (end ? ce : cs) continue;
-        const kk = end ? n - 1 : 0, s2 = end ? 1 : -1;
-        M2.quad(
-          M2.v(Wu[kk], Math.min(Wh[kk], Oh[kk]) - t2, Wv[kk], eu * s2, 0, ew * s2, 0, 0),
-          M2.v(Ou[kk], Oh[kk] - t2, Ov[kk], eu * s2, 0, ew * s2, o, 0),
-          M2.v(Ou[kk], Oh[kk], Ov[kk], eu * s2, 0, ew * s2, o, t2),
-          M2.v(Wu[kk], Wh[kk], Wv[kk], eu * s2, 0, ew * s2, 0, t2)
-        );
+        const kk = end ? n - 1 : 0, s = end ? 1 : -1;
+        M.quad(M.v(Wu[kk], Math.min(Wh[kk], Oh[kk]) - t2, Wv[kk], eu * s, 0, ew * s, 0, 0), M.v(Ou[kk], Oh[kk] - t2, Ov[kk], eu * s, 0, ew * s, o, 0),
+          M.v(Ou[kk], Oh[kk], Ov[kk], eu * s, 0, ew * s, o, t2), M.v(Wu[kk], Wh[kk], Wv[kk], eu * s, 0, ew * s, 0, t2));
       }
     }
   }
@@ -9283,6 +9334,7 @@
     let frontWall = null, garageWalls = null;
     const EV = LF ? null : EAVE[cls], evPieces = [];
     const acPieces = [], edgeEave = new Float64Array(nv).fill(Infinity), layPieces = [];
+    const signWalls = SIGNED[cls] && STORES ? [] : null;
     let frontDoor = -1;
     const ringWalls = (R3, front2) => {
       const nr = R3.length / 3;
@@ -9351,7 +9403,11 @@
             }
             if (R3 === P2) {
               if (y0 + soffit < edgeEave[i]) edgeEave[i] = y0 + soffit;
-              if (isFront) acPieces.push({ a0: ta * len, a1: tb * len, eave: eave2, lev, y0 });
+              if (isFront || signWalls) {
+              const span = {a0:ta*len, a1:tb*len, eave:eave2, lev, y0, open:foot>y0};
+              if (isFront) acPieces.push(span);
+              if (signWalls) (signWalls[i] || (signWalls[i] = [])).push(span);
+            }
               if (lay) layPieces.push({ i, a0: ta * len, a1: tb * len, eave: eave2, lev, gable: (flags & 1) !== 0, top: (a) => {
                 const t = a / len, u = u0 + (u1 - u0) * t, v = v0 + (v1 - v0) * t;
                 let top = -Infinity;
@@ -9412,7 +9468,7 @@
         const j = (i + 1) % nP, u0 = P2[i * 3], v0 = P2[i * 3 + 1], u1 = P2[j * 3], v1 = P2[j * 3 + 1], len = Math.hypot(u1 - u0, v1 - v0);
         Wl.push([u0, v0, u1, v1, len > 0 ? (v1 - v0) / len : 0, len > 0 ? -(u1 - u0) / len : 0, len]);
       }
-      signs = shopSigns(M2, setM, Wl, front, env, cls, found, y0, B[k + 5], id);
+      signs = shopSigns(M2, setM, Wl, front, env, cls, found, y0, signWalls, mat, id);
     }
     if (!LF && frontWall && cls === CLS.COMM && !(signs && signs.has(front))) awnings(M2, cls, seed, id, M2.T[3], frontWall, acPieces, env);
     if (LF) {
@@ -9859,6 +9915,23 @@
     }
   }
   var _sec = [];
+  function missingRoofArea(plan,c,s,u,v,w,d) {
+    let area=0;
+    for (let k=0;k<plan.length;k++) {
+      const r=plan[k];
+      let P=[];
+      for(let i=0;i<r.length;i+=2) {
+        const x=r[i]-u,y=r[i+1]-v;
+        P.push(c*x+s*y,c*y-s*x,0);
+      }
+      P=clipPoly(P,1,0,w/2,[]);
+      P=clipPoly(P,-1,0,w/2,[]);
+      P=clipPoly(P,0,1,d/2,[]);
+      P=clipPoly(P,0,-1,d/2,[]);
+      area+=(k?-1:1)*Math.abs(polyArea(P));
+    }
+    return area>0 && area<=w*d+1e-6 ? Math.max(0,1-area/(w*d)) : 1;
+  }
   function farBoxes(world2, list, k, reg, cx, cy, cz, out, minSize = 0, withProfile = false, refine = false) {
     const real = reg && reg.real ? reg.real : null;
     let mx = list[k], my = list[k + 1], a = list[k + 4];
@@ -9969,9 +10042,11 @@
             }
           }
           if (!profile && trim2 && fit && (npl === 3 || npl === 4))
-            profile = hipProfile(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
+            profile = hipProfile(pl, rc2, rs, u, v, width, depth2, turn, eave2, top,
+              () => missingRoofArea(plan, rc2, rs, u, v, width, depth2));
           if (!profile && trim2 && fit && npl <= 2 && rise >= 1)
-            profile = recoveredPitch(pl, rc2, rs, u, v, width, depth2, turn, eave2, top);
+            profile = recoveredPitch(pl, rc2, rs, u, v, width, depth2, turn, eave2, top,
+              () => missingRoofArea(plan, rc2, rs, u, v, width, depth2));
           if (profile) boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot, profile]);
           else if (rise < 1) boxes.push([u, v, width, depth2, top + lift, 0, 0, yb, rot]);
           else boxes.push([u, v, width, depth2, eave2 + lift, rise, turn, yb, rot]);
