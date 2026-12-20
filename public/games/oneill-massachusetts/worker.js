@@ -6746,7 +6746,7 @@
         door = lay.doors.length ? lay.doors[0] : -1;
       }
       const lv = split ? clamp2(Math.round((He - y0 - SPLIT_FLOOR - 0.3) / FLOOR[cls]), 1, 3) : lay ? wallStoreys(cls, He - y0, lay.storeys || levels, lay.win) : levels;
-      if (signWalls) signWalls[s] = LF ? [] : [{a0:0, a1:len, eave:He-y0, lev:lv}];
+      if (signWalls) signWalls[s2] = LF ? [] : [{a0:0, a1:len, eave:He-y0, lev:lv}];
       M2.W[0] = len;
       M2.W[1] = He - y0;
       M2.W[2] = lv + 64 * (flags | (plainRec ? 16 : 0) | gwR);
@@ -6763,7 +6763,7 @@
           const ta = ts[q], tb = ts[q + 1];
           if (tb - ta < 1e-4) continue;
           const tm = (ta + tb) / 2, foot = inCorr(LF, p0u + (p1u - p0u) * tm, p0v + (p1v - p0v) * tm, 0.02) ? LF.soff : yb;
-          if (signWalls) signWalls[s].push({a0:ta*len, a1:tb*len, eave:He-y0, lev:lv, open:foot>y0});
+          if (signWalls) signWalls[s2].push({a0:ta*len, a1:tb*len, eave:He-y0, lev:lv, open:foot>y0});
           const ua = p0u + (p1u - p0u) * ta, va = p0v + (p1v - p0v) * ta, ub = p0u + (p1u - p0u) * tb, vb = p0v + (p1v - p0v) * tb;
           const a = M2.v(ua, foot, va, nu, 0, nv, len * ta, foot - y0), b = M2.v(ub, foot, vb, nu, 0, nv, len * tb, foot - y0);
           const c22 = M2.v(ub, top, vb, nu, 0, nv, len * tb, top - y0), e2 = M2.v(ua, top, va, nu, 0, nv, len * ta, top - y0);
