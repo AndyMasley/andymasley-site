@@ -978,11 +978,11 @@
     const { rings, pv, nR, nV } = rs, { GC: GC2, GR } = P2;
     const next = new Int32Array(nV), prev = new Int32Array(nV), kind = new Uint8Array(nV);
     for (let r = 0; r < nR; r++) {
-      const f = rings[r * 2], n = rings[r * 2 + 1] & 16777215, k = rings[r * 2 + 1] >>> 24;
+      const f2 = rings[r * 2], n = rings[r * 2 + 1] & 16777215, k = rings[r * 2 + 1] >>> 24;
       for (let i = 0; i < n; i++) {
-        next[f + i] = f + (i + 1) % n;
-        prev[f + i] = f + (i + n - 1) % n;
-        kind[f + i] = k;
+        next[f2 + i] = f2 + (i + 1) % n;
+        prev[f2 + i] = f2 + (i + n - 1) % n;
+        kind[f2 + i] = k;
       }
     }
     let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
@@ -4007,11 +4007,11 @@
       if (e === void 0 || (b[o + 8] & 15) !== 8) continue;
       b[o + 9] = b[o + 9] & 192 | e & 63;
       if (!reg.fac) reg.fac = new Uint16Array(n * 4);
-      const f = i * 4, seed = b[o + 11], brick = (b[o + 10] & 7) === 1;
-      reg.fac[f + 3] = reg.fac[f + 3] & ~4080 | (e >> 6 & 255) << 4;
-      if (!(reg.fac[f + 3] & 1)) {
-        reg.fac[f] = SASHES[(seed * 7 + 3) % SASHES.length];
-        reg.fac[f + 3] |= 1;
+      const f2 = i * 4, seed = b[o + 11], brick = (b[o + 10] & 7) === 1;
+      reg.fac[f2 + 3] = reg.fac[f2 + 3] & ~4080 | (e >> 6 & 255) << 4;
+      if (!(reg.fac[f2 + 3] & 1)) {
+        reg.fac[f2] = SASHES[(seed * 7 + 3) % SASHES.length];
+        reg.fac[f2 + 3] |= 1;
       }
       if (brick && !(reg.wall && reg.wall[i])) {
         if (!reg.wall) reg.wall = new Uint16Array(n);
@@ -4532,8 +4532,8 @@
         const rj = u >> 1, here = v[end(ri * 2 + e)], w = P2[u ^ 1], a = start[rj], k = start[rj + 1] - a - 1;
         const there = w >= 0 && done[w >> 1] && v[end(w)] ? v[end(w)] : here;
         for (let i = 0; i <= k; i++) {
-          const f = i === 0 ? 0 : i === k ? 1 : (i - 0.5) / (k - 1);
-          v[a + i] = u & 1 ? there + (here - there) * f : here + (there - here) * f;
+          const f2 = i === 0 ? 0 : i === k ? 1 : (i - 0.5) / (k - 1);
+          v[a + i] = u & 1 ? there + (here - there) * f2 : here + (there - here) * f2;
         }
         done[rj] = 1;
         queue.push(rj);
@@ -4554,8 +4554,8 @@
     const x = Math.max(0, Math.min(k, k * s2 / (L2 || 1)));
     if (x < 0.5) return E.v[a] + (E.v[a + 1] - E.v[a]) * 2 * x;
     if (x > k - 0.5) return E.v[a + k + 1] + (E.v[a + k] - E.v[a + k + 1]) * 2 * (k - x);
-    const i = Math.min(k - 1, Math.floor(x - 0.5)), f = x - 0.5 - i;
-    return E.v[a + 1 + i] + (E.v[a + 1 + Math.min(k - 1, i + 1)] - E.v[a + 1 + i]) * f;
+    const i = Math.min(k - 1, Math.floor(x - 0.5)), f2 = x - 0.5 - i;
+    return E.v[a + 1 + i] + (E.v[a + 1 + Math.min(k - 1, i + 1)] - E.v[a + 1 + i]) * f2;
   }
 
   // src/common.js
@@ -4592,20 +4592,20 @@
     if (raw.length < (stride + 1) * h) throw new Error("truncated PNG data");
     const out = new Uint8Array(stride * h);
     for (let y = 0; y < h; y++) {
-      const f = raw[y * (stride + 1)], ri = y * (stride + 1) + 1, oi = y * stride, pi = oi - stride;
-      if (f === 0) out.set(raw.subarray(ri, ri + stride), oi);
-      else if (f === 1) {
+      const f2 = raw[y * (stride + 1)], ri = y * (stride + 1) + 1, oi = y * stride, pi = oi - stride;
+      if (f2 === 0) out.set(raw.subarray(ri, ri + stride), oi);
+      else if (f2 === 1) {
         for (let x = 0; x < bpp; x++) out[oi + x] = raw[ri + x];
         for (let x = bpp; x < stride; x++) out[oi + x] = raw[ri + x] + out[oi + x - bpp] & 255;
-      } else if (f === 2) {
+      } else if (f2 === 2) {
         if (y === 0) out.set(raw.subarray(ri, ri + stride), oi);
         else for (let x = 0; x < stride; x++) out[oi + x] = raw[ri + x] + out[pi + x] & 255;
-      } else if (f === 3) {
+      } else if (f2 === 3) {
         for (let x = 0; x < stride; x++) {
           const a = x >= bpp ? out[oi + x - bpp] : 0, b = y > 0 ? out[pi + x] : 0;
           out[oi + x] = raw[ri + x] + (a + b >> 1) & 255;
         }
-      } else if (f === 4) {
+      } else if (f2 === 4) {
         for (let x = 0; x < stride; x++) {
           const a = x >= bpp ? out[oi + x - bpp] : 0, b = y > 0 ? out[pi + x] : 0, c2 = x >= bpp && y > 0 ? out[pi + x - bpp] : 0;
           const pp = a + b - c2, pa = Math.abs(pp - a), pb = Math.abs(pp - b), pc = Math.abs(pp - c2);
@@ -4948,8 +4948,8 @@
           }
           const L2 = cum[rStart[r] + rCount[r] - 1] - cum[rStart[r]], E = Math.min(PORTAL_REF, L2), w = walk(r, re, E);
           for (let k = 0; k < w.length; k += 2) {
-            const f = 1 - w[k + 1] / E;
-            if (f > 0) pz[w[k]] += dz0 * f * f * (3 - 2 * f);
+            const f2 = 1 - w[k + 1] / E;
+            if (f2 > 0) pz[w[k]] += dz0 * f2 * f2 * (3 - 2 * f2);
           }
         }
         n++;
@@ -5008,8 +5008,8 @@
             }
           }
           if (bk >= 0) {
-            const f = 1 - bd / TUN_MERGE_EASE;
-            dz[k] = dz[bk] * f * f * (3 - 2 * f);
+            const f2 = 1 - bd / TUN_MERGE_EASE;
+            dz[k] = dz[bk] * f2 * f2 * (3 - 2 * f2);
           }
         }
         const toPortal = Math.min(portalA ? cum[a + k] - cum[a] : 1e9, portalB ? cum[b] - cum[a + k] : 1e9);
@@ -5053,8 +5053,8 @@
           for (let k = a2; k <= b2; k++) {
             const d = Math.abs(cum[k] - cum[e]);
             if (d >= TUN_EASE) continue;
-            const f = 1 - d / TUN_EASE;
-            pz[k] += dz * f * f * (3 - 2 * f);
+            const f2 = 1 - d / TUN_EASE;
+            pz[k] += dz * f2 * f2 * (3 - 2 * f2);
           }
         }
       }
@@ -5113,8 +5113,8 @@
         for (let k = a; k <= b; k++) {
           const d = Math.abs(cum[k] - cum[q]);
           if (d >= RIM_EASE) continue;
-          const f = 1 - d / RIM_EASE;
-          pz[k] += dz * f * f * (3 - 2 * f);
+          const f2 = 1 - d / RIM_EASE;
+          pz[k] += dz * f2 * f2 * (3 - 2 * f2);
         }
         eased++;
         (reg.easedRims || (reg.easedRims = [])).push(q);
@@ -5253,11 +5253,11 @@
       if (cum[mid] <= t) lo2 = mid;
       else hi2 = mid;
     }
-    const L2 = Math.max(cum[hi2] - cum[lo2], 1e-6), f = clamp2((t - cum[lo2]) / L2, 0, 1);
+    const L2 = Math.max(cum[hi2] - cum[lo2], 1e-6), f2 = clamp2((t - cum[lo2]) / L2, 0, 1);
     const dx = reg.px[hi2] - reg.px[lo2], dy = reg.py[hi2] - reg.py[lo2], dl = Math.hypot(dx, dy) || 1;
-    out[0] = reg.x0 + reg.px[lo2] + dx * f;
-    out[1] = reg.y0 + reg.py[lo2] + dy * f;
-    out[2] = reg.pz[lo2] + (reg.pz[hi2] - reg.pz[lo2]) * f;
+    out[0] = reg.x0 + reg.px[lo2] + dx * f2;
+    out[1] = reg.y0 + reg.py[lo2] + dy * f2;
+    out[2] = reg.pz[lo2] + (reg.pz[hi2] - reg.pz[lo2]) * f2;
     out[3] = dx / dl;
     out[4] = dy / dl;
     return out;
@@ -5278,8 +5278,8 @@
     const gap2 = (d) => {
       const g2 = wayPoint(reg, ri, base + sg * d, _ab5), X2 = g2[0], Y2 = g2[1], nx2 = g2[4], ny2 = -g2[3], under2 = g2[2] - dt;
       let m = 1e9;
-      for (const f of [-0.7, 0, 0.7]) {
-        m = Math.min(m, world2.groundH(X2 + nx2 * hw * f, Y2 + ny2 * hw * f, true));
+      for (const f2 of [-0.7, 0, 0.7]) {
+        m = Math.min(m, world2.groundH(X2 + nx2 * hw * f2, Y2 + ny2 * hw * f2, true));
         if (world2.g.road >= 0 && world2.g.edge < 1.2 && world2._nr.z < g2[2] - 2) return -1e9;
       }
       return under2 - m;
@@ -5335,8 +5335,8 @@
       const n = Math.max(2, Math.ceil(back / 1.5)), ps = [];
       let foot = 1e9, shows = 0, road = false;
       for (let k = 0; k <= n; k++) {
-        const f = k / n, x = sx2 + (ex - sx2) * f, y = sy2 + (ey - sy2) * f;
-        const tp = wayPoint(reg, ri, base + sg * Math.max(0, st2 - back * f), _ab5)[2] + 0.3;
+        const f2 = k / n, x = sx2 + (ex - sx2) * f2, y = sy2 + (ey - sy2) * f2;
+        const tp = wayPoint(reg, ri, base + sg * Math.max(0, st2 - back * f2), _ab5)[2] + 0.3;
         world2.groundH(x, y, true);
         if (world2.g.road >= 0 && world2.g.edge < 0.2) road = true;
         const gh = world2.groundH(x + side * o.vx * 0.6, y + side * o.vy * 0.6, true);
@@ -5387,8 +5387,8 @@
     const a = reg.rStart[ri], n = reg.rCount[ri], cum = reg.cum;
     let k = 0;
     while (k < n - 2 && cum[a + k + 1] - cum[a] < s2) k++;
-    const L2 = cum[a + k + 1] - cum[a + k], f = L2 > 0 ? clamp2((s2 - (cum[a + k] - cum[a])) / L2, 0, 1) : 0;
-    return (pr[k] + (pr[k + 1] - pr[k]) * f) / 10;
+    const L2 = cum[a + k + 1] - cum[a + k], f2 = L2 > 0 ? clamp2((s2 - (cum[a + k] - cum[a])) / L2, 0, 1) : 0;
+    return (pr[k] + (pr[k + 1] - pr[k]) * f2) / 10;
   }
   var _kerbs = { left: 0, right: 0, mid: 0, hw: 0 };
   function kerbsAt(reg, ri, s2) {
@@ -5586,8 +5586,8 @@
           }
         }
         if (bk >= 0) {
-          const f = 1 - bd / MERGE_EASE;
-          dz[k] = dz[bk] * f * f * (3 - 2 * f);
+          const f2 = 1 - bd / MERGE_EASE;
+          dz[k] = dz[bk] * f2 * f2 * (3 - 2 * f2);
         }
       }
       let ch = false;
@@ -5849,7 +5849,7 @@
     const L2 = n >= 2 ? reg.cum[a + n - 1] - reg.cum[a] : 0;
     if ((kd & 3) === 1 && (kd >> 2 & 7) === 1 && (cls === 2 || cls === 4 || cls === 6 || cls === 8) && !(fl & 14) && !reg.rEnd[ri] && !reg.rTun[ri] && L2 >= 160 && !(mph > 0 && mph < 40)) {
       const px = reg.px, py = reg.py, pz = reg.pz, S = (k) => reg.cum[a + k] - reg.cum[a];
-      const ns = Math.floor(L2 / PASS_STEP) + 1, f = new Uint8Array(ns);
+      const ns = Math.floor(L2 / PASS_STEP) + 1, f2 = new Uint8Array(ns);
       const settled = new Uint8Array(ns);
       if (mph < 45 && reg.b) {
         let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -5937,14 +5937,14 @@
         let b = 0;
         if (d + D2 <= L2 - E1 ? clear(d, d + D2) : j1 !== 2 && clear(d, L2)) b |= 1;
         if (d - D2 >= E0 ? clear(d, d - D2) : j0 !== 2 && clear(d, 0)) b |= 2;
-        f[i] = b;
+        f2[i] = b;
       }
       const runs = (bit, fn) => {
         let i = 0;
         while (i < ns) {
-          const v = f[i] & bit;
+          const v = f2[i] & bit;
           let j = i;
-          while (j < ns && (f[j] & bit) === v) j++;
+          while (j < ns && (f2[j] & bit) === v) j++;
           fn(i, j, v !== 0);
           i = j;
         }
@@ -5952,7 +5952,7 @@
       const MINP = Math.ceil(400 * 0.3048 / PASS_STEP), MINN = Math.ceil(500 * 0.3048 / PASS_STEP);
       for (const bit of [1, 2]) {
         runs(bit, (i, j, on) => {
-          if (on && j - i < MINP) for (let k = i; k < j; k++) f[k] &= ~bit;
+          if (on && j - i < MINP) for (let k = i; k < j; k++) f2[k] &= ~bit;
         });
         const grow = [];
         runs(bit, (i, j, on) => {
@@ -5960,14 +5960,14 @@
         });
         for (const [i, j] of grow) {
           const pad2 = Math.ceil((MINN - (j - i)) / 2);
-          for (let k = Math.max(0, i - pad2); k < Math.min(ns, j + pad2); k++) f[k] &= ~bit;
+          for (let k = Math.max(0, i - pad2); k < Math.min(ns, j + pad2); k++) f2[k] &= ~bit;
         }
         runs(bit, (i, j, on) => {
-          if (on && j - i < MINP) for (let k = i; k < j; k++) f[k] &= ~bit;
+          if (on && j - i < MINP) for (let k = i; k < j; k++) f2[k] &= ~bit;
         });
       }
-      for (let i = 0; i < ns; i++) if (f[i]) {
-        out = f;
+      for (let i = 0; i < ns; i++) if (f2[i]) {
+        out = f2;
         break;
       }
     }
@@ -6148,9 +6148,9 @@
         const z = project(branch, ramp), end = branch + 6;
         for (let q = branch; q < end; q++) pz[q] = mix(z, pz[end], (cum[q] - cum[branch]) / (cum[end] - cum[branch]));
       }
-      const north2 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
+      const north3 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
       const cross = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
-      if (north2 >= 0 && cross >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross + 8, 216672.7, 126973.95, 5.65) && matches(cross + 9, 216645.18, 126993.82, 6.4) && matches(north2 + 1, 216674, 126998.65, 5.3)) {
+      if (north3 >= 0 && cross >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross + 8, 216672.7, 126973.95, 5.65) && matches(cross + 9, 216645.18, 126993.82, 6.4) && matches(north3 + 1, 216674, 126998.65, 5.3)) {
         const a = ramp + 1, b = ramp + 7, z = project(b, cross + 8);
         const run = cum[b] - cum[b - 1];
         const grade = (pz[cross + 9] - pz[cross + 8]) / (cum[cross + 9] - cum[cross + 8]);
@@ -6170,9 +6170,9 @@
         }
         turn.push(0);
         reg.rampBend = { start: ramp, turn };
-        reg.joinedBeds = [ramp, north2];
-        pz[north2] = pz[b];
-        reg.rampContinuation = north2;
+        reg.joinedBeds = [ramp, north3];
+        pz[north3] = pz[b];
+        reg.rampContinuation = north3;
       }
     }
     const pike = find(0, 4, 218853.95, 128635.8, 4.25, 218798.8, 128562.6, 8.4);
@@ -6310,15 +6310,15 @@
       const d2 = ex * ex + ey * ey;
       if (d2 >= hw * hw) continue;
       const cap3 = t !== u && (t === 0 && j === reg.rStart[i] || t === 1 && j + 2 === reg.rStart[i] + reg.rCount[i]);
-      const f = 1 - Math.sqrt(d2) / hw;
+      const f2 = 1 - Math.sqrt(d2) / hw;
       let b = 0;
       while (b < count && ids[b] !== i) b++;
       if (b === count) {
         ids[b] = i;
         count++;
-      } else if (f <= ds[b]) continue;
+      } else if (f2 <= ds[b]) continue;
       const tt = reg.rampBend && reg.rStart[i] === reg.rampBend.start ? rampStation(reg.rampBend, j, t, x * dy - y * dx >= 0 ? 1 : -1, Math.sqrt(d2), Math.sqrt(dd)) : t;
-      ds[b] = f;
+      ds[b] = f2;
       zs[b] = pz[j] + (pz[j + 1] - pz[j]) * tt;
       caps[b] = cap3 ? Math.abs(u - t) * Math.sqrt(dd) : 0;
     }
@@ -6342,9 +6342,9 @@
     if (hi2 - lo2 > 1.3) return caps[dominant] > 0.05 || ds[dominant] < 0.31 ? zs[through] : main.z;
     let weight = 0, height = 0;
     for (let j = 0; j < count; j++) {
-      const f = ds[j], cl = rCls[ids[j]];
+      const f2 = ds[j], cl = rCls[ids[j]];
       const bias = cl === 0 || cl === 2 ? 6 : 1;
-      const w = bias * f * f;
+      const w = bias * f2 * f2;
       height += w * zs[j];
       weight += w;
     }
@@ -6376,14 +6376,14 @@
     return z + (other - z) * 0.5 * width * same * core2 * (1 - smoothstep(0, 2.1, Math.abs(near - edge)));
   }
   function salemCut(list) {
-    let south3 = null, north2 = false;
+    let south4 = null, north3 = false;
     for (const w of list) {
       const a = w.p[0], b = w.p[w.p.length - 1];
-      if (w.src === "cut" && w.s === -1 && w.p.length === 46 && b[0] === 220775.04 && b[1] === 143879.68 && b[2] === 35.91) south3 = w;
-      else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north2 = true;
+      if (w.src === "cut" && w.s === -1 && w.p.length === 46 && b[0] === 220775.04 && b[1] === 143879.68 && b[2] === 35.91) south4 = w;
+      else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north3 = true;
       else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list;
     }
-    if (!south3 || !north2) return list;
+    if (!south4 || !north3) return list;
     const west2 = [
       [220684.02, 143830.44, 38.62, 41.29],
       [220687.1, 143833, 38.51, 41.32],
@@ -6457,7 +6457,7 @@
       [220858.93, 143969.72, 36.78, 41.2]
     ];
     const joined = list.map((w) => {
-      if (w === south3) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east3[0]]) };
+      if (w === south4) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east3[0]]) };
       return w;
     });
     return joined.concat([{ p: west2, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east3, s: -1, m: 0, c: 0.28, src: "cut" }]);
@@ -6712,10 +6712,10 @@
       for (const i of l) {
         const d = this.dams.D[i], o = this._damNear(d, mx, wrapY(my));
         if (!this._damSpill(d, o.s, 3)) continue;
-        const f = o.side * d.sd * o.dist - (-d.w / 2 + 0.1);
-        if (Math.abs(f) > reach2 || Math.abs(f) >= bd) continue;
-        bd = Math.abs(f);
-        out.sd = f;
+        const f2 = o.side * d.sd * o.dist - (-d.w / 2 + 0.1);
+        if (Math.abs(f2) > reach2 || Math.abs(f2) >= bd) continue;
+        bd = Math.abs(f2);
+        out.sd = f2;
         out.nx = -o.ty * d.sd;
         out.ny = o.tx * d.sd;
       }
@@ -6800,8 +6800,8 @@
       let j = j0 % H;
       if (j < 0) j += H;
       const j1 = (j + 1) % H;
-      const a = d[j * W + i], c2 = d[j * W + i + 1], e = d[j1 * W + i], f = d[j1 * W + i + 1];
-      const t = (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f) * tx * ty - 127.5) / 127.5;
+      const a = d[j * W + i], c2 = d[j * W + i + 1], e = d[j1 * W + i], f2 = d[j1 * W + i + 1];
+      const t = (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f2) * tx * ty - 127.5) / 127.5;
       return (t < 0 ? -1 : 1) * t * t * this.zRange;
     }
     // signed distance to the nearest shore, metres (+ on land), saturating at +-sdfRange.  Inside a city's survey
@@ -6824,10 +6824,10 @@
       }
       const rg = this.regions.get(Math.floor(wy / RS3) * RNX + rx);
       if (!rg || !rg.streets || !streetsCovered(rg.streets, mx - rg.x0, wy - rg.y0)) return c2;
-      const f = streetsWater(rg.streets, mx - rg.x0, wy - rg.y0), a = Math.abs(f);
-      if (a <= SHORE_R - 16) return f;
-      const far = f > 0 === c2 > 0 ? f > 0 ? Math.max(a, c2) : -Math.max(a, -c2) : f;
-      return f + (far - f) * smoothstep(SHORE_R - 16, SHORE_R, a);
+      const f2 = streetsWater(rg.streets, mx - rg.x0, wy - rg.y0), a = Math.abs(f2);
+      if (a <= SHORE_R - 16) return f2;
+      const far = f2 > 0 === c2 > 0 ? f2 > 0 ? Math.max(a, c2) : -Math.max(a, -c2) : f2;
+      return f2 + (far - f2) * smoothstep(SHORE_R - 16, SHORE_R, a);
     }
     // the water map's own distance (46 m cells)
     sdfCoarseAt(mx, my) {
@@ -6837,8 +6837,8 @@
       let j = j0 % H;
       if (j < 0) j += H;
       const j1 = (j + 1) % H;
-      const a = d[j * W + i], c2 = d[j * W + i + 1], e = d[j1 * W + i], f = d[j1 * W + i + 1];
-      const v = a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f) * tx * ty;
+      const a = d[j * W + i], c2 = d[j * W + i + 1], e = d[j1 * W + i], f2 = d[j1 * W + i + 1];
+      const v = a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f2) * tx * ty;
       return (v - 127.5) / 127.5 * this.sdfRange;
     }
     // land cover channel (0 developed, 1 tree canopy, 2 sand and bare ground, 3 marsh), 0..1, nearest texel
@@ -6858,8 +6858,8 @@
       let j = j0 % H;
       if (j < 0) j += H;
       const j1 = (j + 1) % H;
-      const a = d[(j * W + i) * 4 + chn], c2 = d[(j * W + i + 1) * 4 + chn], e = d[(j1 * W + i) * 4 + chn], f = d[(j1 * W + i + 1) * 4 + chn];
-      return (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f) * tx * ty) / 255;
+      const a = d[(j * W + i) * 4 + chn], c2 = d[(j * W + i + 1) * 4 + chn], e = d[(j1 * W + i) * 4 + chn], f2 = d[(j1 * W + i + 1) * 4 + chn];
+      return (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f2) * tx * ty) / 255;
     }
     // 'urban core' 0..1: built-up land averaged over about a kilometre
     coreAt(mx, my) {
@@ -6881,14 +6881,14 @@
       const fx = (mx - this.wx0) / this.wg, fy = (my - this.wy0) / this.wg, n = this.wn;
       if (fx < 0 || fy < 0 || fx > n - 1.001 || fy > n - 1.001) return 0;
       const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, d = this.webW;
-      const a = d[j * n + i], c2 = d[j * n + i + 1], e = d[(j + 1) * n + i], f = d[(j + 1) * n + i + 1];
-      return (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f) * tx * ty) / 255;
+      const a = d[j * n + i], c2 = d[j * n + i + 1], e = d[(j + 1) * n + i], f2 = d[(j + 1) * n + i + 1];
+      return (a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f2) * tx * ty) / 255;
     }
     webHeight(mx, my) {
       const fx = (mx - this.wx0) / this.wg, fy = (my - this.wy0) / this.wg, n = this.wn;
       const i = Math.floor(fx), j = Math.floor(fy), tx = fx - i, ty = fy - j, d = this.webH;
-      const a = d[j * n + i], c2 = d[j * n + i + 1], e = d[(j + 1) * n + i], f = d[(j + 1) * n + i + 1];
-      return a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f) * tx * ty;
+      const a = d[j * n + i], c2 = d[j * n + i + 1], e = d[(j + 1) * n + i], f2 = d[(j + 1) * n + i + 1];
+      return a + (c2 - a) * tx + (e - a) * ty + (a - c2 - e + f2) * tx * ty;
     }
     webIsWater(mx, my) {
       const i = Math.round((mx - this.wx0) / this.wg), j = Math.round((my - this.wy0) / this.wg), n = this.wn;
@@ -6942,7 +6942,151 @@
     // Nearest road on the ground to (mx,my) within ~60 m (bridge decks are not counted: see nearestDeck).  Result in
     // this._nr; returns edge distance (centre distance - half width).
     nearestRoad(mx, my) {
-      return this._near(mx, my, false, this._nr);
+      const K = this._blk && this._blk.size ? this._blockAt(mx, my) : null;
+      return K ? this._nearIn(mx, my, K, this._nr) : this._near(mx, my, false, this._nr);
+    }
+    // ---- many questions close together.  A worker's job asks for the nearest road many thousands of times, most of them a
+    // metre or two from the last.  With blocks on, the second question in a square of `size` metres sets out in a row the few
+    // ways that can matter anywhere in it, and it and the rest there are answered from those alone: nearestRoad, to the last bit,
+    // and crossingAt.  across: about how wide a square should be (it is brought to 4, 8, 16, 32 or 64 m, so that one lies in one
+    // cell of the region's grid), or 0 for none; dense: every square will be asked in many times, so its ways are set out for the
+    // first.  Every call starts afresh, as nothing here notices a region's ways being changed
+    blocks(across2, dense = false) {
+      if (!across2 && !this._blk) return;
+      const S = this._blk || (this._blk = { size: 0, dense: false, id: new Int32Array(4096), on: new Uint8Array(4096), K: new Array(4096).fill(null), wid: new Int32Array(256), W: new Array(256).fill(null) });
+      S.size = across2 ? 2 ** clamp2(Math.round(Math.log2(across2)), 2, 6) : 0;
+      S.dense = dense;
+      S.id.fill(-1);
+      S.on.fill(0);
+      S.wid.fill(-1);
+    }
+    _blockAt(mx, my) {
+      const reg = this.pinned, S = this._blk;
+      if (!reg || !reg.nRoads) return null;
+      const lx = mx - reg.x0 + RM, ly = my - reg.y0 + RM, size = S.size, bx = Math.floor(lx / size), by = Math.floor(ly / size), n = RCELL / size, wide = reg.gw * n;
+      if (!(bx >= 0 && by >= 0 && bx < wide && by < wide)) return null;
+      const q = (by & 63) << 6 | bx & 63, id = by * 65536 + bx;
+      if (S.id[q] !== id) {
+        S.id[q] = id;
+        S.on[q] = 0;
+        if (!S.dense) return null;
+      }
+      if (!S.on[q]) {
+        const c2 = Math.floor(by / n) * reg.gw + Math.floor(bx / n);
+        let items = reg.gitems, a = reg.gstart[c2], e = reg.gstart[c2 + 1];
+        if (size <= 16 && e - a > 20) {
+          const wx = bx >> 2, wy = by >> 2, j = (wy & 15) << 4 | wx & 15, wide2 = size * 4;
+          if (S.wid[j] !== wy * 65536 + wx) {
+            S.wid[j] = wy * 65536 + wx;
+            S.W[j] = this._setOut(reg, items, a, e, (wx + 0.5) * wide2 - RM, (wy + 0.5) * wide2 - RM, wide2 * 0.70711, S.W[j]);
+          }
+          items = S.W[j].li;
+          a = 0;
+          e = S.W[j].n;
+        }
+        S.on[q] = 1;
+        S.K[q] = this._setOut(reg, items, a, e, (bx + 0.5) * size - RM, (by + 0.5) * size - RM, size * 0.70711, S.K[q]);
+      }
+      return S.K[q];
+    }
+    // Of the ways' pieces items[a] to items[e - 1] of region reg those that can matter within r of (lx, ly), in the same order.  A way's edge moves by
+    // no more than the point does, so one can be the nearest somewhere there only if its edge at the middle is within 2 r of the
+    // nearest edge there, can have a point on its paving only if that is under r, and is within 12 m (crossingAt) only under
+    // 12 + r; and the streets' own nearest edge (_nr.u) is sought among the streets alone
+    _setOut(reg, items, a, e, lx, ly, r, K) {
+      const px = reg.px, py = reg.py, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun, rCls = reg.rCls;
+      if (!K || K.room < e - a) {
+        const room = Math.max(32, e - a);
+        K = { room, n: 0, reg: null, li: new Int32Array(room), k: new Int32Array(room * 2), f: new Float64Array(room * 7), ed: new Float64Array(room) };
+      }
+      const li = K.li, ed = K.ed, f2 = K.f, k = K.k, opening = !!reg.frenchRiver;
+      let n = 0, emin = 1e9, smin = 1e9;
+      for (let q = a; q < e; q++) {
+        const pi = items[q], ri = segR[pi];
+        if (rTun[ri] || rEnd[ri] !== 0) continue;
+        const ax2 = px[pi], ay = py[pi], dx = px[pi + 1] - ax2, dy = py[pi + 1] - ay, l2 = dx * dx + dy * dy, ux = lx - ax2, uy = ly - ay;
+        let t = l2 > 0 ? (ux * dx + uy * dy) / l2 : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ex = ux - dx * t, ey = uy - dy * t, edge = Math.sqrt(ex * ex + ey * ey) - rHw[ri];
+        ed[n] = edge;
+        li[n++] = pi;
+        if (opening && (ri === 253 || ri === 1450)) continue;
+        if (edge < emin) emin = edge;
+        if (edge < smin && rCls[ri] < 14) smin = edge;
+      }
+      const near = Math.max(12 + r, emin + 2 * r) + 0.01, street = Math.max(12 + r, smin + 2 * r) + 0.01;
+      let m = 0;
+      for (let i = 0; i < n; i++) {
+        const pi = li[i], ri = segR[pi], cl = rCls[ri];
+        if (!(ed[i] < near || cl < 14 && ed[i] < street)) continue;
+        const p = m * 7, dx = px[pi + 1] - px[pi], dy = py[pi + 1] - py[pi];
+        f2[p] = px[pi];
+        f2[p + 1] = py[pi];
+        f2[p + 2] = dx;
+        f2[p + 3] = dy;
+        f2[p + 4] = dx * dx + dy * dy;
+        f2[p + 5] = rHw[ri];
+        f2[p + 6] = Math.hypot(dx, dy);
+        k[m * 2] = ri;
+        k[m * 2 + 1] = cl;
+        li[m++] = pi;
+      }
+      K.n = m;
+      K.reg = reg;
+      return K;
+    }
+    // _near for the ground's roads, from a block's few
+    _nearIn(mx, my, K, o) {
+      const reg = K.reg, lx = mx - reg.x0, ly = my - reg.y0, f2 = K.f, k = K.k, n = K.n;
+      let best = 1e9, bq = -1, bt = 0, bd = 0, bx = 0, by = 0, bpr = 99, umin = 1e9, firstRoad = -1, shared = false, highway = false;
+      let lim = 1e9;
+      const opening = reg.frenchRiver && inGreatOpening(mx, my);
+      for (let q = 0, p2 = 0; q < n; q++, p2 += 7) {
+        if (opening && (k[q * 2] === 253 || k[q * 2] === 1450)) continue;
+        const dx2 = f2[p2 + 2], dy2 = f2[p2 + 3], l2 = f2[p2 + 4], hw = f2[p2 + 5], ux = lx - f2[p2], uy = ly - f2[p2 + 1];
+        let t = l2 > 0 ? (ux * dx2 + uy * dy2) / l2 : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ex = ux - dx2 * t, ey = uy - dy2 * t, d2 = ex * ex + ey * ey, w = lim + hw;
+        if (d2 > w * w) continue;
+        const d = Math.sqrt(d2), edge = d - hw, cl = k[q * 2 + 1];
+        if (edge < 0 && cl <= 9) {
+          if (cl <= 3 || K.li[q] === reg.rampContinuation) highway = true;
+          if (firstRoad < 0) firstRoad = k[q * 2];
+          else if (firstRoad !== k[q * 2]) shared = true;
+        }
+        if (edge < umin && cl < 14) umin = edge;
+        const pr = edge < 0 ? ROAD_RANK[cl] : 99;
+        if (pr < bpr || pr === bpr && edge < best) {
+          bpr = pr;
+          best = edge;
+          bq = q;
+          bt = t;
+          bd = d;
+          bx = ux;
+          by = uy;
+        }
+        lim = Math.max(best, umin, 0) + 1e-6;
+      }
+      o.hwOverlap = shared && highway;
+      o.u = umin;
+      if (bq < 0) {
+        o.road = -1;
+        o.d = 1e9;
+        o.reg = null;
+        return 1e9;
+      }
+      const p = bq * 7, dx = f2[p + 2], dy = f2[p + 3], len2 = f2[p + 6], il = len2 > 0 ? 1 / len2 : 0, ri = k[bq * 2], pi = K.li[bq], side = bx * dy - by * dx >= 0 ? 1 : -1;
+      o.d = bd;
+      o.road = ri;
+      o.reg = reg;
+      o.hw = f2[p + 5];
+      o.side = side;
+      const zt = reg.rampBend && reg.rStart[ri] === reg.rampBend.start ? rampStation(reg.rampBend, pi, bt, side, bd, len2) : bt;
+      o.z = reg.pz[pi] + (reg.pz[pi + 1] - reg.pz[pi]) * zt;
+      o.s = reg.cum[pi] + len2 * bt;
+      o.tx = dx * il;
+      o.ty = dy * il;
+      return best;
     }
     // The same, from the short list nearCands made for a spot near (mx, my) in region reg: the same answer wherever it
     // is under the limit that list was made for (worker.js's road texture, which asks for every texel of a tile)
@@ -6998,6 +7142,22 @@
     // point is on, else the nearest).  A tunnel's floor runs the full width between its walls (half width + WALL_GAP).
     nearestTunnel(mx, my, zmax = 1e9) {
       return this._near(mx, my, true, this._nt, zmax, true);
+    }
+    // Can the edge of a tunnel's floor be under lim anywhere within r of (mx, my)?  (false: it cannot)
+    tunnelWithin(mx, my, r, lim) {
+      const reg = this.regionAt(mx, my), c2 = reg && reg.nTun ? this.cellOf(reg, mx, my) : -1;
+      if (c2 < 0) return !!(reg && reg.nTun);
+      const lx = mx - reg.x0, ly = my - reg.y0, px = reg.px, py = reg.py, items = reg.gitems, segR = reg.segR;
+      for (let q = reg.gstart[c2]; q < reg.gstart[c2 + 1]; q++) {
+        const pi = items[q], ri = segR[pi];
+        if (!reg.rTun[ri]) continue;
+        const ax2 = px[pi], ay = py[pi], dx = px[pi + 1] - ax2, dy = py[pi + 1] - ay, l2 = dx * dx + dy * dy, ux = lx - ax2, uy = ly - ay, w = lim + r + reg.rHw[ri] + 1 + WALL_GAP;
+        let t = l2 > 0 ? (ux * dx + uy * dy) / l2 : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const ex = ux - dx * t, ey = uy - dy * t;
+        if (ex * ex + ey * ey < w * w) return true;
+      }
+      return false;
     }
     // Nearest deck of a road (not a railway's), in this._nd.
     nearestRoadDeck(mx, my) {
@@ -7367,6 +7527,13 @@
       o.big = false;
       o.hw = 0;
       if (!reg || nr.road < 0) return o;
+      if (!li && this._blk && this._blk.size && reg === this.pinned) {
+        const K = this._blockAt(mx, my);
+        if (K) {
+          li = K.li;
+          ln = K.n;
+        }
+      }
       const lx = mx - reg.x0, ly = my - reg.y0, gw = reg.gw;
       const cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
       if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return o;
@@ -7391,10 +7558,17 @@
       }
       return o;
     }
-    // (li, ln: the short list nearestRoadIn was given; then the answer is the same wherever it is under that list's limit)
+    // (li, ln: the short list nearestRoadIn was given, or a block's: then the answer is the same wherever it is under 12 m)
     outrankedBy(mx, my, li = null, ln = 0) {
       const nr = this._nr, reg = nr.reg;
       if (!reg || nr.road < 0) return 1e9;
+      if (!li && this._blk && this._blk.size && reg === this.pinned) {
+        const K = this._blockAt(mx, my);
+        if (K) {
+          li = K.li;
+          ln = K.n;
+        }
+      }
       const lx = mx - reg.x0, ly = my - reg.y0, gw = reg.gw;
       const cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
       if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return 1e9;
@@ -7559,6 +7733,16 @@
       const cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
       if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return h;
       const c2 = cy * gw + cx, e = reg.gstart[c2 + 1], px = reg.px, py = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, cum = reg.cum;
+      const seen = reg.deckCells || (reg.deckCells = new Uint8Array(gw * gw));
+      if (!seen[c2]) {
+        let any = 1;
+        for (let q = reg.gstart[c2]; q < e; q++) if (rEnd[segR[items[q]]]) {
+          any = 2;
+          break;
+        }
+        seen[c2] = any;
+      }
+      if (seen[c2] === 1) return h;
       const nr = this._nr, nrz = nr && nr.road >= 0 ? nr.z : 1e9, nre = nr && nr.road >= 0 ? nr.d - nr.hw : 1e9;
       for (let q = reg.gstart[c2]; q < e; q++) {
         const pi = items[q], ri = segR[pi], en = rEnd[ri];
@@ -8331,9 +8515,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let i = 0; i < 3; i++) M3.W[i] = Math.pow(c2[i] / 255, 2.2);
       M3.W[3] = 0;
     }
-    function box2(c2, x0, x1, y0, y1, z0, z1, f = 63) {
+    function box2(c2, x0, x1, y0, y1, z0, z1, f2 = 63) {
       paint2(c2);
-      M3.box(x0, x1, y0, y1, z0, z1, f);
+      M3.box(x0, x1, y0, y1, z0, z1, f2);
     }
     function quad5(c2, a, b, d, e, n) {
       paint2(c2);
@@ -8386,9 +8570,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
     }
     function vault(c2, x, y, z, r, back, inside2) {
-      const p = (a, f) => {
+      const p = (a, f2) => {
         const h = y + r * Math.sin(a);
-        return [x + r * Math.cos(a), h, f ? z : back(h)];
+        return [x + r * Math.cos(a), h, f2 ? z : back(h)];
       };
       for (let i = 0; i < 12; i++) {
         const a = i * PI2 / 12, b = (i + 1) * PI2 / 12, t = (a + b) * 0.5, d = inside2 ? -1 : 1;
@@ -8854,17 +9038,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       arch(CAP2, 0, h, z2 + 0.03, 0.32, 0.032);
     }
     frame3(0, 0, 0);
-    function ring2(c2, n, a, b, h, k, f = 1, g = 1) {
+    function ring2(c2, n, a, b, h, k, f2 = 1, g = 1) {
       const pt = (i, t, H) => [a * t * sin((i - 0.5) * 2 * PI3 / n), H, b * t * cos((i - 0.5) * 2 * PI3 / n)];
       for (let i = 0; i < n; i++) {
         const u = i * 2 * PI3 / n;
         quad5(
           c2,
-          pt(i, f, h),
-          pt(i + 1, f, h),
+          pt(i, f2, h),
+          pt(i + 1, f2, h),
           pt(i + 1, g, k),
           pt(i, g, k),
-          [sin(u) / a, (f - g) / (k - h) * cos(PI3 / n), cos(u) / b]
+          [sin(u) / a, (f2 - g) / (k - h) * cos(PI3 / n), cos(u) / b]
         );
       }
     }
@@ -8877,17 +9061,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const shape = (t) => [cos(t), drumY + 0.08 + (crown - drumY - 0.08) * sin(t)];
     for (let j = 0; j < 9; j++) {
-      const [f, h] = shape(1.423 * j / 9), [g, k] = shape(1.423 * (j + 1) / 9);
-      ring2(j === 0 ? COPPER2 : GREEN, 48, ax, az, h, k, f, g);
+      const [f2, h] = shape(1.423 * j / 9), [g, k] = shape(1.423 * (j + 1) / 9);
+      ring2(j === 0 ? COPPER2 : GREEN, 48, ax, az, h, k, f2, g);
       for (let i = 0; i < 24; i++) {
         const a = i * PI3 / 12, pt = (q, H, w2) => [ax * q * sin(a) + w2 * cos(a), H + 0.038, az * q * cos(a) - w2 * sin(a)];
         quad5(
           SEAM,
-          pt(f, h, -0.026),
-          pt(f, h, 0.026),
+          pt(f2, h, -0.026),
+          pt(f2, h, 0.026),
           pt(g, k, 0.026),
           pt(g, k, -0.026),
-          [sin(a) / ax, (f - g) / (k - h), cos(a) / az]
+          [sin(a) / ax, (f2 - g) / (k - h), cos(a) / az]
         );
       }
     }
@@ -8940,7 +9124,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const save = M3.oy;
     M3.oy += lift;
     const { frame: frame3, box: box2, quad: quad5, panel, drum, stroke, arch, finish } = civicKit(M3, seed);
-    const west2 = () => frame3(0, 0, PI4 / 2), south3 = () => frame3(0, 0, PI4);
+    const west2 = () => frame3(0, 0, PI4 / 2), south4 = () => frame3(0, 0, PI4);
     const terrain = (u, v) => env.groundAt(u, v) - lift;
     const floor = Math.min(3.59, Math.max(3.22, terrain(-11.53, -12) + 0.32));
     function sash(x, y, z, w = 0.84, h = 1.29, shutters = true, rows2 = 6) {
@@ -8980,10 +9164,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const v = y + 0.115 + j * (h - 0.16) / 3;
           box2(pan, u - w * 0.174, u + w * 0.174, v, v + (h - 0.16) / 3 - 0.087, z + 0.09, z + 0.112, 31);
         }
-        const f = x + s2 * (w / 2 + 0.119);
-        box2(CREAM, f - 0.084, f + 0.084, y, y + h + 0.065, z - 0.011, z + 0.154, 31);
+        const f2 = x + s2 * (w / 2 + 0.119);
+        box2(CREAM, f2 - 0.084, f2 + 0.084, y, y + h + 0.065, z - 0.011, z + 0.154, 31);
         if (deep) for (const dx of [-0.043, 0, 0.043])
-          stroke(GREY2, f + dx, y + 0.12, f + dx, y + h - 0.14, z + 0.156, 0.016);
+          stroke(GREY2, f2 + dx, y + 0.12, f2 + dx, y + h - 0.14, z + 0.156, 0.016);
       }
       box2(CREAM, a - 0.24, b + 0.24, y + h + 0.013, y + h + 0.103, z, z + 0.21, 31);
       box2([137, 108, 54], b - 0.106, b - 0.046, y + 0.88, y + 0.965, z + 0.091, z + 0.155, 31);
@@ -8994,9 +9178,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       drum(CREAM, x, z, t - 0.164, 0.088, r2 * 0.84, r2 * 1.17, 10);
       box2(CREAM, x - r2 * 1.29, x + r2 * 1.29, t - 0.079, t, z - r2 * 1.29, z + r2 * 1.29);
     }
-    function gable(l2, r2, b, f, h, top, ridge2, wall3, trim2 = CREAM, back = h) {
+    function gable(l2, r2, b, f2, h, top, ridge2, wall3, trim2 = CREAM, back = h) {
       const a = l2 - 0.18, d = r2 + 0.18, peak2 = top + 0.054;
-      for (const [z, side, eave2] of [[b, -1, back], [f, 1, h]]) {
+      for (const [z, side, eave2] of [[b, -1, back], [f2, 1, h]]) {
         const end = z + side * 0.24, low = eave2 + 0.054 - 0.24 * (top - eave2) / Math.abs(z - ridge2);
         quad5(ROOF3, [a, low, end], [d, low, end], [d, peak2, ridge2], [a, peak2, ridge2], [0, Math.abs(end - ridge2), side * (peak2 - low)]);
         quad5(trim2, [a, low - 0.135, end], [d, low - 0.135, end], [d, eave2 - 0.081, z], [a, eave2 - 0.081, z], [0, -1, 0]);
@@ -9007,9 +9191,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       quad5(wall3, [l2, back, b], [r2, back, b], [r2, back + 0.054, b], [l2, back + 0.054, b], [0, 0, -1]);
       if (back > h) quad5(wall3, [l2, h, b], [r2, h, b], [r2, back, b], [l2, back, b], [0, 0, -1]);
-      quad5(wall3, [l2, h, f], [r2, h, f], [r2, h + 0.054, f], [l2, h + 0.054, f], [0, 0, 1]);
+      quad5(wall3, [l2, h, f2], [r2, h, f2], [r2, h + 0.054, f2], [l2, h + 0.054, f2], [0, 0, 1]);
       for (const [x, s2] of [[l2, -1], [r2, 1]])
-        quad5(wall3, [x, h, b], [x, h, f], [x, peak2, ridge2], [x, back + 0.054, b], [s2, 0, 0]);
+        quad5(wall3, [x, h, b], [x, h, f2], [x, peak2, ridge2], [x, back + 0.054, b], [s2, 0, 0]);
       box2(ROOF3, a, d, top + 0.033, top + 0.079, ridge2 - 0.093, ridge2 + 0.093);
     }
     function pediment(x, z, back, h, half4, rise) {
@@ -9098,7 +9282,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     box2(CREAM, e0, e1, 6.005, 6.201, z1 - 0.317, z1 + 0.014);
     for (let x = e0 + 0.1; x < e1; x += 0.393) box2(CREAM, x - 0.056, x + 0.056, 5.924, 6.01, z1 - 0.231, z1 - 0.072, 27);
     pediment(main, z1 + 0.034, 7.565, 6.213, 2.34, 0.566);
-    south3();
+    south4();
     for (const x of [-6.36, -4.2, -2.04, 0.16]) {
       if (x !== -2.04) sash(x, floor + 0.59, 19.55, 0.86, 1.36);
       sash(x, 6.65, 19.55, 0.86, 1.37);
@@ -9401,9 +9585,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let j = 1; j < profile.length; j++) {
         const [u2, z] = profile[j - 1], [v2, d] = profile[j];
         for (const [nx, ny] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
-          const pt = (side, a2, f) => {
+          const pt = (side, a2, f2) => {
             const X2 = x + (0.275 - a2) * (nx + side * ny), Y = y + 0.5 * h + (0.5 * h - a2) * (ny - side * nx) - g;
-            return M3.v(X2, Y, f, nx * (d - z), ny * (d - z), v2 - u2, X2, Y);
+            return M3.v(X2, Y, f2, nx * (d - z), ny * (d - z), v2 - u2, X2, Y);
           };
           M3.quad(pt(-1, u2, z), pt(1, u2, z), pt(1, v2, d), pt(-1, v2, d));
         }
@@ -9821,9 +10005,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       edge(c2 * r[j] + s2 * r[j + 1], c2 * r[j + 1] - s2 * r[j], c2 * r[i] + s2 * r[i + 1], c2 * r[i + 1] - s2 * r[i], true);
     for (let i = 6; i < p.length; i += 3) for (let j = 3; j < i; j += 3) for (let k = 0; k < j; k += 3) {
       const a = p[i] - p[j], b = p[i + 1] - p[j + 1], z = p[j + 2] - p[i + 2];
-      const d = p[i] - p[k], e = p[i + 1] - p[k + 1], f = p[k + 2] - p[i + 2];
+      const d = p[i] - p[k], e = p[i + 1] - p[k + 1], f2 = p[k + 2] - p[i + 2];
       const det = a * e - b * d;
-      if (Math.abs(det) > 1e-10) visit((e * z - b * f) / det, (a * f - d * z) / det, false);
+      if (Math.abs(det) > 1e-10) visit((e * z - b * f2) / det, (a * f2 - d * z) / det, false);
     }
     if (!Number.isFinite(peak2)) return null;
     const turn = Math.max(right - left, far - near) > 0.15 ? Number(right - left > far - near) : null;
@@ -10013,14 +10197,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   var grids = /* @__PURE__ */ new WeakMap();
   var cell = (x) => Math.floor(x / 48);
-  function barrierGrid(f) {
-    if (grids.has(f)) return grids.get(f);
+  function barrierGrid(f2) {
+    if (grids.has(f2)) return grids.get(f2);
     const grid3 = /* @__PURE__ */ new Map();
-    for (let g = 0; g < f.nB; g++) {
-      const end = f.bStart[g] + f.bCount[g];
-      const radius2 = f.bKind[g] === 1 ? 0.06 : f.bKind[g] === 2 ? 0.5 : 0.35;
-      for (let j = f.bStart[g] + 1; j < end; j++) {
-        const x = cell(f.bx[j - 1]), X = cell(f.bx[j]), y = cell(f.by[j - 1]), Y = cell(f.by[j]);
+    for (let g = 0; g < f2.nB; g++) {
+      const end = f2.bStart[g] + f2.bCount[g];
+      const radius2 = f2.bKind[g] === 1 ? 0.06 : f2.bKind[g] === 2 ? 0.5 : 0.35;
+      for (let j = f2.bStart[g] + 1; j < end; j++) {
+        const x = cell(f2.bx[j - 1]), X = cell(f2.bx[j]), y = cell(f2.by[j - 1]), Y = cell(f2.by[j]);
         for (let i = Math.min(x, X); i <= Math.max(x, X); i++) for (let k = Math.min(y, Y); k <= Math.max(y, Y); k++) {
           const key3 = i * 65536 + k;
           let bin = grid3.get(key3);
@@ -10029,7 +10213,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
     }
-    grids.set(f, grid3);
+    grids.set(f2, grid3);
     return grid3;
   }
   function obstructed(env, wall3, outline, u, v, half4, start, end) {
@@ -10040,9 +10224,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (cuts(y2 * nu - x2 * nv, x2 * nu + y2 * nv, Y * nu - X * nv, X * nu + Y * nv, half4 - 0.06, start + 0.04, end)) return true;
       }
     }
-    const f = env.reg?.feat;
-    if (!f?.nB) return false;
-    const grid3 = barrierGrid(f);
+    const f2 = env.reg?.feat;
+    if (!f2?.nB) return false;
+    const grid3 = barrierGrid(f2);
     const x = env.mx - env.reg.x0 + env.ca * u - env.sa * v, y = env.my - env.reg.y0 + env.sa * u + env.ca * v;
     const nx = env.ca * nu - env.sa * nv, ny = env.sa * nu + env.ca * nv;
     const x0 = x + nx * start, x1 = x + nx * end, y0 = y + ny * start, y1 = y + ny * end, pad2 = half4 + 0.55;
@@ -10052,7 +10236,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (!bin) continue;
         for (let k = 0; k < bin.length; k += 2) {
           const p = bin[k], r = bin[k + 1];
-          const a = f.bx[p - 1] - x, b = f.by[p - 1] - y, A = f.bx[p] - x, B = f.by[p] - y;
+          const a = f2.bx[p - 1] - x, b = f2.by[p - 1] - y, A = f2.bx[p] - x, B = f2.by[p] - y;
           if (cuts(b * nx - a * ny, a * nx + b * ny, B * nx - A * ny, A * nx + B * ny, half4 + r, start - r, end + r)) return true;
         }
       }
@@ -10488,6 +10672,12 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return out;
   }
+  var put4 = (to, at2, a) => {
+    to[at2] = a[0];
+    to[at2 + 1] = a[1];
+    to[at2 + 2] = a[2];
+    to[at2 + 3] = a[3];
+  };
   var Mesh = class {
     constructor() {
       this.n = 0;
@@ -10556,24 +10746,29 @@ uniform vec4 uApron[${capacity * 2}];
     // by mistake) would wrap past 127 and point somewhere else, and tri() winds the triangles by it
     v(pu, py, pv, nu, ny, nv, tu, tv) {
       if (this.n === this.cap) this.grow();
-      const i = this.n++, p = this.pos, q = this.nor;
-      p[i * 3] = this.ox + this.ux * pu + this.vx * pv;
-      p[i * 3 + 1] = this.oy + py;
-      p[i * 3 + 2] = this.oz + this.uz * pu + this.vz * pv;
-      const wx = this.ux * nu + this.vx * nv, wz = this.uz * nu + this.vz * nv, nl = 127 / (Math.hypot(wx, ny, wz) || 1);
-      q[i * 4] = Math.round(wx * nl);
-      q[i * 4 + 1] = Math.round(ny * nl);
-      q[i * 4 + 2] = Math.round(wz * nl);
-      this.uv[i * 2] = tu;
-      this.uv[i * 2 + 1] = tv;
-      this.w.set(this.W, i * 4);
-      this.m.set(this.M, i * 4);
-      this.c.set(this.C, i * 3);
-      this.k.set(this.K, i * 4);
-      this.j.set(this.J, i * 4);
-      this.t.set(this.T, i * 4);
-      for (let k = 0; k < this.packs; k++) this.rows[k].set(this.L.subarray(4 * k, 4 * k + 4), i * 4);
-      this.dd.set(this.D, i * 4);
+      const i = this.n++, p = this.pos, q = this.nor, o = i * 4, o3 = i * 3, ux = this.ux, uz = this.uz, vx = this.vx, vz = this.vz, uv = this.uv, c2 = this.c, C3 = this.C;
+      p[o3] = this.ox + ux * pu + vx * pv;
+      p[o3 + 1] = this.oy + py;
+      p[o3 + 2] = this.oz + uz * pu + vz * pv;
+      const wx = ux * nu + vx * nv, wz = uz * nu + vz * nv, nl = 127 / (Math.hypot(wx, ny, wz) || 1);
+      q[o] = Math.round(wx * nl);
+      q[o + 1] = Math.round(ny * nl);
+      q[o + 2] = Math.round(wz * nl);
+      uv[i * 2] = tu;
+      uv[i * 2 + 1] = tv;
+      c2[o3] = C3[0];
+      c2[o3 + 1] = C3[1];
+      c2[o3 + 2] = C3[2];
+      put4(this.w, o, this.W);
+      put4(this.m, o, this.M);
+      put4(this.k, o, this.K);
+      put4(this.j, o, this.J);
+      put4(this.t, o, this.T);
+      put4(this.dd, o, this.D);
+      for (let k = 0; k < this.packs; k++) {
+        const to = this.rows[k], L2 = this.L;
+        for (let j = 0; j < 4; j++) to[o + j] = L2[4 * k + j];
+      }
       return i;
     }
     tri(a, b, c2) {
@@ -10598,8 +10793,8 @@ uniform vec4 uApron[${capacity * 2}];
     }
     // a planar quad from four corners [u, y, v], normal given, texture coordinates from two axes in the plane
     face(P0, P1, P2, P3, n, ta, tb) {
-      const f = (P4) => this.v(P4[0], P4[1], P4[2], n[0], n[1], n[2], P4[0] * ta[0] + P4[1] * ta[1] + P4[2] * ta[2], P4[0] * tb[0] + P4[1] * tb[1] + P4[2] * tb[2]);
-      this.quad(f(P0), f(P1), f(P2), f(P3));
+      const f2 = (P4) => this.v(P4[0], P4[1], P4[2], n[0], n[1], n[2], P4[0] * ta[0] + P4[1] * ta[1] + P4[2] * ta[2], P4[0] * tb[0] + P4[1] * tb[1] + P4[2] * tb[2]);
+      this.quad(f2(P0), f2(P1), f2(P2), f2(P3));
     }
     // an axis-aligned box in the building frame (u0..u1, y0..y1, v0..v1); which = faces to emit: bits +u,-u,+y,-y,+v,-v
     box(u0, u1, y0, y1, v0, v1, which = 63) {
@@ -11208,8 +11403,8 @@ uniform vec4 uApron[${capacity * 2}];
           if (b - a < 0.095) return;
           const cuts2 = [a, ...posts.filter((x) => x > a + 0.114 && x < b - 0.114), b];
           for (let i = 1; i < cuts2.length; i++) {
-            const f = (i === 1 ? flags & LEFT : 0) | (i === cuts2.length - 1 ? flags & RIGHT : 0);
-            member(M3, point2(cuts2[i - 1], dep - 0.084), point2(cuts2[i], dep - 0.084), fy, 0, style, f);
+            const f2 = (i === 1 ? flags & LEFT : 0) | (i === cuts2.length - 1 ? flags & RIGHT : 0);
+            member(M3, point2(cuts2[i - 1], dep - 0.084), point2(cuts2[i], dep - 0.084), fy, 0, style, f2);
           }
           if (flags & RIGHT) linked[0] = true;
           if (flags & LEFT) linked[1] = true;
@@ -11658,16 +11853,16 @@ uniform vec4 uApron[${capacity * 2}];
       )) u = from;
       add(lay, u, best, from);
     }
-    const sash = F.rowSash ? 0.56 : 0.46, half4 = (g) => g[1] ? 2.45 : 1.3, low = (f) => f === 0 || f === 1 && F.split;
+    const sash = F.rowSash ? 0.56 : 0.46, half4 = (g) => g[1] ? 2.45 : 1.3, low = (f2) => f2 === 0 || f2 === 1 && F.split;
     const moved = [];
     const keep = (lay, list, entry, u, from) => {
       if (u !== from) moved.push([lay, list, list.length, from]);
       list.push(entry);
     };
-    for (let f = 0; f < 3; f++) for (const q of F.win[f]) place(q, 0.55, (lay, u, s2, from) => {
-      keep(lay, lay.win[f], u, u, from);
-      lay.q[f].push(q);
-    }, "sash", f);
+    for (let f2 = 0; f2 < 3; f2++) for (const q of F.win[f2]) place(q, 0.55, (lay, u, s2, from) => {
+      keep(lay, lay.win[f2], u, u, from);
+      lay.q[f2].push(q);
+    }, "sash", f2);
     for (const q of F.attic) place(q, 0.45, (lay, u) => {
       lay.attic.push(u);
       lay.q[3].push(q);
@@ -11680,7 +11875,7 @@ uniform vec4 uApron[${capacity * 2}];
       let crowded;
       if (car) {
         const hw = half4(list[k]);
-        crowded = lay.doors.some((c2) => near(c2, hw + 0.7)) || list.some((g, j) => j !== k && near(g[0], hw + half4(g) + 0.24)) || lay.win.some((row, f) => low(f) && row.some((c2) => near(c2, hw + sash + 0.1) && Math.abs(from - c2) >= hw + 0.25));
+        crowded = lay.doors.some((c2) => near(c2, hw + 0.7)) || list.some((g, j) => j !== k && near(g[0], hw + half4(g) + 0.24)) || lay.win.some((row, f2) => low(f2) && row.some((c2) => near(c2, hw + sash + 0.1) && Math.abs(from - c2) >= hw + 0.25));
       } else {
         crowded = list.some((c2, j) => j !== k && near(c2, 2 * sash + 0.09)) || low(lay.win.indexOf(list)) && (lay.doors.some((c2) => near(c2, sash + 1.005)) || lay.gar.some((g) => near(g[0], half4(g) + sash + 0.1)));
       }
@@ -11769,7 +11964,7 @@ uniform vec4 uApron[${capacity * 2}];
         back.push({ n, st: st2, s0, s1, d0, d1, rows: [[], [], []], attic: [] });
     });
     if (!back.length) return null;
-    const can = (b, f) => wallStoreys(cls, b.st.eave, storeys, f > 1 ? [[], [0], [0]] : [[], [0], []]) > f;
+    const can = (b, f2) => wallStoreys(cls, b.st.eave, storeys, f2 > 1 ? [[], [0], [0]] : [[], [0], []]) > f2;
     const packed = (len2, x) => Math.round(x * 250 / len2) * len2 / 250;
     const gableAt = (st2, x) => {
       if (!st2.gable || cls === 4 || Math.min(x, st2.len - x) <= 1.6 + st2.len / 500 + 1e-6) return false;
@@ -11790,21 +11985,21 @@ uniform vec4 uApron[${capacity * 2}];
     for (const [i, lay] of lays) {
       const [u0, v0, u1, v1, len2] = walls[i], [s0, d0] = onFace(u0, v0), [s1, d1] = onFace(u1, v1);
       if (!(s1 - s0 > 1e-6)) continue;
-      for (let f = 1; f < 3; f++) lay.win[f].forEach((u, k) => {
+      for (let f2 = 1; f2 < 3; f2++) lay.win[f2].forEach((u, k) => {
         const pc = pieces.find((p) => p.i === i && u >= p.a0 - 1e-6 && u <= p.a1 + 1e-6);
-        if (!pc || f < pc.lev) return;
+        if (!pc || f2 < pc.lev) return;
         const center2 = Math.round(u * 250 / len2) * len2 / 250;
-        if (pieces.some((p) => p.i === i && f < p.lev && p.a0 < center2 + room && p.a1 > center2 - room)) return;
-        const s2 = lay.q[f][k] * W, t = (s2 - s0) / (s1 - s0);
+        if (pieces.some((p) => p.i === i && f2 < p.lev && p.a0 < center2 + room && p.a1 > center2 - room)) return;
+        const s2 = lay.q[f2][k] * W, t = (s2 - s0) / (s1 - s0);
         if (Math.abs(t * len2 - u) > most + len2 / 250) return;
         const depth2 = d0 + (d1 - d0) * clamp2(t, 0, 1);
         let best = null;
         for (const b of back) {
-          if (s2 < b.s0 || s2 > b.s1 || !can(b, f)) continue;
+          if (s2 < b.s0 || s2 > b.s1 || !can(b, f2)) continue;
           const x = (s2 - b.s0) / (b.s1 - b.s0), d = b.d0 + (b.d1 - b.d0) * x;
           if (d < depth2 - 0.3 && (!best || d > best.d)) best = { b, d, x: x * b.st.len };
         }
-        if (best) best.b.rows[f].push(best.x);
+        if (best) best.b.rows[f2].push(best.x);
       });
       lay.attic.forEach((u, k) => {
         const pc = pieces.find((p) => p.i === i && u >= p.a0 - 1e-6 && u <= p.a1 + 1e-6);
@@ -11846,13 +12041,13 @@ uniform vec4 uApron[${capacity * 2}];
       });
       for (let pass = 0; pass < 4; pass++) {
         const lev = wallStoreys(cls, st2.eave, storeys, rows2), fh = Math.max((st2.eave - found - KNEE2[cls]) / lev, 2.2);
-        const next = rows2.map((row, f) => f >= lev ? [] : row.filter((x) => {
-          const top = found + f * fh + sill - SILL_CLEARANCE;
+        const next = rows2.map((row, f2) => f2 >= lev ? [] : row.filter((x) => {
+          const top = found + f2 * fh + sill - SILL_CLEARANCE;
           const center2 = packed(len2, x);
-          if (f === 2 && lev > 3) return false;
+          if (f2 === 2 && lev > 3) return false;
           return st2.under(center2 - sash) <= top && st2.under(center2) <= top && st2.under(center2 + sash) <= top;
         }));
-        const settled = next.every((row, f) => row.length === rows2[f].length);
+        const settled = next.every((row, f2) => row.length === rows2[f2].length);
         rows2 = next;
         if (!settled) continue;
         const atticOnly = !(rows2[1].length || rows2[2].length);
@@ -11886,7 +12081,7 @@ uniform vec4 uApron[${capacity * 2}];
       return;
     }
     M3.anyLay = true;
-    for (let f = 0; f < 3; f++) openings(M3, f, lay.win[f], len2);
+    for (let f2 = 0; f2 < 3; f2++) openings(M3, f2, lay.win[f2], len2);
     openings(M3, 3, lay.attic, len2);
     M3.D[0] = lay.doors.length > 1 ? 32768 | Math.min(Math.round(lay.doors[1] * 10), 16383) : 0;
     for (let g = 0; g < 2; g++) {
@@ -12499,10 +12694,10 @@ uniform vec4 uApron[${capacity * 2}];
     p = [p[0] / pl, p[1] / pl, p[2] / pl];
     const q = [d[1] * p[2] - d[2] * p[1], d[2] * p[0] - d[0] * p[2], d[0] * p[1] - d[1] * p[0]];
     const sides = [[p, q], [q, [-p[0], -p[1], -p[2]]], [[-p[0], -p[1], -p[2]], [-q[0], -q[1], -q[2]]], [[-q[0], -q[1], -q[2]], p]];
-    for (const [e, f] of sides) {
-      const n = [e[0] + f[0], e[1] + f[1], e[2] + f[2]], nl = Math.hypot(n[0], n[1], n[2]) || 1;
+    for (const [e, f2] of sides) {
+      const n = [e[0] + f2[0], e[1] + f2[1], e[2] + f2[2]], nl = Math.hypot(n[0], n[1], n[2]) || 1;
       const v = (o, w) => M3.v(o[0] + w[0] * r, o[1] + w[1] * r, o[2] + w[2] * r, n[0] / nl, n[1] / nl, n[2] / nl, 0, 0);
-      M3.quad(v(a, e), v(b, e), v(b, f), v(a, f));
+      M3.quad(v(a, e), v(b, e), v(b, f2), v(a, f2));
     }
   }
   function box6(M3, cu, cv, eu, ew, a, b, y0, y1) {
@@ -12697,8 +12892,8 @@ uniform vec4 uApron[${capacity * 2}];
     for (let r = 0; r < SHRUB_RINGS.length; r++) {
       const [hf, rf, ny] = SHRUB_RINGS[r], row = [];
       for (let k = 0; k <= S; k++) {
-        const t = -Math.PI / 2 + k * 2 * Math.PI / S, f = rf * (r === SHRUB_RINGS.length - 1 ? 1 : bump[k]);
-        const x = Math.cos(t) * a * f, z = Math.sin(t) * b * f;
+        const t = -Math.PI / 2 + k * 2 * Math.PI / S, f2 = rf * (r === SHRUB_RINGS.length - 1 ? 1 : bump[k]);
+        const x = Math.cos(t) * a * f2, z = Math.sin(t) * b * f2;
         const nx = Math.cos(t) / a, nz = Math.sin(t) / b, nl = Math.hypot(nx, nz) || 1, sxy = Math.sqrt(Math.max(0, 1 - ny * ny));
         row.push(M3.v(cu + au * x + nu * z, gy + h * hf * (r === SHRUB_RINGS.length - 1 ? 0.96 + 0.08 * bump[0] : 1), cv + av * x + nv * z, (au * nx + nu * nz) / nl * sxy, ny, (av * nx + nv * nz) / nl * sxy, per * k / S, h * hf));
       }
@@ -13139,10 +13334,10 @@ uniform vec4 uApron[${capacity * 2}];
       return top + lift;
     };
     let lo2 = Infinity, hi2 = -Infinity;
-    const hs = [];
+    const hs2 = [];
     for (let k = 0; k < ts.length; k++) {
       const h = H(ts[k]);
-      hs.push(h);
+      hs2.push(h);
       if (h < lo2) lo2 = h;
       if (h > hi2) hi2 = h;
     }
@@ -13158,7 +13353,7 @@ uniform vec4 uApron[${capacity * 2}];
       if (t1 - t0 < 1e-4) continue;
       const ua = u0 + (u1 - u0) * t0, va = v0 + (v1 - v0) * t0, ub = u0 + (u1 - u0) * t1, vb = v0 + (v1 - v0) * t1;
       const a = M3.v(ua, yb, va, nu, 0, nv, len2 * t0, yb - y0), b = M3.v(ub, yb, vb, nu, 0, nv, len2 * t1, yb - y0);
-      const c2 = M3.v(ub, hs[k + 1], vb, nu, 0, nv, len2 * t1, hs[k + 1] - y0), e = M3.v(ua, hs[k], va, nu, 0, nv, len2 * t0, hs[k] - y0);
+      const c2 = M3.v(ub, hs2[k + 1], vb, nu, 0, nv, len2 * t1, hs2[k + 1] - y0), e = M3.v(ua, hs2[k], va, nu, 0, nv, len2 * t0, hs2[k] - y0);
       M3.quad(a, b, c2, e);
     }
     return wi;
@@ -13675,7 +13870,7 @@ uniform vec4 uApron[${capacity * 2}];
     let entry = null;
     if (env.mappedEntry && !F && !beacon && !LF && !env.raised && !plainRec && cls !== CLS.GARAGE && cls !== CLS.BARN && cls !== CLS.INDUS && cls !== CLS.CANOPY) {
       const m = env.mappedEntry(P2, env);
-      if (m && (m.kind === "main" || m.edge === front) && !featsOf(env.reg, id)?.some((f) => f[0] === 4)) {
+      if (m && (m.kind === "main" || m.edge === front) && !featsOf(env.reg, id)?.some((f2) => f2[0] === 4)) {
         const a = m.edge * 3, b = (a + 3) % P2.length, dx = P2[b] - P2[a], dy = P2[b + 1] - P2[a + 1];
         const len2 = Math.hypot(dx, dy), ux = dx / len2, uy = dy / len2;
         const home = isHome(cls), half4 = home ? 0.74 : 0.99;
@@ -14092,11 +14287,11 @@ uniform vec4 uApron[${capacity * 2}];
     setM(MAT.WALL);
     M3.anyLay = true;
     M3.D[0] = M3.D[1] = M3.D[2] = M3.D[3] = 0;
-    for (let f = 0; f < 3; f++) {
-      const A = P2(pts[f][0], pts[f][1]), Bq = P2(pts[f + 1][0], pts[f + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
+    for (let f2 = 0; f2 < 3; f2++) {
+      const A = P2(pts[f2][0], pts[f2][1]), Bq = P2(pts[f2 + 1][0], pts[f2 + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
       if (fl < 0.3) continue;
       const fnu = (Bq[1] - A[1]) / fl, fnv = -(Bq[0] - A[0]) / fl;
-      const centres = f === 1 && fl > 2.2 ? [0.27, 0.73] : [0.5];
+      const centres = f2 === 1 && fl > 2.2 ? [0.27, 0.73] : [0.5];
       M3.L.fill(0);
       M3.packs = 0;
       for (let floor = 0; floor < Math.min(3, st2); floor++) openings(M3, floor, centres, 1);
@@ -14117,8 +14312,8 @@ uniform vec4 uApron[${capacity * 2}];
     M3.W[1] = 0;
     M3.W[2] = 0;
     M3.W[3] = -1;
-    for (let f = 0; f < 3; f++) {
-      const A = P2(pts[f][0], pts[f][1]), Bq = P2(pts[f + 1][0], pts[f + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
+    for (let f2 = 0; f2 < 3; f2++) {
+      const A = P2(pts[f2][0], pts[f2][1]), Bq = P2(pts[f2 + 1][0], pts[f2 + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
       if (fl < 0.05) continue;
       const fnu = (Bq[1] - A[1]) / fl, fnv = -(Bq[0] - A[0]) / fl, o = 0.03;
       M3.quad(
@@ -14159,9 +14354,9 @@ uniform vec4 uApron[${capacity * 2}];
     for (let i = 0; i < pl.length; i++) {
       const m2 = Math.hypot(pl[i][0], pl[i][1]);
       if (m2 < 0.18 || m2 > 1.35) continue;
-      const f = -(pl[i][0] * fu + pl[i][1] * fv) / m2;
-      if (f > facing) {
-        facing = f;
+      const f2 = -(pl[i][0] * fu + pl[i][1] * fv) / m2;
+      if (f2 > facing) {
+        facing = f2;
         q = i;
       }
     }
@@ -14235,9 +14430,9 @@ uniform vec4 uApron[${capacity * 2}];
     for (let i = 0; i < pl.length; i++) {
       const m2 = Math.hypot(pl[i][0], pl[i][1]);
       if (m2 < 0.5 || m2 > 1.35) continue;
-      const f = -(pl[i][0] * fu + pl[i][1] * fv) / m2;
-      if (f > facing) {
-        facing = f;
+      const f2 = -(pl[i][0] * fu + pl[i][1] * fv) / m2;
+      if (f2 > facing) {
+        facing = f2;
         q = i;
       }
     }
@@ -14715,8 +14910,8 @@ uniform vec4 uApron[${capacity * 2}];
       if (world2.isHidden && world2.isHidden(reg, id)) continue;
       const c0 = list[k + 6];
       if (world2.alleys && c0 !== CLS.GARAGE && c0 !== CLS.BARN && c0 !== CLS.INDUS && c0 !== CLS.TOWER && c0 !== CLS.CANOPY) {
-        const o = world2._nr, sd = list[k + 8], f = a + sd * Math.PI / 2, ex = (sd & 1 ? d : w) / 2 + 4;
-        if (world2._near(mx + Math.cos(f) * ex, my + Math.sin(f) * ex, false, o, 1e9, false, 13) < 1e8 && o.d < 10 && o.road >= 0 && o.reg.rCls[o.road] === 13 && world2.alleys.has(o.reg.rName[o.road]) && world2._near(mx, my, false, o, 1e9, false, 12) < 1e8 && o.d < 60) {
+        const o = world2._nr, sd = list[k + 8], f2 = a + sd * Math.PI / 2, ex = (sd & 1 ? d : w) / 2 + 4;
+        if (world2._near(mx + Math.cos(f2) * ex, my + Math.sin(f2) * ex, false, o, 1e9, false, 13) < 1e8 && o.d < 10 && o.road >= 0 && o.reg.rCls[o.road] === 13 && world2.alleys.has(o.reg.rName[o.road]) && world2._near(mx, my, false, o, 1e9, false, 12) < 1e8 && o.d < 60) {
           const rx = -o.side * o.ty * o.d, ry = o.side * o.tx * o.d, ca2 = Math.cos(a), sa2 = Math.sin(a);
           const ru = rx * ca2 + ry * sa2, rv = -rx * sa2 + ry * ca2;
           list[k + 8] = Math.abs(ru) > Math.abs(rv) ? ru > 0 ? 0 : 2 : rv > 0 ? 1 : 3;
@@ -14823,9 +15018,9 @@ uniform vec4 uApron[${capacity * 2}];
     if (!list) return null;
     const side = RS3 / reg.cells;
     const x = reg.x0 + (cx + 0.5) * side, y = reg.y0 + (cy + 0.5) * side;
-    const east3 = !!(ix & 1), north2 = !!(iy & 1), sel = [];
+    const east3 = !!(ix & 1), north3 = !!(iy & 1), sel = [];
     for (let k = 0; k < list.length; k += 16)
-      if (list[k] >= x === east3 && list[k + 1] >= y === north2) sel.push(k);
+      if (list[k] >= x === east3 && list[k + 1] >= y === north3) sel.push(k);
     return sel.length ? { list, sel, cx, cy } : null;
   }
 
@@ -15288,182 +15483,182 @@ uniform vec4 uApron[${capacity * 2}];
     const nP = dv.getUint32(4, true), nAp = dv.getUint32(8, true), nL = dv.getUint32(12, true), nLV = dv.getUint32(16, true);
     const nA2 = dv.getUint32(20, true), nR = dv.getUint32(24, true), nAV = dv.getUint32(28, true);
     let o = 32;
-    const f = { nP, nL, nA: nA2 };
-    f.px = new Float32Array(nP);
-    f.py = new Float32Array(nP);
-    f.kind = new Uint8Array(nP);
-    f.sub = new Uint8Array(nP);
-    f.h = new Float32Array(nP);
-    f.napp = new Uint8Array(nP);
-    f.first = new Uint32Array(nP);
+    const f2 = { nP, nL, nA: nA2 };
+    f2.px = new Float32Array(nP);
+    f2.py = new Float32Array(nP);
+    f2.kind = new Uint8Array(nP);
+    f2.sub = new Uint8Array(nP);
+    f2.h = new Float32Array(nP);
+    f2.napp = new Uint8Array(nP);
+    f2.first = new Uint32Array(nP);
     for (let i = 0; i < nP; i++, o += 16) {
-      f.px[i] = dv.getInt32(o, true) / 10;
-      f.py[i] = dv.getInt32(o + 4, true) / 10;
-      f.kind[i] = dv.getUint8(o + 8);
-      f.sub[i] = dv.getUint8(o + 9);
-      f.h[i] = dv.getUint8(o + 10) / 2;
-      f.napp[i] = dv.getUint8(o + 11);
-      f.first[i] = dv.getUint32(o + 12, true);
+      f2.px[i] = dv.getInt32(o, true) / 10;
+      f2.py[i] = dv.getInt32(o + 4, true) / 10;
+      f2.kind[i] = dv.getUint8(o + 8);
+      f2.sub[i] = dv.getUint8(o + 9);
+      f2.h[i] = dv.getUint8(o + 10) / 2;
+      f2.napp[i] = dv.getUint8(o + 11);
+      f2.first[i] = dv.getUint32(o + 12, true);
     }
-    f.apH = new Float32Array(nAp);
-    f.apCls = new Uint8Array(nAp);
-    f.apFoot = new Uint8Array(nAp);
-    f.apOne = new Uint8Array(nAp);
-    f.apFace = new Uint8Array(nAp);
+    f2.apH = new Float32Array(nAp);
+    f2.apCls = new Uint8Array(nAp);
+    f2.apFoot = new Uint8Array(nAp);
+    f2.apOne = new Uint8Array(nAp);
+    f2.apFace = new Uint8Array(nAp);
     for (let j = 0; j < nAp; j++, o += 4) {
-      f.apH[j] = dv.getUint16(o, true) / 65536 * 2 * Math.PI;
+      f2.apH[j] = dv.getUint16(o, true) / 65536 * 2 * Math.PI;
       const c2 = dv.getUint8(o + 2);
-      f.apCls[j] = c2 & 15;
-      f.apFoot[j] = c2 >> 4 & 1;
-      f.apOne[j] = c2 >> 5 & 1;
-      f.apFace[j] = dv.getUint8(o + 3);
+      f2.apCls[j] = c2 & 15;
+      f2.apFoot[j] = c2 >> 4 & 1;
+      f2.apOne[j] = c2 >> 5 & 1;
+      f2.apFace[j] = dv.getUint8(o + 3);
     }
-    f.lStart = new Uint32Array(nL);
-    f.lCount = new Uint32Array(nL);
-    f.lKv = new Float32Array(nL);
-    f.lKind = new Uint8Array(nL);
-    f.lCab = new Uint8Array(nL);
+    f2.lStart = new Uint32Array(nL);
+    f2.lCount = new Uint32Array(nL);
+    f2.lKv = new Float32Array(nL);
+    f2.lKind = new Uint8Array(nL);
+    f2.lCab = new Uint8Array(nL);
     for (let i = 0; i < nL; i++, o += 12) {
-      f.lStart[i] = dv.getUint32(o, true);
-      f.lCount[i] = dv.getUint32(o + 4, true);
-      f.lKv[i] = dv.getUint16(o + 8, true) / 10;
-      f.lKind[i] = dv.getUint8(o + 10);
-      f.lCab[i] = dv.getUint8(o + 11);
+      f2.lStart[i] = dv.getUint32(o, true);
+      f2.lCount[i] = dv.getUint32(o + 4, true);
+      f2.lKv[i] = dv.getUint16(o + 8, true) / 10;
+      f2.lKind[i] = dv.getUint8(o + 10);
+      f2.lCab[i] = dv.getUint8(o + 11);
     }
-    f.lx = new Float32Array(nLV);
-    f.ly = new Float32Array(nLV);
-    for (let i = 0; i < nLV; i++) f.lx[i] = dv.getInt32(o + i * 4, true) / 10;
+    f2.lx = new Float32Array(nLV);
+    f2.ly = new Float32Array(nLV);
+    for (let i = 0; i < nLV; i++) f2.lx[i] = dv.getInt32(o + i * 4, true) / 10;
     o += nLV * 4;
-    for (let i = 0; i < nLV; i++) f.ly[i] = dv.getInt32(o + i * 4, true) / 10;
+    for (let i = 0; i < nLV; i++) f2.ly[i] = dv.getInt32(o + i * 4, true) / 10;
     o += nLV * 4;
-    f.lk = new Uint8Array(e.buffer.slice(e.byteOffset + o, e.byteOffset + o + nLV));
+    f2.lk = new Uint8Array(e.buffer.slice(e.byteOffset + o, e.byteOffset + o + nLV));
     o += nLV;
     o = o + 3 & ~3;
-    f.aRing = new Uint32Array(nA2);
-    f.aRings = new Uint16Array(nA2);
-    f.aKind = new Uint8Array(nA2);
-    f.aSub = new Uint8Array(nA2);
+    f2.aRing = new Uint32Array(nA2);
+    f2.aRings = new Uint16Array(nA2);
+    f2.aKind = new Uint8Array(nA2);
+    f2.aSub = new Uint8Array(nA2);
     for (let i = 0; i < nA2; i++, o += 8) {
-      f.aRing[i] = dv.getUint32(o, true);
-      f.aRings[i] = dv.getUint16(o + 4, true);
-      f.aKind[i] = dv.getUint8(o + 6);
-      f.aSub[i] = dv.getUint8(o + 7);
+      f2.aRing[i] = dv.getUint32(o, true);
+      f2.aRings[i] = dv.getUint16(o + 4, true);
+      f2.aKind[i] = dv.getUint8(o + 6);
+      f2.aSub[i] = dv.getUint8(o + 7);
     }
-    f.rStart = new Uint32Array(nR);
-    f.rCount = new Uint32Array(nR);
-    f.rOuter = new Uint8Array(nR);
+    f2.rStart = new Uint32Array(nR);
+    f2.rCount = new Uint32Array(nR);
+    f2.rOuter = new Uint8Array(nR);
     for (let i = 0; i < nR; i++, o += 12) {
-      f.rStart[i] = dv.getUint32(o, true);
-      f.rCount[i] = dv.getUint32(o + 4, true);
-      f.rOuter[i] = dv.getUint8(o + 8);
+      f2.rStart[i] = dv.getUint32(o, true);
+      f2.rCount[i] = dv.getUint32(o + 4, true);
+      f2.rOuter[i] = dv.getUint8(o + 8);
     }
-    f.ax = new Float32Array(nAV);
-    f.ay = new Float32Array(nAV);
-    for (let i = 0; i < nAV; i++) f.ax[i] = dv.getInt32(o + i * 4, true) / 10;
+    f2.ax = new Float32Array(nAV);
+    f2.ay = new Float32Array(nAV);
+    for (let i = 0; i < nAV; i++) f2.ax[i] = dv.getInt32(o + i * 4, true) / 10;
     o += nAV * 4;
-    for (let i = 0; i < nAV; i++) f.ay[i] = dv.getInt32(o + i * 4, true) / 10;
+    for (let i = 0; i < nAV; i++) f2.ay[i] = dv.getInt32(o + i * 4, true) / 10;
     o += nAV * 4;
-    f.nG = 0;
-    f.nB = 0;
+    f2.nG = 0;
+    f2.nB = 0;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1279869266) {
       const nG = dv.getUint32(o + 4, true), nGV = dv.getUint32(o + 8, true);
       o += 16;
-      f.nG = nG;
-      f.gStart = new Uint32Array(nG);
-      f.gCount = new Uint32Array(nG);
-      f.gKind = new Uint8Array(nG);
-      f.gLayer = new Int8Array(nG);
+      f2.nG = nG;
+      f2.gStart = new Uint32Array(nG);
+      f2.gCount = new Uint32Array(nG);
+      f2.gKind = new Uint8Array(nG);
+      f2.gLayer = new Int8Array(nG);
       for (let i = 0; i < nG; i++, o += 12) {
-        f.gStart[i] = dv.getUint32(o, true);
-        f.gCount[i] = dv.getUint32(o + 4, true);
-        f.gKind[i] = dv.getUint8(o + 8);
-        f.gLayer[i] = dv.getInt8(o + 9);
+        f2.gStart[i] = dv.getUint32(o, true);
+        f2.gCount[i] = dv.getUint32(o + 4, true);
+        f2.gKind[i] = dv.getUint8(o + 8);
+        f2.gLayer[i] = dv.getInt8(o + 9);
       }
-      f.gx = new Float32Array(nGV);
-      f.gy = new Float32Array(nGV);
-      for (let i = 0; i < nGV; i++) f.gx[i] = dv.getInt32(o + i * 4, true) / 10;
+      f2.gx = new Float32Array(nGV);
+      f2.gy = new Float32Array(nGV);
+      for (let i = 0; i < nGV; i++) f2.gx[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nGV * 4;
-      for (let i = 0; i < nGV; i++) f.gy[i] = dv.getInt32(o + i * 4, true) / 10;
+      for (let i = 0; i < nGV; i++) f2.gy[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nGV * 4;
     }
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1381122370) {
       const nB2 = dv.getUint32(o + 4, true), nBV = dv.getUint32(o + 8, true);
       o += 16;
-      f.nB = nB2;
-      f.bStart = new Uint32Array(nB2);
-      f.bCount = new Uint32Array(nB2);
-      f.bKind = new Uint8Array(nB2);
-      f.bSub = new Uint8Array(nB2);
-      f.bH = new Float32Array(nB2);
-      f.bSeed = new Uint8Array(nB2);
+      f2.nB = nB2;
+      f2.bStart = new Uint32Array(nB2);
+      f2.bCount = new Uint32Array(nB2);
+      f2.bKind = new Uint8Array(nB2);
+      f2.bSub = new Uint8Array(nB2);
+      f2.bH = new Float32Array(nB2);
+      f2.bSeed = new Uint8Array(nB2);
       for (let i = 0; i < nB2; i++, o += 12) {
-        f.bStart[i] = dv.getUint32(o, true);
-        f.bCount[i] = dv.getUint32(o + 4, true);
-        f.bKind[i] = dv.getUint8(o + 8);
-        f.bSub[i] = dv.getUint8(o + 9);
-        f.bH[i] = dv.getUint8(o + 10) / 10;
-        f.bSeed[i] = dv.getUint8(o + 11);
+        f2.bStart[i] = dv.getUint32(o, true);
+        f2.bCount[i] = dv.getUint32(o + 4, true);
+        f2.bKind[i] = dv.getUint8(o + 8);
+        f2.bSub[i] = dv.getUint8(o + 9);
+        f2.bH[i] = dv.getUint8(o + 10) / 10;
+        f2.bSeed[i] = dv.getUint8(o + 11);
       }
-      f.bx = new Float32Array(nBV);
-      f.by = new Float32Array(nBV);
-      for (let i = 0; i < nBV; i++) f.bx[i] = dv.getInt32(o + i * 4, true) / 10;
+      f2.bx = new Float32Array(nBV);
+      f2.by = new Float32Array(nBV);
+      for (let i = 0; i < nBV; i++) f2.bx[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nBV * 4;
-      for (let i = 0; i < nBV; i++) f.by[i] = dv.getInt32(o + i * 4, true) / 10;
+      for (let i = 0; i < nBV; i++) f2.by[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nBV * 4;
     }
-    f.nC = 0;
+    f2.nC = 0;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1396789059) {
       const nC = dv.getUint32(o + 4, true), nCV = dv.getUint32(o + 8, true);
       o += 16;
-      f.nC = nC;
-      f.cStart = new Uint32Array(nC);
-      f.cCount = new Uint32Array(nC);
-      f.cKind = new Uint8Array(nC);
-      f.cSub = new Uint8Array(nC);
-      f.cTop = new Float32Array(nC);
-      f.cW = new Float32Array(nC);
-      f.cSeed = new Uint8Array(nC);
+      f2.nC = nC;
+      f2.cStart = new Uint32Array(nC);
+      f2.cCount = new Uint32Array(nC);
+      f2.cKind = new Uint8Array(nC);
+      f2.cSub = new Uint8Array(nC);
+      f2.cTop = new Float32Array(nC);
+      f2.cW = new Float32Array(nC);
+      f2.cSeed = new Uint8Array(nC);
       for (let i = 0; i < nC; i++, o += 16) {
-        f.cStart[i] = dv.getUint32(o, true);
-        f.cCount[i] = dv.getUint32(o + 4, true);
-        f.cKind[i] = dv.getUint8(o + 8);
-        f.cSub[i] = dv.getUint8(o + 9);
-        f.cTop[i] = dv.getInt16(o + 10, true) / 10;
-        f.cW[i] = dv.getUint16(o + 12, true) / 10;
-        f.cSeed[i] = dv.getUint8(o + 14);
+        f2.cStart[i] = dv.getUint32(o, true);
+        f2.cCount[i] = dv.getUint32(o + 4, true);
+        f2.cKind[i] = dv.getUint8(o + 8);
+        f2.cSub[i] = dv.getUint8(o + 9);
+        f2.cTop[i] = dv.getInt16(o + 10, true) / 10;
+        f2.cW[i] = dv.getUint16(o + 12, true) / 10;
+        f2.cSeed[i] = dv.getUint8(o + 14);
       }
-      f.cx = new Float32Array(nCV);
-      f.cy = new Float32Array(nCV);
-      for (let i = 0; i < nCV; i++) f.cx[i] = dv.getInt32(o + i * 4, true) / 10;
+      f2.cx = new Float32Array(nCV);
+      f2.cy = new Float32Array(nCV);
+      for (let i = 0; i < nCV; i++) f2.cx[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nCV * 4;
-      for (let i = 0; i < nCV; i++) f.cy[i] = dv.getInt32(o + i * 4, true) / 10;
+      for (let i = 0; i < nCV; i++) f2.cy[i] = dv.getInt32(o + i * 4, true) / 10;
       o += nCV * 4;
     }
-    f.nW = 0;
+    f2.nW = 0;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1465012801) {
       const nW = dv.getUint32(o + 4, true);
       o += 16;
-      f.nW = nW;
-      f.wx = new Float32Array(nW);
-      f.wy = new Float32Array(nW);
-      f.wHd = new Float32Array(nW);
-      f.wN = new Uint8Array(nW);
-      f.wFl = new Uint8Array(nW);
-      f.wCodes = new Uint32Array(nW);
+      f2.nW = nW;
+      f2.wx = new Float32Array(nW);
+      f2.wy = new Float32Array(nW);
+      f2.wHd = new Float32Array(nW);
+      f2.wN = new Uint8Array(nW);
+      f2.wFl = new Uint8Array(nW);
+      f2.wCodes = new Uint32Array(nW);
       for (let i = 0; i < nW; i++, o += 16) {
-        f.wx[i] = dv.getInt32(o, true) / 10;
-        f.wy[i] = dv.getInt32(o + 4, true) / 10;
-        f.wHd[i] = dv.getUint16(o + 8, true) / 65536 * 2 * Math.PI;
-        f.wN[i] = dv.getUint8(o + 10);
-        f.wFl[i] = dv.getUint8(o + 11);
-        f.wCodes[i] = dv.getUint32(o + 12, true);
+        f2.wx[i] = dv.getInt32(o, true) / 10;
+        f2.wy[i] = dv.getInt32(o + 4, true) / 10;
+        f2.wHd[i] = dv.getUint16(o + 8, true) / 65536 * 2 * Math.PI;
+        f2.wN[i] = dv.getUint8(o + 10);
+        f2.wFl[i] = dv.getUint8(o + 11);
+        f2.wCodes[i] = dv.getUint32(o + 12, true);
       }
     }
-    f.mp = null;
+    f2.mp = null;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1280266317) {
       const nP2 = dv.getUint32(o + 4, true), nS = dv.getUint32(o + 8, true);
       o += 16;
-      const mp = f.mp = { n: nP2, road: new Uint32Array(nP2), s: new Float32Array(nP2), side: new Int8Array(nP2), carries: new Uint8Array(nP2), next: new Int32Array(nP2), cov: /* @__PURE__ */ new Map() };
+      const mp = f2.mp = { n: nP2, road: new Uint32Array(nP2), s: new Float32Array(nP2), side: new Int8Array(nP2), carries: new Uint8Array(nP2), next: new Int32Array(nP2), cov: /* @__PURE__ */ new Map() };
       for (let i = 0; i < nP2; i++, o += 16) {
         mp.road[i] = dv.getUint32(o, true);
         mp.s[i] = dv.getFloat32(o + 4, true);
@@ -15477,11 +15672,11 @@ uniform vec4 uApron[${capacity * 2}];
         mp.cov.get(r).push(dv.getFloat32(o + 4, true), dv.getFloat32(o + 8, true));
       }
     }
-    f.dt = null;
+    f2.dt = null;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1280591172) {
       const nD = dv.getUint32(o + 4, true);
       o += 16;
-      const dt = f.dt = { n: nD, x: new Float32Array(nD), y: new Float32Array(nD), k: new Uint8Array(nD), a: new Float32Array(nD) };
+      const dt = f2.dt = { n: nD, x: new Float32Array(nD), y: new Float32Array(nD), k: new Uint8Array(nD), a: new Float32Array(nD) };
       for (let i = 0; i < nD; i++, o += 12) {
         dt.x[i] = dv.getInt32(o, true) / 10;
         dt.y[i] = dv.getInt32(o + 4, true) / 10;
@@ -15489,11 +15684,11 @@ uniform vec4 uApron[${capacity * 2}];
         dt.a[i] = dv.getUint16(o + 10, true) / 65536 * 2 * Math.PI;
       }
     }
-    f.st = null;
+    f2.st = null;
     if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1279349843) {
       const nS = dv.getUint32(o + 4, true);
       o += 16;
-      const st2 = f.st = {
+      const st2 = f2.st = {
         n: nS,
         x: new Float32Array(nS),
         y: new Float32Array(nS),
@@ -15515,22 +15710,22 @@ uniform vec4 uApron[${capacity * 2}];
         st2.len[i] = dv.getUint8(o + 15) / 10;
       }
     }
-    f.aBox = new Float32Array(nA2 * 4);
+    f2.aBox = new Float32Array(nA2 * 4);
     for (let a = 0; a < nA2; a++) {
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      for (let r = f.aRing[a], re = r + f.aRings[a]; r < re; r++) for (let v = f.rStart[r], ve = v + f.rCount[r]; v < ve; v++) {
-        const x = f.ax[v], y = f.ay[v];
+      for (let r = f2.aRing[a], re = r + f2.aRings[a]; r < re; r++) for (let v = f2.rStart[r], ve = v + f2.rCount[r]; v < ve; v++) {
+        const x = f2.ax[v], y = f2.ay[v];
         if (x < x0) x0 = x;
         if (x > x1) x1 = x;
         if (y < y0) y0 = y;
         if (y > y1) y1 = y;
       }
-      f.aBox[a * 4] = x0;
-      f.aBox[a * 4 + 1] = y0;
-      f.aBox[a * 4 + 2] = x1;
-      f.aBox[a * 4 + 3] = y1;
+      f2.aBox[a * 4] = x0;
+      f2.aBox[a * 4 + 1] = y0;
+      f2.aBox[a * 4 + 2] = x1;
+      f2.aBox[a * 4 + 3] = y1;
     }
-    return f;
+    return f2;
   }
   function hwAt(world2, x, y, zD = null) {
     if (zD !== null) {
@@ -15561,18 +15756,18 @@ uniform vec4 uApron[${capacity * 2}];
     if (zD !== null && world2.nearestDeck(x, y, zD + 0.6) < 0.35) return world2._nd.z + 0.03;
     return world2.groundH(x, y, true);
   }
-  function junctionBack(world2, f, i, mx, my, j, zD = null) {
+  function junctionBack(world2, f2, i, mx, my, j, zD = null) {
     let w = 0;
-    for (let q = f.first[i], e = q + f.napp[i]; q < e; q++) {
-      if (q === j || f.apFoot[q]) continue;
-      const t = f.apH[q];
+    for (let q = f2.first[i], e = q + f2.napp[i]; q < e; q++) {
+      if (q === j || f2.apFoot[q]) continue;
+      const t = f2.apH[q];
       w = Math.max(w, hwAt(world2, mx - Math.cos(t) * 10, my - Math.sin(t) * 10, zD));
     }
     return w;
   }
-  function roadCount(f, i) {
+  function roadCount(f2, i) {
     let n = 0;
-    for (let q = f.first[i], e = q + f.napp[i]; q < e; q++) if (!f.apFoot[q]) n++;
+    for (let q = f2.first[i], e = q + f2.napp[i]; q < e; q++) if (!f2.apFoot[q]) n++;
     return n;
   }
   var FLEX_GAP = 6.096;
@@ -15597,8 +15792,8 @@ uniform vec4 uApron[${capacity * 2}];
           while (q < b - 1 && cum[q + 1] < sk) q++;
           const L2 = cum[q + 1] - cum[q];
           if (L2 < 0.01) continue;
-          const f = (sk - cum[q]) / L2, tx = (px[q + 1] - px[q]) / L2, ty = (py[q + 1] - py[q]) / L2;
-          const lx = px[q] + (px[q + 1] - px[q]) * f + ty * off2, ly = py[q] + (py[q + 1] - py[q]) * f - tx * off2;
+          const f2 = (sk - cum[q]) / L2, tx = (px[q + 1] - px[q]) / L2, ty = (py[q + 1] - py[q]) / L2;
+          const lx = px[q] + (px[q + 1] - px[q]) * f2 + ty * off2, ly = py[q] + (py[q + 1] - py[q]) * f2 - tx * off2;
           let mx = reg.x0 + lx, my = reg.y0 + ly;
           const surv = surveyed(reg, lx, ly);
           if (surv) {
@@ -15989,12 +16184,12 @@ uniform vec4 uApron[${capacity * 2}];
     return best < r;
   }
   var _ow = { tx: 0, ty: 0 };
-  function mlySigns(world2, f, reg, mx0, my0, s2, put2, ruled) {
+  function mlySigns(world2, f2, reg, mx0, my0, s2, put2, ruled) {
     if (!MSIG) return;
     const { X, Y, K, V: V2, cells } = MSIG, placed = [], xs = [];
-    if (f && f.nP) for (let i = 0; i < f.nP; i++) {
-      if (f.kind[i] !== CROSSING) continue;
-      const x = reg.x0 + f.px[i], y = reg.y0 + f.py[i];
+    if (f2 && f2.nP) for (let i = 0; i < f2.nP; i++) {
+      if (f2.kind[i] !== CROSSING) continue;
+      const x = reg.x0 + f2.px[i], y = reg.y0 + f2.py[i];
       if (x > mx0 - 30 && x < mx0 + s2 + 30 && y > my0 - 30 && y < my0 + s2 + 30) xs.push(x, y);
     }
     for (let gy = Math.floor(my0 / 200); gy <= Math.floor((my0 + s2) / 200); gy++)
@@ -16071,13 +16266,13 @@ uniform vec4 uApron[${capacity * 2}];
     }
     MOBJ = { X, Y, K, cells };
   }
-  function mlyObjects(world2, reg, f, mx0, my0, s2, put2) {
+  function mlyObjects(world2, reg, f2, mx0, my0, s2, put2) {
     if (!MOBJ) return;
     const { X, Y, K, cells } = MOBJ, placed = [];
     const sigs = [], hasCab = /* @__PURE__ */ new Set();
-    if (f && f.nP) for (let i = 0; i < f.nP; i++) {
-      if (f.kind[i] !== SIGNAL) continue;
-      const x = reg.x0 + f.px[i], y = reg.y0 + f.py[i];
+    if (f2 && f2.nP) for (let i = 0; i < f2.nP; i++) {
+      if (f2.kind[i] !== SIGNAL) continue;
+      const x = reg.x0 + f2.px[i], y = reg.y0 + f2.py[i];
       if (x > mx0 - 40 && x < mx0 + s2 + 40 && y > my0 - 40 && y < my0 + s2 + 40) sigs.push(x, y);
     }
     const cabinet = (x, y) => {
@@ -16140,7 +16335,7 @@ uniform vec4 uApron[${capacity * 2}];
   var LAMP_TOP = { 9: 8.6, 11: 4.82, 12: 4.82, 13: 4.82, 14: 4.4, 15: 5.38 };
   var SHOPS = new Uint8Array(16);
   for (const c2 of [7, 10, 11, 13]) SHOPS[c2] = 1;
-  function mlyFurniture(world2, reg, f, mx0, my0, s2, put2) {
+  function mlyFurniture(world2, reg, f2, mx0, my0, s2, put2) {
     if (!MFU) return;
     const { X, Y, T, K, cells, solar } = MFU, placed = [];
     let shops = null;
@@ -16159,8 +16354,8 @@ uniform vec4 uApron[${capacity * 2}];
       return false;
     };
     const mapped = (kind, x, y, r, sub) => {
-      if (!f || !f.nP) return -1;
-      for (let i = 0; i < f.nP; i++) if (f.kind[i] === kind && (sub === void 0 || f.sub[i] === sub) && Math.hypot(reg.x0 + f.px[i] - x, reg.y0 + f.py[i] - y) < r) return i;
+      if (!f2 || !f2.nP) return -1;
+      for (let i = 0; i < f2.nP; i++) if (f2.kind[i] === kind && (sub === void 0 || f2.sub[i] === sub) && Math.hypot(reg.x0 + f2.px[i] - x, reg.y0 + f2.py[i] - y) < r) return i;
       return -1;
     };
     const rowOf = (i, x, y, sd, tx, ty) => {
@@ -16191,11 +16386,11 @@ uniform vec4 uApron[${capacity * 2}];
           let part2 = -1, lift = 0, ok;
           if (k === 4) {
             const li = mapped(LAMP, x, y, 3);
-            const lp = li >= 0 ? lampPart(f.sub[li]) : -1;
+            const lp = li >= 0 ? lampPart(f2.sub[li]) : -1;
             if (lp >= 0) {
-              const lx = reg.x0 + f.px[li], ly = reg.y0 + f.py[li];
+              const lx = reg.x0 + f2.px[li], ly = reg.y0 + f2.py[li];
               if (world2.nearestDeck(lx, ly) < 4 || !kerbSide(world2, lx, ly, 0.7, ks)) continue;
-              const lh = (f.h[li] > 0 ? clamp2(f.h[li] / LAMP_TOP[lp], 0.6, 1.6) : 1) * LAMP_TOP[lp];
+              const lh = (f2.h[li] > 0 ? clamp2(f2.h[li] / LAMP_TOP[lp], 0.6, 1.6) : 1) * LAMP_TOP[lp];
               part2 = PART.BANNER_ON;
               lift = clamp2(lh - 0.45, 4.3, 5.6) - 4.95;
             } else {
@@ -16671,7 +16866,7 @@ uniform vec4 uApron[${capacity * 2}];
     return new Float32Array(out);
   }
   function signItems(world2, reg, mx0, my0, s2, cx, cy, cz) {
-    const f = reg.feat;
+    const f2 = reg.feat;
     const out = [], p32 = new Float64Array(3);
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
     flexPosts(world2, reg, lx0, ly0, s2, (mx, my, h, yaw) => {
@@ -16700,37 +16895,37 @@ uniform vec4 uApron[${capacity * 2}];
     zD = null;
     hNode = -1e9;
     const sigs = [], hyds = [], xsigns = [];
-    if (f && f.nP) for (let i = 0; i < f.nP; i++) {
-      if (f.px[i] < lx0 - 100 || f.px[i] > lx0 + s2 + 100 || f.py[i] < ly0 - 100 || f.py[i] > ly0 + s2 + 100) continue;
-      if (f.kind[i] === SIGNAL) sigs.push([f.px[i], f.py[i]]);
-      else if (f.kind[i] === HYDRANT) hyds.push([f.px[i], f.py[i], 1]);
+    if (f2 && f2.nP) for (let i = 0; i < f2.nP; i++) {
+      if (f2.px[i] < lx0 - 100 || f2.px[i] > lx0 + s2 + 100 || f2.py[i] < ly0 - 100 || f2.py[i] > ly0 + s2 + 100) continue;
+      if (f2.kind[i] === SIGNAL) sigs.push([f2.px[i], f2.py[i]]);
+      else if (f2.kind[i] === HYDRANT) hyds.push([f2.px[i], f2.py[i], 1]);
     }
     nameSigns(world2, reg, lx0, ly0, s2, put2, hyds);
     speedSigns(world2, reg, lx0, ly0, s2, put2);
     noEntrySigns(world2, reg, lx0, ly0, s2, put2);
     thickSigns(world2, reg, lx0, ly0, s2, put2);
     townSigns(world2, mx0, my0, s2, put2);
-    if (!f || !f.nP) {
-      mlySigns(world2, f, reg, mx0, my0, s2, put2, ruled);
-      mlyObjects(world2, reg, f, mx0, my0, s2, put2);
-      mlyFurniture(world2, reg, f, mx0, my0, s2, put2);
+    if (!f2 || !f2.nP) {
+      mlySigns(world2, f2, reg, mx0, my0, s2, put2, ruled);
+      mlyObjects(world2, reg, f2, mx0, my0, s2, put2);
+      mlyFurniture(world2, reg, f2, mx0, my0, s2, put2);
       return new Float32Array(out);
     }
-    for (let i = 0; i < f.nP; i++) {
-      const x = f.px[i], y = f.py[i];
+    for (let i = 0; i < f2.nP; i++) {
+      const x = f2.px[i], y = f2.py[i];
       if (x < lx0 || x >= lx0 + s2 || y < ly0 || y >= ly0 + s2) continue;
-      const k = f.kind[i], mx = reg.x0 + x, my = reg.y0 + y;
+      const k = f2.kind[i], mx = reg.x0 + x, my = reg.y0 + y;
       zD = deckOwner(world2, mx, my, true);
       if (zD === null && k !== LAMP && besideBridge(world2, mx, my)) continue;
       hNode = world2.groundH(mx, my, true);
       if (k === SIGNAL || k === STOP || k === GIVEWAY || k === LEVEL) {
-        const nroad = roadCount(f, i), junction = nroad >= 3;
+        const nroad = roadCount(f2, i), junction = nroad >= 3;
         const cyc = hash2(i * 7 + 3, reg.x0 * 0.013 + reg.y0 * 7e-3);
-        for (let j = f.first[i], e = j + f.napp[i]; j < e; j++) {
-          if (f.apFoot[j] || !f.apFace[j]) continue;
-          const t = f.apH[j], dx = Math.cos(t), dy = Math.sin(t);
+        for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) {
+          if (f2.apFoot[j] || !f2.apFace[j]) continue;
+          const t = f2.apH[j], dx = Math.cos(t), dy = Math.sin(t);
           const hw = hwAt(world2, mx - dx * 10, my - dy * 10, zD) || 4;
-          let back = junction ? junctionBack(world2, f, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0;
+          let back = junction ? junctionBack(world2, f2, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0;
           if (k === LEVEL) back = 4.5;
           const side = hw + (k === SIGNAL ? 1 : 0.7);
           const ox = mx - dx * back + dy * side, oy = my - dy * back - dx * side;
@@ -16751,19 +16946,19 @@ uniform vec4 uApron[${capacity * 2}];
               }
               continue;
             }
-            const reach2 = f.apOne[j] ? 2 * hw : hw;
+            const reach2 = f2.apOne[j] ? 2 * hw : hw;
             put2(ox, oy, t - Math.PI / 2, reach2 > 7.5 ? PART.SIGNAL_LONG : PART.SIGNAL, phase, reach2);
           } else put2(ox, oy, t - Math.PI / 2, k === STOP ? PART.STOP : k === GIVEWAY ? PART.YIELD : PART.CROSSBUCK, 0, 0);
         }
       } else if (k === CROSSING) {
-        if (zD !== null || !f.sub[i]) continue;
+        if (zD !== null || !f2.sub[i]) continue;
         if (!(world2.nearestRoad(mx, my) < 1.5)) continue;
         const nr = world2._nr, rg = nr.reg, cl = rg.rCls[nr.road], one = rg.rFlags[nr.road] & 1, hwX = nr.hw;
         if (cl < 4 || cl > 11 || hwX < 2.6) continue;
         if (sigs.some(([sx2, sy2]) => Math.abs(sx2 - x) < 35 && Math.abs(sy2 - y) < 35 && Math.hypot(sx2 - x, sy2 - y) < 35)) continue;
         let t = null;
-        for (let j = f.first[i], e = j + f.napp[i]; j < e; j++) if (!f.apFoot[j]) {
-          t = f.apH[j];
+        for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) if (!f2.apFoot[j]) {
+          t = f2.apH[j];
           break;
         }
         if (t === null) continue;
@@ -16776,7 +16971,7 @@ uniform vec4 uApron[${capacity * 2}];
             xsigns.push([mx + dx * off2, my + dy * off2, yaw, PART.PADDLE]);
           }
         }
-        if (roadCount(f, i) <= 2 && hash2(i * 3 + 7, 91) < 0.67) {
+        if (roadCount(f2, i) <= 2 && hash2(i * 3 + 7, 91) < 0.67) {
           for (const dir of one ? [1] : [1, -1]) {
             const ax2 = dx * dir, ay = dy * dir;
             const ox = mx - ax2 * 1 + ay * (hwX + 1), oy = my - ay * 1 - ax2 * (hwX + 1);
@@ -16790,9 +16985,9 @@ uniform vec4 uApron[${capacity * 2}];
         else put2(mx, my, hash2(i, 5) * 6.28, PART.HYDRANT, 0, 0);
       } else if (k === BUSSTOP || k === LAMP) {
         if (k === LAMP && gardenFixture(mx, my)) continue;
-        const part2 = k === LAMP ? lampPart(f.sub[i]) : f.sub[i] ? PART.SHELTER : PART.BUS;
+        const part2 = k === LAMP ? lampPart(f2.sub[i]) : f2.sub[i] ? PART.SHELTER : PART.BUS;
         if (part2 < 0) continue;
-        const ht = k === LAMP ? f.h[i] : i + 1;
+        const ht = k === LAMP ? f2.h[i] : i + 1;
         if (k === LAMP && lampOnDeck(world2, mx, my, (x2, y2, h, yaw) => {
           cyl(x2, y2, h, p32);
           out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, yaw, part2, 0, ht);
@@ -16803,15 +16998,15 @@ uniform vec4 uApron[${capacity * 2}];
         }
         put2(ks.x, ks.y, ks.yaw, part2, 0, ht);
       } else if (k === FLAGPOLE) {
-        put2(mx, my, hash2(i, 9) * 6.28, PART.FLAGPOLE, f.h[i] || 0, 0);
+        put2(mx, my, hash2(i, 9) * 6.28, PART.FLAGPOLE, f2.h[i] || 0, 0);
       } else if (k === BENCH) {
-        const sb = f.sub[i], back = sb & 1, mat = sb >> 1 & 3;
+        const sb = f2.sub[i], back = sb & 1, mat = sb >> 1 & 3;
         const part2 = mat === 2 ? PART.BENCH_STONE : mat === 1 ? back ? PART.BENCH_METAL : PART.BENCH_METAL_BARE : back ? PART.BENCH : PART.BENCH_BARE;
         if (sb & 8) put2(mx, my, (sb >> 4 & 15) * Math.PI / 8 + Math.PI / 2, part2, 0, 0);
         else if (zD === null && world2.nearestRoad(mx, my) < 12 && kerbSide(world2, mx, my, 0.6, ks)) put2(ks.x, ks.y, ks.yaw, part2, 0, 0);
         else put2(mx, my, hash2(i, 7) * 6.28, part2, 0, 0);
       } else if (k === BIKEPARK || k === BIKESHARE) {
-        const t = f.sub[i], cap3 = Math.round(f.h[i] * 2), share = k === BIKESHARE;
+        const t = f2.sub[i], cap3 = Math.round(f2.h[i] * 2), share = k === BIKESHARE;
         if (!share && t === 3) continue;
         const n = share ? clamp2(cap3 || 15, 4, 40) : t === 2 ? clamp2(cap3 || 2, 1, 12) : clamp2(Math.ceil((cap3 || 4) / 2), 1, 12);
         const gap2 = share ? 0.75 : t === 2 ? 1.2 : 0.9, part2 = share ? PART.DOCK : t === 2 ? PART.BIKE_POST : PART.BIKE_HOOP;
@@ -16832,15 +17027,15 @@ uniform vec4 uApron[${capacity * 2}];
           put2(x2 + tx * o, y2 + ty * o, yaw, PART.KIOSK, 0, 0);
         }
       } else if (k === BOLLARD) {
-        const t = f.sub[i];
+        const t = f2.sub[i];
         put2(mx, my, hash2(i, 11) * 6.28, t === 3 ? PART.FLEXPOST : t ? PART.BOLLARD_STEEL : PART.BOLLARD, 0, 0);
       }
     }
     zD = null;
     hNode = -1e9;
-    mlySigns(world2, f, reg, mx0, my0, s2, put2, ruled);
-    mlyObjects(world2, reg, f, mx0, my0, s2, put2);
-    mlyFurniture(world2, reg, f, mx0, my0, s2, put2);
+    mlySigns(world2, f2, reg, mx0, my0, s2, put2, ruled);
+    mlyObjects(world2, reg, f2, mx0, my0, s2, put2);
+    mlyFurniture(world2, reg, f2, mx0, my0, s2, put2);
     return new Float32Array(out);
   }
   function surveyed(reg, lx, ly) {
@@ -16858,8 +17053,8 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function paintTris(world2, reg, mx0, my0, s2, cx, cy, cz) {
     const covers = [];
-    const f = reg.feat || NOFEAT;
-    if (!MMK && !f.nP && !f.nW && !f.dt) return new Float32Array(0);
+    const f2 = reg.feat || NOFEAT;
+    if (!MMK && !f2.nP && !f2.nW && !f2.dt) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3);
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
     const WHITE2 = [0.78, 0.78, 0.74];
@@ -16925,11 +17120,11 @@ uniform vec4 uApron[${capacity * 2}];
         v(V2[1]);
       }
     };
-    for (let i = 0; i < f.nP; i++) {
-      const x = f.px[i], y = f.py[i];
+    for (let i = 0; i < f2.nP; i++) {
+      const x = f2.px[i], y = f2.py[i];
       if (x < lx0 || x >= lx0 + s2 || y < ly0 || y >= ly0 + s2) continue;
       if (surveyPainted(reg, x, y)) continue;
-      const k = f.kind[i], mx = reg.x0 + x, my = reg.y0 + y;
+      const k = f2.kind[i], mx = reg.x0 + x, my = reg.y0 + y;
       zD = deckOwner(world2, mx, my, true);
       if (zD === null && besideBridge(world2, mx, my)) continue;
       hNode = world2.groundH(mx, my, true);
@@ -16945,15 +17140,15 @@ uniform vec4 uApron[${capacity * 2}];
         }
         if (hw < 2.2) continue;
         let t = null;
-        for (let j = f.first[i], e = j + f.napp[i]; j < e; j++) if (!f.apFoot[j]) {
-          t = f.apH[j];
+        for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) if (!f2.apFoot[j]) {
+          t = f2.apH[j];
           break;
         }
         if (t === null) continue;
         const dx = Math.cos(t), dy = Math.sin(t);
         world2.groundH(mx, my, true);
         if (zD === null && world2.g.water) continue;
-        const sub = f.sub[i], lines = sub === 3 || sub === 5 || sub === 4, bars = sub === 2 || sub === 1 || sub === 7;
+        const sub = f2.sub[i], lines = sub === 3 || sub === 5 || sub === 4, bars = sub === 2 || sub === 1 || sub === 7;
         if (lines || sub === 1 || sub === 7) {
           for (const a of [-1.65, 1.35]) {
             if (sub !== 4) {
@@ -16969,27 +17164,27 @@ uniform vec4 uApron[${capacity * 2}];
           for (let b = 0; b < nb; b++) quad5(mx, my, dx, dy, a0, a1, c0 + b * 1.2 - 0.3, c0 + b * 1.2 + 0.3, WHITE2, 0.03, 2);
         }
       } else if (k === STOP || k === SIGNAL) {
-        const junction = roadCount(f, i) >= 3;
-        for (let j = f.first[i], e = j + f.napp[i]; j < e; j++) {
-          if (f.apFoot[j] || !f.apFace[j]) continue;
-          const t = f.apH[j], dx = Math.cos(t), dy = Math.sin(t);
+        const junction = roadCount(f2, i) >= 3;
+        for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) {
+          if (f2.apFoot[j] || !f2.apFace[j]) continue;
+          const t = f2.apH[j], dx = Math.cos(t), dy = Math.sin(t);
           const hw = hwAt(world2, mx - dx * 10, my - dy * 10, zD);
           if (hw < 2.5) continue;
-          const back = (junction ? junctionBack(world2, f, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0) + 0.6;
-          quad5(mx, my, dx, dy, -back - 0.45, -back, f.apOne[j] ? -hw + 0.3 : innerEdge(world2, mx - dx * (back + 0.2), my - dy * (back + 0.2), dx, dy, zD) + 0.15, hw - 0.3, WHITE2, 0.03, 1);
+          const back = (junction ? junctionBack(world2, f2, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0) + 0.6;
+          quad5(mx, my, dx, dy, -back - 0.45, -back, f2.apOne[j] ? -hw + 0.3 : innerEdge(world2, mx - dx * (back + 0.2), my - dy * (back + 0.2), dx, dy, zD) + 0.15, hw - 0.3, WHITE2, 0.03, 1);
         }
       }
     }
-    if (f.nW) laneArrows(world2, reg, f, lx0, ly0, s2, quad5, tri4, (h) => {
+    if (f2.nW) laneArrows(world2, reg, f2, lx0, ly0, s2, quad5, tri4, (h) => {
       hNode = h;
       zD = null;
     }, WHITE2);
     zD = null;
-    mlyMarkings(world2, reg, f, lx0, ly0, s2, quad5, tri4, (h) => {
+    mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad5, tri4, (h) => {
       hNode = h;
       zD = null;
     }, WHITE2);
-    const dt = f.dt;
+    const dt = f2.dt;
     if (dt) {
       const COVER = [0.075, 0.07, 0.065];
       zD = null;
@@ -17034,7 +17229,7 @@ uniform vec4 uApron[${capacity * 2}];
         }
       }
     }
-    ruleDrains(world2, reg, f, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, (h) => {
+    ruleDrains(world2, reg, f2, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, (h) => {
       hNode = h;
       zD = null;
     }, covers);
@@ -17053,11 +17248,11 @@ uniform vec4 uApron[${capacity * 2}];
       quad5(mx, my, tx, ty, a - 0.024, a + 0.024, -0.24, 0.24, G_BAR, 0.051);
     }
   }
-  function ruleDrains(world2, reg, f, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, setH, covers) {
+  function ruleDrains(world2, reg, f2, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, setH, covers) {
     if (!reg.nRoads || !reg.gstart) return;
     const COVER = [0.075, 0.07, 0.065];
     const px = reg.px, py = reg.py, cum = reg.cum, gw = reg.gw, gs = reg.gstart, gi = reg.gitems, segR = reg.segR;
-    const cov = f && f.mp && f.mp.cov;
+    const cov = f2 && f2.mp && f2.mp.cov;
     const shot = (ri, sv) => {
       const iv = cov && cov.get(ri);
       if (!iv) return false;
@@ -17137,20 +17332,20 @@ uniform vec4 uApron[${capacity * 2}];
     }
   }
   function junctionMarks(reg, mx0, my0, s2) {
-    const f = reg && reg.feat, cw = [], sig = [];
-    if (!f || !f.nP) return { cw, sig };
-    for (let i = 0; i < f.nP; i++) {
-      const k = f.kind[i];
+    const f2 = reg && reg.feat, cw = [], sig = [];
+    if (!f2 || !f2.nP) return { cw, sig };
+    for (let i = 0; i < f2.nP; i++) {
+      const k = f2.kind[i];
       if (k !== CROSSING && k !== SIGNAL) continue;
-      const x = reg.x0 + f.px[i], y = reg.y0 + f.py[i];
+      const x = reg.x0 + f2.px[i], y = reg.y0 + f2.py[i];
       if (x < mx0 - 40 || x > mx0 + s2 + 40 || y < my0 - 40 || y > my0 + s2 + 40) continue;
       if (k === SIGNAL) {
         sig.push(x, y);
         continue;
       }
-      if (surveyPainted(reg, f.px[i], f.py[i])) continue;
-      for (let j = f.first[i], e = j + f.napp[i]; j < e; j++) if (!f.apFoot[j]) {
-        cw.push(x, y, Math.cos(f.apH[j]), Math.sin(f.apH[j]));
+      if (surveyPainted(reg, f2.px[i], f2.py[i])) continue;
+      for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) if (!f2.apFoot[j]) {
+        cw.push(x, y, Math.cos(f2.apH[j]), Math.sin(f2.apH[j]));
         break;
       }
     }
@@ -17231,12 +17426,12 @@ uniform vec4 uApron[${capacity * 2}];
     return g;
   }
   var _lgM = {};
-  function mlyMarkings(world2, reg, f, lx0, ly0, s2, quad5, tri4, ground, col) {
+  function mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad5, tri4, ground, col) {
     if (!MMK) return;
     const { X, Y, K, cells } = MMK, mx0 = reg.x0 + lx0, my0 = reg.y0 + ly0;
     const xs = [], ss = [];
-    for (let i = 0; i < (f.nP || 0); i++) {
-      const k = f.kind[i], x = reg.x0 + f.px[i], y = reg.y0 + f.py[i];
+    for (let i = 0; i < (f2.nP || 0); i++) {
+      const k = f2.kind[i], x = reg.x0 + f2.px[i], y = reg.y0 + f2.py[i];
       if (x < mx0 - 40 || x > mx0 + s2 + 40 || y < my0 - 40 || y > my0 + s2 + 40) continue;
       if (k === CROSSING) xs.push(x, y);
       else if (k === STOP || k === SIGNAL) ss.push(x, y);
@@ -17321,8 +17516,8 @@ uniform vec4 uApron[${capacity * 2}];
           if (kind >= 3 && kind <= 10) {
             if (G.style !== 1 && G.style !== 2) continue;
             let mapped = false;
-            for (let w = 0; w < (f.nW || 0) && !mapped; w++) {
-              const ux = Math.cos(f.wHd[w]), uy = Math.sin(f.wHd[w]), vx = x - reg.x0 - f.wx[w], vy = y - reg.y0 - f.wy[w], along3 = vx * ux + vy * uy;
+            for (let w = 0; w < (f2.nW || 0) && !mapped; w++) {
+              const ux = Math.cos(f2.wHd[w]), uy = Math.sin(f2.wHd[w]), vx = x - reg.x0 - f2.wx[w], vy = y - reg.y0 - f2.wy[w], along3 = vx * ux + vy * uy;
               mapped = ux * tx + uy * ty > 0.8 && along3 > -40 && along3 < 5 && Math.abs(vx * uy - vy * ux) < 12;
             }
             if (mapped || dup(x, y, tx, ty, 3)) continue;
@@ -17353,16 +17548,16 @@ uniform vec4 uApron[${capacity * 2}];
   var GLYPH = [null, ARROW.through, ARROW.left, mirror(ARROW.left), ARROW.thl, mirror(ARROW.thl), ARROW.lr, ARROW.all, ARROW.uturn, ARROW.left];
   var arrowStats = { deck: 0, off: 0, angle: 0, style: 0, box: 0, short: 0, narrow: 0, count: 0, drawn: 0, arrows: 0, last: null };
   var _lg = {};
-  function laneArrows(world2, reg, f, lx0, ly0, s2, quad5, tri4, ground, col) {
+  function laneArrows(world2, reg, f2, lx0, ly0, s2, quad5, tri4, ground, col) {
     const near = [];
-    for (let q = 0; q < (f.nP || 0); q++) {
-      const k = f.kind[q], x = f.px[q], y = f.py[q];
+    for (let q = 0; q < (f2.nP || 0); q++) {
+      const k = f2.kind[q], x = f2.px[q], y = f2.py[q];
       if ((k === CROSSING || k === SIGNAL || k === STOP) && x > lx0 - 45 && x < lx0 + s2 + 45 && y > ly0 - 45 && y < ly0 + s2 + 45) near.push(q);
     }
-    for (let i = 0; i < f.nW; i++) {
-      const ax2 = f.wx[i], ay = f.wy[i];
+    for (let i = 0; i < f2.nW; i++) {
+      const ax2 = f2.wx[i], ay = f2.wy[i];
       if (ax2 < lx0 || ax2 >= lx0 + s2 || ay < ly0 || ay >= ly0 + s2) continue;
-      const mx = reg.x0 + ax2, my = reg.y0 + ay, ux = Math.cos(f.wHd[i]), uy = Math.sin(f.wHd[i]), n = f.wN[i], codes = f.wCodes[i];
+      const mx = reg.x0 + ax2, my = reg.y0 + ay, ux = Math.cos(f2.wHd[i]), uy = Math.sin(f2.wHd[i]), n = f2.wN[i], codes = f2.wCodes[i];
       if (deckOwner(world2, mx - ux * 15, my - uy * 15, true) !== null) {
         arrowStats.deck++;
         continue;
@@ -17395,9 +17590,9 @@ uniform vec4 uApron[${capacity * 2}];
       }
       let painted = b0 + 1.7;
       for (const q of near) {
-        const vx = mx - (reg.x0 + f.px[q]), vy = my - (reg.y0 + f.py[q]), along3 = vx * ux + vy * uy, lat = Math.abs(vx * uy - vy * ux);
+        const vx = mx - (reg.x0 + f2.px[q]), vy = my - (reg.y0 + f2.py[q]), along3 = vx * ux + vy * uy, lat = Math.abs(vx * uy - vy * ux);
         if (along3 < -2 || along3 > 40 || lat > hw + 3) continue;
-        const k2 = f.kind[q];
+        const k2 = f2.kind[q];
         if (k2 === CROSSING) painted = Math.max(painted, along3 + 2);
         else if (along3 < 3) painted = Math.max(painted, b0 + 3.7);
         else painted = Math.max(painted, along3 + 1);
@@ -17458,58 +17653,58 @@ uniform vec4 uApron[${capacity * 2}];
       }
     }
   }
-  function towerKind(f, l, v) {
-    const vk = f.lk[v], kv = f.lKv[l];
-    if (f.lKind[l] === 1) return TOWER.POLE;
-    if (vk === 1) return f.lCab[l] >= 6 ? TOWER.LATTICE2 : kv >= 100 || kv === 0 ? TOWER.LATTICE : TOWER.HFRAME;
+  function towerKind(f2, l, v) {
+    const vk = f2.lk[v], kv = f2.lKv[l];
+    if (f2.lKind[l] === 1) return TOWER.POLE;
+    if (vk === 1) return f2.lCab[l] >= 6 ? TOWER.LATTICE2 : kv >= 100 || kv === 0 ? TOWER.LATTICE : TOWER.HFRAME;
     if (vk === 2) return kv >= 60 ? TOWER.HFRAME : TOWER.POLE;
-    return kv >= 100 ? f.lCab[l] >= 6 ? TOWER.LATTICE2 : TOWER.LATTICE : kv >= 60 ? TOWER.HFRAME : TOWER.POLE;
+    return kv >= 100 ? f2.lCab[l] >= 6 ? TOWER.LATTICE2 : TOWER.LATTICE : kv >= 60 ? TOWER.HFRAME : TOWER.POLE;
   }
-  function across(f, l, v) {
-    const a = f.lStart[l], e = a + f.lCount[l] - 1;
+  function across(f2, l, v) {
+    const a = f2.lStart[l], e = a + f2.lCount[l] - 1;
     const p = Math.max(a, v - 1), n = Math.min(e, v + 1);
-    let dx = f.lx[n] - f.lx[p], dy = f.ly[n] - f.ly[p];
+    let dx = f2.lx[n] - f2.lx[p], dy = f2.ly[n] - f2.ly[p];
     const L2 = Math.hypot(dx, dy) || 1;
     dx /= L2;
     dy /= L2;
     return [dy, -dx];
   }
   function powerItems(world2, reg, mx0, my0, s2, cx, cy, cz) {
-    const f = reg.feat;
-    if (!f || !f.nL) return new Float32Array(0);
+    const f2 = reg.feat;
+    if (!f2 || !f2.nL) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3);
-    for (let l = 0; l < f.nL; l++) {
-      const a = f.lStart[l], e = a + f.lCount[l];
+    for (let l = 0; l < f2.nL; l++) {
+      const a = f2.lStart[l], e = a + f2.lCount[l];
       for (let v = a; v < e; v++) {
-        const mx = reg.x0 + f.lx[v], my = reg.y0 + f.ly[v];
+        const mx = reg.x0 + f2.lx[v], my = reg.y0 + f2.ly[v];
         if (mx < mx0 || mx >= mx0 + s2 || my < my0 || my >= my0 + s2) continue;
-        if (f.lk[v] === 3) continue;
+        if (f2.lk[v] === 3) continue;
         const h = world2.groundH(mx, my, true);
-        if (world2.g.water && f.lk[v] === 0) continue;
-        const [ax2, ay] = across(f, l, v);
+        if (world2.g.water && f2.lk[v] === 0) continue;
+        const [ax2, ay] = across(f2, l, v);
         cyl(mx, my, h, p32);
-        out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, Math.atan2(ay, ax2), towerKind(f, l, v));
+        out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, Math.atan2(ay, ax2), towerKind(f2, l, v));
       }
     }
     return new Float32Array(out);
   }
   function powerWires(world2, reg, mx0, my0, s2, cx, cy, cz) {
-    const f = reg.feat;
-    if (!f || !f.nL) return new Float32Array(0);
+    const f2 = reg.feat;
+    if (!f2 || !f2.nL) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3);
-    for (let l = 0; l < f.nL; l++) {
-      const a = f.lStart[l], e = a + f.lCount[l];
+    for (let l = 0; l < f2.nL; l++) {
+      const a = f2.lStart[l], e = a + f2.lCount[l];
       for (let v = a; v < e - 1; v++) {
-        const mx = reg.x0 + f.lx[v], my = reg.y0 + f.ly[v];
+        const mx = reg.x0 + f2.lx[v], my = reg.y0 + f2.ly[v];
         if (mx < mx0 || mx >= mx0 + s2 || my < my0 || my >= my0 + s2) continue;
-        const nx = reg.x0 + f.lx[v + 1], ny = reg.y0 + f.ly[v + 1];
+        const nx = reg.x0 + f2.lx[v + 1], ny = reg.y0 + f2.ly[v + 1];
         const span3 = Math.hypot(nx - mx, ny - my);
         if (span3 < 1 || span3 > 1500) continue;
-        const kA = towerKind(f, l, v), kB = towerKind(f, l, v + 1);
+        const kA = towerKind(f2, l, v), kB = towerKind(f2, l, v + 1);
         const hA = world2.groundH(mx, my, true), hB = world2.groundH(nx, ny, true);
-        const [aax, aay] = across(f, l, v), [bax, bay] = across(f, l, v + 1);
+        const [aax, aay] = across(f2, l, v), [bax, bay] = across(f2, l, v + 1);
         const HA = HANG[kA], HB = HANG[kB];
-        const lowA = f.lk[v] === 3 ? 0.55 : 1, lowB = f.lk[v + 1] === 3 ? 0.55 : 1;
+        const lowA = f2.lk[v] === 3 ? 0.55 : 1, lowB = f2.lk[v + 1] === 3 ? 0.55 : 1;
         const nw = Math.min(HA.length, HB.length);
         const sag = clamp2(span3 * span3 * 11e-5, 0.25, 16);
         const segs = span3 > 260 ? 12 : span3 > 90 ? 8 : 5;
@@ -17576,15 +17771,15 @@ uniform vec4 uApron[${capacity * 2}];
     return 0;
   }
   function paintAreas(reg, lc, lcN, mx0, my0, s2) {
-    const f = reg && reg.feat;
-    if (!f || !f.nA) return [lc, lcN];
+    const f2 = reg && reg.feat;
+    if (!f2 || !f2.nA) return [lc, lcN];
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
     const list = [];
-    for (let a = 0; a < f.nA; a++) {
+    for (let a = 0; a < f2.nA; a++) {
       const b = a * 4;
-      if (f.aBox[b + 2] < lx0 || f.aBox[b] > lx0 + s2 || f.aBox[b + 3] < ly0 || f.aBox[b + 1] > ly0 + s2) continue;
-      const code = areaCode(f.aKind[a], f.aSub[a]);
-      if (code) list.push([(f.aBox[b + 2] - f.aBox[b]) * (f.aBox[b + 3] - f.aBox[b + 1]), a, code, f.aKind[a] === A_PITCH && (f.aSub[a] & 15) === S_BASEBALL]);
+      if (f2.aBox[b + 2] < lx0 || f2.aBox[b] > lx0 + s2 || f2.aBox[b + 3] < ly0 || f2.aBox[b + 1] > ly0 + s2) continue;
+      const code = areaCode(f2.aKind[a], f2.aSub[a]);
+      if (code) list.push([(f2.aBox[b + 2] - f2.aBox[b]) * (f2.aBox[b + 3] - f2.aBox[b + 1]), a, code, f2.aKind[a] === A_PITCH && (f2.aSub[a] & 15) === S_BASEBALL]);
     }
     if (!list.length) return [lc, lcN];
     list.sort((p, q) => q[0] - p[0]);
@@ -17596,17 +17791,17 @@ uniform vec4 uApron[${capacity * 2}];
     for (const [, a, code, ball] of list) {
       const soft = code === LC_GROUND.TURF;
       const b = a * 4;
-      const j0 = Math.max(0, Math.floor((f.aBox[b + 1] - ly0) / px)), j1 = Math.min(lcN - 1, Math.floor((f.aBox[b + 3] - ly0) / px));
+      const j0 = Math.max(0, Math.floor((f2.aBox[b + 1] - ly0) / px)), j1 = Math.min(lcN - 1, Math.floor((f2.aBox[b + 3] - ly0) / px));
       for (let j = j0; j <= j1; j++) {
         const y = ly0 + (j + 0.5) * px;
         xs.length = 0;
-        for (let r = f.aRing[a], re = r + f.aRings[a]; r < re; r++) {
-          const v0 = f.rStart[r], n = f.rCount[r];
+        for (let r = f2.aRing[a], re = r + f2.aRings[a]; r < re; r++) {
+          const v0 = f2.rStart[r], n = f2.rCount[r];
           for (let k = 0; k < n; k++) {
             const p = v0 + k, q = v0 + (k + 1) % n;
-            const ya = f.ay[p], yb = f.ay[q];
+            const ya = f2.ay[p], yb = f2.ay[q];
             if (ya > y === yb > y) continue;
-            xs.push(f.ax[p] + (y - ya) / (yb - ya) * (f.ax[q] - f.ax[p]));
+            xs.push(f2.ax[p] + (y - ya) / (yb - ya) * (f2.ax[q] - f2.ax[p]));
           }
         }
         if (xs.length < 2) continue;
@@ -17626,11 +17821,11 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return [lc, lcN];
   }
-  function obb(f, a) {
-    const r = f.aRing[a], v0 = f.rStart[r], n = f.rCount[r];
+  function obb(f2, a) {
+    const r = f2.aRing[a], v0 = f2.rStart[r], n = f2.rCount[r];
     if (n < 3) return null;
     const P2 = [];
-    for (let k = 0; k < n; k++) P2.push([f.ax[v0 + k], f.ay[v0 + k]]);
+    for (let k = 0; k < n; k++) P2.push([f2.ax[v0 + k], f2.ay[v0 + k]]);
     P2.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
     const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
     const lo2 = [], hi2 = [];
@@ -17676,8 +17871,8 @@ uniform vec4 uApron[${capacity * 2}];
     return [cx, cy, ux, uy, L2, W];
   }
   function groundPaint(world2, reg, mx0, my0, s2, cx, cy, cz) {
-    const f = reg.feat;
-    if (!f || !f.nA && !f.st) return new Float32Array(0);
+    const f2 = reg.feat;
+    if (!f2 || !f2.nA && !f2.st) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), WHITE2 = [0.78, 0.78, 0.74];
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
     const vtx5 = (x, y) => {
@@ -17706,15 +17901,15 @@ uniform vec4 uApron[${capacity * 2}];
         B = D2;
       }
     };
-    for (let a = 0; a < f.nA; a++) {
-      const kind = f.aKind[a], sp = f.aSub[a] & 15;
+    for (let a = 0; a < f2.nA; a++) {
+      const kind = f2.aKind[a], sp = f2.aSub[a] & 15;
       const field = kind === A_PITCH && (sp === S_TENNIS || sp === S_PICKLEBALL || sp === S_SOCCER || sp === S_FOOTBALL || sp === S_BASKETBALL);
       if (!field && kind !== A_SPACE) continue;
       const b = a * 4;
-      if (f.aBox[b + 2] < lx0 || f.aBox[b] > lx0 + s2 || f.aBox[b + 3] < ly0 || f.aBox[b + 1] > ly0 + s2) continue;
-      if (f.aBox[b + 2] - f.aBox[b] > 250 || f.aBox[b + 3] - f.aBox[b + 1] > 250) continue;
-      if (kind === A_SPACE && surveyPainted(reg, (f.aBox[b] + f.aBox[b + 2]) / 2, (f.aBox[b + 1] + f.aBox[b + 3]) / 2)) continue;
-      const o = obb(f, a);
+      if (f2.aBox[b + 2] < lx0 || f2.aBox[b] > lx0 + s2 || f2.aBox[b + 3] < ly0 || f2.aBox[b + 1] > ly0 + s2) continue;
+      if (f2.aBox[b + 2] - f2.aBox[b] > 250 || f2.aBox[b + 3] - f2.aBox[b + 1] > 250) continue;
+      if (kind === A_SPACE && surveyPainted(reg, (f2.aBox[b] + f2.aBox[b + 2]) / 2, (f2.aBox[b + 1] + f2.aBox[b + 3]) / 2)) continue;
+      const o = obb(f2, a);
       if (!o) continue;
       const [ocx, ocy, ux, uy, L2, W] = o;
       if (ocx < lx0 || ocx >= lx0 + s2 || ocy < ly0 || ocy >= ly0 + s2) continue;
@@ -17767,11 +17962,11 @@ uniform vec4 uApron[${capacity * 2}];
           const seg2 = sg;
           rc(pc - hl, qc - hw, pc + hl, qc + hw, 0.07);
           if (tn) {
-            const hs = 8.23 * k / 2, sv = 6.4 * k;
-            seg2(pc - hl, qc - hs, pc + hl, qc - hs, 0.05);
-            seg2(pc - hl, qc + hs, pc + hl, qc + hs, 0.05);
-            seg2(pc - sv, qc - hs, pc - sv, qc + hs, 0.05);
-            seg2(pc + sv, qc - hs, pc + sv, qc + hs, 0.05);
+            const hs2 = 8.23 * k / 2, sv = 6.4 * k;
+            seg2(pc - hl, qc - hs2, pc + hl, qc - hs2, 0.05);
+            seg2(pc - hl, qc + hs2, pc + hl, qc + hs2, 0.05);
+            seg2(pc - sv, qc - hs2, pc - sv, qc + hs2, 0.05);
+            seg2(pc + sv, qc - hs2, pc + sv, qc + hs2, 0.05);
             seg2(pc - sv, qc, pc + sv, qc, 0.05);
             seg2(pc - hl, qc, pc - hl + 0.1, qc, 0.05);
             seg2(pc + hl - 0.1, qc, pc + hl, qc, 0.05);
@@ -17840,7 +18035,7 @@ uniform vec4 uApron[${capacity * 2}];
         }
       }
     }
-    const st2 = f.st;
+    const st2 = f2.st;
     if (st2) {
       const PAINT = [0.72, 0.72, 0.68];
       for (let i = 0; i < st2.n; i++) {
@@ -17994,8 +18189,8 @@ uniform vec4 uApron[${capacity * 2}];
     return o;
   }
   function railTris(world2, reg, mx0, my0, s2, cx, cy, cz, lc) {
-    const f = reg.feat;
-    if (!lc && (!f || !f.nG && !f.nB)) return new Float32Array(0);
+    const f2 = reg.feat;
+    if (!lc && (!f2 || !f2.nG && !f2.nB)) return new Float32Array(0);
     const shared = [], night = [], day = [], WIN = 40, coverage = new MedianCoverage();
     let out = shared;
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
@@ -18048,12 +18243,12 @@ uniform vec4 uApron[${capacity * 2}];
         push(P1, n, col);
       }
     };
-    for (let g = 0; f && g < f.nG; g++) {
-      const a0 = f.gStart[g], n = f.gCount[g], layer2 = f.gLayer[g], kind = f.gKind[g];
+    for (let g = 0; f2 && g < f2.nG; g++) {
+      const a0 = f2.gStart[g], n = f2.gCount[g], layer2 = f2.gLayer[g], kind = f2.gKind[g];
       if (n < 2) continue;
       let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
       for (let v = a0; v < a0 + n; v++) {
-        const x = f.gx[v], y = f.gy[v];
+        const x = f2.gx[v], y = f2.gy[v];
         if (x < bx0) bx0 = x;
         if (x > bx1) bx1 = x;
         if (y < by0) by0 = y;
@@ -18061,13 +18256,13 @@ uniform vec4 uApron[${capacity * 2}];
       }
       if (bx1 < lx0 - WIN || bx0 > lx0 + s2 + WIN || by1 < ly0 - WIN || by0 > ly0 + s2 + WIN) continue;
       const cum = new Float64Array(n);
-      for (let v = 1; v < n; v++) cum[v] = cum[v - 1] + Math.hypot(f.gx[a0 + v] - f.gx[a0 + v - 1], f.gy[a0 + v] - f.gy[a0 + v - 1]);
+      for (let v = 1; v < n; v++) cum[v] = cum[v - 1] + Math.hypot(f2.gx[a0 + v] - f2.gx[a0 + v - 1], f2.gy[a0 + v] - f2.gy[a0 + v - 1]);
       const L2 = cum[n - 1];
       if (L2 < 1) continue;
       const K = Math.ceil(L2 / RAIL_STEP - 1e-6);
       const P2 = /* @__PURE__ */ new Map();
       for (let v = 0; v < n - 1; v++) {
-        const xa = f.gx[a0 + v], ya = f.gy[a0 + v], xb = f.gx[a0 + v + 1], yb = f.gy[a0 + v + 1];
+        const xa = f2.gx[a0 + v], ya = f2.gy[a0 + v], xb = f2.gx[a0 + v + 1], yb = f2.gy[a0 + v + 1];
         if (Math.max(xa, xb) < lx0 - WIN || Math.min(xa, xb) > lx0 + s2 + WIN || Math.max(ya, yb) < ly0 - WIN || Math.min(ya, yb) > ly0 + s2 + WIN) continue;
         const sl = cum[v + 1] - cum[v];
         for (let k = Math.ceil(cum[v] / RAIL_STEP - 1e-9); k <= K; k++) {
@@ -18207,7 +18402,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     out = shared;
     const laid = [];
-    if (f && f.nB) barrierTris(world2, reg, f, lx0, ly0, s2, at2, dir, out, laid);
+    if (f2 && f2.nB) barrierTris(world2, reg, f2, lx0, ly0, s2, at2, dir, out, laid);
     if (lc) {
       const sw = stoneWalls(world2, reg, lx0, ly0, s2, lc);
       if (sw) barrierTris(world2, reg, sw, lx0, ly0, s2, at2, dir, out, laid);
@@ -18301,7 +18496,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (!runs.length) return null;
     let nv = 0;
     for (const r of runs) nv += r.length / 2;
-    const f = {
+    const f2 = {
       nB: runs.length,
       bStart: new Int32Array(runs.length),
       bCount: new Int32Array(runs.length),
@@ -18314,17 +18509,17 @@ uniform vec4 uApron[${capacity * 2}];
     };
     let v = 0;
     runs.forEach((r, g) => {
-      f.bStart[g] = v;
-      f.bCount[g] = r.length / 2;
+      f2.bStart[g] = v;
+      f2.bCount[g] = r.length / 2;
       for (let i = 0; i < r.length; i += 2) {
-        f.bx[v] = r[i];
-        f.by[v] = r[i + 1];
+        f2.bx[v] = r[i];
+        f2.by[v] = r[i + 1];
         v++;
       }
-      f.bH[g] = 0.75 + 0.35 * hash2(Math.round(r[0]), Math.round(r[1]));
-      f.bSeed[g] = Math.floor(hash2(Math.round(r[1]), Math.round(r[0])) * 256);
+      f2.bH[g] = 0.75 + 0.35 * hash2(Math.round(r[0]), Math.round(r[1]));
+      f2.bSeed[g] = Math.floor(hash2(Math.round(r[1]), Math.round(r[0])) * 256);
     });
-    return f;
+    return f2;
   }
   var BT = { FIELD: 1, ASHLAR: 2, BRICK: 3, CONC: 4, NOISE: 5, CHAIN: 6, BOARD: 7, PICKET: 8, BARS: 9, HEDGE: 10 };
   var B_STEP = [1.5, 3, 1];
@@ -18402,10 +18597,10 @@ uniform vec4 uApron[${capacity * 2}];
     o.ok = true;
     return o;
   }
-  function barSamples(f, g) {
-    const a0 = f.bStart[g], n = f.bCount[g], kind = f.bKind[g];
+  function barSamples(f2, g) {
+    const a0 = f2.bStart[g], n = f2.bCount[g], kind = f2.bKind[g];
     const cum = new Float64Array(n);
-    for (let v = 1; v < n; v++) cum[v] = cum[v - 1] + Math.hypot(f.bx[a0 + v] - f.bx[a0 + v - 1], f.by[a0 + v] - f.by[a0 + v - 1]);
+    for (let v = 1; v < n; v++) cum[v] = cum[v - 1] + Math.hypot(f2.bx[a0 + v] - f2.bx[a0 + v - 1], f2.by[a0 + v] - f2.by[a0 + v - 1]);
     const L2 = cum[n - 1];
     if (L2 < 0.5) return null;
     const step3 = B_STEP[kind], S = [], SV = [];
@@ -18420,7 +18615,7 @@ uniform vec4 uApron[${capacity * 2}];
     const ns = S.length, PX = new Float64Array(ns), PY = new Float64Array(ns);
     for (let i = 0; i < ns; i++) {
       const v = SV[i], sl = (v < n - 1 ? cum[v + 1] : cum[v]) - cum[v], t = sl > 1e-9 ? (S[i] - cum[v]) / sl : 0;
-      const xa = f.bx[a0 + v], ya = f.by[a0 + v], xb = v < n - 1 ? f.bx[a0 + v + 1] : xa, yb = v < n - 1 ? f.by[a0 + v + 1] : ya;
+      const xa = f2.bx[a0 + v], ya = f2.by[a0 + v], xb = v < n - 1 ? f2.bx[a0 + v + 1] : xa, yb = v < n - 1 ? f2.by[a0 + v + 1] : ya;
       PX[i] = xa + (xb - xa) * t;
       PY[i] = ya + (yb - ya) * t;
     }
@@ -18428,25 +18623,25 @@ uniform vec4 uApron[${capacity * 2}];
   }
   var WALL_HALF = [0.4, 0.53, 0.31, 0.18, 0.125, 0.15];
   function barrierStretches(world2, reg, x0, y0, x1, y1, cb) {
-    const f = reg.feat;
-    if (!f || !f.nB) return;
+    const f2 = reg.feat;
+    if (!f2 || !f2.nB) return;
     const lx0 = x0 - reg.x0, ly0 = y0 - reg.y0, lx1 = x1 - reg.x0, ly1 = y1 - reg.y0, tmp2 = { ok: false, z: 0 };
-    for (let g = 0; g < f.nB; g++) {
-      const a0 = f.bStart[g], n = f.bCount[g];
+    for (let g = 0; g < f2.nB; g++) {
+      const a0 = f2.bStart[g], n = f2.bCount[g];
       if (n < 2) continue;
       let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
       for (let v = a0; v < a0 + n; v++) {
-        const x = f.bx[v], y = f.by[v];
+        const x = f2.bx[v], y = f2.by[v];
         if (x < bx0) bx0 = x;
         if (x > bx1) bx1 = x;
         if (y < by0) by0 = y;
         if (y > by1) by1 = y;
       }
       if (bx1 < lx0 - 4 || bx0 > lx1 + 4 || by1 < ly0 - 4 || by0 > ly1 + 4) continue;
-      const sm = barSamples(f, g);
+      const sm = barSamples(f2, g);
       if (!sm) continue;
-      const { PX, PY } = sm, ns = PX.length, kind = f.bKind[g];
-      const half4 = kind === 0 ? WALL_HALF[f.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
+      const { PX, PY } = sm, ns = PX.length, kind = f2.bKind[g];
+      const half4 = kind === 0 ? WALL_HALF[f2.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
       let prev = false;
       for (let i = 0; i < ns; i++) {
         const near = PX[i] > lx0 - 4 && PX[i] < lx1 + 4 && PY[i] > ly0 - 4 && PY[i] < ly1 + 4;
@@ -18459,7 +18654,7 @@ uniform vec4 uApron[${capacity * 2}];
       }
     }
   }
-  function barrierTris(world2, reg, f, lx0, ly0, s2, at2, dir, out, laid = null) {
+  function barrierTris(world2, reg, f2, lx0, ly0, s2, at2, dir, out, laid = null) {
     const WIN = 12;
     const pushC = (p, n, c2) => out.push(p[0], p[1], p[2], n[0], n[1], n[2], c2[0], c2[1], c2[2]);
     const quadC = (P0, P1, P2, P3, n0, n1, c0, c1, c2, c3) => {
@@ -18503,19 +18698,19 @@ uniform vec4 uApron[${capacity * 2}];
       quadC(A0, A1, B1, B0, neg(Fa.Ac), neg(Fb.Ac), c0, c1, c2, c3);
     };
     const tmp2 = { ok: false, z: 0 };
-    for (let g = 0; g < f.nB; g++) {
-      const a0 = f.bStart[g], n = f.bCount[g], kind = f.bKind[g], sub = f.bSub[g], h = f.bH[g], seed = f.bSeed[g];
+    for (let g = 0; g < f2.nB; g++) {
+      const a0 = f2.bStart[g], n = f2.bCount[g], kind = f2.bKind[g], sub = f2.bSub[g], h = f2.bH[g], seed = f2.bSeed[g];
       if (n < 2) continue;
       let bx0 = 1e9, by0 = 1e9, bx1 = -1e9, by1 = -1e9;
       for (let v = a0; v < a0 + n; v++) {
-        const x = f.bx[v], y = f.by[v];
+        const x = f2.bx[v], y = f2.by[v];
         if (x < bx0) bx0 = x;
         if (x > bx1) bx1 = x;
         if (y < by0) by0 = y;
         if (y > by1) by1 = y;
       }
       if (bx1 < lx0 - WIN || bx0 > lx0 + s2 + WIN || by1 < ly0 - WIN || by0 > ly0 + s2 + WIN) continue;
-      const sm = barSamples(f, g);
+      const sm = barSamples(f2, g);
       if (!sm) continue;
       const { cum, L: L2, S, PX, PY } = sm, ns = S.length;
       const F = new Array(ns).fill(null);
@@ -18660,8 +18855,8 @@ uniform vec4 uApron[${capacity * 2}];
       const boardP = sub === 2 ? 3 : sub === 7 ? 4 : seed % 3;
       let sg = seed & 4 ? 1 : -1;
       {
-        const v = a0 + (n - 1 >> 1), dx = f.bx[v + 1] - f.bx[v], dy = f.by[v + 1] - f.by[v], l = Math.hypot(dx, dy) || 1;
-        const x = reg.x0 + (f.bx[v] + f.bx[v + 1]) / 2, y = reg.y0 + (f.by[v] + f.by[v + 1]) / 2, u = -dy / l * 2.5, w = dx / l * 2.5;
+        const v = a0 + (n - 1 >> 1), dx = f2.bx[v + 1] - f2.bx[v], dy = f2.by[v + 1] - f2.by[v], l = Math.hypot(dx, dy) || 1;
+        const x = reg.x0 + (f2.bx[v] + f2.bx[v + 1]) / 2, y = reg.y0 + (f2.by[v] + f2.by[v + 1]) / 2, u = -dy / l * 2.5, w = dx / l * 2.5;
         const eL = world2.nearestRoad(x + u, y + w), eR = world2.nearestRoad(x - u, y - w);
         if (Math.min(eL, eR) < 40 && Math.abs(eL - eR) > 0.5) sg = eL < eR ? 1 : -1;
       }
@@ -18713,7 +18908,7 @@ uniform vec4 uApron[${capacity * 2}];
       for (let v = 0; v < n; v++) {
         let corner2 = v === 0 || v === n - 1;
         if (!corner2) {
-          const ax2 = f.bx[a0 + v] - f.bx[a0 + v - 1], ay = f.by[a0 + v] - f.by[a0 + v - 1], bx = f.bx[a0 + v + 1] - f.bx[a0 + v], by = f.by[a0 + v + 1] - f.by[a0 + v];
+          const ax2 = f2.bx[a0 + v] - f2.bx[a0 + v - 1], ay = f2.by[a0 + v] - f2.by[a0 + v - 1], bx = f2.bx[a0 + v + 1] - f2.bx[a0 + v], by = f2.by[a0 + v + 1] - f2.by[a0 + v];
           const la = Math.hypot(ax2, ay), lb = Math.hypot(bx, by);
           corner2 = la > 1e-6 && lb > 1e-6 && (ax2 * bx + ay * by) / (la * lb) < 0.966;
         }
@@ -18734,11 +18929,11 @@ uniform vec4 uApron[${capacity * 2}];
         let v = 0;
         while (v < n - 2 && cum[v + 1] < sp) v++;
         const sl = cum[v + 1] - cum[v], t = sl > 1e-9 ? Math.min(1, Math.max(0, (sp - cum[v]) / sl)) : 0;
-        const x = f.bx[a0 + v] + (f.bx[a0 + v + 1] - f.bx[a0 + v]) * t, y = f.by[a0 + v] + (f.by[a0 + v + 1] - f.by[a0 + v]) * t;
+        const x = f2.bx[a0 + v] + (f2.bx[a0 + v + 1] - f2.bx[a0 + v]) * t, y = f2.by[a0 + v] + (f2.by[a0 + v + 1] - f2.by[a0 + v]) * t;
         if (!inTile2(x, y)) continue;
         barPoint(world2, reg.x0 + x, reg.y0 + y, tmp2);
         if (!tmp2.ok) continue;
-        const tx = (f.bx[a0 + v + 1] - f.bx[a0 + v]) / (sl || 1), ty = (f.by[a0 + v + 1] - f.by[a0 + v]) / (sl || 1);
+        const tx = (f2.bx[a0 + v + 1] - f2.bx[a0 + v]) / (sl || 1), ty = (f2.by[a0 + v + 1] - f2.by[a0 + v]) / (sl || 1);
         const Fr = frame3(reg.x0 + x, reg.y0 + y, tmp2.z, tx, ty, 1);
         const c2 = (aa, bb, tt) => {
           const p = pt(Fr, pa + aa, bb);
@@ -18772,9 +18967,11 @@ uniform vec4 uApron[${capacity * 2}];
   };
   var ISL = [];
   var YLD = [];
+  var AT = /* @__PURE__ */ new Map();
   function setRoundabouts(j) {
     ISL = [];
     YLD = [];
+    AT = /* @__PURE__ */ new Map();
     for (const r of j && j.isl || []) {
       const P2 = [[r[3], r[4]]];
       let x = Math.round(r[3] * 100), y = Math.round(r[4] * 100);
@@ -18800,12 +18997,20 @@ uniform vec4 uApron[${capacity * 2}];
         cy += py;
       }
       const Pd = clean(r[0] !== 2 ? hullIfRound(P2) : P2, 0.5);
-      ISL.push({ kind: r[0], apron: r[1] / 10, surf: r[2], col, P: Pd, box: [x0, y0, x1, y1], cx: cx / P2.length, cy: cy / P2.length });
+      const I = { kind: r[0], apron: r[1] / 10, surf: r[2], col, P: Pd, box: [x0, y0, x1, y1], cx: cx / P2.length, cy: cy / P2.length };
+      ISL.push(I);
+      for (let b = Math.floor(y0 / 256); b <= Math.floor(y1 / 256); b++) for (let a = Math.floor(x0 / 256); a <= Math.floor(x1 / 256); a++) {
+        const k = b * 4096 + a, l = AT.get(k);
+        if (l) l.push(I);
+        else AT.set(k, [I]);
+      }
     }
     for (const y of j && j.yld || []) YLD.push(y);
   }
   function inIsland(x, y) {
-    for (const I of ISL) {
+    const near = AT.get(Math.floor(y / 256) * 4096 + Math.floor(x / 256));
+    if (!near) return false;
+    for (const I of near) {
       if (x < I.box[0] || x > I.box[2] || y < I.box[1] || y > I.box[3]) continue;
       let c2 = false;
       const P2 = I.P;
@@ -18911,13 +19116,13 @@ uniform vec4 uApron[${capacity * 2}];
   function islandTris(world2, mx0, my0, s2, cx, cy, cz, lc) {
     if (!ISL.length && !YLD.length) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), A3 = new Float64Array(3);
-    const hc = /* @__PURE__ */ new Map();
+    const hc2 = /* @__PURE__ */ new Map();
     const ground = (x, y) => {
       const key3 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
-      let h = hc.get(key3);
+      let h = hc2.get(key3);
       if (h === void 0) {
         h = world2.groundH(x, y, true);
-        hc.set(key3, h);
+        hc2.set(key3, h);
       }
       return h;
     };
@@ -18988,8 +19193,8 @@ uniform vec4 uApron[${capacity * 2}];
       if (I.kind === 1 && I.grassTop === void 0 && lc) {
         let nP = 0, nK = 0;
         for (let q = 0; q < 24; q++) {
-          const t = (q + 0.5) / 24, a = P2[Math.floor(t * n)], f = 0.25 + 0.5 * (q * 7 % 24) / 24;
-          const v = lc(I.cx + (a[0] - I.cx) * f, I.cy + (a[1] - I.cy) * f);
+          const t = (q + 0.5) / 24, a = P2[Math.floor(t * n)], f2 = 0.25 + 0.5 * (q * 7 % 24) / 24;
+          const v = lc(I.cx + (a[0] - I.cx) * f2, I.cy + (a[1] - I.cy) * f2);
           if (v < 0) continue;
           nK++;
           if (v === 1 || v === 14) nP++;
@@ -19225,14 +19430,14 @@ uniform vec4 uApron[${capacity * 2}];
       return v;
     };
     const X = [];
-    const f = reg.feat;
-    if (f) for (let q = 0; q < f.nP; q++) {
-      if (f.kind[q] !== CROSSING2) continue;
-      const x = reg.x0 + f.px[q], y = reg.y0 + f.py[q];
+    const f2 = reg.feat;
+    if (f2) for (let q = 0; q < f2.nP; q++) {
+      if (f2.kind[q] !== CROSSING2) continue;
+      const x = reg.x0 + f2.px[q], y = reg.y0 + f2.py[q];
       if (x < mx0 - 25 || x > mx0 + s2 + 25 || y < my0 - 25 || y > my0 + s2 + 25) continue;
       let t = null;
-      for (let a = f.first[q], e = a + f.napp[q]; a < e; a++) if (!f.apFoot[a]) {
-        t = f.apH[a];
+      for (let a = f2.first[q], e = a + f2.napp[q]; a < e; a++) if (!f2.apFoot[a]) {
+        t = f2.apH[a];
         break;
       }
       if (t !== null) X.push([x, y, Math.cos(t), Math.sin(t)]);
@@ -19416,8 +19621,8 @@ uniform vec4 uApron[${capacity * 2}];
         if (Q.length < 3) continue;
         const H = Q.map((q) => [q.x, q.y, q.h + rise(q)]);
         const C3 = lo2 ? Q.map((q) => {
-          const w = walk || paved({ S: own.S + q.s - own.s, ri: own.ri, rg: own.rg }), f2 = lo2 === 1 ? smoothstep(0.25, 0.75, Math.max(0, Math.min(1, q.veg))) : 0;
-          return [0, 1, 2].map((k) => w[k] + (COL2.grass[k] - w[k]) * f2);
+          const w = walk || paved({ S: own.S + q.s - own.s, ri: own.ri, rg: own.rg }), f3 = lo2 === 1 ? smoothstep(0.25, 0.75, Math.max(0, Math.min(1, q.veg))) : 0;
+          return [0, 1, 2].map((k) => w[k] + (COL2.grass[k] - w[k]) * f3);
         }) : null;
         const Wk = Q.map((q) => [vv.sOK ? q.s : -1e4, lo2 === 0 ? q.ue : lo2 === 1 ? q.ue - KERB_W : q.ue - q.w0, lo2 === 2 ? q.w1 - q.w0 : lo2 === 1 ? q.w0 - KERB_W : 1, lo2]);
         for (let i = 1; i + 1 < H.length; i++) tri4(H[0], H[i], H[i + 1], C3 ? [C3[0], C3[i], C3[i + 1]] : col0, void 0, [Wk[0], Wk[i], Wk[i + 1]]);
@@ -19703,7 +19908,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
   }
   function rampF(R2, x, y) {
-    let f = 1;
+    let f2 = 1;
     for (let i = 0; i < R2.length; i++) {
       const r = R2[i];
       if (x < r.bx0 || x > r.bx1 || y < r.by0 || y > r.by1) continue;
@@ -19712,9 +19917,9 @@ uniform vec4 uApron[${capacity * 2}];
       if (v >= r.D) continue;
       const a = Math.abs(UV[0]) - r.W / 2;
       const g = v / r.D + (a > 0 ? a / r.F : 0);
-      if (g < f) f = g;
+      if (g < f2) f2 = g;
     }
-    return f < LIP ? LIP : f;
+    return f2 < LIP ? LIP : f2;
   }
   function rampAt(r, u, v, out) {
     const P2 = r.P, n = P2.length / 2, cum = r.cum;
@@ -19794,13 +19999,13 @@ uniform vec4 uApron[${capacity * 2}];
     if (!d) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), A = new Float64Array(3);
     const k = TS / 65535;
-    const hc = /* @__PURE__ */ new Map();
+    const hc2 = /* @__PURE__ */ new Map();
     const ground = (x, y) => {
       const key3 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
-      let h = hc.get(key3);
+      let h = hc2.get(key3);
       if (h === void 0) {
         h = world2.groundH(x, y, true);
-        hc.set(key3, h);
+        hc2.set(key3, h);
       }
       return h;
     };
@@ -20245,8 +20450,8 @@ uniform vec4 uApron[${capacity * 2}];
     return [Math.cos(a), Math.sin(a)];
   });
   var reach = [0.31, 0.574, 0.877, 1.24, 1.68, 2.11, 2.62, 3.14, 3.78, 4.47, 5.21, 6.07, 6.72];
-  function nearby(f, pt, city, room, ex, ey) {
-    const { world: world2, reg, lookup, cells, objects } = f, { p, x, y, h } = pt;
+  function nearby(f2, pt, city, room, ex, ey) {
+    const { world: world2, reg, lookup, cells, objects } = f2, { p, x, y, h } = pt;
     const row = reg.streets;
     const mast = p === 29, ar = mast ? pt.arm : null;
     const max = mast ? Math.min(20 - ar.length, 6.72) : city ? 6.72 : 3.14;
@@ -20308,8 +20513,8 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function curbFit(world2, reg, data, c2, report) {
     if (!data || !data.length || !reg?.nRoads) return null;
-    const f = { world: world2, reg, lookup: /* @__PURE__ */ new Map(), cells: /* @__PURE__ */ new Map(), objects: [] };
-    const out = [], positions = f.objects, posts = /* @__PURE__ */ new Map();
+    const f2 = { world: world2, reg, lookup: /* @__PURE__ */ new Map(), cells: /* @__PURE__ */ new Map(), objects: [] };
+    const out = [], positions = f2.objects, posts = /* @__PURE__ */ new Map();
     const coords = [0, 0, 0], pt = [0, 0, 0];
     for (let i = 0; i < data.length; i += 7) {
       for (let j = 0; j < 3; j++) coords[j] = c2[j] + data[i + j];
@@ -20353,11 +20558,11 @@ uniform vec4 uApron[${capacity * 2}];
       if (roam.has(p) && edge < room + 0.052 && Math.abs(world2.groundH(x, y, true) - h) < 0.17 && world2.nearestDeck(x, y) > 1.5 && world2.nearestRoad(x, y) < 9) {
         const nr = world2._nr;
         const ex = nr.ty * nr.side, ey = -nr.tx * nr.side;
-        q = nearby(f, o, city, room, ex, ey);
+        q = nearby(f2, o, city, room, ex, ey);
       }
       const move = !!q;
       if (!q && city && stand.has(p) && edge > 0.07) {
-        const top = walkTriangle(st2, u, v, f.lookup);
+        const top = walkTriangle(st2, u, v, f2.lookup);
         if (top && Math.abs(world2.groundH(x, y, true) - h) < 0.087) q = { x, y, h, d: 0, top };
       }
       if (!q) continue;
@@ -20555,8 +20760,8 @@ uniform vec4 uApron[${capacity * 2}];
   var HYDRANT2 = 12;
   var BUSSTOP2 = 13;
   var polesOn = (reg, ri) => {
-    const c2 = reg.rCls[ri], f = reg.rFlags[ri];
-    return c2 >= 4 && c2 < 14 && c2 !== 5 && c2 !== 7 && c2 !== 9 && !(f & 6);
+    const c2 = reg.rCls[ri], f2 = reg.rFlags[ri];
+    return c2 >= 4 && c2 < 14 && c2 !== 5 && c2 !== 7 && c2 !== 9 && !(f2 & 6);
   };
   function photographed(reg, ri, s2) {
     const mp = reg.feat && reg.feat.mp, iv = mp && mp.cov.get(ri);
@@ -20625,11 +20830,11 @@ uniform vec4 uApron[${capacity * 2}];
             }
           }
       }
-      const f = reg.feat;
-      if (f && f.nP) for (let i = 0; i < f.nP; i++) {
-        const k = f.kind[i];
+      const f2 = reg.feat;
+      if (f2 && f2.nP) for (let i = 0; i < f2.nP; i++) {
+        const k = f2.kind[i];
         if (k !== CROSSING3 && k !== HYDRANT2 && k !== BUSSTOP2) continue;
-        const x = reg.x0 + f.px[i], y = reg.y0 + f.py[i];
+        const x = reg.x0 + f2.px[i], y = reg.y0 + f2.py[i];
         if (x < mx0 - 20 || x > mx0 + s2 + 20 || y < my0 - 20 || y > my0 + s2 + 20) continue;
         X.push([x, y, k === BUSSTOP2 ? 12 : k === HYDRANT2 ? 3.5 : 7]);
       }
@@ -20948,12 +21153,12 @@ uniform vec4 uApron[${capacity * 2}];
       if (cum[mid] <= t) lo2 = mid;
       else hi2 = mid;
     }
-    const L2 = Math.max(cum[hi2] - cum[lo2], 1e-6), f = clamp2((t - cum[lo2]) / L2, 0, 1);
+    const L2 = Math.max(cum[hi2] - cum[lo2], 1e-6), f2 = clamp2((t - cum[lo2]) / L2, 0, 1);
     const px = reg.px, py = reg.py, pz = reg.pz;
     const dx = px[hi2] - px[lo2], dy = py[hi2] - py[lo2], dl = Math.hypot(dx, dy) || 1;
-    out[0] = reg.x0 + px[lo2] + dx * f;
-    out[1] = reg.y0 + py[lo2] + dy * f;
-    out[2] = pz[lo2] + (pz[hi2] - pz[lo2]) * f;
+    out[0] = reg.x0 + px[lo2] + dx * f2;
+    out[1] = reg.y0 + py[lo2] + dy * f2;
+    out[2] = pz[lo2] + (pz[hi2] - pz[lo2]) * f2;
     out[3] = dx / dl;
     out[4] = dy / dl;
     return out;
@@ -21065,9 +21270,9 @@ uniform vec4 uApron[${capacity * 2}];
         const ground = world2.groundH(g[0], g[1], false);
         const clear = g[2] - DT - ground;
         if (clear < 3 || L2 < 6) continue;
-        const f = Math.min(clamp2(L2 * 0.28, 2, 30), clear - 0.5);
+        const f2 = Math.min(clamp2(L2 * 0.28, 2, 30), clear - 0.5);
         const N3 = clamp2(Math.round(L2 / 4), 6, 24);
-        const yAt = (u) => -DT - 0.3 - f * (2 * (u - mid) / L2) ** 2;
+        const yAt = (u) => -DT - 0.3 - f2 * (2 * (u - mid) / L2) ** 2;
         for (let k = 0; k < N3; k++) {
           const u0 = S0 + L2 * k / N3, u1 = S0 + L2 * (k + 1) / N3;
           if (!mine(u0)) continue;
@@ -21097,10 +21302,10 @@ uniform vec4 uApron[${capacity * 2}];
     let best = 1e18;
     for (let q = a; q < a + n - 1; q++) {
       const dx = px[q + 1] - px[q], dy = py[q + 1] - py[q], L2 = dx * dx + dy * dy || 1e-9;
-      const f = clamp2(((x - px[q]) * dx + (y - py[q]) * dy) / L2, 0, 1), ex = px[q] + dx * f - x, ey = py[q] + dy * f - y, d2 = ex * ex + ey * ey;
+      const f2 = clamp2(((x - px[q]) * dx + (y - py[q]) * dy) / L2, 0, 1), ex = px[q] + dx * f2 - x, ey = py[q] + dy * f2 - y, d2 = ex * ex + ey * ey;
       if (d2 < best) {
         best = d2;
-        out[0] = pz[q] + (pz[q + 1] - pz[q]) * f;
+        out[0] = pz[q] + (pz[q + 1] - pz[q]) * f2;
       }
     }
     out[1] = Math.sqrt(best);
@@ -21134,8 +21339,8 @@ uniform vec4 uApron[${capacity * 2}];
     const hw = W / 2;
     setM(MAT.METAL);
     if (des === D.ARCH) {
-      const f = clamp2(Ls * 0.22, 8, 48), N3 = clamp2(Math.round(Ls / 6), 10, 40), off2 = hw + 0.6;
-      const yR = (s2) => f * (1 - (2 * s2 / Ls) ** 2) - 3;
+      const f2 = clamp2(Ls * 0.22, 8, 48), N3 = clamp2(Math.round(Ls / 6), 10, 40), off2 = hw + 0.6;
+      const yR = (s2) => f2 * (1 - (2 * s2 / Ls) ** 2) - 3;
       const depth2 = clamp2(Ls * 0.012, 0.8, 2.6);
       for (let k = 0; k < N3; k++) {
         const s0 = -Ls / 2 + Ls * k / N3, s1 = -Ls / 2 + Ls * (k + 1) / N3;
@@ -21419,8 +21624,8 @@ uniform vec4 uApron[${capacity * 2}];
         const out = [];
         let start = -1;
         for (let k = 0; k < n; k++) {
-          const f = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f, cy = n0[1] + (n1[1] - n0[1]) * f, o = sg * (Wl + 0.3);
-          const covered = onTube(reg, px[q] + (px[q + 1] - px[q]) * f + cx * o, py[q] + (py[q + 1] - py[q]) * f + cy * o, az2 + (bz - az2) * f, ri);
+          const f2 = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f2, cy = n0[1] + (n1[1] - n0[1]) * f2, o = sg * (Wl + 0.3);
+          const covered = onTube(reg, px[q] + (px[q + 1] - px[q]) * f2 + cx * o, py[q] + (py[q + 1] - py[q]) * f2 + cy * o, az2 + (bz - az2) * f2, ri);
           cov[sg][k] = covered ? 1 : 0;
           if (!covered && start < 0) start = k;
           if ((covered || k === n - 1) && start >= 0) {
@@ -21455,8 +21660,8 @@ uniform vec4 uApron[${capacity * 2}];
       for (const sg of [-1, 1]) {
         for (let k = 0; k < n; k++) {
           if (!cov[sg][k]) continue;
-          const f = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f, cy = n0[1] + (n1[1] - n0[1]) * f;
-          const lx = px[q] + (px[q + 1] - px[q]) * f, ly = py[q] + (py[q + 1] - py[q]) * f, z = az2 + (bz - az2) * f;
+          const f2 = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f2, cy = n0[1] + (n1[1] - n0[1]) * f2;
+          const lx = px[q] + (px[q + 1] - px[q]) * f2, ly = py[q] + (py[q + 1] - py[q]) * f2, z = az2 + (bz - az2) * f2;
           let o = hw, zn = NaN;
           while (o < Wl && isNaN(zn = floorAt(reg, lx + cx * sg * (o + 0.125), ly + cy * sg * (o + 0.125), z, ri, 0))) o += 0.25;
           const oe = Math.min(Wl, o + 0.05);
@@ -21600,10 +21805,10 @@ uniform vec4 uApron[${capacity * 2}];
     const t = P2(x, y, h);
     return M3.v(t[0], t[1], t[2], nx, up, -ny, tu, tv);
   }
-  function flat(M3, P2, ring2, hs, up) {
+  function flat(M3, P2, ring2, hs2, up) {
     const x0 = ring2[0][0], y0 = ring2[0][1], L2 = [];
     for (const q of ring2) L2.push(q[0] - x0, q[1] - y0, 0);
-    const ids = ring2.map((q, i) => V(M3, P2, q[0], q[1], hs[i], 0, 0, up, q[0] - x0, q[1] - y0));
+    const ids = ring2.map((q, i) => V(M3, P2, q[0], q[1], hs2[i], 0, 0, up, q[0] - x0, q[1] - y0));
     ears(L2, (a, b, c2) => M3.tri(ids[a], ids[b], ids[c2]));
   }
   function wall2(M3, P2, xa, ya, xb, yb, ba, ta, bb, tb, nx, ny, u0, u1, v0) {
@@ -21693,8 +21898,8 @@ uniform vec4 uApron[${capacity * 2}];
       for (const i of back) {
         const E = edgeOf(ring2, i), j = (i + 1) % n;
         for (let s2 = 2; s2 < E.L - 1; s2 += 9) {
-          const f = s2 / E.L, x = E.a[0] + E.dx * f - E.nx * 0.5, y = E.a[1] + E.dy * f - E.ny * 0.5;
-          const h = bot[i] + (bot[j] - bot[i]) * f, g = world2.groundH(x, y);
+          const f2 = s2 / E.L, x = E.a[0] + E.dx * f2 - E.nx * 0.5, y = E.a[1] + E.dy * f2 - E.ny * 0.5;
+          const h = bot[i] + (bot[j] - bot[i]) * f2, g = world2.groundH(x, y);
           if (h - g > 2.2) post(M3, P2, x, y, g - 0.2, h, 0.22, E.dx / E.L, E.dy / E.L);
         }
       }
@@ -21739,7 +21944,7 @@ uniform vec4 uApron[${capacity * 2}];
           for (const i of back) {
             const E = edgeOf(ring2, i), j = (i + 1) % n;
             for (let s2 = 1.5; s2 < E.L - 0.5; s2 += 8) {
-              const f = s2 / E.L, x = E.a[0] + E.dx * f - E.nx * 0.45, y = E.a[1] + E.dy * f - E.ny * 0.45, h = tops[i] + (tops[j] - tops[i]) * f;
+              const f2 = s2 / E.L, x = E.a[0] + E.dx * f2 - E.nx * 0.45, y = E.a[1] + E.dy * f2 - E.ny * 0.45, h = tops[i] + (tops[j] - tops[i]) * f2;
               post(M3, P2, x, y, h, h + ch, 0.1, E.dx / E.L, E.dy / E.L);
             }
           }
@@ -21871,7 +22076,7 @@ uniform vec4 uApron[${capacity * 2}];
         const E = edgeOf(ring2, i);
         let s2 = next;
         for (; s2 < E.L; s2 += 9) {
-          const f = s2 / E.L, x = E.a[0] + E.dx * f - E.nx * 1, y = E.a[1] + E.dy * f - E.ny * 1;
+          const f2 = s2 / E.L, x = E.a[0] + E.dx * f2 - E.nx * 1, y = E.a[1] + E.dy * f2 - E.ny * 1;
           if (!inRing2(ring2, x, y)) continue;
           const g = world2.groundH(x, y);
           if (base - g > 2.4) column(M3, P2, x, y, g - 0.2, base, 0.45);
@@ -21938,9 +22143,9 @@ uniform vec4 uApron[${capacity * 2}];
     _n[2] = nz / l;
     M3.tri(vtx(M3, P2, a[0], a[1], a[2], _n, a[3], a[4]), vtx(M3, P2, b[0], b[1], b[2], _n, b[3], b[4]), vtx(M3, P2, c2[0], c2[1], c2[2], _n, c2[3], c2[4]));
   }
-  function post2(M3, P2, x, y, ux, uy, ha, hc, h0, h12) {
+  function post2(M3, P2, x, y, ux, uy, ha, hc2, h0, h12) {
     const vx = -uy, vy = ux;
-    const c2 = (sa, sc) => [x + ux * ha * sa + vx * hc * sc, y + uy * ha * sa + vy * hc * sc];
+    const c2 = (sa, sc) => [x + ux * ha * sa + vx * hc2 * sc, y + uy * ha * sa + vy * hc2 * sc];
     const k = [c2(-1, -1), c2(1, -1), c2(1, 1), c2(-1, 1)];
     for (let i = 0; i < 4; i++) {
       const A = k[i], B = k[i + 1 & 3], nx = (A[0] + B[0]) / 2 - x, ny = (A[1] + B[1]) / 2 - y;
@@ -22014,9 +22219,9 @@ uniform vec4 uApron[${capacity * 2}];
     s0 += len0 * t0;
     const s1 = s0 + len2, seed = wi * 37 + 11 & 255;
     const xm = (xA + xB) / 2, ym = (yA + yB) / 2, lev = world2.levelAt(xm, ym), half4 = tideHalf(xm, ym);
-    const bot = (x, y, n, f) => {
+    const bot = (x, y, n, f2) => {
       const u = under(world2, x - n[0] * 1.2, y - n[1] * 1.2);
-      return u[1] ? Math.min(f, u[2]) - 1.4 : Math.min(f, u[0]) - 0.5;
+      return u[1] ? Math.min(f2, u[2]) - 1.4 : Math.min(f2, u[0]) - 0.5;
     };
     const fA = W.F[i] + (W.F[i + 1] - W.F[i]) * t0, tA = W.T[i] + (W.T[i + 1] - W.T[i]) * t0, fB = W.F[i] + (W.F[i + 1] - W.F[i]) * t1, tB = W.T[i] + (W.T[i + 1] - W.T[i]) * t1;
     const bA = bot(xA, yA, nA, fA), bB = bot(xB, yB, nB, fB);
@@ -22050,9 +22255,9 @@ uniform vec4 uApron[${capacity * 2}];
     ts.push(len2);
     const rows2 = [];
     for (const t of ts) {
-      const f = t / len2, x = xA + (xB - xA) * f, y = yA + (yB - yA) * f;
-      const n = [nA[0] + (nB[0] - nA[0]) * f, nA[1] + (nB[1] - nA[1]) * f];
-      const top = tA + (tB - tA) * f, b = bA + (bB - bA) * f, H = Math.max(top - b, 0.6), run = clamp2(1.5 * H, 1.2, 10);
+      const f2 = t / len2, x = xA + (xB - xA) * f2, y = yA + (yB - yA) * f2;
+      const n = [nA[0] + (nB[0] - nA[0]) * f2, nA[1] + (nB[1] - nA[1]) * f2];
+      const top = tA + (tB - tA) * f2, b = bA + (bB - bA) * f2, H = Math.max(top - b, 0.6), run = clamp2(1.5 * H, 1.2, 10);
       const sk = Math.round((s0 + t) * 4), j = (r) => (hash2(wi * 7 + r, sk) - 0.5) * 0.7;
       const prof = [[0.7, top + 0.06], [0, top + 0.16 + j(1) * 0.5], [-run * 0.34, top - H * 0.34 + j(2)], [-run * 0.67, top - H * 0.67 + j(3)], [-run - 0.4, b]];
       let dv = 0;
@@ -22072,24 +22277,24 @@ uniform vec4 uApron[${capacity * 2}];
     return true;
   }
   function coastIn(reg, ix, iy, s2) {
-    const f = reg && reg.feat;
-    if (!f || !f.nC) return false;
-    if (!f.cBox) {
-      f.cBox = new Float32Array(f.nC * 4);
-      for (let g = 0; g < f.nC; g++) {
+    const f2 = reg && reg.feat;
+    if (!f2 || !f2.nC) return false;
+    if (!f2.cBox) {
+      f2.cBox = new Float32Array(f2.nC * 4);
+      for (let g = 0; g < f2.nC; g++) {
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-        for (let q = f.cStart[g]; q < f.cStart[g] + f.cCount[g]; q++) {
-          x0 = Math.min(x0, f.cx[q]);
-          x1 = Math.max(x1, f.cx[q]);
-          y0 = Math.min(y0, f.cy[q]);
-          y1 = Math.max(y1, f.cy[q]);
+        for (let q = f2.cStart[g]; q < f2.cStart[g] + f2.cCount[g]; q++) {
+          x0 = Math.min(x0, f2.cx[q]);
+          x1 = Math.max(x1, f2.cx[q]);
+          y0 = Math.min(y0, f2.cy[q]);
+          y1 = Math.max(y1, f2.cy[q]);
         }
-        const m = f.cW[g] + 12;
-        f.cBox.set([reg.x0 + x0 - m, reg.y0 + y0 - m, reg.x0 + x1 + m, reg.y0 + y1 + m], g * 4);
+        const m = f2.cW[g] + 12;
+        f2.cBox.set([reg.x0 + x0 - m, reg.y0 + y0 - m, reg.x0 + x1 + m, reg.y0 + y1 + m], g * 4);
       }
     }
     const X0 = ix * s2, Y0 = iy * s2;
-    for (let g = 0; g < f.nC; g++) if (f.cBox[g * 4 + 2] >= X0 && f.cBox[g * 4] < X0 + s2 && f.cBox[g * 4 + 3] >= Y0 && f.cBox[g * 4 + 1] < Y0 + s2) return true;
+    for (let g = 0; g < f2.nC; g++) if (f2.cBox[g * 4 + 2] >= X0 && f2.cBox[g * 4] < X0 + s2 && f2.cBox[g * 4 + 3] >= Y0 && f2.cBox[g * 4 + 1] < Y0 + s2) return true;
     return false;
   }
   function triangulate(xs, ys) {
@@ -22120,15 +22325,15 @@ uniform vec4 uApron[${capacity * 2}];
   }
   var PIER_DECK = [MAT.PLANKS, MAT.CONCRETE, MAT.METAL];
   function addCoast(M3, world2, reg, ix, iy, s2, P2) {
-    const f = reg.feat, X0 = ix * s2, Y0 = iy * s2, inT = (x, y) => x >= X0 && x < X0 + s2 && wrapY(y) >= Y0 && wrapY(y) < Y0 + s2;
+    const f2 = reg.feat, X0 = ix * s2, Y0 = iy * s2, inT = (x, y) => x >= X0 && x < X0 + s2 && wrapY(y) >= Y0 && wrapY(y) < Y0 + s2;
     let count = 0;
-    for (let g = 0; g < f.nC; g++) {
-      if (f.cBox[g * 4 + 2] < X0 || f.cBox[g * 4] >= X0 + s2 || f.cBox[g * 4 + 3] < Y0 || f.cBox[g * 4 + 1] >= Y0 + s2) continue;
-      const a0 = f.cStart[g], n = f.cCount[g], kind = f.cKind[g], sub = f.cSub[g], top = f.cTop[g], w = f.cW[g], seed = f.cSeed[g];
+    for (let g = 0; g < f2.nC; g++) {
+      if (f2.cBox[g * 4 + 2] < X0 || f2.cBox[g * 4] >= X0 + s2 || f2.cBox[g * 4 + 3] < Y0 || f2.cBox[g * 4 + 1] >= Y0 + s2) continue;
+      const a0 = f2.cStart[g], n = f2.cCount[g], kind = f2.cKind[g], sub = f2.cSub[g], top = f2.cTop[g], w = f2.cW[g], seed = f2.cSeed[g];
       const xs = new Float64Array(n), ys = new Float64Array(n);
       for (let q = 0; q < n; q++) {
-        xs[q] = reg.x0 + f.cx[a0 + q];
-        ys[q] = reg.y0 + f.cy[a0 + q];
+        xs[q] = reg.x0 + f2.cx[a0 + q];
+        ys[q] = reg.y0 + f2.cy[a0 + q];
       }
       if (kind === 1) count += mound(M3, world2, P2, xs, ys, top, w, sub, seed, inT);
       else if (kind === 2) {
@@ -22815,7 +23020,15 @@ uniform vec4 uApron[${capacity * 2}];
     [156, 214910.67, 125554.39]
     // Fairmont Copley Plaza
   ];
-  var all = [...historicSites, ...copleySites];
+  var northSites = [
+    [13, 216701.95, 127452.42],
+    // Christ Church, Salem Street
+    [15, 216174.49, 128565.93]
+    // Bunker Hill Monument
+  ];
+  var northIndex = historicSites.length + copleySites.length;
+  var lodgeSite = [216180.95, 128579.71, 216181.704, 128581.325];
+  var all = [...historicSites, ...copleySites, ...northSites];
   function historicPart(e, q) {
     if (e.id === 12 && q === e.parts[34]) return -1;
     return all.findIndex((v) => e.id === v[0]);
@@ -22876,6 +23089,7 @@ bool measuredTower(vec3 centre) {
   var stationOrigins = stationSites.map(
     ([, x, y, a, b]) => "    miss=abs(loc.xyxy-vec4(" + [...projectOrigin(x, y), ...projectOrigin(a, b)].map((k) => k.toFixed(4)).join(",") + "));\n    if(min(max(miss.x,miss.y),max(miss.z,miss.w))<.36)return true;"
   ).join("\n");
+  var lodge = [...projectOrigin(...lodgeSite.slice(0, 2)), ...projectOrigin(...lodgeSite.slice(2))];
   var [sx, sy] = projectOrigin(214789, 125638);
   var BLOCK_COVER = (
     /* glsl */
@@ -22885,13 +23099,18 @@ uniform highp sampler2D uCityKeys;
 uniform float uFenway;
 bool cityShell(vec3 w) {
   bool station=historicOpen(${south2});
-  if(uBoston<1.5 && uFenway<.5 && !station)return false;
+  bool keeper=historicOpen(${northIndex + 1});
+  if(uBoston<1.5 && uFenway<.5 && !station && !keeper)return false;
   vec2 north=vec2(${Math.sin(angle).toFixed(10)},${(-Math.cos(angle)).toFixed(10)});
   if(dot(w.yz,vec2(north.y,-north.x))<0.)return false;
   vec2 loc=vec2(w.x-${(siteX - L * 0.5).toFixed(4)},30000.*dot(w.yz,north)/max(1.,length(w.yz)));
   if(station && all(lessThan(abs(loc-vec2(${sx.toFixed(3)},${sy.toFixed(3)})),vec2(36.,43.)))){
     vec4 miss;
 ${stationOrigins}
+  }
+  if(keeper && abs(loc.y-${lodge[1].toFixed(4)})<3.){
+    vec4 miss=abs(loc.xyxy-vec4(${lodge.map((k) => k.toFixed(4)).join(",")}));
+    if(min(max(miss.x,miss.y),max(miss.z,miss.w))<.41)return true;
   }
   // Fenway Park has two centres, one for the fitted roof and one for
   // the ordinary block. The ballpark bake checks both on every run.
@@ -23119,7 +23338,7 @@ ${stationOrigins}
     }
     const vx = -uy, vy = ux;
     const dv = [vx, vy, -(vx * cx + vy * cy)], eu = [ux, uy, -(ux * cx + uy * cy)];
-    const plane2 = (k, f, z0) => [k * f[0], k * f[1], k * f[2] + z0];
+    const plane2 = (k, f2, z0) => [k * f2[0], k * f2[1], k * f2[2] + z0];
     const s2 = rh / hw;
     if (q.r === ROOF5.GABLED) return [plane2(-s2, dv, zE + rh), plane2(s2, dv, zE + rh)];
     if (q.r === ROOF5.HIPPED) return [plane2(-s2, dv, zE + rh), plane2(s2, dv, zE + rh), plane2(-s2, eu, zE + s2 * hl), plane2(s2, eu, zE + s2 * hl)];
@@ -23233,8 +23452,8 @@ ${stationOrigins}
     }
     const prof = (s2) => q.r === ROOF5.CONE ? [1 - s2, s2] : q.r === ROOF5.ONION ? [(1 + 0.32 * Math.sin(Math.min(1, s2 * 1.6) * Math.PI)) * Math.cos(s2 * Math.PI / 2), s2] : [Math.cos(s2 * Math.PI / 2), Math.sin(s2 * Math.PI / 2)];
     for (let r = 0; r <= R2; r++) {
-      const [f, hz] = prof(r / R2), row = [];
-      for (const v of pts) row.push([cxp + (v[0] - cxp) * f, cyp + (v[1] - cyp) * f, zE + rh * hz]);
+      const [f2, hz] = prof(r / R2), row = [];
+      for (const v of pts) row.push([cxp + (v[0] - cxp) * f2, cyp + (v[1] - cyp) * f2, zE + rh * hz]);
       ring2.push(row);
     }
     for (let r = 0; r < R2; r++) {
@@ -23352,12 +23571,12 @@ ${stationOrigins}
       const l = Math.hypot(q2[0] - p[0], q2[1] - p[1]);
       M3.quad(v(p, h0, 0), v(q2, h0, l), v(q2, h12, l), v(p, h12, 0));
     };
-    const a = at2(-w / 2, 0), b = at2(w / 2, 0), e = at2(w / 2, d), f = at2(-w / 2, d);
-    face(f, e, ca, sa);
-    face(a, f, sa, -ca);
+    const a = at2(-w / 2, 0), b = at2(w / 2, 0), e = at2(w / 2, d), f2 = at2(-w / 2, d);
+    face(f2, e, ca, sa);
+    face(a, f2, sa, -ca);
     face(b, e, -sa, ca);
     paint(M3, c2, k, finish);
-    const q = [a, b, e, f].map((s2) => M3.v(s2[0], h12, s2[1], 0, 1, 0, 0, 0));
+    const q = [a, b, e, f2].map((s2) => M3.v(s2[0], h12, s2[1], 0, 1, 0, 0, 0));
     M3.quad(q[0], q[1], q[2], q[3]);
   }
   function steel(M3, e, oil) {
@@ -23534,7 +23753,7 @@ ${stationOrigins}
   var _shD = { r: 0, l: 0, b: 0 };
   var PIER_GAP = 30;
   var _pier = {};
-  function greatArch(M3, P2, reg, ri, setM, depth2, north2, south3) {
+  function greatArch(M3, P2, reg, ri, setM, depth2, north3, south4) {
     const a = reg.rStart[ri], b = a + reg.rCount[ri] - 1;
     const dx = reg.px[b] - reg.px[a], dy = reg.py[b] - reg.py[a], L2 = Math.hypot(dx, dy);
     const tx = dx / L2, ty = dy / L2, half4 = 6.4, rise = 2.3;
@@ -23555,9 +23774,9 @@ ${stationOrigins}
     setM(MAT.SEASTONE);
     for (const dir of [-1, 1]) {
       const x = dir * half4, end = dir * L2 / 2;
-      face([x, foot, north2], [x, foot, south3], [x, spring, south3], [x, spring, north2], [-dir, 0, 0], true);
-      face([end, foot, north2], [end, foot, south3], [end, -depth2, south3], [end, -depth2, north2], [dir, 0, 0], true);
-      for (const v of [north2, south3]) {
+      face([x, foot, north3], [x, foot, south4], [x, spring, south4], [x, spring, north3], [-dir, 0, 0], true);
+      face([end, foot, north3], [end, foot, south4], [end, -depth2, south4], [end, -depth2, north3], [dir, 0, 0], true);
+      for (const v of [north3, south4]) {
         face([x, foot, v], [end, foot, v], [end, -depth2, v], [x, -depth2, v], [0, 0, Math.sign(v)]);
       }
     }
@@ -23566,8 +23785,8 @@ ${stationOrigins}
       const t0 = i * step3 - angle2, t1 = t0 + step3;
       setM(MAT.SEASTONE);
       const vault = (t, v) => vertex(arc(t, radius2, v), [-Math.sin(t), -Math.cos(t), 0], v, radius2 * t);
-      M3.quad(vault(t0, north2), vault(t1, north2), vault(t1, south3), vault(t0, south3));
-      for (const v of [north2, south3]) {
+      M3.quad(vault(t0, north3), vault(t1, north3), vault(t1, south4), vault(t0, south4));
+      for (const v of [north3, south4]) {
         const side = Math.sign(v), normal = [0, 0, side];
         const A = arc(t0, radius2, v), B = arc(t1, radius2, v);
         setM(MAT.SEASTONE);
@@ -23681,20 +23900,20 @@ ${stationOrigins}
   var p3 = new Float64Array(3);
   var runsL = [];
   var runsR = [];
-  var lin2 = (o, f) => typeof o === "number" ? o : o[0] + (o[1] - o[0]) * f;
+  var lin2 = (o, f2) => typeof o === "number" ? o : o[0] + (o[1] - o[0]) * f2;
   var off = (o, d, s2 = 1) => typeof o === "number" ? s2 * o + d : [s2 * o[0] + d, s2 * o[1] + d];
   function openRuns(reg, ri, ax2, ay, az2, bx, by, bz, n0, n1, off2, out) {
     const len2 = Math.hypot(bx - ax2, by - ay), n = Math.max(1, Math.ceil(len2 / EDGE_STEP));
-    const cov = (f) => {
-      const x = ax2 + (bx - ax2) * f + (n0[0] + (n1[0] - n0[0]) * f) * off2, y = ay + (by - ay) * f + (n0[1] + (n1[1] - n0[1]) * f) * off2, z = az2 + (bz - az2) * f;
+    const cov = (f2) => {
+      const x = ax2 + (bx - ax2) * f2 + (n0[0] + (n1[0] - n0[0]) * f2) * off2, y = ay + (by - ay) * f2 + (n0[1] + (n1[1] - n0[1]) * f2) * off2, z = az2 + (bz - az2) * f2;
       return onOtherWay(reg, x, y, z, ri, false) || reg.rCls[ri] >= 14 && onPlatform(reg.x0 + x, reg.y0 + y, z);
     };
     out.length = 0;
     let prev = cov(0), start = 0, open = 0;
     for (let k = 1; k <= n; k++) {
-      const f = k / n, c2 = cov(f);
+      const f2 = k / n, c2 = cov(f2);
       if (c2 === prev) continue;
-      let lo2 = (k - 1) / n, hi2 = f;
+      let lo2 = (k - 1) / n, hi2 = f2;
       for (let it = 0; it < 6; it++) {
         const mid = (lo2 + hi2) / 2;
         if (cov(mid) === prev) lo2 = mid;
@@ -23826,8 +24045,8 @@ ${stationOrigins}
       const lx = px[q], ly = py[q], lbx = px[q + 1], lby = py[q + 1];
       let pwAt = null;
       let tnAt = null;
-      const tone = (f) => {
-        const b = Math.round(tnAt(f));
+      const tone = (f2) => {
+        const b = Math.round(tnAt(f2));
         M3.K[0] = b;
         M3.K[3] = b > 0 ? 255 : 0;
       };
@@ -23864,10 +24083,10 @@ ${stationOrigins}
         const i3 = M3.v(t[0], t[1], t[2], uxB * nl, nu, -uyB * nl, sB, tv0);
         M3.quad(i0, i1, i2, i3);
       };
-      const stub = (f, sg, dir, a = hw, b = hw + PW, h = PH) => {
-        const cx2 = n0[0] + (n1[0] - n0[0]) * f, cy2 = n0[1] + (n1[1] - n0[1]) * f, X = ax2 + (bx - ax2) * f, Y = ay + (by - ay) * f, Z = az2 + (bz - az2) * f;
-        a = lin2(a, f);
-        b = lin2(b, f);
+      const stub = (f2, sg, dir, a = hw, b = hw + PW, h = PH) => {
+        const cx2 = n0[0] + (n1[0] - n0[0]) * f2, cy2 = n0[1] + (n1[1] - n0[1]) * f2, X = ax2 + (bx - ax2) * f2, Y = ay + (by - ay) * f2, Z = az2 + (bz - az2) * f2;
+        a = lin2(a, f2);
+        b = lin2(b, f2);
         const oa = sg * a, ob = sg * b;
         let t = surface(X + cx2 * oa, Y + cy2 * oa, Z, 0);
         const i0 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, 0, 0);
@@ -23900,9 +24119,9 @@ ${stationOrigins}
       const own = rail || covL < 0.01 && covR < 0.01 && deckOwnerAt(reg, (lx + lbx) / 2, (ly + lby) / 2, (az2 + bz) / 2, ri, thi, oi, 0.25, 0.02) < 0 ? null : new Int32Array((NA + 1) * (NC + 1));
       if (own) {
         for (let ia = 0; ia <= NA; ia++) for (let ic = 0; ic <= NC; ic++) {
-          const f = ia / NA, o = -hw + 2 * hw * ic / NC;
-          const cxA = n0[0] + (n1[0] - n0[0]) * f, cyA = n0[1] + (n1[1] - n0[1]) * f;
-          const rj = deckOwnerAt(reg, lx + (lbx - lx) * f + cxA * o, ly + (lby - ly) * f + cyA * o, az2 + (bz - az2) * f, ri, thi, oi, 0.25, 0.02);
+          const f2 = ia / NA, o = -hw + 2 * hw * ic / NC;
+          const cxA = n0[0] + (n1[0] - n0[0]) * f2, cyA = n0[1] + (n1[1] - n0[1]) * f2;
+          const rj = deckOwnerAt(reg, lx + (lbx - lx) * f2 + cxA * o, ly + (lby - ly) * f2 + cyA * o, az2 + (bz - az2) * f2, ri, thi, oi, 0.25, 0.02);
           if (rj >= 0) {
             own[ia * (NC + 1) + ic] = rj + 1;
             any = true;
@@ -23910,8 +24129,8 @@ ${stationOrigins}
         }
       }
       const sW0 = cum[q] - cum[reg.rStart[ri]], sW1 = cum[q + 1] - cum[reg.rStart[ri]];
-      if (!rail && [0, 0.5, 1].some((f) => Math.abs(paintHw(reg, ri, sW0 + (sW1 - sW0) * f) - hw) > 1e-3)) pwAt = (f) => paintHw(reg, ri, sW0 + (sW1 - sW0) * f);
-      if (!rail && reg.tone) tnAt = (f) => toneAt(reg, ri, sW0 + (sW1 - sW0) * f);
+      if (!rail && [0, 0.5, 1].some((f2) => Math.abs(paintHw(reg, ri, sW0 + (sW1 - sW0) * f2) - hw) > 1e-3)) pwAt = (f2) => paintHw(reg, ri, sW0 + (sW1 - sW0) * f2);
+      if (!rail && reg.tone) tnAt = (f2) => toneAt(reg, ri, sW0 + (sW1 - sW0) * f2);
       if (!any) {
         const np = pwAt ? Math.max(1, Math.ceil(len2 / 3)) : 1;
         for (let i = 0; i < np; i++) strip(i / np, (i + 1) / np, -hw, lift, hw, lift, 0, 1, -hw, hw);
@@ -23990,8 +24209,8 @@ ${stationOrigins}
         setM(MAT.CONCRETE);
       }
       const en = reg.rEnd[ri], a0 = reg.rStart[ri], b0 = a0 + reg.rCount[ri] - 1, pLs = pL, pRs = pR;
-      const cap3 = (X, Y, Z, nn, dir, f) => {
-        const pL2 = lin2(pLs, f), pR2 = lin2(pRs, f), eL = pL2 + PW, eR = pR2 + PW;
+      const cap3 = (X, Y, Z, nn, dir, f2) => {
+        const pL2 = lin2(pLs, f2), pR2 = lin2(pRs, f2), eL = pL2 + PW, eR = pR2 + PW;
         const face = (o0, o1, h0, h12) => {
           let t = surface(X + nn[0] * o0, Y + nn[1] * o0, Z, h0);
           const i0 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o0 + eL, h0 + DT);
@@ -24041,12 +24260,12 @@ ${stationOrigins}
         for (let k = 0; k < PL.length; k += 3) {
           const sp = sa + PL[k] / 10;
           if (sp < s0 || sp >= s1) continue;
-          const f = (sp - s0) / (s1 - s0), X = ax2 + (bx - ax2) * f, Y = ay + (by - ay) * f, Z = az2 + (bz - az2) * f;
+          const f2 = (sp - s0) / (s1 - s0), X = ax2 + (bx - ax2) * f2, Y = ay + (by - ay) * f2, Z = az2 + (bz - az2) * f2;
           if (!pierAt(world2, X, Y, Z, tx, ty, hw, PW, DT, PL[k + 1], PL[k + 2], _pier)) continue;
           drawPier(M3, P2, X, Y, _pier, PL[k + 2], setM);
         }
       } else for (let k = Math.ceil(s0 / PIER_GAP); k * PIER_GAP < s1; k++) {
-        const f = (k * PIER_GAP - s0) / (s1 - s0), X = ax2 + (bx - ax2) * f, Y = ay + (by - ay) * f, Z = az2 + (bz - az2) * f;
+        const f2 = (k * PIER_GAP - s0) / (s1 - s0), X = ax2 + (bx - ax2) * f2, Y = ay + (by - ay) * f2, Z = az2 + (bz - az2) * f2;
         if (spanSts && underMainSpan(X, Y)) continue;
         const half4 = clamp2(hw * 0.62, 0.6, 5), nx = ty, ny = -tx;
         let low = 1e9, ok = true;
@@ -24484,8 +24703,8 @@ ${stationOrigins}
       if (l < 0.01) continue;
       const seg = { x, y, dx: X - x, dy: Y - y, l };
       const a = Math.floor((Math.min(x, X) - pad) / 8), b = Math.floor((Math.max(x, X) + pad) / 8);
-      const c2 = Math.floor((Math.min(y, Y) - pad) / 8), f = Math.floor((Math.max(y, Y) + pad) / 8);
-      for (let q = c2; q <= f; q++) for (let r = a; r <= b; r++) {
+      const c2 = Math.floor((Math.min(y, Y) - pad) / 8), f2 = Math.floor((Math.max(y, Y) + pad) / 8);
+      for (let q = c2; q <= f2; q++) for (let r = a; r <= b; r++) {
         const key3 = q * 64 + r;
         if (!table2.has(key3)) table2.set(key3, []);
         table2.get(key3).push(seg);
@@ -24549,10 +24768,10 @@ ${stationOrigins}
       if (Math.abs(g) < 2e-5) {
         const width = at2(a.w1, b.w1, c2.w1);
         if (width < 1.8) {
-          const r = world2.regionAt(x, y), f = r?.feat;
-          if (f) for (let j = 0; j < f.nP; j++) {
-            if (f.kind[j] !== 3) continue;
-            const dx = x + d * u - r.x0 - f.px[j], dy = y + d * v - r.y0 - f.py[j];
+          const r = world2.regionAt(x, y), f2 = r?.feat;
+          if (f2) for (let j = 0; j < f2.nP; j++) {
+            if (f2.kind[j] !== 3) continue;
+            const dx = x + d * u - r.x0 - f2.px[j], dy = y + d * v - r.y0 - f2.py[j];
             if (Math.max(Math.abs(dx), Math.abs(dy)) < 30) return;
           }
         }
@@ -24629,11 +24848,11 @@ ${stationOrigins}
     const tip = rows2[rows2.length - 1], prev = rows2[rows2.length - 2];
     const points = /* @__PURE__ */ new Map(), base = cyl(mx, my, g, []);
     const result = [];
-    for (const f of [-0.5, 0.5, 0]) {
-      const side = f + 0.5, o = tip.lo + (tip.ro - tip.lo) * side;
+    for (const f2 of [-0.5, 0.5, 0]) {
+      const side = f2 + 0.5, o = tip.lo + (tip.ro - tip.lo) * side;
       const y = tip.yl + (tip.yr - tip.yl) * side;
-      const [pu, pv] = at2(a + width * f, o), east3 = ca * pu - sa * pv, north2 = sa * pu + ca * pv;
-      const p = [base[0] + east3, base[1] + s2 * north2 + c2 * y, base[2] - c2 * north2 + s2 * y];
+      const [pu, pv] = at2(a + width * f2, o), east3 = ca * pu - sa * pv, north3 = sa * pu + ca * pv;
+      const p = [base[0] + east3, base[1] + s2 * north3 + c2 * y, base[2] - c2 * north3 + s2 * y];
       const q = uncyl(p, []);
       const hit = edgeOfWalk(world2, q[0], q[1], u, v, points);
       if (!hit) return;
@@ -25287,7 +25506,7 @@ ${stationOrigins}
   var fixed = (x) => x.toFixed(6);
   var shaderPatch = (list, id) => list.map((lot2, i) => {
     const sides = lot2.edges.map(([u, v, c2]) => "dot(cp,vec2(" + fixed(u) + "," + fixed(v) + "))+(" + fixed(c2) + ")");
-    const s2 = sides.reduce((e, f) => "min(" + e + "," + f + ")");
+    const s2 = sides.reduce((e, f2) => "min(" + e + "," + f2 + ")");
     return i ? "      " + id + "=max(" + id + "," + s2 + ");" : "      float " + id + "=" + s2 + ";";
   }).join("\n");
   var ribbons = walks2.map(([x, y, u, v, d, r], i) => "      rayC=cp-vec2(" + fixed(x) + "," + fixed(y) + "); unitC=vec2(" + fixed(u) + "," + fixed(v) + ");\n      trail=min(trail,length(rayC-unitC*clamp(dot(rayC,unitC),0.," + fixed(d) + "))-" + fixed(r) + ");").join("\n");
@@ -25400,12 +25619,12 @@ ${ribbons}
     [521, 411]
   ];
   var newTrees = rows.map(([x, y], i) => {
-    const [east3, north2] = parkXY(x, y);
+    const [east3, north3] = parkXY(x, y);
     const grove = i >= 8 && i < 22;
     const sp = grove ? [0, 3, 1, 2, 3, 1][i % 6] : [0, 0, 1, 3, 0, 2, 3][i % 7];
     const height = (grove ? 6.06 : 4.28) + (grove ? 3.68 : 2.02) * hash2(x, y);
     const radius2 = Math.min(grove ? 3.32 : 2.69, (sp === 2 ? 0.276 : 0.364) * height * (0.91 + 0.21 * hash2(y, x)));
-    return { x, y, east: east3, north: north2, height, radius: radius2, sp };
+    return { x, y, east: east3, north: north3, height, radius: radius2, sp };
   });
   function plantGrove(world2, x0, y0, s2, cx, cy, cz, items, order) {
     if (x0 > 215047 || x0 + s2 < 214800 || y0 > 125702 || y0 + s2 < 125525) return;
@@ -25425,6 +25644,361 @@ ${ribbons}
         hash2(i + 57, j + 5),
         radius2 / species.R,
         sp
+      );
+      order.push(hash2(i * 13 + 1, j * 17 + 5));
+    }
+  }
+
+  // src/trail_plan.js
+  var hillAxis = [216174.3, 128565.1, -0.437];
+  var pradoAxis = [216774, 127390, -0.681];
+  var oldNorthAxis = [216699.8, 127453.4, -0.52707158];
+  var south3 = [
+    [-44.22, -13.225, -0.042],
+    [-7.69, -17.629, -73e-4],
+    [15.94, -8.391, -0.033],
+    [23.86, -8.421, -0.078],
+    [29.64, -11.6, 0],
+    [44.27, -12.59, 0],
+    [60, -19.64, 0.159]
+  ];
+  var north2 = [
+    [-42.52, 6.82, 0],
+    [-27.54, 30.08, 0.23],
+    [-24.31, 23.74, 0],
+    [6.61, 16.68, -0.29],
+    [11.25, 11.74, 0],
+    [32.39, 10.91, 0.076],
+    [60, 6.94, 0.196]
+  ];
+  var courts = [
+    // Lodge and obelisk. The axis of the south stairs differs from
+    // the orientation of the monument by about eight degrees.
+    [[hillAxis[0], hillAxis[1], -0.29545], 4, [[-12.36, -14.32, 11.71, 19.9]]],
+    [hillAxis, 4, [[-5.37, -68.28, 9.12, -47.94], [-6.11, -26.17, 9.01, -21.36]]],
+    [oldNorthAxis, 8, [[-20.11, -6.48, -12.93, 5.5], [14.9, -9.42, 20.6, 1.34]]],
+    [pradoAxis, 11, [[-57, -18, 53, 24]]]
+  ].map(([frame3, kind, boxes]) => {
+    const [x, y, a] = frame3;
+    const r = Math.ceil(Math.max(...boxes.map(([l, b, h, t]) => Math.hypot(
+      Math.max(Math.abs(l), Math.abs(h)),
+      Math.max(Math.abs(b), Math.abs(t))
+    )))) + 2;
+    return { x, y, c: Math.cos(a), s: Math.sin(a), kind, boxes, r };
+  });
+  var f = (x) => x.toFixed(7);
+  var bound = (lines) => lines.map(([limit2, b, m], i) => (i === lines.length - 1 ? "" : "g.x<=" + f(limit2) + "?") + "(" + f(b) + "+g.x*" + f(m) + ")").join(":");
+  var PLAZA_SURFACES = courts.map(({ x, y, c: c2, s: s2, kind, boxes, r }) => {
+    const rects = kind === 11 ? [
+      "    float northH=" + bound(north2) + ",southH=" + bound(south3) + ";",
+      "    edgeH=max(max(southH-g.y,g.y-northH),max(-56.87-g.x,g.x+.413*(g.y-1.87)-47.18));"
+    ] : boxes.map(([l, b, r2, t]) => `    edgeH=min(edgeH,trailBox(g-vec2(${f((l + r2) / 2)},${f((b + t) / 2)}),vec2(${f((r2 - l) / 2)},${f((t - b) / 2)})));`);
+    return `  {
+    vec2 offsetH=p-vec2(${f(x - 215872)},${f(y - 126144)});
+    if(max(abs(offsetH.x),abs(offsetH.y))<${f(r)}){
+      vec2 g=mat2(${[c2, -s2, s2, c2].map(f).join(",")})*offsetH;
+      float edgeH=99.;
+  ${rects.join("\n  ")}
+      if(edgeH<sd){sd=edgeH;uv=g;kind=${kind};}
+    }
+  }`;
+  }).join("\n");
+  var hc = Math.cos(hillAxis[2]);
+  var hs = Math.sin(hillAxis[2]);
+  var HILL_GROUND = (
+    /* glsl */
+    `
+  if(uTrailEye.z>.5 && abs(m.x-${f(hillAxis[0])})<94. && abs(m.y-${f(hillAxis[1])})<94.){
+    vec2 hillG=mat2(${[hc, -hs, hs, hc].map(f).join(",")})*(m-vec2(${f(hillAxis[0])},${f(hillAxis[1])}));
+    float gateG=max(abs(hillG.x+.068*hillG.y)-59.98,max(hillG.y-59.85,-68.58-hillG.y));
+    float lawnG=(1.-smoothstep(-.78,.15,gateG))*(1.-max(paved,max(walk,kerb)))*(1.-water);
+    lawnG*=surfaceDaylight()*(1.-smoothstep(161.,309.,dist));
+    if(lawnG>.001){
+      // Warm, mown grass. Follow the light and dark patches in the
+      // survey without turning a pale canopy gap into a parking lot.
+      float photoG=clamp(dot(land,vec3(.28,.61,.11))*1.87,.048,.31);
+      float cutG=cos(hillG.y*1.83+hillG.x*.216+nB*.51);
+      vec3 bladeG=mix(vec3(.048,.099,.026),vec3(.083,.134,.032),nB);
+      bladeG*=.728+photoG+.199*nC+.052*cutG;
+      bladeG=mix(bladeG,bladeG*vec3(1.217,.96,.769),uAutumn);
+      land=mix(land,bladeG,lawnG);
+      forest*=1.-lawnG;
+      lcPave*=1.-lawnG;
+      lcSoil*=1.-lawnG;
+      lcLawn=mix(lcLawn,1.,lawnG);
+    }
+  }
+`
+  );
+
+  // src/prado_lindens.js
+  var lindenRoots = [
+    2980,
+    -2873,
+    180,
+    50,
+    200,
+    2009,
+    -2058,
+    114,
+    43,
+    150,
+    3391,
+    -3270,
+    36,
+    11,
+    20,
+    1510,
+    -1670,
+    205,
+    48,
+    250,
+    2403,
+    -2348,
+    176,
+    44,
+    210,
+    634,
+    -965,
+    201,
+    47,
+    200,
+    1072,
+    -1364,
+    114,
+    43,
+    150,
+    240,
+    -626,
+    205,
+    47,
+    190,
+    -177,
+    -242,
+    205,
+    50,
+    210,
+    -688,
+    141,
+    200,
+    44,
+    210,
+    -1120,
+    364,
+    206,
+    38,
+    180,
+    -1373,
+    44,
+    206,
+    31,
+    220,
+    -1581,
+    -194,
+    207,
+    31,
+    210,
+    -2413,
+    347,
+    188,
+    52,
+    200,
+    -3122,
+    865,
+    181,
+    62,
+    220,
+    -3665,
+    1346,
+    72,
+    23,
+    80,
+    -4060,
+    1719,
+    154,
+    46,
+    140,
+    -1947,
+    -14,
+    205,
+    38,
+    210,
+    -3794,
+    2161,
+    147,
+    40,
+    210,
+    -3458,
+    2443,
+    144,
+    37,
+    190,
+    -4224,
+    3039,
+    143,
+    38,
+    400,
+    -4551,
+    3274,
+    66,
+    21,
+    70,
+    -4096,
+    3964,
+    36,
+    11,
+    20,
+    -3747,
+    3680,
+    128,
+    41,
+    190,
+    -3325,
+    3354,
+    124,
+    44,
+    190,
+    -2568,
+    3369,
+    134,
+    41,
+    130,
+    -1773,
+    3456,
+    182,
+    41,
+    250,
+    -2239,
+    3745,
+    173,
+    45,
+    160,
+    -2920,
+    3097,
+    130,
+    41,
+    110,
+    -1408,
+    3193,
+    184,
+    41,
+    200,
+    -1101,
+    3617,
+    184,
+    47,
+    230,
+    -793,
+    2766,
+    181,
+    40,
+    280,
+    -557,
+    3130,
+    189,
+    40,
+    170,
+    -310,
+    2361,
+    172,
+    39,
+    140,
+    -224,
+    1712,
+    163,
+    41,
+    150,
+    28,
+    2104,
+    177,
+    39,
+    240,
+    -426,
+    1309,
+    164,
+    41,
+    150,
+    822,
+    254,
+    181,
+    45,
+    170,
+    -16,
+    932,
+    178,
+    49,
+    230,
+    450,
+    593,
+    161,
+    45,
+    150,
+    1764,
+    -548,
+    164,
+    48,
+    140,
+    1314,
+    -160,
+    186,
+    52,
+    190,
+    2213,
+    -854,
+    190,
+    48,
+    220,
+    2629,
+    -1188,
+    183,
+    48,
+    170,
+    3106,
+    -1576,
+    166,
+    54,
+    230,
+    3755,
+    -2084,
+    36,
+    11,
+    20,
+    -3777,
+    2664,
+    36,
+    11,
+    20
+  ];
+
+  // src/prado_grove.js
+  var lindens = [];
+  for (let i = 0; i < lindenRoots.length; i += 5) {
+    lindens.push({
+      x: pradoAxis[0] + 0.01 * lindenRoots[i],
+      y: pradoAxis[1] + 0.01 * lindenRoots[i + 1],
+      height: 0.1 * lindenRoots[i + 2],
+      radius: 0.1 * lindenRoots[i + 3],
+      diameter: 254e-5 * lindenRoots[i + 4]
+    });
+  }
+  function plantPrado(world2, x0, y0, size, cx, cy, cz, items, order) {
+    if (x0 > 216812 || x0 + size < 216728 || y0 > 127430 || y0 + size < 127357) return;
+    const shape = SPECIES[3];
+    for (const { x, y, height, radius: radius2 } of lindens) {
+      if (x < x0 || x >= x0 + size || y < y0 || y >= y0 + size) continue;
+      const h = world2.groundH(x, y, true);
+      if (world2.g.water || world2.g.deck > -1e8 || world2.nearestRoad(x, y) < 0.2) continue;
+      const [a, b, c2] = cyl(x, y, h, []), i = Math.round(x * 2), j = Math.round(y * 2);
+      items.push(
+        a - cx,
+        b - cy,
+        c2 - cz,
+        height / shape.H,
+        6.283185 * hash2(i + 31, j - 11),
+        shape.conifer,
+        hash2(i + 59, j + 17),
+        radius2 / shape.R,
+        3
       );
       order.push(hash2(i * 13 + 1, j * 17 + 5));
     }
@@ -25545,7 +26119,7 @@ ${ribbons}
     LCP = meta.lcPack || 8192;
     towers = realBuildings ? [] : meta.landmarks.filter((l) => l.k === "tower");
     const wf = meta.files && meta.files.walls, swf = meta.files && meta.files.seawalls;
-    const getJ = (f) => f ? fetchRetry(vurl("data/" + f.file)).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
+    const getJ = (f2) => f2 ? fetchRetry(vurl("data/" + f2.file)).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
     const damf = meta.files && meta.files.dams, solf = meta.files && meta.files.solar, stf = meta.files && meta.files.steeples;
     wallsReady = wf || swf || damf || solf || stf ? Promise.all([getJ(wf), getJ(swf), getJ(damf), getJ(solf), getJ(stf)]).then(([a, b, d, so, sp]) => {
       const l = (a || []).concat(b || []);
@@ -25774,9 +26348,9 @@ ${ribbons}
     for (let gy = Math.floor(my0 / side); gy <= Math.floor((my0 + s2 - 1e-6) / side); gy++) for (let gx = Math.floor(mx0 / side); gx <= Math.floor((mx0 + s2 - 1e-6) / side); gx++) {
       const I = Math.floor(gx / per), J = Math.floor(gy / per);
       if (!lcPacks.has(J * 1024 + I)) continue;
-      const qx = gx - I * per, qy = gy - J * per, f = quadFails.get((J * 1024 + I) * 32 + (t ? 16 + qx + 2 * qy : qx + 4 * qy));
-      if (f && !quadCache[t].has((J * 1024 + I) * 32 + (t ? 16 + qx + 2 * qy : qx + 4 * qy))) {
-        const w = Math.max(1, f[1] - now);
+      const qx = gx - I * per, qy = gy - J * per, f2 = quadFails.get((J * 1024 + I) * 32 + (t ? 16 + qx + 2 * qy : qx + 4 * qy));
+      if (f2 && !quadCache[t].has((J * 1024 + I) * 32 + (t ? 16 + qx + 2 * qy : qx + 4 * qy))) {
+        const w = Math.max(1, f2[1] - now);
         r = r ? Math.min(r, w) : w;
       }
     }
@@ -25860,8 +26434,8 @@ ${ribbons}
       regionFails.set(k, { n: 5, next: 0 });
     }
     if (!world.have.has(k)) return null;
-    const f = regionFails.get(k);
-    if (f && Date.now() < f.next) return null;
+    const f2 = regionFails.get(k);
+    if (f2 && Date.now() < f2.next) return null;
     let pr = pending.get(k);
     if (!pr) {
       pr = (async () => {
@@ -25886,7 +26460,7 @@ ${ribbons}
           regionFails.delete(k);
           givenUp.delete(k);
         } catch (err) {
-          const n = (regionFails.get(k) || f ? (regionFails.get(k) || f).n : 0) + 1;
+          const n = (regionFails.get(k) || f2 ? (regionFails.get(k) || f2).n : 0) + 1;
           if (n >= 6) {
             world.addRegion(rx, ry, EMPTY_REGION);
             givenUp.set(k, Date.now() + 12e4);
@@ -25902,22 +26476,22 @@ ${ribbons}
     return pr;
   }
   function inRightOfWay(reg, mx, my) {
-    const f = reg && reg.feat;
-    if (!f || !f.nL) return false;
+    const f2 = reg && reg.feat;
+    if (!f2 || !f2.nL) return false;
     if (!reg.row) {
       const G = /* @__PURE__ */ new Map();
-      for (let l = 0; l < f.nL; l++) {
-        if (f.lKind[l] === 1) continue;
-        const kv = f.lKv[l], a = f.lStart[l], e = a + f.lCount[l];
+      for (let l = 0; l < f2.nL; l++) {
+        if (f2.lKind[l] === 1) continue;
+        const kv = f2.lKv[l], a = f2.lStart[l], e = a + f2.lCount[l];
         let tower = false;
-        for (let v = a; v < e; v++) if (f.lk[v] === 1) {
+        for (let v = a; v < e; v++) if (f2.lk[v] === 1) {
           tower = true;
           break;
         }
         const hw = kv >= 300 ? 30 : kv >= 100 || kv === 0 && tower ? 17 : kv >= 60 ? 12 : 0;
         if (!hw) continue;
         for (let v = a; v + 1 < e; v++) {
-          const x0 = f.lx[v], y0 = f.ly[v], x1 = f.lx[v + 1], y1 = f.ly[v + 1];
+          const x0 = f2.lx[v], y0 = f2.ly[v], x1 = f2.lx[v + 1], y1 = f2.ly[v + 1];
           for (let cy = Math.floor((Math.min(y0, y1) - hw) / 64); cy <= Math.floor((Math.max(y0, y1) + hw) / 64); cy++)
             for (let cx = Math.floor((Math.min(x0, x1) - hw) / 64); cx <= Math.floor((Math.max(x0, x1) + hw) / 64); cx++) {
               const k = cy * 4096 + cx;
@@ -25962,6 +26536,7 @@ ${ribbons}
     const W = world.walls;
     return !!(W && W.seaCells.size && W.seaCells.has(Math.floor(wrapY(my) / WCELL) * 65536 + Math.floor(mx / WCELL)));
   }
+  var BLOCK = { trees: 0, clumps: 0, ftrees: 0, buildings: 0, power: 0, pwires: 0, decks: 0, grass: 0, corn: 0, under: 0, kerbs: 8, streets: 8 };
   function tunnelsNear(reg, mx0, my0, s2) {
     if (!reg.tunBox) {
       const out = [];
@@ -25986,8 +26561,8 @@ ${ribbons}
   }
   function roadsNear(reg, lx0, ly0, lx1, ly1) {
     if (!reg || !reg.nRoads) return false;
-    const gw = reg.gw, f = (v) => clamp2(Math.floor((v + 160) / 128), 0, gw - 1);
-    const x0 = f(lx0), x1 = f(lx1), y0 = f(ly0), y1 = f(ly1);
+    const gw = reg.gw, f2 = (v) => clamp2(Math.floor((v + 160) / 128), 0, gw - 1);
+    const x0 = f2(lx0), x1 = f2(lx1), y0 = f2(ly0), y1 = f2(ly1);
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const c2 = y * gw + x;
       if (reg.gstart[c2 + 1] > reg.gstart[c2]) return true;
@@ -26005,7 +26580,7 @@ ${ribbons}
       for (let cx = Math.floor(x0 / WCELL); cx <= Math.floor((x0 + size) / WCELL); cx++) if (W.cells.has(cy * 65536 + cx)) return true;
     return false;
   }
-  function morphTargets(N3, G, cell4, hs, pos, nor, sea, across2, hasAcross, my0, off2, hOut, cgs) {
+  function morphTargets(N3, G, cell4, hs2, pos, nor, sea, across2, hasAcross, my0, off2, hOut, cgs) {
     const N1 = N3 + 1, nv = N1 * N1 + 4 * N1;
     const mor = new Float32Array(nv * 6), morN = new Int8Array(nv * 6);
     if (sea || N3 % 4) {
@@ -26015,12 +26590,12 @@ ${ribbons}
       }
       return { mor, morN };
     }
-    const hAt = (i, j) => i >= -1 && i <= N3 + 1 && j >= -1 && j <= N3 + 1 ? hs[(j + 1) * G + i + 1] : hOut(i, j);
+    const hAt = (i, j) => i >= -1 && i <= N3 + 1 && j >= -1 && j <= N3 + 1 ? hs2[(j + 1) * G + i + 1] : hOut(i, j);
     const coarseNormals = (st2) => {
       const M3 = N3 / st2 + 1, a = new Float32Array(M3 * M3 * 3);
       for (let J = 0; J < M3; J++) for (let I = 0; I < M3; I++) {
         const i = I * st2, j = J * st2, o = (j + 1) * G + i + 1;
-        const hl = hAt(i - st2, j), hr = hAt(i + st2, j), hd = hAt(i, j - st2), hu = hAt(i, j + st2), h0 = hs[o];
+        const hl = hAt(i - st2, j), hr = hAt(i + st2, j), hd = hAt(i, j - st2), hu = hAt(i, j + st2), h0 = hs2[o];
         const inG = (ii, jj) => ii >= -1 && ii <= N3 + 1 && jj >= -1 && jj <= N3 + 1;
         const l = hasAcross && inG(i - st2, j) && across2(o, o - st2), r = hasAcross && inG(i + st2, j) && across2(o, o + st2);
         const d = hasAcross && inG(i, j - st2) && across2(o, o - st2 * G), u = hasAcross && inG(i, j + st2) && across2(o, o + st2 * G);
@@ -26126,6 +26701,7 @@ ${ribbons}
     const cell4 = s2 / N3, G = N3 + 3;
     const walls = !sea && cell4 <= 50 && wallsNear(mx0 - cell4, my0 - cell4, s2 + 2 * cell4);
     const carve = cell4 <= 50 && (hasRoads || walls);
+    world.blocks(carve && cell4 <= 12 ? 8 * cell4 : 0, true);
     const dams = !sea && cell4 <= 12 && world.damsNear(mx0 - cell4, my0 - cell4, s2 + 2 * cell4);
     let off2 = null, wside = null;
     if ((walls || dams) && cell4 <= 12) {
@@ -26200,14 +26776,14 @@ ${ribbons}
         off2[o * 2 + 1] = rny[o] * mv;
       }
     }
-    const hs = new Float32Array(G * G);
+    const hs2 = new Float32Array(G * G);
     let hmin = 1e9, hmax = -1e9;
     for (let j = 0; j < G; j++) {
       const my = my0 + (j - 1) * cell4;
       for (let i = 0; i < G; i++) {
         const o = j * G + i;
         const h = sea ? 0 : off2 ? world.groundH(mx0 + (i - 1) * cell4 + off2[o * 2], my + off2[o * 2 + 1], carve, !realBuildings) : world.groundH(mx0 + (i - 1) * cell4, my, carve, !realBuildings);
-        hs[o] = h;
+        hs2[o] = h;
         if (h < hmin) hmin = h;
         if (h > hmax) hmax = h;
       }
@@ -26246,12 +26822,12 @@ ${ribbons}
         const o = (j + 1) * G + i + 1;
         let dx, dy;
         if (!wside && !rs) {
-          dx = (hs[o + 1] - hs[o - 1]) / (2 * cell4);
-          dy = (hs[o + G] - hs[o - G]) / (2 * cell4);
+          dx = (hs2[o + 1] - hs2[o - 1]) / (2 * cell4);
+          dy = (hs2[o + G] - hs2[o - G]) / (2 * cell4);
         } else {
           const l = across2(o, o - 1), r = across2(o, o + 1), d = across2(o, o - G), u = across2(o, o + G);
-          dx = l && r ? 0 : l ? (hs[o + 1] - hs[o]) / cell4 : r ? (hs[o] - hs[o - 1]) / cell4 : (hs[o + 1] - hs[o - 1]) / (2 * cell4);
-          dy = d && u ? 0 : d ? (hs[o + G] - hs[o]) / cell4 : u ? (hs[o] - hs[o - G]) / cell4 : (hs[o + G] - hs[o - G]) / (2 * cell4);
+          dx = l && r ? 0 : l ? (hs2[o + 1] - hs2[o]) / cell4 : r ? (hs2[o] - hs2[o - 1]) / cell4 : (hs2[o + 1] - hs2[o - 1]) / (2 * cell4);
+          dy = d && u ? 0 : d ? (hs2[o + G] - hs2[o]) / cell4 : u ? (hs2[o] - hs2[o - G]) / cell4 : (hs2[o + G] - hs2[o - G]) / (2 * cell4);
         }
         const il = 1 / Math.hypot(dx, dy, 1);
         const k = (j * N1 + i) * 3;
@@ -26259,13 +26835,13 @@ ${ribbons}
         nrm[k + 1] = -dy * il;
         nrm[k + 2] = il;
         const ox = off2 ? off2[o * 2] : 0, oy = off2 ? off2[o * 2 + 1] : 0;
-        put2(v++, mx0 + i * cell4 + ox, my + oy, hs[o], nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+        put2(v++, mx0 + i * cell4 + ox, my + oy, hs2[o], nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
       }
     }
     const edge = (i, j) => {
       const o = (j + 1) * G + i + 1, k = (j * N1 + i) * 3;
       const ox = off2 ? off2[o * 2] : 0, oy = off2 ? off2[o * 2 + 1] : 0;
-      put2(v++, mx0 + i * cell4 + ox, my0 + j * cell4 + oy, hs[o] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+      put2(v++, mx0 + i * cell4 + ox, my0 + j * cell4 + oy, hs2[o] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
     };
     for (let i = 0; i <= N3; i++) edge(i, 0);
     for (let i = 0; i <= N3; i++) edge(i, N3);
@@ -26326,7 +26902,7 @@ ${ribbons}
       for (let J = -1; J <= M3 + 1; J++) for (let I = -1; I <= M3 + 1; I++) {
         const q2 = (J + 2) * W + I + 2, co = childO(I, J);
         const x = mx0 + I * cc + ox[q2], y = my0 + J * cc + oy[q2];
-        hh[q2] = co >= 0 && (off2 ? off2[co * 2] : 0) === ox[q2] && (off2 ? off2[co * 2 + 1] : 0) === oy[q2] ? hs[co] : world.groundH(x, y, carve, !realBuildings);
+        hh[q2] = co >= 0 && (off2 ? off2[co * 2] : 0) === ox[q2] && (off2 ? off2[co * 2 + 1] : 0) === oy[q2] ? hs2[co] : world.groundH(x, y, carve, !realBuildings);
         if (I < 0 || J < 0 || I > M3 || J > M3) continue;
         const th = y / R, r = R - hh[q2], k = (J * (M3 + 1) + I) * 3;
         cp[k] = x - L / 2 - cx;
@@ -26352,7 +26928,7 @@ ${ribbons}
       }
       return { cp, nrm: nrm2 };
     };
-    const { mor, morN } = morphTargets(N3, G, cell4, hs, pos, nor, sea, across2, wside || rs, my0, off2, hOut, [coarseGrid(2), coarseGrid(4)]);
+    const { mor, morN } = morphTargets(N3, G, cell4, hs2, pos, nor, sea, across2, wside || rs, my0, off2, hOut, [coarseGrid(2), coarseGrid(4)]);
     const bcx = (bx0 + bx1) / 2, bcy = (by0 + by1) / 2, bcz = (bz0 + bz1) / 2;
     const brad = Math.hypot(bx1 - bx0, by1 - by0, bz1 - bz0) / 2;
     let road = null, roadK = null;
@@ -26408,37 +26984,12 @@ ${ribbons}
       let any = false;
       const far = toHalf(60), one = toHalf(1), zero = toHalf(0), none2 = toHalf(10);
       const cyc = (v2) => toHalf(v2 - Math.floor(v2));
-      const BS = 8, step3 = s2 / (T - 1), rB = (BS - 1) / 2 * step3 * Math.SQRT2, cols = [];
-      for (let i = 0; i < Math.ceil(T / BS); i++) cols.push({ n: 0, e: [] });
-      let li = null, ln = 0;
+      world.blocks(8 * s2 / (T - 1), true);
       for (let b = 0; b < T; b++) {
         const my = my0 + b / (T - 1) * s2;
-        if (b % BS === 0) for (const col of cols) col.n = 0;
-        const qy = my0 + (b - b % BS + (BS - 1) / 2) * step3;
         for (let a = 0; a < T; a++) {
           const mx = mx0 + a / (T - 1) * s2, k = (b * T + a) * 4;
-          const sr = world.regionAt(mx, my), c2 = sr && sr.nRoads ? world.cellOf(sr, mx, my) : -1;
-          if (c2 < 0) li = null;
-          else {
-            const col = cols[a / BS | 0];
-            let h = null;
-            for (let i = 0; i < col.n; i++) if (col.e[i].reg === sr && col.e[i].c === c2) {
-              h = col.e[i];
-              break;
-            }
-            if (!h) {
-              if (col.n === col.e.length) col.e.push({ reg: null, c: -1, li: null, n: 0 });
-              h = col.e[col.n++];
-              const len2 = sr.gstart[c2 + 1] - sr.gstart[c2];
-              if (!h.li || h.li.length < len2) h.li = new Int32Array(Math.max(len2, 256));
-              h.reg = sr;
-              h.c = c2;
-              h.n = world.nearCands(sr, c2, mx0 + (a - a % BS + (BS - 1) / 2) * step3, qy, 56, 12, rB, h.li);
-            }
-            li = h.li;
-            ln = h.n;
-          }
-          const e = li ? world.nearestRoadIn(mx, my, sr, li, ln) : world.nearestRoad(mx, my);
+          const sr = world.regionAt(mx, my), e = world.nearestRoad(mx, my);
           if (sr && sr.streets && streetsCovered(sr.streets, mx - sr.x0, my - sr.y0) && !(e < 3 && world._nr.reg.rCls[world._nr.road] >= 14)) {
             let dd = streetsPaving(sr.streets, mx - sr.x0, my - sr.y0);
             if (e < 0 && world._nr.reg.rCls[world._nr.road] <= 3 && !(world._nr.reg.rFlags[world._nr.road] & 6) && e < dd) {
@@ -26473,7 +27024,7 @@ ${ribbons}
               kind[kk] = kd | 32;
               tone[kk + 2] = surfOf(nr0.reg, nr0.road);
               laneBytes(tone, nr0.reg, nr0.road, nr0.s - nr0.reg.cum[nr0.reg.rStart[nr0.road]], kd, kk);
-              junField(jun, kk, mx, my, kb.hw, JM, world.crossingAt(mx, my, _cx2, li, ln));
+              junField(jun, kk, mx, my, kb.hw, JM, world.crossingAt(mx, my, _cx2));
               wearBytes(wear, kk, nr0.reg, nr0.road, nr0.s);
               kind[kk + 1] = Math.round(clamp2((dd + 1.5) / 6, 0, 1) * 255);
               kind[kk + 2] = xs0 ? bikeByte(xs0[1], xs0[2], xs0[3]) : 0;
@@ -26516,14 +27067,14 @@ ${ribbons}
             kind[kk] = roadKind(nr.reg, nr.road);
             let ue = Math.abs(nr.u - (nr.d - nr.hw)) < 1e-4 ? nr.d - pw : Math.min(nr.u, nr.d - pw);
             if (notSt) ue = frenchRiverPaint(nr, ue);
-            const cxr = !notSt && e < 8 ? world.crossingAt(mx, my, _cx2, li, ln) : null;
+            const cxr = !notSt && e < 8 ? world.crossingAt(mx, my, _cx2) : null;
             if (cxr && cxr.e > -12) {
               const r = clamp2(3 + 0.5 * Math.min(pw, cxr.hw), 4, 9), a0 = nr.d - pw, b0 = -cxr.e;
               const ru = Math.max(r, Math.min(a0, b0)) - Math.hypot(Math.max(r - a0, 0), Math.max(r - b0, 0));
               if (ru < ue) ue = ru;
             }
             kind[kk + 1] = Math.round(clamp2((ue + 1.5) / 6, 0, 1) * 255);
-            if (nr.d < nr.hw + 0.5 && world.outrankedBy(mx, my, li, ln) < 1.6) kind[kk] |= 128;
+            if (nr.d < nr.hw + 0.5 && world.outrankedBy(mx, my) < 1.6) kind[kk] |= 128;
             const xs = (kind[kk] & 3) !== 3 ? xsOf(nr.reg, nr.road) : void 0;
             if ((kind[kk] & 3) !== 3) kind[kk] = kind[kk] & 128 | roadKindXS(nr.reg, nr.road, xs);
             if (xs) {
@@ -26563,11 +27114,16 @@ ${ribbons}
       const nc = wantShore ? 4 : 2, data = new Uint16Array(T * T * nc);
       let any = false;
       const far = toHalf(30), none2 = toHalf(-1e3), zero = toHalf(0), one = toHalf(1);
+      const NB = T / 8, st2 = s2 / (T - 1), nearTun = new Uint8Array(NB * NB);
+      if (wantTun) for (let b = 0; b < NB; b++) for (let a = 0; a < NB; a++) {
+        const x0 = mx0 + a * 8 * st2, y0 = my0 + b * 8 * st2, c2 = world.cellOf(reg, x0, y0);
+        nearTun[b * NB + a] = c2 !== world.cellOf(reg, x0 + 7 * st2, y0) || c2 !== world.cellOf(reg, x0, y0 + 7 * st2) || world.tunnelWithin(x0 + 3.5 * st2, y0 + 3.5 * st2, 5 * st2, 12) ? 1 : 0;
+      }
       for (let b = 0; b < T; b++) {
         const my = my0 + b / (T - 1) * s2;
         for (let a = 0; a < T; a++) {
           const mx = mx0 + a / (T - 1) * s2, k = (b * T + a) * nc;
-          const e = wantTun ? world.nearestTunnel(mx, my) : 1e9;
+          const e = wantTun && nearTun[(b >> 3) * NB + (a >> 3)] ? world.nearestTunnel(mx, my) : 1e9;
           if (e < 12) {
             data[k] = toHalf(e - TUN_SHELL);
             data[k + 1] = toHalf(world._nt.z + TUN_H + TUN_SHELL);
@@ -26643,18 +27199,18 @@ ${ribbons}
       }
     }
     if (lc && level >= 6) {
-      const reg2 = world.regionAt(mx0 + s2 / 2, my0 + s2 / 2), f = reg2 && reg2.fld;
-      if (f) {
+      const reg2 = world.regionAt(mx0 + s2 / 2, my0 + s2 / 2), f2 = reg2 && reg2.fld;
+      if (f2) {
         const px = s2 / lcN;
         for (let b = 0; b < lcN; b++) {
-          const J = Math.floor((my0 + (b + 0.5) * px) / FLD) - f.J0;
-          if (J < 0 || J >= f.h) continue;
+          const J = Math.floor((my0 + (b + 0.5) * px) / FLD) - f2.J0;
+          if (J < 0 || J >= f2.h) continue;
           for (let a = 0; a < lcN; a++) {
             const k = b * lcN + a, v2 = lc[k];
             if ((v2 < 3 || v2 > 5) && v2 !== 14) continue;
-            const I = Math.floor((mx0 + (a + 0.5) * px) / FLD) - f.I0;
-            if (I < 0 || I >= f.w) continue;
-            const c2 = f.data[J * f.w + I];
+            const I = Math.floor((mx0 + (a + 0.5) * px) / FLD) - f2.I0;
+            if (I < 0 || I >= f2.w) continue;
+            const c2 = f2.data[J * f2.w + I];
             if (v2 === 14) {
               if (c2 >= 6 && c2 <= 8) lc[k] = 13;
             } else if (c2 >= 64) lc[k] = c2;
@@ -26869,6 +27425,7 @@ ${ribbons}
       }
       plantGrove(world, mx0, my0, s2, cx, cy, cz, out, order);
     }
+    if (kind === "trees") plantPrado(world, mx0, my0, s2, cx, cy, cz, out, order);
     if (kind === "trees" && gardenPlot(mx0, my0, s2)) plantGarden(world, mx0, my0, s2, cx, cy, cz, out, order);
   }
   function sendSolid(msg, trim2) {
@@ -26976,7 +27533,7 @@ ${ribbons}
       return;
     }
     if (kind === "grass") {
-      const f = reg && reg.fld, cell5 = s2 / Math.round(s2 / 0.8);
+      const f2 = reg && reg.fld, cell5 = s2 / Math.round(s2 / 0.8);
       const n2 = Math.round(s2 / cell5);
       for (let j = 0; j < n2; j++) for (let i = 0; i < n2; i++) {
         const gi = Math.round(mx0 / cell5) + i, gj = Math.round(my0 / cell5) + j;
@@ -26985,8 +27542,8 @@ ${ribbons}
         const lcv = lcAt(mx, my);
         if ((lcv < 3 || lcv > 5) && lcv !== 12 && lcv !== 14) continue;
         let type = lcv === 5 ? 0 : 1;
-        const I = f ? Math.floor(mx / FLD) - f.I0 : -1, J = f ? Math.floor(my / FLD) - f.J0 : -1;
-        const c2 = f && I >= 0 && J >= 0 && I < f.w && J < f.h ? f.data[J * f.w + I] : 0;
+        const I = f2 ? Math.floor(mx / FLD) - f2.I0 : -1, J = f2 ? Math.floor(my / FLD) - f2.J0 : -1;
+        const c2 = f2 && I >= 0 && J >= 0 && I < f2.w && J < f2.h ? f2.data[J * f2.w + I] : 0;
         if (c2 >= 64) {
           const g2 = c2 - 64 >> 4;
           type = lcv === 12 || lcv === 14 ? -1 : g2 === 0 ? 1 : g2 === 1 ? 2 : g2 === 7 ? 3 : -1;
@@ -27011,12 +27568,12 @@ ${ribbons}
       return;
     }
     if (kind === "corn") {
-      const f = reg && reg.fld, code = (x, y) => {
-        const I = Math.floor(x / FLD) - f.I0, J = Math.floor(y / FLD) - f.J0;
-        return I >= 0 && J >= 0 && I < f.w && J < f.h ? f.data[J * f.w + I] : 0;
+      const f2 = reg && reg.fld, code = (x, y) => {
+        const I = Math.floor(x / FLD) - f2.I0, J = Math.floor(y / FLD) - f2.J0;
+        return I >= 0 && J >= 0 && I < f2.w && J < f2.h ? f2.data[J * f2.w + I] : 0;
       };
       const dirs = /* @__PURE__ */ new Set();
-      if (f) for (let y = my0 + FLD / 2; y < my0 + s2; y += FLD) for (let x = mx0 + FLD / 2; x < mx0 + s2; x += FLD) {
+      if (f2) for (let y = my0 + FLD / 2; y < my0 + s2; y += FLD) for (let x = mx0 + FLD / 2; x < mx0 + s2; x += FLD) {
         const c2 = code(x, y);
         if (c2 >= 64 && c2 - 64 >> 4 === 2) dirs.add(c2 - 64 & 15);
       }
@@ -27328,10 +27885,15 @@ ${ribbons}
       jobRetryIn = retry;
       world.pinned = m.type === "scatter" || m.level >= 5 ? world.regionAt((m.ix + 0.5) * s2, (m.iy + 0.5) * s2) || EMPTY_REGION : EMPTY_REGION;
       if (m.type === "chunk") genChunk(m);
-      else if (m.type === "scatter") genScatter(m);
+      else if (m.type === "scatter") {
+        world.blocks(BLOCK[m.kind] ?? 16);
+        genScatter(m);
+      }
       world.pinned = null;
+      world.blocks(0);
     } catch (err) {
       world.pinned = null;
+      world.blocks(0);
       postMessage({ type: "error", id: m.id, key: m.key, what: m.type, message: String(err && err.stack || err) });
     }
   };
