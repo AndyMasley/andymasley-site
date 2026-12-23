@@ -27063,10 +27063,10 @@ ${ribbons}
       return;
     }
     if (kind === "ftrees") {
-      const order = [], s8 = ROOT / 256;
+      const order = [], s8 = ROOT / 256, n8 = Math.round(s2 / s8);
       const axes = reg?.trees?.roots?.size ? /* @__PURE__ */ new Map() : null;
-      for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) {
-        const x0 = (ix * 4 + a) * s8, y0 = (iy * 4 + b) * s8;
+      for (let b = 0; b < n8; b++) for (let a = 0; a < n8; a++) {
+        const x0 = (ix * n8 + a) * s8, y0 = (iy * n8 + b) * s8;
         plants("trees", s8, x0, y0, world.regionAt(x0 + s8 / 2, y0 + s8 / 2), cx, cy, cz, out, order, null, axes);
       }
       const nT = order.length, perm = Array.from({ length: nT }, (_, i) => i).sort((a, b) => order[a] - order[b]);

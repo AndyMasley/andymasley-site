@@ -14490,16 +14490,16 @@ void main() {
         T !== void 0 && (vt = T, this.setSize(wt, Ft, false));
       }, this.getSize = function(T) {
         return T.set(wt, Ft);
-      }, this.setSize = function(T, N3, V6 = true) {
+      }, this.setSize = function(T, N3, V7 = true) {
         if (st.isPresenting) {
           _t("WebGLRenderer: Can't change size while VR device is presenting.");
           return;
         }
-        wt = T, Ft = N3, e2.width = Math.floor(T * vt), e2.height = Math.floor(N3 * vt), V6 === true && (e2.style.width = T + "px", e2.style.height = N3 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N3);
+        wt = T, Ft = N3, e2.width = Math.floor(T * vt), e2.height = Math.floor(N3 * vt), V7 === true && (e2.style.width = T + "px", e2.style.height = N3 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N3);
       }, this.getDrawingBufferSize = function(T) {
         return T.set(wt * vt, Ft * vt).floor();
-      }, this.setDrawingBufferSize = function(T, N3, V6) {
-        wt = T, Ft = N3, vt = V6, e2.width = Math.floor(T * V6), e2.height = Math.floor(N3 * V6), this.setViewport(0, 0, T, N3);
+      }, this.setDrawingBufferSize = function(T, N3, V7) {
+        wt = T, Ft = N3, vt = V7, e2.width = Math.floor(T * V7), e2.height = Math.floor(N3 * V7), this.setViewport(0, 0, T, N3);
       }, this.setEffects = function(T) {
         if (_ === cn) {
           Dt("WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.");
@@ -14516,12 +14516,12 @@ void main() {
         return T.copy(tt);
       }, this.getViewport = function(T) {
         return T.copy(kt);
-      }, this.setViewport = function(T, N3, V6, O) {
-        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N3, V6, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
+      }, this.setViewport = function(T, N3, V7, O) {
+        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N3, V7, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
       }, this.getScissor = function(T) {
         return T.copy(Kt);
-      }, this.setScissor = function(T, N3, V6, O) {
-        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N3, V6, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
+      }, this.setScissor = function(T, N3, V7, O) {
+        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N3, V7, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
       }, this.getScissorTest = function() {
         return jt;
       }, this.setScissorTest = function(T) {
@@ -14538,7 +14538,7 @@ void main() {
         return P4.getClearAlpha();
       }, this.setClearAlpha = function() {
         P4.setClearAlpha(...arguments);
-      }, this.clear = function(T = true, N3 = true, V6 = true) {
+      }, this.clear = function(T = true, N3 = true, V7 = true) {
         let O = 0;
         if (T) {
           let z = false;
@@ -14551,7 +14551,7 @@ void main() {
             Rt ? (v2[0] = Pt, v2[1] = Xt, v2[2] = ie, v2[3] = Mt, U.clearBufferuiv(U.COLOR, 0, v2)) : (S2[0] = Pt, S2[1] = Xt, S2[2] = ie, S2[3] = Mt, U.clearBufferiv(U.COLOR, 0, S2));
           } else O |= U.COLOR_BUFFER_BIT;
         }
-        N3 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V6 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
+        N3 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V7 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
       }, this.clearColor = function() {
         this.clear(true, false, false);
       }, this.clearDepth = function() {
@@ -14568,8 +14568,8 @@ void main() {
       }
       function Zt() {
         xr("WebGLRenderer: Context Restored."), L2 = false;
-        let T = Se.autoReset, N3 = ht.enabled, V6 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
-        Jt(), Se.autoReset = T, ht.enabled = N3, ht.autoUpdate = V6, ht.needsUpdate = O, ht.type = z;
+        let T = Se.autoReset, N3 = ht.enabled, V7 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
+        Jt(), Se.autoReset = T, ht.enabled = N3, ht.autoUpdate = V7, ht.needsUpdate = O, ht.type = z;
       }
       function yt(T) {
         Dt("WebGLRenderer: A WebGL context could not be created. Reason: ", T.statusMessage);
@@ -14583,24 +14583,24 @@ void main() {
       }
       function li(T) {
         let N3 = Bt.get(T).programs;
-        N3 !== void 0 && (N3.forEach(function(V6) {
-          K.releaseProgram(V6);
+        N3 !== void 0 && (N3.forEach(function(V7) {
+          K.releaseProgram(V7);
         }), T.isShaderMaterial && K.releaseShaderCache(T));
       }
-      this.renderBufferDirect = function(T, N3, V6, O, z, mt) {
+      this.renderBufferDirect = function(T, N3, V7, O, z, mt) {
         N3 === null && (N3 = te);
-        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt = dm(T, N3, V6, O, z);
+        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt = dm(T, N3, V7, O, z);
         ft2.setMaterial(O, Rt);
-        let Mt = V6.index, Pt = 1;
+        let Mt = V7.index, Pt = 1;
         if (O.wireframe === true) {
-          if (Mt = B2.getWireframeAttribute(V6), Mt === void 0) return;
+          if (Mt = B2.getWireframeAttribute(V7), Mt === void 0) return;
           Pt = 2;
         }
-        let Xt = V6.drawRange, ie = V6.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
+        let Xt = V7.drawRange, ie = V7.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
         mt !== null && (Ct = Math.max(Ct, mt.start * Pt), se = Math.min(se, (mt.start + mt.count) * Pt)), Mt !== null ? (Ct = Math.max(Ct, 0), se = Math.min(se, Mt.count)) : ie != null && (Ct = Math.max(Ct, 0), se = Math.min(se, ie.count));
         let we = se - Ct;
         if (we < 0 || we === 1 / 0) return;
-        lt.setup(z, O, dt, V6, Mt);
+        lt.setup(z, O, dt, V7, Mt);
         let ge, pe = q;
         if (Mt !== null && (ge = M2.get(Mt), pe = ut, pe.setIndex(ge)), z.isMesh) O.wireframe === true ? (ft2.setLineWidth(O.wireframeLinewidth * ae()), pe.setMode(U.LINES)) : pe.setMode(U.TRIANGLES);
         else if (z.isLine) {
@@ -14613,32 +14613,32 @@ void main() {
           for (let He = 0; He < $e; He++) Ai.setValue(U, "_gl_DrawID", He), pe.render(Ve[He] / oe, It[He]);
         }
         else if (z.isInstancedMesh) pe.renderInstances(Ct, we, z.count);
-        else if (V6.isInstancedBufferGeometry) {
-          let Ve = V6._maxInstanceCount !== void 0 ? V6._maxInstanceCount : 1 / 0, It = Math.min(V6.instanceCount, Ve);
+        else if (V7.isInstancedBufferGeometry) {
+          let Ve = V7._maxInstanceCount !== void 0 ? V7._maxInstanceCount : 1 / 0, It = Math.min(V7.instanceCount, Ve);
           pe.renderInstances(Ct, we, It);
         } else pe.render(Ct, we);
       };
-      function ad(T, N3, V6, O) {
-        F !== null && T.isNodeMaterial && F.setObject(O, T), at4 === true && J2.setState(T, V6, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N3, O), T.side = Mi, T.needsUpdate = true, Js(T, N3, O), T.side = Bn) : Js(T, N3, O);
+      function ad(T, N3, V7, O) {
+        F !== null && T.isNodeMaterial && F.setObject(O, T), at4 === true && J2.setState(T, V7, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N3, O), T.side = Mi, T.needsUpdate = true, Js(T, N3, O), T.side = Bn) : Js(T, N3, O);
       }
-      this.compile = function(T, N3, V6 = null) {
-        V6 === null && (V6 = T), F !== null && F.renderStart(T, N3, V6), A2 = Z.get(V6), A2.init(N3), b2.push(A2), V6.traverseVisible(function(z) {
+      this.compile = function(T, N3, V7 = null) {
+        V7 === null && (V7 = T), F !== null && F.renderStart(T, N3, V7), A2 = Z.get(V7), A2.init(N3), b2.push(A2), V7.traverseVisible(function(z) {
           z.isLight && z.layers.test(N3.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
-        }), T !== V6 && T.traverseVisible(function(z) {
+        }), T !== V7 && T.traverseVisible(function(z) {
           z.isLight && z.layers.test(N3.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
-        }), A2.setupLights(), F !== null && F.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at4 = J2.init(this.clippingPlanes, Tt), at4 === true && J2.setGlobalState(this.clippingPlanes, N3), F !== null && ht.render(A2.state.shadowsArray, V6, N3);
+        }), A2.setupLights(), F !== null && F.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at4 = J2.init(this.clippingPlanes, Tt), at4 === true && J2.setGlobalState(this.clippingPlanes, N3), F !== null && ht.render(A2.state.shadowsArray, V7, N3);
         let O = /* @__PURE__ */ new Set();
         return T.traverse(function(z) {
           if (!(z.isMesh || z.isPoints || z.isLine || z.isSprite)) return;
           let mt = z.material;
           if (mt) if (Array.isArray(mt)) for (let Rt = 0; Rt < mt.length; Rt++) {
             let dt = mt[Rt];
-            ad(dt, V6, N3, z), O.add(dt);
+            ad(dt, V7, N3, z), O.add(dt);
           }
-          else ad(mt, V6, N3, z), O.add(mt);
+          else ad(mt, V7, N3, z), O.add(mt);
         }), A2 = b2.pop(), F !== null && F.renderEnd(), O;
-      }, this.compileAsync = function(T, N3, V6 = null) {
-        let O = this.compile(T, N3, V6);
+      }, this.compileAsync = function(T, N3, V7 = null) {
+        let O = this.compile(T, N3, V7);
         return new Promise((z) => {
           function mt() {
             if (O.forEach(function(Rt) {
@@ -14673,7 +14673,7 @@ void main() {
         }
         if (L2 === true) return;
         F !== null && F.renderStart(T, N3);
-        let V6 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V6) && I.begin(R2, nt);
+        let V7 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V7) && I.begin(R2, nt);
         if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N3.parent === null && N3.matrixWorldAutoUpdate === true && N3.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N3), N3 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N3, nt), A2 = Z.get(T, b2.length), A2.init(N3), A2.state.textureUnits = Vt.getTextureUnits(), b2.push(A2), gt.multiplyMatrices(N3.projectionMatrix, N3.matrixWorldInverse), N3.isArrayCamera ? ct.setFromArrayCamera(N3) : j.setFromProjectionMatrix(gt, dn, N3.reversedDepth), Tt = this.localClippingEnabled, at4 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x.length), E2.init(), x.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
           let Rt = R2.xr.getDepthSensingMesh();
           Rt !== null && _c(Rt, N3, -1 / 0, R2.sortObjects);
@@ -14697,10 +14697,10 @@ void main() {
         }
         nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N3), lt.resetDefaultState(), W3 = -1, Q = null, b2.pop(), b2.length > 0 ? (A2 = b2[b2.length - 1], Vt.setTextureUnits(A2.state.textureUnits), at4 === true && J2.setGlobalState(R2.clippingPlanes, A2.state.camera)) : A2 = null, x.pop(), x.length > 0 ? E2 = x[x.length - 1] : E2 = null, F !== null && F.renderEnd();
       };
-      function _c(T, N3, V6, O) {
+      function _c(T, N3, V7, O) {
         if (T.visible === false) return;
         if (T.layers.test(N3.layers)) {
-          if (T.isGroup) V6 = T.renderOrder;
+          if (T.isGroup) V7 = T.renderOrder;
           else if (T.isLOD) T.autoUpdate === true && T.update(N3);
           else if (T.isLight) A2.pushLight(T), T.castShadow && A2.pushShadow(T);
           else if (T.isSprite) {
@@ -14708,7 +14708,7 @@ void main() {
             if (!T.frustumCulled || T.intersectsFrustum(Rt)) {
               O && Lt.setFromMatrixPosition(T.matrixWorld).applyMatrix4(gt);
               let dt = it.update(T), Mt = T.material;
-              Mt.visible && E2.push(T, dt, Mt, V6, Lt.z, null, N3);
+              Mt.visible && E2.push(T, dt, Mt, V7, Lt.z, null, N3);
             }
           } else if (T.isMesh || T.isLine || T.isPoints) {
             let Rt = N3.isArrayCamera ? ct : j;
@@ -14718,21 +14718,21 @@ void main() {
                 let Pt = dt.groups;
                 for (let Xt = 0, ie = Pt.length; Xt < ie; Xt++) {
                   let Ct = Pt[Xt], se = Mt[Ct.materialIndex];
-                  se && se.visible && E2.push(T, dt, se, V6, Lt.z, Ct, N3);
+                  se && se.visible && E2.push(T, dt, se, V7, Lt.z, Ct, N3);
                 }
-              } else Mt.visible && E2.push(T, dt, Mt, V6, Lt.z, null, N3);
+              } else Mt.visible && E2.push(T, dt, Mt, V7, Lt.z, null, N3);
             }
           }
         }
         let mt = T.children;
-        for (let Rt = 0, dt = mt.length; Rt < dt; Rt++) _c(mt[Rt], N3, V6, O);
+        for (let Rt = 0, dt = mt.length; Rt < dt; Rt++) _c(mt[Rt], N3, V7, O);
       }
-      function cd(T, N3, V6, O) {
+      function cd(T, N3, V7, O) {
         let { opaque: z, transmissive: mt, transparent: Rt } = T;
-        A2.setupLightsView(V6), at4 === true && J2.setGlobalState(R2.clippingPlanes, V6), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N3, V6), mt.length > 0 && fa(mt, N3, V6), Rt.length > 0 && fa(Rt, N3, V6), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
+        A2.setupLightsView(V7), at4 === true && J2.setGlobalState(R2.clippingPlanes, V7), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N3, V7), mt.length > 0 && fa(mt, N3, V7), Rt.length > 0 && fa(Rt, N3, V7), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
       }
-      function hd(T, N3, V6, O) {
-        if ((V6.isScene === true ? V6.overrideMaterial : null) !== null) return;
+      function hd(T, N3, V7, O) {
+        if ((V7.isScene === true ? V7.overrideMaterial : null) !== null) return;
         if (A2.state.transmissionRenderTarget[O.id] === void 0) {
           let Ct = Qt.has("EXT_color_buffer_half_float") || Qt.has("EXT_color_buffer_float");
           A2.state.transmissionRenderTarget[O.id] = new je(1, 1, { generateMipmaps: true, type: Ct ? Pn : cn, minFilter: In, samples: Math.max(4, fe.samples), stencilBuffer: r, resolveDepthBuffer: false, resolveStencilBuffer: false, storeMultisampledDepthBuffer: false, storeMultisampledStencilBuffer: false, colorSpace: ee.workingColorSpace });
@@ -14740,54 +14740,54 @@ void main() {
         let mt = A2.state.transmissionRenderTarget[O.id], Rt = O.viewport || tt;
         mt.setSize(Rt.z * R2.transmissionResolutionScale, Rt.w * R2.transmissionResolutionScale);
         let dt = R2.getRenderTarget(), Mt = R2.getActiveCubeFace(), Pt = R2.getActiveMipmapLevel();
-        R2.setRenderTarget(mt), R2.getClearColor(Y3), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P4.render(V6);
+        R2.setRenderTarget(mt), R2.getClearColor(Y3), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P4.render(V7);
         let Xt = R2.toneMapping;
         R2.toneMapping = zn;
         let ie = O.viewport;
-        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at4 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V6, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
+        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at4 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V7, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
           let Ct = false;
           for (let se = 0, we = N3.length; se < we; se++) {
             let ge = N3[se], { object: pe, geometry: Ve, material: It, group: $e } = ge;
             if (It.side === Bn && pe.layers.test(O.layers)) {
               let oe = It.side;
-              It.side = tn, It.needsUpdate = true, ud(pe, V6, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
+              It.side = tn, It.needsUpdate = true, ud(pe, V7, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
             }
           }
           Ct === true && (Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt));
         }
         R2.setRenderTarget(dt, Mt, Pt), R2.setClearColor(Y3, xt), ie !== void 0 && (O.viewport = ie), R2.toneMapping = Xt;
       }
-      function fa(T, N3, V6) {
+      function fa(T, N3, V7) {
         let O = N3.isScene === true ? N3.overrideMaterial : null;
         for (let z = 0, mt = T.length; z < mt; z++) {
           let Rt = T[z], { object: dt, geometry: Mt, group: Pt } = Rt, Xt = Rt.material;
-          Xt.allowOverride === true && O !== null && (Xt = O), dt.layers.test(V6.layers) && ud(dt, N3, V6, Mt, Xt, Pt);
+          Xt.allowOverride === true && O !== null && (Xt = O), dt.layers.test(V7.layers) && ud(dt, N3, V7, Mt, Xt, Pt);
         }
       }
-      function ud(T, N3, V6, O, z, mt) {
-        F !== null && z.isNodeMaterial && F.setObject(T, z), T.onBeforeRender(R2, N3, V6, O, z, mt), T.modelViewMatrix.multiplyMatrices(V6.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N3, V6, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V6, N3, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V6, N3, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V6, N3, O, z, T, mt), T.onAfterRender(R2, N3, V6, O, z, mt);
+      function ud(T, N3, V7, O, z, mt) {
+        F !== null && z.isNodeMaterial && F.setObject(T, z), T.onBeforeRender(R2, N3, V7, O, z, mt), T.modelViewMatrix.multiplyMatrices(V7.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N3, V7, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V7, N3, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V7, N3, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V7, N3, O, z, T, mt), T.onAfterRender(R2, N3, V7, O, z, mt);
       }
       function dd(T) {
         let N3 = 0;
-        for (let V6 of T) V6.texture !== null && N3++;
+        for (let V7 of T) V7.texture !== null && N3++;
         return N3;
       }
-      function Js(T, N3, V6) {
+      function Js(T, N3, V7) {
         N3.isScene !== true && (N3 = te);
-        let O = Bt.get(T), z = A2.state.lights, mt = A2.state.shadowsArray, Rt = z.state.version, dt = K.getParameters(T, z.state, mt, N3, V6, A2.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt), Pt = O.programs;
+        let O = Bt.get(T), z = A2.state.lights, mt = A2.state.shadowsArray, Rt = z.state.version, dt = K.getParameters(T, z.state, mt, N3, V7, A2.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt), Pt = O.programs;
         O.environment = T.isMeshStandardMaterial || T.isMeshLambertMaterial || T.isMeshPhongMaterial ? N3.environment : null, O.fog = N3.fog;
         let Xt = T.isMeshStandardMaterial || T.isMeshLambertMaterial && !T.envMap || T.isMeshPhongMaterial && !T.envMap;
         O.envMap = w.get(T.envMap || O.environment, Xt), O.envMapRotation = O.environment !== null && T.envMap === null ? N3.environmentRotation : T.envMapRotation, Pt === void 0 && (T.addEventListener("dispose", he), Pt = /* @__PURE__ */ new Map(), O.programs = Pt, O.programVariants = /* @__PURE__ */ new Map());
         let ie = Pt.get(Mt);
         if (ie !== void 0) {
           if (O.currentProgram === ie && O.lightsStateVersion === Rt) return pd(T, dt), ie;
-        } else dt.uniforms = K.getUniforms(T), F !== null && T.isNodeMaterial && F.build(T, V6, dt), T.onBeforeCompile(dt, R2), ie = K.acquireProgram(dt, Mt), Pt.set(Mt, ie), O.uniforms = dt.uniforms;
+        } else dt.uniforms = K.getUniforms(T), F !== null && T.isNodeMaterial && F.build(T, V7, dt), T.onBeforeCompile(dt, R2), ie = K.acquireProgram(dt, Mt), Pt.set(Mt, ie), O.uniforms = dt.uniforms;
         let Ct = O.uniforms;
         return (!T.isShaderMaterial && !T.isRawShaderMaterial || T.clipping === true) && (Ct.clippingPlanes = J2.uniform), pd(T, dt), O.needsLights = pm(T), O.lightsStateVersion = Rt, O.needsLights && (Ct.ambientLightColor.value = z.state.ambient, Ct.lightProbe.value = z.state.probe, Ct.sunLights.value = z.state.sun, Ct.sunLightShadows.value = z.state.sunShadow, Ct.directionalLights.value = z.state.directional, Ct.directionalLightShadows.value = z.state.directionalShadow, Ct.spotLights.value = z.state.spot, Ct.spotLightShadows.value = z.state.spotShadow, Ct.rectAreaLights.value = z.state.rectArea, Ct.ltc_1.value = z.state.rectAreaLTC1, Ct.ltc_2.value = z.state.rectAreaLTC2, Ct.pointLights.value = z.state.point, Ct.pointLightShadows.value = z.state.pointShadow, Ct.hemisphereLights.value = z.state.hemi, Ct.sunShadowMatrix.value = z.state.sunShadowMatrix, Ct.sunShadowCascade.value = z.state.sunShadowCascade, Ct.directionalShadowMatrix.value = z.state.directionalShadowMatrix, Ct.spotLightMatrix.value = z.state.spotLightMatrix, Ct.spotLightMap.value = z.state.spotLightMap, Ct.pointShadowMatrix.value = z.state.pointShadowMatrix), O.numLightProbeGrids = dd(A2.state.lightProbeGridArray), O.currentProgram = ie, O.uniformsList = null, ie;
       }
-      function um(T, N3, V6, O, z) {
+      function um(T, N3, V7, O, z) {
         let mt = Bt.get(T), Rt = mt.currentProgram.id + "," + O + "," + z, dt = mt.programVariants.get(Rt);
-        return dt === void 0 ? (dt = Js(T, N3, V6), mt.programVariants.set(Rt, dt)) : (mt.currentProgram = dt, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt;
+        return dt === void 0 ? (dt = Js(T, N3, V7), mt.programVariants.set(Rt, dt)) : (mt.currentProgram = dt, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt;
       }
       function fd(T) {
         if (T.uniformsList === null) {
@@ -14797,14 +14797,14 @@ void main() {
         return T.uniformsList;
       }
       function pd(T, N3) {
-        let V6 = Bt.get(T);
-        V6.outputColorSpace = N3.outputColorSpace, V6.batching = N3.batching, V6.batchingColor = N3.batchingColor, V6.instancing = N3.instancing, V6.instancingColor = N3.instancingColor, V6.instancingMorph = N3.instancingMorph, V6.skinning = N3.skinning, V6.morphTargets = N3.morphTargets, V6.morphNormals = N3.morphNormals, V6.morphColors = N3.morphColors, V6.morphTargetsCount = N3.morphTargetsCount, V6.numClippingPlanes = N3.numClippingPlanes, V6.numIntersection = N3.numClipIntersection, V6.vertexAlphas = N3.vertexAlphas, V6.vertexTangents = N3.vertexTangents, V6.toneMapping = N3.toneMapping;
+        let V7 = Bt.get(T);
+        V7.outputColorSpace = N3.outputColorSpace, V7.batching = N3.batching, V7.batchingColor = N3.batchingColor, V7.instancing = N3.instancing, V7.instancingColor = N3.instancingColor, V7.instancingMorph = N3.instancingMorph, V7.skinning = N3.skinning, V7.morphTargets = N3.morphTargets, V7.morphNormals = N3.morphNormals, V7.morphColors = N3.morphColors, V7.morphTargetsCount = N3.morphTargetsCount, V7.numClippingPlanes = N3.numClippingPlanes, V7.numIntersection = N3.numClipIntersection, V7.vertexAlphas = N3.vertexAlphas, V7.vertexTangents = N3.vertexTangents, V7.toneMapping = N3.toneMapping;
       }
-      function dm(T, N3, V6, O, z) {
+      function dm(T, N3, V7, O, z) {
         N3.isScene !== true && (N3 = te), Vt.resetTextureUnits();
-        let mt = N3.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N3.environment : null, dt = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V6.attributes.color && V6.attributes.color.itemSize === 4, ie = !!V6.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V6.morphAttributes.position, se = !!V6.morphAttributes.normal, we = !!V6.morphAttributes.color, ge = zn;
+        let mt = N3.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N3.environment : null, dt = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V7.attributes.color && V7.attributes.color.itemSize === 4, ie = !!V7.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V7.morphAttributes.position, se = !!V7.morphAttributes.normal, we = !!V7.morphAttributes.color, ge = zn;
         O.toneMapped && (nt === null || nt.isXRRenderTarget === true) && (ge = R2.toneMapping);
-        let pe = V6.morphAttributes.position || V6.morphAttributes.normal || V6.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A2.state.lights;
+        let pe = V7.morphAttributes.position || V7.morphAttributes.normal || V7.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A2.state.lights;
         if (at4 === true && (Tt === true || T !== Q)) {
           let xe = T === Q && O.id === W3;
           J2.setState(O, T, xe);
@@ -14825,8 +14825,8 @@ void main() {
           xe && (xe.boneTexture === null && xe.computeBoneTexture(), re.setValue(U, "boneTexture", xe.boneTexture, Vt));
         }
         z.isBatchedMesh && (re.setOptional(U, z, "batchingTexture"), re.setValue(U, "batchingTexture", z._matricesTexture, Vt), re.setOptional(U, z, "batchingIdTexture"), re.setValue(U, "batchingIdTexture", z._indirectTexture, Vt), re.setOptional(U, z, "batchingColorTexture"), z._colorsTexture !== null && re.setValue(U, "batchingColorTexture", z._colorsTexture, Vt));
-        let yn = V6.morphAttributes;
-        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V6, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N3.environment !== null && (ze.envMapIntensity.value = N3.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
+        let yn = V7.morphAttributes;
+        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V7, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N3.environment !== null && (ze.envMapIntensity.value = N3.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
           if (re.setValue(U, "toneMappingExposure", R2.toneMappingExposure), It.needsLights && fm(ze, Ei), mt && O.fog === true && ot.refreshFogUniforms(ze, mt), ot.refreshMaterialUniforms(ze, O, vt, Ft, A2.state.transmissionRenderTarget[T.id]), It.needsLights && It.numLightProbeGrids > 0) {
             let xe = y, Ue = 0;
             for (let Vn of A2.state.lightProbeGridArray) Vn.texture !== null && (xe.textures[Ue] = Vn.texture, xe.min[Ue] = Vn.boundingBox.min, xe.max[Ue] = Vn.boundingBox.max, xe.resolution[Ue] = Vn.resolution, Ue++);
@@ -14856,14 +14856,14 @@ void main() {
         return G;
       }, this.getRenderTarget = function() {
         return nt;
-      }, this.setRenderTargetTextures = function(T, N3, V6) {
+      }, this.setRenderTargetTextures = function(T, N3, V7) {
         let O = Bt.get(T);
-        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N3, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V6, O.__hasExternalTextures = true;
+        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N3, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V7, O.__hasExternalTextures = true;
       }, this.setRenderTargetFramebuffer = function(T, N3) {
-        let V6 = Bt.get(T);
-        V6.__webglFramebuffer = N3, V6.__useDefaultFramebuffer = N3 === void 0;
-      }, this.setRenderTarget = function(T, N3 = 0, V6 = 0) {
-        nt = T, X2 = N3, G = V6;
+        let V7 = Bt.get(T);
+        V7.__webglFramebuffer = N3, V7.__useDefaultFramebuffer = N3 === void 0;
+      }, this.setRenderTarget = function(T, N3 = 0, V7 = 0) {
+        nt = T, X2 = N3, G = V7;
         let O = null, z = false, mt = false;
         if (T) {
           let dt = Bt.get(T);
@@ -14882,20 +14882,20 @@ void main() {
           let Mt = T.texture;
           (Mt.isData3DTexture || Mt.isDataArrayTexture || Mt.isCompressedArrayTexture) && (mt = true);
           let Pt = Bt.get(T).__webglFramebuffer;
-          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N3]) ? O = Pt[N3][V6] : O = Pt[N3], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V6] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
+          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N3]) ? O = Pt[N3][V7] : O = Pt[N3], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V7] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
         } else tt.copy(kt).multiplyScalar(vt).floor(), Et.copy(Kt).multiplyScalar(vt).floor(), zt = jt;
-        if (V6 !== 0 && (O = H2), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
+        if (V7 !== 0 && (O = H2), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
           let dt = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N3, dt.__webglTexture, V6);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N3, dt.__webglTexture, V7);
         } else if (mt) {
           let dt = N3;
           for (let Mt = 0; Mt < T.textures.length; Mt++) {
             let Pt = Bt.get(T.textures[Mt]);
-            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V6, dt);
+            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V7, dt);
           }
-        } else if (T !== null && V6 !== 0) {
+        } else if (T !== null && V7 !== 0) {
           let dt = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt.__webglTexture, V6);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt.__webglTexture, V7);
         }
         W3 = -1;
       };
@@ -14903,7 +14903,7 @@ void main() {
         let N3 = Bt.get(T);
         return (N3.__readFormat !== T.format || N3.__readType !== T.type) && (N3.__readFormat = T.format, N3.__readType = T.type, N3.__formatReadable = fe.textureFormatReadable(T.format), N3.__typeReadable = fe.textureTypeReadable(T.type)), N3;
       }
-      this.readRenderTargetPixels = function(T, N3, V6, O, z, mt, Rt, dt = 0) {
+      this.readRenderTargetPixels = function(T, N3, V7, O, z, mt, Rt, dt = 0) {
         if (!(T && T.isWebGLRenderTarget)) {
           Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
           return;
@@ -14923,16 +14923,16 @@ void main() {
               Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");
               return;
             }
-            N3 >= 0 && N3 <= T.width - O && V6 >= 0 && V6 <= T.height - z && U.readPixels(N3, V6, O, z, rt.convert(Xt), rt.convert(ie), mt);
+            N3 >= 0 && N3 <= T.width - O && V7 >= 0 && V7 <= T.height - z && U.readPixels(N3, V7, O, z, rt.convert(Xt), rt.convert(ie), mt);
           } finally {
             let Pt = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
             ft2.bindFramebuffer(U.FRAMEBUFFER, Pt);
           }
         }
-      }, this.readRenderTargetPixelsAsync = async function(T, N3, V6, O, z, mt, Rt, dt = 0) {
+      }, this.readRenderTargetPixelsAsync = async function(T, N3, V7, O, z, mt, Rt, dt = 0) {
         if (!(T && T.isWebGLRenderTarget)) throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
         let Mt = Bt.get(T).__webglFramebuffer;
-        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N3 >= 0 && N3 <= T.width - O && V6 >= 0 && V6 <= T.height - z) {
+        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N3 >= 0 && N3 <= T.width - O && V7 >= 0 && V7 <= T.height - z) {
           ft2.bindFramebuffer(U.FRAMEBUFFER, Mt);
           let Pt = T.textures[dt], Xt = Pt.format, ie = Pt.type;
           T.textures.length > 1 && U.readBuffer(U.COLOR_ATTACHMENT0 + dt);
@@ -14940,18 +14940,18 @@ void main() {
           if (Ct.__formatReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");
           if (Ct.__typeReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");
           let se = U.createBuffer();
-          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N3, V6, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
+          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N3, V7, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
           let we = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
           ft2.bindFramebuffer(U.FRAMEBUFFER, we);
           let ge = U.fenceSync(U.SYNC_GPU_COMMANDS_COMPLETE, 0);
           return U.flush(), await _p(U, ge, 4), U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.getBufferSubData(U.PIXEL_PACK_BUFFER, 0, mt), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), U.deleteBuffer(se), U.deleteSync(ge), mt;
         } else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.");
-      }, this.copyFramebufferToTexture = function(T, N3 = null, V6 = 0) {
-        let O = Math.pow(2, -V6), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N3 !== null ? N3.x : 0, dt = N3 !== null ? N3.y : 0;
-        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V6, 0, 0, Rt, dt, z, mt), ft2.unbindTexture();
-      }, this.copyTextureToTexture = function(T, N3, V6 = null, O = null, z = 0, mt = 0) {
+      }, this.copyFramebufferToTexture = function(T, N3 = null, V7 = 0) {
+        let O = Math.pow(2, -V7), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N3 !== null ? N3.x : 0, dt = N3 !== null ? N3.y : 0;
+        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V7, 0, 0, Rt, dt, z, mt), ft2.unbindTexture();
+      }, this.copyTextureToTexture = function(T, N3, V7 = null, O = null, z = 0, mt = 0) {
         let Rt, dt, Mt, Pt, Xt, ie, Ct, se, we, ge = T.isCompressedTexture ? T.mipmaps[mt] : T.image;
-        if (V6 !== null) Rt = V6.max.x - V6.min.x, dt = V6.max.y - V6.min.y, Mt = V6.isBox3 ? V6.max.z - V6.min.z : 1, Pt = V6.min.x, Xt = V6.min.y, ie = V6.isBox3 ? V6.min.z : 0;
+        if (V7 !== null) Rt = V7.max.x - V7.min.x, dt = V7.max.y - V7.min.y, Mt = V7.isBox3 ? V7.max.z - V7.min.z : 1, Pt = V7.min.x, Xt = V7.min.y, ie = V7.isBox3 ? V7.min.z : 0;
         else {
           let re = Math.pow(2, -z);
           Rt = Math.floor(ge.width * re), dt = Math.floor(ge.height * re), T.isDataArrayTexture ? Mt = ge.depth : T.isData3DTexture ? Mt = Math.floor(ge.depth * re) : Mt = 1, Pt = 0, Xt = 0, ie = 0;
@@ -19571,7 +19571,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return [tex, light];
   }
   function leafage(g, sp, level, stem = g) {
-    const T = TWIGS[sp], bough = level === "bough", size2 = T[level], S2 = SPECIES[sp], r = rng(60013 + sp * 101 + (level === "fine" ? 0 : bough ? 13 : 7));
+    const T = TWIGS[sp], bough2 = level === "bough", size2 = T[level], S2 = SPECIES[sp], r = rng(60013 + sp * 101 + (level === "fine" ? 0 : bough2 ? 13 : 7));
     let src = {};
     const take = (m) => {
       for (const k of ["position", "aOff", "normal", "aCol", "aTuv", "aWind"]) src[k] = m.attributes[k].array;
@@ -19629,7 +19629,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let k = 0; k < 3; k++) was[k] += area2 * col.reduce((t, q) => t + q.getComponent(k), 0) / 4;
       wasA += area2;
       let count2 = Math.max(1, Math.round(area2 * T.fill / (size2 * size2) + r() - 0.5));
-      if (bough) {
+      if (bough2) {
         owed += 0.8 * area2 * T.fill / (size2 * size2);
         count2 = Math.floor(owed);
         owed -= count2;
@@ -19654,7 +19654,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const N3 = lerp4(nor, s31, t).normalize().multiplyScalar(0.78).addScaledVector(Ff2, 0.22 + 0.9 * depth2 / h).addScaledVector(F, 0.24).normalize();
         const base3 = lerp4(col, s31, t), warm2 = 0.55 * tint + 0.9 * (r() - 0.5);
         const lum = (0.86 + 0.28 * r()) * (1 + 0.9 * clamp3(depth2 / h, -0.2, 0.2));
-        twigs.push({ C: C3, U, F, N: N3, z, kind: bough ? 2 : r() < 0.5 ? 0 : 1, flip: r() < 0.5, col: [base3.x * lum * (1 + 0.075 * warm2), base3.y * lum * (1 + 0.02 * warm2), base3.z * lum * (1 - 0.1 * warm2)], reach: Math.hypot(C3.x / S2.R, (C3.y - S2.H * 0.6) / (S2.H * 0.4), C3.z / S2.R) });
+        twigs.push({ C: C3, U, F, N: N3, z, kind: bough2 ? 2 : r() < 0.5 ? 0 : 1, flip: r() < 0.5, col: [base3.x * lum * (1 + 0.075 * warm2), base3.y * lum * (1 + 0.02 * warm2), base3.z * lum * (1 - 0.1 * warm2)], reach: Math.hypot(C3.x / S2.R, (C3.y - S2.H * 0.6) / (S2.H * 0.4), C3.z / S2.R) });
       }
     }
     const now2 = [0, 0, 0];
@@ -19752,6 +19752,52 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (clip) gl2.enable(gl2.SCISSOR_TEST);
     }
     renderer.domElement.toBlob(callback, "image/png");
+  }
+
+  // src/driver_view.js
+  function chaseDistance(zoom, sun, aspect) {
+    const wide = smoothstep(1, 1.47, aspect) * smoothstep(0.06, 0.22, sun);
+    return zoom - 1.16 * wide * smoothstep(4.5, 8.5, zoom) * (1 - smoothstep(8.5, 18, zoom));
+  }
+  var Seat = class {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.surge = this.sway = this.u = this.v = 0;
+    }
+    move(dt, speed, prior, steer) {
+      if (!(dt > 0)) return;
+      const limit4 = (x2) => Math.max(-1, Math.min(1, x2));
+      const long = limit4((speed - prior) / (11 * dt));
+      const turn = limit4(speed * speed * Math.tan(steer) / (2.7 * 7.5));
+      const x = this.surge - long, y = this.sway - turn;
+      const a = this.u + 11 * x, b2 = this.v + 8.8 * y;
+      const f2 = Math.exp(-11 * dt), g = Math.exp(-8.8 * dt);
+      this.surge = long + (x + dt * a) * f2;
+      this.sway = turn + (y + dt * b2) * g;
+      this.u = (this.u - 11 * dt * a) * f2;
+      this.v = (this.v - 8.8 * dt * b2) * g;
+      if (Math.abs(this.surge) + Math.abs(this.u) < 1e-5) this.surge = this.u = 0;
+      if (Math.abs(this.sway) + Math.abs(this.v) < 1e-5) this.sway = this.v = 0;
+    }
+  };
+  function parkedNearPlane(player, camera, near2) {
+    if (player.mode === "drive" || !player.mesh.visible || near2 <= 0.065) return near2;
+    const a = player.mesh.matrixWorld.elements;
+    const tx2 = -a[12], ty2 = -a[13], tz = -a[14];
+    if (tx2 * tx2 + ty2 * ty2 + tz * tz > 36) return near2;
+    const x = tx2 * a[0] + ty2 * a[1] + tz * a[2];
+    const y = tx2 * a[4] + ty2 * a[5] + tz * a[6];
+    const z = tx2 * a[8] + ty2 * a[9] + tz * a[10];
+    const gap3 = Math.hypot(
+      Math.max(0, Math.abs(x) - 1.1),
+      Math.max(0, -y, y - 1.53),
+      Math.max(0, Math.abs(z) - 2.37)
+    );
+    const m = camera.projectionMatrix.elements;
+    const corner2 = Math.hypot(1, (1 + Math.abs(m[8])) / m[0], (1 + Math.abs(m[9])) / m[5]);
+    return Math.min(near2, Math.max(0.065, 0.98 * gap3 / corner2));
   }
 
   // src/meadow.js
@@ -20160,7 +20206,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         const data = this.ctx.getImageData(0, 0, 256, 256);
         const roof2 = tileLevels(wide ? data.data : data.data.slice(), true);
         const t = this.U.uMatTex.value, r = this.g.renderer, auto = t.mipmapsAutoUpdate;
-        const upload = (levels, layer2) => {
+        const upload2 = (levels, layer2) => {
           levels.forEach((pixels, mip) => {
             const size2 = 256 >> mip;
             const src = new an(pixels, size2, size2);
@@ -20171,8 +20217,8 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         r.initTexture(t);
         try {
           t.mipmapsAutoUpdate = false;
-          if (!wide) upload(tileLevels(groundSignal(data.data)), 8);
-          upload(roof2, wide ? 10 : 9);
+          if (!wide) upload2(tileLevels(groundSignal(data.data)), 8);
+          upload2(roof2, wide ? 10 : 9);
         } finally {
           t.mipmapsAutoUpdate = auto;
         }
@@ -22177,14 +22223,14 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
     const segments = 12;
     for (const s31 of [-1, 1]) for (const z of [W3.zf, W3.zr]) {
       const x = W3.x + W3.w * 0.5, face4 = [s31, 0, 0], inward = [-s31, 0, 0];
-      const radial = (i) => [0, Math.sin(i * Math.PI * 2 / segments), Math.cos(i * Math.PI * 2 / segments)];
+      const radial2 = (i) => [0, Math.sin(i * Math.PI * 2 / segments), Math.cos(i * Math.PI * 2 / segments)];
       const at4 = (r, d, i) => {
-        const a = radial(i);
+        const a = radial2(i);
         return [s31 * (x + d), W3.r + r * W3.r * a[1], z + r * W3.r * a[2]];
       };
       for (let i = 0; i < segments; i++) {
         const a = at4(1, -0.014, i), b2 = at4(1, -0.014, i + 1), c2 = at4(1, -W3.w, i + 1), d = at4(1, -W3.w, i);
-        const u = radial(i), v2 = radial(i + 1);
+        const u = radial2(i), v2 = radial2(i + 1);
         tri(a, b2, c2, u, v2, v2, u, CM.TYRE);
         tri(a, c2, d, u, v2, u, u, CM.TYRE);
         const e2 = at4(0.897, 4e-3, i), f2 = at4(0.897, 4e-3, i + 1);
@@ -22643,6 +22689,191 @@ vec3 passengerPlate(vec2 uv, float seed, vec2 pixels){
   }
   return base;
 }
+`
+  );
+
+  // src/vehicle_contact.js
+  var N2 = 84;
+  var limit = 224;
+  var offset = N2 * N2;
+  var rows = N2 + Math.ceil(3 * limit / N2);
+  var VehicleContact = class {
+    constructor() {
+      const a = this.data = new Float32Array(N2 * rows * 4);
+      this.texture = new an(a, N2, rows, on, Qe);
+      this.texture.minFilter = this.texture.magFilter = Te;
+      this.texture.generateMipmaps = false;
+      this.m = new Ht();
+      this.count = 0;
+    }
+    add(mesh, parking) {
+      const a = this.data, attrs = mesh.geometry.attributes.aInst.array;
+      for (let i = 0; i < mesh.count && this.count < limit; i++) {
+        if (parking !== void 0) {
+          const h = attrs[4 * i], k = attrs[4 * i + 2] > 0.5 ? 0.15 + 0.65 * Math.min(1, Math.max(0, (1 - parking) * 5)) : parking;
+          if ((h * 7.31 + 0.13) % 1 > k) continue;
+        }
+        mesh.getMatrixAt(i, this.m);
+        const m = this.m.premultiply(mesh.matrixWorld).elements;
+        const cx2 = m[12], cy2 = m[13], cz = m[14];
+        const d = cx2 * cx2 + cy2 * cy2 + cz * cz;
+        if (d > 37 ** 2) continue;
+        const sx3 = Math.hypot(m[0], m[1], m[2]), sz = Math.hypot(m[8], m[9], m[10]);
+        if (sx3 < 0.45 || sz < 0.45) continue;
+        const p = offset + this.count++ * 3, j = p * 4;
+        a[j] = cx2;
+        a[j + 1] = cy2;
+        a[j + 2] = cz;
+        a[j + 3] = Math.min(1, (37 - Math.sqrt(d)) * 0.089) * Math.min(1, (sx3 - 0.45) * 2.1);
+        for (let k = 0; k < 3; k++) {
+          a[j + 4 + k] = m[k] / sx3;
+          a[j + 8 + k] = m[8 + k] / sz;
+        }
+        a[j + 7] = 1 / sx3;
+        a[j + 11] = 1 / sz;
+        const x = cx2 + N2 / 2, y = cy2 * this.ny + cz * this.nz + N2 / 2;
+        const cos3 = a[j + 4], sin3 = a[j + 5] * this.ny + a[j + 6] * this.nz;
+        for (let v2 = (y | 0) - 4; v2 <= (y | 0) + 4; v2++) for (let u = (x | 0) - 4; u <= (x | 0) + 4; u++) {
+          const dx2 = u + 0.5 - x, dy2 = v2 + 0.5 - y;
+          const side2 = dx2 * cos3 + dy2 * sin3, along3 = dy2 * cos3 - dx2 * sin3;
+          const score = side2 * side2 + 0.287 * along3 * along3;
+          if (score > 4.94) continue;
+          const cell5 = 4 * (v2 * N2 + u);
+          if (!a[cell5] || score < a[cell5 + 1]) {
+            a[cell5] = p;
+            a[cell5 + 1] = score;
+          }
+        }
+      }
+    }
+    fill(eye, terrain, traffic, park) {
+      const k = 1 / Math.max(1, Math.hypot(eye.y, eye.z));
+      this.ny = -eye.z * k;
+      this.nz = eye.y * k;
+      this.data.fill(0, 0, 4 * offset);
+      this.count = 0;
+      for (const t of terrain.visScatter) if (t.kind === "cars" && t.parts && t.d - t.rad < 40) {
+        for (const m of t.parts) if (m.userData.model !== void 0 && m.count) this.add(m, park);
+      }
+      if (terrain.drivewayFleet) {
+        for (const m of terrain.drivewayFleet.batches) if (m.count) this.add(m);
+      }
+      if (traffic) {
+        for (const m of traffic.batches) if (m.count) this.add(m);
+      }
+      if (this.count) this.texture.needsUpdate = true;
+      return this.count;
+    }
+  };
+  var TYRE_SHADE = (
+    /* glsl */
+    `
+float tyreShade(vec3 q,float amount,vec4 r,vec4 b) {
+  float h=abs(dot(q,cross(b.xyz,r.xyz)));
+  vec2 s=abs(vec2(dot(q,r.xyz)*r.w,dot(q,b.xyz)*b.w));
+  vec2 tyre=(s-vec2(.789,1.372))*vec2(1.,.81);
+  vec2 ramp=max(s-vec2(.72,1.626),0.);
+  float base=1.-smoothstep(.04,.696,length(ramp));
+  float contact=1.-smoothstep(.074,.327,length(tyre));
+  return amount*(1.-smoothstep(.104,.49,h))*(.56*base+.295*contact);
+}
+`
+  );
+  var CONTACT_FIELD = (
+    /* glsl */
+    `
+${TYRE_SHADE}
+uniform sampler2D footprint;
+uniform float useFootprint;
+vec4 footprintAt(int p) { return texelFetch(footprint,ivec2(p%84,p/84),0); }
+float underCars(vec3 pos) {
+  vec3 up=toWorld*viewUp;
+  vec2 lookup=vec2(pos.x,dot(pos.yz,vec2(up.z,-up.y)))+42.;
+  int p=int(texelFetch(footprint,ivec2(lookup),0).r);
+  if(p==0)return 0.;
+  vec4 o=footprintAt(p),r=footprintAt(p+1),b=footprintAt(p+2);
+  vec3 q=pos-o.xyz;
+  return tyreShade(q,o.w,r,b);
+}
+`
+  );
+  var SLOTS = 6;
+  var REACH = 35;
+  var RoadContacts = class {
+    constructor(U) {
+      this.centres = new Float64Array(SLOTS);
+      this.cars = new Float32Array(SLOTS * 12);
+      this.live = U.uMovingN = { value: 0 };
+      U.uMoving = { value: this.cars };
+    }
+    fill(traffic, strength) {
+      this.live.value = 0;
+      if (!traffic || strength <= 0) return 0;
+      const buf = this.cars, near2 = this.centres;
+      let n6 = 0, edge7 = REACH * REACH;
+      for (const m of traffic.batches) {
+        const a = m.instanceMatrix.array;
+        const count = Math.min(m.count, m.userData.seen ?? m.count);
+        for (let i = 0; i < count * 16; i += 16) {
+          const x = a[i + 12], y = a[i + 13], z = a[i + 14], d = x * x + y * y + z * z;
+          if (d >= edge7) continue;
+          const sx3 = Math.hypot(a[i], a[i + 1], a[i + 2]);
+          const sz = Math.hypot(a[i + 8], a[i + 9], a[i + 10]);
+          if (sx3 < 0.45 || sz < 0.45) continue;
+          let p = n6;
+          while (p > 0 && near2[p - 1] > d) p--;
+          if (p === SLOTS) {
+            edge7 = d;
+            continue;
+          }
+          if (n6 === SLOTS) edge7 = near2[SLOTS - 1];
+          if (p < n6) {
+            near2.copyWithin(p + 1, p, n6);
+            buf.copyWithin(12 * (p + 1), 12 * p, 12 * n6);
+          }
+          near2[p] = d;
+          const j = p * 12;
+          buf[j] = x;
+          buf[j + 1] = y;
+          buf[j + 2] = z;
+          buf[j + 3] = strength * Math.min(1, (Math.min(sx3, sz) - 0.45) * 2.1);
+          for (let k = 0; k < 3; k++) {
+            buf[j + 4 + k] = a[i + k] / sx3;
+            buf[j + 8 + k] = a[i + 8 + k] / sz;
+          }
+          buf[j + 7] = 1 / sx3;
+          buf[j + 11] = 1 / sz;
+          if (n6 < SLOTS) n6++;
+        }
+      }
+      const r = Math.sqrt(edge7);
+      for (let i = 0; i < n6; i++) {
+        const d = Math.sqrt(near2[i]);
+        buf[12 * i + 3] *= Math.min(1, (r - d) * 0.38, (REACH - d) * 0.108);
+      }
+      this.live.value = n6;
+      return n6;
+    }
+  };
+  var MOVING_CONTACT = (
+    /* glsl */
+    `
+#ifdef ROAD_CONTACT
+uniform int uMovingN;
+uniform vec4 uMoving[${3 * SLOTS}];
+${TYRE_SHADE}
+float roadTraffic(vec3 pos) {
+  if(uMovingN==0 || dot(pos,pos)>${(REACH + 4) ** 2}.)return 1.;
+  float shade=0.;
+  for(int i=0;i<${SLOTS};i++){
+    if(i>=uMovingN)break;
+    vec4 body=uMoving[3*i];
+    vec3 q=pos-body.xyz;
+    if(dot(q,q)<14.)shade=max(shade,tyreShade(q,body.w,uMoving[3*i+1],uMoving[3*i+2]));
+  }
+  return 1.-shade;
+}
+#endif
 `
   );
 
@@ -24022,6 +24253,44 @@ void leafSurface(inout vec3 N,inout float thin,inout vec3 pigment,
 `
   );
 
+  // src/winter_ground.js
+  var WOODLAND_SNOW = (
+    /* glsl */
+    `
+    float fresh = surfaceDaylight() * uWinter * (1. - water)
+                * (1. - smoothstep(122., 387., dist)) * (1. - .92 * overTrees);
+    if(fresh > .001 && streetEdge > 0. && cleared < .99) {
+      // Ground-scale undulations, then finer ripples. Fade each octave
+      // by its footprint before it starts to sparkle in motion.
+      float fold = fineNoise(ml, 33., 12) - .5;
+      float rind = (fineNoise(ml, 141., 71) - .5) * (1. - smoothstep(.091,.35,fp));
+      float grit = (fineNoise(ml, 581., 19) - .5) * (1. - smoothstep(.02,.085,fp));
+      float churn = .44 * fold + .296 * rind + .26 * grit;
+      // Dirty clods and salt on the side nearest the plough. Break up
+      // its rim along the verge without spilling onto the roadway.
+      float lip = smoothstep(.012, .29, streetEdge)
+                * (1. - smoothstep(.42, 1.47, streetEdge + .62 * churn + .46 * (nC-.5)));
+      float speckle = smoothstep(-.135, .18, churn);
+      float grey = lip * (.11 + .78 * speckle);
+      vec3 powder = mix(SNOW * (.94 + .12 * nC + .164 * churn), vec3(.276,.248,.221), grey);
+      // The needles layer beneath a pine is opaque at 1 m resolution.
+      // Let that layer show only where the snow thins. Use the map as
+      // a bias in the drift rather than tracing the polygon boundary.
+      float gap = (.76 - nC) * .294 + churn + .121 * conif;
+      float exposed = smoothstep(.277, .536, gap) * (1. - lip);
+      float cover = clamp(max(slopeK * (1. - .63 * exposed), lip), 0., 1.);
+      vec3 duff = mix(vec3(.055,.044,.028),vec3(.128,.081,.039),speckle);
+      vec3 bed = mix(duff, powder * (1. - .081 * conif), cover);
+      float rim = smoothstep(.014,.242,streetEdge);
+      float soft = rim * (1. - cleared) * (1. - paved) * (1. - walk);
+      float wood = forest * soft * fresh;
+      land = mix(land, bed, wood);
+      // Keep the existing snow mask on other surfaces.
+      land += (powder - snowC) * (1. - wood) * soft * clamp(snow,0.,1.) * fresh;
+    }
+`
+  );
+
   // src/sand.js
   var SAND = (
     /* glsl */
@@ -24496,6 +24765,41 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     g.setAttribute("aCol2", new me(c2, 3));
     return g;
   }
+  var FOLD = [900, 1300];
+  var foldSpan = (g, d) => d < FOLD[1] ? Infinity : g.userData.stay;
+  function fold(g, unit6) {
+    const P4 = g.attributes.position.array, N3 = g.attributes.normal.array, n6 = P4.length / 3, F = new Float32Array(P4), M2 = new Float32Array(N3), pair = new Int32Array(n6).fill(-1);
+    for (let a = 0; a < n6; ) {
+      const small = Math.abs(unit6[a][0]) > 0.99 || Math.abs(unit6[a][1]) > 0.99 || Math.abs(unit6[a][2]) > 0.99, z = a + (small ? 6 : 12);
+      if (!small) {
+        const c2 = [0, 1, 2].map((k) => {
+          let s31 = 0;
+          for (let i = a; i < z; i++) s31 += P4[i * 3 + k];
+          return s31 / 12;
+        });
+        for (let i = a; i < z; i++) {
+          const short = unit6[i].findIndex((v2) => Math.abs(Math.abs(v2) - 0.5257) < 0.01), want = unit6[i].map((v2, k) => k === short ? -v2 : v2);
+          for (let j2 = a; j2 < z; j2++) if (want.every((v2, k) => Math.abs(v2 - unit6[j2][k]) < 0.01)) pair[i] = j2;
+          const j = pair[i], u = [0, 1, 2].map((k) => N3[i * 3 + k] + N3[j * 3 + k]), l = Math.hypot(...u);
+          for (let k = 0; k < 3; k++) {
+            F[i * 3 + k] = c2[k] + 1.3 * ((P4[i * 3 + k] + P4[j * 3 + k]) / 2 - c2[k]);
+            M2[i * 3 + k] = u[k] / l;
+          }
+        }
+      }
+      a = z;
+    }
+    const stay = [], go = [], ix2 = g.index.array;
+    for (let i = 0; i < ix2.length; i += 3) {
+      const t = [ix2[i], ix2[i + 1], ix2[i + 2]];
+      (t.some((v2) => pair[v2] >= 0 && t.includes(pair[v2])) ? go : stay).push(...t);
+    }
+    g.setIndex(new me(new Uint16Array([...stay, ...go]), 1));
+    g.setAttribute("aFold", new me(F, 3));
+    g.setAttribute("aFoldN", new me(M2, 3));
+    g.userData.stay = stay.length;
+    return g;
+  }
   function canopyGeometry() {
     const b2 = new ForestMesh();
     for (const [x, y, z, rx2, ry2, rz, yaw, tint] of [
@@ -24508,7 +24812,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     b2.lobe(V2(-4.7, 10.1, 3.1), V2(4.1, 6.7, 3.8), 0.51, [0.03, 0.069, 0.025], 2, 1.08, 8);
     b2.lobe(V2(4.8, 9.1, -2.4), V2(4.8, 6.1, 4.6), -0.27, [0.042, 0.085, 0.024], 2, 1.02, 8);
     b2.fit(2, 16, 17, false);
-    return b2.geometry();
+    return fold(b2.geometry(), b2.unit);
   }
 
   // src/far_leaves.js
@@ -24523,6 +24827,12 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       return ((t ^ t >>> 14) >>> 0) / 4294967296;
     };
   }
+  var CARDS = 15;
+  var CARD_D0 = 420;
+  var CARD_MIN = 6;
+  var TRUNK_D = 700;
+  var boughsAt = (d) => Math.min(CARDS, Math.max(CARD_MIN, CARDS * CARD_D0 / Math.max(d, 1)));
+  var farSpan = (d) => d < TRUNK_D ? Infinity : 6 * Math.ceil(boughsAt(d));
   var BROAD = { H: 12.8, R: 3.9, col: [0.05, 0.1, 0.029] };
   var PINE = { H: 14.4, R: 2.9, col: [0.022, 0.052, 0.026] };
   function broad(n6, size2, seed2) {
@@ -24568,44 +24878,41 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     }
     return out;
   }
-  function pack(rows6, shapes, idx) {
+  function pack(rows6, middles, idx) {
     const g = new Yt(), put = (name, k, f2) => g.setAttribute(name, new me(new Float32Array(rows6.flatMap(f2)), k));
     put("position", 3, (r) => r.P);
     put("normal", 3, (r) => r.N);
     put("aCol", 3, (r) => r.c);
-    put("aPart", 1, (r) => [r.part]);
-    put("aTuv", 2, (r) => r.uv);
-    if (shapes) {
-      put("aPos2", 3, (r) => r.P2);
-      put("aNor2", 3, (r) => r.N2);
-      put("aCol2", 3, (r) => r.c2);
+    put("aTuv", 4, (r) => [...r.uv, r.k || 0, r.part]);
+    put("aPos2", 3, (r) => r.P2);
+    put("aNor2", 3, (r) => r.N2);
+    put("aCol2", 3, (r) => r.c2);
+    if (middles) {
+      put("aMid", 3, (r) => r.M || r.P);
+      put("aMid2", 3, (r) => r.M2 || r.P2);
     }
     g.setIndex(idx);
     g.computeBoundingBox();
     g.computeBoundingSphere();
     return g;
   }
-  function plainLeafGeometry() {
-    const old = plainTreeGeometry(), a = old.attributes, rows6 = [], idx = [];
-    for (const [part, list, S2] of [[0, broad(44, 3.5, 2027), BROAD], [1, pine(40, 3, 911), PINE]])
-      for (const b2 of list) {
-        const at4 = rows6.length;
-        for (const q of corners(b2, S2)) rows6.push({ P: q.P.toArray(), N: q.N.toArray(), c: q.c, part, uv: [q.u, q.v] });
-        idx.push(at4, at4 + 1, at4 + 3, at4, at4 + 3, at4 + 2);
-      }
-    const seen = /* @__PURE__ */ new Map(), ix2 = old.index.array;
-    for (let i = 0; i < ix2.length; i++) {
-      const j = ix2[i];
-      if (a.aPart.array[j] !== 2) continue;
-      if (!seen.has(j)) {
-        seen.set(j, rows6.length);
-        const at4 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3));
-        rows6.push({ P: at4("position"), N: at4("normal"), c: at4("aCol"), part: 2, uv: [-1, -1] });
-      }
-      idx.push(seen.get(j));
-    }
-    old.dispose();
-    return pack(rows6, false, idx);
+  function bough(rows6, idx, b2, q, k) {
+    const at4 = rows6.length, p = corners(b2, BROAD), e2 = q && corners(q, PINE), middle = (c2) => [0, 1, 2].map((n6) => c2.reduce((s31, v2) => s31 + v2.P.getComponent(n6), 0) / 4);
+    const M2 = middle(p), M22 = e2 ? middle(e2) : [0, 6, 0];
+    for (let i = 0; i < 4; i++) rows6.push({
+      P: p[i].P.toArray(),
+      N: p[i].N.toArray(),
+      c: p[i].c,
+      part: 0,
+      uv: [p[i].u, p[i].v],
+      k,
+      M: M2,
+      P2: e2 ? e2[i].P.toArray() : M22,
+      N2: e2 ? e2[i].N.toArray() : [0, 1, 0],
+      c2: e2 ? e2[i].c : PINE.col,
+      M2: M22
+    });
+    idx.push(at4, at4 + 1, at4 + 3, at4, at4 + 3, at4 + 2);
   }
   function timber(rows6, idx, A2, B2) {
     function spike(broad2, needle) {
@@ -24646,54 +24953,56 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       );
     }
   }
-  function farLeafGeometry(compact = false) {
-    const rows6 = [], idx = [];
-    const A2 = compact ? broad(24, 4.49, 2027) : broad(15, 5.4, 409);
-    const B2 = compact ? pine(24, 3.74, 911) : pine(15, 4.2, 77);
-    if (compact) {
-      for (let i = 0; i < A2.length; i++) {
-        const a = A2[i], b2 = B2[i];
-        a.C.sub(V3(0, 8, 0)).multiplyScalar(0.89).add(V3(0, 8, 0));
-        a.U.lerp(UP2, 0.165).normalize();
-        if (i < B2.length - 2) {
-          const layer2 = i / (B2.length - 2);
-          b2.turn = (i % 2 ? 1 : -1) * (0.63 + 0.64 * Math.abs(b2.turn));
-          b2.U.y += 0.093 + 0.365 * layer2;
-          b2.U.normalize();
-          const d = Math.hypot(b2.C.x, b2.C.z);
-          b2.z = Math.max(b2.z * 1.29, 3.93 - 1.846 * layer2);
-          if (d > 0) {
-            const reach2 = Math.max(d, (0.34 - 0.095 * layer2) * b2.z);
-            b2.C.x *= reach2 / d;
-            b2.C.z *= reach2 / d;
-          }
-        } else {
-          b2.z = 2.417;
-          b2.C.y = PINE.H - 0.54 * b2.z;
-          b2.turn = (i % 2 ? 1 : -1) * 0.83;
+  function placeCompact(A2, B2) {
+    for (let i = 0; i < A2.length; i++) {
+      const a = A2[i], b2 = B2[i];
+      a.C.sub(V3(0, 8, 0)).multiplyScalar(0.89).add(V3(0, 8, 0));
+      a.U.lerp(UP2, 0.165).normalize();
+      if (i < B2.length - 2) {
+        const layer2 = i / (B2.length - 2);
+        b2.turn = (i % 2 ? 1 : -1) * (0.63 + 0.64 * Math.abs(b2.turn));
+        b2.U.y += 0.093 + 0.365 * layer2;
+        b2.U.normalize();
+        const d = Math.hypot(b2.C.x, b2.C.z);
+        b2.z = Math.max(b2.z * 1.29, 3.93 - 1.846 * layer2);
+        if (d > 0) {
+          const reach2 = Math.max(d, (0.34 - 0.095 * layer2) * b2.z);
+          b2.C.x *= reach2 / d;
+          b2.C.z *= reach2 / d;
         }
+      } else {
+        b2.z = 2.417;
+        b2.C.y = PINE.H - 0.54 * b2.z;
+        b2.turn = (i % 2 ? 1 : -1) * 0.83;
       }
     }
-    A2.forEach((b2, i) => {
-      const at5 = rows6.length, p = corners(b2, BROAD), q = corners(B2[i], PINE);
-      for (let k = 0; k < 4; k++) rows6.push({ P: p[k].P.toArray(), N: p[k].N.toArray(), c: p[k].c, part: 0, uv: [p[k].u, p[k].v], P2: q[k].P.toArray(), N2: q[k].N.toArray(), c2: q[k].c });
-      idx.push(at5, at5 + 1, at5 + 3, at5, at5 + 3, at5 + 2);
-    });
-    if (compact) {
-      const g = plainTreeGeometry(), a = g.attributes, used = /* @__PURE__ */ new Map();
-      for (const j of g.index.array) {
-        if (a.aPart.getX(j) !== 2) continue;
-        if (!used.has(j)) {
-          const at5 = (n6) => Array.from(a[n6].array.subarray(j * 3, j * 3 + 3));
-          const P4 = at5("position"), N3 = at5("normal"), c2 = at5("aCol");
-          used.set(j, rows6.length);
-          rows6.push({ P: P4, N: N3, c: c2, part: 2, uv: [-1, -1], P2: P4, N2: N3, c2 });
-        }
-        idx.push(used.get(j));
+  }
+  function plainLeafGeometry(compact = false) {
+    const old = plainTreeGeometry(), a = old.attributes, rows6 = [], idx = [];
+    const A2 = compact ? broad(24, 4.49, 2027) : broad(44, 3.83, 2027);
+    const B2 = compact ? pine(24, 3.74, 911) : pine(40, 3, 911);
+    if (compact) placeCompact(A2, B2);
+    A2.forEach((b2, i) => bough(rows6, idx, b2, B2[i], 0));
+    const seen = /* @__PURE__ */ new Map(), ix2 = old.index.array;
+    for (let i = 0; i < ix2.length; i++) {
+      const j = ix2[i];
+      if (a.aPart.array[j] !== 2) continue;
+      if (!seen.has(j)) {
+        seen.set(j, rows6.length);
+        const at4 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3)), P4 = at4("position"), N3 = at4("normal"), c2 = at4("aCol");
+        rows6.push({ P: P4, N: N3, c: c2, part: 2, uv: [-1, -1], P2: P4, N2: N3, c2 });
       }
-      g.dispose();
-      timber(rows6, idx, A2, B2);
-      return pack(rows6, true, idx);
+      idx.push(seen.get(j));
+    }
+    old.dispose();
+    if (compact) timber(rows6, idx, A2, B2);
+    return pack(rows6, false, idx);
+  }
+  function farLeafGeometry() {
+    const rows6 = [], idx = [], A2 = broad(CARDS, 5.4, 409), B2 = pine(CARDS, 4.2, 77);
+    for (let k = 0; k < CARDS; k++) {
+      const i = k * 7 % CARDS;
+      bough(rows6, idx, A2[i], B2[i], k);
     }
     const at4 = rows6.length, bark = [0.07, 0.052, 0.036];
     for (let i = 0; i < 3; i++) for (const [y, w] of [[-0.4, 0.4], [6.4, 0.18]]) {
@@ -24710,34 +25019,95 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     /* glsl */
     `
 #ifdef LEAF_CARDS
-attribute vec2 aTuv;
 varying vec2 vTuv;
 const vec3 BOUGH_MEAN[7] = vec3[7](vec3(.0633, .1405, .0220), vec3(.0478, .0934, .0209), vec3(.1519, .2428, .0392), vec3(.0588, .1311, .0264),
   vec3(.0465, .1051, .0693), vec3(.0307, .0731, .0300), vec3(.0879, .1407, .0323));
+#ifdef FARTREE
+attribute vec3 aMid, aMid2;    // the bough's middle, on a broadleaf and on an evergreen
+// a corner of a far crown's bough d metres off (boughsAt), inside the crown's own width and height
+vec3 farBough(vec3 p, float d, float pine) {
+  float n = clamp(${(CARDS * CARD_D0).toFixed(1)} / max(d, 1.), ${CARD_MIN.toFixed(1)}, ${CARDS.toFixed(1)});
+  // (as wide as keeps the crown's leaves, and a little over for what the crown's own outline cuts off them below)
+  float g = sqrt(${CARDS.toFixed(1)} / n) * (1.3 - .02 * n) * clamp(n - aTuv.z, 0., 1.);
+  if (g == 1.) return p;
+  vec3 m = mix(aMid, aMid2, pine);
+  p = m + (p - m) * g;
+  p.xz *= min(1., mix(${BROAD.R}, ${PINE.R}, pine) / max(length(p.xz), .01));
+  p.y = min(p.y, mix(${BROAD.H}, ${PINE.H}, pine));
+  return p;
+}
 #endif
+#endif
+`
+  );
+  var LEAF_CARDS_FAR = (
+    /* glsl */
+    `
+#if defined(LEAF_CARDS) && defined(FARTREE)
+  if (aTuv.x > -.5) pos = farBough(pos, dc, step(.5, aInst.y));
+  else if (dc > ${TRUNK_D.toFixed(1)}) { gl_Position = vec4(0., 0., 2., 1.); return; }
+#endif
+`
+  );
+  var BOUGH_SPECIES = (
+    /* glsl */
+    `
+    int sp = int(aInst.z + .5) - 1;
+    if (sp < 0 || sp > 6) sp = aInst.y > .5 ? 4 : 3;
+`
+  );
+  var COMPACT_UV = (
+    /* glsl */
+    `(vec2(float(sp % 4), float(sp / 4)) + aTuv.xy) / vec2(4., 2.)`
+  );
+  var FORK_UV = (
+    /* glsl */
+    `
+  float seed=fract(aInst.x*23.71+aTuv.z*.618034);
+  vec2 branchUV=vec2(seed<.5?aTuv.x:1.-aTuv.x,aTuv.y);
+  branchUV=(branchUV+vec2(float(sp%4),step(.5,fract(2.*seed))))/vec2(4.,2.);
 `
   );
   var LEAF_CARDS_PLACE = (
     /* glsl */
     `
 #ifdef LEAF_CARDS
-  vTuv = aTuv;
+  vTuv = aTuv.xy;
   if (aTuv.x > -.5) {
-    int sp = int(aInst.z + .5) - 1;
-    if (sp < 0 || sp > 6) sp = aInst.y > .5 ? 4 : 3;                 // (of no recorded species: a shade tree's, a white pine's)
+    ${BOUGH_SPECIES}
     #ifdef COMPACT_BOUGHS
-      vTuv = (vec2(float(sp % 4), float(sp / 4)) + aTuv) / vec2(4., 2.);
+      vTuv = ${COMPACT_UV};
     #else
-      vTuv = (vec2(float(sp % 4), float(4 + sp / 4)) + aTuv) / vec2(4., 6.);
+      vTuv = (vec2(float(sp % 4), float(4 + sp / 4)) + aTuv.xy) / vec2(4., 6.);
+    #endif
+    #ifdef WINTER_CROWN
+      if(aInst.y<.5){
+        ${FORK_UV}
+        vTuv=branchUV;
+        vCol*=sp==2 ? vec3(1.94,2.07,2.11) : vec3(.792,.855,.924);
+      } else
     #endif
     vCol /= BOUGH_MEAN[sp];
-    float hCrown=position.y;
-    #ifdef COMPACT_BOUGHS
-      if(aInst.y>.5)hCrown=aPos2.y;
+    // On the smaller crowns light is being integrated over an entire
+    // spray of leaves at once. Preserve its mean, including the light
+    // passed through the leaves nearest the sky. The aerial photograph
+    // takes over colour at the far end of the view.
+    #if !defined(WINTER_CROWN) && !defined(COMPACT_BOUGHS)
+      #ifdef FARTREE
+        vCol *= 1. + .339 * (1. - smoothstep(480.,1450.,dc));
+      #else
+        vCol *= 1.183;
+      #endif
     #endif
+    float hCrown=aInst.y>.5?aPos2.y:position.y;
     vCol2 = vec3(hCrown / mix(12.8, 14.4, step(.5, aInst.y)), step(.5, aInst.y), smoothstep(.06, .22, uSunCol.r));
+    #ifdef WINTER_CROWN
+      // The snow may catch the sun. The wood itself never has the
+      // golden backlighting or extra coverage of translucent leaves.
+      if(aInst.y<.5)vCol2.z=0.;
+    #endif
   }
-  #ifdef COMPACT_BOUGHS
+  #if defined(COMPACT_BOUGHS) || defined(WINTER_CROWN)
     else {
       // Pale birch, cool grey bark on shade trees, warm fissures
       // on the pines. The crown shades the upper end of the trunk.
@@ -24752,19 +25122,48 @@ const vec3 BOUGH_MEAN[7] = vec3[7](vec3(.0633, .1405, .0220), vec3(.0478, .0934,
   var LEAF_CARDS_FS = (
     /* glsl */
     `
-      vec4 bough = texture2D(uTwigTex, vTuv);
+      #ifdef WINTER_CROWN
+        // Filter both colour and coverage at the true projected scale.
+        // Branches carry bark and a little light on their snowy edges.
+        vec2 dxB=dFdx(vTuv),dyB=dFdy(vTuv);
+        vec4 bough;
+        if(vCol2.y<.5){
+          vec2 limb=textureGrad(uForks,vTuv,dxB,dyB).rg;
+          float light=.527+1.32*limb.g+3.02*smoothstep(.57,.98,limb.g);
+          bough=vec4(vec3(light),limb.r);
+        }else bough=textureGrad(uTwigTex,vTuv,dxB,dyB);
+      #else
+        vec4 bough = texture2D(uTwigTex, vTuv);
+      #endif
       float faceOn = abs(dot(normalize(cross(dFdx(vRel), dFdy(vRel))), V)), openA = fwidth(bough.a);
       float detail = 1., cln = .5, clump = vnoise(vTuv * vec2(24., 36.) + vVeg.y * 41.), clumpAA = max(fwidth(clump), .02);
       if (vTuv.x > -.5) {
-        leafK = clamp((bough.a - mix(.97, .5, smoothstep(.05, .24, faceOn))) / max(openA, 1e-4) + .5, 0., 1.);
+        #if defined(WINTER_CROWN) || defined(COMPACT_BOUGHS)
+          const vec2 edge = vec2(.97,.5);
+        #elif defined(FARTREE)
+          const vec2 edge = vec2(.884,.35);
+        #else
+          const vec2 edge = vec2(.942,.452);
+        #endif
+        leafK = clamp((bough.a - mix(edge.x, edge.y, smoothstep(.05, .24, faceOn))) / max(openA, 1e-4) + .5, 0., 1.);
+        #ifdef WINTER_CROWN
+          if(vCol2.y<.5){
+            float profile=smoothstep(.023,.164,faceOn);
+            leafK=smoothstep(.073,.827,bough.a)*profile;
+            detail=0.;
+          }
+        #endif
         // (coming or going, a bough does it a few leaves at a time, not through a screen of dots: TREE_FS has the same)
         if (vVeg.x < .998) leafK = min(leafK, clamp((vVeg.x * 1.12 - .06 - clump) / clumpAA + .5, 0., 1.));
         if (leafK < .02) discard;
         cln = clamp(.18 + 3.1 * dot(bough.rgb, vec3(.2126, .7152, .0722)), 0., 1.);
         alb *= bough.rgb;
       }
-      #ifdef COMPACT_BOUGHS
+      #if defined(COMPACT_BOUGHS) || defined(WINTER_CROWN)
         else {
+          #ifdef WINTER_CROWN
+            detail=0.;
+          #endif
           float scale=length(fwidth(vObj));
           float close=1.-smoothstep(.054,.26,scale);
           if(close>.001){
@@ -24781,6 +25180,513 @@ const vec3 BOUGH_MEAN[7] = vec3[7](vec3(.0633, .1405, .0220), vec3(.0478, .0934,
       #endif
 `
   );
+
+  // src/canopy_sheet.js
+  function canopySheet(data, { magic, width: width2, height: height2, channels, levels }) {
+    const head = new DataView(data);
+    if (head.byteLength < 12 || head.getUint32(0) !== magic || head.getUint16(4, true) !== width2 || head.getUint16(6, true) !== height2 || head.getUint8(8) !== levels || head.getUint8(9) !== channels || head.getUint16(10) !== 1026) throw Error("Invalid canopy sheet");
+    const images = [];
+    let at4 = 12;
+    for (let k = 0; k < levels; k++) {
+      const w = width2 >> k, h = height2 >> k;
+      images.push({ data: new Uint8Array(data, at4, w * h * channels), width: w, height: h });
+      at4 += w * h * channels;
+    }
+    if (at4 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
+    const image = images[0];
+    const format = channels === 2 ? bi : on;
+    const tex = new an(image.data, width2, height2, format, cn);
+    tex.mipmaps = images;
+    tex.generateMipmaps = false;
+    tex.flipY = false;
+    tex.minFilter = In;
+    tex.magFilter = ye;
+    tex.needsUpdate = true;
+    return tex;
+  }
+  async function loadCanopySheet(path, read) {
+    if (typeof DecompressionStream === "undefined") return;
+    const url = vurl(path);
+    if (!url.includes("?h=")) return;
+    const response = await fetchRetry(url);
+    if (!response.ok || !response.body) return;
+    const stream = response.body.pipeThrough(new DecompressionStream("deflate"));
+    return read(await new Response(stream).arrayBuffer());
+  }
+
+  // src/woodline.js
+  var woodFile = "data/mat/woodline.bin";
+  var readWood = (data) => canopySheet(data, { magic: 1464812593, width: 640, height: 384, channels: 4, levels: 6 });
+  function woodGeometry() {
+    const pos = [], nor = [], col = [], part = [], uv2 = [], axes = [], indices = [];
+    for (let i = 0; i < 9; i++) {
+      const t = i * 2.3999632 + 0.33;
+      const r = i === 0 ? 0 : 7.14 + 0.511 * (i % 3) + 1.43 * Math.cos(i * 2.14);
+      const x = Math.cos(t) * r, z = Math.sin(t) * r;
+      const h = i === 0 ? 16 : 12.9 + 2.58 * Math.sin(i * 5.365);
+      const w = 7.76 + 0.437 * Math.cos(i * 5.1);
+      for (let j = 0; j < 2; j++) {
+        const a = 1.24 * i + j * Math.PI / 2 + 0.059 * Math.sin(7.78 * j + i * 14);
+        const u = Math.cos(a), v2 = Math.sin(a), lean = 1.52 * Math.cos(3.23 * j + 4.56 * i);
+        const start = part.length;
+        for (let k = 0; k < 4; k++) {
+          const up6 = k >> 1, side2 = (k & 1) * 2 - 1;
+          const dx2 = x + side2 * w * u - v2 * lean * (up6 - 0.35);
+          const dz = z + side2 * w * v2 + u * lean * (up6 - 0.35);
+          const scale2 = Math.min(1, 16.99 / Math.hypot(dx2, dz));
+          pos.push(dx2 * scale2, up6 ? h : -1.85, dz * scale2);
+          const N3 = new C(0.34 * x / Math.max(1, r) + 0.82 * side2 * u, up6 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side2 * v2).normalize();
+          nor.push(...N3.toArray());
+          part.push(2);
+          const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up6;
+          col.push(0.042 * gain, 0.084 * gain, 0.023 * gain);
+          uv2.push(side2 > 0 ? 0.992 : 8e-3, up6 ? 0.992 : 8e-3, i);
+          axes.push(u, 0, v2);
+        }
+        indices.push(start, start + 2, start + 1, start + 1, start + 2, start + 3);
+      }
+    }
+    const g = new Yt();
+    for (const [name, data, n6] of [
+      ["position", pos, 3],
+      ["normal", nor, 3],
+      ["aCol", col, 3],
+      ["aFold", uv2, 3],
+      ["aFoldN", axes, 3],
+      ["aPart", part, 1]
+    ]) {
+      g.setAttribute(name, new At(data, n6));
+    }
+    g.setIndex(indices);
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    return g;
+  }
+  function woodStand(t) {
+    const m = t.clumpMat;
+    return { geo: woodGeometry(), mat: new Rn({
+      vertexShader: m.vertexShader,
+      fragmentShader: m.fragmentShader,
+      side: m.side,
+      defines: { ...m.defines, WOODLINE: 1 },
+      alphaToCoverage: true,
+      uniforms: { ...m.uniforms, uWoodline: { value: null } }
+    }) };
+  }
+  function treeOutline() {
+    const P4 = [], Q = [], N3 = [], leaf2 = [], uv2 = [], A2 = [], ix2 = [];
+    for (let i = 0; i < 2; i++) {
+      const a = Math.PI * i / 2 + 0.37, u = Math.cos(a), v2 = Math.sin(a);
+      for (let j = 0; j < 4; j++) {
+        const y = j >> 1, x = (j & 1) * 2 - 1;
+        const off = (y - 0.55) * 0.218;
+        const dx2 = u * x - v2 * off, dz = v2 * x + u * off, d = Math.hypot(dx2, dz);
+        P4.push(3.9 * dx2 / d, y ? 12.8 : -0.31, 3.9 * dz / d);
+        Q.push(2.9 * dx2 / d, y ? 14.4 : -0.31, 2.9 * dz / d);
+        N3.push(...new C(0.73 * dx2, y ? 1.05 : -0.37, 0.73 * dz).normalize().toArray());
+        leaf2.push(0.041, 0.08, 0.022);
+        uv2.push(x > 0 ? 0.992 : 8e-3, y ? 0.992 : 8e-3, 0);
+        A2.push(u, 0, v2);
+      }
+      const k = i * 4;
+      ix2.push(k, k + 2, k + 1, k + 1, k + 2, k + 3);
+    }
+    const g = new Yt();
+    for (const [name, src] of Object.entries({ position: P4, aPos2: Q, normal: N3, aCol: leaf2, aFold: uv2, aFoldN: A2 })) {
+      g.setAttribute(name, new At(src, 3));
+    }
+    g.setAttribute("aNor2", g.attributes.normal);
+    g.setAttribute("aCol2", g.attributes.aCol);
+    g.setAttribute("aPart", new At(new Array(uv2.length / 3).fill(2), 1));
+    g.setIndex(ix2);
+    g.computeBoundingSphere();
+    g.boundingBox = new Be(new C(-3.9, -0.31, -3.9), new C(3.9, 14.4, 3.9));
+    return g;
+  }
+  function initWood(t, make, farD0, minShare, device = globalThis.navigator) {
+    const g = t.game;
+    if (!t.lush || g.software || device?.connection?.saveData) return;
+    const stand = woodStand(t);
+    t.lush.clumps = stand;
+    let original = t.farTreeMat;
+    if (!original && g.compactBoughs && (device?.deviceMemory || 8) >= 4 && (device?.hardwareConcurrency || 4) >= 4) {
+      const end2 = t.woodReach = 810;
+      const r = g.quality.treeR;
+      original = make(1, [0.73 * end2, 0.96 * end2], [0.59 * r, 0.839 * r], { FOLIAGE: 1, FARTREE: 1, WOODLINE: 1 });
+      original.uniforms.uFarK = { value: new et(farD0, minShare) };
+      stand.mat.defines.WIDE_LINE = 1;
+      stand.mat.uniforms.uWideStart = { value: new et(0.76 * end2, 0.917 * end2) };
+    }
+    if (original) {
+      const sheet = stand.mat.uniforms.uWoodline;
+      const mat = t.woodReach ? original : new Rn({
+        vertexShader: original.vertexShader,
+        fragmentShader: original.fragmentShader,
+        side: original.side,
+        defines: { ...original.defines, WOODLINE: 1 },
+        uniforms: { ...original.uniforms, uWoodline: sheet },
+        alphaToCoverage: true
+      });
+      t.outline = { geo: treeOutline(), mat };
+      if (t.woodReach) {
+        mat.uniforms.uWoodline = sheet;
+        t.farTreeMat = mat;
+        t.farTreeGeo = t.outline.geo;
+      }
+    }
+  }
+  function requestWood(t) {
+    if (t.woodRequest || !t.lush?.clumps || t.game.software || globalThis.navigator?.connection?.saveData) return;
+    t.woodRequest = loadCanopySheet(woodFile, readWood).then((tex) => {
+      if (!tex) return;
+      t.lush.clumps.mat.uniforms.uWoodline.value = tex;
+      t.woodReady = true;
+    }).catch(() => {
+    });
+  }
+  var WOODLINE_VS = (
+    /* glsl */
+    `
+  #ifdef WOODLINE
+    float n=aFold.z;
+    float seed=fract(aInst.x*4.381+n*.61803399);
+    float habit=fract((n+2.)*.393+aInst.x*11.74);
+    #ifdef FARTREE
+      float pine=step(.5,aInst.y);
+    #else
+      float pine=habit < mix(.11,.858,step(.5,aInst.y)) ? 1. : 0.;
+    #endif
+    float left=step(.5,fract(seed*7.181));
+    vec2 uv=vec2(mix(aFold.x,1.-aFold.x,left),aFold.y);
+    float kind=2.*pine+step(.51,seed);
+    #ifdef FARTREE
+      if(aInst.z>.5)kind=2.*pine+step(.5,abs(aInst.z-(pine>.5?5.:1.)));
+    #endif
+    vCol2=vec3((uv+vec2(kind,step(.5,uWinter)))/vec2(4.,2.),pine);
+    vObj=normalize(mat3(modelMatrix)*mat3(instanceMatrix)*aFoldN)*(1.-2.*left);
+    vStyle=aFold.y;
+    vec3 tint=vec3(.041,.083,.022);
+    if(pine>.5)tint=vec3(.024,.055,.029);
+    else if(uAutumn>.0){
+      #ifdef FARTREE
+        int ag=autumnGroup(int(aInst.z+.5)-1,pine,fract(aInst.x*41.3+.37));
+        vec2 change=fract(aInst.x*vec2(13.37,29.71)+vec2(.21,.67));
+      #else
+        int ag=autumnGroup(-1,pine,fract(seed*21.13));
+        vec2 change=fract(seed*vec2(4.172,13.17));
+      #endif
+      if(ag>=0){
+        vec2 st=autumnStage(ag,change.x,${R.toFixed(1)}-length(wc.yz+uCam.yz));
+        vec3 peak=autumnPeak(ag,change.y)*vec3(1.27,1.19,.96);
+        tint=mix(tint,peak,st.x);
+        tint=mix(tint,vec3(.064,.049,.035),.61*st.y);
+      }
+    }
+    if(uWinter>.5)tint=pine>.5 ? vec3(.021,.046,.034):vec3(.094,.074,.059);
+    vCol=tint*(aCol.g/.084)*(.88+.29*fract(seed*39.71));
+    vAux=seed;
+    vec3 point=uCam+vRel;
+    atmosphere(point,vT,vS);
+    float sunD;
+    vSunE=uSunCol*sunTrans(point,vLd,sunD);
+  #endif
+`
+  );
+  var WOODLINE_FS = (
+    /* glsl */
+    `
+      vec4 foliage=texture2D(uWoodline,vCol2.xy);
+      bool bare=uWinter>.5 && vCol2.z<.5;
+      float footprint=abs(dot(normalize(cross(dFdx(vRel),dFdy(vRel))),V));
+      float detail=bare ? .03 : 1.-.71*uWinter;
+      float cln=clamp(.15+1.32*foliage.r,.0,1.);
+      float area=bare?smoothstep(.032,.354,foliage.a):smoothstep(.099,.692,foliage.a);
+      leafK=area*smoothstep(.017,.18,footprint);
+      if(leafK<.017)discard;
+      float branch=smoothstep(.135,.247,vStyle);
+      float depthK=.58+.42*smoothstep(.038,.911,vStyle);
+      float relief=foliage.g*2.-1.;
+      // The normals already describe a volume. Flipping them on the
+      // back of a fan would put whole black wedges through a stand.
+      N=normalize(normalize(vNor)+vObj*.51*relief+up*.329+V*.23);
+      alb*=depthK*(.363+2.547*foliage.r);
+      alb=mix(vec3(.041,.034,.029),alb,branch);
+      if(uWinter>.5){
+        float snow=clamp(foliage.b*(bare?.69:.626),0.,1.);
+        alb=mix(alb,vec3(.48,.59,.71),snow*depthK);
+      }
+`
+  );
+
+  // src/winter_limbs.js
+  var vector = () => new C();
+  function bareLimbs(src, sp, wide) {
+    const { position: P4, aTuv: uv2, aWind: wind2 } = src.attributes, { R: R2, H: H2 } = SPECIES[sp];
+    const chains = [];
+    let bark = 0;
+    while (bark < uv2.count && uv2.getX(bark) < -0.5) {
+      if (uv2.getX(bark) === -1) {
+        if (uv2.getY(bark) === 0) chains.push([]);
+        chains[chains.length - 1].push(bark);
+      }
+      bark++;
+    }
+    const attributes = {};
+    for (const [name, a] of Object.entries(src.attributes))
+      attributes[name] = Array.from(a.array.subarray(0, bark * a.itemSize));
+    const idx = [];
+    for (const i of src.index.array) if (i < bark) idx.push(i);
+    const point2 = (i) => vector().fromBufferAttribute(P4, i);
+    const top2 = vector().set(0, 1, 0), ends = [];
+    for (const chain of chains) {
+      if (chain.length < 2) continue;
+      const a = chain.at(-2), b2 = chain.at(-1), root = point2(b2);
+      if (root.y < H2 * 0.21) continue;
+      const h = root.y / H2, axis = vector().subVectors(root, point2(a)).normalize();
+      const radial2 = vector().set(root.x, 1e-4, root.z).normalize();
+      const seed2 = b2 * 3.17 + sp * 1.13;
+      const count = wide ? 4 : 1;
+      for (let n6 = 0; n6 < count; n6++) {
+        const angle2 = wide ? (n6 - 1.5) * 0.68 : 0.17 * Math.sin(seed2 * 17);
+        const dir = axis.clone().multiplyScalar(0.55).addScaledVector(radial2, 0.33);
+        dir.applyAxisAngle(top2, angle2).addScaledVector(top2, 0.29 + 0.28 * Math.sin(seed2 + n6));
+        if (h > 0.79) dir.y += 0.56;
+        dir.normalize();
+        const side2 = vector().crossVectors(dir, top2).normalize();
+        side2.applyAxisAngle(dir, 1.316 * Math.sin(seed2 + 2.28 * n6));
+        const len2 = (wide ? 2.83 : 1.84) * (0.97 + 0.236 * Math.cos(n6 * 2.36 + seed2));
+        const end2 = root.clone().addScaledVector(dir, len2);
+        const limit4 = (p, width3) => {
+          const d = Math.hypot(p.x, p.z);
+          const edge7 = d ? Math.min(1, R2 / d) : 1;
+          p.x *= edge7;
+          p.z *= edge7;
+          p.y = Math.min(p.y, H2);
+          const k = side2.x ** 2 + side2.z ** 2;
+          const m = Math.abs(p.x * side2.x + p.z * side2.z);
+          const space = Math.max(0, R2 * R2 - p.x * p.x - p.z * p.z);
+          const maxWidth = k > 1e-5 ? (Math.sqrt(m * m + k * space) - m) / k : width3;
+          return Math.min(width3, maxWidth, (H2 - p.y) / Math.max(1e-3, Math.abs(side2.y)));
+        };
+        const width2 = len2 * (wide ? 0.473 : 0.425);
+        const topWidth = limit4(end2, width2), bottomWidth = limit4(root.clone(), width2);
+        const id2 = attributes.aTuv.length / 2;
+        for (let k = 0; k < 4; k++) {
+          const right2 = k & 1, up6 = k >> 1, sgn = right2 ? 1 : -1;
+          const off = (up6 ? end2 : root).clone().sub(root).addScaledVector(side2, sgn * (up6 ? topWidth : bottomWidth));
+          const normal3 = dir.clone().addScaledVector(top2, 0.62).addScaledVector(side2, sgn * 0.45).normalize();
+          attributes.position.push(...root.toArray());
+          attributes.aOff.push(...off.toArray());
+          attributes.normal.push(...normal3.toArray());
+          attributes.aCol.push(1, 1, 1);
+          attributes.aWind.push(wind2.getX(b2), up6 ? 0.84 : wind2.getY(b2));
+          attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up6 ? 0.994 : 2e-3) / 2);
+        }
+        idx.push(id2, id2 + 1, id2 + 3, id2, id2 + 3, id2 + 2);
+        ends.push(b2);
+      }
+    }
+    const g = new Yt();
+    for (const [name, data] of Object.entries(attributes))
+      g.setAttribute(name, new At(data, src.attributes[name].itemSize));
+    g.setIndex(idx);
+    g.boundingBox = src.boundingBox;
+    g.boundingSphere = src.boundingSphere;
+    g.userData = { bark, ends };
+    return g;
+  }
+  function hangLimbs(m, terrain, forks) {
+    const u = m.userData;
+    if (!!u.forks === forks) return;
+    const lod = u.lod;
+    if (forks && !u.bare) {
+      const source = terrain.bare.limbs[lod][u.species];
+      const g = new Yt();
+      g.setIndex(source.index);
+      for (const [key4, a] of Object.entries(source.attributes)) g.setAttribute(key4, a);
+      g.setAttribute("aInst", m.geometry.attributes.aInst);
+      g.boundingSphere = m.geometry.boundingSphere;
+      u.bare = g;
+      u.green = m.geometry;
+    }
+    u.forks = forks;
+    m.geometry = forks ? u.bare : u.green;
+    m.material = (forks ? terrain.bare : terrain.leafMat)[lod];
+  }
+  function releaseLimbs(m) {
+    const u = m.userData;
+    if (!u.bare) return;
+    const other = u.forks ? u.green : u.bare;
+    for (const key4 of Object.keys(other.attributes)) other.deleteAttribute(key4);
+    other.setIndex(null);
+    other.dispose();
+  }
+
+  // src/winter_crown.js
+  var forkFile = "data/mat/forks.bin";
+  var readForks = (data) => canopySheet(data, { magic: 1179798321, width: 1280, height: 768, channels: 2, levels: 6 });
+  var loadForks = () => loadCanopySheet(forkFile, readForks);
+  var V4 = (...v2) => new C(...v2);
+  var radial = (a, r, h) => V4(Math.cos(a) * r, h, Math.sin(a) * r);
+  function winterGeometry() {
+    const g = plainLeafGeometry(true);
+    const { position: P4, normal: N3, aTuv: uv2 } = g.attributes;
+    const put = (b2, i, v2) => b2.setXYZ(i, v2.x, v2.y, v2.z);
+    let trunk3 = 0;
+    while (trunk3 < uv2.count && uv2.getX(trunk3) > -0.5) trunk3++;
+    let first = trunk3;
+    while (first < uv2.count && uv2.getX(first) > -1.5) first++;
+    if (trunk3 !== 24 * 4 || uv2.count - first !== 7 * 4) throw Error("Unknown crown layout");
+    const sockets = [];
+    for (let j = 0; j < 6; j++) {
+      const theta = j * 2.39996 + 0.318 * Math.sin(j * 8.27);
+      const root = V4(0, 3.21 + 0.69 * j, 0);
+      const tip = radial(theta, 1.925 - 0.128 * j, root.y + 2.18 + 0.325 * j);
+      const axis = tip.clone().sub(root).normalize();
+      const tangent = radial(theta + Math.PI * 0.5, 1, 0);
+      const at4 = first + 4 * (1 + j);
+      for (let k = 0; k < 3; k++) {
+        const n6 = tangent.clone().applyAxisAngle(axis, k * 2 * Math.PI / 3);
+        put(N3, at4 + k, n6);
+        put(P4, at4 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
+      }
+      put(P4, at4 + 3, tip);
+      put(N3, at4 + 3, axis);
+      for (let k = 0; k < 3; k++) {
+        const start = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
+        const az2 = theta + [-0.779, 0.641, 0.08][k] + 0.151 * Math.sin(3.41 * j + 0.51);
+        const end2 = radial(
+          az2,
+          3.39 - 0.169 * j + 0.26 * Math.cos(j + 2 * k),
+          Math.min(12.13, tip.y + [0.69, 1.97, 3.441][k] + 0.317 * Math.sin(j * 1.78 + k))
+        );
+        sockets.push({ start, end: end2 });
+      }
+    }
+    for (let i = 0; i < 6; i++) sockets.push({
+      start: V4(0, 6.82 + i * 0.518, 0),
+      end: radial(i * 2.39996 + 0.751, 2.4 - i * 0.359, 10.803 + i * 0.386)
+    });
+    for (const [i, { start, end: end2 }] of sockets.entries()) {
+      const axis = end2.clone().sub(start).normalize();
+      const side2 = axis.clone().cross(V4(0, 1, 0)).normalize();
+      side2.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
+      const normal3 = V4(end2.x, 0.8, end2.z).normalize();
+      const half2 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
+      for (let k = 0; k < 4; k++) {
+        const j = i * 4 + k;
+        const p = (k >= 2 ? end2 : start).clone().addScaledVector(side2, (k % 2 ? 1 : -1) * half2);
+        if (k >= 2) {
+          const shrink = Math.min(1, 3.9 / Math.max(1e-4, Math.hypot(p.x, p.z)));
+          p.x *= shrink;
+          p.z *= shrink;
+          p.y = Math.min(12.8, p.y);
+        }
+        put(P4, j, p);
+        put(N3, j, normal3);
+        uv2.setZ(j, i);
+      }
+    }
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    return g;
+  }
+  function winterTile(tile2, from) {
+    const geo = new Yt();
+    geo.setIndex(from.index);
+    for (const [name, a] of Object.entries(from.attributes)) geo.setAttribute(name, a);
+    for (const [name, a] of Object.entries(tile2.attributes))
+      if (a.isInstancedBufferAttribute) geo.setAttribute(name, a);
+    geo.boundingSphere = tile2.boundingSphere;
+    return geo;
+  }
+  var SHOOT_UV = (
+    /* glsl */
+    `
+  #ifdef BARE_LIMBS
+    if(aTuv.x>-.5){
+      vec2 fan=fract(aTuv*vec2(4.,2.));
+      float r=fract(dot(position,vec3(.712,3.184,.219))+aInst.x*13.91);
+      if(r<.5)fan.x=1.-fan.x;
+      float kind=clamp(floor(aInst.z-.5),0.,3.);
+      vUV=(fan+vec2(kind,step(.5,fract(2.*r))))/vec2(4.,2.);
+    }
+  #endif
+`
+  );
+  var SHOOT_LIGHT = (
+    /* glsl */
+    `
+    // Keep the light of the bark between the joints and through the
+    // twigs, including the exposed upper edge where snow settles.
+    vec2 twig=texture2D(uLeafTex,vUV).rg;
+    float face=abs(dot(normalize(cross(dpX,dpY)),V));
+    cov=smoothstep(.082,.828,twig.r)*smoothstep(.04,.203,face);
+    if(cov<.018)discard;
+    float birch=1.-step(.499,abs(vSp-2.));
+    vec3 barkTint=mix(vec3(.078,.067,.058),vec3(.244,.223,.191),birch);
+    alb=barkTint*(.51+1.17*twig.g)*(.89+.22*vAux);
+    alb=mix(alb,vec3(.55,.56,.57),.71*smoothstep(.636,1.,twig.g));
+    leaf=false;
+`
+  );
+  function branchMaterial(m, sheet) {
+    return new Rn({
+      vertexShader: m.vertexShader,
+      fragmentShader: m.fragmentShader,
+      side: m.side,
+      defines: { ...m.defines, BARE_LIMBS: 1 },
+      uniforms: { ...m.uniforms, uLeafTex: sheet },
+      alphaToCoverage: m.alphaToCoverage,
+      colorWrite: m.colorWrite,
+      polygonOffset: m.polygonOffset,
+      polygonOffsetFactor: m.polygonOffsetFactor,
+      polygonOffsetUnits: m.polygonOffsetUnits
+    });
+  }
+  function requestWinter(terrain) {
+    const g = terrain.game;
+    if (terrain.forkRequest || !terrain.lush?.trees || g.software || globalThis.navigator?.connection?.saveData) return;
+    terrain.forkRequest = loadForks().then((tex) => {
+      if (!tex) return;
+      const m = terrain.lush.trees.mat;
+      const mat = new Rn({
+        vertexShader: m.vertexShader,
+        fragmentShader: m.fragmentShader,
+        side: m.side,
+        uniforms: { ...m.uniforms, uForks: { value: tex } },
+        defines: { ...m.defines, WINTER_CROWN: 1 },
+        alphaToCoverage: true
+      });
+      terrain.bare = { geo: winterGeometry(), mat };
+      if (terrain.leafMat) {
+        terrain.bare.limbs = {};
+        const leaves = g.depthMat?.leaves;
+        if (leaves) g.depthMat.limbs = {};
+        for (const l of ["hi", "mid"]) {
+          terrain.bare.limbs[l] = terrain.leafGeos[l].slice(0, 4).map((src, s31) => bareLimbs(src, s31, l === "mid"));
+          terrain.bare[l] = branchMaterial(terrain.leafMat[l], mat.uniforms.uForks);
+          if (leaves) g.depthMat.limbs[l] = branchMaterial(leaves[l], mat.uniforms.uForks);
+        }
+      }
+      if (g.roadSun) {
+        const b2 = g.depthMat.boughs;
+        g.depthMat.forks = new Rn({
+          vertexShader: b2.vertexShader,
+          fragmentShader: b2.fragmentShader,
+          defines: { WINTER_CROWN: 1 },
+          uniforms: { ...b2.uniforms, uForks: mat.uniforms.uForks },
+          side: b2.side,
+          colorWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: b2.polygonOffsetFactor,
+          polygonOffsetUnits: b2.polygonOffsetUnits
+        });
+        g.roadSun.valid = false;
+      }
+    }).catch(() => {
+    });
+  }
 
   // src/root_ground.js
   var span2 = ROOT / 256;
@@ -24957,7 +25863,7 @@ const vec3 BOUGH_MEAN[7] = vec3[7](vec3(.0633, .1405, .0220), vec3(.0478, .0934,
 
   // src/walk_surface.js
   var edge = ROOT / 256;
-  var rows = NY * 256;
+  var rows2 = NY * 256;
   var n2 = 96;
   var sites = /* @__PURE__ */ new WeakMap();
   function wells(t) {
@@ -25018,7 +25924,7 @@ const vec3 BOUGH_MEAN[7] = vec3[7](vec3(.0633, .1405, .0220), vec3(.0478, .0934,
         this.cells.length = 0;
         for (let j = Math.floor((y - 2) / edge); j <= Math.floor((y + n2 + 2) / edge); j++)
           for (let i = Math.floor((x - 2) / edge); i <= Math.floor((x + n2 + 2) / edge); i++) {
-            const suffix = i + "/" + (j + rows) % rows;
+            const suffix = i + "/" + (j + rows2) % rows2;
             this.cells.push({ key: "trees/" + suffix, street: "streets/" + suffix, x: i * edge - x, y: j * edge - y });
           }
         this.x = x;
@@ -26168,7 +27074,12 @@ const vec3 W_ACCENT[16] = vec3[16](
   #if defined(FOLIAGE) && !defined(STAND)
   if(vCol2.z>0.) {
     float freeLight=1.;
-    #ifdef USE_SHADOW
+    #ifdef ROAD_SUN
+      vec3 pC=(uShadowMat*vec4(vRel,1.)).xyz;
+      vec2 margin=abs(2.*pC.xy-1.);
+      if(pC.z>0. && pC.z<1.)
+        freeLight=1.-(1.-smoothstep(.69,.98,max(margin.x,margin.y)))*uShadowInfo.z;
+    #elif defined(USE_SHADOW)
       vec3 pC=(uShadowMat2*vec4(vRel,1.)).xyz;
       vec2 margin=abs(2.*pC.xy-1.);
       if(pC.z>0. && pC.z<1. && uShadowInfo2.z>0.)
@@ -26185,7 +27096,7 @@ const vec3 W_ACCENT[16] = vec3[16](
 
   // src/lawn_rim.js
   var n3 = Math.round(ROOT / 1024);
-  var rows2 = NY * 1024;
+  var rows3 = NY * 1024;
   var vectors = Math.ceil((4 * n3 + 4) / 64);
   var noRim = new Int32Array(4 * vectors);
   function lawnPart(c2) {
@@ -26228,7 +27139,7 @@ const vec3 W_ACCENT[16] = vec3[16](
     c2.rimVersions = new Uint32Array(16);
     for (let dy2 = -1; dy2 <= 1; dy2++) for (let dx2 = -1; dx2 <= 1; dx2++) {
       if (!dx2 && !dy2) continue;
-      const t = chunks.get("10/" + (c2.ix + dx2) + "/" + (c2.iy + dy2 + rows2) % rows2);
+      const t = chunks.get("10/" + (c2.ix + dx2) + "/" + (c2.iy + dy2 + rows3) % rows3);
       if (!t?.lawnRim) continue;
       copy(c2, t, dx2, dy2);
       copy(t, c2, -dx2, -dy2);
@@ -27131,9 +28042,10 @@ float storyWave(float mapX) { return uStoryA.x > 0.5 ? clamp((mapX - uStoryC.z) 
 uniform vec4 uChassis;
 uniform vec3 uLongAxis;
 uniform vec3 uAxle;
+${MOVING_CONTACT}
 // A broad penumbra under the floor and four smaller contacts under
 // the tyres. The world surface receives it even on sloping bridge decks.
-float carContact(vec3 rel) {
+float driverContact(vec3 rel) {
   vec3 p = rel-uChassis.xyz;
   if(dot(p,p)>12.0 || uChassis.w<=0.) return 1.;
   vec2 q = abs(vec2(dot(p,uAxle),dot(p,uLongAxis)));
@@ -27143,6 +28055,13 @@ float carContact(vec3 rel) {
   vec2 tyre = (q-vec2(.775,1.38))*vec2(1.,.75);
   float contact = 1.-smoothstep(.09,.34,length(tyre));
   return 1.-uChassis.w*(1.-smoothstep(.09,.42,dy))*(.50*floorK+.34*contact);
+}
+float carContact(vec3 rel) {
+  float k=driverContact(rel);
+  #ifdef ROAD_CONTACT
+    if(uMovingN>0)k=min(k,roadTraffic(rel));
+  #endif
+  return k;
 }
 vec3 headlamp(vec3 rel, vec3 N) {
   if (uHeadPos.w < 0.01) return vec3(0.0);
@@ -27811,7 +28730,7 @@ vec3 autumnWoods(vec3 c, vec2 m, float elev, float fp) {
     /* glsl */
     `
 #ifdef USE_SHADOW
-// two maps side by side in one texture: the near one (left half) over the ground ahead of the camera, and a far one
+// One square for ROAD_SUN. Otherwise two maps in one texture, the near one (left half) over the ground and a far one
 // (right half) four times as wide and coarser, for what lies past the near one (main.js renderShadow)
 uniform highp sampler2DShadow uShadowMap;
 uniform mat4 uShadowMat;       // camera-relative world -> the near map's clip space (0..1)
@@ -27827,8 +28746,24 @@ float shadowIn(mat4 M, vec3 info, float x0, vec3 rel, vec3 N, vec3 Ld, bool many
   vec3 p = rel + N * (tm * mix(.9+2.*side,.46+1.36*side,daylightBias));
   vec3 s = (M * vec4(p, 1.0)).xyz;
   vec2 ee = abs(s.xy - 0.5) * 2.0;
-  e = (1.0 - smoothstep(0.86, 0.98, max(ee.x, ee.y))) * step(0.001, info.z);
+  #ifdef ROAD_SUN
+    // A wider margin than a cascade seam, with no second map beyond.
+    e = (1.-smoothstep(.69,.98,max(ee.x,ee.y)))*step(.001,info.z);
+  #else
+    e = (1.0 - smoothstep(0.86, 0.98, max(ee.x, ee.y))) * step(0.001, info.z);
+  #endif
   if (e <= 0.0 || s.z > 1.0 || s.z < 0.0) { e = 0.0; return 1.0; }
+  #ifdef ROAD_SUN
+    s.z -= .000052;
+    if(!many)return mix(1.,texture(uShadowMap,s),info.z);
+    // Four hardware comparisons, with sub-texel offsets that cover
+    // the rim of the twigs without a conspicuous square footprint.
+    vec3 d=vec3(.78*info.x,.31*info.x,0.);
+    vec3 v=vec3(-d.y,d.x,0.);
+    float light=texture(uShadowMap,s+d)+texture(uShadowMap,s-d)+
+                texture(uShadowMap,s+v)+texture(uShadowMap,s-v);
+    return mix(1.,.25*light,info.z);
+  #else
   s.x = x0 + s.x * 0.5;
   s.z -= mix(.00018,.000052,daylightBias);
   if (!many) return mix(1.0, texture(uShadowMap, s), info.z);
@@ -27839,13 +28774,18 @@ float shadowIn(mat4 M, vec3 info, float x0, vec3 rel, vec3 N, vec3 Ld, bool many
   sum += texture(uShadowMap, s + vec3(0.3 * t, 0.6 * t, 0.0));
   sum += texture(uShadowMap, s);
   return mix(1.0, sum * 0.2, info.z);
+  #endif
 }
 float sunShadow2(vec3 rel, vec3 N, vec3 Ld, bool many) {
   float e1, e2;
   float s1 = shadowIn(uShadowMat, uShadowInfo, 0.0, rel, N, Ld, many, e1);
+  #ifdef ROAD_SUN
+    return mix(1.,s1,e1);
+  #else
   if (e1 >= 1.0) return s1;
   float s2 = shadowIn(uShadowMat2, uShadowInfo2, 0.5, rel, N, Ld, false, e2);
   return mix(mix(1.0, s2, e2), s1, e1);
+  #endif
 }
 float sunShadow(vec3 rel, vec3 N, vec3 Ld) { return sunShadow2(rel, N, Ld, true); }
 // one lookup in each (the comparison sampler's own 2 x 2 filter), for leaves, which are speckled anyway
@@ -27992,6 +28932,13 @@ float laneMid(int kd, float nlf, float nbf, float ccf, int bR, int bL, float rS,
 }
 `
   );
+  var NEAR_AIR = (
+    /* glsl */
+    `
+varying vec3 vAirT, vAirS, vLampT;
+void nearAir(vec3 p) { vec3 l; float d; atmosphere(p, vAirT, vAirS); vLampT = sunTrans(p, l, d); }
+`
+  );
   var TERRAIN_VS = (
     /* glsl */
     `
@@ -28006,7 +28953,10 @@ uniform vec2 uUv0;
 uniform vec2 uUvScale;
 uniform vec2 uMap0;
 uniform vec4 uMorph;   // 1 / (K x size), 1 / (2 K x size); the ease after a late split (terrain.js update)
-uniform vec3 uCam, uLodEye;
+uniform vec3 uLodEye;
+uniform float uNearAir;  // 1 where the whole chunk is near enough for NEAR_AIR
+${ATMOS}
+${NEAR_AIR}
 varying vec3 vRel;
 varying vec3 vNor;
 varying vec2 vUv;
@@ -28031,6 +28981,7 @@ void main() {
   vLoc = aLoc + dl;
   vUv = uUv0 + vLoc * uUvScale;
   vMap = uMap0 + vLoc;
+  if (uNearAir > 0.5) nearAir(uCam + vRel); else { vAirT = vec3(1.0); vAirS = vec3(0.0); vLampT = vec3(1.0); }
   gl_Position = projectionMatrix * viewMatrix * wp;
 }
 `
@@ -28211,6 +29162,8 @@ uniform vec2 uAer0Block;     // layer 1's first tile
 uniform float uAer0Ok[16];   // 1 where a sixteenth holds its tile, (tx mod 4) + 4 (ty mod 4)
 uniform vec2 uAerFar;        // where the 46 m overview takes over from the land cover (later when there is no block)
 uniform vec3 uPhotoMean[18]; // each 1 m land cover kind's average colour in those photos, brought to the palette (c36)
+varying vec3 vAirT, vAirS, vLampT;      // (NEAR_AIR)
+uniform float uNearAir;
 varying vec3 vRel;
 varying vec3 vNor;
 varying vec2 vUv;
@@ -28480,14 +29433,27 @@ void main() {
     vec4 R4[4], K4[4], L4[4];
     vec4 J4[4], Q4[4];
     vec3 E4[4];
+    // (where none of the four is within 11 m of a road's paving, nor nearer it than what a road does to the ground round
+    // it reaches, nor within a pixel of it, nor near any street's, there is nothing of a road here and the rest is not
+    // read.  spanM: how far a pixel reaches over the ground, which no edge's softening may pass: at the border of what is
+    // skipped a derivative has no neighbour to be taken from)
+    float spanM = max(length(trackDx) + length(trackDy), 0.03);
+    bool noRoad = true, clear = true;
     for (int i = 0; i < 4; i++) {
       ivec2 o = ivec2(i & 1, i >> 1);
       R4[i] = texelFetch(uRoad, clamp(rb + o, ivec2(0), rmx), 0);
       K4[i] = texelFetch(uRoadK, ivec3(clamp(rb + o, ivec2(0), rmx), 0), 0);
+      E4[i] = roadAt(R4[i], (rfr - vec2(o)) * (uSize / (uRoadT - 1.0)));
+      noRoad = noRoad && E4[i].y <= 0.5;
+      clear = clear && K4[i].g > 0.995 && (E4[i].y <= 0.5 || abs(E4[i].x) - E4[i].y > max(11.0, 9.0 + 0.5 * E4[i].y) + spanM);
+    }
+    bool offRoad = noRoad || clear;
+    if (!offRoad) {
+    for (int i = 0; i < 4; i++) {
+      ivec2 o = ivec2(i & 1, i >> 1);
       L4[i] = texelFetch(uRoadK, ivec3(clamp(rb + o, ivec2(0), rmx), 1), 0);      // the second layer: tone, eased lane count
       J4[i] = texelFetch(uRoadK, ivec3(clamp(rb + o, ivec2(0), rmx), 2), 0);      // the third: the junction field and the street's side
       Q4[i] = texelFetch(uRoadK, ivec3(clamp(rb + o, ivec2(0), rmx), 3), 0);      // the fourth: passing, the dash stretch, the way
-      E4[i] = roadAt(R4[i], (rfr - vec2(o)) * (uSize / (uRoadT - 1.0)));
     }
     vec4 rw4 = vec4((1.0 - rfr.x) * (1.0 - rfr.y), rfr.x * (1.0 - rfr.y), (1.0 - rfr.x) * rfr.y, rfr.x * rfr.y);
     int own = rfr.y < 0.5 ? (rfr.x < 0.5 ? 0 : 1) : (rfr.x < 0.5 ? 2 : 3);
@@ -28613,7 +29579,11 @@ void main() {
         if (style != 2) crack = max(crack, (1.0 - smoothstep(cw0 - wa, cw0 + wa, abs(ts + warp - 0.1 * (fineNoise(ml, 12.0, 6) - 0.5)))) * smoothstep(0.45, 0.85, age));
         wearSeal = max(wearSeal, crack * 0.7 * wk * cfade);
       }
-      float aa = max(fwidth(dc), 0.03);
+      // how far a pixel reaches across the road, from the way the road runs: a derivative of ts jumps where two roads
+      // meet and has no neighbour at the border of what is skipped above
+      float across = fwidth(ts);
+      if (R4[own].a <= 6.5) { vec2 rn = vec2(sin(R4[own].a), -cos(R4[own].a)); across = abs(dot(rn, trackDx)) + abs(dot(rn, trackDy)); }
+      float aa = clamp(across, 0.03, spanM);
       float edge = dc - hw, edge0 = edge;
       if (style != 3) {
         // a street's paving, shoulders, kerbs and sidewalks follow the edge of all the streets' paving together, read
@@ -28622,7 +29592,7 @@ void main() {
         // and a dead end's asphalt broke up into steps
         vec4 ug = vec4(K4[0].g, K4[1].g, K4[2].g, K4[3].g), uw = rw4;
         float all = dot(uw, ug) * 6.0 - 1.5;
-        if (svy) edge = all;
+        if (svy) edge = all > 4.4 ? max(all, edge) : all;      // (saturated 4.5 m out: past it this street's own)
         else if (max(max(ug.x, ug.y), max(ug.z, ug.w)) < 0.995) edge = mix(min(edge, all), all, uSize / uRoadT < 1.2 ? smoothstep(-1.45, -1.1, all) : 0.0);     // (4.5 m out it is saturated)
         streetEdge = edge;
       }
@@ -28676,7 +29646,7 @@ ${ASPHALT_BITES}      // a shoulder MassDOT's inventory says is not paved (compa
         gravelK = gU;
       }
       float paintDay = surfaceDaylight();
-      float paintSpan = max(fwidth(ts), 0.03);
+      float paintSpan = aa;
       float dpat = smoothstep(-3.14159, -3.0, ang) * (1.0 - smoothstep(-1.62, -1.52, ang));
       dpat = mix(dpat, spDash(fract(phs), fp), paintDay);
       float dash = dpat * step(uSize / uRoadT, 3.2);
@@ -28751,7 +29721,7 @@ ${TRACK_GROUND}
           // -1.5 to 4.5), read from the four texels round the point like a distance.  Its sidewalks, kerbs, islands and
           // paint are meshes over it, so the paving here is plain, with no shoulder.
           vec4 ug = vec4(K4[0].g, K4[1].g, K4[2].g, K4[3].g), uw = rw4;
-          float ue = dot(uw, ug) * 6.0 - 1.5, aaU = max(fwidth(ue) * 0.75, 0.02);
+          float ue = dot(uw, ug) * 6.0 - 1.5, aaU = clamp(fwidth(ue) * 0.75, 0.02, spanM);
           paved = 1.0 - smoothstep(-aaU, aaU, ue);
           shoulder = 0.0; onRoadGeom = paved; streetEdge = ue;
         } else {
@@ -28780,6 +29750,7 @@ ${TRACK_GROUND}
           shoulder = max((1.0 - smoothstep(0.0, (nl > 5.5 ? 0.7 : 1.8) + aa, edge)) * (1.0 - river), 1.0 - smoothstep(0.3, 2.2 + aa, ue)) * (1.0 - onSt);
         }
       }
+    }
     }
   } else if (uHasRoad > -0.5) {
     // far off, the main roads from the coarse map (-1: a near chunk with no street in reach, which paints none)
@@ -28823,7 +29794,8 @@ ${TRACK_GROUND}
     if (k0 > 0.0) a0 = textureGrad(uAerNear, vec3(rg, 1.0), aerDx, aerDy).rgb;
     if (k1 > 0.0 && k0 < 1.0) a1 = textureGrad(uAerNear, vec3(rg * 0.5, 0.0), aerDx * 0.5, aerDy * 0.5).rgb;
     aerN = max((k0 * a0 + (1.0 - k0) * k1 * a1) / max(kN, 1e-4) * uAerCol.x + uAerCol.yzw, vec3(0.0));
-    aerF = max(texture2D(uAerial, vUv).rgb * uAerCol.x + uAerCol.yzw, vec3(0.0));
+    vec2 aeX = dFdx(vUv), aeY = dFdy(vUv);
+    if (kN < 1.0) aerF = max(textureGrad(uAerial, vUv, aeX, aeY).rgb * uAerCol.x + uAerCol.yzw, vec3(0.0));      // (only shows where the nearer ones do not cover)
   }
 
   // ---- land cover (92 m data) broken into crisp patches by shared noise
@@ -28937,7 +29909,13 @@ ${TRACK_GROUND}
   vec3 canopy = mix(conC, decid, cmix) * (0.72 + 0.56 * nB) * (0.85 + 0.3 * nC);
   vec3 litter = mix(vec3(0.060, 0.047, 0.027), vec3(0.045, 0.058, 0.022), nB) * (0.8 + 0.4 * nC);
   if (uWinter > 0.0) litter = mix(litter, SNOW * (0.9 + 0.2 * nC), uWinter * (1.0 - 0.6 * conif));    // (less under the evergreens)
-  if (kLc > 0.0) litter = mix(litter, mix(vec3(0.050, 0.036, 0.022), vec3(0.040, 0.044, 0.020), nB) * (0.8 + 0.4 * nC), (lc == 7 ? 1.0 : lc == 8 ? 0.5 : 0.0) * kLc);   // needles under pines
+  if (kLc > 0.0) {
+    // Needles under pines. The drift on the floor is already in
+    // litter. Keep it beyond the close-up snow at the road edge.
+    float needles = (lc == 7 ? 1.0 : lc == 8 ? 0.5 : 0.0) * kLc;
+    if (uWinter > 0.) needles *= 1. - surfaceDaylight() * uWinter;
+    litter = mix(litter, mix(vec3(0.050, 0.036, 0.022), vec3(0.040, 0.044, 0.020), nB) * (0.8 + 0.4 * nC), needles);
+  }
   float litterDay=surfaceDaylight()*(1.-uWinter)*(1.-smoothstep(106.,395.,dist));
   float floorK=0.;
   vec4 tissue=vec4(.17,.06,.019,.5);
@@ -29366,8 +30344,9 @@ ${BANK_LIGHT}
             + 0.6 * vec2(vnoise(m / 55.0) - 0.5, vnoise(m / 55.0 + 9.1) - 0.5) * (1.0 - smoothstep(20.0, 55.0, fp)));
     N = normalize(N + (east * g.x + north * g.y) * (1.1 * bs));
   }
-  vec3 Ld, sunE;
-  vec3 E = irradiance(P, N, up, Ld, sunE);
+  vec3 Ld, sunE, E;
+  if (uNearAir > 0.5) { Ld = normalize(uSunPos - P); sunE = uSunCol * vLampT; E = sunE * max(dot(N, Ld), 0.0) + ambient(N, up); }
+  else E = irradiance(P, N, up, Ld, sunE);
   float sh = sunShadow(vRel, up, Ld);
   E -= sunE * max(dot(N, Ld), 0.0) * (1.0 - sh);
   // contact shadows: the sky's light less what the walls and crowns round this square metre hide of the sky (contact.js,
@@ -29397,6 +30376,7 @@ ${BANK_LIGHT}
     // the bank greyed by what the plows and the traffic throw up, in streaks
     vec3 snowC = mix(SNOW * (0.92 + 0.16 * nC), vec3(0.36, 0.345, 0.33) * (0.85 + 0.3 * vnoise(m * vec2(0.9, 0.25))), 0.45 * bank);
     land = mix(land, snowC, clamp(snow, 0.0, 1.0));
+${WOODLAND_SNOW}
     land = mix(land, land * 1.25 + vec3(0.02), uWinter * cleared * 0.35 * (1.0 - water));     // the salt's film
     // the ponds, lakes and rivers frozen over and snowed on, the wind's scoured patches of grey ice in it; the sea and
     // the tidal water open (as the water's colour below, salt where the ground is under 0.6 m)
@@ -29742,8 +30722,8 @@ ${BANK_LIGHT}
     }
   }
 
-  vec3 T, S;
-  atmosphere(P, T, S);
+  vec3 T = vAirT, S = vAirS;
+  if (uNearAir < 0.5) atmosphere(P, T, S);
   gl_FragColor = vec4(col * T + S, surfaceTag);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -29996,7 +30976,7 @@ uniform vec2 uSignals;
 #endif
 uniform float uWet;
 uniform float uKind;      // 0 plain vertex colour, 1 foliage, 2 building walls, 3 water, 4 emissive
-#if defined(BLD) || defined(PARKED) || (defined(DECAL_FADE) && !defined(BARRIERS))
+#if defined(WOODLINE) || defined(BLD) || defined(PARKED) || (defined(DECAL_FADE) && !defined(BARRIERS))
 uniform float uWinter;    // January after snow: on the boxes' roofs, as HOUSE_FS puts it on the detailed ones, and on parked cars
 #endif
 #ifdef SIGNS
@@ -30026,8 +31006,15 @@ uniform float uPxK;
 #if defined(FOLIAGE) || defined(COVER)
 ${VEG_FS}
 #endif
+#ifdef WOODLINE
+uniform sampler2D uWoodline;
+varying vec3 vT,vS,vSunE,vLd;
+#endif
 #ifdef LEAF_CARDS
 uniform sampler2D uTwigTex;
+#ifdef WINTER_CROWN
+uniform sampler2D uForks;
+#endif
 varying vec2 vTuv;
 #endif
 #ifdef FOLIAGE
@@ -30530,7 +31517,8 @@ ${IRON_FS}
     // foliage: wrap lighting and a little translucency so crowns do not go black
     #ifdef FOLIAGE
     #ifdef LEAF_CARDS
-${LEAF_CARDS_FS}    #else
+${LEAF_CARDS_FS}    #elif defined(WOODLINE)
+${WOODLINE_FS}    #else
       // the crown's leaves in clumps: the hollows between them darker, each clump lit on its own side, and a ragged
       // outline where the crown turns away.  A clump is about a metre close up and grows with distance to about three
       // pixels (by octaves, blended), so a far crown still breaks into a few lumps instead of a smooth ball; past
@@ -30586,15 +31574,26 @@ ${LEAF_CARDS_FS}    #else
       }
     #endif
     #endif
+    #ifdef WOODLINE
+    Ld=normalize(vLd);
+    sunE=vSunE;
+    #else
     float sd; vec3 Ts = sunTrans(P, Ld, sd); sunE = uSunCol * Ts;
+    #endif
     float w = clamp((dot(N, Ld) + 0.45) / 1.45, 0.0, 1.0);
     alb *= 0.8 + 0.4 * vAux;
     #ifdef FOLIAGE
       // each crown a little yellower or bluer, as the same tree's leaves are drawn up close (TREE_FS)
       alb *= mix(vec3(1.10, 1.03, 0.84), vec3(0.88, 0.97, 1.06), vAux);
     #endif
+    #if defined(WOODLINE) && defined(ROAD_SUN)
+    float sh=1.;
+    #elif defined(WOODLINE)
+    float sh=sunShadowFast(vRel,N,Ld);
+    #else
     float sh = sunShadow(vRel, N, Ld);
     ${CANOPY_SHADE}
+    #endif
     col = alb * 1.55 * (sunE * (w + 0.18 * max(dot(-V, Ld), 0.0)) * (0.12 + 0.88 * sh) + uAmbIrr * (0.5 + 0.5 * max(dot(N, up), 0.0)) + uBounce * (0.5 - 0.5 * dot(N, up)));
     #ifdef FOLIAGE
       float sunlit=smoothstep(.06,.22,uSunCol.r)*detail;
@@ -30605,9 +31604,13 @@ ${LEAF_CARDS_FS}    #else
       col+=sunlit*alb*(uAmbIrr+sunE*vec3(.068,.074,.041))*(.22+.65*low+.38*hollow);
       col+=sunlit*alb*sunE*sh*vec3(1.33,1.19,.56)*(.075+.42*pow(toward,3.))*
            (1.-.86*hollow)*(.58+.42*(1.-abs(dot(N,V))));
+      #ifndef WOODLINE
       ${CROWN_LIGHT}
+      #endif
     #endif
+    #ifndef WOODLINE
     col += alb * 1.55 * headlamp(vRel, N);
+    #endif
   } else if (uKind > 2.5 && uKind < 3.5) {
     float sd; vec3 Ts = sunTrans(P, Ld, sd); sunE = uSunCol * Ts;
     float fres = 0.02 + 0.98 * pow(1.0 - max(dot(V, up), 0.0), 5.0);
@@ -31050,8 +32053,12 @@ ${TOURING_FINISH}
 ${TOURING_LAMPS}
     #endif
   }
+  #ifdef WOODLINE
+  vec3 T=vT,S=vS;
+  #else
   vec3 T, S;
   atmosphere(P, T, S);
+  #endif
   #if defined(FOLIAGE) && defined(LEAF_CARDS)
     gl_FragColor = vec4(col * T + S, vTuv.x > -.5 ? leafK : vegCover());
   #elif defined(FOLIAGE) || defined(COVER)
@@ -32974,6 +33981,32 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.0);
 }`
   );
+  var HOUSE_MASK_VS = (
+    /* glsl */
+    `
+${WALK_CONTACT}
+uniform vec2 uHouseFade;
+attribute vec4 aM,aW;
+attribute vec3 aC;
+${TOWER_CENTRES}
+${BLOCK_COVER}
+void main() {
+  gl_Position=vec4(0.,0.,2.,1.);
+  float mat=aM.x;
+  if(mat==7. || mat==31. || mat==33. || mat==37.)return;
+  if(((mat==4. || mat==5. || mat==10.) && aW.y<-6.) || columnSlide(aM,aW) || pathEnd(aM,aW))return;
+  vec3 wc=(modelMatrix*vec4(aC,1.)).xyz;
+  if(length(wc)>=mix(uHouseFade.x,uHouseFade.y,aM.w/255.))return;
+  #ifdef DECKS
+    bool tower=aW.w==-9033. && aM.z==11.;
+    if(aW.w<=-9050.)tower=historicOpen(int(-9049.5-aW.w));
+  #else
+    bool tower=aM.z==11. && measuredTower(wc);
+  #endif
+  if((tower && uBoston>.5) || cityShell(wc+uCam))return;
+  gl_Position=projectionMatrix*viewMatrix*(modelMatrix*vec4(aC+(position-aC),1.));
+}`
+  );
   var TREE_HANDOFF = (
     /* glsl */
     `
@@ -33308,6 +34341,7 @@ void main() {
   vNor = normalize(mat3(modelMatrix) * (mat3(instanceMatrix) * n));
   vCol = aCol;
   vUV = aTuv;
+${SHOOT_UV}
   vAux = aInst.x;
   #if defined(GRASS) && !defined(CORN)
     // (meadow, hay and pasture, weeds and the marshes; beach grass keeps its own, on its sand)
@@ -33429,6 +34463,9 @@ void main() {
     float gpx = fwidth(vUV.x);
   #endif
   if (leaf) {
+    #ifdef BARE_LIMBS
+${SHOOT_LIGHT}
+    #else
     #if defined(GRASS) && !defined(CORN)
       bool drawn = uMeadowOn > .5 && uSunCol.r > .062;                 // (from its picture: meadow.js)
       vec2 mcell = meadowCell(vUV, vSp, vAux);
@@ -33577,6 +34614,7 @@ void main() {
     #if defined(GRASS) && !defined(CORN)
       if (uWinter > 0.0) { float gl = dot(alb, vec3(0.2126, 0.7152, 0.0722)); alb = mix(alb, gl * vec3(1.5, 1.0, 0.55), uWinter * 0.9); }    // (dormant, straw)
     #endif
+    #endif
   } else {
     vec3 wood=bark(-vUV.x - 1.0, vUV.y);
     alb *= wood;
@@ -33689,6 +34727,7 @@ void main() {
   vec4 tp; vec3 sc3; vec2 veg;
   if (!treeVertex(tp, sc3, veg)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vUV = aTuv;
+${SHOOT_UV}
   float sp = aInst.z - 1.0;
   vEverg = (sp > 3.5 && sp < 6.5) || (aInst.z < 0.5 && aInst.y > 0.5) ? 1.0 : 0.0;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * tp;
@@ -33704,8 +34743,12 @@ uniform float uWinter;
 varying vec2 vUV;
 varying float vEverg;
 void main() {
+  #ifdef BARE_LIMBS
+    if(vUV.x>-.5 && texture2D(uLeafTex,vUV).r<.37)discard;
+  #else
   if (vUV.x > -0.5 && texture2D(uLeafTex, vUV).a < 0.3) discard;      // light comes through between the leaves
   if (vUV.x > -0.5 && uWinter > 0.5 && vEverg < 0.5) discard;          // (and in winter a broadleaf has none)
+  #endif
   #ifdef LOD_HI
     if (vCrownFraction > 0. && shadowRank() < vCrownFraction) discard;
   #else
@@ -33997,14 +35040,14 @@ void main() {
     return vnoise(mx2 * 0.047 - 31, my2 * 0.047 + 17) + (pine2 ? 0.28 : 0) + 0.2 * (own - 0.5) > 0.56 ? BLUEBERRY : SEDGE;
   }
   var understoryPicture = () => pictureChain("data/mat/understory.webp", 2048, 1024, 7, "Understory");
-  var CARDS = 7;
+  var CARDS2 = 7;
   function cardGeometry() {
     const p = [], b2 = [], ix2 = [];
-    for (let k = 0; k < CARDS; k++) {
+    for (let k = 0; k < CARDS2; k++) {
       const a = k * 2.39996, at4 = p.length / 3;
       for (const y of [0, 0.5, 1]) for (const x of [-1, 1]) {
         p.push(x, y, 0);
-        b2.push(Math.cos(a), Math.sin(a), k / CARDS, 0.74 + 0.34 * hash2(k, 7));
+        b2.push(Math.cos(a), Math.sin(a), k / CARDS2, 0.74 + 0.34 * hash2(k, 7));
       }
       for (const r of [0, 2]) ix2.push(at4 + r, at4 + r + 1, at4 + r + 3, at4 + r, at4 + r + 3, at4 + r + 2);
     }
@@ -34041,7 +35084,7 @@ void main() {
   float reach = range * (.77 + .23 * seed);
   float fade = smoothstep(0., .5, growClock - plant.w) * (1. - smoothstep(.52 * reach, reach, d));
   // fewer and wider cards farther off
-  float far = smoothstep(.22 * range, .75 * range, d), n = ceil(COUNT[k] * (1. - .45 * far) - .01), card = floor(blade.z * ${CARDS}. + .5);
+  float far = smoothstep(.22 * range, .75 * range, d), n = ceil(COUNT[k] * (1. - .45 * far) - .01), card = floor(blade.z * ${CARDS2}. + .5);
   if (fade < .003 || (type != ${STONE}. && card >= n)) { gl_Position = vec4(2., 2., 2., 1.); return; }
   vec3 up = vec3(0., -normalize((uCam + base).yz)), south = vec3(0., -up.z, up.y);
   mat2 spin = mat2(plant.xy, vec2(-plant.y, plant.x));
@@ -39302,8 +40345,8 @@ void main(){
 
   // src/trees.js
   var TAU4 = Math.PI * 2;
-  var V4 = (x = 0, y = 0, z = 0) => new C(x, y, z);
-  var UP3 = V4(0, 1, 0);
+  var V5 = (x = 0, y = 0, z = 0) => new C(x, y, z);
+  var UP3 = V5(0, 1, 0);
   function rng4(seed2) {
     let s31 = seed2 >>> 0;
     return () => {
@@ -39317,7 +40360,7 @@ void main(){
     const t = Math.min(Math.max((x - a) / (b2 - a), 0), 1);
     return t * t * (3 - 2 * t);
   };
-  var across = (d) => (Math.abs(d.y) < 0.9 ? V4().crossVectors(UP3, d) : V4(1, 0, 0).cross(d)).normalize();
+  var across = (d) => (Math.abs(d.y) < 0.9 ? V5().crossVectors(UP3, d) : V5(1, 0, 0).cross(d)).normalize();
   var CELL_MEAN = [
     [0.0633, 0.1405, 0.022],
     [0.0478, 0.0934, 0.0209],
@@ -39331,7 +40374,7 @@ void main(){
   var TINT_MEAN = [0.99, 1, 0.95];
   var Ellipsoid = class {
     constructor(cy2, rx2, ry2, top2 = 1) {
-      this.C = V4(0, cy2, 0);
+      this.C = V5(0, cy2, 0);
       this.rx = rx2;
       this.ry = ry2;
       this.top = top2;
@@ -39343,14 +40386,14 @@ void main(){
     }
     normal(P4) {
       const k = P4.y > this.C.y ? this.top * this.top : 1;
-      return V4(P4.x / (this.rx * this.rx), (P4.y - this.C.y) * k / (this.ry * this.ry), P4.z / (this.rx * this.rx)).normalize();
+      return V5(P4.x / (this.rx * this.rx), (P4.y - this.C.y) * k / (this.ry * this.ry), P4.z / (this.rx * this.rx)).normalize();
     }
     // where a ray from P along d reaches the envelope scaled by k
     exit(P4, d, k) {
       let a = 0, b2 = 4 * Math.max(this.rx, this.ry);
       for (let i = 0; i < 40; i++) {
         const m = (a + b2) / 2;
-        if (this.e(V4().copy(P4).addScaledVector(d, m)) < k) a = m;
+        if (this.e(V5().copy(P4).addScaledVector(d, m)) < k) a = m;
         else b2 = m;
       }
       return a;
@@ -39363,7 +40406,7 @@ void main(){
       this.y1 = y1;
       this.R = R2;
       this.prof = prof;
-      this.C = V4(0, (y02 + y1) / 2, 0);
+      this.C = V5(0, (y02 + y1) / 2, 0);
     }
     r(y) {
       const f2 = (y - this.y0) / (this.y1 - this.y0);
@@ -39374,7 +40417,7 @@ void main(){
     }
     normal(P4) {
       const dr2 = (this.r(P4.y + 0.3) - this.r(P4.y - 0.3)) / 0.6, h = Math.hypot(P4.x, P4.z) || 1;
-      return V4(P4.x / h, 0.25 - dr2, P4.z / h).normalize();
+      return V5(P4.x / h, 0.25 - dr2, P4.z / h).normalize();
     }
   };
   var Build = class {
@@ -39411,18 +40454,18 @@ void main(){
       const rings = [];
       for (let k = 0; k < pts.length; k++) {
         const a = pts[Math.max(0, k - 1)], b2 = pts[Math.min(pts.length - 1, k + 1)];
-        const T = V4().subVectors(b2, a).normalize();
+        const T = V5().subVectors(b2, a).normalize();
         if (!U) U = across(T);
         else U.addScaledVector(T, -U.dot(T)).normalize();
-        const W3 = V4().crossVectors(T, U);
+        const W3 = V5().crossVectors(T, U);
         if (k) len2 += pts[k].distanceTo(pts[k - 1]);
         const dr2 = (rads[Math.max(0, k - 1)] - rads[Math.min(pts.length - 1, k + 1)]) / Math.max(a.distanceTo(b2), 1e-3);
         const s31 = shade(pts[k]), cc2 = [col[0] * s31, col[1] * s31, col[2] * s31], ring = [];
         for (let i = 0; i <= sides3; i++) {
-          const t = i / sides3 * TAU4, d = V4().addScaledVector(U, Math.cos(t)).addScaledVector(W3, Math.sin(t));
+          const t = i / sides3 * TAU4, d = V5().addScaledVector(U, Math.cos(t)).addScaledVector(W3, Math.sin(t));
           const flute = stem ? 0.072 * Math.sin(t * 3 + len2 * 0.54) + 0.035 * Math.sin(t * 5 - len2 * 0.63) : 0;
           const wood3 = stem ? cc2.map((value) => value * (1 + 1.6 * flute)) : cc2;
-          ring.push(this.vert(pts[k], V4().copy(d).multiplyScalar(rads[k] * (1 + flute)), V4().copy(d).addScaledVector(T, dr2).normalize(), wood3, -1 - i / sides3, len2, fl * k / (pts.length - 1)));
+          ring.push(this.vert(pts[k], V5().copy(d).multiplyScalar(rads[k] * (1 + flute)), V5().copy(d).addScaledVector(T, dr2).normalize(), wood3, -1 - i / sides3, len2, fl * k / (pts.length - 1)));
         }
         rings.push(ring);
       }
@@ -39453,7 +40496,7 @@ void main(){
     // and contributes to the direction of the open sky around this tuft.
     skylight() {
       for (const fan of this.fans) {
-        const P4 = fan.center, open = V4();
+        const P4 = fan.center, open = V5();
         let cover = 0;
         for (const neighbour2 of this.fans) {
           if (fan === neighbour2) continue;
@@ -39477,7 +40520,7 @@ void main(){
       h *= scale2;
       w *= scale2;
       if (scale2 > 1) bend = 0;
-      const S2 = V4().crossVectors(U, F).normalize(), cx2 = cell5 % 4, cy2 = cell5 >> 2, ids2 = [];
+      const S2 = V5().crossVectors(U, F).normalize(), cx2 = cell5 % 4, cy2 = cell5 >> 2, ids2 = [];
       const outer = smooth5(0.35, 1, crown2.e(base3));
       const bud = Math.sin(3.4 * base3.x + 2.5 * base3.z + 1.7 * base3.y);
       const Fo2 = F.dot(crown2.normal(center2)) < 0 ? F.clone().negate() : F;
@@ -39485,9 +40528,9 @@ void main(){
       for (const [t, off] of rows6) {
         const row = [];
         for (let side2 = 0; side2 < 2; side2++) {
-          const O = V4().addScaledVector(U, h * t - back2).addScaledVector(S2, (side2 - 0.5) * w).addScaledVector(F, h * off);
-          const P4 = V4().copy(base3).add(O), cn2 = crown2.normal(P4);
-          const N3 = V4().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side2 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
+          const O = V5().addScaledVector(U, h * t - back2).addScaledVector(S2, (side2 - 0.5) * w).addScaledVector(F, h * off);
+          const P4 = V5().copy(base3).add(O), cn2 = crown2.normal(P4);
+          const N3 = V5().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side2 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
           const a = ao2 * (0.36 + 0.64 * smooth5(0.2, 1, crown2.e(P4))) * (0.8 + 0.2 * smooth5(-1, 1, (P4.y - crown2.C.y) / (crown2.ry || (crown2.y1 - crown2.y0) / 2)));
           let su = side2 ? 0.996 : 4e-3;
           if (flip) su = 1 - su;
@@ -39564,7 +40607,7 @@ void main(){
       g.setAttribute("aWind", new me(new Float32Array(this.w), 2));
       g.setIndex(new me(n6 < 65536 ? new Uint16Array(this.idx) : new Uint32Array(this.idx), 1));
       g.computeBoundingBox();
-      const extent = V4();
+      const extent = V5();
       for (let i = 0; i < n6; i++) {
         const j = i * 3, leaf3 = this.uv[i * 2] >= 0;
         const width2 = Math.hypot(this.o[j], this.o[j + 2]);
@@ -39583,10 +40626,10 @@ void main(){
     }
   };
   function curve2(A2, B2, lift, wig, rnd, n6 = 3) {
-    const d = V4().subVectors(B2, A2), L2 = d.length(), side2 = across(d.clone().normalize()), pts = [A2.clone()];
+    const d = V5().subVectors(B2, A2), L2 = d.length(), side2 = across(d.clone().normalize()), pts = [A2.clone()];
     for (let i = 1; i < n6; i++) {
       const t = i / n6;
-      pts.push(V4().copy(A2).addScaledVector(d, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side2, wig * L2 * (rnd() - 0.5)).addScaledVector(V4().crossVectors(d, side2).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
+      pts.push(V5().copy(A2).addScaledVector(d, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side2, wig * L2 * (rnd() - 0.5)).addScaledVector(V5().crossVectors(d, side2).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
     }
     pts.push(B2.clone());
     return pts;
@@ -39595,7 +40638,7 @@ void main(){
     const n6 = pts.length - 1;
     return pts.map((_, i) => r02 + (r1 - r02) * i / n6);
   };
-  var dirFrom = (az2, polar2) => V4(Math.cos(az2) * Math.sin(polar2), Math.cos(polar2), Math.sin(az2) * Math.sin(polar2));
+  var dirFrom = (az2, polar2) => V5(Math.cos(az2) * Math.sin(polar2), Math.cos(polar2), Math.sin(az2) * Math.sin(polar2));
   function broadleaf(sp, o) {
     const { H: H2, R: R2 } = SPECIES[sp], r = rng4(9100 + sp * 77), sk = { stems: [], limbs: [], clusters: [] };
     const crown2 = new Ellipsoid(o.crown[0] * H2, R2, o.crown[1] * H2, o.top || 1);
@@ -39604,10 +40647,10 @@ void main(){
     const stems = o.stems || 1;
     for (let s31 = 0; s31 < stems; s31++) {
       const az2 = s31 * TAU4 / stems + 0.6, lean = stems > 2 ? 0.14 + 0.05 * r() : stems > 1 ? 0.08 + 0.04 * r() : 0.03;
-      const top2 = V4(Math.cos(az2) * Math.sin(lean) * H2 * o.lead, H2 * o.lead, Math.sin(az2) * Math.sin(lean) * H2 * o.lead);
-      const foot2 = V4(Math.cos(az2) * 0.12 * (stems > 1 ? 1 : 0), -0.35, Math.sin(az2) * 0.12 * (stems > 1 ? 1 : 0));
-      const yb = o.base * H2, kink = V4().lerpVectors(foot2, top2, (yb + 0.35) / (top2.y + 0.35)).add(V4((r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25));
-      const pts = [foot2, V4().lerpVectors(foot2, kink, 0.12), V4().lerpVectors(foot2, kink, 0.45), kink, ...curve2(kink, top2, 0.02, o.wig * 0.3, r, 3).slice(1)];
+      const top2 = V5(Math.cos(az2) * Math.sin(lean) * H2 * o.lead, H2 * o.lead, Math.sin(az2) * Math.sin(lean) * H2 * o.lead);
+      const foot2 = V5(Math.cos(az2) * 0.12 * (stems > 1 ? 1 : 0), -0.35, Math.sin(az2) * 0.12 * (stems > 1 ? 1 : 0));
+      const yb = o.base * H2, kink = V5().lerpVectors(foot2, top2, (yb + 0.35) / (top2.y + 0.35)).add(V5((r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25));
+      const pts = [foot2, V5().lerpVectors(foot2, kink, 0.12), V5().lerpVectors(foot2, kink, 0.45), kink, ...curve2(kink, top2, 0.02, o.wig * 0.3, r, 3).slice(1)];
       if (sp !== SHRUB) {
         const sweep = dirFrom(az2 + 1.6, Math.PI / 2).multiplyScalar(o.trunk * (sp === 1 ? 1.16 : 0.77));
         pts[1].addScaledVector(sweep, 0.23);
@@ -39624,10 +40667,10 @@ void main(){
         const az22 = k * 2.39996 + s31 * 1.3 + (r() - 0.5) * 0.5 + (stems > 1 ? az2 : 0);
         const polar2 = o.polar[0] + (o.polar[1] - o.polar[0]) * f2 + (r() - 0.5) * 0.18;
         let d = dirFrom(az22, polar2);
-        if (stems > 1) d.add(V4(Math.cos(az2), 0, Math.sin(az2)).multiplyScalar(0.35)).normalize();
+        if (stems > 1) d.add(V5(Math.cos(az2), 0, Math.sin(az2)).multiplyScalar(0.35)).normalize();
         const L2 = lim.exit(at4, d, o.reach || 0.9);
         if (L2 < 0.12 * R2) continue;
-        const end2 = V4().copy(at4).addScaledVector(d, L2);
+        const end2 = V5().copy(at4).addScaledVector(d, L2);
         const lp2 = curve2(at4, end2, o.lift, o.wig, r, 3), lr2 = Math.min(stemR(pts, rads, y) * 0.62, 0.1 + 0.05 * L2 / R2);
         const radii = taper(lp2, lr2, 0.02);
         if (sp !== SHRUB) {
@@ -39636,45 +40679,45 @@ void main(){
           radii[2] *= 0.9;
         }
         sk.limbs.push({ pts: lp2, rads: radii, level: 1 });
-        const tipD = V4().subVectors(lp2[3], lp2[2]).normalize();
+        const tipD = V5().subVectors(lp2[3], lp2[2]).normalize();
         sk.clusters.push({ Q: end2, D: tipD, level: 1, tip: true });
-        sk.clusters.push({ Q: lp2[2].clone(), D: V4().copy(d).add(V4(0, 0.25, 0)).normalize(), level: 1, tip: false });
+        sk.clusters.push({ Q: lp2[2].clone(), D: V5().copy(d).add(V5(0, 0.25, 0)).normalize(), level: 1, tip: false });
         if (sp !== SHRUB) {
           const side2 = across(d).multiplyScalar((s31 + k) % 2 ? -1 : 1);
           const joint = pathAt3(lp2, 0.46 + 0.12 * Math.sin(az22 * 2.4));
-          const outward = V4().copy(d).addScaledVector(side2, 1.12).addScaledVector(UP3, -0.58).normalize();
+          const outward = V5().copy(d).addScaledVector(side2, 1.12).addScaledVector(UP3, -0.58).normalize();
           const length2 = Math.min(lim.exit(joint, outward, 1.08), R2 * (0.44 + 0.13 * Math.cos(az22)));
           if (length2 > 0.19 * R2) {
             const elbow = joint.clone().addScaledVector(outward, length2 * 0.53).addScaledVector(UP3, -0.082 * length2);
             const tip = joint.clone().addScaledVector(outward, length2);
             sk.limbs.push({ pts: [joint, elbow, tip], rads: [lr2 * 0.46, lr2 * 0.25, 0.011], level: 2, fork: true });
-            sk.clusters.push({ Q: tip, D: V4().subVectors(tip, elbow).normalize(), level: 2, tip: true, fork: true });
+            sk.clusters.push({ Q: tip, D: V5().subVectors(tip, elbow).normalize(), level: 2, tip: true, fork: true });
           }
         }
         for (let j = 0; j < o.sec; j++) {
           const t = 0.32 + 0.58 * (j + 0.3 * r()) / o.sec, Q = pathAt3(lp2, t), side2 = across(d).multiplyScalar(j % 2 ? 1 : -1);
-          const bd2 = V4().copy(d).addScaledVector(side2, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
+          const bd2 = V5().copy(d).addScaledVector(side2, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
           const bl = Math.min(lim.exit(Q, bd2, 1), L2 * (0.42 + 0.14 * r()));
           if (bl < 0.08 * R2) continue;
-          const B2 = V4().copy(Q).addScaledVector(bd2, bl), bp2 = curve2(Q, B2, o.droop ? -o.droop : 0.08, o.wig * 0.8, r, 2);
+          const B2 = V5().copy(Q).addScaledVector(bd2, bl), bp2 = curve2(Q, B2, o.droop ? -o.droop : 0.08, o.wig * 0.8, r, 2);
           sk.limbs.push({ pts: bp2, rads: taper(bp2, Math.min(lr2 * 0.5, 0.05), 0.012), level: 2 });
-          sk.clusters.push({ Q: B2, D: V4().subVectors(bp2[2], bp2[1]).normalize(), level: 2, tip: true });
+          sk.clusters.push({ Q: B2, D: V5().subVectors(bp2[2], bp2[1]).normalize(), level: 2, tip: true });
         }
       }
-      sk.clusters.push({ Q: top2.clone(), D: V4().subVectors(top2, kink).normalize().add(UP3).normalize(), level: 1, tip: true, top: true });
+      sk.clusters.push({ Q: top2.clone(), D: V5().subVectors(top2, kink).normalize().add(UP3).normalize(), level: 1, tip: true, top: true });
     }
     return sk;
   }
   function pathAt(pts, y) {
     for (let i = 1; i < pts.length; i++) if (pts[i].y >= y) {
       const t = (y - pts[i - 1].y) / Math.max(pts[i].y - pts[i - 1].y, 1e-3);
-      return V4().lerpVectors(pts[i - 1], pts[i], t);
+      return V5().lerpVectors(pts[i - 1], pts[i], t);
     }
     return pts[pts.length - 1].clone();
   }
   function pathAt3(pts, t) {
     const f2 = t * (pts.length - 1), i = Math.min(Math.floor(f2), pts.length - 2);
-    return V4().lerpVectors(pts[i], pts[i + 1], f2 - i);
+    return V5().lerpVectors(pts[i], pts[i + 1], f2 - i);
   }
   function stemR(pts, rads, y) {
     for (let i = 1; i < pts.length; i++) if (pts[i].y >= y) return rads[i - 1] + (rads[i] - rads[i - 1]) * (y - pts[i - 1].y) / Math.max(pts[i].y - pts[i - 1].y, 1e-3);
@@ -39687,7 +40730,7 @@ void main(){
     const n6 = 7, pts = [];
     for (let i = 0; i <= n6; i++) {
       const f2 = i / n6, y = -0.35 + (H2 + 0.35) * f2;
-      pts.push(V4(Math.sin(f2 * 2.1 + 0.4) * o.wig * H2 * 0.04 + f2 * o.lean * H2, y, Math.cos(f2 * 1.7) * o.wig * H2 * 0.03 - o.wig * H2 * 0.03));
+      pts.push(V5(Math.sin(f2 * 2.1 + 0.4) * o.wig * H2 * 0.04 + f2 * o.lean * H2, y, Math.cos(f2 * 1.7) * o.wig * H2 * 0.03 - o.wig * H2 * 0.03));
     }
     const rads = pts.map((P4, i) => i === 0 ? o.trunk * 1.5 : o.trunk * Math.max(0.06, 1.04 - 1 * Math.max(P4.y, 0) / H2));
     rads[n6] = 0.02;
@@ -39700,21 +40743,21 @@ void main(){
         if (r() < o.skip) continue;
         const az2 = az0 + (j + (r() - 0.5) * 0.5) / per * TAU4;
         const reach2 = Math.max(0.3, crown2.r(y) - o.h * o.ov) * (0.8 + 0.3 * r()) * (f2 > 0.85 ? 0.8 : 1);
-        const d = V4(Math.cos(az2), o.tilt + (r() - 0.5) * 0.12, Math.sin(az2)).normalize();
-        const end2 = V4().copy(at4).addScaledVector(d, reach2);
+        const d = V5(Math.cos(az2), o.tilt + (r() - 0.5) * 0.12, Math.sin(az2)).normalize();
+        const end2 = V5().copy(at4).addScaledVector(d, reach2);
         end2.y -= o.droop * reach2;
         const bp2 = curve2(at4, end2, o.droop > 0 ? 0.05 : 0.1, o.wig * 0.5, r, 3), br = Math.min(stemR(pts, rads, y) * 0.5, 0.075);
         sk.limbs.push({ pts: bp2, rads: taper(bp2, br, 0.012), level: 1, f: f2 });
-        sk.clusters.push({ Q: end2, D: V4().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f2, reach: reach2, at: at4 });
+        sk.clusters.push({ Q: end2, D: V5().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f2, reach: reach2, at: at4 });
         for (let m = 0; m < (o.sub || 0); m++) {
           const t = 0.4 + 0.4 * (m + r() * 0.5) / o.sub;
-          const Q = t < 2 / 3 ? V4().lerpVectors(at4, bp2[2], t * 1.5) : pathAt3(bp2, t);
-          const bd2 = V4().copy(d).applyAxisAngle(UP3, (m % 2 ? 1 : -1) * (0.6 + 0.5 * r())).addScaledVector(UP3, o.tilt + 0.15).normalize();
-          const bl = reach2 * (1 - t) * (0.7 + 0.4 * r()) + 0.3, B2 = V4().copy(Q).addScaledVector(bd2, bl);
+          const Q = t < 2 / 3 ? V5().lerpVectors(at4, bp2[2], t * 1.5) : pathAt3(bp2, t);
+          const bd2 = V5().copy(d).applyAxisAngle(UP3, (m % 2 ? 1 : -1) * (0.6 + 0.5 * r())).addScaledVector(UP3, o.tilt + 0.15).normalize();
+          const bl = reach2 * (1 - t) * (0.7 + 0.4 * r()) + 0.3, B2 = V5().copy(Q).addScaledVector(bd2, bl);
           B2.y -= o.droop * bl;
           const sp2 = curve2(Q, B2, 0.08, o.wig * 0.6, r, 2);
           sk.limbs.push({ pts: sp2, rads: taper(sp2, br * 0.45, 0.01), level: 2, f: f2 });
-          sk.clusters.push({ Q: B2, D: V4().subVectors(sp2[2], sp2[1]).normalize(), level: 2, tip: true, f: f2, reach: bl, at: Q });
+          sk.clusters.push({ Q: B2, D: V5().subVectors(sp2[2], sp2[1]).normalize(), level: 2, tip: true, f: f2, reach: bl, at: Q });
         }
       }
     }
@@ -39722,16 +40765,16 @@ void main(){
     return sk;
   }
   function sprays(b2, c2, n6, h, spread, cell5, crown2, r, opts = {}) {
-    const D = c2.D, P1 = across(D), P22 = V4().crossVectors(D, P1);
+    const D = c2.D, P1 = across(D), P22 = V5().crossVectors(D, P1);
     for (let j = 0; j < n6; j++) {
       const a = j * 2.39996 + r() * 0.8, k = j === 0 && !opts.fan ? 0.15 : spread * (0.5 + 0.5 * r());
-      const U = V4().copy(D).multiplyScalar(Math.cos(k)).addScaledVector(P1, Math.sin(k) * Math.cos(a)).addScaledVector(P22, Math.sin(k) * Math.sin(a));
+      const U = V5().copy(D).multiplyScalar(Math.cos(k)).addScaledVector(P1, Math.sin(k) * Math.cos(a)).addScaledVector(P22, Math.sin(k) * Math.sin(a));
       U.addScaledVector(UP3, opts.rise === void 0 ? 0.25 : opts.rise).normalize();
       const out = crown2.normal(c2.Q).addScaledVector(UP3, opts.faceUp || 0.3);
       let F = out.addScaledVector(U, -out.dot(U));
       if (F.lengthSq() < 1e-4) F = across(U);
       F.normalize().applyAxisAngle(U, (r() - 0.5) * (opts.roll || 1.1));
-      const hh = h * (0.8 + 0.4 * r()), base3 = V4().copy(c2.Q).addScaledVector(U, -hh * (opts.back || 0.25)).add(V4((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, (r() - 0.5) * 0.3).multiplyScalar(j ? 0.82 : 0));
+      const hh = h * (0.8 + 0.4 * r()), base3 = V5().copy(c2.Q).addScaledVector(U, -hh * (opts.back || 0.25)).add(V5((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, (r() - 0.5) * 0.3).multiplyScalar(j ? 0.82 : 0));
       b2.card(base3, U, F, hh * (opts.w || 1) * (0.9 + 0.2 * r()), hh, cell5, r() < 0.5, crown2, r() < (opts.bend || 0.3) ? 0.08 + 0.05 * r() : 0, opts.ao || 1);
     }
   }
@@ -39739,9 +40782,9 @@ void main(){
     for (let j = 0; j < n6; j++) {
       const az2 = j * 2.39996 + r(), y = yr2[0] + (yr2[1] - yr2[0]) * (j + r()) / n6;
       const rad = (crown2.r ? crown2.r(y) : crown2.rx * Math.sqrt(Math.max(0, 1 - ((y - crown2.C.y) / crown2.ry) ** 2))) * (0.25 + 0.3 * r());
-      const Q = V4(Math.cos(az2) * rad, y, Math.sin(az2) * rad), U = V4(Math.cos(az2) * 0.5, 1, Math.sin(az2) * 0.5).normalize();
-      const F = V4(-Math.sin(az2), 0, Math.cos(az2)).applyAxisAngle(U, (r() - 0.5) * 0.8);
-      b2.card(V4().copy(Q).addScaledVector(U, -h * 0.5), U, F, h, h, cell5, r() < 0.5, crown2, 0, 0.85);
+      const Q = V5(Math.cos(az2) * rad, y, Math.sin(az2) * rad), U = V5(Math.cos(az2) * 0.5, 1, Math.sin(az2) * 0.5).normalize();
+      const F = V5(-Math.sin(az2), 0, Math.cos(az2)).applyAxisAngle(U, (r() - 0.5) * 0.8);
+      b2.card(V5().copy(Q).addScaledVector(U, -h * 0.5), U, F, h, h, cell5, r() < 0.5, crown2, 0, 0.85);
     }
   }
   var BROAD2 = {
@@ -39801,7 +40844,7 @@ void main(){
         const d = dirFrom(j * 2.4 + 0.9, 0.83 + 0.17 * j);
         const start = pathAt(stem.pts, tip.y - 0.85 - 0.44 * j);
         const end2 = start.clone().addScaledVector(d, o.h * (1.1 + 0.17 * j));
-        const joint = V4().lerpVectors(start, end2, 0.48).addScaledVector(UP3, 0.37);
+        const joint = V5().lerpVectors(start, end2, 0.48).addScaledVector(UP3, 0.37);
         b2.limb([start, joint, end2], [0.069, 0.044, 0.013], 3, barkShade, 0.4);
         sprays(b2, { Q: end2, D: d }, 5, o.h * 0.91, 1.17, o.cell, crown2, r, { fan: true, rise: 0.49 });
       }
@@ -39817,9 +40860,9 @@ void main(){
     b2.limb(lod ? [s31.pts[0], s31.pts[2], s31.pts[5], s31.pts[7]] : s31.pts, lod ? [s31.rads[0], s31.rads[2], s31.rads[5], s31.rads[7]] : s31.rads, lod ? 5 : 8, barkShade);
     if (!lod) b2.buttresses(s31);
     if (sp === 4 && !lod) for (let j = 0; j < 9; j++) {
-      const y = crown2.y0 * (0.3 + 0.68 * j / 9), at4 = pathAt(s31.pts, y), az2 = j * 2.1 + r(), d = V4(Math.cos(az2), 0.05, Math.sin(az2));
+      const y = crown2.y0 * (0.3 + 0.68 * j / 9), at4 = pathAt(s31.pts, y), az2 = j * 2.1 + r(), d = V5(Math.cos(az2), 0.05, Math.sin(az2));
       const length2 = 0.5 + 0.9 * r();
-      b2.limb([at4, V4().copy(at4).addScaledVector(d, length2)], [0.03, 8e-3], 3, () => 0.9);
+      b2.limb([at4, V5().copy(at4).addScaledVector(d, length2)], [0.03, 8e-3], 3, () => 0.9);
     }
     let i = 0;
     for (const L2 of sk.limbs) {
@@ -39837,38 +40880,38 @@ void main(){
       const h = o.h;
       if (c2.top) {
         for (let j = 0; j < 3; j++) {
-          const az2 = j * Math.PI / 3, U = V4(sp === 5 ? 0.35 : 0.04, 1, 0.02).normalize();
-          b2.card(V4().copy(c2.Q).addScaledVector(U, -h * 0.85), U, V4(Math.cos(az2), 0, Math.sin(az2)).cross(U).normalize(), h * 0.55, h, o.cell, j % 2 === 1, crown2, sp === 5 ? 0.12 : 0.04);
+          const az2 = j * Math.PI / 3, U = V5(sp === 5 ? 0.35 : 0.04, 1, 0.02).normalize();
+          b2.card(V5().copy(c2.Q).addScaledVector(U, -h * 0.85), U, V5(Math.cos(az2), 0, Math.sin(az2)).cross(U).normalize(), h * 0.55, h, o.cell, j % 2 === 1, crown2, sp === 5 ? 0.12 : 0.04);
         }
         continue;
       }
-      const D = c2.D, out = V4(D.x, 0, D.z).normalize(), hc2 = c2.level === 2 ? h * 0.85 : h;
+      const D = c2.D, out = V5(D.x, 0, D.z).normalize(), hc2 = c2.level === 2 ? h * 0.85 : h;
       if (sp === 4) {
         const nP = c2.level === 2 ? 3 : 6;
         for (let j = 0; j < nP; j++) {
           const ang = (j / Math.max(nP - 1, 1) - 0.5) * 2.9 + (r() - 0.5) * 0.4;
-          const U = V4().copy(out).applyAxisAngle(UP3, ang).addScaledVector(UP3, 0.1 + 0.18 * r()).normalize();
-          const F = V4(0, 1, 0).addScaledVector(U, -U.y).normalize().applyAxisAngle(U, (j % 2 ? 1 : -1) * (0.45 + 0.5 * r()));
+          const U = V5().copy(out).applyAxisAngle(UP3, ang).addScaledVector(UP3, 0.1 + 0.18 * r()).normalize();
+          const F = V5(0, 1, 0).addScaledVector(U, -U.y).normalize().applyAxisAngle(U, (j % 2 ? 1 : -1) * (0.45 + 0.5 * r()));
           const hh = hc2 * (0.85 + 0.35 * r()), t = 0.55 + 0.4 * r();
-          const base3 = V4().lerpVectors(c2.at, c2.Q, t).addScaledVector(U, -hh * 0.3).add(V4(0, (r() - 0.4) * 0.35, 0));
+          const base3 = V5().lerpVectors(c2.at, c2.Q, t).addScaledVector(U, -hh * 0.3).add(V5(0, (r() - 0.4) * 0.35, 0));
           b2.card(base3, U, F, hh * 0.95, hh, o.cell, r() < 0.5, crown2, r() < 0.3 ? 0.07 : 0);
         }
       } else if (sp === 5) {
         const nAlong = 4;
         for (let j = 0; j < nAlong; j++) {
-          const t = 0.25 + 0.75 * (j + 0.5) / nAlong, Q = V4().lerpVectors(c2.at, c2.Q, t);
-          const U = V4().copy(out).addScaledVector(UP3, -0.35 * t).applyAxisAngle(UP3, (j % 2 ? 0.55 : -0.55) * (0.6 + 0.4 * r())).normalize();
-          const F = V4(0, 1, 0).addScaledVector(out, 0.55).addScaledVector(U, -U.dot(V4(0, 1, 0).addScaledVector(out, 0.55))).normalize().applyAxisAngle(U, (r() - 0.5) * 0.9);
+          const t = 0.25 + 0.75 * (j + 0.5) / nAlong, Q = V5().lerpVectors(c2.at, c2.Q, t);
+          const U = V5().copy(out).addScaledVector(UP3, -0.35 * t).applyAxisAngle(UP3, (j % 2 ? 0.55 : -0.55) * (0.6 + 0.4 * r())).normalize();
+          const F = V5(0, 1, 0).addScaledVector(out, 0.55).addScaledVector(U, -U.dot(V5(0, 1, 0).addScaledVector(out, 0.55))).normalize().applyAxisAngle(U, (r() - 0.5) * 0.9);
           const hh = h * (0.9 + 0.3 * r());
-          b2.card(V4().copy(Q).addScaledVector(U, -hh * 0.45), U, F, hh * 0.95, hh, o.cell, r() < 0.5, crown2, r() < 0.5 ? 0.06 + 0.07 * r() : 0);
+          b2.card(V5().copy(Q).addScaledVector(U, -hh * 0.45), U, F, hh * 0.95, hh, o.cell, r() < 0.5, crown2, r() < 0.5 ? 0.06 + 0.07 * r() : 0);
         }
       } else {
-        sprays(b2, { Q: c2.Q, D: V4().copy(D).addScaledVector(UP3, 0.5).normalize() }, 4, hc2, 1.2, o.cell, crown2, r, { fan: true, rise: 0.3, faceUp: 0.4, back: 0.4, w: 0.9 });
+        sprays(b2, { Q: c2.Q, D: V5().copy(D).addScaledVector(UP3, 0.5).normalize() }, 4, hc2, 1.2, o.cell, crown2, r, { fan: true, rise: 0.3, faceUp: 0.4, back: 0.4, w: 0.9 });
       }
     }
     if (sp === 6) for (let j = 0; j < 3; j++) {
       const at4 = pathAt(s31.pts, crown2.y0 * (0.35 + 0.25 * j)), az2 = j * 2.4;
-      sprays(b2, { Q: at4, D: V4(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown2, r, { fan: true, ao: 0.9 });
+      sprays(b2, { Q: at4, D: V5(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown2, r, { fan: true, ao: 0.9 });
     }
     if (sp !== 6) fill(b2, sp === 5 ? 12 : 5, o.h * 1.2, o.cell, crown2, r, [crown2.y0 + 0.5, crown2.y1 - 1.5]);
     return b2.finish(o.cell);
@@ -39876,11 +40919,11 @@ void main(){
   function grassGeometry() {
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], idx = [];
     for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V4(Math.cos(a), 0, Math.sin(a)), side2 = V4(-out.z, 0, out.x);
+      const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side2 = V5(-out.z, 0, out.x);
       const at4 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half2 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
       const slip = [0.06, -0.08, -0.05, 0.09][k], up6 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at4 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V4(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        const r = at4 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
         p.push(out.x * r + side2.x * u, t * up6, out.z * r + side2.z * u);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
@@ -39907,7 +40950,7 @@ void main(){
       const side2 = k ? -1 : 1, a = side2 * 0.06, ca2 = Math.cos(a), sa2 = Math.sin(a), base3 = p.length / 3;
       for (const [sx3, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
         const lx2 = (sx3 - 0.5) * 1.8, x = lx2 * ca2, z = side2 * 0.07 - lx2 * sa2;
-        const N3 = V4(0, 0.71 * 5.06, side2 * 0.71), ao2 = 0.5 + 0.5 * t;
+        const N3 = V5(0, 0.71 * 5.06, side2 * 0.71), ao2 = 0.5 + 0.5 * t;
         p.push(x, t, z);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
@@ -42122,7 +43165,9 @@ void main() {
           uHasShore: { value: tunTex && m.shore ? 1 : 0 },
           // geomorphing (TERRAIN_VS): toward the parent's grid from K x size out to twice that, toward the grandparent's
           // from twice to four times, and the ease in after a late split (z, w: update)
-          uMorph: { value: new de(1 / (this.K * m.size), 1 / (2 * this.K * m.size), 0, 0) }
+          uMorph: { value: new de(1 / (this.K * m.size), 1 / (2 * this.K * m.size), 0, 0) },
+          uNearAir: { value: 0 }
+          // (NEAR_AIR: update)
         })
       });
       const mesh = new Ce(g, mat);
@@ -42401,8 +43446,10 @@ void main() {
         u.z = ee2;
         u.w = c2.ease2 ? ee2 : 0;
         m.visible = true;
-        m.matrix.makeTranslation(c2.center[0] - camC[0], c2.center[1] - camC[1], c2.center[2] - camC[2]);
+        const cx2 = c2.center[0] - camC[0], cy2 = c2.center[1] - camC[1], cz = c2.center[2] - camC[2];
+        m.matrix.makeTranslation(cx2, cy2, cz);
         m.matrixWorld.copy(m.matrix);
+        m.material.uniforms.uNearAir.value = !c2.sea && Math.hypot(cx2, cy2, cz) + 0.75 * m.material.uniforms.uSize.value + (c2.hmax - c2.hmin || 0) < 4900 ? 1 : 0;
       }
       this.updateScatter(camC);
       updateRoots(this, cm2);
@@ -42433,8 +43480,8 @@ void main() {
         const k = t.kind, x = t.ix, y = t.iy;
         if (k === "trees") d8[((y & 63) * 64 + (x & 63)) * 4] = v2;
         else if (k === "clumps" || k === "ftrees") {
-          const ch = k === "clumps" ? 1 : 2;
-          for (let b2 = 0; b2 < 4; b2++) for (let c2 = 0; c2 < 4; c2++) d8[((y * 4 + b2 & 63) * 64 + (x * 4 + c2 & 63)) * 4 + ch] = v2;
+          const ch = k === "clumps" ? 1 : 2, n6 = 4 >> ch - 1;
+          for (let b2 = 0; b2 < n6; b2++) for (let c2 = 0; c2 < n6; c2++) d8[((y * n6 + b2 & 63) * 64 + (x * n6 + c2 & 63)) * 4 + ch] = v2;
         } else if (k === "under") d9[((y & 63) * 64 + (x & 63)) * 2] = v2;
         else if (k === "corn") d9[((y & 63) * 64 + (x & 63)) * 2 + 1] = v2;
         else if (k === "grass") d10[((y & 63) * 64 + (x & 63)) * 2] = v2;
@@ -42606,7 +43653,7 @@ void main() {
       this.treeMat = this.farTreeR ? mk(1, sw, [-2, -1], { FOLIAGE: 1, FAR_ON: 1 }) : mk(1, [q.treeR * 0.8, q.treeR * 0.97], [-2, -1], { FOLIAGE: 1 });
       if (this.game.compactBoughs) {
         const m = this.treeMat;
-        this.lush = { trees: { geo: farLeafGeometry(true), mat: new Rn({
+        this.lush = { trees: { geo: plainLeafGeometry(true), mat: new Rn({
           vertexShader: m.vertexShader,
           fragmentShader: m.fragmentShader,
           side: m.side,
@@ -42650,7 +43697,7 @@ void main() {
           return part(g, variant + (style + 1) / 16);
         };
         this.carGeo = merge([one(0), one(1)]);
-        this.closeGeo = q.streetR ? Array.from({ length: FLEET_COUNT }, (_, k) => one(k & 1, false, k)) : [];
+        this.closeGeo = q.streetR || this.game.roadContacts ? Array.from({ length: FLEET_COUNT }, (_, k) => one(k & 1, false, k)) : [];
         this.carFarGeo = merge([one(0, true), one(1, true)]);
         this.trafficMat = mk(0, [1e8, 1e9], [-2, -1], { CAR: 1, GLOSS: 1, LAMPS: 1 });
         this.trafficMat.side = Mi;
@@ -43354,6 +44401,7 @@ void main() {
       }
       const standIn = this.farTreeR ? [this.farTreeR * 0.8, this.farTreeR * 0.95] : [q.treeR * 0.72, q.treeR * 0.95];
       this.clumpMat = mk(1, [q.clumpR * 0.82, q.clumpR * 0.98], standIn, Object.assign({ FOLIAGE: 1, STAND: 1 }, this.game.aerial && this.game.aerial.near ? { CLUMP: 1 } : {}));
+      initWood(this, mk, FAR_D0, FAR_KMIN);
       this.houseR = this.game.realBuildings ? q.houseR || 0 : 0;
       this.bldMat = mk(2, [q.bldR * 0.85, q.bldR * 0.98], this.houseR ? [this.houseR - 16, this.houseR] : [-2, -1], this.houseR ? { BLD: 1, COVER: 1 } : { BLD: 1 });
       this.bldMat.side = Mi;
@@ -43385,6 +44433,18 @@ void main() {
         side: Bn,
         uniforms: Object.assign({}, this.U, { uHouseFade: { value: new et(q.deckR - 40, q.deckR) }, uHouseR: { value: this.houseR || 420 } })
       }) : null;
+      const solid = (m, defines) => new Rn({
+        vertexShader: HOUSE_MASK_VS,
+        fragmentShader: DEPTH_FS,
+        defines,
+        uniforms: m.uniforms,
+        side: Bn,
+        colorWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 4
+      });
+      this.maskMat = !this.game.maskFirst ? {} : { houses: solid(this.houseMat, {}), decks: this.deckMat && solid(this.deckMat, { DECKS: 1 }) };
     }
     // A tile's street names lettered for its blades (feat.js nameSigns, LIT_FS SIGNS): a row 256 by 40 pixels to each
     // name, white on black (the shader reads it as a mask), the name in a bold narrow face with its kind of street
@@ -43429,7 +44489,9 @@ void main() {
       const bldR = clamp2(Math.max(q.bldR, alt * 2.4 + 300), q.bldR, q.bldR * 3);
       this.bldMat.uniforms.uFade.value.set(bldR * 0.85, bldR * 0.98);
       const kinds = [["trees", 8, q.treeR * 1.3, q.treeR], ["clumps", 6, q.clumpR * 1.1, q.clumpR], ["buildings", 7, bldR]];
-      if (this.farTreeR) kinds.push(["ftrees", 6, this.farTreeR * 1.1, this.farTreeR]);
+      const outlines2 = !!this.woodReady && this.U.uSunCol.value.x > 0.06;
+      const treesOut = this.farTreeR || (outlines2 ? this.woodReach : 0);
+      if (treesOut) kinds.push(["ftrees", 7, treesOut * 1.1, treesOut]);
       if (this.deckMat) {
         const deckR = clamp2(Math.max(q.deckR, alt * 2.4 + 300), q.deckR, q.deckR * 2);
         this.deckReach = deckR;
@@ -43447,7 +44509,7 @@ void main() {
       if (this.powerR) kinds.push(["power", 6, ...ask(this.powerR)], ["pwires", 6, Math.min(this.powerR, 3e3)]);
       if (this.boardR) kinds.push(["boards", 7, ...ask(this.boardR)]);
       const [bx2, by2] = this.aheadMap || [0, 0], b2 = bx2 * bx2 + by2 * by2;
-      for (const [kind, level, rad, shows] of kinds) {
+      if (this.frame % 2 === 0 || this.frame - this.relocated < 4) for (const [kind, level, rad, shows] of kinds) {
         if (alt > Math.max(shows ? rad : 0, (shows || rad) * 1.2)) continue;
         const s31 = ROOT / (1 << level);
         const reach2 = Math.sqrt(Math.max(rad * rad - alt * alt, 0)) + s31 * 0.75;
@@ -43480,6 +44542,9 @@ void main() {
       }
       const vis = this.visScatter;
       vis.length = 0;
+      const snowy = !!this.lush?.trees && this.U.uWinter.value > 0.5 && this.U.uSunCol.value.x > 0.06;
+      if (snowy && !this.forkRequest) requestWinter(this);
+      if (!this.woodRequest && this.lush?.clumps && this.U.uSunCol.value.x > 0.06 && (this.game.compactBoughs ? this.game.boughsReady : this.game.twigsReady)) requestWood(this);
       let release = 64;
       for (const [key4, t] of this.scatter) {
         if (t.state !== "ready") continue;
@@ -43498,16 +44563,20 @@ void main() {
               g2.dispose();
             }
             if (t.leafy) {
-              const g2 = t.mesh.geometry === t.leafy.geo ? t.leafy.plain : t.leafy.geo;
-              for (const [name, attr] of Object.entries(g2.attributes)) if (!attr.isInstancedBufferAttribute) g2.deleteAttribute(name);
-              g2.setIndex(null);
-              g2.dispose();
+              for (const g2 of [t.leafy.plain, t.leafy.geo, t.leafy.bare]) {
+                if (!g2 || t.mesh.geometry === g2) continue;
+                for (const [name, attr] of Object.entries(g2.attributes)) if (!attr.isInstancedBufferAttribute) g2.deleteAttribute(name);
+                g2.setIndex(null);
+                g2.dispose();
+              }
             }
             if (t.nameMat) {
               t.nameMat.dispose();
               t.nameTex.dispose();
               t.nameMat = t.nameTex = null;
             }
+            if (t.mask) this.scene.remove(t.mask);
+            if (t.nm) for (const m of t.nm) releaseLimbs(m);
             for (const m of [t.mesh].concat(t.nm || [], t.parts || [])) {
               this.scene.remove(m);
               if (m.dispose) m.dispose();
@@ -43527,8 +44596,9 @@ void main() {
           continue;
         }
         if (t.mesh) {
-          t.show = !stale && this.frame - t.cur < 3;
+          t.show = !stale && this.frame - t.cur < 3 && (t.kind !== "ftrees" || !!treesOut);
           t.mesh.visible = t.show;
+          if (t.mask) t.mask.visible = false;
           if (t.parts) for (const pm of t.parts) pm.visible = t.show;
           if (t.show) {
             t.d = Math.hypot(t.mid[0] - camC[0], t.mid[1] - camC[1], t.mid[2] - camC[2]);
@@ -43543,12 +44613,16 @@ void main() {
             vis.push(t);
             if (t.leafy) {
               const ready = this.game.compactBoughs ? this.game.boughsReady : this.game.twigsReady;
-              const on2 = !!ready && this.U.uSunCol.value.x > 0.06 && this.U.uWinter.value === 0;
-              if (on2 !== t.lushOn) {
+              const on2 = this.U.uSunCol.value.x > 0.06 && (t.kind === "clumps" ? !!this.woodReady : !!ready && this.U.uWinter.value === 0);
+              const winter = t.kind === "ftrees" ? outlines2 && this.outline : this.bare;
+              const bare = snowy && !!ready && t.kind !== "clumps" && !!winter;
+              if (on2 !== t.lushOn || bare !== t.bareOn) {
                 t.lushOn = on2;
+                t.bareOn = bare;
                 const v2 = t.leafy;
-                t.mesh.geometry = on2 ? v2.geo : v2.plain;
-                t.mesh.material = on2 ? this.lush[t.kind].mat : v2.mat;
+                if (bare) v2.bare ?? (v2.bare = winterTile(v2.plain, winter.geo));
+                t.mesh.geometry = bare ? v2.bare : on2 ? v2.geo : v2.plain;
+                t.mesh.material = bare ? winter.mat : on2 ? this.lush[t.kind].mat : v2.mat;
               }
             }
             if (t.kind === "cars" && t.parts) {
@@ -43557,7 +44631,7 @@ void main() {
             }
             if (t.kind === "ftrees") {
               const dn2 = Math.max(1, t.d - t.rad);
-              t.plain = t.d + t.rad > q.treeR * 0.7 - 25;
+              t.plain = t.d + t.rad > q.treeR * (this.woodReach ? 0.59 : 0.7) - 25;
               t.mesh.visible = t.plain;
               const k = Math.min(1, Math.pow(FAR_D0 / dn2, 1.25)) + 0.03;
               let lo3 = 0, hi3 = t.n;
@@ -43567,7 +44641,9 @@ void main() {
                 else hi3 = md;
               }
               t.mesh.count = k < 1 ? lo3 : t.n;
+              t.mesh.geometry.setDrawRange(0, t.lushOn ? farSpan(dn2) : Infinity);
             }
+            if (t.kind === "clumps") t.mesh.geometry.setDrawRange(0, !t.lushOn && this.U.uSunCol.value.x > 0.22 ? foldSpan(this.clumpGeo, t.d - t.rad) : Infinity);
             if (t.kind === "trees") {
               const near2 = !!this.leafR && t.d - t.rad < this.leafR + (t.near ? 40 : 10);
               if (near2 !== t.near) {
@@ -43585,12 +44661,16 @@ void main() {
                 for (const m of t.nm) {
                   m.geometry.setDrawRange(0, day ? Infinity : m.userData.nightIndexCount);
                   const lv2 = m.userData.lod, old = lv2 === "hi" || lv2 === "mid";
-                  m.visible = m.userData.want = m.count > 0 && (hi3 || lv2 === "mid" || lv2 === "bough") && (fine || old);
-                  m.userData.cast = old && fine;
+                  const forks = !!t.bareOn && m.userData.species < 4;
+                  const sprays2 = fine && !forks;
+                  if (old) hangLimbs(m, this, forks);
+                  m.visible = m.userData.want = m.count > 0 && (hi3 || lv2 === "mid" || lv2 === "bough") && (sprays2 || old);
+                  m.userData.cast = old && sprays2;
                 }
               } else if (t.nm) for (const m of t.nm) m.visible = m.userData.want = false;
             }
           } else if (t.nm) for (const m of t.nm) m.visible = m.userData.want = false;
+          if (!t.show) continue;
           t.mesh.matrix.copy(t.basis);
           t.mesh.matrix.elements[12] = t.center[0] - camC[0];
           t.mesh.matrix.elements[13] = t.center[1] - camC[1];
@@ -43603,6 +44683,10 @@ void main() {
           if (t.parts) for (const pm of t.parts) {
             pm.matrix.copy(t.mesh.matrix);
             pm.matrixWorld.copy(t.mesh.matrix);
+          }
+          if (t.mask) {
+            t.mask.matrix.copy(t.mesh.matrix);
+            t.mask.matrixWorld.copy(t.mesh.matrix);
           }
         }
       }
@@ -43692,6 +44776,10 @@ void main() {
           t.mesh.geometry = t.fullHouse;
           if (nearPass && t.mesh.visible) drawHouses(t, this.game.camera, this.houseR);
         }
+        if (t.mask) {
+          t.mask.visible = nearPass && t.mesh.visible;
+          t.mask.geometry = t.mesh.geometry;
+        }
         if (t.near && t.nm) for (const m of t.nm) m.visible = on2 && m.userData.want && !m.userData.cast;
       }
     }
@@ -43765,6 +44853,7 @@ void main() {
         m.visible = false;
         m.userData.lod = lod;
         m.userData.want = false;
+        m.userData.species = s31;
         m.userData.nightIndexCount = geo.userData.nightIndexCount;
         m.userData.list = Uint32Array.from(L2);
         m.userData.drawn = new Uint32Array(L2.length);
@@ -43872,6 +44961,13 @@ void main() {
         t.rad = rad2 + 2;
         t.kind = m.kind;
         this.scene.add(mesh2);
+        if (this.maskMat?.[m.kind]) {
+          const k = t.mask = new Ce(g, this.maskMat[m.kind]);
+          k.matrixAutoUpdate = false;
+          k.visible = false;
+          k.renderOrder = -10;
+          this.scene.add(k);
+        }
         if (m.kind === "houses") {
           t.houseRanges = houseRanges(h);
           if (t.houseRanges) t.fullHouse = g;
@@ -44220,7 +45316,12 @@ void main() {
     /* glsl */
     `
 attribute vec3 aCol;
+#ifdef LEAF_CARDS
+attribute vec4 aTuv;       // (far_leaves.js) on the bough's picture (x under 0: bark), its place in the order they stay in, its part
+#define aPart aTuv.w
+#else
 attribute float aPart;
+#endif
 #ifdef STREET_SIGN
 uniform vec3 uSunCol;
 ${MOUNT}
@@ -44259,7 +45360,12 @@ uniform vec2 uFadeIn;
 uniform float uTime;
 #endif
 #ifdef FOLIAGE
+#ifdef WOODLINE
+${ATMOS}
+varying vec3 vT,vS,vSunE,vLd;
+#else
 uniform vec3 uCam, uSunCol;
+#endif
 ${VEG_VS}
 flat varying vec2 vVeg;
 #endif
@@ -44267,10 +45373,16 @@ flat varying vec2 vVeg;
 flat varying vec2 vVeg;    // its share of its coverage (VEG_FS): a box as it comes in over its building's model, a pole,
                            // a car, a sign or a tower as it goes at its reach
 #endif
-#if defined(FARTREE) || defined(COMPACT_BOUGHS)
+#if defined(FARTREE) || defined(LEAF_CARDS)
 attribute vec3 aPos2;      // the far crown's shape for an evergreen (forest.js farTreeGeometry), its normal and colour
 attribute vec3 aNor2;
 attribute vec3 aCol2;
+#endif
+#ifdef WIDE_LINE
+uniform vec2 uWideStart;
+#endif
+#if defined(STAND) || defined(WOODLINE)
+attribute vec3 aFold, aFoldN;      // where its points draw together far off (forest.js canopyGeometry)
 #endif
 #ifdef FARTREE
 attribute float aRank;     // its place in its tile's shuffled list (0..1): kept where the share kept is over it
@@ -44311,7 +45423,7 @@ void main() {
   vCol2 = vec3(0.0);
   vec3 sc = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
   vec3 nl = normal;
-  #if defined(FARTREE) || defined(COMPACT_BOUGHS)
+  #if defined(FARTREE) || defined(LEAF_CARDS)
     if (aInst.y > 0.5) { pos = aPos2; nl = aNor2; }       // an evergreen's crown from the same vertices
   #endif
   #ifdef BLD
@@ -44396,7 +45508,7 @@ void main() {
     float jit = fract(aInst.x * 7.77 + 0.31 + aInst.y * 0.13);
     float reach = 1.0;
   #else
-    #if defined(FARTREE) || defined(COMPACT_BOUGHS)
+    #if defined(FARTREE) || defined(LEAF_CARDS)
       float keep = 1.0;
     #elif defined(POLE)
       // (a utility pole: the pole itself, its transformer or lamp by aInst.y, and the old pole beside it by aInst.z)
@@ -44412,6 +45524,12 @@ void main() {
     float reach = 1.0;
   #endif
   float dc = length(wc.xyz);
+  ${LEAF_CARDS_FAR}
+  #if defined(STAND) && !defined(WOODLINE)
+    // (by day: against the lights of the night the woods keep every point)
+    float folded = smoothstep(${FOLD[0].toFixed(1)}, ${FOLD[1].toFixed(1)}, dc) * smoothstep(.06, .22, uSunCol.r);
+    pos = mix(pos, aFold, folded); nl = mix(nl, aFoldN, folded);
+  #endif
   // an instance is there or not: it switches at its own distance inside each band (a building's reach depends on its
   // size), and never grows or shrinks.  The skyline takes a big building over where the box tiles leave it: all its
   // boxes out to uSky.x (SKY1), then its tallest and widest (SKY2)
@@ -44461,6 +45579,11 @@ void main() {
     #ifdef STAND
       // a stand of woods: in from where the trees thin out, out to its own reach, each at its own distance
       float fi = mix(uFadeIn.x, uFadeIn.y, jit), fo = mix(uFade.x, uFade.y, jit);
+      #ifdef WIDE_LINE
+        // A collective stand stays put until the tile of individual
+        // crowns in front of it is actually drawn.
+        fi=mix(fi,mix(uWideStart.x,uWideStart.y,jit),vegIn(wc.xyz,8,2));
+      #endif
       c = smoothstep(fi - 25.0, fi + 25.0, dc) * (1.0 - smoothstep(fo - 50.0, fo + 50.0, dc));
       #ifdef CLUMP
         // seen from above, the woods are their aerial photographs on the ground: a clump of crowns stands only where
@@ -44504,10 +45627,12 @@ void main() {
     // and a stand of woods, many deep, less (aInst.y: an evergreen; a far crown's lobes and a stand's are its parts 0
     // and 2 whatever its kind)
     #if defined(STAND)
-      if (uWinter > 0.5 && aInst.y < 0.5) vVeg.x *= 0.7;
+      #ifndef WOODLINE
+        if (uWinter > 0.5 && aInst.y < 0.5) vVeg.x *= 0.7;
+      #endif
     #elif defined(FARTREE)
       if (uWinter > 0.5 && aInst.y < 0.5 && aPart < 1.5) vVeg.x *= 0.55;
-    #else
+    #elif !defined(WINTER_CROWN)
       if (uWinter > 0.5 && aInst.y < 0.5 && aPart < 1.5) vVeg.x *= 0.3;
     #endif
   #endif
@@ -44556,7 +45681,7 @@ void main() {
   #if defined(LANDMARK) && !defined(ROTOR)
     if (aInst.y > 0.0) vCol *= aInst.yzw;       // a tank in its own paint (tanks_far.js)
   #endif
-  #if defined(FARTREE) || defined(COMPACT_BOUGHS)
+  #if defined(FARTREE) || defined(LEAF_CARDS)
     if (aInst.y > 0.5) vCol = aCol2;
   #endif
   #ifdef FOLIAGE
@@ -44569,7 +45694,13 @@ void main() {
         vec3 Pa = uCam + (modelMatrix * (instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0))).xyz;
         vec2 st = autumnStage(ag, fract(aInst.x * 13.37 + 0.21), ${R.toFixed(1)} - length(Pa.yz));
         float lum = dot(vCol, vec3(0.2126, 0.7152, 0.0722)) / 0.0749;
-        vCol = mix(vCol, autumnPeak(ag, fract(aInst.x * 29.71 + 0.67)) * lum, st.x);
+        vec3 peak = autumnPeak(ag, fract(aInst.x * 29.71 + 0.67)) * lum;
+        #if defined(LEAF_CARDS) && !defined(WINTER_CROWN) && !defined(COMPACT_BOUGHS)
+          // The close leaves carry the warm tip tint in TREE_FS.
+          // Match their transmitted colour as each tree turns.
+          peak *= vec3(1.352,1.362,1.115);
+        #endif
+        vCol = mix(vCol, peak, st.x);
         vCol = mix(vCol, vec3(0.060, 0.052, 0.046) * lum, st.y * 0.35);
       }
     }
@@ -44596,6 +45727,7 @@ void main() {
       if (aPart < 1.5) vCol *= 1.0 + 0.15 * sin(position.x * 1.3 + aInst.x * 40.0) * sin(position.z * 1.1 + position.y * 0.9 + aInst.x * 23.0);
     #endif
   #endif
+  ${WOODLINE_VS}
   #ifdef FARTREE
     // farther out, in the colours of the photographs where it stands (none at the plain crowns' hand-over, all by 1.5 km)
     float kPh = smoothstep(450.0, 1500.0, dc);
@@ -44606,7 +45738,9 @@ void main() {
     }
   #endif
   ${LEAF_CARDS_PLACE}
+  #ifndef WOODLINE
   vAux = aInst.x;
+  #endif
   #ifdef CAR
     if (aCol.r < -8.5) { vCol = aCol; vStyle = 9.0; }        // a number plate: where across it (cars.js plateUV)
     else if (aCol.r < -4.5) { vCol = vec3(0.45, 0.42, 0.36); vStyle = 5.0; }
@@ -44735,6 +45869,147 @@ void main() {
       return n6 !== this.ids.length;
     }
   };
+
+  // src/road_sun.js
+  var ROAD_SUN_SIZE = 768;
+  var ROAD_SUN_RADIUS = 68;
+  function roadSun(g, params2, maxTexture, memory, cores, saveData) {
+    return g.qualityName === "low" && !g.software && !saveData && maxTexture >= 8192 && memory >= 4 && cores >= 4 && !g.quality.leafR && !g.quality.shadow && !params2.has("shadow") && !/(^|,)shadow:/.test(params2.get("qo") || "");
+  }
+  function streetCaster(kind) {
+    return kind === "houses" || kind === "decks" || kind === "trees" || kind === "poles" || kind === "cars" || kind === "rails" || kind === "boards" || kind === "under";
+  }
+  var RoadSun = class {
+    constructor() {
+      this.eye = new Float64Array(3);
+      this.forward = new Float64Array(3);
+      this.casters = /* @__PURE__ */ new Set();
+      this.matrix = new Ht();
+      this.shift = new Ht();
+      this.valid = false;
+    }
+    // The city models are streamed independently of terrain tiles.
+    // Refresh even while parked at a fixed time of day.
+    render(g, agl, weight) {
+      const { player: p, U, terrain: t, shadowTick: tick } = g;
+      const sun = smoothstep(0.06, 0.22, U.uSunCol.value.x);
+      U.uShadowInfo2.value.z = 0;
+      const strength = 0.915 * weight * sun * (1 - smoothstep(54, 107, agl));
+      U.uShadowInfo.value.z = strength;
+      if (strength < 1e-3) {
+        this.valid = false;
+        return;
+      }
+      const garden = g.harbor?.garden?.drawing;
+      const posts = t.lanterns?.drawing.length, stops = t.busStops?.drawing.length;
+      const changed = this.boughs !== g.boughsReady || this.boston !== U.uBoston.value || this.sites !== U.uHistoric.value || this.fenway !== U.uFenway.value || this.garden !== garden || this.posts !== posts || this.stops !== stops;
+      if (changed || this.needsDraw(p, U, t.visScatter, agl, tick)) {
+        g.shadowPass(0, agl);
+        this.record(p, U, t.visScatter, agl, tick);
+        this.boughs = g.boughsReady;
+        this.boston = U.uBoston.value;
+        this.sites = U.uHistoric.value;
+        this.fenway = U.uFenway.value;
+        this.garden = garden;
+        this.posts = posts;
+        this.stops = stops;
+      } else {
+        this.project(p.camC, U.uShadowMat.value);
+      }
+    }
+    record(p, U, tiles, agl, tick) {
+      this.eye.set(p.camC);
+      this.forward.set(p.fwd);
+      this.agl = agl;
+      this.tick = tick;
+      this.lamp = U.uSunPos.value.x;
+      this.winter = U.uWinter.value;
+      this.range = U.uVegBand.value.z;
+      this.parked = U.uParked.value;
+      this.casters.clear();
+      for (const t of tiles) if (streetCaster(t.kind)) this.casters.add(t.mesh.id);
+      this.matrix.copy(U.uShadowMat.value);
+      this.valid = true;
+    }
+    needsDraw(p, U, tiles, agl, tick) {
+      if (!this.valid || this.tick >= tick || this.winter !== U.uWinter.value || this.range !== U.uVegBand.value.z) return true;
+      const c2 = p.camC, a = this.eye, f2 = p.fwd, h = this.forward;
+      const move = (c2[0] - a[0]) ** 2 + (c2[1] - a[1]) ** 2 + (c2[2] - a[2]) ** 2;
+      const turn = (f2[0] - h[0]) ** 2 + (f2[1] - h[1]) ** 2 + (f2[2] - h[2]) ** 2;
+      const lamp2 = Math.abs(U.uSunPos.value.x - this.lamp);
+      const height2 = Math.abs(agl - this.agl);
+      if (move > 16 ** 2 || turn > 0.54 ** 2 || lamp2 > 320 || height2 > 16) return true;
+      if (tick - this.tick < 6) return false;
+      if (move > 8 ** 2 || turn > 0.27 ** 2 || lamp2 > 120 || height2 > 8 || Math.abs(U.uParked.value - this.parked) > 0.01) return true;
+      let n6 = 0;
+      for (const t of tiles) if (streetCaster(t.kind)) {
+        if (!this.casters.has(t.mesh.id)) return true;
+        ++n6;
+      }
+      return n6 !== this.casters.size;
+    }
+    project(camera, dest) {
+      const a = this.eye;
+      this.shift.makeTranslation(camera[0] - a[0], camera[1] - a[1], camera[2] - a[2]);
+      return dest.copy(this.matrix).multiply(this.shift);
+    }
+  };
+  var BOUGH_DEPTH_VS = (
+    /* glsl */
+    `
+  ${SP_GLSL}
+  attribute vec4 aInst, aTuv;
+  attribute vec3 aPos2;
+  uniform vec4 uVegBand;
+  varying vec2 vBranch;
+  #ifdef WINTER_CROWN
+    flat varying float vFork;
+  #endif
+  void main(){
+    vec3 foot=(modelMatrix * vec4(instanceMatrix[3].xyz,1.)).xyz;
+    float r=length(foot)/uVegBand.z;
+    if (r>.96 || fract(aInst.x*13.13+.71)>max(.4,1.9-1.75*r)) {
+      gl_Position=vec4(0.,0.,2.,1.);
+      return;
+    }
+    ${BOUGH_SPECIES}
+    vBranch=aTuv.x<-.5 ? vec2(-1.) : ${COMPACT_UV};
+    #ifdef WINTER_CROWN
+      vFork=0.;
+      if(aInst.y<.5 && aTuv.x>-.5) {
+        ${FORK_UV}
+        vBranch=branchUV;
+        vFork=1.;
+      }
+    #endif
+    vec3 p=(aInst.y>.5 ? aPos2 : position)*SP_FIT[int(aInst.z+.5)];
+    gl_Position=projectionMatrix*viewMatrix*(modelMatrix*(instanceMatrix*vec4(p,1.)));
+  }
+`
+  );
+  var BOUGH_DEPTH_FS = (
+    /* glsl */
+    `
+  uniform sampler2D uTwigTex;
+  varying vec2 vBranch;
+  #ifdef WINTER_CROWN
+    flat varying float vFork;
+    uniform sampler2D uForks;
+  #endif
+  void main(){
+    #ifdef WINTER_CROWN
+      vec2 dxB=dFdx(vBranch),dyB=dFdy(vBranch);
+      float alpha=vFork>.5 ? textureGrad(uForks,vBranch,dxB,dyB).r :
+        textureGrad(uTwigTex,vBranch,dxB,dyB).a;
+      if(vBranch.x>-.5 && alpha<(vFork>.5?.27:.54))discard;
+    #else
+      float a=texture2D(uTwigTex,vBranch).a;
+      if(vBranch.x>-.5 && a<.54)discard;
+    #endif
+    gl_FragColor=vec4(0.);
+  }
+`
+  );
 
   // src/sky.js
   var XE = L / 2 - 5e3;
@@ -45308,7 +46583,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
   );
 
   // src/copley_type.js
-  var rows3 = [
+  var rows4 = [
     [4096, "THE PUBLIC LIBRARY OF THE CITY OF BOSTON  \xB7  BUILT BY THE PEOPLE AND DEDICATED TO THE ADVANCEMENT OF LEARNING  \xB7  A D MDCCCLXXXVIII"],
     [4096, "THE COMMONWEALTH REQUIRES THE EDUCATION OF THE PEOPLE AS THE SAFEGUARD OF ORDER AND LIBERTY"],
     [2048, "MDCCCLII   \xB7   FOUNDED THROUGH THE MUNIFICENCE AND PUBLIC SPIRIT OF CITIZENS"],
@@ -45328,15 +46603,15 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     [512, "IN BOSTON"],
     [512, "WELCOME"]
   ];
-  var textWidths = rows3.map((a) => a[0]);
+  var textWidths = rows4.map((a) => a[0]);
   var rowHeight = 96;
-  var printRatio = rowHeight / (rowHeight * rows3.length);
+  var printRatio = rowHeight / (rowHeight * rows4.length);
   var cache = /* @__PURE__ */ new WeakMap();
   function stoneType(renderer) {
     if (cache.has(renderer)) return cache.get(renderer);
     const scale2 = Math.min(1, renderer.capabilities.maxTextureSize / 4096);
     const page = document.createElement("canvas");
-    const w = page.width = 4096 * scale2, h = page.height = rows3.length * rowHeight * scale2;
+    const w = page.width = 4096 * scale2, h = page.height = rows4.length * rowHeight * scale2;
     const c2 = page.getContext("2d");
     c2.fillStyle = "black";
     c2.fillRect(0, 0, w, h);
@@ -45344,7 +46619,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     c2.textAlign = "center";
     c2.textBaseline = "middle";
     c2.scale(scale2, scale2);
-    for (const [i, [span7, line, font]] of rows3.entries()) {
+    for (const [i, [span7, line, font]] of rows4.entries()) {
       c2.save();
       c2.font = "bold 81px " + (font || "Georgia");
       c2.translate(span7 * 0.5, rowHeight * (i + 0.544));
@@ -45367,8 +46642,8 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
 
   // src/copley_beds.js
   var tau6 = Math.PI * 2;
-  function plant(spires) {
-    const p = [], f2 = [], idx = [], far = [];
+  function plant(spires, compact) {
+    const p = [], f2 = [], idx = [], far = [], detail = [];
     const at4 = (a, r, y) => [r * Math.cos(a), y, r * Math.sin(a)];
     const add4 = (a, b2) => a.map((v4, i) => v4 + b2[i]);
     function v2(q, part, light, u = 0) {
@@ -45385,18 +46660,21 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       const phase = 0.52 + 0.406 * rand();
       let last, start;
       for (let j = 0; j <= 3; j++) {
-        const t = j / 3, fold = w * (0.053 + 0.919 * Math.sin(Math.PI * t));
+        const t = j / 3, fold2 = w * (0.053 + 0.919 * Math.sin(Math.PI * t));
         const r = 0.029 + t * t * 0.117 + reach2 * t * 0.73;
         const y = tip * t + 0.593 * k * t * (1 - t) - 0.022;
         const core2 = at4(a, r, y);
         const row = [-1, 0, 1].map((side2) => {
-          const off = at4(a + 1.5708, side2 * fold, Math.abs(side2) * fold * (side2 * 0.245 - 0.437));
+          const off = at4(a + 1.5708, side2 * fold2, Math.abs(side2) * fold2 * (side2 * 0.245 - 0.437));
           return v2(add4(core2, off), 0, (0.48 + 0.716 * t) * phase, side2);
         });
         if (j) for (let h = 0; h < 2; h++)
           idx.push(last[h], row[h], row[h + 1], row[h + 1], last[h + 1], last[h]);
         if (j === 0) start = row[1];
-        if (j === 3) far.push(start, last[0], last[2], last[0], row[1], last[2]);
+        if (j === 3) {
+          far.push(start, last[0], last[2], last[0], row[1], last[2]);
+          if (compact) detail.push(start, last[0], last[2], last[0], row[1], last[2]);
+        }
         last = row;
       }
     }
@@ -45414,14 +46692,17 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       join(foot2, knee);
       join(knee, ring(1, 31e-4, 3, 0, 1));
       far.push(foot2[0], foot2[1], knee[0]);
+      if (compact) detail.push(foot2[0], foot2[1], knee[0], knee[0], knee[1], foot2[1]);
       if (spires) {
         const tint = 0.72 + rand() * 0.441;
         let last = ring(0.684, 9e-3, 5, 2, 0.54);
         const base3 = last;
+        let shoulder2;
         for (let l = 0; l < 6; l++) {
           const t = 0.702 + l * 0.055;
           const next = ring(t, 0.024 * (1 - 0.128 * l), 5, 2, tint * (0.67 + 0.11 * l));
           join(last, next);
+          if (l === 1) shoulder2 = next;
           for (let j = 0; j < 5; j++) {
             const u = tau6 * (j / 5 + l * 0.11);
             const petal2 = v2(
@@ -45430,8 +46711,26 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
               tint * (0.703 + 0.641 * rand())
             );
             idx.push(next[j], next[(j + 1) % 5], petal2);
+            if (compact && l % 2 === 0) detail.push(next[j], next[(j + 1) % 5], petal2);
           }
           last = next;
+        }
+        if (compact) for (let j = 0; j < 5; j++) {
+          const k = (j + 1) % 5;
+          detail.push(
+            base3[j],
+            base3[k],
+            shoulder2[j],
+            base3[k],
+            shoulder2[k],
+            shoulder2[j],
+            shoulder2[j],
+            shoulder2[k],
+            last[k],
+            shoulder2[j],
+            last[k],
+            last[j]
+          );
         }
         for (let j = 0; j < 3; j++) {
           const angle2 = j * tau6 / 3;
@@ -45450,6 +46749,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
           const l = petal2(-0.218, 0.836), r2 = petal2(0.218, 0.841), tip = petal2(0, 1);
           const inner = rim3[j], base3 = v2(add4(head, at4(u, 0.013, 0)), 2, 0.644, 0);
           idx.push(disk, inner, rim3[(j + 1) % 10], base3, l, tip, base3, tip, r2);
+          if (compact) detail.push(disk, inner, rim3[(j + 1) % 10], base3, l, tip, base3, tip, r2);
           if (j % 2 === 0) outline3.push(tip);
         }
         for (let j = 0; j < 5; j++) far.push(disk, outline3[j], outline3[(j + 1) % 5]);
@@ -45462,7 +46762,11 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     g.userData.far = far.length;
     g.setIndex(idx.concat(far));
     g.computeVertexNormals();
-    g.setDrawRange(0, idx.length);
+    if (compact) {
+      g.setIndex(detail.concat(far));
+      g.userData.close = detail.length;
+    }
+    g.setDrawRange(0, g.userData.close);
     return g;
   }
   var PLANTER_VS = (
@@ -45528,7 +46832,7 @@ void main(){
 }
 `
   );
-  function bedGeometry(beds) {
+  function bedGeometry(beds, compact = false) {
     const groups = Array.from({ length: 6 }, () => []), co3 = Math.cos(0.369), sn4 = Math.sin(0.369);
     const palette = [
       [16233280, 16377441, 15042973, 16772565, 15297161],
@@ -45566,7 +46870,8 @@ void main(){
       }
     }
     return groups.map((a, i) => {
-      const g = plant(i % 2 === 1);
+      const g = plant(i % 2 === 1, compact);
+      g.userData.compact = compact;
       const b2 = new Zh(new Float32Array(a), 12);
       for (const [j, name] of ["aRoot", "aBloom", "aLeaf"].entries())
         g.setAttribute(name, new Wi(b2, 4, j * 4));
@@ -45579,7 +46884,8 @@ void main(){
     });
   }
   function sow(game2, item) {
-    if (!item?.site.beds?.length || game2.software || game2.qualityName === "low") return;
+    if (!item?.site.beds?.length || game2.software) return;
+    const compact = game2.qualityName === "low";
     const material = new Rn({
       vertexShader: PLANTER_VS,
       fragmentShader: PLANTER_FS,
@@ -45587,7 +46893,7 @@ void main(){
       uniforms: game2.U,
       defines: game2.terrain.defines
     });
-    item.beds = bedGeometry(item.site.beds).map((g) => {
+    item.beds = bedGeometry(item.site.beds, compact).map((g) => {
       const patch2 = new Ce(g, material);
       patch2.frustumCulled = true;
       patch2.matrixAutoUpdate = false;
@@ -45603,9 +46909,9 @@ void main(){
       const g = patch2.geometry, { center: c2, radius: radius2 } = g.boundingSphere;
       const dx2 = item.site.x + c2.x / 256 - x, dy2 = item.site.y - c2.z / 256 - y;
       const d = Math.hypot(dx2, dy2, h - c2.y / 256) - radius2 / 256;
-      patch2.visible = winter < 0.5 && d < 107;
-      const { close, far } = g.userData;
-      if (d < 25) g.setDrawRange(0, close);
+      const { close, far, compact } = g.userData;
+      patch2.visible = winter < 0.5 && d < (compact ? 49 : 107);
+      if (d < (compact ? 9 : 25)) g.setDrawRange(0, close);
       else g.setDrawRange(close, far);
     }
   }
@@ -49096,35 +50402,6 @@ void main(){
       g.setAttribute(key4, new At(data, 3));
     return g;
   }
-
-  // src/driver_view.js
-  function chaseDistance(zoom, sun, aspect) {
-    const wide = smoothstep(1, 1.47, aspect) * smoothstep(0.06, 0.22, sun);
-    return zoom - 1.16 * wide * smoothstep(4.5, 8.5, zoom) * (1 - smoothstep(8.5, 18, zoom));
-  }
-  var Seat = class {
-    constructor() {
-      this.reset();
-    }
-    reset() {
-      this.surge = this.sway = this.u = this.v = 0;
-    }
-    move(dt, speed, prior, steer) {
-      if (!(dt > 0)) return;
-      const limit4 = (x2) => Math.max(-1, Math.min(1, x2));
-      const long = limit4((speed - prior) / (11 * dt));
-      const turn = limit4(speed * speed * Math.tan(steer) / (2.7 * 7.5));
-      const x = this.surge - long, y = this.sway - turn;
-      const a = this.u + 11 * x, b2 = this.v + 8.8 * y;
-      const f2 = Math.exp(-11 * dt), g = Math.exp(-8.8 * dt);
-      this.surge = long + (x + dt * a) * f2;
-      this.sway = turn + (y + dt * b2) * g;
-      this.u = (this.u - 11 * dt * a) * f2;
-      this.v = (this.v - 8.8 * dt * b2) * g;
-      if (Math.abs(this.surge) + Math.abs(this.u) < 1e-5) this.surge = this.u = 0;
-      if (Math.abs(this.sway) + Math.abs(this.v) < 1e-5) this.sway = this.v = 0;
-    }
-  };
 
   // src/cabin.js
   function cabinGeometry() {
@@ -54226,7 +55503,7 @@ void main(){
       mesh.visible = false;
       mesh.count = 0;
       this.fleet.game.scene.add(mesh);
-      this.models.set(name, batch3 = { mesh, seed: seed2, bole, closest: Infinity });
+      this.models.set(name, batch3 = { mesh, seed: seed2, bole, moving: name === "launch" || name === "carving", closest: Infinity });
       return batch3;
     }
     put(batch3, transform, seed2 = 0, diameter = 1) {
@@ -54310,9 +55587,9 @@ void main(){
         mesh.visible = true;
       }
     }
-    cast(k, sw) {
-      for (const { mesh: m, closest, bole } of this.models.values()) {
-        if (m.visible && (!k ? closest < 186 : bole && closest < 536)) {
+    cast(k, sw, stationary = false) {
+      for (const { mesh: m, closest, bole, moving } of this.models.values()) {
+        if (m.visible && !(stationary && moving) && (!k ? closest < 186 : bole && closest < 536)) {
           m.layers.enable(1);
           sw.push(m, m.material);
           m.material = bole ? this.bark.depth : this.fleet.game.depthMat.plain;
@@ -54495,6 +55772,56 @@ void main(){
     }
     return false;
   }
+
+  // src/lean.js
+  var SAMPLERS = /* @__PURE__ */ new Set([35678, 35679, 35680, 35682, 36198, 36289, 36292, 36293, 36298, 36299, 36300, 36303, 36306, 36307, 36308, 36311]);
+  var always = (u) => u.seq !== void 0 || SAMPLERS.has(u.type);
+  function upload(gl2, list, values, textures, pass) {
+    for (let i = 0, n6 = list.length; i !== n6; ++i) {
+      const u = list[i], v2 = values[u.id];
+      if (v2.needsUpdate === false || u.sentAt === pass && u.sent === v2) continue;
+      u.setValue(gl2, v2.value, textures);
+      if (u.each === void 0) u.each = always(u);
+      if (!u.each) {
+        u.sent = v2;
+        u.sentAt = pass;
+      }
+    }
+  }
+  var idle = () => {
+  };
+  function quiet(o) {
+    if (!o.isMesh && !o.isLine && !o.isPoints) return;
+    o.normalMatrix.getNormalMatrix = idle;
+    const m = o.material;
+    if (m && !Array.isArray(m) && m.isShaderMaterial && !/\bmodelViewMatrix\b/.test(m.vertexShader)) o.modelViewMatrix.multiplyMatrices = idle;
+  }
+  var Lean = class {
+    constructor(renderer, scene) {
+      this.renderer = renderer;
+      this.on = false;
+      const add4 = scene.add;
+      scene.add = function(...list) {
+        list.forEach(quiet);
+        return add4.apply(this, list);
+      };
+      scene.children.forEach(quiet);
+    }
+    // three.js keeps the class that sends uniforms to itself, but every program has one: called once a frame until there is a
+    // program to take it from
+    begin() {
+      if (this.on) return;
+      const program = this.renderer.info.programs?.find((p) => p.usedTimes > 0 && p.isReady?.() !== false);
+      if (!program) return;
+      const info = this.renderer.info, sender = program.getUniforms().constructor;
+      if (typeof sender.upload !== "function") {
+        this.on = true;
+        return;
+      }
+      sender.upload = (gl2, list, values, textures) => upload(gl2, list, values, textures, info.render.frame);
+      this.on = true;
+    }
+  };
 
   // src/display_pixels.js
   function displayPixels(w, h, scale2, dpr, high, enabled, cap3 = Infinity) {
@@ -54737,103 +56064,6 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
   return spiral(st,p,n,bounced);
 }
 #endif
-`
-  );
-
-  // src/vehicle_contact.js
-  var N2 = 84;
-  var limit = 224;
-  var offset = N2 * N2;
-  var rows4 = N2 + Math.ceil(3 * limit / N2);
-  var VehicleContact = class {
-    constructor() {
-      const a = this.data = new Float32Array(N2 * rows4 * 4);
-      this.texture = new an(a, N2, rows4, on, Qe);
-      this.texture.minFilter = this.texture.magFilter = Te;
-      this.texture.generateMipmaps = false;
-      this.m = new Ht();
-      this.count = 0;
-    }
-    add(mesh, parking) {
-      const a = this.data, attrs = mesh.geometry.attributes.aInst.array;
-      for (let i = 0; i < mesh.count && this.count < limit; i++) {
-        if (parking !== void 0) {
-          const h = attrs[4 * i], k = attrs[4 * i + 2] > 0.5 ? 0.15 + 0.65 * Math.min(1, Math.max(0, (1 - parking) * 5)) : parking;
-          if ((h * 7.31 + 0.13) % 1 > k) continue;
-        }
-        mesh.getMatrixAt(i, this.m);
-        const m = this.m.premultiply(mesh.matrixWorld).elements;
-        const cx2 = m[12], cy2 = m[13], cz = m[14];
-        const d = cx2 * cx2 + cy2 * cy2 + cz * cz;
-        if (d > 37 ** 2) continue;
-        const sx3 = Math.hypot(m[0], m[1], m[2]), sz = Math.hypot(m[8], m[9], m[10]);
-        if (sx3 < 0.45 || sz < 0.45) continue;
-        const p = offset + this.count++ * 3, j = p * 4;
-        a[j] = cx2;
-        a[j + 1] = cy2;
-        a[j + 2] = cz;
-        a[j + 3] = Math.min(1, (37 - Math.sqrt(d)) * 0.089) * Math.min(1, (sx3 - 0.45) * 2.1);
-        for (let k = 0; k < 3; k++) {
-          a[j + 4 + k] = m[k] / sx3;
-          a[j + 8 + k] = m[8 + k] / sz;
-        }
-        a[j + 7] = 1 / sx3;
-        a[j + 11] = 1 / sz;
-        const x = cx2 + N2 / 2, y = cy2 * this.ny + cz * this.nz + N2 / 2;
-        const cos3 = a[j + 4], sin3 = a[j + 5] * this.ny + a[j + 6] * this.nz;
-        for (let v2 = (y | 0) - 4; v2 <= (y | 0) + 4; v2++) for (let u = (x | 0) - 4; u <= (x | 0) + 4; u++) {
-          const dx2 = u + 0.5 - x, dy2 = v2 + 0.5 - y;
-          const side2 = dx2 * cos3 + dy2 * sin3, along3 = dy2 * cos3 - dx2 * sin3;
-          const score = side2 * side2 + 0.287 * along3 * along3;
-          if (score > 4.94) continue;
-          const cell5 = 4 * (v2 * N2 + u);
-          if (!a[cell5] || score < a[cell5 + 1]) {
-            a[cell5] = p;
-            a[cell5 + 1] = score;
-          }
-        }
-      }
-    }
-    fill(eye, terrain, traffic, park) {
-      const k = 1 / Math.max(1, Math.hypot(eye.y, eye.z));
-      this.ny = -eye.z * k;
-      this.nz = eye.y * k;
-      this.data.fill(0, 0, 4 * offset);
-      this.count = 0;
-      for (const t of terrain.visScatter) if (t.kind === "cars" && t.parts && t.d - t.rad < 40) {
-        for (const m of t.parts) if (m.userData.model !== void 0 && m.count) this.add(m, park);
-      }
-      if (terrain.drivewayFleet) {
-        for (const m of terrain.drivewayFleet.batches) if (m.count) this.add(m);
-      }
-      if (traffic) {
-        for (const m of traffic.batches) if (m.count) this.add(m);
-      }
-      if (this.count) this.texture.needsUpdate = true;
-      return this.count;
-    }
-  };
-  var CONTACT_FIELD = (
-    /* glsl */
-    `
-uniform sampler2D footprint;
-uniform float useFootprint;
-vec4 footprintAt(int p) { return texelFetch(footprint,ivec2(p%84,p/84),0); }
-float underCars(vec3 pos) {
-  vec3 up=toWorld*viewUp;
-  vec2 lookup=vec2(pos.x,dot(pos.yz,vec2(up.z,-up.y)))+42.;
-  int p=int(texelFetch(footprint,ivec2(lookup),0).r);
-  if(p==0)return 0.;
-  vec4 o=footprintAt(p),r=footprintAt(p+1),b=footprintAt(p+2);
-  vec3 q=pos-o.xyz;
-  float h=abs(dot(q,cross(b.xyz,r.xyz)));
-  vec2 s=abs(vec2(dot(q,r.xyz)*r.w,dot(q,b.xyz)*b.w));
-  vec2 tyre=(s-vec2(.789,1.372))*vec2(1.,.81);
-  vec2 ramp=max(s-vec2(.72,1.626),0.);
-  float base=1.-smoothstep(.04,.696,length(ramp));
-  float contact=1.-smoothstep(.074,.327,length(tyre));
-  return o.w*(1.-smoothstep(.104,.49,h))*(.56*base+.295*contact);
-}
 `
   );
 
@@ -58178,7 +59408,7 @@ void main(){
   var span5 = ROOT / 256;
   var FLY = 42;
   var REST = 16;
-  var V5 = () => new C();
+  var V6 = () => new C();
   function seed(r, k) {
     return hash2(r * 1e7 | 0, k * 2371 + 9);
   }
@@ -58198,19 +59428,19 @@ void main(){
     const n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
     const w = new Array(6);
     if (!rootAt(p, u, n6, x - i * edge6, y - j * edge6, edge6, w)) return null;
-    const pos = V5().fromArray(w).add(V5().fromArray(t.center));
-    const up6 = V5().set(0, -pos.y, -pos.z).normalize(), normal3 = V5().fromArray(w, 3).normalize();
+    const pos = V6().fromArray(w).add(V6().fromArray(t.center));
+    const up6 = V6().set(0, -pos.y, -pos.z).normalize(), normal3 = V6().fromArray(w, 3).normalize();
     if (normal3.dot(up6) < 0) normal3.negate();
     if (normal3.dot(up6) < 0.74 || R - Math.hypot(pos.y, pos.z) < 0.32) return null;
     return { pos, normal: normal3, up: up6 };
   }
-  var normal2 = V5();
-  var W2 = V5();
-  var T02 = V5();
-  var B = V5();
-  var P2 = V5();
-  var E = V5();
-  var wind = V5();
+  var normal2 = V6();
+  var W2 = V6();
+  var T02 = V6();
+  var B = V6();
+  var P2 = V6();
+  var E = V6();
+  var wind = V6();
   function pose(leaf2, time, cam, data, j, gain = 1, breeze = 1) {
     const { land, source, r, size: size2 } = leaf2;
     const a = r * TAU6;
@@ -58273,7 +59503,7 @@ void main(){
     for (let i = 0; i < p.count; i++) {
       if (uv2.getX(i) < 0 || p.getY(i) < 1.2) continue;
       if (i > 0 && p.getX(i - 1) === p.getX(i) && p.getY(i - 1) === p.getY(i) && p.getZ(i - 1) === p.getZ(i)) continue;
-      a.push(V5().fromBufferAttribute(p, i));
+      a.push(V6().fromBufferAttribute(p, i));
     }
     return a;
   }
@@ -58290,7 +59520,7 @@ void main(){
       for (let a = Math.floor((x - reach2) / span5); a <= Math.floor((x + reach2) / span5); a++) {
         const key4 = "trees/" + a + "/" + (b2 + rows6) % rows6, t = trees.get(key4);
         if (!t?.show || !t.nTrees || !t.mesh) continue;
-        const origin4 = V5().fromArray(t.center);
+        const origin4 = V6().fromArray(t.center);
         for (let i = 0; i < t.nTrees; i++) {
           const sp = t.inst[4 * i + 2] - 1, r = t.inst[4 * i];
           if (sp < 0 || sp > 3 || t.inst[4 * i + 1] > 0.5 || t.inst[4 * i + 3] > 0.5) continue;
@@ -58361,7 +59591,7 @@ void main(){
       this.next = 0;
       this.drifting = 0;
       this.total = 0;
-      this.origin = V5();
+      this.origin = V6();
     }
     passVisibility(near2) {
       for (const [i, batch3] of this.batches.entries()) batch3.mesh.visible = near2 && this.counts[i] > 0;
@@ -63331,7 +64561,7 @@ void main(){
   var p35 = new Float64Array(3);
   var wrapD3 = (d) => d > C2 / 2 ? d - C2 : d < -C2 / 2 ? d + C2 : d;
   var DAY = 86400;
-  var REACH = 3500;
+  var REACH2 = 3500;
   var RIM = 12;
   var motion = (line, type2) => type2 === 2 ? [36, 0.45] : line === "Mattapan" ? [15.6, 0.9] : type2 === 0 ? [22.4, 1] : [24.6, 1];
   var STEEL = [0.4, 0.41, 0.42];
@@ -63758,7 +64988,7 @@ void main(){
       this.solid.length = 0;
       this.pts.length = 0;
       this.cam = camMap;
-      const reach2 = REACH + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
+      const reach2 = REACH2 + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
       let near2 = 1e9;
       const tau9 = this.tau, nT = this.t0.length;
       for (let i = 0; i < nT; i++) {
@@ -65562,7 +66792,7 @@ void main() {
       this.matH1 = q.skyNear ? mat(1, true) : null;
       this.matH2 = mat(2, true);
       const Cc2 = new Float64Array(3), P4 = new Float64Array(3);
-      const M2 = new Ht(), V6 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C();
+      const M2 = new Ht(), V7 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C();
       const Y3 = new C(0, 1, 0), X2 = new C(1, 0, 0);
       const groups = /* @__PURE__ */ new Map();
       const group = (band4, rx2, ry2, sub2, hid) => {
@@ -65613,8 +66843,8 @@ void main() {
           const seed2 = dv2.getUint8(ob + 6), cls = dv2.getUint8(ob + 7), clad = dv2.getUint8(ob + 8), reach2 = dv2.getUint8(ob + 9) / 255;
           const rc2 = dv2.getUint16(ob + 10, true), far = dv2.getUint16(ob + 12, true) * 4, wc2 = BS2 === 18 ? dv2.getUint16(ob + 16, true) : 0;
           cyl(bx2, by2, bz, P4);
-          V6.set(P4[0] - Cc2[0], P4[1] - Cc2[1], P4[2] - Cc2[2]).applyMatrix4(inv);
-          const cenX = V6.x, cenY = V6.y, cenZ = V6.z;
+          V7.set(P4[0] - Cc2[0], P4[1] - Cc2[1], P4[2] - Cc2[2]).applyMatrix4(inv);
+          const cenX = V7.x, cenY = V7.y, cenZ = V7.z;
           const historic = G.hid ? historicCentre(bx2, by2) : -1;
           const scaleReach = historic >= 0 ? -2 - historic : (G.hid ? 1 : reach2) * (towerOrigin(bx2, by2) ? -1 : 1);
           Qx2.setFromAxisAngle(X2, by2 / R - thc);
@@ -65624,12 +66854,12 @@ void main() {
             const yaw = dv2.getUint16(ox2 + 6, true) / 65535 * 2 * Math.PI;
             const W3 = dv2.getUint16(ox2 + 8, true) / 20, D = dv2.getUint16(ox2 + 10, true) / 20, H2 = dv2.getUint16(ox2 + 12, true) / 20, rise = dv2.getUint8(ox2 + 14) / 4;
             cyl(mx2, my2, mz, P4);
-            V6.set(P4[0] - Cc2[0], P4[1] - Cc2[1], P4[2] - Cc2[2]).applyMatrix4(inv);
+            V7.set(P4[0] - Cc2[0], P4[1] - Cc2[1], P4[2] - Cc2[2]).applyMatrix4(inv);
             Q.setFromAxisAngle(Y3, yaw).premultiply(Qx2);
             S2.set(W3, Math.max(H2, 0.3), D);
-            M2.compose(V6, Q, S2);
+            M2.compose(V7, Q, S2);
             mesh.setMatrixAt(k, M2);
-            bounds.add(V6.x, V6.y, V6.z, cenX - V6.x, cenY - V6.y, cenZ - V6.z, W3, D, S2.y + rise);
+            bounds.add(V7.x, V7.y, V7.z, cenX - V7.x, cenY - V7.y, cenZ - V7.z, W3, D, S2.y + rise);
             inst[k * 4] = seed2;
             inst[k * 4 + 1] = rise;
             inst[k * 4 + 2] = clad;
@@ -66163,7 +67393,7 @@ void main() {
       this.at = [cm2[0], cm2[1]];
       cyl(cm2[0], cm2[1], 0, this.O);
       const O = this.O, P4 = new Float64Array(3);
-      const M2 = new Ht(), V6 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C(), H2 = new C();
+      const M2 = new Ht(), V7 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C(), H2 = new C();
       const X2 = new C(1, 0, 0), Y3 = new C(0, 1, 0);
       const fill2 = {};
       for (const p in this.meshes) fill2[p] = 0;
@@ -66179,20 +67409,20 @@ void main() {
         const m = this.meshes[part];
         if (!m) continue;
         cyl(r.x, r.y, r.z, P4);
-        V6.set(P4[0] - O[0], P4[1] - O[1], P4[2] - O[2]);
+        V7.set(P4[0] - O[0], P4[1] - O[1], P4[2] - O[2]);
         Qx2.setFromAxisAngle(X2, r.y / R);
         Q.setFromAxisAngle(Y3, turbine ? WIND : r.seed / 255 * 2 * Math.PI).premultiply(Qx2);
         const k = r.hub / BUILT[r.kind];
         if (r.kind === K_GUYED) S2.set(Math.pow(k, 0.3), k, Math.pow(k, 0.3));
         else if (r.rad) S2.set(r.rad, k, r.rad);
         else S2.set(k, k, k);
-        M2.compose(V6, Q, S2);
+        M2.compose(V7, Q, S2);
         const i = fill2[part]++;
         m.setMatrixAt(i, M2);
         m.geometry.attributes.aInst.array[i * 4] = r.seed / 255;
         for (let q = 0; q < 3; q++) m.geometry.attributes.aInst.array[i * 4 + 1 + q] = r.rgb ? r.rgb[q] : 0;
         if (turbine && this.rotor) {
-          H2.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q).add(V6);
+          H2.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q).add(V7);
           const rr2 = Math.max(r.rotor / 2, 2);
           S2.set(rr2, rr2, rr2);
           M2.compose(H2, Q, S2);
@@ -67330,10 +68560,10 @@ void main() {
         this.g.canvas.focus();
       };
       this.openDialog("console", el, close);
-      const btn = (label, fn2, quiet) => {
+      const btn = (label, fn2, quiet2) => {
         const b2 = document.createElement("button");
         b2.textContent = label;
-        if (quiet) b2.className = "s-quiet";
+        if (quiet2) b2.className = "s-quiet";
         b2.onclick = fn2;
         bs.appendChild(b2);
         return b2;
@@ -68287,6 +69517,7 @@ void main() {
       this.porchDetail = params.get("porches") !== "0";
       this.leafage = params.get("leafage") !== "0";
       this.stones = params.get("stones") !== "0";
+      this.maskFirst = params.get("mask") !== "0";
       this.canvas = $3("view");
       this.paused = true;
       this.started = false;
@@ -68363,6 +69594,7 @@ void main() {
       const startScale = this.software || qn2 === "high" || params.get("res") ? this.quality.pr : qn2 === "fast" ? 0.8 : 1;
       this.pixelRatio = Math.min(window.devicePixelRatio || 1, startScale, this.quality.pr) * (this.software ? 0.5 : 1);
       this.scene = new xo();
+      this.lean = params.get("lean") !== "0" ? new Lean(this.renderer, this.scene) : null;
       this.scene.matrixWorldAutoUpdate = false;
       this.camera = new Oe(62, 1, 0.35, 45e4);
       this.reconstruct = !!(this.dayPass?.accumulating && !this.software && !params.get("res") && params.get("display") !== "0");
@@ -68641,6 +69873,10 @@ void main() {
       this.aerial.load(params);
       if (this.aerial.near && this.quality.matSize === 1024 && !this.touch && !navigator.connection?.saveData && params.get("ortho") !== "0") this.ortho = new Ortho(this);
       this.loadMaterials();
+      if (roadSun(this, params, maxTex, navigator.deviceMemory || 8, navigator.hardwareConcurrency || 4, navigator.connection?.saveData)) {
+        this.roadSun = new RoadSun();
+      }
+      if (!this.dayPass && !this.software && (this.roadSun || this.quality.streetR) && params.get("contact") !== "0" && params.get("traffic") !== "0") this.roadContacts = new RoadContacts(this.U);
       this.initShadow();
       setLoad("Waking the terrain crew", 0.66);
       const cores = navigator.hardwareConcurrency || 4, memGB = navigator.deviceMemory || 8;
@@ -68780,11 +70016,13 @@ void main() {
     defs(mid2, far) {
       const d = { ATMOS_STEPS_MID: mid2, ATMOS_STEPS_FAR: far };
       if (this.shadowOn) d.USE_SHADOW = 1;
+      if (this.roadSun) d.ROAD_SUN = 1;
+      if (this.roadContacts) d.ROAD_CONTACT = 1;
       return d;
     }
     // One shadow map for the lamp, laid over the ground ahead of the camera.  Houses, trees and the car cast into it.
     initShadow() {
-      let S2 = this.quality.shadow || 0;
+      let S2 = this.roadSun ? ROAD_SUN_SIZE : this.quality.shadow || 0;
       if (params.get("shadow") !== null) S2 = +params.get("shadow");
       else if (this.software) S2 = 0;
       this.U.uShadowMap = { value: null };
@@ -68794,13 +70032,14 @@ void main() {
       this.U.uShadowInfo2 = { value: new C(0, 0, 0) };
       this.shadowOn = S2 > 0;
       if (!S2) return;
-      const dt = new ei(2 * S2, S2);
+      const width2 = this.roadSun ? S2 : 2 * S2;
+      const dt = new ei(width2, S2);
       dt.type = xn;
       dt.compareFunction = ku;
       dt.magFilter = dt.minFilter = ye;
-      this.shadowRT = new je(2 * S2, S2, { depthTexture: dt, depthBuffer: true, stencilBuffer: false, generateMipmaps: false });
+      this.shadowRT = new je(width2, S2, { depthTexture: dt, depthBuffer: true, stencilBuffer: false, generateMipmaps: false });
       this.shadowS = S2;
-      const Rs2 = this.shadowR = S2 >= 4096 ? 210 : 170;
+      const Rs2 = this.shadowR = this.roadSun ? ROAD_SUN_RADIUS : S2 >= 4096 ? 210 : 170;
       this.shadowD = 700;
       const cam = this.shadowCam = new Gs(-Rs2, Rs2, Rs2, -Rs2, 1, this.shadowD * 2);
       cam.layers.set(1);
@@ -68818,6 +70057,18 @@ void main() {
       this.depthMat.boards = this.depthMat.trees;
       this.depthMat.trees = new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: DEPTH_FS, defines: { TREES: 1 }, uniforms: { uWinter: this.U.uWinter }, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
       this.depthMat.cars = new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: DEPTH_FS, defines: { PARKED: 1 }, uniforms: { uParked: this.U.uParked }, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
+      if (this.roadSun && this.compactBoughs) {
+        this.depthMat.boughs = new Rn({
+          vertexShader: BOUGH_DEPTH_VS,
+          fragmentShader: BOUGH_DEPTH_FS,
+          uniforms: { uTwigTex: this.U.uTwigTex, uVegBand: this.U.uVegBand },
+          side: Bn,
+          colorWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: 1.2,
+          polygonOffsetUnits: 2
+        });
+      }
       this.depthMat.decks = this.depthMat.houses;
       this.depthMat.rails = mk(DEPTH_RAILS_VS);
       this.depthMat.trains = new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: DEPTH_FS, defines: { TRAIN: 1 }, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
@@ -68864,6 +70115,7 @@ void main() {
       this.shadowTick = (this.shadowTick || 0) + 1;
       const near2 = agl <= this.shadowR * 1.4, far = agl <= this.shadowR2 * 1.4;
       const weight = 0.8 + smoothstep(0.06, 0.22, U.uSunCol.value.x) * (0.115 - 0.165 * U.uWet.value);
+      if (this.roadSun) return this.roadSun.render(this, agl, weight);
       U.uShadowInfo.value.z = near2 ? weight : 0;
       U.uShadowInfo2.value.z = far ? weight : 0;
       if (near2) this.shadowPass(0, agl);
@@ -68918,7 +70170,7 @@ void main() {
       for (const t of this.terrain.visScatter) {
         const m = t.mesh;
         const kind = t.kind;
-        let casts = k ? farCaster(kind) : kind === "houses" || kind === "decks" || kind === "trees" || kind === "under" || kind === "poles" || kind === "cars" || kind === "rails" || kind === "boards";
+        let casts = k ? farCaster(kind) : streetCaster(kind);
         if (casts) {
           const dx2 = t.mid[0] - c2[0] - v2.F.x, dy2 = t.mid[1] - c2[1] - v2.F.y, dz = t.mid[2] - c2[2] - v2.F.z;
           const r2 = Rs2 + t.rad;
@@ -68933,7 +70185,7 @@ void main() {
             }
             nm2.layers.enable(1);
             sw.push(nm2, nm2.material);
-            nm2.material = this.depthMat.leaves[lod];
+            nm2.material = nm2.userData.forks ? this.depthMat.limbs[lod] : this.depthMat.leaves[lod];
           }
           if (!casts || !k && !split) {
             m.layers.disable(1);
@@ -68953,14 +70205,22 @@ void main() {
         }
         m.layers.enable(1);
         sw.push(m, m.material);
+        if (kind === "trees" && (t.lushOn || t.bareOn) && this.depthMat.boughs && t.d - t.rad < 147) {
+          m.material = t.bareOn ? this.depthMat.forks : this.depthMat.boughs;
+          continue;
+        }
         m.material = kind === "trees" ? k ? this.depthMat.crowns : split ? this.depthMat.proxies : this.depthMat.trees : k && kind === "buildings" ? this.depthMat.boxes : kind === "under" && t.twig ? this.depthMat.twigs : this.depthMat[kind];
         if ((kind === "trees" || kind === "cars") && t.geoShadow && (k || split)) {
           geos.push(m, m.geometry);
           m.geometry = t.geoShadow;
         }
       }
-      this.walkers?.cast(k, sw);
-      this.harbor?.cast(k, sw);
+      const moving = !k && !this.roadSun;
+      if (this.roadSun) this.harbor?.garden.cast(0, sw, true);
+      else {
+        this.walkers?.cast(k, sw);
+        this.harbor?.cast(k, sw);
+      }
       this.guides?.cast(k, sw);
       this.catenary?.cast(k, sw);
       this.terrain.hardware?.cast(k);
@@ -68990,20 +70250,20 @@ void main() {
         } else m.layers.disable(1);
       }
       const car2 = p.mesh;
-      if (car2.visible && !k) {
+      if (car2.visible && moving) {
         car2.layers.enable(1);
         sw.push(car2, car2.material);
         car2.material = this.depthMat.plain;
       } else car2.layers.disable(1);
       if (this.traffic) for (const tm2 of this.traffic.batches) {
-        if (tm2.visible && !k) {
+        if (tm2.visible && moving) {
           tm2.layers.enable(1);
           sw.push(tm2, tm2.material);
           tm2.material = this.depthMat.traffic;
         } else tm2.layers.disable(1);
       }
       if (this.trains) for (const m of this.trains.meshes) {
-        if (m.visible && !k) {
+        if (m.visible && moving) {
           m.layers.enable(1);
           sw.push(m, m.material);
           m.material = this.depthMat.trains;
@@ -69832,6 +71092,7 @@ void main() {
       p.placeCar();
       this.ui.reflectStreet(above);
       if (this.traffic) this.traffic.update(this.title || this.paused ? 0 : dt, p.camMap, p.viewYaw, camC, p.camMap[2] - this.groundUnderCam);
+      this.roadContacts?.fill(this.traffic, smoothstep(0.06, 0.22, U.uSunCol.value.x));
       if (this.boats) this.boats.update(this.title || this.paused ? 0 : dt, p.camMap, camC, p.camMap[2] - this.groundUnderCam, this.time);
       else this.harbor?.garden.update(this.time, p.camMap, camC, true);
       if (this.trains) this.trains.update(this.title || this.paused ? 0 : dt, p.camMap, camC, p.camMap[2] - this.groundUnderCam);
@@ -69859,6 +71120,7 @@ void main() {
       this.skip = (this.skip || 0) + 1;
       const covered = this.title && !this.ready && !this.terrain.settled();
       const drawNow = this.software ? this.terrain.settled() || this.skip % 8 === 0 : !covered || this.skip % 8 === 0;
+      this.lean?.begin();
       if (covered && this.skip === 1 && this.dayPass && !this.software && !this.touch && U.uSunCol.value.x > 0.12 && agl < 1250 && params.get("prepare") !== "0") {
         if (this.dayPass.begin(1, this.scenePixels)) {
           try {
@@ -69883,7 +71145,8 @@ void main() {
         const post2 = this.dayPass && this.dayPass.begin(day * (1 - smoothstep(820, 2350, agl)), this.scenePixels);
         r.clear();
         const close = this.gardenTrip?.heading !== void 0 ? 0.14 : p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5 - 0.26 * (this.walkers?.close || 0), 40);
-        const saved = drawRanges(this, close, nearFar, split, post2, this.sharedDepth);
+        const near2 = parkedNearPlane(p, cam, close);
+        const saved = drawRanges(this, near2, nearFar, split, post2, this.sharedDepth);
         this.drawCalls += weatherDraw + (mirror2?.calls || 0) + (this.carProbe?.calls || 0);
         this.drawTris += weatherDraw + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0);
         if (post2) {
