@@ -15056,16 +15056,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     r.rHw[1449] = 6.2;
     rFlags[1449] |= 2;
     r.greatBridge = 1449;
-    const river = 1631, start = rStart[river];
-    if (start !== 21647 || rCount[river] !== 25 || r.rCls[river] !== 18 || r.rHw[river] !== 6.25) return;
+    const river = 1631, start2 = rStart[river];
+    if (start2 !== 21647 || rCount[river] !== 25 || r.rCls[river] !== 18 || r.rHw[river] !== 6.25) return;
     for (const [i, x, y] of [[21651, 147926.6, 92221.8], [21652, 147928.4, 92200.65]])
       if (!(Math.hypot(r.x0 + px2[i] - x, r.y0 + py2[i] - y, pz[i] - 125.05) < 0.01)) return;
     for (const [i, cross5] of [[21651, 10], [21652, -10]]) {
       px2[i] = (px2[19744] + px2[19745]) / 2 - dy3 * cross5;
       py2[i] = (py2[19744] + py2[19745]) / 2 + dx3 * cross5;
     }
-    let s31 = cum[start];
-    for (let j = start + 1; j < start + rCount[river]; j++) cum[j] = s31 += Math.hypot(px2[j] - px2[j - 1], py2[j] - py2[j - 1]);
+    let s31 = cum[start2];
+    for (let j = start2 + 1; j < start2 + rCount[river]; j++) cum[j] = s31 += Math.hypot(px2[j] - px2[j - 1], py2[j] - py2[j - 1]);
     r.frenchRiver = river;
   }
   function inGreatOpening(mx2, my2) {
@@ -16905,7 +16905,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var BELTS = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2];
   var PIERS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 3];
   var TOPS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2];
-  var blockBays = (len2, seed2, spacing2, rear2 = false) => Math.max(1, Math.floor((len2 - 0.4) / (spacing2 > 0 ? spacing2 : (2.05 + 0.1 * ((seed2 & 255) % 6)) * (rear2 ? 1.4 : 1)) + 0.5));
+  var blockBays = (len2, seed2, spacing3, rear2 = false) => Math.max(1, Math.floor((len2 - 0.4) / (spacing3 > 0 ? spacing3 : (2.05 + 0.1 * ((seed2 & 255) % 6)) * (rear2 ? 1.4 : 1)) + 0.5));
   function blockPane(bw, fh2) {
     const head = Math.min(fh2 - 0.55, 2.95);
     return { half: Math.min(0.47, bw * 0.5 - 0.2), sill: Math.max(0.6, head - 2.15), head };
@@ -18557,12 +18557,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const X3 = px2[i] - px2[q], Y4 = py2[i] - py2[q], s31 = -ny2 * X3 + nx2 * Y4;
           return { z: pz[q], grade: (pz[i] - pz[q]) / s31, cross: (nx2 * X3 + ny2 * Y4) / s31 };
         };
-        const x = px2[d02], y = py2[d02], dx3 = px2[d1] - x, dy3 = py2[d1] - y, width3 = Math.hypot(dx3, dy3), nx2 = dx3 / width3, ny2 = dy3 / width3;
+        const x = px2[d02], y = py2[d02], dx3 = px2[d1] - x, dy3 = py2[d1] - y, width4 = Math.hypot(dx3, dy3), nx2 = dx3 / width4, ny2 = dy3 / width4;
         reg.rimPair = {
           roads: [d02, d1, a02, a1].map((q) => reg.segR[q]),
           x: x + reg.x0,
           y: y + reg.y0,
-          width: width3,
+          width: width4,
           nx: nx2,
           ny: ny2,
           approach: [side3(a02 + 6, a02 + 5), side3(a1 + 7, a1 + 6)],
@@ -18659,9 +18659,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let q = a + 1; q < b2; q++) pz[q] = mix(pz[a], crest, (cum[q] - cum[a]) / (cum[b2 - 1] - cum[a]));
         pz[b2] = z;
         if (paired) {
-          const start = branch2 + 1, end2 = branch2 + 6;
-          const rise = 0.5 * (pz[ramp + 2] - project4(ramp + 2, start));
-          for (let q = start; q < end2; q++) pz[q] += rise * (cum[end2] - cum[q]) / (cum[end2] - cum[start]);
+          const start2 = branch2 + 1, end2 = branch2 + 6;
+          const rise = 0.5 * (pz[ramp + 2] - project4(ramp + 2, start2));
+          for (let q = start2; q < end2; q++) pz[q] += rise * (cum[end2] - cum[q]) / (cum[end2] - cum[start2]);
         }
         const turn = [0];
         for (let q = a; q < b2; q++) {
@@ -18871,10 +18871,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       other = pz[j] + (pz[j + 1] - pz[j]) * t;
     }
     if (near2 === Infinity || near2 - edge7 >= 2.1) return z;
-    const width3 = 1 - smoothstep(1.6, 3.12, edge7 + near2);
+    const width4 = 1 - smoothstep(1.6, 3.12, edge7 + near2);
     const same = 1 - smoothstep(0.44, 0.78, Math.abs(other - z));
     const core2 = smoothstep(-1.2, -0.88, Math.min(edge7, near2));
-    return z + (other - z) * 0.5 * width3 * same * core2 * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge7)));
+    return z + (other - z) * 0.5 * width4 * same * core2 * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge7)));
   }
   function salemCut(list2) {
     let south5 = null, north9 = false;
@@ -19707,8 +19707,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const over = sqEnd && (t < 0 || t > 1) && sqEnd[pi2] & (t < 0 ? 1 : 2) ? (t < 0 ? -t : t - 1) * Math.hypot(dx4, dy4) : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ux2 - dx4 * t, ey2 = uy2 - dy4 * t;
-        const width3 = en2 ? deckHalfWidth(reg, ri3, reg.cum[pi2] + Math.sqrt(l2) * t) : rHw[ri3];
-        const d = over > 0 ? Math.max(Math.abs(ux2 * dy4 - uy2 * dx4) / Math.hypot(dx4, dy4), over - this.rimFlat + width3) : Math.sqrt(ex2 * ex2 + ey2 * ey2), edge7 = d - width3 - (tun ? WALL_GAP : 0);
+        const width4 = en2 ? deckHalfWidth(reg, ri3, reg.cum[pi2] + Math.sqrt(l2) * t) : rHw[ri3];
+        const d = over > 0 ? Math.max(Math.abs(ux2 * dy4 - uy2 * dx4) / Math.hypot(dx4, dy4), over - this.rimFlat + width4) : Math.sqrt(ex2 * ex2 + ey2 * ey2), edge7 = d - width4 - (tun ? WALL_GAP : 0);
         if (!deck2 && edge7 < 0 && rCls[ri3] <= 9) {
           if (rCls[ri3] <= 3 || pi2 === reg.rampContinuation) highway = true;
           if (firstRoad < 0) firstRoad = ri3;
@@ -21080,12 +21080,12 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     if (startup && url.includes("?h=")) startup.set(url, blob);
     return data;
   }
-  async function loadLayers(names, read) {
+  async function loadLayers(names, read2) {
     let next = 0, failure;
     async function lane4() {
       while (!failure && next < names.length) {
         try {
-          await read(next++);
+          await read2(next++);
         } catch (err) {
           failure = err;
         }
@@ -21229,9 +21229,9 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     }
     return p;
   }
-  function tileLevels(p, coverage = false, start = 256, stop2 = 16) {
+  function tileLevels(p, coverage = false, start2 = 256, stop2 = 16) {
     const levels = [new Uint8Array(p.buffer, p.byteOffset, p.byteLength)];
-    for (let size2 = start; size2 > stop2; size2 /= 2) {
+    for (let size2 = start2; size2 > stop2; size2 /= 2) {
       const last = levels[levels.length - 1], out = new Uint8Array(size2 * size2);
       for (let j = 0, k = 0; j < size2; j += 2) for (let i = 0; i < size2; i += 2) {
         const a = 4 * (j * size2 + i), b2 = a + size2 * 4;
@@ -22011,7 +22011,8 @@ void poleStock(vec3 p,vec3 N,vec3 rel,float wire,vec3 lamp, inout vec3 paint,ino
       // smaller coordinates to find joints as narrow as 5 mm.
       vec2 t=ml-vec2(40.,28.);
       q=t+48.*floor((q-t)/48.+.5);
-      vec2 p=mat2(.976991,-.213281,.213281,.976991)*q;
+      mat2 across=mat2(.976991,-.213281,.213281,.976991);
+      vec2 p=across*q;
       bool pier=p.y>6.;
       float end=pier?mix(57.,94.,smoothstep(115.,198.,q.x)):-23.;
       float left=pier?-63.+max(0.,29.-p.y)*1.09:19.-.148*(q.y+38.);
@@ -22041,37 +22042,73 @@ void poleStock(vec3 p,vec3 N,vec3 rel,float wire,vec3 lamp, inout vec3 paint,ino
         float line=1.-smoothstep(.143-bandW*.43,.211+bandW*.43,rim);
         vec2 st=deck>.5?p.xy:rock>.5?p.yx:p.xy;
         vec2 unit=deck>.5?vec2(.184,3.684):rock>.5?vec2(1.223,.819):vec2(.217,.109);
+        // Keep transverse joints sharp at eye level. A pixel can be
+        // a centimetre across and half a metre long on the same board.
+        vec2 span=max(vec2(.0005),abs(across*tmx)+abs(across*tmy));
+        bool swapped=rock>.5&&deck<.5;
         if(rock<.5&&deck<.5){
           // Two courses across, two up, in alternate squares.
           vec2 square=floor(st/.218);
-          if(mod(square.x+square.y,2.)>.5)st=st.yx;
+          swapped=mod(square.x+square.y,2.)>.5;
+          if(swapped)st=st.yx;
           unit.x=.218;
         }
         if(rock>.5&&deck<.5)st.x+=.5*unit.x*mod(floor(st.y/unit.y),2.);
         vec2 cell=floor(st/unit),f=fract(st/unit);
         vec2 d=min(f,1.-f)*unit;
-        vec2 footprint=fwm+fwm.yx*vec2(.217);
-        if(deck<.5)footprint=vec2(fp*.784);
-        float gap=deck>.5?.0067:rock>.5?.006:.0032;
-        float seam=max(sLine(d.x,gap,max(.0001,footprint.x)),sLine(d.y,gap,max(.0001,footprint.y)));
-        float seed=hash2(ivec2(cell))-.5;
-        float resolve=1.-smoothstep(.14,.795,fp/min(unit.x,unit.y));
+        vec2 footprint=swapped?span.yx:span;
+        vec2 resolved=1.-smoothstep(vec2(.31),vec2(1.14),footprint/unit);
+        float resolve=resolved.x*resolved.y;
+        // Vary the iron and salt in each fired brick and carry the
+        // joints into the distance at their average coverage.
+        float seed=hash2(ivec2(cell)+ivec2(swapped?97:7,29))-.5;
         float changes=seed*resolve;
+        float gap=deck>.5?.0059:rock>.5?.0045:.0041+.0026*changes;
+        vec2 gaps=mix(vec2(2.*gap)/unit,
+          vec2(sLine(d.x,gap,footprint.x),sLine(d.y,gap,footprint.y)),resolved);
+        float seam=gaps.x+gaps.y-gaps.x*gaps.y;
+        float salt=smoothstep(.168,.487,changes);
+        float pits=0.;
+        vec2 slope=vec2(0.);
         vec3 stone=vec3(.324,.286,.235)*(1.+.247*changes-.487*seam);
         vec3 paver=mix(vec3(.231,.11,.073),vec3(.186,.091,.064),lane);
-        paver+=changes*vec3(.125,.081,.067);
-        paver=mix(paver,vec3(.12,.097,.069),seam*.86);
+        paver+=changes*vec3(.179,.084,.046)+vec3(.012,.031,.024)*salt;
+        paver=mix(paver,vec3(.069,.053,.04),seam*.82);
         vec3 planks=vec3(.273,.221,.171)*(1.+.329*changes-.712*seam);
         if(deck>.001){
           float grain=vnoise(p*vec2(33.2,1.86))-.5;
           float cracks=vnoise(p*vec2(103.68,2.61)+grain)-.5;
           float bolt=length(vec2(abs(d.x-.036),abs(d.y-.084)));
-          planks*=1.+.383*grain*(1.-smoothstep(.017,.092,fpn))
+          planks*=1.+.457*grain*(1.-smoothstep(.017,.092,fpn))
             +.39*cracks*(1.-smoothstep(.009,.055,fpn))-.684*(1.-smoothstep(.007,.014+fpn*.29,bolt))*resolve;
         }
         vec3 surface=mix(mix(paver,stone,rock),planks,deck);
         surface=mix(surface,stone*.9,line*(1.-rock));
-        float patina=1.+.424*(ware-.5)+.13*(rain-.5)+.217*fleck+.514*dirtK;
+        float patina=1.+.478*(ware-.5)+.16*(rain-.5)+.197*fleck+.353*dirtK;
+        if(kT>.002&&deck<.997){
+          // Use a different grain for cut granite and clay. Filter
+          // both with the full footprint, including at slab edges.
+          float cut=max(rock,line);
+          vec2 v=cut>.5?q/2.4:p*.676;
+          vec2 vx=cut>.5?tmx/2.4:across*tmx*.676;
+          vec2 vy=cut>.5?tmy/2.4:across*tmy*.676;
+          vec3 micro=textureGrad(uMatTex,vec3(v,cut>.5?4.:3.),vx,vy).rgb;
+          micro/=cut>.5?vec3(.268,.263,.253):vec3(.387,.383,.37);
+          float fade=kT*(1.-deck);
+          pits=fade*clamp(dot(micro-1.,vec3(.29,.53,.18)),-.7,.62);
+          surface*=1.+fade*clamp(micro-1.,vec3(-.57),vec3(.65))*mix(.87,.63,cut);
+          // The roundovers catch the light. Use the direction of
+          // the *individual* paver, even when the bond changes.
+          vec2 rise=(1.-smoothstep(vec2(gap),vec2(gap+.0067)+.69*footprint,d))
+            *smoothstep(-footprint*.5,.5*footprint,d-gap*.43);
+          vec2 bevel=sign(.5-f)*rise*resolved*(.261-.089*cut);
+          slope=(swapped?bevel.yx:bevel)*fade;
+          // Wheel tracks burnish the brick. Keep this on Long Wharf's
+          // road and away from the plaza at its head.
+          float shoe=abs(abs(strip-1.702)-.837);
+          float wear=lane*(1.-rock)*(1.-smoothstep(.067,.347+.58*fp,shoe));
+          patina*=1.-.113*wear*(.67+.7*ware);
+        }
         float nearWall=pier?1.-smoothstep(0.,2.21,abs(p.y-35.192)):
           1.-smoothstep(0.,1.1,abs(p.y+57.88));
         surface*=patina*(1.-.142*nearWall);
@@ -22082,8 +22119,9 @@ void poleStock(vec3 p,vec3 N,vec3 rel,float wire,vec3 lamp, inout vec3 paint,ino
         lcPave=max(lcPave,coat);
         hardSurface=max(hardSurface,coat);
         surfaceRoughness=mix(surfaceRoughness,.718-.107*deck,coat);
-        relief=mix(relief,(changes*.0036-.0051*seam+.00157*dirtK)*(1.-smoothstep(.047,.191,fp)),coat);
-        plateTilt*=1.-coat;
+        float reliefM=changes*.0042-(.0033+.002*deck)*seam+.00136*dirtK+.0018*pits;
+        relief=mix(relief,reliefM*(1.-smoothstep(.047,.191,fp)),coat);
+        plateTilt=mix(plateTilt,slope*across,coat);
       }
     }
   }
@@ -22826,12 +22864,12 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
   }
   var greens = [lawn, island, treeLine, southRow, lawnEdge, lane, mall, cap];
   function parkPatch(x, y) {
-    const here = (o) => inside(o, x, y);
-    const border = Math.max(here(core), here(avenue), here(west2), here(east3));
+    const here2 = (o) => inside(o, x, y);
+    const border = Math.max(here2(core), here2(avenue), here2(west2), here2(east3));
     const path = walkDistance(x, y);
-    const turf = Math.max(...greens.map(here));
-    const pool = Math.max(here(water), here(neck));
-    const deck2 = here(raised);
+    const turf = Math.max(...greens.map(here2));
+    const pool = Math.max(here2(water), here2(neck));
+    const deck2 = here2(raised);
     const use = border < 0 ? "street" : pool > 0 ? "water" : path < 0 ? "walk" : deck2 > 0 ? "deck" : turf > 0 && border > 1.69 ? "green" : border > 3.19 ? "plaza" : "brick";
     return { use, border, path, turf, pool, deck: deck2 };
   }
@@ -23972,13 +24010,13 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
   function roadCar(variant) {
     const m = carMesh(variant, 0), W3 = m.wheel;
     const p = [], n6 = [], mat = [];
-    const width3 = variant ? 0.935 : 0.91;
+    const width4 = variant ? 0.935 : 0.91;
     const side3 = (z) => variant ? 1.09 + (z - 0.3) * (z < 0.3 ? 0.04 / 1.28 : 0.04 / 1.42) : 0.955 + (z - 0.28) * (z < 0.28 ? 0.035 / 1.2 : 0.045 / 1.3);
     const mz = variant ? -0.68 : -0.62;
     for (let i = 0; i < m.wheelStart; i += 3) {
       if (m.mat[i] === CM.PAINT && [0, 1, 2].every((j) => {
         const k = (i + j) * 3;
-        return Math.abs(m.pos[k]) > width3 - 0.067 && m.pos[k + 1] > side3(mz) + 0.02 && Math.abs(m.pos[k + 2] - mz) < 0.05;
+        return Math.abs(m.pos[k]) > width4 - 0.067 && m.pos[k + 1] > side3(mz) + 0.02 && Math.abs(m.pos[k + 2] - mz) < 0.05;
       })) continue;
       for (let j = i; j < i + 3; j++) {
         const k = j * 3, x = m.pos[k], y = m.pos[k + 1], z = m.pos[k + 2];
@@ -24024,25 +24062,25 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
       const zs = variant ? [-0.87, 0.3, 1.66] : [-0.79, 0.28, 0.85, 1.44];
       for (let j = 1; j < zs.length; j++) {
         const a = zs[j - 1], b3 = zs[j];
-        const edge7 = (z2, h2) => out(width3 - 0.04 + Math.max(0, -h2) * 0.92, side3(z2) + h2, z2);
+        const edge7 = (z2, h2) => out(width4 - 0.04 + Math.max(0, -h2) * 0.92, side3(z2) + h2, z2);
         plate2([edge7(a, -0.012), edge7(b3, -0.012), edge7(b3, 6e-3), edge7(a, 6e-3)], flank2, CM.HUB);
       }
       for (const z2 of variant ? [0.108, 0.926] : [0.241, 0.945]) {
         const h2 = side3(z2) - 0.121;
-        const grip = (t, y2) => out(width3 + 3e-3 + 0.023 * Math.min(1, 2.8 * (1 - Math.abs(t))), h2 + y2, z2 + 0.093 * t);
+        const grip = (t, y2) => out(width4 + 3e-3 + 0.023 * Math.min(1, 2.8 * (1 - Math.abs(t))), h2 + y2, z2 + 0.093 * t);
         for (const [a, b3] of [[-1, -0.61], [-0.61, 0.61], [0.61, 1]]) {
           plate2([grip(a, -0.012), grip(a, 0.018), grip(b3, 0.018), grip(b3, -0.012)], flank2, CM.HUB);
-          plate2([grip(a, 0.018), grip(b3, 0.018), out(width3, h2 + 0.017, z2 + 0.093 * b3), out(width3, h2 + 0.017, z2 + 0.093 * a)], [0, 1, 0], CM.PAINT);
+          plate2([grip(a, 0.018), grip(b3, 0.018), out(width4, h2 + 0.017, z2 + 0.093 * b3), out(width4, h2 + 0.017, z2 + 0.093 * a)], [0, 1, 0], CM.PAINT);
         }
       }
       const y = side3(mz) + 0.084;
-      const mirror2 = (t, h2, z2) => out(width3 + 0.033 + t, y + h2, mz + z2 + 0.147 * t);
+      const mirror2 = (t, h2, z2) => out(width4 + 0.033 + t, y + h2, mz + z2 + 0.147 * t);
       const outline3 = [[-0.094, -0.035], [0.068, -0.057], [0.108, -0.031], [0.099, 0.028], [0.065, 0.063], [-0.069, 0.057]];
       const ring = (r, z2) => outline3.map(([t, h2]) => mirror2(t * r, h2 * r, z2));
       const nose2 = ring(0.58, -0.074), rim3 = ring(1, 4e-3), back2 = ring(0.925, 0.056), glass3 = ring(0.79, 0.057);
       plate2(nose2, [0, 0, -1], CM.PAINT);
       plate2(glass3, [0, 0, 1], CM.GLASS);
-      const mount = (t, z2) => out(width3 - 0.088 + 0.101 * t, y - 0.09 + 0.063 * t, mz + z2);
+      const mount = (t, z2) => out(width4 - 0.088 + 0.101 * t, y - 0.09 + 0.063 * t, mz + z2);
       plate2([mount(0, -0.041), mount(1, -0.037), mount(1, 9e-3), mount(0, 0.024)], [-s31, 0.4, 0], CM.CLAD);
       plate2([mount(0, 0.024), mount(1, 9e-3), mirror2(6e-3, -0.058, 0.014), mount(0.24, 0.029)], [0, 0, 1], CM.CLAD);
       for (let j = 0; j < 6; j++) {
@@ -24055,10 +24093,10 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
       }
       const h = variant ? 0.36 : 0.289;
       plate2([
-        out(width3 - 9e-3, h - 0.041, -0.942),
-        out(width3 - 9e-3, h - 0.041, 0.886),
-        out(width3 + 4e-3, h, 0.886),
-        out(width3 + 4e-3, h, -0.909)
+        out(width4 - 9e-3, h - 0.041, -0.942),
+        out(width4 - 9e-3, h - 0.041, 0.886),
+        out(width4 + 4e-3, h, 0.886),
+        out(width4 + 4e-3, h, -0.909)
       ], flank2, CM.CLAD);
       const z = m.len / 2, b2 = variant ? 0.76 : 0.69;
       const front3 = (x, h2) => out(x, b2 + h2, -z - 8e-3 + 0.047 * Math.max(0, x - 0.25) ** 2);
@@ -24871,14 +24909,14 @@ float roadTraffic(vec3 pos) {
     const axis = [0, 1, 0], down = [0, -1, 0];
     const cut2 = [0, Z.indexOf(-0.94), Z.indexOf(1.68), last];
     for (let k = 0; k < 3; k++) {
-      const start = cut2[k];
+      const start2 = cut2[k];
       surface(
         U.length - 1,
-        cut2[k + 1] - start,
-        (u, v2, i, j) => topPoint(U[i], Z[j + start]),
+        cut2[k + 1] - start2,
+        (u, v2, i, j) => topPoint(U[i], Z[j + start2]),
         axis,
         (u, v2, i, j) => {
-          const z = (Z[j + start] + Z[j + start + 1]) * 0.5, edge7 = Math.abs(U[i] + U[i + 1]) * 0.5;
+          const z = (Z[j + start2] + Z[j + start2 + 1]) * 0.5, edge7 = Math.abs(U[i] + U[i + 1]) * 0.5;
           if (k !== 1 || z > -0.147 && z < 0.791 || edge7 > 0.976) return PAINT2;
           return z < -0.88 || z > 1.632 || z > -0.167 && z < 0.812 || edge7 > 0.94 ? DARK : GLASS;
         }
@@ -25358,9 +25396,9 @@ float roadTraffic(vec3 pos) {
       return field2;
     }
     function billows(n6) {
-      const field2 = new Float32Array(count), width3 = size2 / n6, radius3 = width3 * 1.04;
+      const field2 = new Float32Array(count), width4 = size2 / n6, radius3 = width4 * 1.04;
       for (let z = 0; z < n6; z++) for (let y = 0; y < n6; y++) for (let x = 0; x < n6; x++) {
-        const px2 = (x + random()) * width3, py2 = (y + random()) * width3, pz = (z + random()) * width3;
+        const px2 = (x + random()) * width4, py2 = (y + random()) * width4, pz = (z + random()) * width4;
         for (let k = Math.ceil(pz - radius3); k <= pz + radius3; k++) for (let j = Math.ceil(py2 - radius3); j <= py2 + radius3; j++) {
           const rr2 = 1 - ((k - pz) ** 2 + (j - py2) ** 2) / (radius3 * radius3);
           if (rr2 <= 0) continue;
@@ -25749,15 +25787,15 @@ void main() {
       const U = this.U;
       const { width: w, height: h } = size2;
       const scale2 = Math.min(this.scale, Math.sqrt(42e4 / (w * h)));
-      const width3 = Math.max(1, Math.round(w * scale2)), height2 = Math.max(1, Math.round(h * scale2));
-      if (!this.target || this.target.width !== width3 || this.target.height !== height2) {
+      const width4 = Math.max(1, Math.round(w * scale2)), height2 = Math.max(1, Math.round(h * scale2));
+      if (!this.target || this.target.width !== width4 || this.target.height !== height2) {
         this.target?.dispose();
-        this.target = new je(width3, height2, {
+        this.target = new je(width4, height2, {
           depthBuffer: false,
           type: renderer.extensions.has("EXT_color_buffer_float") ? Pn : cn
         });
         U.lightBuffer.value = this.target.texture;
-        U.sampleStep.value.set(0.5 / width3, 0.5 / height2);
+        U.sampleStep.value.set(0.5 / width4, 0.5 / height2);
         this.valid = false;
       }
       const t = world.uTime.value, wet = world.uWet.value;
@@ -26523,7 +26561,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         [10.1, 0.72],
         [11.55, 1.4]
       ];
-      const first = this.part.length, start = this.idx.length, rings = [], sides3 = 5;
+      const first = this.part.length, start2 = this.idx.length, rings = [], sides3 = 5;
       for (let k = 0; k < profile2.length; k++) {
         const [y, radius3] = profile2[k], row = [];
         for (let i = 0; i < sides3; i++) {
@@ -26546,7 +26584,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         this.idx.push(foot2, rings[0][i], rings[0][next]);
         this.idx.push(top3, rings[rings.length - 1][next], rings[rings.length - 1][i]);
       }
-      for (let i = start; i < this.idx.length; i += 3) {
+      for (let i = start2; i < this.idx.length; i += 3) {
         const [a, b2, c2] = this.idx.slice(i, i + 3), A2 = V2(...this.p.slice(a * 3, a * 3 + 3));
         const U = V2(...this.p.slice(b2 * 3, b2 * 3 + 3)).sub(A2), W3 = V2(...this.p.slice(c2 * 3, c2 * 3 + 3)).sub(A2), N3 = U.cross(W3);
         for (const id2 of [a, b2, c2]) {
@@ -26582,8 +26620,8 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     }
     geometry() {
       const g = new Yt();
-      for (const [name, values, width3] of [["position", this.p, 3], ["normal", this.n, 3], ["aCol", this.col, 3], ["aPart", this.part, 1]])
-        g.setAttribute(name, new me(new Float32Array(values), width3));
+      for (const [name, values, width4] of [["position", this.p, 3], ["normal", this.n, 3], ["aCol", this.col, 3], ["aPart", this.part, 1]])
+        g.setAttribute(name, new me(new Float32Array(values), width4));
       g.setIndex(new me(new Uint16Array(this.idx), 1));
       g.computeBoundingBox();
       g.computeBoundingSphere();
@@ -27058,20 +27096,20 @@ vec3 farBough(vec3 p, float d, float pine) {
   );
 
   // src/canopy_sheet.js
-  function canopySheet(data, { magic, width: width3, height: height2, channels, levels }) {
+  function canopySheet(data, { magic, width: width4, height: height2, channels, levels }) {
     const head = new DataView(data);
-    if (head.byteLength < 12 || head.getUint32(0) !== magic || head.getUint16(4, true) !== width3 || head.getUint16(6, true) !== height2 || head.getUint8(8) !== levels || head.getUint8(9) !== channels || head.getUint16(10) !== 1026) throw Error("Invalid canopy sheet");
+    if (head.byteLength < 12 || head.getUint32(0) !== magic || head.getUint16(4, true) !== width4 || head.getUint16(6, true) !== height2 || head.getUint8(8) !== levels || head.getUint8(9) !== channels || head.getUint16(10) !== 1026) throw Error("Invalid canopy sheet");
     const images = [];
     let at5 = 12;
     for (let k = 0; k < levels; k++) {
-      const w = width3 >> k, h = height2 >> k;
+      const w = width4 >> k, h = height2 >> k;
       images.push({ data: new Uint8Array(data, at5, w * h * channels), width: w, height: h });
       at5 += w * h * channels;
     }
     if (at5 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
     const image = images[0];
     const format = channels === 2 ? bi : on;
-    const tex = new an(image.data, width3, height2, format, cn);
+    const tex = new an(image.data, width4, height2, format, cn);
     tex.mipmaps = images;
     tex.generateMipmaps = false;
     tex.flipY = false;
@@ -27080,14 +27118,14 @@ vec3 farBough(vec3 p, float d, float pine) {
     tex.needsUpdate = true;
     return tex;
   }
-  async function loadCanopySheet(path, read) {
+  async function loadCanopySheet(path, read2) {
     if (typeof DecompressionStream === "undefined") return;
     const url = vurl(path);
     if (!url.includes("?h=")) return;
     const response = await fetchRetry(url);
     if (!response.ok || !response.body) return;
     const stream = response.body.pipeThrough(new DecompressionStream("deflate"));
-    return read(await new Response(stream).arrayBuffer());
+    return read2(await new Response(stream).arrayBuffer());
   }
 
   // src/woodline.js
@@ -27104,7 +27142,7 @@ vec3 farBough(vec3 p, float d, float pine) {
       for (let j = 0; j < 2; j++) {
         const a = 1.24 * i + j * Math.PI / 2 + 0.059 * Math.sin(7.78 * j + i * 14);
         const u = Math.cos(a), v2 = Math.sin(a), lean = 1.52 * Math.cos(3.23 * j + 4.56 * i);
-        const start = part.length;
+        const start2 = part.length;
         for (let k = 0; k < 4; k++) {
           const up8 = k >> 1, side3 = (k & 1) * 2 - 1;
           const dx3 = x + side3 * w * u - v2 * lean * (up8 - 0.35);
@@ -27119,7 +27157,7 @@ vec3 farBough(vec3 p, float d, float pine) {
           uv2.push(side3 > 0 ? 0.992 : 8e-3, up8 ? 0.992 : 8e-3, i);
           axes2.push(u, 0, v2);
         }
-        indices.push(start, start + 2, start + 1, start + 1, start + 2, start + 3);
+        indices.push(start2, start2 + 2, start2 + 1, start2 + 1, start2 + 2, start2 + 3);
       }
     }
     const g = new Yt();
@@ -27332,7 +27370,7 @@ vec3 farBough(vec3 p, float d, float pine) {
         side3.applyAxisAngle(dir, 1.316 * Math.sin(seed2 + 2.28 * n6));
         const len2 = (wide ? 2.83 : 1.84) * (0.97 + 0.236 * Math.cos(n6 * 2.36 + seed2));
         const end2 = root.clone().addScaledVector(dir, len2);
-        const limit4 = (p, width4) => {
+        const limit4 = (p, width5) => {
           const d = Math.hypot(p.x, p.z);
           const edge7 = d ? Math.min(1, R2 / d) : 1;
           p.x *= edge7;
@@ -27341,11 +27379,11 @@ vec3 farBough(vec3 p, float d, float pine) {
           const k = side3.x ** 2 + side3.z ** 2;
           const m = Math.abs(p.x * side3.x + p.z * side3.z);
           const space = Math.max(0, R2 * R2 - p.x * p.x - p.z * p.z);
-          const maxWidth = k > 1e-5 ? (Math.sqrt(m * m + k * space) - m) / k : width4;
-          return Math.min(width4, maxWidth, (H2 - p.y) / Math.max(1e-3, Math.abs(side3.y)));
+          const maxWidth = k > 1e-5 ? (Math.sqrt(m * m + k * space) - m) / k : width5;
+          return Math.min(width5, maxWidth, (H2 - p.y) / Math.max(1e-3, Math.abs(side3.y)));
         };
-        const width3 = len2 * (wide ? 0.473 : 0.425);
-        const topWidth = limit4(end2, width3), bottomWidth = limit4(root.clone(), width3);
+        const width4 = len2 * (wide ? 0.473 : 0.425);
+        const topWidth = limit4(end2, width4), bottomWidth = limit4(root.clone(), width4);
         const id2 = attributes.aTuv.length / 2;
         for (let k = 0; k < 4; k++) {
           const right2 = k & 1, up8 = k >> 1, sgn = right2 ? 1 : -1;
@@ -27429,29 +27467,29 @@ vec3 farBough(vec3 p, float d, float pine) {
       put(P4, at5 + 3, tip);
       put(N3, at5 + 3, axis);
       for (let k = 0; k < 3; k++) {
-        const start = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
+        const start2 = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
         const az2 = theta + [-0.779, 0.641, 0.08][k] + 0.151 * Math.sin(3.41 * j + 0.51);
         const end2 = radial(
           az2,
           3.39 - 0.169 * j + 0.26 * Math.cos(j + 2 * k),
           Math.min(12.13, tip.y + [0.69, 1.97, 3.441][k] + 0.317 * Math.sin(j * 1.78 + k))
         );
-        sockets.push({ start, end: end2 });
+        sockets.push({ start: start2, end: end2 });
       }
     }
     for (let i = 0; i < 6; i++) sockets.push({
       start: V4(0, 6.82 + i * 0.518, 0),
       end: radial(i * 2.39996 + 0.751, 2.4 - i * 0.359, 10.803 + i * 0.386)
     });
-    for (const [i, { start, end: end2 }] of sockets.entries()) {
-      const axis = end2.clone().sub(start).normalize();
+    for (const [i, { start: start2, end: end2 }] of sockets.entries()) {
+      const axis = end2.clone().sub(start2).normalize();
       const side3 = axis.clone().cross(V4(0, 1, 0)).normalize();
       side3.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
       const normal3 = V4(end2.x, 0.8, end2.z).normalize();
       const half2 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
       for (let k = 0; k < 4; k++) {
         const j = i * 4 + k;
-        const p = (k >= 2 ? end2 : start).clone().addScaledVector(side3, (k % 2 ? 1 : -1) * half2);
+        const p = (k >= 2 ? end2 : start2).clone().addScaledVector(side3, (k % 2 ? 1 : -1) * half2);
         if (k >= 2) {
           const shrink = Math.min(1, 3.9 / Math.max(1e-4, Math.hypot(p.x, p.z)));
           p.x *= shrink;
@@ -29062,7 +29100,7 @@ const vec3 W_ACCENT[16] = vec3[16](
   var ray = (angle2, slope) => v(Math.cos(angle2), slope, Math.sin(angle2));
   var up2 = v(0, 1, 0);
   var along = (a, b2, t) => a.clone().lerp(b2, t);
-  var jump = (start, angle2, rise, length4) => start.clone().addScaledVector(ray(angle2, rise), length4);
+  var jump = (start2, angle2, rise, length4) => start2.clone().addScaledVector(ray(angle2, rise), length4);
   function pineBranches(b2, random, mean) {
     const [sx3, sy3] = b2.fit;
     const fitted3 = (p) => v(sx3 * p.x, sy3 * p.y, sx3 * p.z);
@@ -29974,14 +30012,14 @@ float surfaceReflection(vec3 N, vec3 V, vec3 L, float roughness) {
     }
     return false;
   }
-  function openMask(cells, doors, x, y, h, dx3, dy3, grade, width3) {
+  function openMask(cells, doors, x, y, h, dx3, dy3, grade, width4) {
     if (!cells) return 0;
     let mask3 = 0;
     for (let j = 0; j < doors.length; j++) {
       const { s: s31, z, w, floor: floor2 } = doors[j];
       const ok = (offset3) => {
         const dist = -z + offset3;
-        return supported(cells, x + dist * dx3 + dy3 * width3 * 0.5 * s31, y + dist * dy3 - dx3 * width3 * 0.5 * s31, h + floor2 + dist * grade, dx3, dy3, s31);
+        return supported(cells, x + dist * dx3 + dy3 * width4 * 0.5 * s31, y + dist * dy3 - dx3 * width4 * 0.5 * s31, h + floor2 + dist * grade, dx3, dy3, s31);
       };
       if (ok(0) && ok(-w * 0.5) && ok(w * 0.5)) mask3 |= 1 << j;
     }
@@ -37226,10 +37264,10 @@ void main() {
     return t;
   }
   var BARE = 0.09;
-  function vergeFrom(c2, x, y, width3) {
+  function vergeFrom(c2, x, y, width4) {
     const im2 = c2.roadTex && c2.roadKTex?.image;
     if (!im2) return null;
-    const n6 = im2.width, i = Math.min(n6 - 1, Math.round(x * (n6 - 1) / width3)), j = Math.min(n6 - 1, Math.round(y * (n6 - 1) / width3)), k = 4 * (j * n6 + i);
+    const n6 = im2.width, i = Math.min(n6 - 1, Math.round(x * (n6 - 1) / width4)), j = Math.min(n6 - 1, Math.round(y * (n6 - 1) / width4)), k = 4 * (j * n6 + i);
     const kd2 = im2.data[k], side3 = im2.data[8 * n6 * n6 + k + 2];
     if ((kd2 & 3) === 3 || side3 === void 0) return null;
     if (side3 & 1) {
@@ -37238,10 +37276,10 @@ void main() {
     }
     return kd2 >> 6 & 1 ? null : BARE;
   }
-  function pavedShare(c2, x, y, width3) {
+  function pavedShare(c2, x, y, width4) {
     if (!(c2.pave >= 0)) return -1;
     const im2 = c2.roadKTex.image, n6 = im2.width, d = im2.data, o = c2.pave * n6 * n6 * 4;
-    const u = Math.max(0, Math.min(n6 - 1, x * (n6 - 1) / width3)), v2 = Math.max(0, Math.min(n6 - 1, y * (n6 - 1) / width3)), i = Math.min(n6 - 2, Math.floor(u)), j = Math.min(n6 - 2, Math.floor(v2));
+    const u = Math.max(0, Math.min(n6 - 1, x * (n6 - 1) / width4)), v2 = Math.max(0, Math.min(n6 - 1, y * (n6 - 1) / width4)), i = Math.min(n6 - 2, Math.floor(u)), j = Math.min(n6 - 2, Math.floor(v2));
     const at5 = (a, b2) => d[o + (b2 * n6 + a) * 4], f3 = u - i, g = v2 - j;
     return ((at5(i, j) * (1 - f3) + at5(i + 1, j) * f3) * (1 - g) + (at5(i, j + 1) * (1 - f3) + at5(i + 1, j + 1) * f3) * g) / 255;
   }
@@ -38191,13 +38229,13 @@ void main(){
       capSide(clay, 0.217, 0.095, 0.031, 12);
       capSide(cap3, 0.243, 0.089, 0.032, 12);
       capSide(bronze, 0.27, 0.039, 0.043, 5);
-      const start = [s31 * 0.273, 0.421, 0.029], end2 = [s31 * 0.128, 0.582, 0.132];
-      let last = start;
+      const start2 = [s31 * 0.273, 0.421, 0.029], end2 = [s31 * 0.128, 0.582, 0.132];
+      let last = start2;
       for (let k = 1; k <= 10; k++) {
         const a = k / 10, curve3 = Math.sin(a * Math.PI), v2 = [
-          start[0] + (end2[0] - start[0]) * a + s31 * curve3 * 0.045,
-          start[1] + (end2[1] - start[1]) * a - 0.226 * curve3,
-          start[2] + (end2[2] - start[2]) * a + 0.076 * curve3
+          start2[0] + (end2[0] - start2[0]) * a + s31 * curve3 * 0.045,
+          start2[1] + (end2[1] - start2[1]) * a - 0.226 * curve3,
+          start2[2] + (end2[2] - start2[2]) * a + 0.076 * curve3
         ];
         t.link(k % 2 ? cast : bronze, last, v2, 8e-3, 0.63, 5, 6e-3, true);
         last = v2;
@@ -39039,13 +39077,13 @@ void main(){
     g.fillStyle = c2;
     g.fill();
   }
-  function text(g, t, c2, x, y, px2, width3, weight2 = 700, pad = 0) {
+  function text(g, t, c2, x, y, px2, width4, weight2 = 700, pad = 0) {
     g.fillStyle = c2;
     g.font = weight2 + " " + px2 + "px Arial, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
     if (pad && "letterSpacing" in g) g.letterSpacing = pad + "px";
-    g.fillText(t, x, y, width3);
+    g.fillText(t, x, y, width4);
     if (pad && "letterSpacing" in g) g.letterSpacing = "0px";
   }
   function lines(t) {
@@ -39265,8 +39303,8 @@ void main(){
     // pavement plane is (dx,dz). UVs are in top-down sheet pixels.
     panel(rect2, x, y, z, dx3, dz, w, h, kind = board, arched = false) {
       const [u, v2, du, dv2] = rect2;
-      const start = this.p.length / 3;
-      while (this.uv.length < start * 2) this.uv.push(0);
+      const start2 = this.p.length / 3;
+      while (this.uv.length < start2 * 2) this.uv.push(0);
       const put = (s31, t) => {
         this.p.push(x + (s31 - 0.5) * w * dx3, y + (1 - t) * h, z + (s31 - 0.5) * w * dz);
         this.n.push(-dz, 0, dx3);
@@ -39281,13 +39319,13 @@ void main(){
           const a = i * Math.PI / 16;
           put(0.5 + 0.5 * Math.cos(a), 0.5 * w / h * (1 - Math.sin(a)));
         }
-        for (let i = 1; i <= 19; i++) this.index.push(start, start + i, start + i % 19 + 1);
+        for (let i = 1; i <= 19; i++) this.index.push(start2, start2 + i, start2 + i % 19 + 1);
       } else {
         put(0, 1);
         put(1, 1);
         put(1, 0);
         put(0, 0);
-        this.index.push(start, start + 1, start + 2, start, start + 2, start + 3);
+        this.index.push(start2, start2 + 1, start2 + 2, start2, start2 + 2, start2 + 3);
       }
     }
     flag(x, z) {
@@ -39717,7 +39755,7 @@ void main(){
     const wheel = tall ? { zf: -1.38, zr: 1.36, r: 0.36, x: 0.8, w: 0.24, arch: 0.433 } : { zf: -1.4, zr: 1.36, r: 0.33, x: 0.775, w: 0.23, arch: 0.402 };
     const { zf: zf2, zr: zr2, r, arch: arch2 } = wheel;
     const high = [1.44, 1.66, 1.503, 1.723][style];
-    const start = truck ? -0.885 : tall ? -0.97 : -0.934;
+    const start2 = truck ? -0.885 : tall ? -0.97 : -0.934;
     const wind2 = truck ? -0.309 : tall ? -0.244 : -0.183;
     const hatch = sedan ? 0.786 : sport ? 1.604 : wagon ? 1.476 : 0.721;
     const stop2 = sedan ? 1.612 : sport ? 2.155 : wagon ? 2.07 : 0.914;
@@ -39726,7 +39764,7 @@ void main(){
       [-L2, H2 - (truck ? 0.173 : 0.24)],
       [-2.16, H2 - 0.156],
       [-1.924, H2 - 0.09],
-      [start, H2 - 0.044],
+      [start2, H2 - 0.044],
       [0.3, H2],
       [1.61, H2 + 0.044],
       [2.11, H2 + 0.04],
@@ -39744,9 +39782,9 @@ void main(){
       [L2 - 0.106, W3 - 0.044],
       [L2, W3 - 0.126]
     ]);
-    const nose2 = curve([[-L2, waist2(-L2) + 0.067], [-L2 + 0.147, H2 - 0.063], [-1.57, H2 - 0.027], [start, H2 + 8e-3]]);
+    const nose2 = curve([[-L2, waist2(-L2) + 0.067], [-L2 + 0.147, H2 - 0.063], [-1.57, H2 - 0.027], [start2, H2 + 8e-3]]);
     const cab2 = curve([
-      [start, H2 + 8e-3],
+      [start2, H2 + 8e-3],
       [wind2 - 0.068, high - 0.066],
       [wind2 + 0.144, high - 0.012],
       [0.427, high],
@@ -39757,8 +39795,8 @@ void main(){
     const belly = (z) => Math.min(Math.abs(z - zf2), Math.abs(z - zr2));
     const foot2 = (z) => belly(z) < arch2 ? r + Math.sqrt(Math.max(0, sq(arch2) - sq(belly(z)))) : bottom(z);
     const trunk3 = curve([[stop2, H2 + 0.093], [mix4(stop2, L2, 0.69), H2 + 0.082], [L2, H2 + 0.042]]);
-    const crown2 = (z) => z < start ? nose2(z) : z > stop2 ? trunk3(z) : cab2(z);
-    const paneK = (z) => smooth4((z - start) / (wind2 - start)) * smooth4((stop2 - z) / (stop2 - hatch));
+    const crown2 = (z) => z < start2 ? nose2(z) : z > stop2 ? trunk3(z) : cab2(z);
+    const paneK = (z) => smooth4((z - start2) / (wind2 - start2)) * smooth4((stop2 - z) / (stop2 - hatch));
     const inset2 = (z) => extent(z) - 0.138 - (truck ? 0.076 : sedan ? 0.154 : 0.115) * paneK(z);
     const flank2 = (y, z) => {
       const t = waist2(z) - y;
@@ -39768,7 +39806,7 @@ void main(){
     const round = (x, y, z) => z - Math.sign(z) * smooth4((Math.abs(z) - 1.91) / 0.38) * ((truck ? 0.12 : 0.202) * sq(Math.max(0, Math.abs(x) - 0.172)) + 0.02 * smooth4(1 - Math.abs(y - 0.34) / 0.163));
     const hood = (u, z) => {
       const x = u * inset2(z);
-      const swage = 0.017 * sat2(1 - Math.abs(Math.abs(u) - 0.78) * 7) * smooth4((start - z) / 0.52) * smooth4((L2 + z) / 0.26);
+      const swage = 0.017 * sat2(1 - Math.abs(Math.abs(u) - 0.78) * 7) * smooth4((start2 - z) / 0.52) * smooth4((L2 + z) / 0.26);
       const y = crown2(z) - (0.024 + 0.027 * paneK(z)) * u * u + swage;
       return [x, y, round(x, y, z)];
     };
@@ -39776,8 +39814,8 @@ void main(){
       -L2,
       -L2 + 0.112,
       -1.961,
-      start,
-      start + 0.091,
+      start2,
+      start2 + 0.091,
       wind2,
       wind2 + 0.144,
       0.053,
@@ -39797,7 +39835,7 @@ void main(){
     const Z = [...new Set(rings)].sort((a, b2) => a - b2);
     const last = Z.length - 1, footline = [0, 0.078, 0.26, 0.534, 0.763, 0.879, 0.94, 1];
     const U = [-1, -0.925, -0.783, -0.563, 0, 0.563, 0.783, 0.925, 1];
-    const cuts = [0, Z.indexOf(start), Z.indexOf(stop2), last];
+    const cuts = [0, Z.indexOf(start2), Z.indexOf(stop2), last];
     for (let k = 0; k < 3; k++) {
       const j02 = cuts[k];
       surface(
@@ -39808,7 +39846,7 @@ void main(){
         (u, v2, i, j) => {
           const z = (Z[j02 + j] + Z[j02 + j + 1]) * 0.5;
           if (k !== 1 || z > wind2 && z < hatch) return truck && k === 2 ? CLAD2 : PAINT3;
-          return Math.abs(U[i] + U[i + 1]) > 1.85 || z < start + 0.067 || z > stop2 - 0.06 ? DARK2 : GLASS2;
+          return Math.abs(U[i] + U[i + 1]) > 1.85 || z < start2 + 0.067 || z > stop2 - 0.06 ? DARK2 : GLASS2;
         }
       );
     }
@@ -39839,9 +39877,9 @@ void main(){
         (u, v2) => [s31, 0.46, 0],
         (u, v2, i, j) => {
           const z = 0.5 * (Z[i] + Z[i + 1]);
-          if (z < start + 0.033 || z > (sedan ? 1.29 : truck ? hatch : 1.866) || j === levels.length - 2) return PAINT3;
+          if (z < start2 + 0.033 || z > (sedan ? 1.29 : truck ? hatch : 1.866) || j === levels.length - 2) return PAINT3;
           if (j === 0) return truck ? DARK2 : HUB2;
-          if (j === 1 || j === levels.length - 3 || z < start + 0.091 || Math.abs(z - bPillar) < 0.062 || !truck && z > 1.052 && z < 1.129 || truck && z > hatch - 0.051) return DARK2;
+          if (j === 1 || j === levels.length - 3 || z < start2 + 0.091 || Math.abs(z - bPillar) < 0.062 || !truck && z > 1.052 && z < 1.129 || truck && z > hatch - 0.051) return DARK2;
           return GLASS2;
         }
       );
@@ -39867,7 +39905,7 @@ void main(){
       }
       const at5 = (a, f3, k) => {
         const h = f3 * Math.cos(a);
-        return [s31 * (W3 + 0.068 + h * 0.114), H2 + 0.045 + 0.066 * f3 * Math.sin(a) + 0.014 * h, start + 0.306 + 0.053 * h + k];
+        return [s31 * (W3 + 0.068 + h * 0.114), H2 + 0.045 + 0.066 * f3 * Math.sin(a) + 0.014 * h, start2 + 0.306 + 0.053 * h + k];
       };
       surface(
         10,
@@ -39877,10 +39915,10 @@ void main(){
         (u, v2, i, j) => j === 3 ? GLASS2 : j === 2 || u > 0.5 ? CLAD2 : PAINT3
       );
       poly([
-        [s31 * (W3 - 0.1), H2 - 0.054, start + 0.263],
-        [s31 * (W3 + 0.046), H2 + 0.063, start + 0.32],
-        [s31 * (W3 + 0.03), H2 + 0.017, start + 0.377],
-        [s31 * (W3 - 0.09), H2 - 0.066, start + 0.38]
+        [s31 * (W3 - 0.1), H2 - 0.054, start2 + 0.263],
+        [s31 * (W3 + 0.046), H2 + 0.063, start2 + 0.32],
+        [s31 * (W3 + 0.03), H2 + 0.017, start2 + 0.377],
+        [s31 * (W3 - 0.09), H2 - 0.066, start2 + 0.38]
       ], out, DARK2);
     }
     surface(last, 1, (u, v2, i) => [1.112 * v2 - 0.556, bottom(Z[i]), Z[i]], down, DARK2);
@@ -40055,15 +40093,15 @@ void main(){
     for (const row of tile2.houseRanges) {
       let lo3 = row.start;
       while (i < h.drives.length && h.drives[i][0] < row.end) {
-        const a = h.drives[i++], [start, end2, seed2, tall] = a;
-        if (a.length !== 20 || start < lo3 || end2 <= start || end2 > row.end || start % 3 || end2 % 3) return;
-        if (start > lo3) list2.push({ ...row, start: lo3, end: start });
+        const a = h.drives[i++], [start2, end2, seed2, tall] = a;
+        if (a.length !== 20 || start2 < lo3 || end2 <= start2 || end2 > row.end || start2 % 3 || end2 % 3) return;
+        if (start2 > lo3) list2.push({ ...row, start: lo3, end: start2 });
         const local = new Ht().fromArray(a, 4);
         if (Math.abs(local.determinant() - 1) > 1e-3) return;
         const hash4 = (seed2 * 0.618 + 0.31) % 1;
         const car2 = { tall, hash: hash4, local, active: false };
         cars.push(car2);
-        list2.push({ ...row, start, end: end2, car: car2 });
+        list2.push({ ...row, start: start2, end: end2, car: car2 });
         lo3 = end2;
       }
       if (lo3 < row.end) list2.push(lo3 === row.start ? row : { ...row, start: lo3 });
@@ -40204,8 +40242,8 @@ void main(){
     }
     return bits;
   }
-  function rootAt(pos, loc, n6, x, y, width3, out) {
-    const ix2 = Math.floor(x * n6 / width3), iy2 = Math.floor(y * n6 / width3), m = n6 + 1;
+  function rootAt(pos, loc, n6, x, y, width4, out) {
+    const ix2 = Math.floor(x * n6 / width4), iy2 = Math.floor(y * n6 / width4), m = n6 + 1;
     for (let k = 0; k < 9; k++) {
       const cell5 = k === 0 ? 4 : k < 5 ? k - 1 : k;
       const i = ix2 + cell5 % 3 - 1, j = iy2 + Math.floor(cell5 / 3) - 1;
@@ -40232,9 +40270,9 @@ void main(){
     }
     return false;
   }
-  function roadGap(tex, x, y, width3) {
+  function roadGap(tex, x, y, width4) {
     if (!tex) return Infinity;
-    const { width: n6, data } = tex.image, scale2 = (n6 - 1) / width3;
+    const { width: n6, data } = tex.image, scale2 = (n6 - 1) / width4;
     const i = Math.min(n6 - 2, Math.floor(x * scale2)), j = Math.min(n6 - 2, Math.floor(y * scale2));
     let d = Infinity;
     for (let k = 0; k < 4; k++) {
@@ -40537,12 +40575,12 @@ void main(){
       }
       if (fresh.length) {
         fresh.sort((a, b2) => a.d - b2.d);
-        const start = performance.now();
+        const start2 = performance.now();
         for (const { key: key5, c: c2, tiles, walks: walks2, x, y, version } of fresh) {
           const { mesh, lawn: lawn3 } = this.make(c2, tiles, walks2, x, y, now2, paths);
           if (mesh) mesh.visible = false;
           this.patches.set(key5, { c: c2, tiles, walks: walks2, mesh, lawn: lawn3, paths, version, last: terrain.frame });
-          if (performance.now() - start > (terrain.hidden ? 6 : 1.28)) break;
+          if (performance.now() - start2 > (terrain.hidden ? 6 : 1.28)) break;
         }
       }
     }
@@ -41768,31 +41806,31 @@ void main() {
       const doc = await res.json(), pack3 = vurl("data/digits/numbers.bin");
       return doc.pack === "numbers.bin" && pack3.endsWith("?h=" + doc.version) ? { pack: pack3, files: doc.files } : null;
     }
-    async request(url, start, length4) {
-      const end2 = start + length4 - 1;
-      const r = await fetchRetry(url, { priority: "low", headers: { Range: "bytes=" + start + "-" + end2 } });
+    async request(url, start2, length4) {
+      const end2 = start2 + length4 - 1;
+      const r = await fetchRetry(url, { priority: "low", headers: { Range: "bytes=" + start2 + "-" + end2 } });
       if (r.status === 206) {
-        if (!r.headers.get("content-range")?.startsWith("bytes " + start + "-" + end2 + "/")) return null;
+        if (!r.headers.get("content-range")?.startsWith("bytes " + start2 + "-" + end2 + "/")) return null;
         const body2 = await r.arrayBuffer();
         return body2.byteLength === length4 ? body2 : null;
       }
       if (r.status !== 200) return null;
       this.all = await r.arrayBuffer();
-      return this.all.slice(start, end2 + 1);
+      return this.all.slice(start2, end2 + 1);
     }
     async load(rx2, ry2, count) {
       const source = await (this.source ?? (this.source = this.index()));
       const row = source?.files?.[rx2 + "_" + ry2];
       if (!row) return null;
-      const [start, length4, n6] = row;
-      if (!Number.isSafeInteger(start) || start < 0 || !Number.isSafeInteger(length4) || length4 < 1 || n6 > count) return null;
+      const [start2, length4, n6] = row;
+      if (!Number.isSafeInteger(start2) || start2 < 0 || !Number.isSafeInteger(length4) || length4 < 1 || n6 > count) return null;
       let data;
       if (!this.probe) {
-        this.probe = this.request(source.pack, start, length4);
+        this.probe = this.request(source.pack, start2, length4);
         data = await this.probe;
       } else {
         await this.probe;
-        data = this.all ? this.all.slice(start, start + length4) : await this.request(source.pack, start, length4);
+        data = this.all ? this.all.slice(start2, start2 + length4) : await this.request(source.pack, start2, length4);
       }
       return readNumbers(await unpackNumbers(data, n6), rx2, ry2, count);
     }
@@ -42166,11 +42204,11 @@ void main(){
     const bar = (x02, x1, y, z, height2, depth2, mat, ao2 = 1, slope = 0) => {
       put(BEAM, (x02 + x1) / 2, y, z, x1 - x02, height2, depth2, slope, mat, ao2);
     };
-    const post2 = (x, y02, y1, width3, mat, ao2 = 1, z = 0, depth2 = width3) => {
-      put(BEAM, x, (y02 + y1) * 0.5, z, width3, y1 - y02, depth2, 0, mat, ao2);
+    const post2 = (x, y02, y1, width4, mat, ao2 = 1, z = 0, depth2 = width4) => {
+      put(BEAM, x, (y02 + y1) * 0.5, z, width4, y1 - y02, depth2, 0, mat, ao2);
     };
-    const collar = (x, y, width3, height2, mat, ao2 = 1) => {
-      post2(x, y - height2 / 2, y + height2 / 2, width3, mat, ao2);
+    const collar = (x, y, width4, height2, mat, ao2 = 1) => {
+      post2(x, y - height2 / 2, y + height2 / 2, width4, mat, ao2);
     };
     const bead = (x, y, d, mat, z = 0) => {
       put(BALL, x, y, z, d, d, d, 0, mat, 0.92);
@@ -42516,8 +42554,8 @@ void main(){
     buffer.setUsage(Zm);
     g.setIndex(shape.index);
     g.setAttribute("position", shape.attributes.position);
-    for (const [key5, n6, start] of [["iLocation", 4, 0], ["iBasis", 3, 4], ["iScale", 4, 7], ["iCoat", 3, 11]])
-      g.setAttribute(key5, new Wi(buffer, n6, start));
+    for (const [key5, n6, start2] of [["iLocation", 4, 0], ["iBasis", 3, 4], ["iScale", 4, 7], ["iCoat", 3, 11]])
+      g.setAttribute(key5, new Wi(buffer, n6, start2));
     const mesh = new Ce(g, material);
     g.instanceCount = 0;
     mesh.visible = false;
@@ -43272,10 +43310,10 @@ void main(){
       for (let i = 0; i < n6; i++) {
         const direction = dirFrom((i + 0.45 * r()) * TAU4 / n6, Math.PI / 2);
         const run = radius3 * (2.2 + 1.2 * r());
-        const start = pathAt(stem.pts, radius3 * (1.8 + r()));
+        const start2 = pathAt(stem.pts, radius3 * (1.8 + r()));
         const join = pathAt(stem.pts, 0.065).addScaledVector(direction, run * 0.62);
         const end2 = pathAt(stem.pts, -0.18).addScaledVector(direction, run);
-        this.limb([start, join, end2], [radius3 * 0.75, radius3 * 0.61, radius3 * 0.22], 3, dark4);
+        this.limb([start2, join, end2], [radius3 * 0.75, radius3 * 0.61, radius3 * 0.22], 3, dark4);
       }
     }
     // a spray on a card: its stem at base, reaching h along U, its face F (a unit vector across U); bend lifts its middle
@@ -43401,10 +43439,10 @@ void main(){
       const extent = V5();
       for (let i = 0; i < n6; i++) {
         const j = i * 3, leaf3 = this.uv[i * 2] >= 0;
-        const width3 = Math.hypot(this.o[j], this.o[j + 2]);
-        const length4 = Math.hypot(width3, this.o[j + 1]);
+        const width4 = Math.hypot(this.o[j], this.o[j + 2]);
+        const length4 = Math.hypot(width4, this.o[j + 1]);
         const gain2 = leaf3 ? 1.65 : 2.03;
-        const reach2 = Math.hypot(this.p[j] + gain2 * this.o[j], this.p[j + 2] + gain2 * this.o[j + 2]) + (leaf3 ? 0.17 * width3 : 0);
+        const reach2 = Math.hypot(this.p[j] + gain2 * this.o[j], this.p[j + 2] + gain2 * this.o[j + 2]) + (leaf3 ? 0.17 * width4 : 0);
         const y = this.p[j + 1] + this.o[j + 1] * 1.25;
         g.boundingBox.expandByPoint(extent.set(reach2, y, reach2));
         g.boundingBox.expandByPoint(extent.set(-reach2, y - (leaf3 ? 0.36 * length4 : 0), -reach2));
@@ -43633,10 +43671,10 @@ void main(){
       const stem = sk.stems[0], tip = stem.pts[stem.pts.length - 1];
       for (let j = 0; j < 3; j++) {
         const d = dirFrom(j * 2.4 + 0.9, 0.83 + 0.17 * j);
-        const start = pathAt(stem.pts, tip.y - 0.85 - 0.44 * j);
-        const end2 = start.clone().addScaledVector(d, o.h * (1.1 + 0.17 * j));
-        const joint = V5().lerpVectors(start, end2, 0.48).addScaledVector(UP3, 0.37);
-        b2.limb([start, joint, end2], [0.069, 0.044, 0.013], 3, barkShade, 0.4);
+        const start2 = pathAt(stem.pts, tip.y - 0.85 - 0.44 * j);
+        const end2 = start2.clone().addScaledVector(d, o.h * (1.1 + 0.17 * j));
+        const joint = V5().lerpVectors(start2, end2, 0.48).addScaledVector(UP3, 0.37);
+        b2.limb([start2, joint, end2], [0.069, 0.044, 0.013], 3, barkShade, 0.4);
         sprays(b2, { Q: end2, D: d }, 5, o.h * 0.91, 1.17, o.cell, crown2, r, { fan: true, rise: 0.49 });
       }
     }
@@ -43793,8 +43831,8 @@ void main(){
     return Math.fround(((h ^ h >>> 16) >>> 0) / 4294967296);
   }
   function prepareFacade(h, center2, my2) {
-    const here = h.c && center2 && Math.abs(center2[0] + L / 2 - 215500) < 4500 && Math.abs(my2 - 126e3) < 4500;
-    const wall3 = here ? [] : null;
+    const here2 = h.c && center2 && Math.abs(center2[0] + L / 2 - 215500) < 4500 && Math.abs(my2 - 126e3) < 4500;
+    const wall3 = here2 ? [] : null;
     h.trim = facadeInstances(h, wall3);
     if (wall3?.length) {
       const ref = h.trimOrigins = new Float32Array(3 * wall3.length);
@@ -43813,8 +43851,8 @@ void main(){
     const widths2 = new Float32Array(12);
     let data = new Float32Array(STRIDE * 256), used = 0;
     for (let p = 0; p + 5 < idx.length; p += 3) {
-      let put = function(x, width3, bottom, top3, depth2, kind, colour = null, limit4 = eave) {
-        if (x - width3 * 0.5 < lo3 - 1e-3 || x + width3 * 0.5 > hi3 + 1e-3 || top3 > limit4 + 1e-3 || top3 - bottom < 0.016 || width3 < 0.016 || used === STRIDE * LIMIT) return;
+      let put = function(x, width4, bottom, top3, depth2, kind, colour = null, limit4 = eave) {
+        if (x - width4 * 0.5 < lo3 - 1e-3 || x + width4 * 0.5 > hi3 + 1e-3 || top3 > limit4 + 1e-3 || top3 - bottom < 0.016 || width4 < 0.016 || used === STRIDE * LIMIT) return;
         if (used === data.length) {
           const next = new Float32Array(used * 2);
           next.set(data);
@@ -43826,7 +43864,7 @@ void main(){
         data[used++] = pos[A2 * 3 + 2] + tz * (x - lo3);
         data[used++] = tx2 * sign;
         data[used++] = tz * sign;
-        data[used++] = width3;
+        data[used++] = width4;
         data[used++] = top3 - bottom;
         data[used++] = depth2;
         data[used++] = colour !== null ? colour : kind === SHUTTER ? accent : paint3;
@@ -44280,10 +44318,10 @@ void main() {
       }
       const n6 = count < 4e3 ? 2 : count < 9e3 ? 3 : 4;
       const list2 = new Array(n6 * n6);
-      const width3 = 4 * g.edge;
+      const width4 = 4 * g.edge;
       const index3 = (coord, centre2, region) => Math.max(0, Math.min(
         n6 - 1,
-        Math.floor(n6 * (0.5 + (coord + 4 * (region - centre2)) / width3))
+        Math.floor(n6 * (0.5 + (coord + 4 * (region - centre2)) / width4))
       ));
       for (const row of g.idx) {
         const [ob, , , rx2, ry2] = row;
@@ -45937,12 +45975,12 @@ void main() {
     }
     installTile(m, wi2, bytes2 = 0) {
       this.tileBytes = (this.tileBytes || 0) + bytes2;
-      const start = performance.now();
+      const start2 = performance.now();
       this.inflight[wi2]--;
       this.installs++;
       if (m.type === "chunk") this.adopt(m);
       else this.adoptScatter(m);
-      this.buildMs = (this.buildMs || 0) + performance.now() - start;
+      this.buildMs = (this.buildMs || 0) + performance.now() - start2;
     }
     flushTiles() {
       this.buildMs = 0;
@@ -46236,7 +46274,7 @@ void main() {
       if ((this.atStreet || cm2[2] - (this.game.groundUnderCam || 0) < 48) && cm2[0] >= 0 && cm2[0] < L) {
         const startLevel = this.justArrived ? 1 : 4;
         for (let level = startLevel; level <= maxLevel; level++) {
-          const width3 = ROOT / (1 << level), x02 = Math.floor(cm2[0] / width3) & ~1, y02 = Math.floor(wrapY(cm2[1]) / width3) & ~1;
+          const width4 = ROOT / (1 << level), x02 = Math.floor(cm2[0] / width4) & ~1, y02 = Math.floor(wrapY(cm2[1]) / width4) & ~1;
           for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) {
             const x = x02 + i, y = y02 + j, key5 = this.keyOf(level, x, y);
             const c2 = chunks.get(key5);
@@ -49061,10 +49099,10 @@ void main() {
       const dn2 = this.dayness;
       U.uMie.value = (1 + (this.hazeDay - 1) * dn2) * (1 + 0.7 * ov2);
       this.sunX = XE + (-XE - XE) * f3;
-      const here = this.lampAt(camC[0], Math.hypot(camC[1], camC[2]));
+      const here2 = this.lampAt(camC[0], Math.hypot(camC[1], camC[2]));
       const lit3 = smoothstep(0.06, 0.22, col[0]);
-      const low = (1 - smoothstep(0.14, 0.66, Math.sin(here.elev))) * lit3 * (1 - 0.8 * ov2);
-      const gold3 = goldenHour(t, here.elev, lit3, ov2);
+      const low = (1 - smoothstep(0.14, 0.66, Math.sin(here2.elev))) * lit3 * (1 - 0.8 * ov2);
+      const gold3 = goldenHour(t, here2.elev, lit3, ov2);
       U.uTwilight.value = gold3;
       if (lit3 > 0) {
         col[0] *= 1 + 0.044 * lit3 + 0.086 * low;
@@ -49105,10 +49143,10 @@ void main() {
         sky.z *= 1 - 0.22 * gold3;
       }
       {
-        const e2 = Math.max(Math.sin(here.elev), 0), A2 = U.uAmbIrr.value, B2 = [0.055 + 0.019 * lit3, 0.06 + 9e-3 * lit3, 0.04 + 9e-3 * lit3];
-        U.uBounce.value.set((col[0] * here.T[0] * e2 + A2.x) * B2[0] * dn2, (col[1] * here.T[1] * e2 + A2.y) * B2[1] * dn2, (col[2] * here.T[2] * e2 + A2.z) * B2[2] * dn2);
+        const e2 = Math.max(Math.sin(here2.elev), 0), A2 = U.uAmbIrr.value, B2 = [0.055 + 0.019 * lit3, 0.06 + 9e-3 * lit3, 0.04 + 9e-3 * lit3];
+        U.uBounce.value.set((col[0] * here2.T[0] * e2 + A2.x) * B2[0] * dn2, (col[1] * here2.T[1] * e2 + A2.y) * B2[1] * dn2, (col[2] * here2.T[2] * e2 + A2.z) * B2[2] * dn2);
       }
-      const lum = (day ? k : 0.03 * k) * (0.3 * here.T[0] + 0.5 * here.T[1] + 0.2 * here.T[2]);
+      const lum = (day ? k : 0.03 * k) * (0.3 * here2.T[0] + 0.5 * here2.T[1] + 0.2 * here2.T[2]);
       U.uSkyRefl.value.set(0.16 * lum + 4e-3, 0.24 * lum + 5e-3, 0.36 * lum + 9e-3);
       if (gold3 > 0) {
         const v2 = U.uSkyRefl.value;
@@ -49133,8 +49171,8 @@ void main() {
         c2.matrixWorld.copy(c2.matrix);
         c2.material.uniforms.uSpin.value = this.spin;
       }
-      const sinEl = Math.sin(here.elev);
-      const local = (day ? k : 0.034 * k) * here.T[1] * Math.max(sinEl, 0.04) + (0.06 * dn2 + 4e-3);
+      const sinEl = Math.sin(here2.elev);
+      const local = (day ? k : 0.034 * k) * here2.T[1] * Math.max(sinEl, 0.04) + (0.06 * dn2 + 4e-3);
       this.localLum = local;
       U.uStarK.value = clamp2(1.2 - local * 5.5, 0.05, 1);
       return local;
@@ -49145,6 +49183,1674 @@ void main() {
       return { elev: Math.atan2(r, Math.abs(dx3)) * 180 / Math.PI, east: dx3 > 0, km: Math.abs(dx3) / 1e3 };
     }
   };
+
+  // src/wharf_rooms.js
+  function roomSheet(compact = false) {
+    const canvas = document.createElement("canvas");
+    canvas.width = compact ? 512 : 1024;
+    canvas.height = compact ? 768 : 1536;
+    const c2 = canvas.getContext("2d");
+    if (compact) c2.scale(0.5, 0.5);
+    function rect2(x, y, w, h, col) {
+      c2.fillStyle = col;
+      c2.fillRect(x, y, w, h);
+    }
+    function path(points2, col, weight2 = 0) {
+      c2.beginPath();
+      for (const [x, y] of points2) c2.lineTo(x, y);
+      if (weight2) {
+        c2.strokeStyle = col;
+        c2.lineWidth = weight2;
+        c2.stroke();
+      } else {
+        c2.closePath();
+        c2.fillStyle = col;
+        c2.fill();
+      }
+    }
+    function glow(x, y, r, tone) {
+      const a = c2.createRadialGradient(x, y, 0, x, y, r);
+      a.addColorStop(0, tone);
+      a.addColorStop(1, "rgba(255,208,114,0)");
+      rect2(x - r, y - r, 2 * r, 2 * r, a);
+    }
+    function pendant(x, y) {
+      rect2(x - 1, 0, 2, y, "#3d2f25");
+      glow(x, y + 8, 61, "#ffbd578c");
+      glow(x, y + 9, 20, "#ffde8bcc");
+      rect2(x - 7, y - 8, 14, 15, "#fffce6");
+      path([[x - 5, y - 21], [x + 5, y - 21], [x + 23, y - 1], [x + 21, y + 2], [x - 21, y + 2], [x - 23, y - 1]], "#45392b");
+      rect2(x - 21, y - 1, 42, 3, "#d59e57");
+      rect2(x - 14, y - 6, 6, 3, "#a27646");
+      path([[x - 17, y - 3], [x - 4, y - 20], [x - 1, y - 20], [x - 11, y - 3]], "#f5b66556");
+      rect2(x - 4, y - 24, 8, 4, "#83502b");
+      rect2(x - 16, y + 2, 32, 3, "#fff6b9");
+    }
+    const titles = ["#7f3424", "#735b49", "#42504b", "#475a69", "#bca678", "#a18a4d", "#61442f", "#563639"];
+    function casework(x, y, w, rows6, seed2) {
+      const h = rows6 * 32;
+      rect2(x - 3, y - 4, w + 9, h + 16, "#120e0e8c");
+      rect2(x, y, w, h, "#2a2322");
+      for (let r = 0; r < rows6; r++) {
+        const a = y + 32 * r;
+        for (let p = x + 6; p < x + w - 12; ) {
+          const q = Math.abs(Math.imul(p + seed2 * 91 + r * 7919, 1245937)) % 257;
+          const d = 4 + q % 6, b2 = 13 + q % 16;
+          rect2(p, a + 29 - b2, d, b2, titles[q % 8]);
+          rect2(p + 1, a + 33 - b2, d - 2, 1.3, "#c3a266");
+          rect2(p + 1, a + 25, d - 2, 0.75, "#c3a266");
+          rect2(p, a + 29 - b2, 1, b2, "#f8daaa42");
+          p += d + 1;
+        }
+        rect2(x, a + 29, w, 4, "#583c2d");
+        rect2(x, a + 29, w, 1, "#b1814a");
+      }
+      for (const p of [x, x + w - 6]) rect2(p, y, 6, h + 9, "#67432a");
+      rect2(x - 4, y - 5, w + 8, 8, "#825736");
+      rect2(x - 4, y - 5, w + 8, 1, "#ba8b61");
+    }
+    function chart2(x, y, w) {
+      const s31 = w / 296, h = 256 * s31;
+      rect2(x - 7, y - 4, w + 16, h + 15, "#46322b");
+      rect2(x - 5, y - 3, w + 11, h + 7, "#ccac6d");
+      rect2(x, y, w, h, "#d6ceaf");
+      rect2(x + 6, y + 6, w - 12, h - 12, "#59808b");
+      c2.save();
+      c2.beginPath();
+      c2.rect(x + 6, y + 6, w - 12, h - 12);
+      c2.clip();
+      const p = [[x, y + h]];
+      for (let i = 0; i < wharfLine.length; i += 2) p.push([x + (wharfLine[i] + 11) * s31, y + (132 - wharfLine[i + 1]) * s31]);
+      p.push([x, y]);
+      path(p, "#ceb986");
+      path(p, "#5b4228", 1.1);
+      for (let a = 12; a < w; a += 12) rect2(x + a, y, 1, h, "#faf2c437");
+      for (let a = 12; a < h; a += 12) rect2(x, y + a, w, 1, "#faf2c437");
+      c2.restore();
+    }
+    function plant2(x, y, q) {
+      c2.save();
+      c2.translate(x, y);
+      c2.scale(q, q);
+      path([[-16, -30], [16, -30], [12, 0], [-12, 0]], "#a56944");
+      rect2(-18, -33, 36, 6, "#bd845b");
+      for (let i = 0; i < 15; i++) {
+        const t2 = i * 2.618, d = (i + 2) * 2.1;
+        const u = d * Math.cos(t2), v2 = -42 - i * 4;
+        path([[0, -32], [u * 0.4, v2 + 9], [u, v2]], "#3a4a2b", 1.8);
+        c2.fillStyle = i % 3 === 0 ? "#5c773f" : i % 3 === 1 ? "#476138" : "#2b462b";
+        c2.beginPath();
+        c2.ellipse(u, v2, 6.4, 14.5, t2, 0, 2 * Math.PI);
+        c2.fill();
+      }
+      c2.restore();
+    }
+    function table2(x, y, w) {
+      for (const p of [x + w * 0.17, x + w * 0.68]) {
+        const brass4 = "#ba9161";
+        rect2(p, y - 23, 36, 7, "#854c28");
+        rect2(p + 1, y - 23, 34, 1.5, brass4);
+        for (let i = 0; i < 6; i++) rect2(p + 2 + i * 6, y - 18, 2.5, 38, i === 0 || i === 5 ? "#985e30" : "#644535");
+        rect2(p, y + 18, 36, 6, "#714022");
+        rect2(p + 1, y + 18, 34, 1.2, brass4);
+        for (const u of [p + 2, p + 31]) rect2(u, y + 23, 3, 248 - y - 23, "#564033");
+      }
+      for (const k of [0, 1]) {
+        const p = x + k * (w - 24) + 9;
+        path([[p, y], [p + 7, y], [p + 5, 248], [p, 248]], "#7f532c");
+        rect2(p, y + 7, 2, 248 - y - 7, "#d3a966");
+      }
+      rect2(x + 2, y + 2, w - 4, 10, "#4a311e");
+      rect2(x, y, w, 6, "#bf8442");
+      rect2(x, y, w, 1.5, "#ffe7a2");
+      for (const p of [x + w * 0.32, x + w * 0.62]) {
+        c2.beginPath();
+        c2.arc(p + 12, y - 7, 3.7, 0, Math.PI * 2);
+        c2.strokeStyle = "#b5ae96";
+        c2.lineWidth = 1.8;
+        c2.stroke();
+        path([[p, y - 11], [p + 12, y - 11], [p + 10, y - 1], [p + 2, y - 1]], "#e2dacc");
+        rect2(p + 8, y - 10, 2, 8, "#b9b992");
+        rect2(p - 2, y - 2, 17, 2, "#f0d4a3");
+      }
+      glow(x + w * 0.55, y - 9, 42, "#ffcf6043");
+    }
+    for (let i = 0; i < 4; i++) {
+      const x = i % 2 * 512, y = (i >> 1) * 256;
+      c2.save();
+      c2.translate(x + 4, y + 4);
+      c2.beginPath();
+      c2.rect(0, 0, 504, 248);
+      c2.clip();
+      const wall3 = ["#92816e", "#748480", "#95684e", "#a4a99a"][i];
+      rect2(0, 0, 504, 248, wall3);
+      if (i === 2) {
+        for (let j = 1; j < 17; j++) {
+          rect2(0, 10 * j, 504, 1, "#dda97d77");
+          for (let k = j % 2 * 12; k < 504; k += 24) rect2(k, j * 10, 1, 10, "#dda97d77");
+        }
+      }
+      rect2(0, 152, 504, 96, "#493831");
+      rect2(0, 148, 504, 7, "#715240");
+      for (let j = 2; j < 504; j += 36) rect2(j, 154, 2, 94, "#281b18");
+      for (const p of [54, 189, 326, 453]) {
+        rect2(p, 0, 4, 247, "#31221e25");
+        rect2(p - 8, 0, 9, 248, "#564334");
+      }
+      rect2(0, 0, 504, 23, "#443425");
+      rect2(0, 22, 504, 5, "#826448");
+      if (i === 0) {
+        casework(61, 56, 124, 6, i);
+        casework(335, 56, 114, 6, i + 1);
+        chart2(205, 44, 100);
+      } else if (i === 1) {
+        chart2(194, 41, 118);
+        plant2(142, 225, 1.37);
+        casework(350, 92, 81, 5, 7);
+      } else if (i === 2) {
+        casework(62, 61, 248, 4, 5);
+        rect2(57, 190, 276, 68, "#442d23");
+        rect2(53, 186, 286, 7, "#c49765");
+        chart2(349, 52, 82);
+      } else {
+        casework(81, 78, 102, 5, 8);
+        casework(197, 78, 103, 5, 9);
+        plant2(373, 248, 1.51);
+      }
+      for (const p of [113, 263, 397]) glow(p, 117, 126, "#ffe6a84d");
+      for (const p of [110, 350]) glow(p, 96, 119, "#ffd28359");
+      const shade = c2.createLinearGradient(0, 0, 0, 248);
+      shade.addColorStop(0, "#120b0b95");
+      shade.addColorStop(0.28, "#160d0807");
+      shade.addColorStop(0.73, "#1f110a32");
+      shade.addColorStop(1, "#171410af");
+      rect2(0, 0, 504, 248, shade);
+      c2.restore();
+      c2.save();
+      c2.translate(x + 4, y + 516);
+      c2.beginPath();
+      c2.rect(0, 0, 504, 248);
+      c2.clip();
+      const shades = [[157, 349], [142, 322], [146, 258, 383], [138, 344]][i];
+      for (const p of shades) pendant(p, 58 + i * 5);
+      if (i === 0 || i === 3) {
+        table2(88, 182, 134);
+        table2(268, 182, 137);
+        plant2(i === 3 ? 262 : 64, 249, 1.21);
+      } else if (i === 1) {
+        table2(64, 180, 160);
+        plant2(284, 248, 1.55);
+        plant2(405, 248, 1.05);
+      } else {
+        table2(90, 174, 211);
+        plant2(350, 248, 1.58);
+      }
+      c2.restore();
+    }
+    function oceanPrint(x, y, w, h) {
+      rect2(x - 5, y - 5, w + 11, h + 13, "#181c21");
+      rect2(x - 3, y - 3, w + 6, h + 6, "#cfac77");
+      rect2(x, y, w, h, "#567685");
+      const tint = c2.createLinearGradient(x, y, x, y + h);
+      tint.addColorStop(0, "#588198");
+      tint.addColorStop(0.53, "#8babad");
+      tint.addColorStop(0.535, "#d1b58e");
+      tint.addColorStop(1, "#2f4c5e");
+      rect2(x, y, w, h, tint);
+      for (let j = 0; j < 9; j++) {
+        const u = x + w * (0.124 + 0.098 * j), v2 = y + h * (0.55 + 0.044 * (j % 4)), s31 = h * (0.158 + 0.035 * (j % 7));
+        path([[u, v2], [u, v2 - s31], [u - s31 * 0.43, v2]], j % 2 ? "#fcf6db" : "#b64735");
+        path([[u + 1.5, v2], [u + 1.5, v2 - s31 * 0.76], [u + s31 * 0.32, v2]], "#d5cab5");
+        path([[u - s31 * 0.51, v2 + 1], [u + s31 * 0.5, v2 + 1], [u + 0.24 * s31, v2 + 4], [u - 0.28 * s31, v2 + 4]], "#243242");
+      }
+    }
+    const nightstand = (x) => {
+      rect2(x - 30, 180, 60, 76, "#4f342a");
+      rect2(x - 34, 177, 68, 6, "#a98567");
+      rect2(x - 4, 134, 8, 46, "#bc874b");
+      rect2(x - 11, 174, 22, 5, "#d6974d");
+      glow(x, 136, 73, "#ffaa3978");
+      path([[x - 15, 110], [x + 15, 110], [x + 26, 142], [x - 26, 142]], "#fff2c7");
+      rect2(x - 25, 142, 50, 3, "#cc995f");
+    };
+    for (let i = 0; i < 2; i++) for (let layer2 = 0; layer2 < 2; layer2++) {
+      c2.save();
+      c2.translate(4 + 512 * i, 1028 + 256 * layer2);
+      c2.beginPath();
+      c2.rect(0, 0, 504, 248);
+      c2.clip();
+      if (!layer2) {
+        rect2(0, 0, 504, 248, i ? "#c2b297" : "#718686");
+        rect2(0, 204, 504, 44, "#342826");
+        rect2(0, 0, 504, 14, "#514239");
+        if (i) {
+          oceanPrint(157, 33, 190, 64);
+          rect2(125, 122, 254, 108, "#52433e");
+          for (let x = 130; x < 377; x += 21) rect2(x, 126, 17, 78, "#786259");
+          for (const x of [178, 267]) {
+            rect2(x, 166, 71, 37, "#a1a5a0");
+            rect2(x - 5, 164, 82, 28, "#eee8d7");
+            rect2(x + 22, 177, 44, 21, "#577385");
+          }
+          rect2(127, 197, 251, 48, "#d9d6ca");
+          rect2(127, 213, 251, 13, "#3c6478");
+          nightstand(80);
+          nightstand(426);
+        } else {
+          for (let x = 0; x < 504; x += 24) rect2(x, 0, 5, 206, "#594239");
+          oceanPrint(127, 47, 253, 122);
+          plant2(53, 229, 1.4);
+          plant2(457, 229, 1.48);
+          for (const x of [120, 253, 382]) glow(x, 68, 146, "#fff8c568");
+          rect2(81, 170, 341, 75, "#533e39");
+          rect2(76, 168, 352, 9, "#c2ac8e");
+          for (let x = 84; x < 421; x += 9) rect2(x, 177, 3, 68, "#94745b");
+        }
+        const falloff = c2.createLinearGradient(0, 0, 0, 248);
+        falloff.addColorStop(0, "#211510a8");
+        falloff.addColorStop(0.5, "#20130815");
+        falloff.addColorStop(1, "#160c0c91");
+        rect2(0, 0, 504, 248, falloff);
+      } else if (i) {
+        plant2(414, 249, 1.42);
+        rect2(103, 178, 8, 69, "#383228");
+        rect2(187, 178, 9, 69, "#383228");
+        rect2(90, 151, 118, 48, "#344350");
+        rect2(83, 182, 132, 31, "#365666");
+        rect2(82, 172, 21, 53, "#523e34");
+        rect2(195, 172, 21, 53, "#523e34");
+      } else {
+        for (const x of [136, 211, 287, 362]) pendant(x, 54);
+        plant2(76, 248, 1.53);
+        plant2(422, 248, 1.43);
+      }
+      c2.restore();
+    }
+    const t = new vh(canvas);
+    t.flipY = false;
+    t.colorSpace = sn;
+    return t;
+  }
+  var WHARF_ROOMS = (
+    /* glsl */
+    `
+uniform sampler2D uWharfRooms;
+vec4 roomPanel(vec2 corner,vec2 st,float row,float lod){
+  vec2 sampleAt=corner+vec2(.0,row)+vec2(4.)+
+    clamp(vec2(st.x,1.-st.y),0.,1.)*vec2(504.,248.);
+  return textureLod(uWharfRooms,sampleAt/vec2(1024.,1536.),lod);
+}
+vec3 wharfRoom(vec3 p,vec3 ray,vec3 dx,vec3 dy,vec2 s,vec2 t,vec2 uv,int k,float pixel,int roomType){
+  float d=s.x*t.y-s.y*t.x;
+  if(abs(d)<1.e-12)return vec3(0.);
+  vec3 U=(dx*t.y-dy*s.y)/d,V=(dy*s.x-dx*t.x)/d;
+  vec2 pane=max(vec2(.25),vec2(length(U),length(V)));
+  vec3 m=p-U*(uv.x-.5)-V*(uv.y-.5);
+  U/=pane.x;V/=pane.y;
+  float mass=max(.038,abs(dot(ray,cross(U,V))));
+  vec2 r=vec2(dot(ray,U),dot(ray,V))/mass;
+  float seed=hash2(ivec2(floor(vec2(.421*m.x+.325*m.y,.373*m.z)+.237)));
+  bool sash=k==46;
+  bool suite=roomType==2&&m.z>7.81;
+  float bay=clamp(.5*pane.x+.527+seed*.828,1.29,4.724);
+  float sill=sash?.726:.138,ceiling=max(2.722,sill+pane.y+.308);
+  float rear=2.86+1.538*seed;
+  if(suite)rear+=1.42;
+  vec2 start=(uv-vec2(.5,0.))*pane+vec2(0.,sill);
+  vec2 stop=mix(vec2(-bay,0.),vec2(bay,ceiling),step(vec2(0.),r));
+  vec2 travel=abs(stop-start)/max(vec2(.0001),abs(r));
+  float distance=min(rear,min(travel.x,travel.y));
+  vec2 hit=start+distance*r;
+  float blend=max(.0,1.-smoothstep(.0,.069,mass));
+  float texels=float(textureSize(uWharfRooms,0).x)*.0537;
+  float lod=clamp(log2(max(.25,pixel*(1.+.26*distance)*texels)),0.,4.);
+  float id=floor(min(.999,seed)*4.);
+  vec2 cell=vec2(mod(id,2.)*512.,floor(id*.5)*256.);
+  if(roomType!=0)cell=vec2(suite?512.:0.,1024.);
+  vec3 paint;
+  if(travel.y<rear&&travel.y<travel.x){
+    if(r.y<0.){
+      float board=fract((hit.x+2.*bay)/.147);
+      float seam=(1.-smoothstep(.008,.047,abs(board-.5)))*(1.-smoothstep(.004,.093,pixel));
+      paint=vec3(.213,.131,.069)*(.64+.26*seed-.26*seam);
+      paint+=vec3(.227,.166,.077)*(1.-smoothstep(.144,.304,abs(hit.x+distance*.309)))*(1.-smoothstep(.1,2.24,distance));
+    }else{
+      float batten=abs(fract(distance*.813)-.5);
+      paint=mix(vec3(.089,.057,.036),vec3(.268,.233,.201),smoothstep(.033,.062,batten));
+    }
+  }else{
+    bool side=travel.x<rear;
+    vec2 along=vec2(side?distance/rear:.5+.5*hit.x/bay,hit.y/ceiling);
+    if(hit.x<0.&&side)along.x=1.-along.x;
+    if(suite&&side)paint=vec3(.344,.292,.215);
+    else paint=roomPanel(cell,along,0.,lod).rgb;
+    if(side)paint*=vec3(.567,.635,.684);
+  }
+  float screen=.983+.534*seed;
+  vec2 front=start+screen*r;
+  vec2 st=vec2(.5+.5*front.x/bay,front.y/ceiling);
+  vec4 prop=roomPanel(cell,st,roomType==0?512.:256.,max(.0,lod-.47));
+  paint=mix(paint,prop.rgb,prop.a*smoothstep(.0,.025,distance-screen));
+  float light=1.-.788*smoothstep(.77,5.74,distance);
+  float glow=smoothstep(.741,.957,prop.g)*prop.a*step(screen,distance);
+  // Warm light over the tables, cooler light from the tall glass.
+  vec3 tint=mix(vec3(.82,.94,.96),vec3(1.13,.96,.79),seed);
+  vec3 room=paint*(tint*uAmbIrr*(.63+1.03*light)+vec3(.103,.060,.024)*(.71+.55*seed));
+  room+=glow*vec3(.528,.359,.147);
+  if(suite){
+    // Draw the curtains on a plane just behind the glass. Keep
+    // neighbouring panes of a single suite in the same state.
+    float x=(start.x+.149*r.x)/pane.x;
+    float drape=mix(.031,.423,smoothstep(.19,.98,seed));
+    float coverage=smoothstep(drape-.014,drape+.014,abs(x+.097*(seed-.5)));
+    float silk=.767+.191*cos(x*113.)*(1.-smoothstep(.004,.074,pixel));
+    room=mix(room,vec3(.285,.247,.202)*silk*uAmbIrr,coverage);
+    room*=.445;
+  }
+  return room*(1.-blend);
+}
+`
+  );
+
+  // src/clock_face.js
+  var CLOCK_FACE = (
+    /* glsl */
+    `
+float areaLine(float v,float width,float px){
+  // Integrate the part of a pixel overlapping a repeated stripe.
+  float h=clamp(px,.0001,1.)*.5;
+  float x=abs(fract(v+.5)-.5);
+  float m=clamp((width*.5-x+h)/min(width,h*2.),0.,1.)*min(width/(2.*h),1.);
+  return mix(m,width,smoothstep(.52,.993,px));
+}
+float sdStroke(vec2 p,float a,float lo,float hi,float r,float pixel){
+  vec2 unitDir=vec2(sin(a),cos(a));
+  float t=clamp(dot(p,unitDir),lo,hi);
+  return 1.-smoothstep(r-pixel,r+pixel,length(p-t*unitDir));
+}
+vec3 clockFace(vec2 p,float footprint){
+  float hour=uLocalHour*PI/6.;
+  float minute=uLocalHour*2.*PI;
+  float px=max(.0016,.64*footprint);
+  float ink=texture2D(uDial,p*.5+.5).r;
+  float hands=max(sdStroke(p,hour,-.13,.487,.041,px),sdStroke(p,minute,-.142,.787,.026,px));
+  hands=max(hands,1.-smoothstep(.062-px,.062+px,length(p)));
+  float shade=max(sdStroke(p+vec2(.018,.028),hour,-.13,.49,.045,px),sdStroke(p+vec2(.018,.028),minute,-.144,.79,.032,px));
+  vec3 enamel=vec3(.886,.877,.806)*(.974-.26*shade);
+  float trim=max(1.-smoothstep(.021-px,.021+px,abs(length(p)-.955)),
+                 1.-smoothstep(.013-px,.013+px,abs(length(p)-.59)));
+  enamel=mix(enamel,vec3(.685,.475,.123),trim);
+  return mix(enamel,vec3(.019,.021,.017),max(hands,ink))*(1.-.38*smoothstep(.88,1.,length(p)));
+}
+`
+  );
+
+  // src/city_model.js
+  var SURF = {
+    masonry: 0,
+    metal: 1,
+    louvre: 2,
+    pane: 3,
+    roof: 4,
+    pru: 5,
+    clarendon: 6,
+    dalton: 7,
+    custom: 8,
+    place: 9,
+    millennium: 10,
+    beacon: 11,
+    clock: 12,
+    sign: 13,
+    copper: 14,
+    grille: 15,
+    dome: 16,
+    light: 17,
+    entry: 18,
+    brick: 30,
+    sash: 31,
+    fan: 32,
+    gilt: 33,
+    slate: 34,
+    joinery: 35,
+    lamp: 36,
+    leaf: 37,
+    flag: 38,
+    basement: 39,
+    shutter: 40,
+    carving: 41,
+    inscription: 42
+  };
+  var sub = (a, b2) => [a[0] - b2[0], a[1] - b2[1], a[2] - b2[2]];
+  var cross3 = (a, b2) => [a[1] * b2[2] - a[2] * b2[1], a[2] * b2[0] - a[0] * b2[2], a[0] * b2[1] - a[1] * b2[0]];
+  var unit3 = (v2) => v2.map((x) => x / (Math.hypot(...v2) || 1));
+  var circle = (n6, r, x = 0, y = 0, phase = 0) => Array.from({ length: n6 }, (_, i) => {
+    const t = 2 * Math.PI * i / n6 + phase;
+    return [x + r * Math.cos(t), y + r * Math.sin(t)];
+  });
+  function centered(points2) {
+    const c2 = points2.reduce(([x, y], [a, b2]) => [x + a, y + b2], [0, 0]);
+    return c2.map((x) => x / points2.length);
+  }
+  function scale(points2, f3, centre2 = centered(points2)) {
+    return points2.map((p) => [centre2[0] + (p[0] - centre2[0]) * f3, centre2[1] + (p[1] - centre2[1]) * f3]);
+  }
+  function wall2(a, b2) {
+    const w = Math.hypot(b2[0] - a[0], b2[1] - a[1]);
+    const tx2 = (b2[0] - a[0]) / w, ty2 = (b2[1] - a[1]) / w;
+    const p = (x, z, relief = 0) => [a[0] + x * tx2 + relief * ty2, a[1] + x * ty2 - relief * tx2, z];
+    return { a, b: b2, w, tx: tx2, ty: ty2, p };
+  }
+  var walls = (points2) => points2.map((p, i) => wall2(p, points2[(i + 1) % points2.length]));
+  function rectangle(x, y, width4, depth2, angle2 = 0) {
+    const s31 = Math.sin(angle2) * 0.5, c2 = Math.cos(angle2) * 0.5;
+    return [[-width4, -depth2], [width4, -depth2], [width4, depth2], [-width4, depth2]].map(([u, v2]) => [x + u * c2 - v2 * s31, y + v2 * c2 + u * s31]);
+  }
+  var positive = (p) => p.reduce((s31, [x, y], i) => {
+    const q = p[(i + 1) % p.length];
+    return s31 + x * q[1] - y * q[0];
+  }, 0) > 0 ? p : p.slice().reverse();
+  var CityModel = class {
+    constructor(site2, slot2) {
+      this.site = site2;
+      this.slot = slot2;
+      this.xyz = [];
+      this.normal = [];
+      this.color = [];
+      this.uv = [];
+      this.stats = [];
+      this.indices = [];
+      this.palette = /* @__PURE__ */ new Map();
+    }
+    face(poly, kind, tint, coords, width4 = 1, amount = 1, order = null) {
+      const n6 = order ? [0, 0, 1] : unit3(cross3(sub(poly[1], poly[0]), sub(poly[2], poly[0])));
+      if (Math.hypot(...n6) < 0.99) return;
+      let c2 = this.palette.get(tint);
+      if (!c2) {
+        c2 = new bt(tint);
+        this.palette.set(tint, c2);
+      }
+      const first = this.xyz.length / 3;
+      let j = 0;
+      for (const p of poly) {
+        const y = p[1] / R, s31 = Math.sin(y), co3 = Math.cos(y), h = this.site.base + p[2];
+        this.xyz.push(p[0], R - (R - h) * co3, -(R - h) * s31);
+        this.normal.push(n6[0], n6[2] * co3 + n6[1] * s31, n6[2] * s31 - n6[1] * co3);
+        this.color.push(c2.r, c2.g, c2.b);
+        this.uv.push(...coords?.[j++] || [p[0] - 0.312 * p[1], p[2] + 0.5 * p[1]]);
+        this.stats.push(kind, width4, amount, this.slot);
+      }
+      if (order) for (const [a, b2, c3] of order) this.indices.push(first + a, first + b2, first + c3);
+      else for (let i = 2; i < poly.length; i++) this.indices.push(first, first + i - 1, first + i);
+    }
+    panel(w, x02, x1, z02, z1, d, kind, tint, amount = 1) {
+      const p = w.p, span8 = x1 - x02;
+      this.face(
+        [p(x02, z02, d), p(x1, z02, d), p(x1, z1, d), p(x02, z1, d)],
+        kind,
+        tint,
+        [[0, z02], [span8, z02], [span8, z1], [0, z1]],
+        span8,
+        amount
+      );
+    }
+    block(w, x02, x1, z02, z1, d02, d1, tint, kind = SURF.masonry) {
+      const p = w.p;
+      this.panel(w, x02, x1, z02, z1, d1, kind, tint);
+      this.panel(w, x02, x1, z02, z1, d02, kind, tint);
+      for (const x of [x02, x1])
+        this.face([p(x, z02, d02), p(x, z02, d1), p(x, z1, d1), p(x, z1, d02)], kind, tint);
+      for (const z of [z02, z1])
+        this.face([p(x02, z, d02), p(x1, z, d02), p(x1, z, d1), p(x02, z, d1)], kind, tint);
+    }
+    cap(plan, z, tint, kind = SURF.roof) {
+      const order = En.triangulateShape(plan.map((p) => new et(...p)), []);
+      if (order.length) this.face(plan.map(([x, y]) => [x, y, z]), kind, tint, plan, 1, 1, order);
+    }
+    skirt(ring, z02, z1, tint, kind = SURF.masonry, top3 = ring, amount = 1) {
+      for (let i = 0; i < ring.length; i++) {
+        const j = (i + 1) % ring.length;
+        const w = Math.hypot(ring[i][0] - ring[j][0], ring[i][1] - ring[j][1]);
+        const z = [z02, z1];
+        this.face(
+          [[...ring[i], z[0]], [...ring[j], z[0]], [...top3[j], z[1]], [...top3[i], z[1]]],
+          kind,
+          tint,
+          [[0, z02], [w, z02], [w, z1], [0, z1]],
+          w,
+          amount
+        );
+      }
+    }
+    volume(plan, z02, z1, tint, kind = SURF.masonry, top3 = plan, roof2 = tint) {
+      this.skirt(plan, z02, z1, tint, kind, top3);
+      this.cap(top3, z1, roof2);
+    }
+    beam(a, b2, r, tint, kind = SURF.metal, sides3 = 5, rt = r) {
+      const u = unit3(sub(b2, a)), v2 = unit3(cross3(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0]));
+      const w = cross3(u, v2);
+      const at5 = (end2, i, sz) => {
+        const t = 2 * Math.PI * i / sides3;
+        return end2.map((p, k) => p + sz * (v2[k] * Math.cos(t) + w[k] * Math.sin(t)));
+      };
+      for (let i = 0; i < sides3; i++)
+        this.face([at5(a, i, r), at5(a, i + 1, r), at5(b2, i + 1, rt), at5(b2, i, rt)], kind, tint);
+      if (sides3 > 5) this.face(Array.from({ length: sides3 }, (_, i) => at5(b2, i, rt)), kind, tint);
+    }
+    // Elliptical and turned elements. Normals come from the surface
+    // facets, with the closing ring on the seam sharing the texture phase.
+    oval(p, abc, tint, kind = SURF.masonry, n6 = 10, k = 6, rotation = 0) {
+      const [a, b2, c2] = abc, s31 = Math.sin(rotation), co3 = Math.cos(rotation);
+      const at5 = (i, j) => {
+        const u = 2 * Math.PI * i / n6, v2 = Math.PI * (j / k - 0.5);
+        const x = Math.cos(v2) * Math.cos(u) * a, y = Math.cos(v2) * Math.sin(u) * b2;
+        return [p[0] + x * co3 - y * s31, p[1] + x * s31 + y * co3, p[2] + Math.sin(v2) * c2];
+      };
+      for (let i = 0; i < n6; i++) for (let j = 0; j < k; j++) {
+        const points2 = [at5(i, j), at5(i + 1, j), at5(i + 1, j + 1), at5(i, j + 1)];
+        if (j === 0) points2.splice(0, 1);
+        if (j === k - 1) points2.splice(2, 1);
+        this.face(points2, kind, tint);
+      }
+    }
+    // Projecting, stepped cornice. Leave the undersides exposed.
+    course(plan, base3, layers) {
+      const centre2 = centered(plan);
+      let last = plan, z = base3;
+      for (const [f3, h, tint, kind] of layers) {
+        const ring = scale(plan, f3, centre2);
+        this.skirt(last, z, z + h, tint, kind, ring);
+        last = ring;
+        z += h;
+      }
+      return z;
+    }
+    geometry() {
+      const g = new Yt();
+      for (const [name, array, dim] of [
+        ["position", this.xyz, 3],
+        ["normal", this.normal, 3],
+        ["aTint", this.color, 3],
+        ["aStyle", this.stats, 4],
+        ["uv", this.uv, 2]
+      ]) g.setAttribute(name, new At(array, dim));
+      g.setIndex(this.indices);
+      g.computeBoundingSphere();
+      return g;
+    }
+  };
+
+  // src/north_station.js
+  var letters = 19;
+  function stationWords(c2) {
+    function print2(text2, x, row, width4, height2, spacing3) {
+      c2.save();
+      c2.font = "900 133px Arial, Helvetica, sans-serif";
+      c2.textAlign = "left";
+      c2.textBaseline = "alphabetic";
+      const m = c2.measureText("H"), w = [...text2].map((ch) => c2.measureText(ch).width);
+      const step3 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing3;
+      c2.translate(x, 140 * row + 69 + height2 * 0.5);
+      c2.scale(width4 / step3, height2 / m.actualBoundingBoxAscent);
+      for (const [i, ch] of [...text2].entries()) {
+        c2.fillText(ch, 0, 0);
+        c2.translate(w[i] + spacing3, 0);
+      }
+      c2.restore();
+    }
+    print2("NORTH STATION", 17, 1, 990, 98, 15);
+    print2("TD", 26, 2, 169, 99, -4);
+    print2("GARDEN", 259, 2, 749, 106, 2);
+  }
+  function stationPortal(s31, material) {
+    const { x, y, ground: base3 } = s31;
+    const origin5 = [216085.371 - x, 127337.531 - y], end2 = [216140.663 - x, 127377.756 - y];
+    const edge7 = wall2(origin5, end2);
+    const mid3 = 56.86;
+    const bay = { p: (u, z, d) => edge7.p(mid3 + u, z, d) };
+    const m = new CityModel({ x, y, base: base3 }, 8 + s31.slot);
+    const { metal: metal3, pane: pane3, louvre, masonry } = SURF;
+    const dark4 = 2238506, iron5 = 3620417, zinc4 = 6581356, glint = 11054762;
+    const block = (a, b2, l, h, r, d, t, k = metal3) => m.block(bay, a, b2, l, h, r, d, t, k);
+    const panel = (a, b2, l, h, d, t, k = pane3) => m.panel(bay, a, b2, l, h, d, k, t);
+    const spar = (a, b2, r, t = iron5) => m.beam(bay.p(...a), bay.p(...b2), r, t, metal3, 5);
+    function word2(a, b2, l, h, d, u, v2, row, t) {
+      const p = bay.p;
+      m.face(
+        [p(a, l, d), p(b2, l, d), p(b2, h, d), p(a, h, d)],
+        letters,
+        t,
+        [[u, 2 - row], [v2, 2 - row], [v2, 3 - row], [u, 3 - row]],
+        1,
+        1
+      );
+    }
+    panel(-10.38, 10.38, -0.44, 16.81, 0.082, 3227720);
+    for (let i = -4; i < 4; i++) {
+      const x2 = i * 2.55;
+      block(x2, x2 + 0.092, -0.47, 9.05, 0.09, 0.245, zinc4);
+      block(x2 + 1.25, x2 + 1.29, -0.22, 2.95, 0.095, 0.193, iron5);
+      for (const dx3 of [1.129, 1.421]) {
+        block(x2 + dx3 - 0.021, x2 + dx3 + 0.021, 0.84, 1.63, 0.15, 0.317, glint);
+      }
+      for (const z of [0.13, 1, 2.84, 3.28, 5.16, 7.13])
+        panel(x2 + 0.081, x2 + 2.55, z, z + (z === 0.13 ? 0.21 : 0.083), 0.193, z === 0.13 ? zinc4 : iron5, metal3);
+    }
+    block(-10.36, 10.36, -0.294, 0.08, 0.093, 0.216, zinc4);
+    for (const sign of [-1, 1]) {
+      const x2 = 10.31 * sign;
+      block(x2 - 0.372, x2 + 0.372, -0.65, 21.8, 0, 0.75, iron5);
+      block(x2 - 0.431, x2 + 0.431, -0.64, 1.15, 0.021, 0.817, 9012865, masonry);
+      block(x2 - 0.146, x2 + 0.146, 1.15, 20.6, 0.76, 0.81, zinc4);
+      const u = 9.872 * sign;
+      for (const d of [0.61, 3.875]) block(u - 0.18, u + 0.18, 5.4, 18.29, d - 0.169, d + 0.164, dark4);
+      for (const z of [6.5, 8.6, 10.7, 12.8, 14.9]) {
+        spar([u, z, 0.5], [u, z + 2.1, 3.89], 0.098);
+        spar([u, z, 3.89], [u, z + 2.1, 0.5], 0.098);
+      }
+      for (let i = 0; i < 3; i++) {
+        const u2 = sign * (14.08 + 5.28 * i);
+        const d = sign < 0 ? 0.184 : 3.349;
+        block(u2 - 0.43, u2 + 0.43, 0, 12.75, d - 0.24, d + 0.156, 5717045, masonry);
+        block(u2 - 0.503, u2 + 0.503, 0, 0.8, d - 0.09, d + 0.201, 7169889);
+        block(u2 - 2.59, u2 + 2.59, 4.62, 4.92, d - 0.037, d + 0.85, dark4);
+        panel(u2 - 2.59, u2 + 2.59, 4.832, 4.948, d + 0.872, zinc4, metal3);
+        block(u2 - 2.64, u2 + 2.64, 12.32, 12.93, d - 0.16, d + 0.34, iron5, louvre);
+        block(u2 - 2.642, u2 + 2.642, 12.86, 12.99, d - 0.18, d + 0.396, zinc4);
+        for (const h of [4.99, 7.36, 9.82, 11.87]) block(u2 - 0.426, u2 + 0.426, h, h + 0.095, d + 0.16, d + 0.238, iron5);
+      }
+    }
+    block(-11.27, 11.27, 5.33, 5.74, 0.05, 4.2, iron5);
+    block(-11.33, 11.33, 5.68, 5.77, 0.12, 4.286, glint);
+    block(-11.216, 11.216, 5.27, 5.345, 3.91, 4.235, 14140055);
+    for (let i = -5; i <= 5; i++) {
+      const x2 = 2.05 * i;
+      if (i < 5) for (const d of [0.92, 2.69]) block(x2 + 0.58, x2 + 1.38, 5.28, 5.32, d, d + 0.13, 16178860);
+      block(x2 - 0.078, x2 + 0.078, 5.049, 5.36, 0.17, 4.21, dark4);
+      spar([x2, 8.81, 0.44], [x2, 5.75, 4.08], 0.041, zinc4);
+    }
+    block(-10.1, 10.1, 6.51, 9.373, 3.21, 3.962, dark4, louvre);
+    for (const z of [6.485, 9.32])
+      block(-10.18, 10.18, z, z + 0.144, 3.05, 4.012, iron5);
+    word2(-9.82, 9.82, 6.7, 9.125, 4.033, 0, 1, 1, 16316137);
+    panel(-9.75, 9.75, 9.47, 16.84, 0.125, 1648940);
+    for (const z of [9.43, 11.13, 12.83, 14.53, 16.23, 17.91]) {
+      block(-10.1, 10.1, z, z + 0.161, 0.18, 4, dark4);
+      block(-10.09, 10.09, z + 0.092, z + 0.154, 4, 4.08, zinc4);
+    }
+    for (let i = -5; i <= 5; i++) {
+      const x2 = i * 1.923;
+      block(x2 - 0.062, x2 + 0.062, 9.52, 18.1, 3.64, 3.859, iron5);
+      if (i < 5) for (const z of [9.63, 13.02]) {
+        spar([x2, z, 3.5], [x2 + 1.923, z + 3.33, 3.5], 0.049, zinc4);
+      }
+    }
+    block(-10.33, 10.33, 18, 18.52, 0.037, 4.16, iron5);
+    block(-10.43, 10.43, 18.49, 18.61, 0.084, 4.22, zinc4);
+    block(-8.81, -4.39, 11.02, 15.44, 4.09, 4.433, 32843);
+    word2(-8.53, -4.67, 11.406, 15.05, 4.47, 0, 234 / 1024, 2, 16776950);
+    word2(-4.27, 8.91, 11.48, 14.986, 4.31, 241 / 1024, 1, 2, 16759848);
+    const mesh = new Ce(m.geometry(), material);
+    mesh.name = "North Station street entrance";
+    mesh.visible = false;
+    mesh.matrixAutoUpdate = false;
+    mesh.matrix.makeRotationX(y / R);
+    return { mesh, p: cyl(x, y, 0, []), reach: 1200 };
+  }
+  var CONCOURSE = (
+    /* glsl */
+    `
+vec3 stationHall(vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 up){
+  vec2 ray=-vec2(dot(V,cross(up,N)),dot(V,up))/max(.027,dot(V,N));
+  vec2 side=mix(vec2(0.),vec2(20.76,5.18),step(vec2(0.),ray));
+  vec2 t=abs(side-uv)/max(abs(ray),vec2(.0001));
+  float depth=min(min(t.x,t.y),23.);
+  vec2 pos=uv+ray*depth;
+  float px=max(.007,max(fw.x,fw.y)*(1.+depth*.36));
+  vec3 glow=vec3(.94,.663,.359);
+  float x=pos.x-10.38;
+  if(t.y<=min(t.x,23.)){
+    if(ray.y>0.){
+      float rib=areaLine(depth/3.2,.113,px/3.2);
+      float slat=areaLine(x/.354,.232,px/.354);
+      float rail=areaLine(x/3.42+.5,.056,px/3.42);
+      float light=rail*(1.-areaLine(depth/3.2,.286,px/3.2));
+      return vec3(.108,.074,.059)*(1.-.49*slat)*(1.-.726*rib)+glow*light*3.;
+    }
+    float line=max(areaLine(depth/.91,.019,px/.91),areaLine(x/.91,.019,px/.91));
+    float pool=pow(max(0.,sin(x*.917)*sin(depth*.982)),2.);
+    return (vec3(.133,.139,.131)+.084*pool*glow)*(1.-line*.35)*(.86-.37*smoothstep(.5,19.,depth));
+  }
+  float u=t.x<23.?depth:x;
+  float column=areaLine(u/3.7,.148,px/3.7);
+  float frame=areaLine(u/1.23,.065,px/1.23);
+  float transom=areaLine((pos.y-2.98)/6.,.025,px/6.);
+  float lit=smoothstep(3.35-px,3.35+px,pos.y)-smoothstep(3.52-px,3.52+px,pos.y);
+  vec3 back=t.x<23.?vec3(.135,.071,.046):vec3(.237,.269,.27);
+  vec3 shade=mix(back+glow*lit,vec3(.021,.025,.026),max(max(frame,column),transom));
+  return shade*(.49+.46*smoothstep(.12,4.,pos.y))*(1.-.42*smoothstep(12.,23.,depth));
+}
+`
+  );
+
+  // src/block_finish.js
+  var BLOCK_FINISH = (
+    /* glsl */
+    `
+vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
+                  vec3 L,vec3 direct,float shadow,vec3 E,float dist){
+  float h=vStyle.z,seed=vStyle.w;
+  float px=max(fw.x,fw.y);
+  float detail=1.-smoothstep(.19,1.32,px);
+  float near=1.-smoothstep(80.,336.,dist);
+  float facing=clamp(dot(V,N),0.,1.);
+  float fres=pow(1.-facing,5.);
+  vec3 base=vTint;
+  float grain=detail>0.?vnoise(uv*3.85)-.5:0.;
+  float n=hash2(ivec2(int(seed+.5),7));
+  if(kind==20) {
+    float joint=max(areaLine(uv.x*.56,.025,fw.x*.56),areaLine(uv.y*.195,.009,fw.y*.195));
+    float worn=vnoise(uv*.272)+.45*grain-.5;
+    float fall=smoothstep(.5,.79,dot(N,up));
+    vec3 roof=mix(base,vec3(.182,.187,.19),.128)*(.94+.193*worn-.14*joint);
+    roof=mix(roof*(1.-.27*uWet),vec3(.892,.893,.914),uWinter*fall);
+    return roof*E*1.55+uSkyRefl*fall*uWet*(.035+.38*fres);
+  }
+  float pitch=vStyle.y;
+  float y=uv.y;
+  bool retail=y<max(4.13,pitch*1.32);
+  // Avoid rows on small pieces of mechanical equipment.
+  float headway=h-y;
+  bool trim=headway<.794 || abs(dot(N,up))>.158;
+  bool shaft=kind==25;
+  float bay=2.86,bar=.122,high=.443,slab=.812,glassK=.3;
+  vec3 outline=vec3(.089,.102,.113),paneTint=vec3(.79,.91,.99);
+  float shade=1.;
+  float phase=n*19.513;
+  if(kind==21 || kind==27){
+    bay=1.421+.25*n;
+    bar=.059;high=.082;slab=kind==27?.923:.356+.29*n;
+    glassK=.54;
+    paneTint=kind==27?vec3(.743,.588,.43):mix(vec3(.68,.857,.986),vec3(.817,.889,.853),n);
+    base=mix(base*paneTint,kind==27?vec3(.209,.117,.073):vec3(.043,.084,.117),.624);
+    outline=kind==27?vec3(.143,.111,.081):vec3(.133,.169,.211);
+  }else if(kind==22){
+    bay=2.51+.517*n;bar=.39*bay;high=.85+.57*n;slab=high+.125;glassK=.261;
+    base=mix(vec3(.212,.074,.05),base,.556);
+    base*=mix(vec3(.797,.893,.918),vec3(.976,.926,.872),n);
+    float courses=areaLine(uv.y/.075,.137,fw.y/.075);
+    if(near>.0)base*=.928+.146*grain+near*.16*courses;
+    outline=vec3(.049,.047,.044);
+  }else if(kind==23){
+    bay=3.141;bar=.814;high=.942;slab=1.21;glassK=.296;
+    base=mix(base,vec3(.451,.398,.315),.129);
+    outline=vec3(.084,.094,.10);
+  }else if(kind==24 || kind==26){
+    bay=kind==26?2.872:2.*(1.447+.29*n);
+    bar=kind==26?1.187:.396+.32*n;high=kind==26?1.426:.754+.248*n;
+    slab=high+.161;
+    base=mix(base,vec3(.453,.402,.339),kind==26?.342:.112);
+    outline=vec3(.061,.077,.078);
+  }else if(shaft){
+    bay=1.64;bar=.052;high=1.76;slab=2.18;
+    base=mix(base,vec3(.514,.534,.527),.364);
+    glassK=.423;outline=vec3(.122,.14,.15);
+    // Two unbroken cores and deeply set ribbons on the broad faces.
+    if(abs(N.x)<.656 && y>8.)trim=true;
+  }else if(kind==28){
+    // Two tints of floor-to-ceiling glazing, with a horizontal change
+    // at the amenities. Keep the large divisions visible from the water.
+    float blue=areaLine(uv.x/34.,.32,fw.x/34.);
+    blue=max(blue,areaLine((y-72.)/92.,.054,fw.y/92.));
+    bay=1.476;bar=.108;high=.223;slab=.512;
+    glassK=.557-.142*blue;
+    paneTint=mix(vec3(.791,.927,.953),vec3(.369,.612,.778),blue);
+    base=mix(vec3(.347,.383,.376),vec3(.063,.113,.139),blue);
+    outline=vec3(.056,.084,.096);
+    trim=trim||y>143.;
+  }else if(kind==29){
+    bay=2.85;bar=.968;high=1.07;slab=1.183;
+    glassK=.384;paneTint=vec3(.751,.84,.875);
+    base=vec3(.584,.566,.52);
+    outline=vec3(.06,.068,.076);
+    trim=trim||y>63.38;
+  }else if(kind==30){
+    bay=1.527;bar=.076;high=.179;slab=.67;
+    float fin=areaLine(uv.x/(5.*bay),.0391,fw.x/(5.*bay));
+    glassK=.645-.333*fin;
+    paneTint=vec3(.543,.782,.972);
+    base=mix(vec3(.384,.431,.453),vec3(.591,.613,.62),fin);
+    outline=mix(vec3(.04,.078,.108),vec3(.46,.517,.554),fin);
+    trim=trim||y>147.;
+  }else if(kind==31){
+    bay=2.144;bar=.264;high=.9;slab=1.15;
+    glassK=.36;paneTint=vec3(.722,.776,.765);
+    base=vec3(.216,.084,.049);
+    outline=vec3(.034,.039,.041);
+  }
+  if(retail){
+    bay=1.839;bar=.149;high=.327;slab=high+.261;
+    glassK=.281;pitch=5.94;
+  }
+  vec2 q=vec2((uv.x+phase)/bay,y/pitch);
+  vec2 df=fw/vec2(bay,pitch);
+  vec2 tile=fract(q);
+  ivec2 cell=ivec2(floor(q));
+  float choice=hash2(cell),floorV=hash2(ivec2(int(seed+.5),cell.y));
+  float x=areaLine(q.x,bar/bay,df.x),z=areaLine(q.y,high/pitch,df.y);
+  float frame=max(x,z),band=areaLine(q.y,slab/pitch,df.y);
+  float edges=max(areaLine(q.x,(bar+.167)/bay,df.x),areaLine(q.y,(high+.158)/pitch,df.y));
+  float t=max(x,band);
+  float mullion=0.;
+  if(kind>=22 && kind<=26 && !shaft){
+    mullion=areaLine(q.x-.5,.051/bay,df.x);
+    if(kind==22||kind==26)mullion=max(mullion,areaLine(q.y-.56,.061/pitch,df.y));
+  }
+  if(!retail && (kind==24 || kind==23)){
+    float spine=areaLine(q.x/4.,.102,df.x*.25);
+    frame=max(frame,spine);
+    base*=.944+.117*spine;
+  }
+  if(!retail && kind==26){
+    float cap=areaLine(q.y/5.,.068,df.y*.2);
+    base*=1.+.136*cap;
+  }
+  if(kind==31){
+    float pier=areaLine((uv.x+phase)/(bay*3.),.129,fw.x/(bay*3.));
+    frame=max(frame,pier);
+    base=mix(outline,base,pier);
+    if(detail>0.)base*=.942+.067*grain+.132*areaLine(uv.y/.078,.125,fw.y/.078);
+  }
+  if(kind==30){
+    float post=areaLine(uv.x/(bay*5.),.0391,fw.x/(bay*5.));
+    frame=max(frame,post);
+  }
+  if(trim)frame=1.;
+  float inset=max(t,edges);
+  float glass=(1.-max(frame,inset))*(1.-mullion);
+  // The shade cast into the reveal by the upper and side jambs.
+  float brow=areaLine(q.y+.054,high/pitch+.19,df.y);
+  float side=areaLine(q.x-.047,bar/bay+.095,df.x);
+  shade-=.27*max(brow,side)*detail;
+  vec3 brick=base*(.987+grain*.153);
+  if(trim) {
+    float seam=areaLine(uv.x/1.172,.026,fw.x/1.172);
+    brick*=.847-.202*seam;
+    if(shaft)brick*=1.-.23*areaLine(uv.y/1.68,.049,fw.y/1.68);
+  }
+  float blinds=.75*step(.514,choice)*smoothstep(.769-.521*floorV,.823-.521*floorV,tile.y)*detail;
+  vec3 interior=mix(vec3(.018,.021,.023),vec3(.202,.173,.136),blinds)*shade;
+  vec3 opaque=mix(mix(interior,outline,max(inset,mullion)),brick,frame);
+  opaque*=1.-.148*uWet;
+  float footing=.62+.38*smoothstep(1.,26.,y);
+  vec3 result=opaque*E*1.55*footing;
+  if(glass>.001){
+    vec3 D=reflect(-V,normalize(N+.008*detail*(cross(up,N)*(choice-.5)+up*(floorV-.5))));
+    float angle=dot(D,up);
+    vec3 reflection=uSkyRefl*mix(vec3(.224,.196,.184),vec3(1.),smoothstep(-.389,.169,angle));
+    bool reflective=kind==21 || kind==27 || kind==28 || kind==30;
+    if(dist<1360. && (reflective || dist<612.)){
+      vec3 local=lookAround(P,up,D,L,direct,dist,8+(int(seed+.5)&7),false);
+      float range=reflective?1360.:612.;
+      reflection=mix(local,reflection,.14+.86*smoothstep(range*.761,range,dist));
+    }
+    float amount=mix(glassK,.821,fres)*glass*(1.-blinds*.412);
+    float variance=1.+(.21*(choice-.5)+.172*(floorV-.5))*detail;
+    result+=reflection*paneTint*variance*amount*(.63+.37*footing);
+    result+=max(0.,dot(N,L))*shadow*direct*pow(clamp(dot(D,L),0.,1.),2704.)*amount*2.1;
+    result+=vec3(.132,.086,.044)*glass*step(.936,choice)*detail*
+      areaLine(q.y-.61,.071,df.y);
+  }
+  return result;
+}
+`
+  );
+
+  // src/clarendon_mirror.js
+  var panels = [[6, 10, 512], [10, 0, 224], [11, 12, 40], [12, 13, 40]];
+  var width = 816;
+  var height = 448;
+  var centreZ = 44;
+  var spanZ = 88;
+  var vec2 = () => new C();
+  function glassUniforms() {
+    return {
+      uGlassView: { value: null },
+      uGlassCentre: { value: vec2() },
+      uGlassUp: { value: vec2() },
+      uGlassWall: { value: panels.map(() => new de()) },
+      uGlassMix: { value: new de(0, 0, 0, 0) }
+    };
+  }
+  function facets(site2, uniforms) {
+    if (site2.id !== 7 || site2.corners.length !== 14) return [];
+    const n6 = [], u = [];
+    frame(site2.y, null, n6, u);
+    const north9 = vec2().fromArray(n6), up8 = uniforms.uGlassUp.value.fromArray(u);
+    let x = 0;
+    return panels.map(([i, j, pixels], slot2) => {
+      const w = wall2(site2.corners[i], site2.corners[j]);
+      const tangent = vec2().set(w.tx, 0, 0).addScaledVector(north9, w.ty);
+      const normal3 = vec2().crossVectors(tangent, up8);
+      const [cx2, cy2] = w.p(w.w * 0.5, 0);
+      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north9, cy2).addScaledVector(up8, centreZ);
+      const span8 = w.w + 1.4;
+      const offset3 = x;
+      const scale2 = pixels / width / span8;
+      uniforms.uGlassWall.value[slot2].set(w.tx, w.ty, scale2, (x + pixels * 0.5) / width - scale2 * origin5.dot(tangent));
+      x += pixels;
+      const half2 = vec2().copy(tangent).multiplyScalar(span8 / 2);
+      const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
+      const box3 = new Be();
+      for (const a of [-1, 1]) for (const b2 of [-1, 1])
+        box3.expandByPoint(origin5.clone().addScaledVector(half2, a).addScaledVector(size2, b2));
+      return { tangent, normal: normal3, up: up8, origin: origin5, span: span8, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
+    });
+  }
+  function glassProjection(matrix3, face4, centre2, d) {
+    const { normal: n6, tangent: t, up: up8, span: span8, origin: o } = face4;
+    const a = 2 / span8, b2 = 2 / spanZ;
+    const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up8) + centre2.dot(up8));
+    const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
+    return matrix3.set(
+      a * d * t.x - x * n6.x,
+      a * d * t.y - x * n6.y,
+      a * d * t.z - x * n6.z,
+      -2 * d * x,
+      -y * n6.x,
+      b2 * d * up8.y - y * n6.y,
+      b2 * d * up8.z - y * n6.z,
+      -2 * d * y,
+      k * n6.x,
+      k * n6.y,
+      k * n6.z,
+      2 * d * k - 2 * near2 * far / (far - near2),
+      n6.x,
+      n6.y,
+      n6.z,
+      2 * d
+    );
+  }
+  var ClarendonMirror = class {
+    constructor(site2, uniforms, high) {
+      this.U = uniforms;
+      this.facets = facets(site2, uniforms);
+      this.scale = high ? 1.5 : 1;
+      this.scene = new xo();
+      this.camera = new ks();
+      this.frustum = new ti();
+      this.matrix = new Ht();
+      this.bounds = new Be();
+      this.oldColour = new bt();
+    }
+    start(square2) {
+      const s31 = this.scale;
+      const target = this.target = new je(width * s31, height * s31);
+      target.scissorTest = true;
+      this.U.uGlassView.value = target.texture;
+      this.virtual = square2[0].mesh.material.uniforms.uPaneEye.value;
+      for (const { mesh } of square2) {
+        const copy2 = new Ce(mesh.geometry, mesh.material);
+        copy2.matrixAutoUpdate = false;
+        copy2.matrix.copy(mesh.matrix);
+        this.scene.add(copy2);
+      }
+    }
+    draw(g, tower, square2, camC) {
+      this.calls = 0;
+      this.triangles = 0;
+      const U = this.U, weight2 = U.uGlassMix.value.set(0, 0, 0, 0);
+      if (!tower.mesh.visible || square2.length !== 4 || !this.facets.length) return;
+      const centre2 = U.uGlassCentre.value.fromArray(tower.p).sub(g.U.uCam.value);
+      const r = g.renderer, dist = centre2.length();
+      if (dist > 435) return;
+      const strength = 1 - smoothstep(326, 435, dist);
+      const view = g.camera;
+      this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse));
+      const t = g.U.uTime.value, hr2 = g.U.uLocalHour.value;
+      const season = g.U.uWinter.value + g.U.uWet.value * 2;
+      const oldTarget = r.getRenderTarget(), alpha = r.getClearAlpha();
+      let changed = false;
+      try {
+        for (const face4 of this.facets) {
+          const { normal: normal3, origin: origin5, slot: slot2 } = face4;
+          const d = -normal3.dot(centre2) - normal3.dot(origin5);
+          if (d < 1.2 || !this.frustum.intersectsBox(this.bounds.copy(face4.box).translate(centre2))) continue;
+          weight2.setComponent(slot2, smoothstep(1.2, 4, d) * strength);
+          if (face4.last >= 0 && t >= face4.last && t - face4.last < 0.38 && Math.abs(hr2 - face4.hour) < 0.011 && face4.season === season && face4.eye.distanceToSquared(centre2) < (0.024 + d * 52e-5) ** 2) continue;
+          if (!changed) {
+            if (!this.target) this.start(square2);
+            r.getClearColor(this.oldColour);
+            r.setClearColor(0, 0);
+            changed = true;
+            for (let i = 0; i < square2.length; i++) {
+              const p = square2[i].p;
+              this.scene.children[i].matrix.setPosition(p[0] - camC[0], p[1] - camC[1], p[2] - camC[2]);
+              this.scene.children[i].matrixWorldNeedsUpdate = true;
+            }
+          }
+          const cam = this.camera, rt = this.target;
+          glassProjection(cam.projectionMatrix, face4, centre2, d);
+          cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+          this.virtual.copy(normal3).multiplyScalar(-2 * d);
+          rt.viewport.set(face4.offset * this.scale, 0, face4.pixels * this.scale, rt.height);
+          rt.scissor.copy(rt.viewport);
+          r.setRenderTarget(rt);
+          r.clear();
+          r.render(this.scene, cam);
+          this.calls += r.info.render.calls;
+          this.triangles += r.info.render.triangles;
+          face4.last = t;
+          face4.season = season;
+          face4.hour = hr2;
+          face4.eye.copy(centre2);
+        }
+      } finally {
+        if (changed) {
+          this.virtual.set(0, 0, 0);
+          r.setRenderTarget(oldTarget);
+          r.setClearColor(this.oldColour, alpha);
+        }
+      }
+    }
+  };
+  var GLASS_VIEW = (
+    /* glsl */
+    `
+uniform sampler2D uGlassView;
+uniform vec3 uGlassCentre,uGlassUp;
+uniform vec4 uGlassWall[4],uGlassMix;
+vec4 copleyView(vec3 normal,vec2 warp,out float strength){
+  strength=0.;
+  vec3 rel=vRel-uGlassCentre;
+  float z=dot(rel,uGlassUp);
+  if(z<1. || z>87.)return vec4(0.);
+  vec3 north=cross(uGlassUp,vec3(1.,0.,0.));
+  vec2 edge=vec2(-dot(normal,north),normal.x);
+  vec2 along=vec2(rel.x,dot(rel,north));
+  for(int i=0;i<4;i++){
+    vec4 f=uGlassWall[i];
+    if(uGlassMix[i]>.0 && dot(edge,f.xy)>.9998){
+      strength=uGlassMix[i]*smoothstep(1.,3.,z)*(1.-smoothstep(81.,87.,z));
+      vec2 uv=vec2((dot(along,f.xy)-.173*warp.x)*f.z+f.w,(z+.16*warp.y)/88.);
+      return texture2D(uGlassView,uv)*strength;
+    }
+  }
+  return vec4(0.);
+}
+`
+  );
+
+  // src/boston_glass.js
+  var BOSTON_VS = (
+    /* glsl */
+    `
+attribute vec3 aTint;
+attribute vec4 aStyle;
+#ifdef HERITAGE
+uniform float uTime,uWind;
+#endif
+uniform vec3 uCam;
+varying vec3 vRel,vNormalCity,vTint,vEnu;
+varying vec4 vStyle;
+varying vec2 vMetres;
+void main() {
+  vec3 localPos=position;
+  #ifdef HERITAGE
+    // The Prado fountain. A pressure fluctuation travels with the
+    // water. Anchor the arc at the nozzle and the surface of the bowl.
+    if(aStyle.x==${82 * 256}.){
+      float f=uv.y/aStyle.y,t=uTime-uv.y/256.,p=aStyle.z/256.;
+      float swell=f*(1.-f)*256.;
+      float tilt=sin(10.7*t+p)*.092+sin(23.5*t+p*3.8)*.051;
+      localPos+=swell*vec3(tilt+.149*uWind,.268*sin(7.4*t+2.2*p),.103*cos(7.1*t+p));
+    }
+    if(aStyle.x==${84 * 256}. || aStyle.x==${85 * 256}.){
+      bool brim=aStyle.x==${85 * 256}.;
+      float a=aStyle.y/256.,k=aStyle.z/256.;
+      float height=brim?1.405:1.08+1.029*fract(.635*k);
+      float duration=sqrt((brim?2.:8.)*height/9.81);
+      float f=fract(uTime/duration+.937*k);
+      float h=brim?-height*f*f:4.*height*f*(1.-f)-.08*f;
+      float r=f*(brim?.106+.341*fract(k):.276+.918*fract(k));
+      vec2 drift=f*(1.-f)*vec2(.44*uWind+.113*sin(7.31*k),.126*cos(4.37*k));
+      vec2 stepXY=r*vec2(cos(a),sin(a))+drift;
+      float elongate=abs(brim?f:1.-2.*f);
+      localPos+=vec3(stepXY.x*256.,h*256.+uv.y*elongate*1.68,-stepXY.y*256.);
+    }
+    if(aStyle.x==9728.){
+      vec2 st=uv/256.;
+      float t=uTime*(3.31+.35*uWind);
+      float gust=st.x*(.847+.22*sin(t*.53))*aStyle.y*uWind;
+      float billow=sin(8.44*st.x+.86*st.y-t);
+      float tip=sin(17.7*st.x-2.7*st.y-t*1.96);
+      localPos+=gust*vec3(.053*billow,.11*billow+.061*tip,.219*billow+.07*tip);
+    }
+  #endif
+  vec4 pos=modelMatrix*vec4(localPos,1.);
+  vec3 P=uCam+pos.xyz;
+  vRel=pos.xyz;
+  vNormalCity=mat3(modelMatrix)*normal;
+  vTint=aTint;
+  #ifdef HERITAGE
+    vStyle=aStyle/256.;
+    vMetres=uv/256.;
+  #else
+    vStyle=aStyle;
+    vMetres=uv;
+  #endif
+  vEnu=vec3(P.x+${(L / 2 - 212640).toFixed(5)}, 30000.*(atan(-P.z,-P.y)+6.28318531)-123584.,30000.-length(P.yz));
+  gl_Position=projectionMatrix*viewMatrix*pos;
+}
+`
+  );
+  var CITY_RAYS = (
+    /* glsl */
+    `
+uniform sampler2D uBostonBlocks;
+uniform float uBostonCloud;
+uniform vec3 uSkyRefl;
+
+// 7 levels of maximum elevations, packed with the colour of the
+// tallest contributor. Skip only complete cells clear of the ray.
+// First hit is a building, a roof, the water or the land.
+bool skylineTrace(vec3 origin,vec3 d,int self,bool square,out vec3 hit,out vec3 facing,
+    out ivec4 tile,out float range){
+  int depth=0;
+  vec2 inv=1./mix(vec2(.000003),d.xy,greaterThan(abs(d.xy),vec2(.000003)));
+  vec2 inc=step(vec2(0.),inv);
+  vec2 face=vec2(0.);
+  range=1.83;
+  for(int i=0;i<40;i++) {
+    vec3 q=origin+d*range;
+    if(range>2600. || q.z>256. || min(q.x,q.y)<0. || q.x>=6144. || q.y>=4608.)break;
+    int size=4<<depth;
+    ivec2 cell=ivec2(q.xy/float(size));
+    ivec2 address=cell;
+    if(depth>0)address+=ivec2(1536-(1536>>(depth-1)),1152);
+    tile=ivec4(texelFetch(uBostonBlocks,address,0)*255.+.5);
+    vec2 delta=(float(size)*(vec2(cell)+inc)-q.xy)*inv;
+    float run=max(.0,min(delta.x,delta.y));
+    float rise=float(tile.x)-q.z;
+    if(rise>=min(0.,d.z*run)) {
+      if(depth>0){depth--;continue;}
+      // Keep the old massing until the near reflection is ready.
+      // Leave the ground intact under the four detailed silhouettes.
+      if((tile.y>>4)>=11){
+        tile.y-=128;
+        if(square){
+          tile=ivec4(3,16,0,0);
+          rise=3.-q.z;
+        }
+      }
+      if(rise>=min(0.,d.z*run) && ((tile.y&15)!=self || (self>7 && range>66.))) {
+        float t=rise<0.?rise/min(d.z,-.00001):0.;
+        range+=t;
+        hit=q+d*t;
+        facing=rise<.05||dot(face,face)<.5?vec3(0.,0.,1.):vec3(face,0.);
+        return true;
+      }
+      // The origin may be inside a coarse pixel of its own footprint.
+      // Crossing that cell must not suppress neighbours.
+      depth=-1;
+    }
+    face=delta.x<delta.y?vec2(-sign(inv.x),0.):vec2(0.,-sign(inv.y));
+    range+=run+.026;
+    depth=min(6,depth+1);
+  }
+  return false;
+}
+vec3 unpackWall(int c){
+  vec3 srgb=(vec3(float(c>>5),float((c>>2)&7),float(c&3))+.48)/vec3(8.,8.,4.);
+  return srgb*srgb;
+}
+vec3 skylineTint(ivec4 tile,vec3 q,vec3 N,vec3 light,vec3 direct,float t){
+  int kind=tile.y>>4;
+  float f=dot(light,N);
+  vec3 irr=uAmbIrr*(.87+.32*N.z)+direct*max(0.,f);
+  vec3 color=vec3(.086,.092,.089)*irr;
+  if(kind==0)color=uSkyRefl*vec3(.34,.51,.57);
+  if(kind>=2){
+    vec3 base=kind==3?vec3(.33,.135,.087):kind==5?vec3(.055,.098,.132):vec3(.25,.219,.192);
+    if(tile.z>0)base=mix(base,unpackWall(tile.z),.623);
+    float n=hash2(ivec2(floor(q.xy/4.)));
+    if(N.z>.5){
+      base=tile.w>0?unpackWall(tile.w):vec3(.113,.117,.126);
+      color=base*irr*(.64+.41*n);
+    } else {
+      float col=N.x==0.?q.x:q.y, h=float(tile.x)-q.z;
+      float pane=(1.-smoothstep(.271,.355,abs(fract((h-.06)/(kind==3?3.36:3.95))-.5)))*
+                 (1.-smoothstep(.27,.378,abs(fract(col/2.09)-.5)));
+      pane=mix(pane,.415,smoothstep(250.,710.,t));
+      float floorShade=hash2(ivec2(tile.x,int(h*.24)));
+      vec3 office=uSkyRefl*(.179+.364*max(f,0.));
+      color=mix(base*irr*(.91+.19*n),office*(.59+.52*floorShade),kind==5?.64+pane*.36:pane);
+      color*=.47+.512*smoothstep(.2,29.,q.z);
+    }
+  }
+  return mix(color*1.13,uSkyRefl*.83,.66*smoothstep(127.,2390.,t));
+}
+// Use Boston's terrace heights for a soft contact and long solar
+// shadows beyond the reach of the detailed shadow maps. The lamp is
+// on the cylinder's axis, so in this tangent frame the sun is due
+// east or west. A short clear stretch avoids a cell's own footprint.
+vec2 blockShelter(vec3 origin,vec3 N,vec3 up,vec3 sun,int self,float dist){
+  vec2 wall=vec2(N.x,dot(N,cross(up,vec3(1.,0.,0.))));
+  vec2 start=origin.xy+wall*3.36;
+  float occlusion=0.,sunShade=0.;
+  float h=origin.z+1.71;
+  vec2 light=vec2(sun.x,dot(sun,up));
+  float stepLength=6.73;
+  if(dist>5900.)return vec2(1.);
+  for(int i=0;i<9;i++){
+    if(i<5){
+      vec2 offset=i==0?wall*4.3:i==1?vec2(1.,.26)*11.:i==2?vec2(-1.,-.26)*11.:
+                  i==3?vec2(-.11,1.)*16.:vec2(.11,-1.)*16.;
+      vec2 b=start+offset;
+      ivec2 coord=clamp(ivec2(b*.25),ivec2(0),ivec2(1535,1151));
+      vec2 tile=texelFetch(uBostonBlocks,coord,0).rg*255.;
+      float wt=clamp(.7+dot(wall,offset/max(1.,length(offset))),.0,1.);
+      if((int(tile.g+.5)&15)==self && length(wall)>.63)wt*=.18;
+      occlusion+=wt*smoothstep(-1.,i==0?7.:23.,tile.r-h);
+    }
+    if(light.y<.073 || abs(light.x)<.022)break;
+    vec2 path=start+vec2(stepLength*light.x,0.);
+    ivec2 coord=clamp(ivec2(path*.25),ivec2(0),ivec2(1535,1151));
+    vec2 tile=texelFetch(uBostonBlocks,coord,0).rg*255.;
+    float dh=tile.r-h-light.y*stepLength;
+    float penumbra=2.7+.056*stepLength;
+    if((int(tile.g+.5)&15)!=self || stepLength>35.)
+      sunShade=max(sunShade,smoothstep(-penumbra,penumbra,dh));
+    stepLength=stepLength*1.73+1.;
+  }
+  float f=1.-smoothstep(3800.,5900.,dist);
+  return vec2(1.-.84*sunShade*f,1.-f*clamp(occlusion*.128,0.,.52));
+}
+vec3 brokenSky(vec3 P,vec3 D,vec3 up,vec3 direct,float dist) {
+  float h=dot(D,up);
+  if(dist>4400.)return uSkyRefl*mix(.3,1.,smoothstep(-.33,.048,h));
+  vec3 farColor=farWallMirror(P,D,up,.016+min(.11,dist*.00004));
+  vec3 result=mix(farColor,uSkyRefl*mix(vec3(1.19,1.11,1.04),vec3(.56,.65,.84),clamp(h*1.13,0.,1.)),.62);
+  if(uBostonCloud>.001 && h>.048 && dist<4100.) {
+    vec3 eye=P*.001;
+    float a=max(dot(D.yz,D.yz),.0001),b=dot(eye.yz,D.yz);
+    // The near crossing of the same concentric cloud shell as the sky.
+    float c=dot(eye.yz,eye.yz)-28.37*28.37;
+    float det=b*b-a*c;
+    if(det>0.){
+      float t=c/max(.001,-b+sqrt(det)),dt=.21/max(h,.136),sum=0.,rim=0.;
+      for(int i=0;i<5;i++){
+        float d=coarseDensity(eye+D*(t+(float(i)-1.31)*dt));
+        sum+=d;
+        rim+=d*(.7+float(i)*.185);
+      }
+      vec3 milk=direct*.547+uAmbIrr*1.47;
+      milk*=clamp(rim/max(.09,sum),.5,1.16);
+      result=mix(result,milk,(1.-exp(-sum*1.52))*uBostonCloud*smoothstep(0.,1.54,det));
+    }
+  }
+  return result;
+}
+`
+  );
+  var reflection = (
+    /* glsl */
+    `
+${CITY_RAYS}
+vec3 lookAround(vec3 P,vec3 up,vec3 D,vec3 sun,vec3 direct,float dist,int self,bool square){
+  vec3 north=cross(up,vec3(1.,0.,0.));
+  vec3 d=vec3(D.x,dot(D,north),dot(D,up));
+  if(dist<4150. && (d.z<.64 || vEnu.z<118.)) {
+    vec3 pos,face;
+    ivec4 tile;
+    float t;
+    if(skylineTrace(vEnu,d,self,square,pos,face,tile,t)){
+      vec3 light=vec3(sun.x,dot(sun,north),dot(sun,up));
+      return skylineTint(tile,pos,face,light,direct,t);
+    }
+  }
+  return brokenSky(P,D,up,direct,dist);
+}
+`
+  );
+  var BOSTON_FS = (
+    /* glsl */
+    `
+varying vec3 vRel,vNormalCity,vTint,vEnu;
+varying vec4 vStyle;
+varying vec2 vMetres;
+uniform float uWet,uWinter,uLocalHour;
+uniform sampler2D uDial,uWord;
+${ATMOS}
+${NOISE}
+${SHADOW}
+${MIRROR}
+${weather}
+${reflection}
+${GLASS_VIEW}
+
+${CLOCK_FACE}
+${BLOCK_FINISH}
+${CONCOURSE}
+void main() {
+  vec3 P=uCam+vRel,N=normalize(vNormalCity);
+  float dist=max(.01,length(vRel));
+  vec3 V=-vRel/dist;
+  if(dot(N,V)<0.)N=-N;
+  vec3 up=normalize(vec3(0.,-P.yz));
+  vec3 L;
+  float sd;
+  vec3 direct=uSunCol*sunTrans(P,L,sd);
+  float shadow=sunShadowFast(vRel,N,L);
+  int id=int(vStyle.w+.5);
+  vec2 shelter=blockShelter(vEnu,N,up,L,int(vStyle.x+.5)>=20?(8+(id&7)):id,dist);
+  shadow=min(shadow,shelter.x);
+  vec3 E=ambient(N,up)*shelter.y+direct*max(dot(L,N),0.)*shadow;
+  vec2 uv=vMetres;
+  vec2 fw=max(fwidth(uv),vec2(.0001));
+  float px=max(fw.x,fw.y);
+  int kind=int(vStyle.x+.5);
+  float w=vStyle.y;
+  vec3 tint=vTint;
+  vec3 extra=vec3(0.);
+  float gloss=0.;
+  float vd=clamp(dot(N,V),0.,1.);
+  float fres=pow(1.-vd,5.);
+  float close=1.-smoothstep(.24,1.04,px);
+  if(kind>=20){
+    extra=blockSurface(kind,uv,fw,V,N,P,up,L,direct,shadow,E,dist);
+    tint=vec3(0.);
+  }else if((kind>=5 && kind<=11) || kind==3 || kind==18) {
+    // Office curtain walls, hotel bays, and punched stone openings have
+    // distinct pitches, spandrels, frames and reflection coefficients.
+    float floorH=3.79,offset=0.,bay=1.71;
+    float bar=.056,sill=.08,base=.0,glass=.0,spandrel=.0;
+    float reflectivity=.31,jitter=.007;
+    vec3 frame=vec3(.112,.125,.13),slab=vec3(.076,.092,.112);
+    vec3 filterRGB=vec3(.86,.956,1.);
+    float gap=0.;
+    bool station=kind==3 && id>=8 && uv.y<5.18 && uv.y>=0.;
+    if(station){
+      floorH=5.18;bay=1.275;gap=.18;bar=.026;sill=.03;reflectivity=.208;
+    }else if(kind==5){
+      floorH=198.6/49.;offset=10.;bay=w/(2.*max(1.,floor(w/3.65+.5)));
+      bar=.077;sill=.126;base=.284;reflectivity=.34;
+      frame=vec3(.533,.546,.514);slab=vec3(.126,.165,.196);
+    }else if(kind==6){
+      floorH=231.3/58.;offset=9.7;bay=w/max(1.,floor(w/1.565+.5));
+      bar=.040;sill=.043;reflectivity=.81;jitter=.0037;
+      frame=vec3(.023,.036,.045);slab=vec3(.013,.046,.061);
+      filterRGB=vec3(.584,.815,.981);
+    }else if(kind==7){
+      floorH=221.59/59.;offset=8.72;bay=w/max(1.,floor(w/1.557+.5));
+      bar=.063;sill=.082;base=.143;reflectivity=.54;
+      frame=vec3(.135,.187,.228);slab=vec3(.063,.112,.146);filterRGB=vec3(.718,.88,.969);
+    }else if(kind==8){
+      float cols=w>22.?7.:5.;
+      floorH=uv.y>28.?63.1/15.:5.8;offset=uv.y>28.?28.5:21.77;
+      gap=1.675;bay=(w-2.*gap)/cols;
+      bar=.344*bay;sill=floorH*.36;base=0.;reflectivity=.254;
+      frame=tint;slab=tint;
+    }else if(kind==9){
+      floorH=156.9/40.;offset=9.5;bay=w/24.;bar=.081;sill=.152;base=.267;
+      frame=vec3(.062,.048,.038);slab=vec3(.082,.064,.054);
+      filterRGB=vec3(.897,.752,.599);reflectivity=.414;
+    }else if(kind==10){
+      floorH=3.58;offset=12.1;bay=w/max(1.,floor(w/1.474+.5));bar=.068;sill=.165;base=.048;
+      frame=vec3(.458,.495,.496);slab=vec3(.149,.202,.217);
+      filterRGB=vec3(.667,.917,.961);reflectivity=.63;
+    }else if(kind==11){
+      floorH=(154.-9.17-10.18)/35.;offset=10.18;bay=w/max(1.,floor(w/3.11+.5));
+      bar=.676;sill=.161;base=.327;reflectivity=.298;
+      frame=tint;slab=vec3(.158,.128,.104);filterRGB=vec3(.761,.722,.611);
+    }else if(kind==18){
+      floorH=5.11;bay=1.418;bar=.122;sill=.18;reflectivity=.269;
+      frame=vec3(.24,.235,.22);
+    }
+    vec2 pitch=vec2(bay,floorH),q=(uv-vec2(gap,offset))/pitch,pixel=fw/pitch;
+    vec2 f=fract(q);
+    float xbar=areaLine(q.x,bar/bay,pixel.x);
+    float ybar=areaLine(q.y,sill/floorH,pixel.y);
+    float grid=max(xbar,ybar);
+    if(gap>0.)grid=max(grid,1.-smoothstep(gap-fw.x,gap+fw.x,min(uv.x,w-uv.x)));
+    if(base>.0)spandrel=areaLine(q.y,base,pixel.y);
+    float inner=0.;
+    if(kind==8 || kind==11) {
+      inner=areaLine(q.x-.5,.033,pixel.x);
+      if(kind==8)inner=max(inner,areaLine(q.y-.581,.021,pixel.y));
+      float fillet=max(areaLine(q.x,bar/bay+.079,pixel.x),areaLine(q.y,sill/floorH+.061,pixel.y));
+      inner=max(inner,fillet);
+      if(kind==8){
+        float deep=areaLine(q.y-.018,sill/floorH,pixel.y);
+        frame*=mix(.49,1.,smoothstep(.1,.38,abs(f.x-.5)))*(1.-.28*deep*close);
+      }
+    }
+    if(kind==6){
+      float split=max(areaLine(q.x*.5,.016,pixel.x*.5),areaLine(q.y*.5,.012,pixel.y*.5));
+      grid=max(grid,.82*split);
+    }
+    glass=(1.-grid)*(1.-inner);
+    ivec2 cell=ivec2(floor(q));
+    float seed=hash2(cell),level=hash2(ivec2(cell.y,13+int(vStyle.w+.5)));
+    float blinds=(kind==6?.094:kind==7?.213:.355)*step(.518,seed)*smoothstep(.91-level*.66,.953-level*.66,f.y)*close;
+    if(station)blinds=0.;
+    float venetian=areaLine(uv.y*16.,.29,fw.y*16.);
+    vec3 room=mix(vec3(.016,.024,.031),vec3(.39,.331,.257)*(.96-.33*venetian),blinds);
+    if(kind==6){
+      float belt=max(areaLine(q.y/13.,.062,pixel.y/13.),areaLine((q.y-1.)/53.,.013,pixel.y/53.));
+      room*=.318;reflectivity*=1.-belt*.168;
+    }
+    tint=mix(mix(room,slab,spandrel),vec3(.031,.033,.035),inner);
+    tint=mix(tint,frame,grid);
+    if(glass>.006) {
+      vec3 across=cross(up,N);
+      vec2 warp=vec2(seed-.5,level-.5)+.33*sin((f-.5)*3.89);
+      vec3 pane=normalize(N+jitter*(across*warp.x+up*warp.y)*close);
+      vec3 D=reflect(-V,pane);
+      float strength=0.;
+      vec4 detail=vec4(0.);
+      if(id==3 && (kind==6 || kind==18) && dist<525.)
+        detail=copleyView(N,warp*close,strength);
+      vec3 mirror=detail.rgb;
+      if(strength<.999)mirror+=lookAround(P,up,D,L,direct,dist,id,false)*(1.-strength);
+      if(strength>detail.a+.001)mirror+=lookAround(P,up,D,L,direct,dist,id,true)*(strength-detail.a);
+      float amount=mix(reflectivity,.923,fres)*(1.-spandrel*.71);
+      float fluctuation=1.+((seed-.5)*.166+(level-.5)*.23)*(kind==6?.37:1.)*close;
+      extra=mirror*filterRGB*amount*glass*fluctuation*(1.-blinds*.39);
+      extra+=direct*shadow*glass*(1.-spandrel)*pow(max(0.,dot(D,L)),5740.)*2.82;
+      extra+=uSkyRefl*glass*vec3(.015,.032,.041);
+      if(station)extra+=stationHall(uv,fw,V,N,up)*glass*(1.-fres)*.348;
+      if(kind==18)extra+=vec3(.197,.132,.079)*areaLine(uv.y-1.76,.038,fw.y)*glass;
+    }
+    gloss=.061*grid;
+  }
+  else if(kind==12) {
+    tint=clockFace(uv,px);
+    extra=tint*.029;
+    gloss=.034;
+  }else if(kind==13 || kind==19) {
+    vec2 signUV=kind==13?vec2(uv.x/w,2.+(uv.y-219.2)/4.11):uv;
+    signUV.y/=3.;
+    float white=texture2D(uWord,signUV).r;
+    if(white<.08)discard;
+    tint=mix(vec3(.044,.055,.062),tint,white);
+    extra+=kind==19?tint*.51*white:vec3(.193,.191,.165)*white;
+  }else if(kind==1){
+    gloss=.154;tint*=.925;
+  }else if(kind==2){
+    float rib=areaLine(uv.y*3.12,.32,fw.y*3.12),upright=areaLine(uv.x*.622,.052,fw.x*.622);
+    tint*=.53+.49*rib+.421*upright;gloss=.03;
+  }else if(kind==15){
+    float squares=max(areaLine(uv.x*2.19,.13,fw.x*2.19),areaLine(uv.y*1.726,.176,fw.y*1.726));
+    tint=mix(tint*.334,tint*1.863,squares);
+    gloss=.073;
+  }else if(kind==17){
+    extra=vec3(.56,.041,.019);
+  }else {
+    float chip=close>.0?mix(.5,fbm3(uv*6.43),close):.5;
+    tint*=.922+.176*chip;
+    if(kind==0 || kind==14) {
+      float y=uv.y*(kind==14?2.72:1.381);
+      float x=uv.x*(kind==14?1.673:.701)+.5*mod(floor(y),2.);
+      float grout=max(areaLine(x,.024,fw.x*1.31),areaLine(y,.036,fw.y*1.72));
+      tint*=1.-.286*grout;
+      tint*=1.+(hash2(ivec2(floor(vec2(x,y))))-.5)*(kind==14?.28:.094)*close;
+    }
+  }
+  if(gloss>.0){
+    vec3 D=reflect(-V,N);
+    extra+=gloss*mix(vec3(.026,.029,.027),uSkyRefl,smoothstep(-.19,.39,dot(D,up)))*(.31+fres);
+    extra+=gloss*direct*shadow*pow(max(dot(D,L),0.),146.)*.74;
+  }
+  float snow=kind>=20?0.:uWinter*smoothstep(.48,.78,dot(N,up));
+  tint=mix(tint*(1.-uWet*.122),vec3(.85,.881,.913),snow);
+  vec3 col=tint*E*1.55+extra;
+  vec3 T,S;
+  atmosphere(P,T,S);
+  // Already shaded by blockShelter. Reserve 1 + 1/32 on the linear
+  // target, below the 1.06 threshold identifying moving vehicles.
+  gl_FragColor=vec4(col*T+S,1.03125);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+
+  // src/wharf_glass.js
+  function elevations(buffer) {
+    if (buffer.byteLength !== 1536 * 768 * 4 + 16) throw Error("Harbor elevation size");
+    const head = new DataView(buffer);
+    if (head.getUint32(0) !== 1112033073 || head.getUint32(4, true) !== 1536 || head.getUint32(8, true) !== 192 || head.getUint32(12, true) !== 4) throw Error("Harbor elevations");
+    const pixels = new Uint8Array(buffer, 16);
+    const map2 = new an(pixels, 1536, 768);
+    map2.magFilter = ye;
+    map2.minFilter = In;
+    map2.generateMipmaps = true;
+    map2.needsUpdate = true;
+    return map2;
+  }
+  async function read() {
+    const url = vurl("data/wharf-glass.bin");
+    if (!url.includes("?h=")) return null;
+    const r = await fetchRetry(url, { priority: "low" });
+    if (!r.ok || !r.body) return null;
+    const stream = r.body.pipeThrough(new DecompressionStream("deflate"));
+    return elevations(await new Response(stream).arrayBuffer());
+  }
+  function glassUniforms2(game2, uniforms, defines) {
+    const u = game2.boston?.towers?.[0]?.mesh?.material?.uniforms;
+    if (!game2.boston?.reflect || !u?.uBostonBlocks || game2.touch || game2.software || !["med", "high"].includes(game2.qualityName)) return;
+    for (const k of ["uBostonBlocks", "uBostonCloud", "cloudField", "overcast", "drift"]) uniforms[k] = u[k];
+    defines.WHARF_REFLECTION = 1;
+    uniforms.uWharfView = { value: null };
+    uniforms.uHaveWharf = { value: 0 };
+  }
+  function reflectWharf(site2, near2, distance) {
+    const u = site2.paint?.uniforms;
+    if (!u?.uWharfView) return;
+    if (distance > 1800) {
+      if (u.uWharfView.value) u.uWharfView.value.dispose();
+      u.uHaveWharf.value = 0;
+      u.uWharfView.value = null;
+      site2.elevation = null;
+    } else if (near2 && !site2.elevation) {
+      const task = site2.elevation = read().then((map2) => {
+        if (!map2) return;
+        if (site2.elevation !== task) {
+          map2.dispose();
+          return;
+        }
+        u.uWharfView.value = map2;
+        u.uHaveWharf.value = 1;
+      }).catch(() => {
+      });
+    }
+  }
+  var WHARF_REFLECTIONS = (
+    /* glsl */
+    `
+// All panes on the same building share its origin, even at the
+// angled returns of the balconies.
+uniform mat4 modelMatrix;
+// Convert cylinder space to a local tangent frame. The building
+// fa\xE7ade in this map is twelve degrees north of east.
+vec2 harborLocation(vec3 P){
+  vec2 north=vec2(${Math.sin(126700 / R).toFixed(9)},${(-Math.cos(126700 / R)).toFixed(9)});
+  return vec2(P.x+${(L / 2 - 217e3).toFixed(6)},dot(P.yz,north));
+}
+#ifdef WHARF_REFLECTION
+${weather}
+${CITY_RAYS}
+uniform sampler2D uWharfView;
+uniform float uHaveWharf;
+vec3 acrossWharf(vec3 col,vec3 origin,vec3 d,float bay,float layer,
+                 float range,float pixel,vec3 light){
+  float t=(bay-origin.y)/d.y;
+  if(t<2.||t>292.)return col;
+  vec2 q=origin.xz+t*d.xz;
+  if(q.x< -47.||q.x>271.||q.y<.01||q.y>35.7)return col;
+  vec2 uv=(q+vec2(48.,2.))/vec2(320.,160.);
+  uv.y+=layer*.25;
+  float span=pixel*(range+t)/max(1.,range)/max(.38,abs(d.y));
+  float lod=clamp(log2(max(1.,4.8*span)),0.,3.6);
+  vec4 view=textureLod(uWharfView,uv,lod);
+  if(view.a<.012)return col;
+  vec3 base=view.rgb/max(.16,view.a);
+  vec3 paint=base*base*(uAmbIrr+light)+vec3(.006,.009,.016);
+  float fade=smoothstep(2.,7.,t)*(1.-smoothstep(220.,292.,t));
+  fade*=smoothstep(.093,.283,abs(d.y))*smoothstep(.0,1.2,q.y);
+  return mix(col,paint,fade*view.a);
+}
+
+vec3 wharfReflection(vec3 P,vec3 R,vec3 up,vec3 L,vec3 direct,
+                     float range,float pixel,float z){
+  vec3 north=cross(up,vec3(1.,0.,0.));
+  vec3 ray=vec3(R.x,dot(R,north),dot(R,up));
+  vec2 xy=harborLocation(P);
+  vec3 e=vec3(xy+vec2(4360.,3116.),z);
+  mat2 axes=mat2(.97814760,-.20791169,.20791169,.97814760);
+  vec3 p=vec3(axes*xy,z),d=vec3(axes*ray.xy,ray.z);
+  vec3 col;
+  bool city=false;
+  if(ray.x<-.098&&ray.z<.582&&ray.z>-.118){
+    // Start past our own cell and its neighbours, so a window
+    // never reflects the coarse footprint of its own building.
+    vec3 hit,face;
+    ivec4 tile;
+    float t;
+    city=skylineTrace(e+ray*9.4,ray,-1,false,hit,face,tile,t);
+    if(city){
+      vec3 sun=vec3(L.x,dot(L,north),dot(L,up));
+      col=skylineTint(tile,hit,face,sun,direct,t+9.4);
+    }
+  }
+  if(!city){
+    if(d.z<-.015){
+      float reach=max(0.,(p.z-2.46)/-d.z);
+      vec2 ground=p.xy+reach*d.xy;
+      float channel=smoothstep(-45.,-38.,ground.y)*(1.-smoothstep(4.,9.,ground.y));
+      float seaward=smoothstep(240.,270.,ground.x);
+      float salt=clamp(channel+seaward+smoothstep(63.,87.,ground.y),0.,1.);
+      float lane=1.-smoothstep(.17,.52,abs(abs(ground.y-29.89)-3.65));
+      vec3 paving=vec3(.211,.095,.062);
+      paving=mix(paving,vec3(.238,.208,.176),max(lane,1.-smoothstep(20.,23.,ground.y)));
+      col=mix(paving*(uAmbIrr+direct*.567),uSkyRefl*vec3(.176,.337,.42),salt);
+    }else col=brokenSky(P,R,up,direct,range);
+  }
+  if(uHaveWharf>.5&&abs(d.y)>.093){
+    if(d.y<0.){
+      if(p.y> -32.)col=acrossWharf(col,p,d,-43.1,1.,range,pixel,direct*.152);
+      if(p.y>25.)col=acrossWharf(col,p,d,13.42,0.,range,pixel,direct*.357);
+    }else{
+      if(p.y>32.)col=acrossWharf(col,p,d,82.6,3.,range,pixel,direct*.523);
+      if(p.y<27.)col=acrossWharf(col,p,d,36.9,2.,range,pixel,direct*.168);
+      if(p.y<0.)col=acrossWharf(col,p,d,13.42,0.,range,pixel,direct*.377);
+    }
+  }
+  return col;
+}
+#endif
+`
+  );
 
   // src/wharf_pool.js
   var water2 = 4.3486328125;
@@ -49243,7 +50949,9 @@ ${Object.values(lettering).map((rect2, i) => "  if(k==" + (i + 64) + ")r=vec4(" 
   var WHARF_SKIN = (
     /* glsl */
     `
-  vec3 qnel=abs(cross(dFdx(p),dFdy(p)));
+  vec3 dx=dFdx(p),dy=dFdy(p);
+  vec2 s=dFdx(vUV),t=dFdy(vUV);
+  vec3 qnel=abs(cross(dx,dy)),roomLight=vec3(0.);
   bool flatTop=qnel.z>max(qnel.x,qnel.y);
   vec2 st=flatTop?p.xy:vec2(qnel.x>qnel.y?p.y:p.x,p.z);
   vec2 footprint=fwidth(st),fw=max(vec2(.00001),fwidth(vUV));
@@ -49318,6 +51026,16 @@ ${Object.values(lettering).map((rect2, i) => "  if(k==" + (i + 64) + ")r=vec4(" 
     vec3 drape=vec3(.26,.226,.156)*curtain+vec3(.182,.157,.124)*slot*(1.-.73*blind);
     a=a*(.276+.363*room)+drape*(1.-smoothstep(.018,.133,fw.y));
     if(k==52)a*=vec3(.736,1.61,1.61);
+    if((k==46||k==47)&&eye<109.&&frame<.999){
+      float focus=(1.-smoothstep(46.,109.,eye))*(1.-smoothstep(.012,.093,max(fw.x,fw.y)));
+      vec2 origin=harborLocation(modelMatrix[3].xyz+uCam);
+      bool hotel=origin.x< -55.;
+      bool foyer=origin.y< -50.||hotel;
+      int roomType=hotel?2:foyer?1:0;
+      roomLight=wharfRoom(p,ray,dx,dy,s,t,vUV,k,pixel,roomType)*focus*
+        (old?.292:.827);
+      a*=1.-.568*focus;
+    }
     vec3 trim=old?vec3(.725,.686,.565):k==60?vec3(.377,.412,.413):vec3(.049,.04,.031);
     float resolve=1.-smoothstep(.08,.79,max(fw.x,fw.y));
     frame=mix(old?.148:.069,frame,resolve);
@@ -49445,10 +51163,37 @@ ${Object.values(lettering).map((rect2, i) => "  if(k==" + (i + 64) + ")r=vec4(" 
     }
     rough=.206;
     specular=vec3(.155);
+  }else if(k==10){
+    // Widthwise grips, countersunk fasteners and welds on the
+    // articulated aluminium ramps. One UV chart per tread up close.
+    float salt=roughness(p.xy*.97,pixel);
+    float tread=1.-smoothstep(.009,.043,fw.x);
+    float ridge=abs(fract(vUV.x*14.)-.5);
+    float grip=1.-smoothstep(.078,.223,ridge);
+    float lip=1.-smoothstep(.192,.345,abs(ridge-.218));
+    float wear=1.-smoothstep(.12,.37,abs(vUV.y-.5));
+    float border=1.-smoothstep(.036,.049+fw.y,min(vUV.y,1.-vUV.y));
+    vec2 hole=(min(vUV,1.-vUV)-vec2(.23,.028))*vec2(.317,1.719);
+    float bolt=1.-smoothstep(.012,.015+pixel*.42,length(hole));
+    float dimple=1.-smoothstep(.006,.011+pixel*.36,length(hole));
+    float grating=1.-border*.615;
+    a*=.84+.19*wear+.295*salt-.193*border;
+    a*=1.+(.186*lip-.398*grip)*tread*grating;
+    a*=1.+(.832*bolt-1.299*dimple)*(1.-smoothstep(.009,.037,pixel));
+    rough=.512-.161*wear+.109*salt;
+    metal=.438;
   }else if(k==59||k==3||k==2){
     float seam=k==59?joint(st.y,.163,.007,footprint.y):0.;
     float wood=vnoise(st*vec2(1.192,34.47));
     a*=1.+.344*(wood-.5)*nearEnough-.68*seam+.34*(vnoise(st*.76)-.5);
+    if(k==59&&eye<47.){
+      float radius=length(vec2(.351*st.x,1.264*st.y));
+      float curl=.035*(vnoise(st*vec2(1.1,3.2))-.5);
+      float grain=vnoise(vec2(2.542*st.x,(st.y+curl)*86.27));
+      float dry=1.-smoothstep(.007,.038,min(footprint.x,footprint.y));
+      float knot=abs(sin(46.*radius))*(1.-smoothstep(.0,.089,abs(fract(radius*.57)-.5)));
+      a*=1.+(.51*(grain-.5)-.179*knot)*dry;
+    }
     rough=.664;
   }else if(k>=63&&k<80){
     a=wharfMark(k,vUV);
@@ -49460,6 +51205,12 @@ ${Object.values(lettering).map((rect2, i) => "  if(k==" + (i + 64) + ")r=vec4(" 
   }else if(k==5||k==6||k==7||k==12||k==42){
     rough=k==6?.22:k==7?.13:k==12?.38:.43;
     metal=k==6?.88:k==5?.51:.222;
+    if(k==5&&eye<57.){
+      float mill=roughness(st*.719,pixel)*(1.-smoothstep(29.,57.,eye));
+      float tide=1.-smoothstep(.01,1.12,p.z);
+      a*=1.+.211*mill-.32*tide;
+      rough+=.176*mill+.13*tide;
+    }
   }
 `
   );
@@ -49642,7 +51393,9 @@ ${SHADOW}
 ${NOISE}
 ${MIRROR}
 uniform sampler2D uRigCloth;
+#ifndef WHARF_REFLECTION
 uniform vec3 uSkyRefl;
+#endif
 uniform float uWet;
 varying vec3 vRel,vPos,vNorm,vInside;
 varying vec4 vBase;
@@ -49651,6 +51404,8 @@ flat varying float vKind;
 
 ${YARD_MARK}
 #ifdef WHARVES
+${WHARF_ROOMS}
+${WHARF_REFLECTIONS}
 ${WHARF_SWIM}
 varying float vPoolZ;
 #endif
@@ -49936,10 +51691,23 @@ void main(){
   float h=dot(R,up);
   vec3 sky=mix(uAmbIrr*vec3(.14,.21,.222),uSkyRefl,smoothstep(-.19,.21,h));
   #ifdef WHARVES
-  if(windowGlass&&eye<268.){
-    vec3 view=farWallMirror(P,R,up,.016);
+  if(windowGlass&&eye<268.&&frame<.999){
+    vec3 view;
+    #ifdef WHARF_REFLECTION
+    if(eye<145.){
+      // Small differences in the angle of individual panes keep
+      // reflections continuous within a sash and break at muntins.
+      vec2 cell=floor(vUV*(k==46?vec2(3.,6.):vec2(2.,1.)));
+      float bend=hash2(ivec2(cell))-.5;
+      vec3 direction=normalize(R+bend*.007*up);
+      view=wharfReflection(P,direction,up,L,D,eye,pixel,p.z);
+      if(eye>90.)view=mix(view,farWallMirror(P,R,up,.016),smoothstep(90.,145.,eye));
+    }else
+    #endif
+    view=farWallMirror(P,R,up,.016);
     float nearGlass=1.-smoothstep(166.,268.,eye);
-    sky=mix(sky,view,.819*(1.-frame)*nearGlass)+uSkyRefl*vec3(.056,.084,.127)*(1.-frame);
+    sky=mix(sky,view,.899*(1.-frame)*nearGlass)+uSkyRefl*vec3(.064,.092,.117)*(1.-frame);
+    col+=roomLight*(1.-frame)*(1.-smoothstep(.31,1.,1.-nv));
   }
   #else
   if((k==7||k==28) && eye<241.){
@@ -50153,375 +51921,6 @@ void main(){
     }
   };
 
-  // src/city_model.js
-  var SURF = {
-    masonry: 0,
-    metal: 1,
-    louvre: 2,
-    pane: 3,
-    roof: 4,
-    pru: 5,
-    clarendon: 6,
-    dalton: 7,
-    custom: 8,
-    place: 9,
-    millennium: 10,
-    beacon: 11,
-    clock: 12,
-    sign: 13,
-    copper: 14,
-    grille: 15,
-    dome: 16,
-    light: 17,
-    entry: 18,
-    brick: 30,
-    sash: 31,
-    fan: 32,
-    gilt: 33,
-    slate: 34,
-    joinery: 35,
-    lamp: 36,
-    leaf: 37,
-    flag: 38,
-    basement: 39,
-    shutter: 40,
-    carving: 41,
-    inscription: 42
-  };
-  var sub = (a, b2) => [a[0] - b2[0], a[1] - b2[1], a[2] - b2[2]];
-  var cross3 = (a, b2) => [a[1] * b2[2] - a[2] * b2[1], a[2] * b2[0] - a[0] * b2[2], a[0] * b2[1] - a[1] * b2[0]];
-  var unit3 = (v2) => v2.map((x) => x / (Math.hypot(...v2) || 1));
-  var circle = (n6, r, x = 0, y = 0, phase = 0) => Array.from({ length: n6 }, (_, i) => {
-    const t = 2 * Math.PI * i / n6 + phase;
-    return [x + r * Math.cos(t), y + r * Math.sin(t)];
-  });
-  function centered(points2) {
-    const c2 = points2.reduce(([x, y], [a, b2]) => [x + a, y + b2], [0, 0]);
-    return c2.map((x) => x / points2.length);
-  }
-  function scale(points2, f3, centre2 = centered(points2)) {
-    return points2.map((p) => [centre2[0] + (p[0] - centre2[0]) * f3, centre2[1] + (p[1] - centre2[1]) * f3]);
-  }
-  function wall2(a, b2) {
-    const w = Math.hypot(b2[0] - a[0], b2[1] - a[1]);
-    const tx2 = (b2[0] - a[0]) / w, ty2 = (b2[1] - a[1]) / w;
-    const p = (x, z, relief = 0) => [a[0] + x * tx2 + relief * ty2, a[1] + x * ty2 - relief * tx2, z];
-    return { a, b: b2, w, tx: tx2, ty: ty2, p };
-  }
-  var walls = (points2) => points2.map((p, i) => wall2(p, points2[(i + 1) % points2.length]));
-  function rectangle(x, y, width3, depth2, angle2 = 0) {
-    const s31 = Math.sin(angle2) * 0.5, c2 = Math.cos(angle2) * 0.5;
-    return [[-width3, -depth2], [width3, -depth2], [width3, depth2], [-width3, depth2]].map(([u, v2]) => [x + u * c2 - v2 * s31, y + v2 * c2 + u * s31]);
-  }
-  var positive = (p) => p.reduce((s31, [x, y], i) => {
-    const q = p[(i + 1) % p.length];
-    return s31 + x * q[1] - y * q[0];
-  }, 0) > 0 ? p : p.slice().reverse();
-  var CityModel = class {
-    constructor(site2, slot2) {
-      this.site = site2;
-      this.slot = slot2;
-      this.xyz = [];
-      this.normal = [];
-      this.color = [];
-      this.uv = [];
-      this.stats = [];
-      this.indices = [];
-      this.palette = /* @__PURE__ */ new Map();
-    }
-    face(poly, kind, tint, coords, width3 = 1, amount = 1, order = null) {
-      const n6 = order ? [0, 0, 1] : unit3(cross3(sub(poly[1], poly[0]), sub(poly[2], poly[0])));
-      if (Math.hypot(...n6) < 0.99) return;
-      let c2 = this.palette.get(tint);
-      if (!c2) {
-        c2 = new bt(tint);
-        this.palette.set(tint, c2);
-      }
-      const first = this.xyz.length / 3;
-      let j = 0;
-      for (const p of poly) {
-        const y = p[1] / R, s31 = Math.sin(y), co3 = Math.cos(y), h = this.site.base + p[2];
-        this.xyz.push(p[0], R - (R - h) * co3, -(R - h) * s31);
-        this.normal.push(n6[0], n6[2] * co3 + n6[1] * s31, n6[2] * s31 - n6[1] * co3);
-        this.color.push(c2.r, c2.g, c2.b);
-        this.uv.push(...coords?.[j++] || [p[0] - 0.312 * p[1], p[2] + 0.5 * p[1]]);
-        this.stats.push(kind, width3, amount, this.slot);
-      }
-      if (order) for (const [a, b2, c3] of order) this.indices.push(first + a, first + b2, first + c3);
-      else for (let i = 2; i < poly.length; i++) this.indices.push(first, first + i - 1, first + i);
-    }
-    panel(w, x02, x1, z02, z1, d, kind, tint, amount = 1) {
-      const p = w.p, span8 = x1 - x02;
-      this.face(
-        [p(x02, z02, d), p(x1, z02, d), p(x1, z1, d), p(x02, z1, d)],
-        kind,
-        tint,
-        [[0, z02], [span8, z02], [span8, z1], [0, z1]],
-        span8,
-        amount
-      );
-    }
-    block(w, x02, x1, z02, z1, d02, d1, tint, kind = SURF.masonry) {
-      const p = w.p;
-      this.panel(w, x02, x1, z02, z1, d1, kind, tint);
-      this.panel(w, x02, x1, z02, z1, d02, kind, tint);
-      for (const x of [x02, x1])
-        this.face([p(x, z02, d02), p(x, z02, d1), p(x, z1, d1), p(x, z1, d02)], kind, tint);
-      for (const z of [z02, z1])
-        this.face([p(x02, z, d02), p(x1, z, d02), p(x1, z, d1), p(x02, z, d1)], kind, tint);
-    }
-    cap(plan, z, tint, kind = SURF.roof) {
-      const order = En.triangulateShape(plan.map((p) => new et(...p)), []);
-      if (order.length) this.face(plan.map(([x, y]) => [x, y, z]), kind, tint, plan, 1, 1, order);
-    }
-    skirt(ring, z02, z1, tint, kind = SURF.masonry, top3 = ring, amount = 1) {
-      for (let i = 0; i < ring.length; i++) {
-        const j = (i + 1) % ring.length;
-        const w = Math.hypot(ring[i][0] - ring[j][0], ring[i][1] - ring[j][1]);
-        const z = [z02, z1];
-        this.face(
-          [[...ring[i], z[0]], [...ring[j], z[0]], [...top3[j], z[1]], [...top3[i], z[1]]],
-          kind,
-          tint,
-          [[0, z02], [w, z02], [w, z1], [0, z1]],
-          w,
-          amount
-        );
-      }
-    }
-    volume(plan, z02, z1, tint, kind = SURF.masonry, top3 = plan, roof2 = tint) {
-      this.skirt(plan, z02, z1, tint, kind, top3);
-      this.cap(top3, z1, roof2);
-    }
-    beam(a, b2, r, tint, kind = SURF.metal, sides3 = 5, rt = r) {
-      const u = unit3(sub(b2, a)), v2 = unit3(cross3(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0]));
-      const w = cross3(u, v2);
-      const at5 = (end2, i, sz) => {
-        const t = 2 * Math.PI * i / sides3;
-        return end2.map((p, k) => p + sz * (v2[k] * Math.cos(t) + w[k] * Math.sin(t)));
-      };
-      for (let i = 0; i < sides3; i++)
-        this.face([at5(a, i, r), at5(a, i + 1, r), at5(b2, i + 1, rt), at5(b2, i, rt)], kind, tint);
-      if (sides3 > 5) this.face(Array.from({ length: sides3 }, (_, i) => at5(b2, i, rt)), kind, tint);
-    }
-    // Elliptical and turned elements. Normals come from the surface
-    // facets, with the closing ring on the seam sharing the texture phase.
-    oval(p, abc, tint, kind = SURF.masonry, n6 = 10, k = 6, rotation = 0) {
-      const [a, b2, c2] = abc, s31 = Math.sin(rotation), co3 = Math.cos(rotation);
-      const at5 = (i, j) => {
-        const u = 2 * Math.PI * i / n6, v2 = Math.PI * (j / k - 0.5);
-        const x = Math.cos(v2) * Math.cos(u) * a, y = Math.cos(v2) * Math.sin(u) * b2;
-        return [p[0] + x * co3 - y * s31, p[1] + x * s31 + y * co3, p[2] + Math.sin(v2) * c2];
-      };
-      for (let i = 0; i < n6; i++) for (let j = 0; j < k; j++) {
-        const points2 = [at5(i, j), at5(i + 1, j), at5(i + 1, j + 1), at5(i, j + 1)];
-        if (j === 0) points2.splice(0, 1);
-        if (j === k - 1) points2.splice(2, 1);
-        this.face(points2, kind, tint);
-      }
-    }
-    // Projecting, stepped cornice. Leave the undersides exposed.
-    course(plan, base3, layers) {
-      const centre2 = centered(plan);
-      let last = plan, z = base3;
-      for (const [f3, h, tint, kind] of layers) {
-        const ring = scale(plan, f3, centre2);
-        this.skirt(last, z, z + h, tint, kind, ring);
-        last = ring;
-        z += h;
-      }
-      return z;
-    }
-    geometry() {
-      const g = new Yt();
-      for (const [name, array, dim] of [
-        ["position", this.xyz, 3],
-        ["normal", this.normal, 3],
-        ["aTint", this.color, 3],
-        ["aStyle", this.stats, 4],
-        ["uv", this.uv, 2]
-      ]) g.setAttribute(name, new At(array, dim));
-      g.setIndex(this.indices);
-      g.computeBoundingSphere();
-      return g;
-    }
-  };
-
-  // src/clarendon_mirror.js
-  var panels = [[6, 10, 512], [10, 0, 224], [11, 12, 40], [12, 13, 40]];
-  var width = 816;
-  var height = 448;
-  var centreZ = 44;
-  var spanZ = 88;
-  var vec2 = () => new C();
-  function glassUniforms() {
-    return {
-      uGlassView: { value: null },
-      uGlassCentre: { value: vec2() },
-      uGlassUp: { value: vec2() },
-      uGlassWall: { value: panels.map(() => new de()) },
-      uGlassMix: { value: new de(0, 0, 0, 0) }
-    };
-  }
-  function facets(site2, uniforms) {
-    if (site2.id !== 7 || site2.corners.length !== 14) return [];
-    const n6 = [], u = [];
-    frame(site2.y, null, n6, u);
-    const north9 = vec2().fromArray(n6), up8 = uniforms.uGlassUp.value.fromArray(u);
-    let x = 0;
-    return panels.map(([i, j, pixels], slot2) => {
-      const w = wall2(site2.corners[i], site2.corners[j]);
-      const tangent = vec2().set(w.tx, 0, 0).addScaledVector(north9, w.ty);
-      const normal3 = vec2().crossVectors(tangent, up8);
-      const [cx2, cy2] = w.p(w.w * 0.5, 0);
-      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north9, cy2).addScaledVector(up8, centreZ);
-      const span8 = w.w + 1.4;
-      const offset3 = x;
-      const scale2 = pixels / width / span8;
-      uniforms.uGlassWall.value[slot2].set(w.tx, w.ty, scale2, (x + pixels * 0.5) / width - scale2 * origin5.dot(tangent));
-      x += pixels;
-      const half2 = vec2().copy(tangent).multiplyScalar(span8 / 2);
-      const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
-      const box3 = new Be();
-      for (const a of [-1, 1]) for (const b2 of [-1, 1])
-        box3.expandByPoint(origin5.clone().addScaledVector(half2, a).addScaledVector(size2, b2));
-      return { tangent, normal: normal3, up: up8, origin: origin5, span: span8, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
-    });
-  }
-  function glassProjection(matrix3, face4, centre2, d) {
-    const { normal: n6, tangent: t, up: up8, span: span8, origin: o } = face4;
-    const a = 2 / span8, b2 = 2 / spanZ;
-    const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up8) + centre2.dot(up8));
-    const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
-    return matrix3.set(
-      a * d * t.x - x * n6.x,
-      a * d * t.y - x * n6.y,
-      a * d * t.z - x * n6.z,
-      -2 * d * x,
-      -y * n6.x,
-      b2 * d * up8.y - y * n6.y,
-      b2 * d * up8.z - y * n6.z,
-      -2 * d * y,
-      k * n6.x,
-      k * n6.y,
-      k * n6.z,
-      2 * d * k - 2 * near2 * far / (far - near2),
-      n6.x,
-      n6.y,
-      n6.z,
-      2 * d
-    );
-  }
-  var ClarendonMirror = class {
-    constructor(site2, uniforms, high) {
-      this.U = uniforms;
-      this.facets = facets(site2, uniforms);
-      this.scale = high ? 1.5 : 1;
-      this.scene = new xo();
-      this.camera = new ks();
-      this.frustum = new ti();
-      this.matrix = new Ht();
-      this.bounds = new Be();
-      this.oldColour = new bt();
-    }
-    start(square2) {
-      const s31 = this.scale;
-      const target = this.target = new je(width * s31, height * s31);
-      target.scissorTest = true;
-      this.U.uGlassView.value = target.texture;
-      this.virtual = square2[0].mesh.material.uniforms.uPaneEye.value;
-      for (const { mesh } of square2) {
-        const copy2 = new Ce(mesh.geometry, mesh.material);
-        copy2.matrixAutoUpdate = false;
-        copy2.matrix.copy(mesh.matrix);
-        this.scene.add(copy2);
-      }
-    }
-    draw(g, tower, square2, camC) {
-      this.calls = 0;
-      this.triangles = 0;
-      const U = this.U, weight2 = U.uGlassMix.value.set(0, 0, 0, 0);
-      if (!tower.mesh.visible || square2.length !== 4 || !this.facets.length) return;
-      const centre2 = U.uGlassCentre.value.fromArray(tower.p).sub(g.U.uCam.value);
-      const r = g.renderer, dist = centre2.length();
-      if (dist > 435) return;
-      const strength = 1 - smoothstep(326, 435, dist);
-      const view = g.camera;
-      this.frustum.setFromProjectionMatrix(this.matrix.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse));
-      const t = g.U.uTime.value, hr2 = g.U.uLocalHour.value;
-      const season = g.U.uWinter.value + g.U.uWet.value * 2;
-      const oldTarget = r.getRenderTarget(), alpha = r.getClearAlpha();
-      let changed = false;
-      try {
-        for (const face4 of this.facets) {
-          const { normal: normal3, origin: origin5, slot: slot2 } = face4;
-          const d = -normal3.dot(centre2) - normal3.dot(origin5);
-          if (d < 1.2 || !this.frustum.intersectsBox(this.bounds.copy(face4.box).translate(centre2))) continue;
-          weight2.setComponent(slot2, smoothstep(1.2, 4, d) * strength);
-          if (face4.last >= 0 && t >= face4.last && t - face4.last < 0.38 && Math.abs(hr2 - face4.hour) < 0.011 && face4.season === season && face4.eye.distanceToSquared(centre2) < (0.024 + d * 52e-5) ** 2) continue;
-          if (!changed) {
-            if (!this.target) this.start(square2);
-            r.getClearColor(this.oldColour);
-            r.setClearColor(0, 0);
-            changed = true;
-            for (let i = 0; i < square2.length; i++) {
-              const p = square2[i].p;
-              this.scene.children[i].matrix.setPosition(p[0] - camC[0], p[1] - camC[1], p[2] - camC[2]);
-              this.scene.children[i].matrixWorldNeedsUpdate = true;
-            }
-          }
-          const cam = this.camera, rt = this.target;
-          glassProjection(cam.projectionMatrix, face4, centre2, d);
-          cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-          this.virtual.copy(normal3).multiplyScalar(-2 * d);
-          rt.viewport.set(face4.offset * this.scale, 0, face4.pixels * this.scale, rt.height);
-          rt.scissor.copy(rt.viewport);
-          r.setRenderTarget(rt);
-          r.clear();
-          r.render(this.scene, cam);
-          this.calls += r.info.render.calls;
-          this.triangles += r.info.render.triangles;
-          face4.last = t;
-          face4.season = season;
-          face4.hour = hr2;
-          face4.eye.copy(centre2);
-        }
-      } finally {
-        if (changed) {
-          this.virtual.set(0, 0, 0);
-          r.setRenderTarget(oldTarget);
-          r.setClearColor(this.oldColour, alpha);
-        }
-      }
-    }
-  };
-  var GLASS_VIEW = (
-    /* glsl */
-    `
-uniform sampler2D uGlassView;
-uniform vec3 uGlassCentre,uGlassUp;
-uniform vec4 uGlassWall[4],uGlassMix;
-vec4 copleyView(vec3 normal,vec2 warp,out float strength){
-  strength=0.;
-  vec3 rel=vRel-uGlassCentre;
-  float z=dot(rel,uGlassUp);
-  if(z<1. || z>87.)return vec4(0.);
-  vec3 north=cross(uGlassUp,vec3(1.,0.,0.));
-  vec2 edge=vec2(-dot(normal,north),normal.x);
-  vec2 along=vec2(rel.x,dot(rel,north));
-  for(int i=0;i<4;i++){
-    vec4 f=uGlassWall[i];
-    if(uGlassMix[i]>.0 && dot(edge,f.xy)>.9998){
-      strength=uGlassMix[i]*smoothstep(1.,3.,z)*(1.-smoothstep(81.,87.,z));
-      vec2 uv=vec2((dot(along,f.xy)-.173*warp.x)*f.z+f.w,(z+.16*warp.y)/88.);
-      return texture2D(uGlassView,uv)*strength;
-    }
-  }
-  return vec4(0.);
-}
-`
-  );
-
   // src/trail_map.js
   var page = 128 * 128 * 4;
   var dec = (v2) => Math.round(63 * (v2 <= 10 ? v2 / 3294.6 : ((v2 / 255 + 0.055) / 1.055) ** 2.4));
@@ -50533,8 +51932,8 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     let end2 = 0;
     for (let i = 0; i < 64 * 160 * 4; i += 4) {
       if (!data[i + 1]) continue;
-      const start = 256 * dec(data[i]) + data[i + 3], n6 = dec(data[i + 1]);
-      if (start !== end2 || n6 > 32 || n6 < 1 || (end2 += n6) * 12 > page) throw Error("Freedom Trail index");
+      const start2 = 256 * dec(data[i]) + data[i + 3], n6 = dec(data[i + 1]);
+      if (start2 !== end2 || n6 > 32 || n6 < 1 || (end2 += n6) * 12 > page) throw Error("Freedom Trail index");
     }
     if (!end2) throw Error("Empty Freedom Trail");
     return data;
@@ -50545,10 +51944,10 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     const y = (p) => (dec(data[p + 1]) * 64 + data[p + 3]) / 128 - 8;
     for (let i = 0; i < 64 * 160 * 4; i += 4) {
       if (!data[i + 1]) continue;
-      const start = 256 * dec(data[i]) + data[i + 3], n6 = dec(data[i + 1]);
+      const start2 = 256 * dec(data[i]) + data[i + 3], n6 = dec(data[i + 1]);
       const list2 = [];
       for (let j = 0; j < n6; j++) {
-        const p = page + 12 * (start + j);
+        const p = page + 12 * (start2 + j);
         const u = x(p), v2 = y(p), dx3 = x(p + 4) - u, dy3 = y(p + 4) - v2;
         const walk = dec(data[p + 9]), line = dec(data[p + 8]);
         const r = (halfWidths[walk] || (line === 4 ? 0.574 : 0.18)) + 0.088;
@@ -50729,7 +52128,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     if (pos < 32 || pos > 8192 || pos % 2) throw Error("Charlestown header");
     const { format, parts, lod: level } = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, pos - 4)));
     if (format !== "CNY1" || level !== lod || !parts?.length || parts.length > 12) throw Error("Charlestown level");
-    function read(Type, n6) {
+    function read2(Type, n6) {
       const a = new Type(data, pos, n6);
       pos += a.byteLength;
       return a;
@@ -50738,13 +52137,13 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       if (!Number.isInteger(size2) || !Number.isInteger(count) || count % 3 || count < 0 || size2 < 0 || size2 > 45e4 || count > 24e5 || !count !== !size2) throw Error("Charlestown counts");
       if (!count) return null;
       const geo = new Yt();
-      const attr = (k2, Type, n6, norm2 = false) => geo.setAttribute(k2, new me(read(Type, n6 * size2), n6, norm2));
+      const attr = (k2, Type, n6, norm2 = false) => geo.setAttribute(k2, new me(read2(Type, n6 * size2), n6, norm2));
       attr("position", Int16Array, 3);
       attr("uv", Int16Array, 2, true);
       attr("normal", Int8Array, 3, true);
       attr("aTint", Uint8Array, 4, true);
       attr("aKind", Uint8Array, 1);
-      const delta = read(Int16Array, count);
+      const delta = read2(Int16Array, count);
       const idx = size2 < 65536 ? new Uint16Array(count) : new Uint32Array(count);
       let k = 0;
       for (let i = 0; i < count; i++) {
@@ -50791,14 +52190,14 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       c2.fillStyle = col;
       c2.fillRect(x2, y, w, h);
     };
-    const text2 = (s31, font, x2, y, color, width3 = 453) => {
+    const text2 = (s31, font, x2, y, color, width4 = 453) => {
       c2.font = font;
       c2.fillStyle = color;
-      c2.fillText(s31, x2, y, width3);
+      c2.fillText(s31, x2, y, width4);
     };
-    const line = (p, col, width3 = 1.2) => {
+    const line = (p, col, width4 = 1.2) => {
       c2.strokeStyle = col;
-      c2.lineWidth = width3;
+      c2.lineWidth = width4;
       c2.beginPath();
       c2.moveTo(...p[0]);
       for (const q of p.slice(1)) c2.lineTo(...q);
@@ -51411,12 +52810,17 @@ void main(){
       if (!this.paint) {
         this.sheet = yardCloth(this.wharf && wharfSigns);
         const defines = game2.defs(2, 2);
-        if (this.wharf) defines.WHARVES = 1;
+        const uniforms = { ...game2.U, uRigCloth: { value: this.sheet } };
+        if (this.wharf) {
+          defines.WHARVES = 1;
+          uniforms.uWharfRooms = { value: null };
+          glassUniforms2(game2, uniforms, defines);
+        }
         this.paint = new Rn({
           vertexShader: YARD_VS,
           fragmentShader: YARD_FS,
           defines,
-          uniforms: { ...game2.U, uRigCloth: { value: this.sheet } },
+          uniforms,
           side: Bn
         });
         this.rope = new Rn({
@@ -51486,6 +52890,17 @@ void main(){
         if (this.mirror?.target) this.mirror.dispose();
         this.loading.clear();
         this.footing = null;
+      }
+      if (this.wharf) {
+        reflectWharf(this, enabled && d < 291, d);
+        const sheet = this.paint?.uniforms.uWharfRooms;
+        if (sheet) {
+          if (enabled && d < 234 && !sheet.value) sheet.value = roomSheet(g.touch || g.qualityName === "low");
+          else if (d > 1800 && sheet.value) {
+            sheet.value.dispose();
+            sheet.value = null;
+          }
+        }
       }
       if (!enabled && !this.slots.size) return;
       let level = -1;
@@ -51615,7 +53030,7 @@ void main(){
       const reach2 = 0.21 + 0.141 * k, tip = (spires ? 0.483 : 0.417) - k * 0.223;
       const w = (spires ? 0.026 : 0.036) * (0.74 + 0.56 * rand());
       const phase = 0.52 + 0.406 * rand();
-      let last, start;
+      let last, start2;
       for (let j = 0; j <= 3; j++) {
         const t = j / 3, fold2 = w * (0.053 + 0.919 * Math.sin(Math.PI * t));
         const r = 0.029 + t * t * 0.117 + reach2 * t * 0.73;
@@ -51627,10 +53042,10 @@ void main(){
         });
         if (j) for (let h = 0; h < 2; h++)
           idx.push(last[h], row[h], row[h + 1], row[h + 1], last[h + 1], last[h]);
-        if (j === 0) start = row[1];
+        if (j === 0) start2 = row[1];
         if (j === 3) {
-          far.push(start, last[0], last[2], last[0], row[1], last[2]);
-          if (compact) detail.push(start, last[0], last[2], last[0], row[1], last[2]);
+          far.push(start2, last[0], last[2], last[0], row[1], last[2]);
+          if (compact) detail.push(start2, last[0], last[2], last[0], row[1], last[2]);
         }
         last = row;
       }
@@ -51897,794 +53312,6 @@ void main(){
   function outdoorSeason(item, snow2, wet) {
     if (item?.ranges) item.mesh.geometry.setDrawRange(0, item.ranges[snow2 > 0.5 ? 0 : wet > 0.21 ? 1 : 2]);
   }
-
-  // src/clock_face.js
-  var CLOCK_FACE = (
-    /* glsl */
-    `
-float areaLine(float v,float width,float px){
-  // Integrate the part of a pixel overlapping a repeated stripe.
-  float h=clamp(px,.0001,1.)*.5;
-  float x=abs(fract(v+.5)-.5);
-  float m=clamp((width*.5-x+h)/min(width,h*2.),0.,1.)*min(width/(2.*h),1.);
-  return mix(m,width,smoothstep(.52,.993,px));
-}
-float sdStroke(vec2 p,float a,float lo,float hi,float r,float pixel){
-  vec2 unitDir=vec2(sin(a),cos(a));
-  float t=clamp(dot(p,unitDir),lo,hi);
-  return 1.-smoothstep(r-pixel,r+pixel,length(p-t*unitDir));
-}
-vec3 clockFace(vec2 p,float footprint){
-  float hour=uLocalHour*PI/6.;
-  float minute=uLocalHour*2.*PI;
-  float px=max(.0016,.64*footprint);
-  float ink=texture2D(uDial,p*.5+.5).r;
-  float hands=max(sdStroke(p,hour,-.13,.487,.041,px),sdStroke(p,minute,-.142,.787,.026,px));
-  hands=max(hands,1.-smoothstep(.062-px,.062+px,length(p)));
-  float shade=max(sdStroke(p+vec2(.018,.028),hour,-.13,.49,.045,px),sdStroke(p+vec2(.018,.028),minute,-.144,.79,.032,px));
-  vec3 enamel=vec3(.886,.877,.806)*(.974-.26*shade);
-  float trim=max(1.-smoothstep(.021-px,.021+px,abs(length(p)-.955)),
-                 1.-smoothstep(.013-px,.013+px,abs(length(p)-.59)));
-  enamel=mix(enamel,vec3(.685,.475,.123),trim);
-  return mix(enamel,vec3(.019,.021,.017),max(hands,ink))*(1.-.38*smoothstep(.88,1.,length(p)));
-}
-`
-  );
-
-  // src/north_station.js
-  var letters = 19;
-  function stationWords(c2) {
-    function print2(text2, x, row, width3, height2, spacing2) {
-      c2.save();
-      c2.font = "900 133px Arial, Helvetica, sans-serif";
-      c2.textAlign = "left";
-      c2.textBaseline = "alphabetic";
-      const m = c2.measureText("H"), w = [...text2].map((ch) => c2.measureText(ch).width);
-      const step3 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing2;
-      c2.translate(x, 140 * row + 69 + height2 * 0.5);
-      c2.scale(width3 / step3, height2 / m.actualBoundingBoxAscent);
-      for (const [i, ch] of [...text2].entries()) {
-        c2.fillText(ch, 0, 0);
-        c2.translate(w[i] + spacing2, 0);
-      }
-      c2.restore();
-    }
-    print2("NORTH STATION", 17, 1, 990, 98, 15);
-    print2("TD", 26, 2, 169, 99, -4);
-    print2("GARDEN", 259, 2, 749, 106, 2);
-  }
-  function stationPortal(s31, material) {
-    const { x, y, ground: base3 } = s31;
-    const origin5 = [216085.371 - x, 127337.531 - y], end2 = [216140.663 - x, 127377.756 - y];
-    const edge7 = wall2(origin5, end2);
-    const mid3 = 56.86;
-    const bay = { p: (u, z, d) => edge7.p(mid3 + u, z, d) };
-    const m = new CityModel({ x, y, base: base3 }, 8 + s31.slot);
-    const { metal: metal3, pane: pane3, louvre, masonry } = SURF;
-    const dark4 = 2238506, iron5 = 3620417, zinc4 = 6581356, glint = 11054762;
-    const block = (a, b2, l, h, r, d, t, k = metal3) => m.block(bay, a, b2, l, h, r, d, t, k);
-    const panel = (a, b2, l, h, d, t, k = pane3) => m.panel(bay, a, b2, l, h, d, k, t);
-    const spar = (a, b2, r, t = iron5) => m.beam(bay.p(...a), bay.p(...b2), r, t, metal3, 5);
-    function word2(a, b2, l, h, d, u, v2, row, t) {
-      const p = bay.p;
-      m.face(
-        [p(a, l, d), p(b2, l, d), p(b2, h, d), p(a, h, d)],
-        letters,
-        t,
-        [[u, 2 - row], [v2, 2 - row], [v2, 3 - row], [u, 3 - row]],
-        1,
-        1
-      );
-    }
-    panel(-10.38, 10.38, -0.44, 16.81, 0.082, 3227720);
-    for (let i = -4; i < 4; i++) {
-      const x2 = i * 2.55;
-      block(x2, x2 + 0.092, -0.47, 9.05, 0.09, 0.245, zinc4);
-      block(x2 + 1.25, x2 + 1.29, -0.22, 2.95, 0.095, 0.193, iron5);
-      for (const dx3 of [1.129, 1.421]) {
-        block(x2 + dx3 - 0.021, x2 + dx3 + 0.021, 0.84, 1.63, 0.15, 0.317, glint);
-      }
-      for (const z of [0.13, 1, 2.84, 3.28, 5.16, 7.13])
-        panel(x2 + 0.081, x2 + 2.55, z, z + (z === 0.13 ? 0.21 : 0.083), 0.193, z === 0.13 ? zinc4 : iron5, metal3);
-    }
-    block(-10.36, 10.36, -0.294, 0.08, 0.093, 0.216, zinc4);
-    for (const sign of [-1, 1]) {
-      const x2 = 10.31 * sign;
-      block(x2 - 0.372, x2 + 0.372, -0.65, 21.8, 0, 0.75, iron5);
-      block(x2 - 0.431, x2 + 0.431, -0.64, 1.15, 0.021, 0.817, 9012865, masonry);
-      block(x2 - 0.146, x2 + 0.146, 1.15, 20.6, 0.76, 0.81, zinc4);
-      const u = 9.872 * sign;
-      for (const d of [0.61, 3.875]) block(u - 0.18, u + 0.18, 5.4, 18.29, d - 0.169, d + 0.164, dark4);
-      for (const z of [6.5, 8.6, 10.7, 12.8, 14.9]) {
-        spar([u, z, 0.5], [u, z + 2.1, 3.89], 0.098);
-        spar([u, z, 3.89], [u, z + 2.1, 0.5], 0.098);
-      }
-      for (let i = 0; i < 3; i++) {
-        const u2 = sign * (14.08 + 5.28 * i);
-        const d = sign < 0 ? 0.184 : 3.349;
-        block(u2 - 0.43, u2 + 0.43, 0, 12.75, d - 0.24, d + 0.156, 5717045, masonry);
-        block(u2 - 0.503, u2 + 0.503, 0, 0.8, d - 0.09, d + 0.201, 7169889);
-        block(u2 - 2.59, u2 + 2.59, 4.62, 4.92, d - 0.037, d + 0.85, dark4);
-        panel(u2 - 2.59, u2 + 2.59, 4.832, 4.948, d + 0.872, zinc4, metal3);
-        block(u2 - 2.64, u2 + 2.64, 12.32, 12.93, d - 0.16, d + 0.34, iron5, louvre);
-        block(u2 - 2.642, u2 + 2.642, 12.86, 12.99, d - 0.18, d + 0.396, zinc4);
-        for (const h of [4.99, 7.36, 9.82, 11.87]) block(u2 - 0.426, u2 + 0.426, h, h + 0.095, d + 0.16, d + 0.238, iron5);
-      }
-    }
-    block(-11.27, 11.27, 5.33, 5.74, 0.05, 4.2, iron5);
-    block(-11.33, 11.33, 5.68, 5.77, 0.12, 4.286, glint);
-    block(-11.216, 11.216, 5.27, 5.345, 3.91, 4.235, 14140055);
-    for (let i = -5; i <= 5; i++) {
-      const x2 = 2.05 * i;
-      if (i < 5) for (const d of [0.92, 2.69]) block(x2 + 0.58, x2 + 1.38, 5.28, 5.32, d, d + 0.13, 16178860);
-      block(x2 - 0.078, x2 + 0.078, 5.049, 5.36, 0.17, 4.21, dark4);
-      spar([x2, 8.81, 0.44], [x2, 5.75, 4.08], 0.041, zinc4);
-    }
-    block(-10.1, 10.1, 6.51, 9.373, 3.21, 3.962, dark4, louvre);
-    for (const z of [6.485, 9.32])
-      block(-10.18, 10.18, z, z + 0.144, 3.05, 4.012, iron5);
-    word2(-9.82, 9.82, 6.7, 9.125, 4.033, 0, 1, 1, 16316137);
-    panel(-9.75, 9.75, 9.47, 16.84, 0.125, 1648940);
-    for (const z of [9.43, 11.13, 12.83, 14.53, 16.23, 17.91]) {
-      block(-10.1, 10.1, z, z + 0.161, 0.18, 4, dark4);
-      block(-10.09, 10.09, z + 0.092, z + 0.154, 4, 4.08, zinc4);
-    }
-    for (let i = -5; i <= 5; i++) {
-      const x2 = i * 1.923;
-      block(x2 - 0.062, x2 + 0.062, 9.52, 18.1, 3.64, 3.859, iron5);
-      if (i < 5) for (const z of [9.63, 13.02]) {
-        spar([x2, z, 3.5], [x2 + 1.923, z + 3.33, 3.5], 0.049, zinc4);
-      }
-    }
-    block(-10.33, 10.33, 18, 18.52, 0.037, 4.16, iron5);
-    block(-10.43, 10.43, 18.49, 18.61, 0.084, 4.22, zinc4);
-    block(-8.81, -4.39, 11.02, 15.44, 4.09, 4.433, 32843);
-    word2(-8.53, -4.67, 11.406, 15.05, 4.47, 0, 234 / 1024, 2, 16776950);
-    word2(-4.27, 8.91, 11.48, 14.986, 4.31, 241 / 1024, 1, 2, 16759848);
-    const mesh = new Ce(m.geometry(), material);
-    mesh.name = "North Station street entrance";
-    mesh.visible = false;
-    mesh.matrixAutoUpdate = false;
-    mesh.matrix.makeRotationX(y / R);
-    return { mesh, p: cyl(x, y, 0, []), reach: 1200 };
-  }
-  var CONCOURSE = (
-    /* glsl */
-    `
-vec3 stationHall(vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 up){
-  vec2 ray=-vec2(dot(V,cross(up,N)),dot(V,up))/max(.027,dot(V,N));
-  vec2 side=mix(vec2(0.),vec2(20.76,5.18),step(vec2(0.),ray));
-  vec2 t=abs(side-uv)/max(abs(ray),vec2(.0001));
-  float depth=min(min(t.x,t.y),23.);
-  vec2 pos=uv+ray*depth;
-  float px=max(.007,max(fw.x,fw.y)*(1.+depth*.36));
-  vec3 glow=vec3(.94,.663,.359);
-  float x=pos.x-10.38;
-  if(t.y<=min(t.x,23.)){
-    if(ray.y>0.){
-      float rib=areaLine(depth/3.2,.113,px/3.2);
-      float slat=areaLine(x/.354,.232,px/.354);
-      float rail=areaLine(x/3.42+.5,.056,px/3.42);
-      float light=rail*(1.-areaLine(depth/3.2,.286,px/3.2));
-      return vec3(.108,.074,.059)*(1.-.49*slat)*(1.-.726*rib)+glow*light*3.;
-    }
-    float line=max(areaLine(depth/.91,.019,px/.91),areaLine(x/.91,.019,px/.91));
-    float pool=pow(max(0.,sin(x*.917)*sin(depth*.982)),2.);
-    return (vec3(.133,.139,.131)+.084*pool*glow)*(1.-line*.35)*(.86-.37*smoothstep(.5,19.,depth));
-  }
-  float u=t.x<23.?depth:x;
-  float column=areaLine(u/3.7,.148,px/3.7);
-  float frame=areaLine(u/1.23,.065,px/1.23);
-  float transom=areaLine((pos.y-2.98)/6.,.025,px/6.);
-  float lit=smoothstep(3.35-px,3.35+px,pos.y)-smoothstep(3.52-px,3.52+px,pos.y);
-  vec3 back=t.x<23.?vec3(.135,.071,.046):vec3(.237,.269,.27);
-  vec3 shade=mix(back+glow*lit,vec3(.021,.025,.026),max(max(frame,column),transom));
-  return shade*(.49+.46*smoothstep(.12,4.,pos.y))*(1.-.42*smoothstep(12.,23.,depth));
-}
-`
-  );
-
-  // src/block_finish.js
-  var BLOCK_FINISH = (
-    /* glsl */
-    `
-vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
-                  vec3 L,vec3 direct,float shadow,vec3 E,float dist){
-  float h=vStyle.z,seed=vStyle.w;
-  float px=max(fw.x,fw.y);
-  float detail=1.-smoothstep(.19,1.32,px);
-  float near=1.-smoothstep(80.,336.,dist);
-  float facing=clamp(dot(V,N),0.,1.);
-  float fres=pow(1.-facing,5.);
-  vec3 base=vTint;
-  float grain=detail>0.?vnoise(uv*3.85)-.5:0.;
-  float n=hash2(ivec2(int(seed+.5),7));
-  if(kind==20) {
-    float joint=max(areaLine(uv.x*.56,.025,fw.x*.56),areaLine(uv.y*.195,.009,fw.y*.195));
-    float worn=vnoise(uv*.272)+.45*grain-.5;
-    float fall=smoothstep(.5,.79,dot(N,up));
-    vec3 roof=mix(base,vec3(.182,.187,.19),.128)*(.94+.193*worn-.14*joint);
-    roof=mix(roof*(1.-.27*uWet),vec3(.892,.893,.914),uWinter*fall);
-    return roof*E*1.55+uSkyRefl*fall*uWet*(.035+.38*fres);
-  }
-  float pitch=vStyle.y;
-  float y=uv.y;
-  bool retail=y<max(4.13,pitch*1.32);
-  // Avoid rows on small pieces of mechanical equipment.
-  float headway=h-y;
-  bool trim=headway<.794 || abs(dot(N,up))>.158;
-  bool shaft=kind==25;
-  float bay=2.86,bar=.122,high=.443,slab=.812,glassK=.3;
-  vec3 outline=vec3(.089,.102,.113),paneTint=vec3(.79,.91,.99);
-  float shade=1.;
-  float phase=n*19.513;
-  if(kind==21 || kind==27){
-    bay=1.421+.25*n;
-    bar=.059;high=.082;slab=kind==27?.923:.356+.29*n;
-    glassK=.54;
-    paneTint=kind==27?vec3(.743,.588,.43):mix(vec3(.68,.857,.986),vec3(.817,.889,.853),n);
-    base=mix(base*paneTint,kind==27?vec3(.209,.117,.073):vec3(.043,.084,.117),.624);
-    outline=kind==27?vec3(.143,.111,.081):vec3(.133,.169,.211);
-  }else if(kind==22){
-    bay=2.51+.517*n;bar=.39*bay;high=.85+.57*n;slab=high+.125;glassK=.261;
-    base=mix(vec3(.212,.074,.05),base,.556);
-    base*=mix(vec3(.797,.893,.918),vec3(.976,.926,.872),n);
-    float courses=areaLine(uv.y/.075,.137,fw.y/.075);
-    if(near>.0)base*=.928+.146*grain+near*.16*courses;
-    outline=vec3(.049,.047,.044);
-  }else if(kind==23){
-    bay=3.141;bar=.814;high=.942;slab=1.21;glassK=.296;
-    base=mix(base,vec3(.451,.398,.315),.129);
-    outline=vec3(.084,.094,.10);
-  }else if(kind==24 || kind==26){
-    bay=kind==26?2.872:2.*(1.447+.29*n);
-    bar=kind==26?1.187:.396+.32*n;high=kind==26?1.426:.754+.248*n;
-    slab=high+.161;
-    base=mix(base,vec3(.453,.402,.339),kind==26?.342:.112);
-    outline=vec3(.061,.077,.078);
-  }else if(shaft){
-    bay=1.64;bar=.052;high=1.76;slab=2.18;
-    base=mix(base,vec3(.514,.534,.527),.364);
-    glassK=.423;outline=vec3(.122,.14,.15);
-    // Two unbroken cores and deeply set ribbons on the broad faces.
-    if(abs(N.x)<.656 && y>8.)trim=true;
-  }else if(kind==28){
-    // Two tints of floor-to-ceiling glazing, with a horizontal change
-    // at the amenities. Keep the large divisions visible from the water.
-    float blue=areaLine(uv.x/34.,.32,fw.x/34.);
-    blue=max(blue,areaLine((y-72.)/92.,.054,fw.y/92.));
-    bay=1.476;bar=.108;high=.223;slab=.512;
-    glassK=.557-.142*blue;
-    paneTint=mix(vec3(.791,.927,.953),vec3(.369,.612,.778),blue);
-    base=mix(vec3(.347,.383,.376),vec3(.063,.113,.139),blue);
-    outline=vec3(.056,.084,.096);
-    trim=trim||y>143.;
-  }else if(kind==29){
-    bay=2.85;bar=.968;high=1.07;slab=1.183;
-    glassK=.384;paneTint=vec3(.751,.84,.875);
-    base=vec3(.584,.566,.52);
-    outline=vec3(.06,.068,.076);
-    trim=trim||y>63.38;
-  }else if(kind==30){
-    bay=1.527;bar=.076;high=.179;slab=.67;
-    float fin=areaLine(uv.x/(5.*bay),.0391,fw.x/(5.*bay));
-    glassK=.645-.333*fin;
-    paneTint=vec3(.543,.782,.972);
-    base=mix(vec3(.384,.431,.453),vec3(.591,.613,.62),fin);
-    outline=mix(vec3(.04,.078,.108),vec3(.46,.517,.554),fin);
-    trim=trim||y>147.;
-  }else if(kind==31){
-    bay=2.144;bar=.264;high=.9;slab=1.15;
-    glassK=.36;paneTint=vec3(.722,.776,.765);
-    base=vec3(.216,.084,.049);
-    outline=vec3(.034,.039,.041);
-  }
-  if(retail){
-    bay=1.839;bar=.149;high=.327;slab=high+.261;
-    glassK=.281;pitch=5.94;
-  }
-  vec2 q=vec2((uv.x+phase)/bay,y/pitch);
-  vec2 df=fw/vec2(bay,pitch);
-  vec2 tile=fract(q);
-  ivec2 cell=ivec2(floor(q));
-  float choice=hash2(cell),floorV=hash2(ivec2(int(seed+.5),cell.y));
-  float x=areaLine(q.x,bar/bay,df.x),z=areaLine(q.y,high/pitch,df.y);
-  float frame=max(x,z),band=areaLine(q.y,slab/pitch,df.y);
-  float edges=max(areaLine(q.x,(bar+.167)/bay,df.x),areaLine(q.y,(high+.158)/pitch,df.y));
-  float t=max(x,band);
-  float mullion=0.;
-  if(kind>=22 && kind<=26 && !shaft){
-    mullion=areaLine(q.x-.5,.051/bay,df.x);
-    if(kind==22||kind==26)mullion=max(mullion,areaLine(q.y-.56,.061/pitch,df.y));
-  }
-  if(!retail && (kind==24 || kind==23)){
-    float spine=areaLine(q.x/4.,.102,df.x*.25);
-    frame=max(frame,spine);
-    base*=.944+.117*spine;
-  }
-  if(!retail && kind==26){
-    float cap=areaLine(q.y/5.,.068,df.y*.2);
-    base*=1.+.136*cap;
-  }
-  if(kind==31){
-    float pier=areaLine((uv.x+phase)/(bay*3.),.129,fw.x/(bay*3.));
-    frame=max(frame,pier);
-    base=mix(outline,base,pier);
-    if(detail>0.)base*=.942+.067*grain+.132*areaLine(uv.y/.078,.125,fw.y/.078);
-  }
-  if(kind==30){
-    float post=areaLine(uv.x/(bay*5.),.0391,fw.x/(bay*5.));
-    frame=max(frame,post);
-  }
-  if(trim)frame=1.;
-  float inset=max(t,edges);
-  float glass=(1.-max(frame,inset))*(1.-mullion);
-  // The shade cast into the reveal by the upper and side jambs.
-  float brow=areaLine(q.y+.054,high/pitch+.19,df.y);
-  float side=areaLine(q.x-.047,bar/bay+.095,df.x);
-  shade-=.27*max(brow,side)*detail;
-  vec3 brick=base*(.987+grain*.153);
-  if(trim) {
-    float seam=areaLine(uv.x/1.172,.026,fw.x/1.172);
-    brick*=.847-.202*seam;
-    if(shaft)brick*=1.-.23*areaLine(uv.y/1.68,.049,fw.y/1.68);
-  }
-  float blinds=.75*step(.514,choice)*smoothstep(.769-.521*floorV,.823-.521*floorV,tile.y)*detail;
-  vec3 interior=mix(vec3(.018,.021,.023),vec3(.202,.173,.136),blinds)*shade;
-  vec3 opaque=mix(mix(interior,outline,max(inset,mullion)),brick,frame);
-  opaque*=1.-.148*uWet;
-  float footing=.62+.38*smoothstep(1.,26.,y);
-  vec3 result=opaque*E*1.55*footing;
-  if(glass>.001){
-    vec3 D=reflect(-V,normalize(N+.008*detail*(cross(up,N)*(choice-.5)+up*(floorV-.5))));
-    float angle=dot(D,up);
-    vec3 reflection=uSkyRefl*mix(vec3(.224,.196,.184),vec3(1.),smoothstep(-.389,.169,angle));
-    bool reflective=kind==21 || kind==27 || kind==28 || kind==30;
-    if(dist<1360. && (reflective || dist<612.)){
-      vec3 local=lookAround(P,up,D,L,direct,dist,8+(int(seed+.5)&7),false);
-      float range=reflective?1360.:612.;
-      reflection=mix(local,reflection,.14+.86*smoothstep(range*.761,range,dist));
-    }
-    float amount=mix(glassK,.821,fres)*glass*(1.-blinds*.412);
-    float variance=1.+(.21*(choice-.5)+.172*(floorV-.5))*detail;
-    result+=reflection*paneTint*variance*amount*(.63+.37*footing);
-    result+=max(0.,dot(N,L))*shadow*direct*pow(clamp(dot(D,L),0.,1.),2704.)*amount*2.1;
-    result+=vec3(.132,.086,.044)*glass*step(.936,choice)*detail*
-      areaLine(q.y-.61,.071,df.y);
-  }
-  return result;
-}
-`
-  );
-
-  // src/boston_glass.js
-  var BOSTON_VS = (
-    /* glsl */
-    `
-attribute vec3 aTint;
-attribute vec4 aStyle;
-#ifdef HERITAGE
-uniform float uTime,uWind;
-#endif
-uniform vec3 uCam;
-varying vec3 vRel,vNormalCity,vTint,vEnu;
-varying vec4 vStyle;
-varying vec2 vMetres;
-void main() {
-  vec3 localPos=position;
-  #ifdef HERITAGE
-    // The Prado fountain. A pressure fluctuation travels with the
-    // water. Anchor the arc at the nozzle and the surface of the bowl.
-    if(aStyle.x==${82 * 256}.){
-      float f=uv.y/aStyle.y,t=uTime-uv.y/256.,p=aStyle.z/256.;
-      float swell=f*(1.-f)*256.;
-      float tilt=sin(10.7*t+p)*.092+sin(23.5*t+p*3.8)*.051;
-      localPos+=swell*vec3(tilt+.149*uWind,.268*sin(7.4*t+2.2*p),.103*cos(7.1*t+p));
-    }
-    if(aStyle.x==${84 * 256}. || aStyle.x==${85 * 256}.){
-      bool brim=aStyle.x==${85 * 256}.;
-      float a=aStyle.y/256.,k=aStyle.z/256.;
-      float height=brim?1.405:1.08+1.029*fract(.635*k);
-      float duration=sqrt((brim?2.:8.)*height/9.81);
-      float f=fract(uTime/duration+.937*k);
-      float h=brim?-height*f*f:4.*height*f*(1.-f)-.08*f;
-      float r=f*(brim?.106+.341*fract(k):.276+.918*fract(k));
-      vec2 drift=f*(1.-f)*vec2(.44*uWind+.113*sin(7.31*k),.126*cos(4.37*k));
-      vec2 stepXY=r*vec2(cos(a),sin(a))+drift;
-      float elongate=abs(brim?f:1.-2.*f);
-      localPos+=vec3(stepXY.x*256.,h*256.+uv.y*elongate*1.68,-stepXY.y*256.);
-    }
-    if(aStyle.x==9728.){
-      vec2 st=uv/256.;
-      float t=uTime*(3.31+.35*uWind);
-      float gust=st.x*(.847+.22*sin(t*.53))*aStyle.y*uWind;
-      float billow=sin(8.44*st.x+.86*st.y-t);
-      float tip=sin(17.7*st.x-2.7*st.y-t*1.96);
-      localPos+=gust*vec3(.053*billow,.11*billow+.061*tip,.219*billow+.07*tip);
-    }
-  #endif
-  vec4 pos=modelMatrix*vec4(localPos,1.);
-  vec3 P=uCam+pos.xyz;
-  vRel=pos.xyz;
-  vNormalCity=mat3(modelMatrix)*normal;
-  vTint=aTint;
-  #ifdef HERITAGE
-    vStyle=aStyle/256.;
-    vMetres=uv/256.;
-  #else
-    vStyle=aStyle;
-    vMetres=uv;
-  #endif
-  vEnu=vec3(P.x+${(L / 2 - 212640).toFixed(5)}, 30000.*(atan(-P.z,-P.y)+6.28318531)-123584.,30000.-length(P.yz));
-  gl_Position=projectionMatrix*viewMatrix*pos;
-}
-`
-  );
-  var reflection = (
-    /* glsl */
-    `
-uniform sampler2D uBostonBlocks;
-uniform float uBostonCloud;
-uniform vec3 uSkyRefl;
-
-// 7 levels of maximum elevations, packed with the colour of the
-// tallest contributor. Skip only complete cells clear of the ray.
-// First hit is a building, a roof, the water or the land.
-bool skylineTrace(vec3 origin,vec3 d,int self,bool square,out vec3 hit,out vec3 facing,
-    out ivec4 tile,out float range){
-  int depth=0;
-  vec2 inv=1./mix(vec2(.000003),d.xy,greaterThan(abs(d.xy),vec2(.000003)));
-  vec2 inc=step(vec2(0.),inv);
-  vec2 face=vec2(0.);
-  range=1.83;
-  for(int i=0;i<40;i++) {
-    vec3 q=origin+d*range;
-    if(range>2600. || q.z>256. || min(q.x,q.y)<0. || q.x>=6144. || q.y>=4608.)break;
-    int size=4<<depth;
-    ivec2 cell=ivec2(q.xy/float(size));
-    ivec2 address=cell;
-    if(depth>0)address+=ivec2(1536-(1536>>(depth-1)),1152);
-    tile=ivec4(texelFetch(uBostonBlocks,address,0)*255.+.5);
-    vec2 delta=(float(size)*(vec2(cell)+inc)-q.xy)*inv;
-    float run=max(.0,min(delta.x,delta.y));
-    float rise=float(tile.x)-q.z;
-    if(rise>=min(0.,d.z*run)) {
-      if(depth>0){depth--;continue;}
-      // Keep the old massing until the near reflection is ready.
-      // Leave the ground intact under the four detailed silhouettes.
-      if((tile.y>>4)>=11){
-        tile.y-=128;
-        if(square){
-          tile=ivec4(3,16,0,0);
-          rise=3.-q.z;
-        }
-      }
-      if(rise>=min(0.,d.z*run) && ((tile.y&15)!=self || (self>7 && range>66.))) {
-        float t=rise<0.?rise/min(d.z,-.00001):0.;
-        range+=t;
-        hit=q+d*t;
-        facing=rise<.05||dot(face,face)<.5?vec3(0.,0.,1.):vec3(face,0.);
-        return true;
-      }
-      // The origin may be inside a coarse pixel of its own footprint.
-      // Crossing that cell must not suppress neighbours.
-      depth=-1;
-    }
-    face=delta.x<delta.y?vec2(-sign(inv.x),0.):vec2(0.,-sign(inv.y));
-    range+=run+.026;
-    depth=min(6,depth+1);
-  }
-  return false;
-}
-vec3 unpackWall(int c){
-  vec3 srgb=(vec3(float(c>>5),float((c>>2)&7),float(c&3))+.48)/vec3(8.,8.,4.);
-  return srgb*srgb;
-}
-vec3 skylineTint(ivec4 tile,vec3 q,vec3 N,vec3 light,vec3 direct,float t){
-  int kind=tile.y>>4;
-  float f=dot(light,N);
-  vec3 irr=uAmbIrr*(.87+.32*N.z)+direct*max(0.,f);
-  vec3 color=vec3(.086,.092,.089)*irr;
-  if(kind==0)color=uSkyRefl*vec3(.34,.51,.57);
-  if(kind>=2){
-    vec3 base=kind==3?vec3(.33,.135,.087):kind==5?vec3(.055,.098,.132):vec3(.25,.219,.192);
-    if(tile.z>0)base=mix(base,unpackWall(tile.z),.623);
-    float n=hash2(ivec2(floor(q.xy/4.)));
-    if(N.z>.5){
-      base=tile.w>0?unpackWall(tile.w):vec3(.113,.117,.126);
-      color=base*irr*(.64+.41*n);
-    } else {
-      float col=N.x==0.?q.x:q.y, h=float(tile.x)-q.z;
-      float pane=(1.-smoothstep(.271,.355,abs(fract((h-.06)/(kind==3?3.36:3.95))-.5)))*
-                 (1.-smoothstep(.27,.378,abs(fract(col/2.09)-.5)));
-      pane=mix(pane,.415,smoothstep(250.,710.,t));
-      float floorShade=hash2(ivec2(tile.x,int(h*.24)));
-      vec3 office=uSkyRefl*(.179+.364*max(f,0.));
-      color=mix(base*irr*(.91+.19*n),office*(.59+.52*floorShade),kind==5?.64+pane*.36:pane);
-      color*=.47+.512*smoothstep(.2,29.,q.z);
-    }
-  }
-  return mix(color*1.13,uSkyRefl*.83,.66*smoothstep(127.,2390.,t));
-}
-// Use Boston's terrace heights for a soft contact and long solar
-// shadows beyond the reach of the detailed shadow maps. The lamp is
-// on the cylinder's axis, so in this tangent frame the sun is due
-// east or west. A short clear stretch avoids a cell's own footprint.
-vec2 blockShelter(vec3 origin,vec3 N,vec3 up,vec3 sun,int self,float dist){
-  vec2 wall=vec2(N.x,dot(N,cross(up,vec3(1.,0.,0.))));
-  vec2 start=origin.xy+wall*3.36;
-  float occlusion=0.,sunShade=0.;
-  float h=origin.z+1.71;
-  vec2 light=vec2(sun.x,dot(sun,up));
-  float stepLength=6.73;
-  if(dist>5900.)return vec2(1.);
-  for(int i=0;i<9;i++){
-    if(i<5){
-      vec2 offset=i==0?wall*4.3:i==1?vec2(1.,.26)*11.:i==2?vec2(-1.,-.26)*11.:
-                  i==3?vec2(-.11,1.)*16.:vec2(.11,-1.)*16.;
-      vec2 b=start+offset;
-      ivec2 coord=clamp(ivec2(b*.25),ivec2(0),ivec2(1535,1151));
-      vec2 tile=texelFetch(uBostonBlocks,coord,0).rg*255.;
-      float wt=clamp(.7+dot(wall,offset/max(1.,length(offset))),.0,1.);
-      if((int(tile.g+.5)&15)==self && length(wall)>.63)wt*=.18;
-      occlusion+=wt*smoothstep(-1.,i==0?7.:23.,tile.r-h);
-    }
-    if(light.y<.073 || abs(light.x)<.022)break;
-    vec2 path=start+vec2(stepLength*light.x,0.);
-    ivec2 coord=clamp(ivec2(path*.25),ivec2(0),ivec2(1535,1151));
-    vec2 tile=texelFetch(uBostonBlocks,coord,0).rg*255.;
-    float dh=tile.r-h-light.y*stepLength;
-    float penumbra=2.7+.056*stepLength;
-    if((int(tile.g+.5)&15)!=self || stepLength>35.)
-      sunShade=max(sunShade,smoothstep(-penumbra,penumbra,dh));
-    stepLength=stepLength*1.73+1.;
-  }
-  float f=1.-smoothstep(3800.,5900.,dist);
-  return vec2(1.-.84*sunShade*f,1.-f*clamp(occlusion*.128,0.,.52));
-}
-vec3 brokenSky(vec3 P,vec3 D,vec3 up,vec3 direct,float dist) {
-  float h=dot(D,up);
-  if(dist>4400.)return uSkyRefl*mix(.3,1.,smoothstep(-.33,.048,h));
-  vec3 farColor=farWallMirror(P,D,up,.016+min(.11,dist*.00004));
-  vec3 result=mix(farColor,uSkyRefl*mix(vec3(1.19,1.11,1.04),vec3(.56,.65,.84),clamp(h*1.13,0.,1.)),.62);
-  if(uBostonCloud>.001 && h>.048 && dist<4100.) {
-    vec3 eye=P*.001;
-    float a=max(dot(D.yz,D.yz),.0001),b=dot(eye.yz,D.yz);
-    // The near crossing of the same concentric cloud shell as the sky.
-    float c=dot(eye.yz,eye.yz)-28.37*28.37;
-    float det=b*b-a*c;
-    if(det>0.){
-      float t=c/max(.001,-b+sqrt(det)),dt=.21/max(h,.136),sum=0.,rim=0.;
-      for(int i=0;i<5;i++){
-        float d=coarseDensity(eye+D*(t+(float(i)-1.31)*dt));
-        sum+=d;
-        rim+=d*(.7+float(i)*.185);
-      }
-      vec3 milk=direct*.547+uAmbIrr*1.47;
-      milk*=clamp(rim/max(.09,sum),.5,1.16);
-      result=mix(result,milk,(1.-exp(-sum*1.52))*uBostonCloud*smoothstep(0.,1.54,det));
-    }
-  }
-  return result;
-}
-vec3 lookAround(vec3 P,vec3 up,vec3 D,vec3 sun,vec3 direct,float dist,int self,bool square){
-  vec3 north=cross(up,vec3(1.,0.,0.));
-  vec3 d=vec3(D.x,dot(D,north),dot(D,up));
-  if(dist<4150. && (d.z<.64 || vEnu.z<118.)) {
-    vec3 pos,face;
-    ivec4 tile;
-    float t;
-    if(skylineTrace(vEnu,d,self,square,pos,face,tile,t)){
-      vec3 light=vec3(sun.x,dot(sun,north),dot(sun,up));
-      return skylineTint(tile,pos,face,light,direct,t);
-    }
-  }
-  return brokenSky(P,D,up,direct,dist);
-}
-`
-  );
-  var BOSTON_FS = (
-    /* glsl */
-    `
-varying vec3 vRel,vNormalCity,vTint,vEnu;
-varying vec4 vStyle;
-varying vec2 vMetres;
-uniform float uWet,uWinter,uLocalHour;
-uniform sampler2D uDial,uWord;
-${ATMOS}
-${NOISE}
-${SHADOW}
-${MIRROR}
-${weather}
-${reflection}
-${GLASS_VIEW}
-
-${CLOCK_FACE}
-${BLOCK_FINISH}
-${CONCOURSE}
-void main() {
-  vec3 P=uCam+vRel,N=normalize(vNormalCity);
-  float dist=max(.01,length(vRel));
-  vec3 V=-vRel/dist;
-  if(dot(N,V)<0.)N=-N;
-  vec3 up=normalize(vec3(0.,-P.yz));
-  vec3 L;
-  float sd;
-  vec3 direct=uSunCol*sunTrans(P,L,sd);
-  float shadow=sunShadowFast(vRel,N,L);
-  int id=int(vStyle.w+.5);
-  vec2 shelter=blockShelter(vEnu,N,up,L,int(vStyle.x+.5)>=20?(8+(id&7)):id,dist);
-  shadow=min(shadow,shelter.x);
-  vec3 E=ambient(N,up)*shelter.y+direct*max(dot(L,N),0.)*shadow;
-  vec2 uv=vMetres;
-  vec2 fw=max(fwidth(uv),vec2(.0001));
-  float px=max(fw.x,fw.y);
-  int kind=int(vStyle.x+.5);
-  float w=vStyle.y;
-  vec3 tint=vTint;
-  vec3 extra=vec3(0.);
-  float gloss=0.;
-  float vd=clamp(dot(N,V),0.,1.);
-  float fres=pow(1.-vd,5.);
-  float close=1.-smoothstep(.24,1.04,px);
-  if(kind>=20){
-    extra=blockSurface(kind,uv,fw,V,N,P,up,L,direct,shadow,E,dist);
-    tint=vec3(0.);
-  }else if((kind>=5 && kind<=11) || kind==3 || kind==18) {
-    // Office curtain walls, hotel bays, and punched stone openings have
-    // distinct pitches, spandrels, frames and reflection coefficients.
-    float floorH=3.79,offset=0.,bay=1.71;
-    float bar=.056,sill=.08,base=.0,glass=.0,spandrel=.0;
-    float reflectivity=.31,jitter=.007;
-    vec3 frame=vec3(.112,.125,.13),slab=vec3(.076,.092,.112);
-    vec3 filterRGB=vec3(.86,.956,1.);
-    float gap=0.;
-    bool station=kind==3 && id>=8 && uv.y<5.18 && uv.y>=0.;
-    if(station){
-      floorH=5.18;bay=1.275;gap=.18;bar=.026;sill=.03;reflectivity=.208;
-    }else if(kind==5){
-      floorH=198.6/49.;offset=10.;bay=w/(2.*max(1.,floor(w/3.65+.5)));
-      bar=.077;sill=.126;base=.284;reflectivity=.34;
-      frame=vec3(.533,.546,.514);slab=vec3(.126,.165,.196);
-    }else if(kind==6){
-      floorH=231.3/58.;offset=9.7;bay=w/max(1.,floor(w/1.565+.5));
-      bar=.040;sill=.043;reflectivity=.81;jitter=.0037;
-      frame=vec3(.023,.036,.045);slab=vec3(.013,.046,.061);
-      filterRGB=vec3(.584,.815,.981);
-    }else if(kind==7){
-      floorH=221.59/59.;offset=8.72;bay=w/max(1.,floor(w/1.557+.5));
-      bar=.063;sill=.082;base=.143;reflectivity=.54;
-      frame=vec3(.135,.187,.228);slab=vec3(.063,.112,.146);filterRGB=vec3(.718,.88,.969);
-    }else if(kind==8){
-      float cols=w>22.?7.:5.;
-      floorH=uv.y>28.?63.1/15.:5.8;offset=uv.y>28.?28.5:21.77;
-      gap=1.675;bay=(w-2.*gap)/cols;
-      bar=.344*bay;sill=floorH*.36;base=0.;reflectivity=.254;
-      frame=tint;slab=tint;
-    }else if(kind==9){
-      floorH=156.9/40.;offset=9.5;bay=w/24.;bar=.081;sill=.152;base=.267;
-      frame=vec3(.062,.048,.038);slab=vec3(.082,.064,.054);
-      filterRGB=vec3(.897,.752,.599);reflectivity=.414;
-    }else if(kind==10){
-      floorH=3.58;offset=12.1;bay=w/max(1.,floor(w/1.474+.5));bar=.068;sill=.165;base=.048;
-      frame=vec3(.458,.495,.496);slab=vec3(.149,.202,.217);
-      filterRGB=vec3(.667,.917,.961);reflectivity=.63;
-    }else if(kind==11){
-      floorH=(154.-9.17-10.18)/35.;offset=10.18;bay=w/max(1.,floor(w/3.11+.5));
-      bar=.676;sill=.161;base=.327;reflectivity=.298;
-      frame=tint;slab=vec3(.158,.128,.104);filterRGB=vec3(.761,.722,.611);
-    }else if(kind==18){
-      floorH=5.11;bay=1.418;bar=.122;sill=.18;reflectivity=.269;
-      frame=vec3(.24,.235,.22);
-    }
-    vec2 pitch=vec2(bay,floorH),q=(uv-vec2(gap,offset))/pitch,pixel=fw/pitch;
-    vec2 f=fract(q);
-    float xbar=areaLine(q.x,bar/bay,pixel.x);
-    float ybar=areaLine(q.y,sill/floorH,pixel.y);
-    float grid=max(xbar,ybar);
-    if(gap>0.)grid=max(grid,1.-smoothstep(gap-fw.x,gap+fw.x,min(uv.x,w-uv.x)));
-    if(base>.0)spandrel=areaLine(q.y,base,pixel.y);
-    float inner=0.;
-    if(kind==8 || kind==11) {
-      inner=areaLine(q.x-.5,.033,pixel.x);
-      if(kind==8)inner=max(inner,areaLine(q.y-.581,.021,pixel.y));
-      float fillet=max(areaLine(q.x,bar/bay+.079,pixel.x),areaLine(q.y,sill/floorH+.061,pixel.y));
-      inner=max(inner,fillet);
-      if(kind==8){
-        float deep=areaLine(q.y-.018,sill/floorH,pixel.y);
-        frame*=mix(.49,1.,smoothstep(.1,.38,abs(f.x-.5)))*(1.-.28*deep*close);
-      }
-    }
-    if(kind==6){
-      float split=max(areaLine(q.x*.5,.016,pixel.x*.5),areaLine(q.y*.5,.012,pixel.y*.5));
-      grid=max(grid,.82*split);
-    }
-    glass=(1.-grid)*(1.-inner);
-    ivec2 cell=ivec2(floor(q));
-    float seed=hash2(cell),level=hash2(ivec2(cell.y,13+int(vStyle.w+.5)));
-    float blinds=(kind==6?.094:kind==7?.213:.355)*step(.518,seed)*smoothstep(.91-level*.66,.953-level*.66,f.y)*close;
-    if(station)blinds=0.;
-    float venetian=areaLine(uv.y*16.,.29,fw.y*16.);
-    vec3 room=mix(vec3(.016,.024,.031),vec3(.39,.331,.257)*(.96-.33*venetian),blinds);
-    if(kind==6){
-      float belt=max(areaLine(q.y/13.,.062,pixel.y/13.),areaLine((q.y-1.)/53.,.013,pixel.y/53.));
-      room*=.318;reflectivity*=1.-belt*.168;
-    }
-    tint=mix(mix(room,slab,spandrel),vec3(.031,.033,.035),inner);
-    tint=mix(tint,frame,grid);
-    if(glass>.006) {
-      vec3 across=cross(up,N);
-      vec2 warp=vec2(seed-.5,level-.5)+.33*sin((f-.5)*3.89);
-      vec3 pane=normalize(N+jitter*(across*warp.x+up*warp.y)*close);
-      vec3 D=reflect(-V,pane);
-      float strength=0.;
-      vec4 detail=vec4(0.);
-      if(id==3 && (kind==6 || kind==18) && dist<525.)
-        detail=copleyView(N,warp*close,strength);
-      vec3 mirror=detail.rgb;
-      if(strength<.999)mirror+=lookAround(P,up,D,L,direct,dist,id,false)*(1.-strength);
-      if(strength>detail.a+.001)mirror+=lookAround(P,up,D,L,direct,dist,id,true)*(strength-detail.a);
-      float amount=mix(reflectivity,.923,fres)*(1.-spandrel*.71);
-      float fluctuation=1.+((seed-.5)*.166+(level-.5)*.23)*(kind==6?.37:1.)*close;
-      extra=mirror*filterRGB*amount*glass*fluctuation*(1.-blinds*.39);
-      extra+=direct*shadow*glass*(1.-spandrel)*pow(max(0.,dot(D,L)),5740.)*2.82;
-      extra+=uSkyRefl*glass*vec3(.015,.032,.041);
-      if(station)extra+=stationHall(uv,fw,V,N,up)*glass*(1.-fres)*.348;
-      if(kind==18)extra+=vec3(.197,.132,.079)*areaLine(uv.y-1.76,.038,fw.y)*glass;
-    }
-    gloss=.061*grid;
-  }
-  else if(kind==12) {
-    tint=clockFace(uv,px);
-    extra=tint*.029;
-    gloss=.034;
-  }else if(kind==13 || kind==19) {
-    vec2 signUV=kind==13?vec2(uv.x/w,2.+(uv.y-219.2)/4.11):uv;
-    signUV.y/=3.;
-    float white=texture2D(uWord,signUV).r;
-    if(white<.08)discard;
-    tint=mix(vec3(.044,.055,.062),tint,white);
-    extra+=kind==19?tint*.51*white:vec3(.193,.191,.165)*white;
-  }else if(kind==1){
-    gloss=.154;tint*=.925;
-  }else if(kind==2){
-    float rib=areaLine(uv.y*3.12,.32,fw.y*3.12),upright=areaLine(uv.x*.622,.052,fw.x*.622);
-    tint*=.53+.49*rib+.421*upright;gloss=.03;
-  }else if(kind==15){
-    float squares=max(areaLine(uv.x*2.19,.13,fw.x*2.19),areaLine(uv.y*1.726,.176,fw.y*1.726));
-    tint=mix(tint*.334,tint*1.863,squares);
-    gloss=.073;
-  }else if(kind==17){
-    extra=vec3(.56,.041,.019);
-  }else {
-    float chip=close>.0?mix(.5,fbm3(uv*6.43),close):.5;
-    tint*=.922+.176*chip;
-    if(kind==0 || kind==14) {
-      float y=uv.y*(kind==14?2.72:1.381);
-      float x=uv.x*(kind==14?1.673:.701)+.5*mod(floor(y),2.);
-      float grout=max(areaLine(x,.024,fw.x*1.31),areaLine(y,.036,fw.y*1.72));
-      tint*=1.-.286*grout;
-      tint*=1.+(hash2(ivec2(floor(vec2(x,y))))-.5)*(kind==14?.28:.094)*close;
-    }
-  }
-  if(gloss>.0){
-    vec3 D=reflect(-V,N);
-    extra+=gloss*mix(vec3(.026,.029,.027),uSkyRefl,smoothstep(-.19,.39,dot(D,up)))*(.31+fres);
-    extra+=gloss*direct*shadow*pow(max(dot(D,L),0.),146.)*.74;
-  }
-  float snow=kind>=20?0.:uWinter*smoothstep(.48,.78,dot(N,up));
-  tint=mix(tint*(1.-uWet*.122),vec3(.85,.881,.913),snow);
-  vec3 col=tint*E*1.55+extra;
-  vec3 T,S;
-  atmosphere(P,T,S);
-  // Already shaded by blockShelter. Reserve 1 + 1/32 on the linear
-  // target, below the 1.06 threshold identifying moving vehicles.
-  gl_FragColor=vec4(col*T+S,1.03125);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`
-  );
 
   // src/milford.js
   var MILFORD = (
@@ -53555,11 +54182,11 @@ void main(){
     c2.fillStyle = "white";
     c2.textAlign = "center";
     c2.textBaseline = "middle";
-    function carve(text2, x, y, width3, height2, font = "Georgia, serif") {
+    function carve(text2, x, y, width4, height2, font = "Georgia, serif") {
       c2.save();
       c2.font = "bold " + height2 + "px " + font;
       c2.translate(x, y);
-      c2.scale(width3 / c2.measureText(text2).width, 1);
+      c2.scale(width4 / c2.measureText(text2).width, 1);
       c2.fillText(text2, 0, 0);
       c2.restore();
     }
@@ -54205,7 +54832,7 @@ void main(){
         const front3 = hub && Math.abs(N3.x * co2 + N3.y * si2) < 0.65;
         const ax3 = hub ? front3 ? co2 : -si2 : -Math.sin(theta), ay2 = hub ? front3 ? si2 : co2 : Math.cos(theta);
         const surface = top3 ? 20 : hub ? hubWall(a, b2, c2) : kind;
-        const spacing2 = surface >= 28 ? bayPitch[surface - 28] : pitch;
+        const spacing3 = surface >= 28 ? bayPitch[surface - 28] : pitch;
         for (const p of points2) {
           const north9 = p.y + s31.y - y, l = north9 / R, q = Math.sin(l), r = Math.cos(l);
           const t = k * 3;
@@ -54221,7 +54848,7 @@ void main(){
           uv2[k * 2] = top3 ? p.x : p.x * ax3 + p.y * ay2;
           uv2[k * 2 + 1] = top3 ? p.y : p.z - s31.ground;
           style[k * 4] = surface;
-          style[k * 4 + 1] = spacing2;
+          style[k * 4 + 1] = spacing3;
           style[k * 4 + 2] = h;
           style[k * 4 + 3] = seed2;
           k++;
@@ -54290,15 +54917,15 @@ void main(){
     const beacon2 = major ? 0.31 : 0.162;
     m.beam([x, y, top3 - 0.54], [x, y, top3], beacon2, "#bc4734", SURF.light, 8);
   }
-  function machinery(m, x, y, z, angle2, width3, depth2, height2) {
-    const ring = rectangle(x, y, width3, depth2, angle2);
+  function machinery(m, x, y, z, angle2, width4, depth2, height2) {
+    const ring = rectangle(x, y, width4, depth2, angle2);
     m.volume(ring, z, z + height2, "#5a6168", SURF.louvre, ring, "#747c7e");
     const hi3 = height2 + z;
     m.volume(scale(ring, 1.022), hi3, hi3 + 0.21, al2, SURF.metal);
-    const count = Math.min(5, Math.max(1, Math.floor(width3 / 3)));
+    const count = Math.min(5, Math.max(1, Math.floor(width4 / 3)));
     for (let i = 0; i < count; i++) {
-      const s31 = ((i + 0.5) / count - 0.5) * width3;
-      const a = x + s31 * Math.cos(angle2), b2 = y + s31 * Math.sin(angle2), r = Math.min(width3 / count * 0.42, depth2 * 0.39);
+      const s31 = ((i + 0.5) / count - 0.5) * width4;
+      const a = x + s31 * Math.cos(angle2), b2 = y + s31 * Math.sin(angle2), r = Math.min(width4 / count * 0.42, depth2 * 0.39);
       m.volume(circle(12, r, a, b2), hi3 + 0.21, hi3 + 0.59, steel3, SURF.metal);
       m.cap(circle(12, r * 0.794, a, b2), hi3 + 0.61, black3, SURF.metal);
       m.beam([a, b2, hi3 + 0.42], [a, b2, hi3 + 0.72], 0.236, steel3, SURF.metal, 8);
@@ -54427,11 +55054,11 @@ void main(){
     for (const [x, y] of plan) {
       const l = Math.hypot(x - c2[0], y - c2[1]), a = (x - c2[0]) / l, b2 = (y - c2[1]) / l;
       const p = (u, d, z) => [x + a * d + u * b2, y + b2 * d - u * a, z];
-      const section4 = (width3, d, depth2) => [
-        p(-width3, d - depth2).slice(0, 2),
-        p(width3, d - depth2).slice(0, 2),
-        p(width3, d + depth2).slice(0, 2),
-        p(-width3, d + depth2).slice(0, 2)
+      const section4 = (width4, d, depth2) => [
+        p(-width4, d - depth2).slice(0, 2),
+        p(width4, d - depth2).slice(0, 2),
+        p(width4, d + depth2).slice(0, 2),
+        p(-width4, d + depth2).slice(0, 2)
       ];
       m.volume(section4(0.395, 1.14, 0.32), 96.9, 98.35, granite, SURF.masonry, section4(0.75, 1.16, 0.58));
       m.volume(section4(0.83, 1.17, 0.69), 98.4, 98.78, cream2);
@@ -54446,9 +55073,9 @@ void main(){
     }
   }
   function customHouse(m, plan) {
-    const { cx: cx2, cy: cy2, angle: angle2, width: width3, depth: depth2 } = fitted2(plan);
+    const { cx: cx2, cy: cy2, angle: angle2, width: width4, depth: depth2 } = fitted2(plan);
     const ring = (a, b2 = a) => rectangle(cx2, cy2, a, b2, angle2);
-    const foot2 = ring(width3, depth2), shaft2 = ring(width3 - 1.49, depth2 - 1.06);
+    const foot2 = ring(width4, depth2), shaft2 = ring(width4 - 1.49, depth2 - 1.06);
     m.skirt(foot2, -1, 19.3, granite);
     m.volume(scale(foot2, 1.03), 19.3, 21.77, warm);
     m.skirt(foot2, 21.77, 27.5, granite, SURF.custom, foot2, 1);
@@ -54541,9 +55168,9 @@ void main(){
     m.beam([cx2, cy2, 149.74], [cx2, cy2, 152.79], 0.189, iron3, SURF.metal, 6, 0.044);
   }
   function bostonPlace(m, plan) {
-    const { cx: cx2, cy: cy2, width: width3, depth: depth2, angle: angle2 } = fitted2(plan);
+    const { cx: cx2, cy: cy2, width: width4, depth: depth2, angle: angle2 } = fitted2(plan);
     const [deep, frame3, edge7] = ["#302e2e", "#584b43", "#72645b"];
-    const ring = rectangle(cx2, cy2, width3, depth2, angle2), a = 9.5, h = 166.4;
+    const ring = rectangle(cx2, cy2, width4, depth2, angle2), a = 9.5, h = 166.4;
     m.skirt(scale(ring, 0.87), -1, a, iron3, SURF.entry);
     m.skirt(scale(ring, 0.998), a, h, "#695c55", SURF.place);
     for (const w of walls(ring)) {
@@ -54597,8 +55224,8 @@ void main(){
     machinery(m, 1.37, -1.48, h - 2.3, -0.688, 13, 6.03, 1.18);
   }
   function oneBeacon(m, plan) {
-    const h = m.site.top, { cx: cx2, cy: cy2, width: width3, depth: depth2, angle: angle2 } = fitted2(plan);
-    const ring = rectangle(cx2, cy2, width3 - 0.52, depth2 - 0.68, angle2), ledge = scale(ring, 1.008);
+    const h = m.site.top, { cx: cx2, cy: cy2, width: width4, depth: depth2, angle: angle2 } = fitted2(plan);
+    const ring = rectangle(cx2, cy2, width4 - 0.52, depth2 - 0.68, angle2), ledge = scale(ring, 1.008);
     m.skirt(scale(ring, 0.898), -1, 10.21, "#465260", SURF.entry);
     m.skirt(ring, 10.18, h - 9.17, "#b8aea0", SURF.beacon);
     for (const w of walls(ring)) {
@@ -55763,9 +56390,9 @@ void main(){
     const dark4 = [3e-3, 32e-4, 35e-4], leather2 = [0.012, 0.012, 0.013];
     const enamel2 = (v2, t) => scale2([0.461, 0.047, 0.032], (0.83 + 0.17 * Math.min(v2 * 7, 1)) * t);
     const gap3 = (v2) => 0.744 - 0.082 * (1.34 * v2 - 0.071);
-    const width3 = (v2) => 0.905 - 0.062 * v2 ** 4;
+    const width4 = (v2) => 0.905 - 0.062 * v2 ** 4;
     const bonnet2 = (x, v2, z = 0) => {
-      const r = Math.abs(x), a = r / width3(v2), f3 = 0.929 + v2 * 1.34;
+      const r = Math.abs(x), a = r / width4(v2), f3 = 0.929 + v2 * 1.34;
       const c2 = r - (0.52 - 0.05 * (f3 - 1));
       const y = 0.953 - 0.085 * v2 - 0.073 * Math.max(0, (v2 - 0.76) / 0.24) ** 1.65 - 0.032 * a * a - 0.067 * a ** 12 + 0.019 * bell2(c2 / 0.075) - 8e-3 * bell2((c2 - 0.082) / 0.042) + 0.014 * bell2((r - 0.295 - 0.091 * v2) / 0.094) + 0.016 * bell2(r / 0.38) * (1 - 0.6 * v2) + 0.026 * bell2((a - 0.89) / 0.087);
       return [x, y + z, -f3];
@@ -55775,7 +56402,7 @@ void main(){
       sheet(
         20,
         28,
-        (u, v2) => bonnet2(sign * (gap3(v2) + 9e-3 + (width3(v2) - gap3(v2) - 9e-3) * u), v2),
+        (u, v2) => bonnet2(sign * (gap3(v2) + 9e-3 + (width4(v2) - gap3(v2) - 9e-3) * u), v2),
         (u, v2) => enamel2(v2, 0.94 - 0.19 * u ** 3)
       );
       for (const wing of [-1, 1]) {
@@ -55982,9 +56609,9 @@ void main(){
         (i) => i === 2 || i === 3 ? metal3 : i === 1 ? trim3 : dark4
       );
     }
-    for (const [start, length4] of [[-0.735, 0.68], [-0.018, 0.642]]) {
+    for (const [start2, length4] of [[-0.735, 0.68], [-0.018, 0.642]]) {
       const blade2 = (u, b2, z2) => {
-        const x2 = start + length4 * u, lift = Math.sin(Math.PI * u);
+        const x2 = start2 + length4 * u, lift = Math.sin(Math.PI * u);
         return [x2, 0.975 - 0.048 * x2 * x2 + 0.013 * lift + z2, -1.002 + 0.081 * x2 * x2 - 4e-3 * lift + b2];
       };
       rail(24, [[-8e-3, 0], [-4e-3, 3e-3], [6e-3, 5e-3], [8e-3, -3e-3], [0, -6e-3], [-8e-3, 0]], blade2, rubber3);
@@ -56010,7 +56637,7 @@ void main(){
         (i) => [rubber3, leather2, pad, graphite, trim3, leather2, dark4][i]
       );
       const arm = (u, b2, h) => {
-        const x2 = start + length4 * pin + 0.369 * u;
+        const x2 = start2 + length4 * pin + 0.369 * u;
         const d = 0.989 - 0.083 * x2 * x2 - 0.067 * u;
         const y2 = 0.998 - 0.056 * x2 * x2 - 0.026 * u + 4e-3 * Math.sin(Math.PI * u);
         return [x2, y2 + h, -d + b2 * (0.69 + 0.52 * u)];
@@ -56115,12 +56742,12 @@ void main(){
   }
   var infill = /* @__PURE__ */ new WeakMap();
   function roadSpan(r, i, st) {
-    const start = r.rStart[i], last = start + r.rCount[i] - 1, a = r.cum[start], length4 = r.cum[last] - a;
+    const start2 = r.rStart[i], last = start2 + r.rCount[i] - 1, a = r.cum[start2], length4 = r.cum[last] - a;
     if (length4 < 13 || length4 > 175) return;
     const left2 = [], right2 = [];
     for (const fraction of [0.18, 0.34, 0.5, 0.66, 0.82]) {
       const s31 = a + fraction * length4;
-      let j = start;
+      let j = start2;
       while (j + 1 < last && r.cum[j + 1] < s31) j++;
       const d = r.cum[j + 1] - r.cum[j];
       if (d < 0.01) continue;
@@ -57494,32 +58121,116 @@ void main(){
     return { ...manual, steer, fwd: clamp2(0.5 * error, 0, 0.43), brake: error < -0.35 || speed < 0.15 };
   }
 
+  // src/wharf_visit.js
+  var road = [217176.59, 126770.582, 256.72];
+  function aim(name, x, y, z, tx2, ty2, tz) {
+    const dx3 = tx2 - x, dy3 = ty2 - y, k = 180 / Math.PI;
+    const yaw = (Math.atan2(dx3, dy3) * k + 360) % 360;
+    const pitch = Math.atan2(tz - z, Math.hypot(dx3, dy3)) * k;
+    return { name, eye: [217e3 + x, 126700 + y, z, yaw, pitch] };
+  }
+  var long = [
+    aim("Long Wharf", 238.6, 56.2, 11.6, 167.5, 78, 11.95),
+    aim("Custom House Block", 193.1, 54.38, 5.12, 159.37, 70.76, 9.97),
+    aim("The Chart House", 131.744, 46.391, 5.09, 110.85, 70.41, 7.98),
+    aim("The hotel terraces", -105, -12, 51, 2.44, 66.013, 12.16),
+    aim("The marina", 212.8, 182.14, 14.17, 160, 104, 9),
+    aim("Gate 3", 134, 50.5, 4.238, 140, 44.5, 3.641),
+    aim("The compass rose", 233.43, 66.53, 8.12, 233.55, 84.81, 3.997)
+  ];
+  var central = [
+    aim("The Aquarium plaza", 43.86, -43.471, 5.365, 93.638, -38.884, 8.02),
+    aim("Atlantic harbor seals", 81.213, -36.475, 5.067, 83.065, -29.301, 4.712),
+    aim("At the pool", 76.764, -28.991, 4.984, 78.821, -27.006, 4.92),
+    aim("The ticket windows", 69.183, -42.789, 5.02, 74.046, -37.402, 5.273),
+    aim("Simons Theatre", 82.155, -47.64, 5.084, 55.703, -67.436, 11.421),
+    aim("Central Wharf", 224.44, 24.832, 20.441, 129.519, -33.081, 10.32),
+    aim("The inner harbor", 266.826, -121.543, 64.553, 121.889, 3.264, 11.87)
+  ];
+  var wharfViews = [
+    { id: "longwharf", name: "Long Wharf", road, hours: 10.284, angles: long, eye: long[0].eye, wharf: true },
+    { id: "aquarium", name: "New England Aquarium", road, hours: 12.22, angles: central, eye: central[0].eye, wharf: true }
+  ];
+  var start = (x, y, yaw, pitch = 1) => [217e3 + x, 126700 + y, yaw, pitch];
+  function here({ eye: [x, y, z, yaw, pitch] }) {
+    return [x, y, yaw, pitch];
+  }
+  var harborStarts = {
+    longwharf: [
+      start(202.4, 63.877, 259.2, 2),
+      here(long[1]),
+      here(long[2]),
+      start(34.95, 18.862, 329, 13),
+      start(227.27, 114.414, 307, -3),
+      here(long[5]),
+      start(233.43, 66.53, 0.38, -8)
+    ],
+    aquarium: [
+      start(40.81, -48.21, 85.91, 4.35),
+      here(central[1]),
+      here(central[2]),
+      here(central[3]),
+      here(central[4]),
+      start(195.64, 0.926, 265, -2),
+      start(183.146, -59.244, 318, 7)
+    ]
+  };
+  function harborPlace(id2, walk) {
+    const x = walk.mx - 217e3, y = walk.my - 126700;
+    if (id2 === "aquarium") {
+      if (y < -52 && x < 82) return "Simons Theatre";
+      if (x > 111) return "Boston Harborwalk";
+      if (Math.hypot(x - 82.6, y + 31.2) < 10.94) return "Atlantic harbor seals";
+      if (x < 80 && x > 62 && y > -45 && y < -30) return "Ticket windows";
+      if (x > 80 && y < -36 && y > -47) return "Aquarium entrance";
+      return "New England Aquarium";
+    }
+    if (walk.h < 0.5) return "Ferry landing";
+    const v2 = y - 0.222 * x;
+    if (v2 < 14 && walk.h < 2.36) return "Gangway";
+    if (x > 211 && y > 94) return "Long Wharf Pavilion";
+    if (x > 211 && y > 68) return "Compass rose";
+    if (x > 186 && x < 217 && y > 55) return "Wharf promenade";
+    if (v2 < 20 && x < 183) {
+      const gate = [20.16, 66.126, 137.498, 174.31].findIndex((p) => Math.abs(x - p) < 8);
+      if (gate >= 0) return "Gate " + (gate + 1);
+    }
+    if (x > 132 && x < 187) return "Custom House Block";
+    if (x > 94 && x < 132) return "The Chart House";
+    return "Boston Harborwalk";
+  }
+
   // src/pier_walk.js
   var starts = {
     constitution: [216534.64652, 128154.04531, 212.88184, 6.8],
     cassinyoung: [216691.83124, 128083.5087, 51.69524, 6.4],
     pier1: [216636.35886, 128149.88897, 138.78498, 9.43]
   };
-  function pierSurface(buf) {
+  function pierSurface(buf, wharf2 = false) {
     if (buf.byteLength < 32) throw Error("Short pier plan");
     const v2 = new DataView(buf);
-    const x02 = v2.getUint32(4, true), y02 = v2.getUint32(8, true), width3 = v2.getUint32(12, true);
+    const x02 = v2.getUint32(4, true), y02 = v2.getUint32(8, true), width4 = v2.getUint32(12, true);
     const height2 = v2.getUint32(16, true), scale2 = v2.getUint32(20, true);
     const lo3 = v2.getFloat32(24, true), tick = v2.getFloat32(28, true);
     const grid2 = new Uint8Array(buf, 32);
-    if (v2.getUint32(0) !== 1129208151 || !width3 || !height2 || width3 * height2 !== grid2.length || scale2 < 4 || scale2 > 32 || !(tick > 0 && tick < 0.1) || !(lo3 >= 1 && lo3 < 4)) throw Error("Pier plan");
+    if (v2.getUint32(0) !== (wharf2 ? 1112037169 : 1129208151) || !width4 || !height2 || width4 * height2 !== grid2.length || scale2 < 4 || scale2 > 32 || !(tick > 0 && tick < 0.1) || !(lo3 >= (wharf2 ? 0.1 : 1) && lo3 < 4)) throw Error("Pier plan");
+    if (wharf2 && (width4 !== 2520 || height2 !== 2330 || scale2 !== 10 || x02 !== 217014 || y02 !== 126596 || Math.abs(tick - 0.016) > 1e-5 || Math.abs(lo3 - 0.24) > 1e-5)) throw Error("Wharf plan");
     function surface(mx2, my2) {
       const x = (mx2 - x02) * scale2, y = (my2 - y02) * scale2;
-      if (!(x > 0 && y > 0 && x < width3 - 1 && y < height2 - 1)) return 0;
-      const i = Math.floor(x), j = Math.floor(y), k = i + width3 * j;
+      if (!(x > 0 && y > 0 && x < width4 - 1 && y < height2 - 1)) return 0;
+      const i = Math.floor(x), j = Math.floor(y), k = i + width4 * j;
       const p = x - i, q = y - j;
-      const h = grid2[k + (p >= 0.5 ? 1 : 0) + (q >= 0.5 ? width3 : 0)];
+      const h = grid2[k + (p >= 0.5 ? 1 : 0) + (q >= 0.5 ? width4 : 0)];
       if (!h) return 0;
       const a = (grid2[k] || h) * (1 - p) + (grid2[k + 1] || h) * p;
-      const b2 = (grid2[k + width3] || h) * (1 - p) + (grid2[k + width3 + 1] || h) * p;
+      const b2 = (grid2[k + width4] || h) * (1 - p) + (grid2[k + width4 + 1] || h) * p;
       return lo3 + tick * (a + (b2 - a) * q);
     }
-    for (const [x, y] of Object.values(starts)) {
+    if (wharf2) {
+      for (const [x, y] of Object.values(harborStarts).flat()) {
+        if (!(surface(x, y) > 1.7 && surface(x, y) < 4.3)) throw Error("Wharf entrance");
+      }
+    } else for (const [x, y] of Object.values(starts)) {
       if (Math.abs(surface(x, y) - 2.831) > 0.048) throw Error("Pier entrance");
     }
     return {
@@ -57534,13 +58245,13 @@ void main(){
       }
     };
   }
-  async function loadSurface() {
-    const path = vurl("data/pier-walk.bin");
+  async function loadSurface(wharf2) {
+    const path = vurl(wharf2 ? "data/wharf-walk.bin" : "data/pier-walk.bin");
     if (!path.includes("?h=")) throw Error("Map needs the pier plan");
     const r = await fetchRetry(path, { priority: "high" });
     if (!r.ok || !r.body) throw Error("Pier plan is unavailable");
     const stream = r.body.pipeThrough(new DecompressionStream("deflate"));
-    return pierSurface(await new Response(stream).arrayBuffer());
+    return pierSurface(await new Response(stream).arrayBuffer(), wharf2);
   }
   var deg = Math.PI / 180;
   function viewFromPier(g) {
@@ -57554,8 +58265,10 @@ void main(){
     g.ui.modeButtons();
   }
   function board2(g) {
-    const t = g.northVisit, yard = g.boston?.yard;
-    if (!t?.berth || !starts[t.id]) return false;
+    const t = g.northVisit, wharf2 = t?.wharf;
+    const entry = wharf2 ? harborStarts[t.id]?.[t.index] : t?.berth && starts[t.id];
+    if (!entry) return false;
+    const yard = wharf2 ? g.boston?.wharf : g.boston?.yard;
     if (t.floor) {
       viewFromPier(g);
       g.ui.toast(t.angles[t.index].name);
@@ -57567,22 +58280,22 @@ void main(){
       return true;
     }
     if (!yard || typeof DecompressionStream === "undefined") {
-      g.ui.toast("The ship models are unavailable in this browser.");
+      g.ui.toast("This walk is unavailable in this browser.");
       return true;
     }
     if (!(g.U.uSunCol.value.x > 0.083)) {
-      g.ui.toast("The decks are open in daylight.");
+      g.ui.toast(wharf2 ? "The harbor walk is open in daylight." : "The decks are open in daylight.");
       return true;
     }
     const token = t.boarding = {};
-    g.ui.toast("Opening the gangway\u2026");
+    g.ui.toast(wharf2 ? "Opening the harbor walk\u2026" : "Opening the gangway\u2026");
     yard.request(2);
     const ready = yard.slots.has(2) || yard.loading.get(2);
-    const map2 = yard.footing || loadSurface();
+    const map2 = yard.footing || loadSurface(wharf2);
     Promise.all([map2, ready]).then(([floor2, loaded]) => {
       if (g.northVisit !== t || t.boarding !== token || g.player.mode !== "fly") return;
       if (!loaded || !yard.slots.has(2) || !(g.U.uSunCol.value.x > 0.083)) throw Error("Berth unavailable");
-      const [mx2, my2, yaw, pitch] = starts[t.id];
+      const [mx2, my2, yaw, pitch] = entry;
       t.boarding = null;
       t.floor = yard.footing = floor2;
       g.cruise = 0;
@@ -57609,7 +58322,7 @@ void main(){
       if (g.northVisit !== t || t.boarding !== token) return;
       t.boarding = null;
       if (!yard.slots.has(2)) yard.loading.delete(2);
-      g.ui.toast("The pier did not load. Try Walk again.");
+      g.ui.toast("The walk did not load. Try Walk again.");
     });
     return true;
   }
@@ -57617,7 +58330,7 @@ void main(){
   // src/bus_visit.js
   var service = "78181048";
   var deg2 = Math.PI / 180;
-  var road = [213860.5, 125634.5, 339.5];
+  var road2 = [213860.5, 125634.5, 339.5];
   var stop = [
     { name: "Massachusetts Avenue at Beacon Street", eye: [213836.22, 125711.42, 1.645, 185.2, 1.4] },
     { name: "At the front door", eye: [213836.82, 125709.37, 1.61, 202, 2] }
@@ -57635,7 +58348,7 @@ void main(){
     {
       id: "route1",
       name: "Route 1 to Harvard",
-      road,
+      road: road2,
       eye: stop[0].eye,
       hours: 55437.5 / 3600,
       service,
@@ -57644,7 +58357,7 @@ void main(){
     {
       id: "busride",
       name: "Ride across the Charles",
-      road,
+      road: road2,
       eye: bridge.eye,
       hours: 55560 / 3600,
       service,
@@ -57778,10 +58491,11 @@ void main(){
     const { northVisit: spot, inp, player } = g;
     if (!spot) return;
     if (spot.floor && player.mode === "walk" && !g.story?.cine) {
-      if (g.U.uSunCol.value.x > 0.083 && g.boston?.yard?.slots.has(2)) return;
+      const site2 = spot.wharf ? g.boston?.wharf : g.boston?.yard;
+      if (g.U.uSunCol.value.x > 0.083 && site2?.slots.has(2)) return;
       leaveNorth(g);
       g.ui.modeButtons();
-      g.ui.toast("The decks are closed. Back on First Avenue.");
+      g.ui.toast(spot.wharf ? "The walk is closed. Back on Long Wharf." : "The decks are closed. Back on First Avenue.");
       return;
     }
     if (player.mode !== "fly" || g.story?.cine || !g.paused && !g.title && (Math.abs(inp.fwd) + Math.abs(inp.strafe) > 0.09 || inp.rise)) {
@@ -61105,9 +61819,9 @@ void main(){
     if (!geometry) return;
     const { models: models3, offset: offset3 } = geometry;
     if (offset3 + 8 > data.byteLength) return;
-    const [width3, height2] = new Uint32Array(data, offset3, 2);
-    if (!width3 || !height2 || width3 > 1024 || height2 > 1024 || offset3 + 8 + width3 * height2 * 2 !== data.byteLength) return;
-    models3.set("spray", { width: width3, height: height2, data: new Uint8Array(data, offset3 + 8, width3 * height2 * 2) });
+    const [width4, height2] = new Uint32Array(data, offset3, 2);
+    if (!width4 || !height2 || width4 > 1024 || height2 > 1024 || offset3 + 8 + width4 * height2 * 2 !== data.byteLength) return;
+    models3.set("spray", { width: width4, height: height2, data: new Uint8Array(data, offset3 + 8, width4 * height2 * 2) });
     return models3;
   }
   async function loadGarden() {
@@ -61310,11 +62024,11 @@ void main(){
   };
 
   // src/garden_visit.js
-  var road2 = [215557.33, 126120.38, 337.39];
+  var road3 = [215557.33, 126120.38, 337.39];
   var watch = [215450, 126050.4, 2.04, 344, 1.7];
   var gardenViews = [
-    { id: "publicgarden", name: "Public Garden lagoon", road: road2, eye: watch, sailing: 686, hours: 10.62, garden: true },
-    { id: "swanboat", name: "Ride a Swan Boat", road: road2, eye: watch, sailing: 330, hours: 10.62, garden: true, ride: true }
+    { id: "publicgarden", name: "Public Garden lagoon", road: road3, eye: watch, sailing: 686, hours: 10.62, garden: true },
+    { id: "swanboat", name: "Ride a Swan Boat", road: road3, eye: watch, sailing: 330, hours: 10.62, garden: true, ride: true }
   ];
   var scratch = {};
   var frontSeat = [0.817, 1.589, -2.746];
@@ -61541,12 +62255,12 @@ void main(){
 
   // src/display_pixels.js
   function displayPixels(w, h, scale2, dpr, high, enabled, cap3 = Infinity) {
-    const width3 = Math.floor(w * scale2), height2 = Math.floor(h * scale2);
-    const valid = width3 * height2 > 0 && width3 * height2 <= (high ? 56e5 : 36e5);
+    const width4 = Math.floor(w * scale2), height2 = Math.floor(h * scale2);
+    const valid = width4 * height2 > 0 && width4 * height2 <= (high ? 56e5 : 36e5);
     const limit4 = Math.sqrt((high ? 68e5 : 59e5) / Math.max(w * h, 1));
     const upper2 = enabled && valid ? Math.min(dpr, limit4, 2.5 * scale2, cap3) : scale2;
     const ratio = upper2 > scale2 * 1.03 ? upper2 : scale2;
-    return { width: width3, height: height2, ratio, screenW: Math.floor(w * ratio), screenH: Math.floor(h * ratio) };
+    return { width: width4, height: height2, ratio, screenW: Math.floor(w * ratio), screenH: Math.floor(h * ratio) };
   }
   var ScreenBudget = class {
     constructor() {
@@ -62309,7 +63023,7 @@ void main(){
 }`;
   function frameHistory(U) {
     const oldEye = new C(), inverse = new Wt(), sun = new C();
-    let read, write, ready = false, oldWet, oldExposure, lastStrength;
+    let read2, write, ready = false, oldWet, oldExposure, lastStrength;
     Object.assign(U, {
       previous: { value: null },
       resolved: { value: null },
@@ -62324,9 +63038,9 @@ void main(){
     };
     const dispose = () => {
       reset();
-      read?.dispose();
+      read2?.dispose();
       write?.dispose();
-      read = write = null;
+      read2 = write = null;
       U.previous.value = U.resolved.value = null;
     };
     return {
@@ -62336,9 +63050,9 @@ void main(){
         dispose();
         const target = () => new je(w, h, { type: Pn, depthBuffer: false });
         const gl2 = renderer.getContext();
-        read = target();
+        read2 = target();
         write = target();
-        for (const t of [read, write]) {
+        for (const t of [read2, write]) {
           renderer.setRenderTarget(t);
           if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
             renderer.setRenderTarget(null);
@@ -62354,7 +63068,7 @@ void main(){
         const continuous = ready && delta.lengthSq() < 64 && rot.elements[8] > 0.94 && Math.abs(oldWet - U.wet.value) < 0.18 && Math.abs(lastStrength - U.strength.value) < 0.25 && Math.abs(oldExposure - U.exposure.value) < 0.15 * U.exposure.value && sun.distanceToSquared(U.sunTint.value) < 0.05;
         U.reuse.value = continuous ? U.strength.value : 0;
         U.endOfRange.value = cam.far;
-        U.previous.value = read.texture;
+        U.previous.value = read2.texture;
         U.resolved.value = write.texture;
         return write;
       },
@@ -62366,8 +63080,8 @@ void main(){
         oldWet = U.wet.value;
         oldExposure = U.exposure.value;
         lastStrength = U.strength.value;
-        const tmp2 = read;
-        read = write;
+        const tmp2 = read2;
+        read2 = write;
         write = tmp2;
         ready = true;
       }
@@ -63148,7 +63862,7 @@ void main() {
   }
 
   // src/navy_visit.js
-  var road3 = [216467, 128201, 53.3];
+  var road4 = [216467, 128201, 53.3];
   var frigate = [
     { name: "Old Ironsides", eye: [216545.864, 128094.573, 2.116, 338.962, 10.36] },
     { name: "The anchors", eye: [216540.921, 128106.099, 4.1, 340.725, 7.329] },
@@ -63179,46 +63893,15 @@ void main() {
   var pierView = {
     id: "pier1",
     name: "Pier 1 at Charlestown Navy Yard",
-    road: road3,
+    road: road4,
     eye: wharf[0].eye,
     hours: 14.6,
     angles: wharf,
     berth: true
   };
   var navyViews = [
-    { id: "constitution", name: "USS Constitution", road: road3, eye: frigate[0].eye, hours: 14.365, angles: frigate, berth: true },
-    { id: "cassinyoung", name: "USS Cassin Young", road: road3, eye: destroyer[0].eye, hours: 8.958, angles: destroyer, berth: true }
-  ];
-
-  // src/wharf_visit.js
-  var road4 = [217176.59, 126770.582, 256.72];
-  function aim(name, x, y, z, tx2, ty2, tz) {
-    const dx3 = tx2 - x, dy3 = ty2 - y, k = 180 / Math.PI;
-    const yaw = (Math.atan2(dx3, dy3) * k + 360) % 360;
-    const pitch = Math.atan2(tz - z, Math.hypot(dx3, dy3)) * k;
-    return { name, eye: [217e3 + x, 126700 + y, z, yaw, pitch] };
-  }
-  var long = [
-    aim("Long Wharf", 238.6, 56.2, 11.6, 167.5, 78, 11.95),
-    aim("Custom House Block", 193.1, 54.38, 5.12, 159.37, 70.76, 9.97),
-    aim("The Chart House", 131.744, 46.391, 5.09, 110.85, 70.41, 7.98),
-    aim("The hotel terraces", -105, -12, 51, 2.44, 66.013, 12.16),
-    aim("The marina", 212.8, 182.14, 14.17, 160, 104, 9),
-    aim("Gate 3", 134, 50.5, 4.238, 140, 44.5, 3.641),
-    aim("The compass rose", 233.43, 66.53, 8.12, 233.55, 84.81, 3.997)
-  ];
-  var central = [
-    aim("The Aquarium plaza", 43.86, -43.471, 5.365, 93.638, -38.884, 8.02),
-    aim("Atlantic harbor seals", 81.213, -36.475, 5.067, 83.065, -29.301, 4.712),
-    aim("At the pool", 76.764, -28.991, 4.984, 78.821, -27.006, 4.92),
-    aim("The ticket windows", 69.183, -42.789, 5.02, 74.046, -37.402, 5.273),
-    aim("Simons Theatre", 82.155, -47.64, 5.084, 55.703, -67.436, 11.421),
-    aim("Central Wharf", 224.44, 24.832, 20.441, 129.519, -33.081, 10.32),
-    aim("The inner harbor", 266.826, -121.543, 64.553, 121.889, 3.264, 11.87)
-  ];
-  var wharfViews = [
-    { id: "longwharf", name: "Long Wharf", road: road4, hours: 10.284, angles: long, eye: long[0].eye, wharf: true },
-    { id: "aquarium", name: "New England Aquarium", road: road4, hours: 12.22, angles: central, eye: central[0].eye, wharf: true }
+    { id: "constitution", name: "USS Constitution", road: road4, eye: frigate[0].eye, hours: 14.365, angles: frigate, berth: true },
+    { id: "cassinyoung", name: "USS Cassin Young", road: road4, eye: destroyer[0].eye, hours: 8.958, angles: destroyer, berth: true }
   ];
 
   // src/visits.js
@@ -63752,8 +64435,8 @@ void main() {
         const r = $(id2).getBoundingClientRect();
         return [r.left - 4, r.top - 4, r.right + 4, r.bottom + 4];
       });
-      const p = g.player, w = g.world, fly = p.mode === "fly", walk = p.mode === "walk", here = p.here();
-      const mx2 = here.mx, my2 = here.my;
+      const p = g.player, w = g.world, fly = p.mode === "fly", walk = p.mode === "walk", here2 = p.here();
+      const mx2 = here2.mx, my2 = here2.my;
       const ti2 = w.townAt(mx2, my2);
       const t = ti2 ? g.meta.towns[ti2 - 1] : null;
       const glass3 = !t && w.zoneAt(mx2, my2) > -70;
@@ -63762,8 +64445,9 @@ void main() {
       let road5 = "";
       if (walk && g.northVisit?.floor) {
         $("h-town").textContent = "Boston";
-        $("h-county").textContent = "Charlestown Navy Yard";
-        road5 = "On foot at Pier 1";
+        const { id: id2, wharf: wharf2 } = g.northVisit;
+        $("h-county").textContent = wharf2 ? id2 === "aquarium" ? "Central Wharf" : "Long Wharf" : "Charlestown Navy Yard";
+        road5 = wharf2 ? harborPlace(id2, p.walk) : "On foot at Pier 1";
       } else if (walk) {
         const k = p.walk, d = w.nearestRoad(k.mx, k.my), nr2 = w._nr;
         const nm2 = d < nr2.hw + 4 && nr2.road >= 0 && nr2.reg.rCls[nr2.road] < 14 && g.names ? g.names[nr2.reg.rName[nr2.road]] : "";
@@ -63786,9 +64470,9 @@ void main() {
         this.cruiseShown = cr2;
         $("t-up").setAttribute("aria-pressed", String(cr2));
       }
-      const hd = ((p.viewYaw !== void 0 && (fly || walk) ? here.hdg : p.car.hdg) * 180 / Math.PI % 360 + 360) % 360;
+      const hd = ((p.viewYaw !== void 0 && (fly || walk) ? here2.hdg : p.car.hdg) * 180 / Math.PI % 360 + 360) % 360;
       $("h-hdg").textContent = DIRS[Math.round(hd / 45) % 8] + " " + Math.round(hd) + "\xB0";
-      const el = here.h;
+      const el = here2.h;
       $("h-elev").textContent = Math.round(el * 3.28084).toLocaleString() + " ft";
       const hrs = g.sky.hours, hh = Math.floor(hrs), mm = Math.floor((hrs - hh) * 60);
       const lf2 = g.sky.lampFrom(mx2, el);
@@ -64015,12 +64699,12 @@ void main() {
     // text, and a picture of the frame saved beside it, so "that bridge looks broken" comes with all it takes to see it
     report() {
       const g = this.g, p = g.player, c2 = p.car, f3 = p.fly, m = g.meta, fly = p.mode === "fly", walk = p.mode === "walk", w = g.world;
-      const here = p.here(), mx2 = here.mx, my2 = here.my, deg4 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1);
+      const here2 = p.here(), mx2 = here2.mx, my2 = here2.my, deg4 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1);
       const hdg = (c2.hdg * deg4 % 360 + 360) % 360;
       const url = this.viewLink(g.qualityName);
       const ti2 = w.townAt(mx2, my2), t = ti2 ? m.towns[ti2 - 1] : null;
       const [lon, lat] = lonLat(mx2 + m.E0, my2 + m.N0);
-      const el = here.h;
+      const el = here2.h;
       let reg = null, ri2 = -1, on2 = "";
       if (!fly && c2.road >= 0 && c2.reg) {
         reg = c2.reg;
@@ -64069,7 +64753,7 @@ void main() {
     // Out of the car and back in (X, or the touch pad's Walk button)
     toggleWalk() {
       const g = this.g, p = g.player;
-      if (g.northVisit?.berth && board2(g)) return;
+      if (board2(g)) return;
       if (p.mode === "fly") {
         this.toast("Land first (J), then X gets you out.");
         return;
@@ -64109,12 +64793,12 @@ void main() {
     modeButtons() {
       if (this.g.touch) this.updateVisitPanel();
       const mode = this.g.player.mode, flying = mode === "fly";
-      const ship = this.g.northVisit?.berth;
+      const ship = this.g.northVisit?.berth, wharf2 = this.g.northVisit?.wharf;
       const walking = !!this.g.northVisit?.floor;
       $("hud").classList.toggle("pierwalk", walking);
-      $("b-board").classList.toggle("hidden", !ship);
+      $("b-board").classList.toggle("hidden", !ship && !wharf2);
       $("b-board").textContent = walking ? "Views" : "Walk";
-      $("b-board").title = walking ? "Return to the ship views (X)" : "Walk on Pier 1 and the ships (X)";
+      $("b-board").title = walking ? "Return to the views (X)" : wharf2 ? "Walk along the harbor (X)" : "Walk on Pier 1 and the ships (X)";
       const trip = this.g.gardenTrip;
       $("b-cam").textContent = this.g.northVisit ? "Next view" : trip ? trip.ride ? "Lagoon" : "Ride" : "Camera";
       $("b-cam").title = this.g.northVisit ? "Next view (C)" : trip ? trip.ride ? "Watch from the lagoon (C)" : "Ride a Swan Boat (C)" : "Camera (C)";
@@ -64539,7 +65223,7 @@ void main() {
       }
       c2.restore();
       if (g.story) g.story.drawMap(c2, X3, Y4, dpr);
-      const p = g.player, here = p.here(), mx2 = here.mx, my2 = here.my, hd = here.hdg;
+      const p = g.player, here2 = p.here(), mx2 = here2.mx, my2 = here2.my, hd = here2.hdg;
       c2.save();
       c2.translate(X3(mx2), Y4(my2));
       c2.rotate(hd);
@@ -65867,17 +66551,17 @@ void main(){
     return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket + nose2 + jaw) * clamp5((1 - r) * 6);
   }
   function patch(t, h, m, wrap2 = false) {
-    let start = -1;
+    let start2 = -1;
     return (row) => {
       const i = t.xyz.length / 3, n6 = row.length;
       for (const [x, y, z] of row) t.vertex(x * 1e-3, y * 1e-3, z * 1e-3, h, m);
-      if (start !== -1) {
+      if (start2 !== -1) {
         for (let j = 0; j < n6 - (wrap2 ? 0 : 1); j++) {
           const l = (j + 1) % n6;
-          t.index.push(start + j, start + l, i + j, i + j, start + l, i + l);
+          t.index.push(start2 + j, start2 + l, i + j, i + j, start2 + l, i + l);
         }
       }
-      start = i;
+      start2 = i;
     };
   }
   function mask2(t, h, m, k) {
@@ -66193,7 +66877,7 @@ void main(){
     }
     // [height, radius across, radius fore/aft, forward offset, left offset, skinning]
     loft(bone, material, rows6, n6 = 10, soft = 1) {
-      const start = this.xyz.length / 3;
+      const start2 = this.xyz.length / 3;
       n6 = this.near ? n6 : Math.min(n6, 6);
       for (const [y, rx2, rz, z = 0, x = 0, mix7] of rows6) {
         for (let j = 0; j < n6; j++) {
@@ -66203,13 +66887,13 @@ void main(){
         }
       }
       for (let k = 1; k < rows6.length; k++) for (let i = 0; i < n6; i++) {
-        const a = start + n6 * (k - 1) + i, b2 = start + n6 * (k - 1) + (i + 1) % n6;
+        const a = start2 + n6 * (k - 1) + i, b2 = start2 + n6 * (k - 1) + (i + 1) % n6;
         this.index.push(a, b2, a + n6, a + n6, b2, b2 + n6);
       }
       for (let j = 0; j <= 1; j++) {
         const [y, , , z = 0, x = 0, mix7] = rows6[j * (rows6.length - 1)];
         const middle = this.vertex(x, y, z, bone, material, mix7);
-        const r = start + j * n6 * (rows6.length - 1);
+        const r = start2 + j * n6 * (rows6.length - 1);
         for (let i = 0; i < n6; i++) {
           const a = r + i, b2 = r + (i + 1) % n6;
           this.index.push(middle, j ? a : b2, j ? b2 : a);
@@ -66233,14 +66917,14 @@ void main(){
       const f3 = z.clone().sub(a).normalize();
       const u = f3.clone().cross(Math.abs(f3.y) > 0.9 ? new C(0, 0, 1) : new C(0, 1, 0)).normalize();
       const v2 = f3.clone().cross(u), w = new C();
-      const start = this.xyz.length / 3;
+      const start2 = this.xyz.length / 3;
       for (let j = 0; j < 2; j++) for (let i = 0; i < n6; i++) {
         const t = i * 2 * Math.PI / n6, sz = j ? s31 : r;
         w.copy(j ? z : a).addScaledVector(u, sz * Math.cos(t)).addScaledVector(v2, sz * Math.sin(t));
         this.vertex(w.x, w.y, w.z, b2, m);
       }
       for (let i = 0; i < n6; i++) {
-        const k = start + i, l = start + (i + 1) % n6;
+        const k = start2 + i, l = start2 + (i + 1) % n6;
         this.index.push(k, l, k + n6, k + n6, l, l + n6);
       }
     }
@@ -66735,15 +67419,15 @@ void main(){
     finish() {
       const runs = [];
       for (const l of this.lines) {
-        let start = 0;
+        let start2 = 0;
         for (let j = 0; j <= l.last + 1; j++) {
           if (j <= l.last && !l.blocked[j]) continue;
-          const metres = (j - 1 - start) * stride4;
+          const metres = (j - 1 - start2) * stride4;
           if (metres >= 12.4) {
-            const seed2 = hash2(Math.round(l.seed * 1073741824), start);
-            runs.push({ line: l, way: this, seed: seed2, begin: start * stride4 + 0.48, length: metres - 0.96 });
+            const seed2 = hash2(Math.round(l.seed * 1073741824), start2);
+            runs.push({ line: l, way: this, seed: seed2, begin: start2 * stride4 + 0.48, length: metres - 0.96 });
           }
-          start = j + 1;
+          start2 = j + 1;
         }
       }
       this.runs = runs;
@@ -67008,10 +67692,86 @@ void main(){
         a.width *= 0.921;
         a.stride *= route2.scale;
       }
+      if (route2.kind === "walk") a.passing = { side: 0, turn: 0, offset: 0, clock: null };
       if (route2.seal) a.gaze = {};
       walkers.push(a);
     }
     return { walkers, season: g.season, wet };
+  }
+
+  // src/wharf_passing.js
+  var spacing2 = 0.11;
+  function corridor(route2, floor2) {
+    const { baseX, baseY, dx: dx3, dy: dy3 } = route2.line;
+    const n6 = Math.ceil(route2.length / spacing2);
+    const band4 = new Float32Array((n6 + 1) * 2);
+    for (let i = 0; i <= n6; i++) {
+      const t = Math.min(i * spacing2, route2.length), x = wharfX + baseX + t * dx3, y = wharfY + baseY + t * dy3;
+      const z = altitude(route2, t) - (dy3 * t) ** 2 / (2 * R);
+      for (let j = 0; j < 2; j++) {
+        let w = 0;
+        for (let k = 0; k <= 13; k++) {
+          const d = (j ? 1 : -1) * k * 0.076;
+          if (Math.abs(floor2.surface(x - d * dy3, y + d * dx3) - z) > 0.078) break;
+          w = Math.max(0, Math.abs(d) - 0.107);
+        }
+        const q = 2 * i + j;
+        band4[q] = i > 0 ? Math.min(w, band4[q - 2] + 0.52 * spacing2) : 0;
+      }
+    }
+    band4[2 * n6] = band4[2 * n6 + 1] = 0;
+    for (let i = n6 * 2 - 1; i >= 0; i--) band4[i] = Math.min(band4[i], band4[i + 2] + 0.52 * spacing2);
+    return band4;
+  }
+  function width2(band4, t, j) {
+    const s31 = t / spacing2, i = Math.floor(s31), a = band4[2 * i + j], b2 = band4[2 * i + j + 2] || 0;
+    return a + (b2 - a) * (s31 - i);
+  }
+  function passOnWharf(track, time, step3, game2) {
+    const a = track.passing, { route: route2 } = track;
+    const walk = game2?.player?.mode === "walk" && game2.northVisit?.wharf && game2.player.walk;
+    const floor2 = walk && game2.northVisit.floor;
+    if (!floor2) {
+      a.clock = null;
+      a.side = a.offset = a.turn = 0;
+      return;
+    }
+    if (a.clock === time) return;
+    const dt = a.clock != null ? time - a.clock : 0;
+    a.clock = time;
+    if (dt < 0 || dt > 0.34) {
+      a.side = a.offset = a.turn = 0;
+      return;
+    }
+    const { baseX, baseY, dx: dx3, dy: dy3 } = route2.line;
+    const x = walk.mx - wharfX - baseX, y = walk.my - wharfY - baseY;
+    const t = step3.at, along3 = dx3 * x + dy3 * y - t, cross5 = dx3 * y - dy3 * x;
+    const gap3 = Math.abs(along3);
+    if (gap3 > 6.6 || Math.abs(cross5) > 3) {
+      if (!a.offset && !a.turn) {
+        a.side = 0;
+        return;
+      }
+    }
+    const band4 = a.band ?? (a.band = corridor(route2, floor2));
+    if (!a.side && gap3 < 5.8 && Math.abs(cross5) < 1.19) {
+      const meet = clamp2(t + 0.5 * along3, 0, route2.length);
+      const r = width2(band4, meet, 0) + cross5;
+      const l = width2(band4, meet, 1) - cross5;
+      a.side = r + 0.144 * step3.sign >= l ? -1 : 1;
+    }
+    const available = width2(band4, t, a.side > 0 ? 1 : 0);
+    const reach2 = 1 - smoothstep(1.273, step3.sign * along3 > 0 ? 5.8 : 4.41, gap3);
+    const aim2 = a.side * Math.min(available, reach2 * clamp2(0.923 + cross5 * a.side, 0, 0.89));
+    const velocity = Math.min(0.97, track.speed * 0.61) * step3.pace;
+    const shift = clamp2((aim2 - a.offset) * (1 - Math.exp(-dt * 5.75)), -dt * velocity, dt * velocity);
+    const offset3 = clamp2(a.offset + shift, -available, available);
+    const angle2 = dt > 0 ? Math.atan((offset3 - a.offset) * step3.sign / (dt * track.speed)) : 0;
+    a.turn += (clamp2(angle2, -0.537, 0.537) - a.turn) * (1 - Math.exp(-dt * 6.1));
+    a.offset = Math.abs(offset3) < 1e-4 ? 0 : offset3;
+    if (gap3 > 4.41 && !a.offset && Math.abs(a.turn) < 5e-3) {
+      a.side = a.turn = 0;
+    }
   }
 
   // src/bus_timetable.js
@@ -67062,11 +67822,11 @@ void main(){
       p.bars = p.bars.map(([s31, phase]) => ({ s: s31 / 100, phase }));
       const trips = [];
       for (const entry of p.trips) {
-        const start = entry[1] - hold(p, 0, entry);
-        const trip = { p, entry, start, offset: cursor };
+        const start2 = entry[1] - hold(p, 0, entry);
+        const trip = { p, entry, start: start2, offset: cursor };
         const until = trip.end = readTimes(trip);
         trips.push(trip);
-        for (let b2 = Math.floor(start / BUCKET); b2 <= Math.floor(until / BUCKET); b2++)
+        for (let b2 = Math.floor(start2 / BUCKET); b2 <= Math.floor(until / BUCKET); b2++)
           bins[(b2 + bins.length) % bins.length].push(trip);
         cursor += 2 * (p.stops.length - 1);
       }
@@ -67431,7 +68191,7 @@ void main(){
       }
       m.premultiply(parent);
     }
-    position(track, time, cam) {
+    position(track, time, cam, game2) {
       const { route: route2, height: height2 } = track;
       const { line, way: way2, begin } = route2;
       if (route2.kind === "stand") {
@@ -67449,11 +68209,23 @@ void main(){
         this.step.sign = 1;
       } else if (route2.ride) boardStep(track, this.step);
       else travel(track, time, this.step);
-      const { at: at5, yaw } = this.step;
+      const { at: at5 } = this.step;
+      let yaw = this.step.yaw;
       const { co: co3, sn: sn4, c: c2 } = way2;
       const q = line.curve ? curveFrame(line, begin + at5, this.step) : line;
       const d = line.curve ? 0 : begin + at5;
-      const x = q.x + q.dx * d, y = q.y + q.dy * d, z = altitude(route2, at5);
+      let x = q.x + q.dx * d, y = q.y + q.dy * d, z = altitude(route2, at5);
+      if (track.passing) {
+        passOnWharf(track, time, this.step, game2);
+        const { offset: offset3, turn } = track.passing;
+        if (offset3) {
+          x -= q.dy * offset3;
+          y += q.dx * offset3;
+          yaw += turn;
+          const h = game2.northVisit.floor.surface(217e3 + q.baseX + x, 126700 + q.baseY + y);
+          if (Math.abs(h - z) < 0.1) z += (h - z) * Math.min(1, Math.abs(offset3) * 4);
+        }
+      }
       const tx2 = c2[0] - cam[0] + x, ty2 = c2[1] - cam[1] + sn4 * y + co3 * z, tz = c2[2] - cam[2] - co3 * y + sn4 * z;
       const u = q.dx * Math.cos(yaw) - q.dy * Math.sin(yaw);
       const v2 = q.dy * Math.cos(yaw) + q.dx * Math.sin(yaw);
@@ -67482,7 +68254,7 @@ void main(){
     // planted shoes, then reach over the edge of the 747 mm table. Use
     // one shoulder rotation per arm, keeping a gesturing elbow attached.
     sit(track, t) {
-      const { height: height2, width: width3, seed: seed2, variant } = track;
+      const { height: height2, width: width4, seed: seed2, variant } = track;
       const root = this.body, joint = this.matrix;
       const { table: table2, seat: seat3, bench, facing } = track.route.chair;
       const y = (bench ? 0.476 : 0.446) / height2 + 0.108;
@@ -67494,8 +68266,8 @@ void main(){
       const lean = 0.035 + 0.139 * seed2 + 0.028 * Math.sin(0.854 * now2) + (reading ? 0.118 : 0.049 * speaking);
       const attention = Math.sin(0.721 * now2 + 1.766 * seed2);
       const nod = 0.073 * Math.sin(1.241 * now2) + 0.034 * Math.sin(2.91 * now2);
-      this.joint(JOINT.hip, root, 0, y, 0, 0, 0, 0, width3, 1, width3);
-      this.joint(JOINT.spine, root, 0, y + 0.112, 0, lean, 0, 0, width3, 1 + breath, width3);
+      this.joint(JOINT.hip, root, 0, y, 0, 0, 0, 0, width4, 1, width4);
+      this.joint(JOINT.spine, root, 0, y + 0.112, 0, lean, 0, 0, width4, 1 + breath, width4);
       this.joint(JOINT.neck, joint[JOINT.spine], 0, 0.422, 5e-3, -0.071);
       this.joint(
         JOINT.head,
@@ -67506,15 +68278,15 @@ void main(){
         nod + (reading ? 0.519 : 0.011),
         (reading ? 0.067 : 0.269) * attention + 0.127 * Math.sin(1.349 * now2) + (bench ? facing * (0.589 + 0.21 * Math.cos(clock * 3.14)) : 0),
         -0.071 * attention,
-        1 / Math.sqrt(width3),
+        1 / Math.sqrt(width4),
         1,
-        1 / Math.sqrt(width3)
+        1 / Math.sqrt(width4)
       );
       for (let j = 0; j < 2; j++) {
-        const side3 = j ? 1 : -1, x = side3 * 0.103 * width3, b2 = JOINT.thigh + j * 6;
+        const side3 = j ? 1 : -1, x = side3 * 0.103 * width4, b2 = JOINT.thigh + j * 6;
         const toe = 0.382 + 0.058 * Math.cos(42 * seed2 + 4.14 * j);
         const leg2 = legAngles(y - footBase, toe, this.feet[j]);
-        this.joint(b2, root, x, y, 0, leg2.upper, 0, 0, width3, 1, width3);
+        this.joint(b2, root, x, y, 0, leg2.upper, 0, 0, width4, 1, width4);
         this.joint(
           b2 + 1,
           root,
@@ -67524,13 +68296,13 @@ void main(){
           leg2.lower,
           0,
           0,
-          width3,
+          width4,
           1,
-          width3
+          width4
         );
         this.joint(b2 + 2, root, x, footBase, toe, 0, 0.184 * side3);
         const gesture = speaking * Math.max(0, Math.cos(2.081 * now2 + j * 3.14159) + 0.09 * Math.cos(5.38 * now2) - 0.17);
-        const arm = side3 * (variant === 3 ? 0.209 : variant === 1 ? 0.179 : 0.197) * width3;
+        const arm = side3 * (variant === 3 ? 0.209 : variant === 1 ? 0.179 : 0.197) * width4;
         const sy3 = y + 0.112 + 0.342 * (1 + breath) * Math.cos(lean) - 9e-3 * Math.sin(lean);
         const sz = 0.342 * (1 + breath) * Math.sin(lean) + 9e-3 * Math.cos(lean);
         const bend = 0.218 + 0.142 * Math.sin(32 * seed2 + 3.4 * j) + 0.103 * gesture;
@@ -67538,8 +68310,8 @@ void main(){
         const wrist = (bench ? 0.649 : 0.789) / height2 + (bench ? 0.257 : 0.177) * gesture + 4e-3 * attention;
         const pitch = -Math.PI / 2 - Math.asin(clamp2((wrist - ey2) / LENGTH.forearm, -0.61, 0.934));
         const yaw = -side3 * (reading ? 0.061 : bench ? 0.253 + 0.048 * attention : 0.182 + 0.079 * attention);
-        this.joint(b2 + 3, root, arm, sy3, sz, -bend, 0, 0, width3, 1, width3);
-        this.joint(b2 + 4, root, arm, ey2, ez, pitch, yaw, 0, width3, 1, width3);
+        this.joint(b2 + 3, root, arm, sy3, sz, -bend, 0, 0, width4, 1, width4);
+        this.joint(b2 + 4, root, arm, ey2, ez, pitch, yaw, 0, width4, 1, width4);
         this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, -Math.PI / 2 - pitch - 0.394 * gesture, side3 * 1.34, side3 * 0.093);
       }
       return this.matrix;
@@ -67547,7 +68319,7 @@ void main(){
     solve(track, time) {
       if (track.route.chair) return this.sit(track, time);
       const { hip, spine, neck: neck2, head } = JOINT;
-      const { route: route2, height: height2, width: width3, variant, seed: seed2 } = track;
+      const { route: route2, height: height2, width: width4, variant, seed: seed2 } = track;
       const { strength: k, phase, at: at5, sign } = this.step;
       const waiting = route2.kind === "stand" && route2.role !== "desk";
       const settle = waiting ? Math.sin(seed2 * 81.83) : 0;
@@ -67574,7 +68346,7 @@ void main(){
           const q = this.step, b2 = curveFrame(route2.line, route2.begin + at5 + height2 * f3.anchor * sign, this.pivot);
           const dx3 = (b2.x - q.x) * sign / height2, dy3 = (b2.y - q.y) * sign / height2;
           const c2 = q.dx * b2.dx + q.dy * b2.dy, s31 = q.dx * b2.dy - q.dy * b2.dx;
-          const x = (j === 0 ? -1 : 1) * 0.093 * width3;
+          const x = (j === 0 ? -1 : 1) * 0.093 * width4;
           const reach2 = f3.z - f3.anchor;
           f3.across = k * (q.dx * dy3 - q.dy * dx3 + x * (c2 - 1) + reach2 * s31);
           f3.z += k * (q.dx * dx3 + q.dy * dy3 - x * s31 + reach2 * c2 - f3.z);
@@ -67585,7 +68357,7 @@ void main(){
         h = Math.min(h, f3.y + Math.sqrt(Math.max(0.1, (LENGTH.leg + LENGTH.calf - 3e-3) ** 2 - z * z - sway * sway)));
       }
       const root = this.body, joint = this.matrix;
-      this.joint(hip, root, sway, h, 0, 0.015, swingHip, 0.038 * left2, width3, 1, width3);
+      this.joint(hip, root, sway, h, 0, 0.015, swingHip, 0.038 * left2, width4, 1, width4);
       const office = variant === 3;
       const movement = 1 + 0.195 * Math.sin(41 * seed2);
       const gaze = track.gaze, clerk = route2.role === "desk";
@@ -67593,7 +68365,7 @@ void main(){
       const chestYaw = 0.104 * settle + 0.052 * shift + 0.112 * movement * swing - 0.01 + (gaze?.yaw || 0) * 0.372;
       const roll = -0.035 * left2 - 0.027 * settle - 0.021 * shift;
       const breath = 3e-3 * Math.sin(time * 2.39 + seed2 * 8);
-      this.joint(spine, root, sway, h + 0.112, 0, 0.021 + 0.027 * seed2 + 0.036 * k + (gaze?.pitch || 0) * 0.234 + 0.082 * handover, chestYaw, roll, width3, 1 + breath, width3);
+      this.joint(spine, root, sway, h + 0.112, 0, 0.021 + 0.027 * seed2 + 0.036 * k + (gaze?.pitch || 0) * 0.234 + 0.082 * handover, chestYaw, roll, width4, 1 + breath, width4);
       this.joint(neck2, joint[spine], 0, 0.422, 5e-3, -0.036, 0, -0.76 * roll);
       const focus = 0.5 + 0.5 * Math.sin(time * 0.73 + seed2 * 57.2);
       const look2 = 0.095 * Math.sin(0.963 * time + seed2 * 38) + 0.61 * Math.sin(time * 1.463 + seed2 * 11) * (1 - k) + 0.256 * Math.sin(time * 0.697 + seed2 * 7.13) * smoothstep(0.724, 1, focus);
@@ -67606,17 +68378,17 @@ void main(){
         0.024 * Math.sin(time * 1.019 + seed2 * 7) - 0.019 + (gaze?.pitch || 0) + (clerk ? 0.217 - 0.141 * handover : 0),
         (gaze ? gaze.yaw + 0.057 * look2 : clerk ? 0.216 + 0.204 * look2 - 0.324 * handover : route2.role === "queue" ? look2 * 0.52 : look2) - chestYaw,
         -0.019 * Math.sin(1.84 * time + seed2),
-        1 / Math.sqrt(width3),
+        1 / Math.sqrt(width4),
         1,
-        1 / Math.sqrt(width3)
+        1 / Math.sqrt(width4)
       );
       for (let j = 0; j < 2; j++) {
         const side3 = j === 0 ? -1 : 1, f3 = this.feet[j], b2 = JOINT.thigh + j * 6;
-        const x = side3 * 0.093 * width3;
+        const x = side3 * 0.093 * width4;
         const lateral = sway - f3.across;
         legAngles(Math.hypot(h - f3.y, lateral), f3.z - f3.hipZ, f3);
         const lean = this.roll.makeRotationZ(Math.atan2(-lateral, h - f3.y)).setPosition(x + sway, h, f3.hipZ).premultiply(root);
-        this.joint(b2, lean, 0, 0, 0, f3.upper, 0, 0, width3, 1, width3);
+        this.joint(b2, lean, 0, 0, 0, f3.upper, 0, 0, width4, 1, width4);
         this.joint(
           b2 + 1,
           lean,
@@ -67626,9 +68398,9 @@ void main(){
           f3.lower,
           0,
           0,
-          width3,
+          width4,
           1,
-          width3
+          width4
         );
         this.joint(b2 + 2, root, x + f3.across, f3.y, f3.z, f3.pitch, f3.yaw - side3 * 0.047);
         const arm = -side3 * (0.32 * movement * Math.cos(p - 0.18) + 0.041 * Math.cos(2 * p + 0.617)) * k;
@@ -68182,7 +68954,7 @@ void main(){
     const rand = () => hash2(Math.floor(seed2 * 1e8), i++);
     const list2 = season === 4 ? [4, 1, 4, 0, 4, 4, 1] : wet || season === 3 ? [0, 1, 4, 3, 0, 4, 1] : season === 2 ? [3, 0, 4, 1, 1, 0, 2] : [0, 1, 2, 3, 1, 0, 2, 3];
     const variant = forced ?? list2[Math.floor(rand() * list2.length)];
-    const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width3 = 0.88 + 0.276 * rand();
+    const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width4 = 0.88 + 0.276 * rand();
     const speed = (1.04 + 0.46 * rand()) * (variant === 2 ? 1.154 : 1);
     const wait = 1.884 + rand() * 2.958;
     const stride5 = Math.min(1.49, 1.027 + 0.276 * speed) * height2;
@@ -68192,7 +68964,7 @@ void main(){
       seed: seed2,
       variant,
       height: height2,
-      width: width3,
+      width: width4,
       speed,
       wait,
       stride: stride5,
@@ -68443,7 +69215,7 @@ void main(){
         const older = game2.U.uHistoric.value & 8 && way2 !== this.park && way2 !== this.cafe;
         for (const a of way2.walkers) {
           if (older && terraceConflict(a.route)) continue;
-          const p = this.pose.position(a, clock, cam), d2 = p.lengthSq();
+          const p = this.pose.position(a, clock, cam, game2), d2 = p.lengthSq();
           const forward = -(view[2] * p.x + view[6] * p.y + view[10] * p.z);
           if (d2 > this.range * this.range || forward < -8) continue;
           if (a.arrival === null) a.arrival = clock;
@@ -68455,7 +69227,7 @@ void main(){
       if (!this.uniform) this.allocate();
       list2.sort((a, b2) => a.distance - b2.distance || a.seed - b2.seed);
       for (const a of list2) {
-        const p = this.pose.position(a, clock, cam), d = a.distance;
+        const p = this.pose.position(a, clock, cam, game2), d = a.distance;
         let opacity = day * smoothstep(0.37, 1.15, d) * smoothstep(0, 0.535, game2.paused ? 1 : clock - a.arrival) * (1 - smoothstep(0.77 * this.range, this.range, d));
         if (car2) {
           const x = game2.camMap[0] - car2.mx + p.x;
@@ -68502,7 +69274,7 @@ void main(){
 
   // src/bus_clearance.js
   var length2 = 6.28;
-  var width2 = 1.36;
+  var width3 = 1.36;
   function yieldToCoaches(c2, buses, fx2, fy2, now2, dt, vt) {
     let shift = 0;
     const last = c2.passing || 0;
@@ -68513,7 +69285,7 @@ void main(){
       const dot4 = b2.fx * fx2 + b2.fy * fy2, along3 = x * fx2 + y * fy2;
       const side3 = x * fy2 - y * fx2, offset3 = x * b2.fy - y * b2.fx;
       const cosine = Math.abs(dot4), sine = Math.abs(b2.fx * fy2 - b2.fy * fx2);
-      const half2 = width2 * sine + length2 * cosine;
+      const half2 = width3 * sine + length2 * cosine;
       if (cosine > 0.74) {
         const lateral = -(side3 + Math.sign(dot4) * offset3) * 0.5;
         const distance = Math.abs(lateral);
@@ -68528,7 +69300,7 @@ void main(){
         if (dot4 < 0 && distance >= 1.78) continue;
       }
       if (along3 <= 0.1 || along3 > 18 + c2.v * 1.82) continue;
-      if (Math.abs(side3) > width2 * cosine + length2 * sine + 1.18 + 0.022 * along3) continue;
+      if (Math.abs(side3) > width3 * cosine + length2 * sine + 1.18 + 0.022 * along3) continue;
       const gap3 = along3 - half2 - 4.22;
       vt = Math.min(vt, Math.max(0, gap3 / 1.65));
       if (dot4 > 0.65 && along3 > 6.5 && along3 < 16) {
@@ -68550,7 +69322,7 @@ void main(){
     for (let j = 0; j < 4; j++) {
       const ax3 = j === 0 ? b2.fx : j === 1 ? b2.fy : j === 2 ? fx2 : fy2;
       const ay2 = j === 0 ? b2.fy : j === 1 ? -b2.fx : j === 2 ? fy2 : -fx2;
-      const span8 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width2 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width2 * sine : w + width2 * cosine + length2 * sine;
+      const span8 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width3 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width3 * sine : w + width3 * cosine + length2 * sine;
       const d = x * ax3 + y * ay2, depth2 = span8 - Math.abs(d);
       if (depth2 <= 0) return 0;
       if (depth2 < min) {
@@ -68591,14 +69363,14 @@ void main(){
   function insideLane(reg, ri2, dir, pick, sides3) {
     const ps2 = daySides(reg, ri2, sides3);
     const hw = reg.rHw[ri2], left2 = -hw + (ps2 & 2 ? 2.16 : 0.1), right2 = hw - (ps2 & 1 ? 2.16 : 0.1);
-    const one = !!(reg.rFlags[ri2] & 1), width3 = (right2 - left2) / (one ? 1 : 2);
+    const one = !!(reg.rFlags[ri2] & 1), width4 = (right2 - left2) / (one ? 1 : 2);
     const n6 = Math.max(1, Math.min(
-      Math.floor(width3 / 2.8),
+      Math.floor(width4 / 2.8),
       one ? reg.rLanes[ri2] || 9 : (reg.rLanes[ri2] || 2) >> 1
     ));
     const k = Math.min(n6 - 1, Math.floor(n6 * pick));
-    if (one) return left2 + (k + 0.5) * width3 / n6;
-    return dir * (left2 + right2) / 2 + Math.min((k + 0.5) * width3 / n6, 1.75 + k * 3.5);
+    if (one) return left2 + (k + 0.5) * width4 / n6;
+    return dir * (left2 + right2) / 2 + Math.min((k + 0.5) * width4 / n6, 1.75 + k * 3.5);
   }
   function trafficLane(reg, ri2, dir, pick, sides3, day) {
     const hw = reg.rHw[ri2], fl = reg.rFlags[ri2], lanes = reg.rLanes[ri2];
@@ -68862,11 +69634,11 @@ void main(){
   function obstacleLimit(c2, g, runs) {
     const look2 = 19 + c2.v * (1.7 + c2.v / 4.2);
     let limit4 = Infinity;
-    const ahead = (x, y, z, half2, width3, v2 = 0) => {
+    const ahead = (x, y, z, half2, width4, v2 = 0) => {
       const dx3 = x - c2.mx, dy3 = y - c2.my;
       if (Math.abs(dx3) > look2 || Math.abs(dy3) > look2 || Math.abs(z - c2.h) > 2.7) return;
       const along3 = dx3 * c2.fx + dy3 * c2.fy;
-      if (along3 < 0.8 || along3 > look2 || Math.abs(dx3 * c2.fy - dy3 * c2.fx) > 1.3 + width3) return;
+      if (along3 < 0.8 || along3 > look2 || Math.abs(dx3 * c2.fy - dy3 * c2.fx) > 1.3 + width4) return;
       const gap3 = Math.max(0, along3 - HALF2 - half2 - 1.5);
       limit4 = Math.min(limit4, Math.sqrt(v2 * v2 + 4.5 * gap3), gap3 / 1.3);
     };
@@ -69090,19 +69862,19 @@ void main(){
           considered.add(k);
           const ax3 = r.px[k] - cx2, ay2 = r.py[k] - cy2, bx2 = r.px[k + 1] - cx2, by2 = r.py[k + 1] - cy2;
           if (Math.min(ax3, bx2) > radius3 || Math.max(ax3, bx2) < -radius3 || Math.min(ay2, by2) > radius3 || Math.max(ay2, by2) < -radius3) continue;
-          const first = r.rStart[ri2], start = r.cum[first], end2 = r.cum[first + r.rCount[ri2] - 1];
+          const first = r.rStart[ri2], start2 = r.cum[first], end2 = r.cum[first + r.rCount[ri2] - 1];
           const length4 = r.cum[k + 1] - r.cum[k];
-          if (length4 < 0.1 || end2 - start < 38) continue;
-          const lo3 = Math.max(r.cum[k], start + 8), hi3 = Math.min(r.cum[k + 1], end2 - 8);
+          if (length4 < 0.1 || end2 - start2 < 38) continue;
+          const lo3 = Math.max(r.cum[k], start2 + 8), hi3 = Math.min(r.cum[k + 1], end2 - 8);
           if (hi3 <= lo3) continue;
           if (!gaps.has(ri2)) gaps.set(ri2, rate(r, ri2, x + (ax3 + bx2) * 0.5, wrapY(y + (ay2 + by2) * 0.5)));
-          const spacing2 = gaps.get(ri2);
-          if (!(spacing2 > 0 && Number.isFinite(spacing2))) continue;
+          const spacing3 = gaps.get(ri2);
+          if (!(spacing3 > 0 && Number.isFinite(spacing3))) continue;
           const shift = hash2(ri2 + 907, Math.floor(r.x0) + 11 * Math.floor(r.y0));
-          const interval = Math.max(10, spacing2);
+          const interval = Math.max(10, spacing3);
           const seed2 = shift * 4294967296 | 0;
-          const idx = Math.ceil((lo3 - start) / interval - shift - 0.23);
-          for (let q = idx, mid3 = start + (idx + shift) * interval; mid3 < hi3 + 0.23 * interval; q++, mid3 += interval) {
+          const idx = Math.ceil((lo3 - start2) / interval - shift - 0.23);
+          for (let q = idx, mid3 = start2 + (idx + shift) * interval; mid3 < hi3 + 0.23 * interval; q++, mid3 += interval) {
             const s31 = mid3 + interval * 0.46 * (hash2(seed2, q * 5 + 4) - 0.5);
             if (s31 < lo3 || s31 >= hi3) continue;
             const u = (s31 - r.cum[k]) / length4, dx3 = ax3 + (bx2 - ax3) * u, dy3 = ay2 + (by2 - ay2) * u;
@@ -69702,7 +70474,7 @@ void main(){
       const buses = this.game.buses?.runs;
       if (buses?.length) this.resolve(pc2, buses, 6.25, 1.3, 10);
     }
-    resolve(pc2, vehicles, half2, width3, reach2) {
+    resolve(pc2, vehicles, half2, width4, reach2) {
       const HL = 2.3, HW2 = 0.95;
       for (const c2 of vehicles) {
         const dx3 = pc2.mx - c2.mx, dy3 = wrapD(pc2.my - c2.my);
@@ -69712,7 +70484,7 @@ void main(){
         let best = 1e9, bx2 = 0, by2 = 0;
         for (const [ax3, ay2] of axes2) {
           const ra2 = HL * Math.abs(af2[0] * ax3 + af2[1] * ay2) + HW2 * Math.abs(af2[1] * ax3 - af2[0] * ay2);
-          const rb = half2 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width3 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
+          const rb = half2 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width4 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
           const sep = dx3 * ax3 + dy3 * ay2, ov2 = ra2 + rb - Math.abs(sep);
           if (ov2 <= 0) {
             best = -1;
@@ -70160,7 +70932,7 @@ void main(){
   var up6 = [];
   var origin4 = [];
   var A = new Float32Array(9);
-  function poseGull(p, shape, cam, position2, normal3, start = 0) {
+  function poseGull(p, shape, cam, position2, normal3, start2 = 0) {
     const { x, y, z, h, pitch, bank } = p;
     cyl(x, y, z, origin4);
     frame(y, e, north6, up6);
@@ -70178,7 +70950,7 @@ void main(){
     const s31 = p.scale;
     const src = shape.p, N3 = shape.n;
     for (let k = 0; k < shape.count; k++) {
-      const j = k * 3, d = start + j;
+      const j = k * 3, d = start2 + j;
       let a = src[j], b2 = src[j + 1], c2 = src[j + 2], nx2 = N3[j], ny2 = N3[j + 1], nz = N3[j + 2];
       const side3 = shape.joints[k];
       if (side3) {
@@ -71247,8 +72019,8 @@ void main(){
       const rate = (b2.kind === "ship" ? 0.035 : 0.3) * (b2.v / Math.max(K.v, 1) + 0.25);
       b2.wob += dt * 0.07;
       b2.hdg += (b2.turn * rate + Math.sin(b2.wob * 2.3 + b2.hash * 9) * 0.012) * dt;
-      const here = depth2(0, 0);
-      b2.aground = here > -8 ? b2.aground + dt : 0;
+      const here2 = depth2(0, 0);
+      b2.aground = here2 > -8 ? b2.aground + dt : 0;
       if (b2.aground > 4) b2.dying = true;
       const vt = b2.dying ? 0 : b2.vmax * (b2.turn ? 0.6 : 1);
       b2.v += clamp2(vt - b2.v, -0.8 * dt, 0.5 * dt);
@@ -73124,10 +73896,10 @@ void main(){
     caption(g, "T   " + fleet, 916, y + 38, 149, 41, "#922d28");
   }
   function callCaption(c2) {
-    const here = c2.clock <= c2.at.depart || !c2.next;
-    const stop2 = here ? c2.at : c2.next;
+    const here2 = c2.clock <= c2.at.depart || !c2.next;
+    const stop2 = here2 ? c2.at : c2.next;
     const name = c2.trip.p.stops[stop2.i][3] || c2.trip.p.head;
-    return [here ? "NOW AT" : "NEXT STOP", name.toUpperCase()];
+    return [here2 ? "NOW AT" : "NEXT STOP", name.toUpperCase()];
   }
   function writeCall(g, [mode, name]) {
     field(g, 0, 896, 782, 64, "#040808");
@@ -78112,23 +78884,23 @@ void main() {
         setLanes(M2);
       }).catch(() => {
       }) : null;
-      let start = meta.starts[0], named = false;
+      let start2 = meta.starts[0], named = false;
       const hash4 = (location.hash || "").replace("#", "").toLowerCase();
       if (hash4) {
         const s31 = meta.starts.find((s32) => slug(s32.n).startsWith(hash4));
         if (s31) {
-          start = s31;
+          start2 = s31;
           named = true;
         }
       }
       if (params.get("at")) {
         const a = params.get("at").split(",").map(Number);
-        start = { n: "", x: a[0], y: a[1], hdg: a[2] || 0 };
+        start2 = { n: "", x: a[0], y: a[1], hdg: a[2] || 0 };
         named = true;
       }
       const num = (v2) => v2 !== null && v2 !== "" && isFinite(+v2), lvl = num(params.get("h")) ? +params.get("h") : NaN;
       if (named && params.get("at") && lvl === lvl) {
-        start.h = lvl;
+        start2.h = lvl;
         this.exactStart = true;
       }
       const fl = (params.get("fly") || "").split(",");
@@ -78139,16 +78911,16 @@ void main() {
         const spot = visits.find((s31) => s31.id === params.get("view"));
         if (spot) {
           const [x, y, hdg] = spot.road;
-          start = { n: spot.name, x, y, hdg };
+          start2 = { n: spot.name, x, y, hdg };
           named = true;
           this.openView = spot;
         }
       }
       const saved = named || params.get("fresh") ? null : this.loadSaved();
-      if (saved) start = { n: "", x: saved.cx, y: saved.cy, hdg: saved.hdg, h: saved.ch };
-      this.startName = start.n.split(",")[0];
+      if (saved) start2 = { n: "", x: saved.cx, y: saved.cy, hdg: saved.hdg, h: saved.ch };
+      this.startName = start2.n.split(",")[0];
       const firstPacks = /* @__PURE__ */ new Map();
-      const streetReady = this.loadRegion(Math.floor(start.x / RS5), Math.floor(wrapY(start.y) / RS5), firstPacks);
+      const streetReady = this.loadRegion(Math.floor(start2.x / RS5), Math.floor(wrapY(start2.y) / RS5), firstPacks);
       if (F.shoulders) fetchRetry(vurl("data/" + F.shoulders.file)).then((r) => r.json()).then((j) => {
         const M2 = /* @__PURE__ */ new Map();
         for (const [k, v2] of Object.entries(j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, rec2]) => [+ri2, rec2])));
@@ -78377,9 +79149,9 @@ void main() {
         for (const worker of this.workers) worker.postMessage({ type: "prefetch", regions: [], firstPacks });
         firstPacks.clear();
       }
-      if (saved) this.player.place(start.x, start.y, start.hdg, false, start.h);
-      else if (this.exactStart) this.player.place(start.x, start.y, start.hdg, false, start.h, true);
-      else this.player.place(start.x, start.y, start.hdg, true);
+      if (saved) this.player.place(start2.x, start2.y, start2.hdg, false, start2.h);
+      else if (this.exactStart) this.player.place(start2.x, start2.y, start2.hdg, false, start2.h, true);
+      else this.player.place(start2.x, start2.y, start2.hdg, true);
       if (params.get("lights") !== "0") this.lights.load();
       if (params.get("sky") !== "0") this.skyline.load();
       if (params.get("masts") !== "0") this.structures.load();
@@ -78450,12 +79222,12 @@ void main() {
       this.U.uShadowInfo2 = { value: new C(0, 0, 0) };
       this.shadowOn = S2 > 0;
       if (!S2) return;
-      const width3 = this.roadSun ? S2 : 2 * S2;
-      const dt = new ei(width3, S2);
+      const width4 = this.roadSun ? S2 : 2 * S2;
+      const dt = new ei(width4, S2);
       dt.type = xn;
       dt.compareFunction = ku;
       dt.magFilter = dt.minFilter = ye;
-      this.shadowRT = new je(width3, S2, {
+      this.shadowRT = new je(width4, S2, {
         format: Rl,
         depthTexture: dt,
         depthBuffer: true,
@@ -79145,7 +79917,7 @@ void main() {
         this.preparedView = this.openView = null;
         this.ui.modeButtons();
         this.ui.toast(name);
-        if (this.northVisit?.berth && params.get("walk") === "1") this.ui.toggleWalk();
+        if ((this.northVisit?.berth || this.northVisit?.wharf) && params.get("walk") === "1") this.ui.toggleWalk();
         return;
       }
       this.player.mode = "drive";
@@ -79183,7 +79955,7 @@ void main() {
           if (arrived && current()) {
             this.ui.modeButtons();
             this.ui.toast(spot.name);
-            if (this.northVisit?.berth && params.get("walk") === "1") this.ui.toggleWalk();
+            if ((this.northVisit?.berth || this.northVisit?.wharf) && params.get("walk") === "1") this.ui.toggleWalk();
           }
         }).catch(() => {
           if (current()) this.ui.toast("Open Map to try this view again.");
