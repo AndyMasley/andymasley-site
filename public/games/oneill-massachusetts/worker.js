@@ -177,13 +177,13 @@
       if (!panels || !bays) continue;
       if (shop && !measured2 && fh >= 2.97 && bw >= 2.55) {
         const sill2 = found + 0.55, head2 = found + Math.min(fh - 0.75, 2.9);
-        const cap3 = head2 - 0.397;
+        const cap2 = head2 - 0.397;
         for (let i = 0; i < nb; i++) {
           const x = (i + 0.5) * bw, r = bw * 0.5 - 0.22;
           if (x - r - 0.115 < lo2 || x + r + 0.115 > hi2) continue;
           const entry = !mapped && door >= 0 && Math.abs(x - door) < 0.025;
           if (!entry && blocks(x, r + 0.09)) continue;
-          const rail = entry ? found + 2.05 : cap3;
+          const rail = entry ? found + 2.05 : cap2;
           for (const dir of [-1, 1]) {
             put2(x + dir * (r + 0.043), 0.085, sill2 - 0.092, head2, 0.064, CASING);
             if (entry) {
@@ -4051,7 +4051,7 @@
   var FOUND2 = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
   var KNEE = [0, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6];
   var PITCH = [0.62, 0.95, 0.38, 0, 0.5, 0.75, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.6];
-  var rooflike = (top, eave2, planes2, cap3) => planes2 > 1 && eave2 <= 0.75 * top && top <= 1.35 * cap3;
+  var rooflike = (top, eave2, planes2, cap2) => planes2 > 1 && eave2 <= 0.75 * top && top <= 1.35 * cap2;
   var MOST = [2, 1, 1, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3];
   function wallHeight(cls, lev) {
     if (cls === GARAGE) return 2.8;
@@ -4182,10 +4182,10 @@
     }
     return p;
   }
-  function judge(ns, cap3, kept, shafts, ridge2) {
+  function judge(ns, cap2, kept, shafts, ridge2) {
     let main = -1, tot = 0, n = 0;
     for (let i = 0; i < ns; i++) {
-      bad[i] = !kept && hi[i] > cap3 && !rooflike(hi[i], lo[i], npl[i], cap3) ? 1 : 0;
+      bad[i] = !kept && hi[i] > cap2 && !rooflike(hi[i], lo[i], npl[i], cap2) ? 1 : 0;
       n += bad[i];
       if (mod[i] & 128 || !npl[i]) continue;
       tot += area[i];
@@ -4199,13 +4199,13 @@
     }
     return n;
   }
-  function cleared(dv, o, end, ns, holes, cls, lev, cap3, eaveBy) {
+  function cleared(dv, o, end, ns, holes, cls, lev, cap2, eaveBy) {
     const nv = dv.getUint8(o), nh = dv.getUint8(o + 3), nch = dv.getUint16(o + 14, true);
     let own = -1;
     for (let i = 0; i < ns; i++) if (!bad[i] && npl[i] && !(mod[i] & 128) && lo[i] > 1.8 && (own < 0 || area[i] > area[own])) own = i;
     let p = holes;
     for (let h = 0; h < nh; h++) p += 1 + dv.getUint8(p) * 4;
-    const chimneys = p, eave2 = Math.min(own < 0 ? eaveBy : Math.max(lo[own], 2.2), eaveBy + 0.8, cap3 - 0.5);
+    const chimneys = p, eave2 = Math.min(own < 0 ? eaveBy : Math.max(lo[own], 2.2), eaveBy + 0.8, cap2 - 0.5);
     const head = 16 + nv * 4, out = new Uint8Array(end - o + ns * 80), dw = new DataView(out.buffer), src = new Uint8Array(dv.buffer, dv.byteOffset);
     out.set(src.subarray(o, o + head), 0);
     let w = head, kept = 0;
@@ -4261,7 +4261,7 @@
         w += 10 + npl[from] * 6;
       } else {
         const wu = rect[r + 2] - rect[r], wv = rect[r + 3] - rect[r + 1], acrossU = wu <= wv, half4 = Math.min(wu, wv) / 2, c2 = rect[r + 4], s2 = rect[r + 5];
-        let rise = Math.min(half4 * PITCH[cls], cap3 - eave2 - 0.4);
+        let rise = Math.min(half4 * PITCH[cls], cap2 - eave2 - 0.4);
         if (rise < 0.5 || half4 > 9) rise = 0;
         out[w + 8] = (rise ? acrossU ? 3 : 4 : 0) | turn;
         out[w + 9] = rise ? 2 : 1;
@@ -4288,7 +4288,7 @@
     let n = 0;
     for (let i = 0; i < nch; i++) {
       const q = chimneys + i * 8, u = dv.getInt16(q, true) * 0.025, v = dv.getInt16(q + 2, true) * 0.025, top = dv.getInt16(q + 6, true) * 0.02;
-      if (top > cap3 + 2 || over(u, v) && (own < 0 || top > hi[own] + 2.5)) continue;
+      if (top > cap2 + 2 || over(u, v) && (own < 0 || top > hi[own] + 2.5)) continue;
       out.set(src.subarray(q, q + 8), w);
       w += 8;
       n++;
@@ -4315,11 +4315,11 @@
       const a = from;
       from = dv.getUint32(12 + i * 4, true);
       if (from <= a) continue;
-      const cls = b[i * 12 + 8] & 15, own = reg.lower && reg.lower.get(i), cap3 = own || TALLEST[cls], o = base + a, ns = dv.getUint8(o + 1);
-      if (!cap3 || !ns) continue;
+      const cls = b[i * 12 + 8] & 15, own = reg.lower && reg.lower.get(i), cap2 = own || TALLEST[cls], o = base + a, ns = dv.getUint8(o + 1);
+      if (!cap2 || !ns) continue;
       const holes = sections(dv, o, ns), lev = b[i * 12 + 9] & 63, wall3 = wallHeight(cls, MOST[cls] ? Math.min(lev, MOST[cls]) : lev);
-      if (!judge(ns, cap3, !own && keep && keep.has(middleKey(dv, o)), !own, wall3 + 2.5)) continue;
-      const r = cleared(dv, o, base + from, ns, holes, cls, lev, cap3, wall3);
+      if (!judge(ns, cap2, !own && keep && keep.has(middleKey(dv, o)), !own, wall3 + 2.5)) continue;
+      const r = cleared(dv, o, base + from, ns, holes, cls, lev, cap2, wall3);
       if (!fixed2) fixed2 = /* @__PURE__ */ new Map();
       fixed2.set(i, r);
       more += r.length - (from - a);
@@ -5478,10 +5478,10 @@
     return o;
   }
   function laneGeom(style, nF, nB2, c2, hw, rZ, lZ, o, rS = 0, lS = 0) {
-    const known = rS > 0 || lS > 0, cap3 = known ? 3.7 : 3.5;
+    const known = rS > 0 || lS > 0, cap2 = known ? 3.7 : 3.5;
     if (style === 1) {
       const eR = hw - (rZ > 0 ? rZ : Math.max(rS, 0.25)), eL = -(hw - (lZ > 0 ? lZ : Math.max(lS, 0.25)));
-      const n = nF + nB2 + c2, w = Math.min(cap3, (eR - eL) / Math.max(n, 1e-3));
+      const n = nF + nB2 + c2, w = Math.min(cap2, (eR - eL) / Math.max(n, 1e-3));
       const y = clamp2(0, eL + nB2 * w + c2 * w * 0.5, eR - nF * w - c2 * w * 0.5);
       o.w = w;
       o.y = y;
@@ -5498,7 +5498,7 @@
         re = rZ > 0 ? hw - rZ : hw - sh;
         le = lZ > 0 ? -(hw - lZ) : rZ > 0 ? -(hw - clamp2(2 * hw - rZ - nF * 3.5, 0.25, 3)) : -(hw - sh);
       }
-      o.w = Math.min(cap3, (re - le) / Math.max(nF, 1e-3));
+      o.w = Math.min(cap2, (re - le) / Math.max(nF, 1e-3));
       o.y = le;
       o.cR = le;
       o.cL = le;
@@ -5689,12 +5689,12 @@
     return reg.dashOff = O;
   }
   function paintHw(reg, ri, s2) {
-    const E = reg.endHw || endHw(reg), hw = reg.rHw[ri], h0 = E[ri * 2], h12 = E[ri * 2 + 1];
-    if (!(Math.abs(h0 - hw) > 0.15) && !(Math.abs(h12 - hw) > 0.15)) return hw;
+    const E = reg.endHw || endHw(reg), hw = reg.rHw[ri], h0 = E[ri * 2], h13 = E[ri * 2 + 1];
+    if (!(Math.abs(h0 - hw) > 0.15) && !(Math.abs(h13 - hw) > 0.15)) return hw;
     const a = reg.rStart[ri], L2 = reg.cum[a + reg.rCount[ri] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
     let out = hw;
     if (Math.abs(h0 - hw) > 0.15 && s2 < T) out += (h0 - hw) / 2 * (1 - smoothstep(0, T, s2));
-    if (Math.abs(h12 - hw) > 0.15 && L2 - s2 < T) out += (h12 - hw) / 2 * (1 - smoothstep(0, T, L2 - s2));
+    if (Math.abs(h13 - hw) > 0.15 && L2 - s2 < T) out += (h13 - hw) / 2 * (1 - smoothstep(0, T, L2 - s2));
     return out;
   }
   function deckHalfWidth(reg, ri, s2) {
@@ -6309,7 +6309,7 @@
       const ex = x - t * dx, ey = y - t * dy;
       const d2 = ex * ex + ey * ey;
       if (d2 >= hw * hw) continue;
-      const cap3 = t !== u && (t === 0 && j === reg.rStart[i] || t === 1 && j + 2 === reg.rStart[i] + reg.rCount[i]);
+      const cap2 = t !== u && (t === 0 && j === reg.rStart[i] || t === 1 && j + 2 === reg.rStart[i] + reg.rCount[i]);
       const f2 = 1 - Math.sqrt(d2) / hw;
       let b = 0;
       while (b < count && ids[b] !== i) b++;
@@ -6320,7 +6320,7 @@
       const tt = reg.rampBend && reg.rStart[i] === reg.rampBend.start ? rampStation(reg.rampBend, j, t, x * dy - y * dx >= 0 ? 1 : -1, Math.sqrt(d2), Math.sqrt(dd)) : t;
       ds[b] = f2;
       zs[b] = pz[j] + (pz[j + 1] - pz[j]) * tt;
-      caps[b] = cap3 ? Math.abs(u - t) * Math.sqrt(dd) : 0;
+      caps[b] = cap2 ? Math.abs(u - t) * Math.sqrt(dd) : 0;
     }
     if (count < 2) return main.z;
     let dominant = 0, through = 0;
@@ -7412,7 +7412,7 @@
           }
         }
       }
-      const cap3 = Float32Array.from(list, (w) => w.c > 0 ? w.c : 0.35);
+      const cap2 = Float32Array.from(list, (w) => w.c > 0 ? w.c : 0.35);
       const cut = Uint8Array.from(list, (w) => w.src === "cut" ? 1 : 0);
       const mouth = Float32Array.from(list, (w) => w.o > 0 ? w.o : 0);
       const mouthB = Float32Array.from(list, (w) => w.ob > 0 ? w.ob : 0);
@@ -7432,7 +7432,7 @@
           }
         }
       }
-      this.walls = { X, Y, F, T, Wi, ws, cells, cap: cap3, cut, mouth, mouthB, kind, seaCells, n: ws.length / 5 };
+      this.walls = { X, Y, F, T, Wi, ws, cells, cap: cap2, cut, mouth, mouthB, kind, seaCells, n: ws.length / 5 };
       this._wl = { d: 0, sd: 0, foot: 0, top: 0, t: 0, i: -1, w: -1, s: 0, m: 0, ux: 1, uy: 0, nx: 0, ny: 1, end: false };
       this._sw = { d: 0, sd: 0, past: 0, land: 0, i: -1, w: -1 };
     }
@@ -8288,51 +8288,51 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var PALE = [237, 228, 210];
   var ROOF = [91, 92, 95, 4];
   var PI = Math.PI;
-  function kellyLibrary(env, { frame: frame3, box: box2, quad: quad5, drum, curtain, label }) {
+  function kellyLibrary(env, { frame: frame3, box, quad: quad4, drum, curtain, label }) {
     frame3(0, 0, PI / 2);
     const terrain = (x, z) => env.groundAt(-z, -x);
     const stairBase = terrain(5.8, 17.2);
     const floor = stairBase + 0.94;
     const slit = floor + 3.97;
-    box2(STONE, -11.18, 28, -3, 10.26, -15.05, 1.625);
-    box2(STONE, -16.825, -11.18, -3, 10.26, 1.625, 1.84);
-    box2(STONE, -16.18, 28, -3, 10.26, 1.625, 6.78);
-    box2(STONE, 9.64, 28, -3, 10.26, 6.76, 9.49, 31);
-    box2(STONE, -16.825, 28, 8.58, 10.26, 1.625, 9.57);
-    box2(ROOF, -16.825, 28, 10.26, 10.32, 1.625, 9.7, 55);
-    box2(ROOF, -11.18, 28, 10.25, 10.36, -8.05, 1.625, 55);
-    box2(ROOF, -11.18, 28, 10.24, 10.48, -15.05, -8.05, 55);
-    box2(RIM, -16.825, 28, 9.31, 10.32, 9.56, 9.68, 31);
-    box2(CAP, -16.87, 28.05, 10.26, 10.38, 9.54, 9.74, 31);
-    box2(RIM, -2.475, 22.025, 10.3, 14.33, -8.05, 2.625);
-    box2(CAP, -2.51, 22.09, 10.51, 10.65, -8.06, 2.73);
+    box(STONE, -11.18, 28, -3, 10.26, -15.05, 1.625);
+    box(STONE, -16.825, -11.18, -3, 10.26, 1.625, 1.84);
+    box(STONE, -16.18, 28, -3, 10.26, 1.625, 6.78);
+    box(STONE, 9.64, 28, -3, 10.26, 6.76, 9.49, 31);
+    box(STONE, -16.825, 28, 8.58, 10.26, 1.625, 9.57);
+    box(ROOF, -16.825, 28, 10.26, 10.32, 1.625, 9.7, 55);
+    box(ROOF, -11.18, 28, 10.25, 10.36, -8.05, 1.625, 55);
+    box(ROOF, -11.18, 28, 10.24, 10.48, -15.05, -8.05, 55);
+    box(RIM, -16.825, 28, 9.31, 10.32, 9.56, 9.68, 31);
+    box(CAP, -16.87, 28.05, 10.26, 10.38, 9.54, 9.74, 31);
+    box(RIM, -2.475, 22.025, 10.3, 14.33, -8.05, 2.625);
+    box(CAP, -2.51, 22.09, 10.51, 10.65, -8.06, 2.73);
     curtain(FROST, -2.47, 22.02, 10.65, 14.29, 2.67, 10, 0.08);
-    box2(PALE, -2.62, 22.17, 14.35, 14.56, -8.19, 2.78);
+    box(PALE, -2.62, 22.17, 14.35, 14.56, -8.19, 2.78);
     function reading(l, r, z, n) {
       curtain(FRIT, l, r, floor, 8.53, z, n, 0.147);
-      box2(FRAME, l - 0.02, r + 0.02, slit - 0.22, slit + 0.31, z + 0.03, z + 0.148, 31);
+      box(FRAME, l - 0.02, r + 0.02, slit - 0.22, slit + 0.31, z + 0.03, z + 0.148, 31);
       for (const h of [floor + 0.14, slit - 0.26, slit + 0.32, 8.38])
-        box2(BLADE, l - 0.023, r + 0.023, h, h + 0.078, z + 0.075, z + 0.178, 31);
+        box(BLADE, l - 0.023, r + 0.023, h, h + 0.078, z + 0.075, z + 0.178, 31);
       for (let i = 0; i <= n; i++) {
         const u = l + (r - l) * i / n;
-        box2(BLADE, u - 0.033, u + 0.033, floor, 8.58, z + 0.138, z + 0.303, 31);
+        box(BLADE, u - 0.033, u + 0.033, floor, 8.58, z + 0.138, z + 0.303, 31);
       }
-      box2(PLINTH, l - 0.06, r + 0.06, -3, floor - 0.11, z - 0.51, z + 0.03);
-      box2(TREAD, l - 0.08, r + 0.08, floor - 0.12, floor, z - 0.55, z + 0.174, 31);
+      box(PLINTH, l - 0.06, r + 0.06, -3, floor - 0.11, z - 0.51, z + 0.03);
+      box(TREAD, l - 0.08, r + 0.08, floor - 0.12, floor, z - 0.55, z + 0.174, 31);
     }
-    box2(FRAME, -16.19, -0.78, -2, 8.61, 1.84, 12.73);
+    box(FRAME, -16.19, -0.78, -2, 8.61, 1.84, 12.73);
     reading(-16.19, -0.78, 12.76, 12);
     frame3(0, 0, 0);
     reading(1.84, 12.76, 16.21, 8);
     curtain(FROST, -8, 2.6, 10.66, 14.29, 2.51, 5);
     curtain(GLASS, -12.77, -2.1, floor + 0.51, floor + 2.83, 11.23, 8, 0.11);
-    box2(RIM, -12.94, -1.93, floor + 0.42, floor + 0.53, 11.16, 11.48, 31);
+    box(RIM, -12.94, -1.93, floor + 0.42, floor + 0.53, 11.16, 11.48, 31);
     for (const u of [-12.43, -10.17, -7.91, -5.65, -3.39]) {
       curtain(GLASS, u - 0.58, u + 0.58, slit + 0.56, 8.63, 11.23, 1, 0.1);
-      for (const a of [u - 0.68, u + 0.68]) box2(ASH, a - 0.068, a + 0.068, slit + 0.41, 8.77, 11.19, 11.48, 31);
-      box2(CAP, u - 0.74, u + 0.74, slit + 0.41, slit + 0.56, 11.19, 11.5, 31);
+      for (const a of [u - 0.68, u + 0.68]) box(ASH, a - 0.068, a + 0.068, slit + 0.41, 8.77, 11.19, 11.48, 31);
+      box(CAP, u - 0.74, u + 0.74, slit + 0.41, slit + 0.56, 11.19, 11.5, 31);
     }
-    box2(RIM, -15.06, 1.64, 10.11, 10.39, 11.16, 11.27, 31);
+    box(RIM, -15.06, 1.64, 10.11, 10.39, 11.16, 11.27, 31);
     frame3(0, 0, PI);
     reading(-12.76, -6.85, -0.75, 4);
     curtain(GLASS, -9.48, -6.81, floor, floor + 3.24, 28.05, 2);
@@ -8340,64 +8340,64 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     frame3(0, 0, -PI / 2);
     for (const x of [-22, -15, -8, -1, 6]) curtain(GLASS, x - 1.64, x + 1.64, slit + 0.2, 9.6, 15.1, 3);
     frame3(0, 0, PI / 2);
-    box2(FRAME, -0.79, 9.64, -3, 8.65, 6.76, 8.85, 31);
+    box(FRAME, -0.79, 9.64, -3, 8.65, 6.76, 8.85, 31);
     curtain(GLASS, -0.68, 9.6, floor, 8.54, 8.89, 8);
-    box2(PANEL, 1.55, 9.63, floor + 2.72, floor + 5.02, 9.04, 9.47);
+    box(PANEL, 1.55, 9.63, floor + 2.72, floor + 5.02, 9.04, 9.47);
     for (const h of [floor + 2.68, floor + 5.01])
-      box2(FRAME, 1.49, 9.68, h, h + 0.06, 9, 9.54, 31);
+      box(FRAME, 1.49, 9.68, h, h + 0.06, 9, 9.54, 31);
     label("GLADYS E KELLY", PALE, 5.61, floor + 4.49, 9.515, 0.382);
     label("PUBLIC LIBRARY", PALE, 5.61, floor + 3.77, 9.515, 0.382);
     for (const u of [3.48, 5.69, 7.9])
-      box2(FRAME, u - 0.053, u + 0.053, floor, floor + 2.71, 8.97, 9.16, 31);
+      box(FRAME, u - 0.053, u + 0.053, floor, floor + 2.71, 8.97, 9.16, 31);
     for (const c2 of [4.585, 6.795]) {
       for (const x of [c2 - 0.98, c2, c2 + 0.98])
-        box2(BLADE, x - 0.043, x + 0.043, floor, floor + 2.36, 9.02, 9.18, 31);
+        box(BLADE, x - 0.043, x + 0.043, floor, floor + 2.36, 9.02, 9.18, 31);
       for (const y of [floor + 0.03, floor + 2.29, floor + 2.59])
-        box2(BLADE, c2 - 1.08, c2 + 1.08, y, y + 0.106, 9.03, 9.19, 31);
+        box(BLADE, c2 - 1.08, c2 + 1.08, y, y + 0.106, 9.03, 9.19, 31);
       for (const sign of [-1, 1]) {
         const u = c2 + sign * 0.12;
         for (const y of [floor + 0.78, floor + 1.26])
-          box2(INOX, u - 0.021, u + 0.021, y, y + 0.043, 9.08, 9.29);
-        box2(INOX, u - 0.021, u + 0.021, floor + 0.78, floor + 1.303, 9.25, 9.305);
+          box(INOX, u - 0.021, u + 0.021, y, y + 0.043, 9.08, 9.29);
+        box(INOX, u - 0.021, u + 0.021, floor + 0.78, floor + 1.303, 9.25, 9.305);
       }
     }
     for (let i = 0; i < 25; i++) {
       const y = floor + 0.1 + i * 0.315;
-      if (y + 0.025 < 8.56) box2(JOINT, 9.65, 27.97, y, y + 0.021, 9.485, 9.505, 16);
+      if (y + 0.025 < 8.56) box(JOINT, 9.65, 27.97, y, y + 0.021, 9.485, 9.505, 16);
     }
     curtain(GLASS, 18.88, 26.39, floor + 0.04, floor + 3.09, 9.54, 6);
     curtain(GLASS, 15.07, 20.45, slit + 0.18, 8.45, 9.54, 4);
-    box2(BLADE, 19.02, 26.21, floor + 2.34, floor + 2.41, 9.53, 9.703, 31);
-    box2(SOFFIT, -16.825, 28, 8.59, 8.79, 8.78, 13.43);
-    box2(CAP, -16.825, 28, 8.79, 9.21, 9.68, 13.43);
-    box2(ROOF, -16.825, 28, 9.21, 9.26, 9.68, 13.43, 55);
-    for (const y of [8.78, 8.99, 9.2]) box2(RIM, -16.84, 28.02, y, y + 0.035, 13.42, 13.48, 31);
+    box(BLADE, 19.02, 26.21, floor + 2.34, floor + 2.41, 9.53, 9.703, 31);
+    box(SOFFIT, -16.825, 28, 8.59, 8.79, 8.78, 13.43);
+    box(CAP, -16.825, 28, 8.79, 9.21, 9.68, 13.43);
+    box(ROOF, -16.825, 28, 9.21, 9.26, 9.68, 13.43, 55);
+    for (const y of [8.78, 8.99, 9.2]) box(RIM, -16.84, 28.02, y, y + 0.035, 13.42, 13.48, 31);
     for (let i = 0; i < 14; i++) {
       const z = 9.74 + i * 0.266;
-      box2(PANEL, -0.7, 27.98, 8.574, 8.594, z, z + 0.018, 8);
+      box(PANEL, -0.7, 27.98, 8.574, 8.594, z, z + 0.018, 8);
     }
     for (const x of [1.52, 5.91, 10.31, 15.14, 19.73, 24.14]) {
-      box2(FRAME, x - 0.158, x + 0.158, 8.541, 8.591, 11.63, 11.95, 59);
-      box2(PALE, x - 0.113, x + 0.113, 8.537, 8.564, 11.67, 11.91, 8);
+      box(FRAME, x - 0.158, x + 0.158, 8.541, 8.591, 11.63, 11.95, 59);
+      box(PALE, x - 0.113, x + 0.113, 8.537, 8.564, 11.67, 11.91, 8);
     }
     for (const x of [23.49, 24.39]) {
-      box2(INOX, x - 0.238, x + 0.238, floor, floor + 0.25, 11.83, 12.33);
-      box2(OAK, x - 0.211, x + 0.211, floor + 0.25, 8.604, 11.85, 12.31, 51);
+      box(INOX, x - 0.238, x + 0.238, floor, floor + 0.25, 11.83, 12.33);
+      box(OAK, x - 0.211, x + 0.211, floor + 0.25, 8.604, 11.85, 12.31, 51);
     }
     const edge = 14.83, left = 1.89, right = 9.74, run = 0.39, rise = (floor - stairBase) / 6;
-    box2(RISER, -0.76, 28, -3, floor - 0.13, 8.85, edge);
-    box2(TREAD, -0.76, 28, floor - 0.14, floor, 8.85, edge, 55);
+    box(RISER, -0.76, 28, -3, floor - 0.13, 8.85, edge);
+    box(TREAD, -0.76, 28, floor - 0.14, floor, 8.85, edge, 55);
     for (let j = 0; j < 6; j++) {
       const h = floor - j * rise, z = edge + j * run;
-      box2(RISER, left, right, stairBase - 0.85, h - 0.046, z, z + run, 19);
-      box2(TREAD, left, right, h - 0.046, h, z, z + run + 0.015, 23);
+      box(RISER, left, right, stairBase - 0.85, h - 0.046, z, z + run, 19);
+      box(TREAD, left, right, h - 0.046, h, z, z + run + 0.015, 23);
     }
     for (const side of [-1, 1]) {
       const l = side < 0 ? -0.76 : right, r = side < 0 ? left : 17.32;
       for (let j = 0; j <= 2; j++) {
         const h = floor - 2 * j * rise, z = edge + 2 * j * run;
-        box2(RISER, l, r, stairBase - 1.35, h - 0.07, z, z + 2 * run, 19);
-        box2(TREAD, l, r, h - 0.07, h, z, z + 2 * run + 0.013, 23);
+        box(RISER, l, r, stairBase - 1.35, h - 0.07, z, z + 2 * run, 19);
+        box(TREAD, l, r, h - 0.07, h, z, z + 2 * run + 0.013, 23);
       }
     }
     for (const u of [left + 0.21, 5.81, right - 0.21]) {
@@ -8406,18 +8406,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (const [a, b, h, k] of [[edge - 0.34, edge, top, top], [edge, end, top, top - 5 * rise], [end, end + 0.37, top - 5 * rise, top - 5 * rise]]) {
         for (const s2 of [-1, 1]) {
           const x = u + s2 * 0.026;
-          quad5(INOX, [x, h, a], [x, h + 0.054, a], [x, k + 0.054, b], [x, k, b], [s2, 0, 0]);
+          quad4(INOX, [x, h, a], [x, h + 0.054, a], [x, k + 0.054, b], [x, k, b], [s2, 0, 0]);
           const y = s2 > 0 ? 0.054 : 0;
-          quad5(INOX, [u - 0.026, h + y, a], [u + 0.026, h + y, a], [u + 0.026, k + y, b], [u - 0.026, k + y, b], [0, s2, s2 * (h - k) / (b - a)]);
+          quad4(INOX, [u - 0.026, h + y, a], [u + 0.026, h + y, a], [u + 0.026, k + y, b], [u - 0.026, k + y, b], [0, s2, s2 * (h - k) / (b - a)]);
         }
       }
       for (const [z, y] of [[edge - 0.34, top], [end + 0.37, top - 5 * rise]])
         drum(INOX, u, z, y - 0.19, 0.22, 0.026, 0.026, 8);
     }
-    box2(TREAD, 15.15, 22.66, floor - 0.05, floor + 0.33, 12.73, 13.54);
+    box(TREAD, 15.15, 22.66, floor - 0.05, floor + 0.33, 12.73, 13.54);
     for (let j = 0; j < 5; j++) {
       const z = 12.74 + j * 0.16;
-      box2(OAK, 15.15, 22.66, floor + 0.33, floor + 0.402, z, z + 0.151, 55);
+      box(OAK, 15.15, 22.66, floor + 0.33, floor + 0.402, z, z + 0.151, 55);
     }
     for (const [x, z] of [[-13.2, 16.3], [-6.1, 16.3], [0.7, 18.65], [12.4, 18.65], [24.37, 16.47]]) {
       const y = terrain(x, z);
@@ -8515,11 +8515,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let i = 0; i < 3; i++) M3.W[i] = Math.pow(c2[i] / 255, 2.2);
       M3.W[3] = 0;
     }
-    function box2(c2, x0, x1, y0, y1, z0, z1, f2 = 63) {
+    function box(c2, x0, x1, y0, y1, z0, z1, f2 = 63) {
       paint2(c2);
       M3.box(x0, x1, y0, y1, z0, z1, f2);
     }
-    function quad5(c2, a, b, d, e, n) {
+    function quad4(c2, a, b, d, e, n) {
       paint2(c2);
       const u = Math.abs(n[0]) > 0.65 ? [0, 0, 1] : [1, 0, 0], v = Math.abs(n[1]) > 0.6 ? [0, 0, 1] : [0, 1, 0];
       if (e) M3.face(a, b, d, e, n, u, v);
@@ -8536,7 +8536,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     function stroke(c2, x, y, u, v, z, t) {
       const k = 0.5 * t / Math.max(1e-3, Math.hypot(u - x, v - y)), dx = (v - y) * k, dy = (x - u) * k;
-      quad5(c2, [x - dx, y - dy, z], [x + dx, y + dy, z], [u + dx, v + dy, z], [u - dx, v - dy, z], [0, 0, 1]);
+      quad4(c2, [x - dx, y - dy, z], [x + dx, y + dy, z], [u + dx, v + dy, z], [u - dx, v - dy, z], [0, 0, 1]);
     }
     function label(word, c2, x, y, z, h) {
       const b = h / 8;
@@ -8553,7 +8553,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const d = PI2 / n;
       for (let i = 0; i < n; i++) {
         const a = 2 * i * d, pt = (a2, r2, y2) => [x + Math.sin(a2) * r2, y2, z + Math.cos(a2) * r2];
-        quad5(
+        quad4(
           c2,
           pt(a - d, r, y),
           pt(a + d, r, y),
@@ -8566,7 +8566,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     function arch(c2, x, y, z, r, w, full = false) {
       for (let j = 0; j < 12; j++) {
         const a = j * PI2 / 12, b = (j + 1) * PI2 / 12, p = (a2, r2) => [x + r2 * Math.cos(a2), y + r2 * Math.sin(a2), z];
-        quad5(c2, p(a, r), p(b, r), full ? [x, y, z] : p(b, r + w), full ? null : p(a, r + w), [0, 0, 1]);
+        quad4(c2, p(a, r), p(b, r), full ? [x, y, z] : p(b, r + w), full ? null : p(a, r + w), [0, 0, 1]);
       }
     }
     function vault(c2, x, y, z, r, back, inside2) {
@@ -8576,30 +8576,30 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       };
       for (let i = 0; i < 12; i++) {
         const a = i * PI2 / 12, b = (i + 1) * PI2 / 12, t = (a + b) * 0.5, d = inside2 ? -1 : 1;
-        quad5(c2, p(a, true), p(b, true), p(b, false), p(a, false), [d * Math.cos(t), d * Math.sin(t), 0]);
+        quad4(c2, p(a, true), p(b, true), p(b, false), p(a, false), [d * Math.cos(t), d * Math.sin(t), 0]);
       }
     }
     function curtain(c2, l, r, a, b, z, n, depth2 = 0.16) {
       const dx = (r - l) / n;
       for (let i = 0; i <= n; i++) {
         const x = l + dx * i;
-        box2(FRAME2, x - 0.046, x + 0.046, a - 0.04, b + 0.04, z - 0.05, z + depth2, 31);
+        box(FRAME2, x - 0.046, x + 0.046, a - 0.04, b + 0.04, z - 0.05, z + depth2, 31);
         if (i < n) panel(c2, x, x + dx, a, b, z + 0.018);
       }
-      for (const y of [a, b]) box2(FRAME2, l, r, y - 0.054, y + 0.054, z - 0.04, z + 0.095, 31);
+      for (const y of [a, b]) box(FRAME2, l, r, y - 0.054, y + 0.054, z - 0.04, z + 0.095, 31);
     }
     function finish() {
       [M3.ox, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz] = state;
       M3.M = mm;
       M3.W = ww;
     }
-    return { frame: frame3, paint: paint2, box: box2, quad: quad5, panel, stroke, label, drum, arch, vault, curtain, finish };
+    return { frame: frame3, paint: paint2, box, quad: quad4, panel, stroke, label, drum, arch, vault, curtain, finish };
   }
   function civicMesh(M3, name, env, seed) {
-    const { frame: frame3, box: box2, quad: quad5, panel, stroke, label, drum, arch, vault, curtain, finish } = civicKit(M3, seed);
+    const { frame: frame3, box, quad: quad4, panel, stroke, label, drum, arch, vault, curtain, finish } = civicKit(M3, seed);
     function sash(x, y, z, w, h, arched = false, panes = 0) {
       const l = x - w / 2, r = x + w / 2;
-      box2(DARK, l - 0.07, r + 0.07, y - 0.065, y + h + 0.065, z - 0.04, z + 0.085, 31);
+      box(DARK, l - 0.07, r + 0.07, y - 0.065, y + h + 0.065, z - 0.04, z + 0.085, 31);
       panel(panes ? GLASS2 : SASH, l, r, y, y + h, z + 0.097);
       if (panes) {
         const cols = panes === 6 ? 3 : 5, rows2 = panes === 6 ? 4 : 6;
@@ -8609,48 +8609,48 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         for (let j = 1; j < rows2; j++) {
           const a = y + h * j / rows2;
-          if (j === rows2 / 2) box2(DARK, l, r, a - 0.039, a + 0.039, z + 0.096, z + 0.14, 28);
+          if (j === rows2 / 2) box(DARK, l, r, a - 0.039, a + 0.039, z + 0.096, z + 0.14, 28);
           else stroke(DARK, l, a, r, a, z + 0.113, 0.027);
         }
       }
-      box2(LIMESTONE, l - 0.14, r + 0.14, y - 0.18, y - 0.055, z - 0.03, z + 0.25, 31);
+      box(LIMESTONE, l - 0.14, r + 0.14, y - 0.18, y - 0.055, z - 0.03, z + 0.25, 31);
       if (arched) {
         arch(panes ? GREY : FRAME2, x, y + h, z + 0.1, w * 0.5, 0, true);
         arch(panes ? DARK : CLAY, x, y + h, z + 0.13, w * 0.5, panes ? 0.11 : 0.22);
         if (panes) {
           arch(DARK, x, y + h, z + 0.12, w * 0.24, 0.034);
           arch(DARK, x, y + h, z + 0.12, w * 0.1, 0.03);
-          box2(DARK, l, r, y + h - 0.039, y + h + 0.039, z + 0.096, z + 0.14, 28);
+          box(DARK, l, r, y + h - 0.039, y + h + 0.039, z + 0.096, z + 0.14, 28);
         }
         for (let k = 1; k < 6; k++) stroke(panes ? DARK : METAL, x, y + h, x + w * 0.49 * Math.cos(PI2 * k / 6), y + h + w * 0.49 * Math.sin(PI2 * k / 6), z + 0.14, 0.025);
-      } else box2(BRICK, l - 0.17, r + 0.17, y + h + 0.07, y + h + 0.32, z, z + 0.11, 31);
+      } else box(BRICK, l - 0.17, r + 0.17, y + h + 0.07, y + h + 0.32, z, z + 0.11, 31);
       const head = y + h + (arched ? w / 2 : 0);
-      box2(LIMESTONE, x - 0.12, x + 0.12, head + 0.06, head + 0.48, z + 0.04, z + 0.16, 31);
+      box(LIMESTONE, x - 0.12, x + 0.12, head + 0.06, head + 0.48, z + 0.04, z + 0.16, 31);
     }
     function stairs(x, w, z, y, base, n, rails = [-w * 0.27, w * 0.27]) {
       const rise = Math.max(0.06, (y - base) / n);
-      for (let i = 0; i < n; i++) box2(GRANITE, x - w / 2, x + w / 2, base - 1, y - i * rise, z + i * 0.39, z + i * 0.39 + 0.39, 23);
+      for (let i = 0; i < n; i++) box(GRANITE, x - w / 2, x + w / 2, base - 1, y - i * rise, z + i * 0.39, z + i * 0.39 + 0.39, 23);
       for (const offset of rails) {
         const x0 = x + offset;
-        for (const i of [0, Math.floor(n / 2), n - 1]) box2(DARK, x0 - 0.035, x0 + 0.035, y - i * rise - 0.16, y - i * rise + 0.91, z + i * 0.39, z + i * 0.39 + 0.07);
+        for (const i of [0, Math.floor(n / 2), n - 1]) box(DARK, x0 - 0.035, x0 + 0.035, y - i * rise - 0.16, y - i * rise + 0.91, z + i * 0.39, z + i * 0.39 + 0.07);
         const a = y + 0.89, b = a - (n - 1) * rise, d = z + (n - 1) * 0.39 + 0.07;
-        for (const u of [x0 - 0.028, x0 + 0.028]) quad5(DARK, [u, a, z], [u, a + 0.07, z], [u, b + 0.07, d], [u, b, d], [u > x0 ? 1 : -1, 0, 0]);
-        quad5(DARK, [x0 - 0.028, a + 0.07, z], [x0 + 0.028, a + 0.07, z], [x0 + 0.028, b + 0.07, d], [x0 - 0.028, b + 0.07, d], [0, 1, rise / 0.39]);
+        for (const u of [x0 - 0.028, x0 + 0.028]) quad4(DARK, [u, a, z], [u, a + 0.07, z], [u, b + 0.07, d], [u, b, d], [u > x0 ? 1 : -1, 0, 0]);
+        quad4(DARK, [x0 - 0.028, a + 0.07, z], [x0 + 0.028, a + 0.07, z], [x0 + 0.028, b + 0.07, d], [x0 - 0.028, b + 0.07, d], [0, 1, rise / 0.39]);
       }
     }
-    if (name === "library") kellyLibrary(env, { frame: frame3, box: box2, quad: quad5, drum, curtain, label });
+    if (name === "library") kellyLibrary(env, { frame: frame3, box, quad: quad4, drum, curtain, label });
     if (name === "station") {
       frame3(0, 0, PI2);
       const y = env.groundAt(-0.5, -17) + 0.17;
-      box2(CLAY, -16.04, 13.72, -3, 11.44, -7.69, 12.39);
-      box2(CLAY, -8.4, 7.32, -3, 11.43, 12.38, 14.22, 31);
-      box2(CLAY, -19.71, -16.02, -3, 10.4, -3.69, 3.4);
-      box2(CLAY, 13.71, 16.52, -3, 11.68, 1.11, 7.73);
-      box2(CLAY, 1.74, 13.6, -3, 8.32, -16.04, -7.68);
+      box(CLAY, -16.04, 13.72, -3, 11.44, -7.69, 12.39);
+      box(CLAY, -8.4, 7.32, -3, 11.43, 12.38, 14.22, 31);
+      box(CLAY, -19.71, -16.02, -3, 10.4, -3.69, 3.4);
+      box(CLAY, 13.71, 16.52, -3, 11.68, 1.11, 7.73);
+      box(CLAY, 1.74, 13.6, -3, 8.32, -16.04, -7.68);
       for (const [x, z, w] of [[-0.54, 14.22, 15.72], [-12.22, 12.39, 7.64], [10.52, 12.39, 6.39]]) {
         const a = x - w / 2, b = x + w / 2;
-        for (const h of [5.6, 8.39, 10.19]) box2(LIMESTONE, a, b, h, h + (h === 5.6 ? 0.29 : 0.13), z - 0.08, z + 0.115, 31);
-        box2(DARK, a - 0.07, b + 0.07, 11.34, 11.56, z - 1.97, z + 0.13, 31);
+        for (const h of [5.6, 8.39, 10.19]) box(LIMESTONE, a, b, h, h + (h === 5.6 ? 0.29 : 0.13), z - 0.08, z + 0.115, 31);
+        box(DARK, a - 0.07, b + 0.07, 11.34, 11.56, z - 1.97, z + 0.13, 31);
         const m = w > 10 ? 7 : 2;
         for (let i = 0; i < m; i++) {
           const u = a + (i + 0.5) * w / m;
@@ -8659,22 +8659,22 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           arch(LIMESTONE, u, 8.47, z + 0.18, 0.66, 0.43);
           if (Math.abs(u + 0.5) < 3.9) continue;
           panel(SASH, u - 0.68, u + 0.68, y + 1.01, y + 3.21, z + 0.09);
-          for (const h of [y + 0.88, y + 3.21]) box2(LIMESTONE, u - 0.81, u + 0.81, h, h + 0.17, z, z + 0.18, 31);
+          for (const h of [y + 0.88, y + 3.21]) box(LIMESTONE, u - 0.81, u + 0.81, h, h + 0.17, z, z + 0.18, 31);
         }
       }
       curtain(GLASS2, -4.78, 3.73, y, 5.5, 14.29, 6);
       for (const x of [-4.42, -3, 2.06, 3.39]) drum(LIMESTONE, x, 16.84, y - 1, 4.78, 0.25);
-      box2(LIMESTONE, -4.85, 3.79, 4.98, 5.56, 14.28, 17.32);
-      for (const x of [-4.85, 2.02]) box2(LIMESTONE, x, x + 1.77, 3.53, 4.98, 14.4, 17.32);
+      box(LIMESTONE, -4.85, 3.79, 4.98, 5.56, 14.28, 17.32);
+      for (const x of [-4.85, 2.02]) box(LIMESTONE, x, x + 1.77, 3.53, 4.98, 14.4, 17.32);
       for (let i = 0; i < 18; i++) {
         const x = -3.08 + 5.1 * i / 18, u = x + 5.1 / 18;
         const rise = (x2) => 3.45 + 1.39 * Math.sqrt(Math.max(0, 1 - ((x2 + 0.53) / 2.55) ** 2));
-        quad5(LIMESTONE, [x, 5, 17.32], [u, 5, 17.32], [u, rise(u), 17.32], [x, rise(x), 17.32], [0, 0, 1]);
+        quad4(LIMESTONE, [x, 5, 17.32], [u, 5, 17.32], [u, rise(u), 17.32], [x, rise(x), 17.32], [0, 0, 1]);
       }
-      box2(DARK, -4.95, 3.89, 5.54, 5.78, 14.25, 17.44);
+      box(DARK, -4.95, 3.89, 5.54, 5.78, 14.25, 17.44);
       label("WEBSTER POLICE", DARK, -0.53, 5.43, 17.36, 0.364);
-      box2(ROOF2, -16.06, 13.73, 11.44, 11.5, -7.73, 12.48);
-      box2(ROOF2, -8.43, 7.33, 11.43, 11.53, 12.45, 14.24);
+      box(ROOF2, -16.06, 13.73, 11.44, 11.5, -7.73, 12.48);
+      box(ROOF2, -8.43, 7.33, 11.43, 11.53, 12.45, 14.24);
       for (const side of [-1, 1]) {
         frame3(0, 0, side * PI2 / 2);
         for (const x of [-5, 0, 5]) for (const a of [1.5, 6.2]) sash(x, a, side > 0 ? 16.06 : 13.74, 1.26, 2.25);
@@ -8682,7 +8682,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     if (name === "hall") {
       let wing = function(x0, x1, z0, z1, h, levels) {
-        box2(BRICK, x0, x1, -4, h, z0, z1, 11);
+        box(BRICK, x0, x1, -4, h, z0, z1, 11);
         M3.M[0] = 0;
         M3.M[1] = 1;
         for (const s2 of [-1, 1]) {
@@ -8691,33 +8691,33 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const q = (x, y2) => M3.v(x, y2, z2, 0, 0, s2, x - x0, y2);
           M3.quad(q(x0, -4), q(x1, -4), q(x1, h), q(x0, h));
         }
-        box2(LIMESTONE, x0 - 0.16, x1 + 0.16, h - 0.62, h - 0.19, z0 - 0.16, z1 + 0.16, 51);
-        box2(ROOF2, x0 - 0.22, x1 + 0.22, h - 0.2, h, z0 - 0.22, z1 + 0.22, 55);
-        box2(METAL, x0 - 0.2, x1 + 0.2, h, h + 0.12, z1 + 0.06, z1 + 0.2, 55);
+        box(LIMESTONE, x0 - 0.16, x1 + 0.16, h - 0.62, h - 0.19, z0 - 0.16, z1 + 0.16, 51);
+        box(ROOF2, x0 - 0.22, x1 + 0.22, h - 0.2, h, z0 - 0.22, z1 + 0.22, 55);
+        box(METAL, x0 - 0.2, x1 + 0.2, h, h + 0.12, z1 + 0.06, z1 + 0.2, 55);
       }, portal = function(x) {
         const h = y + 3.04;
         for (const side of [-1, 1]) {
           const a2 = x + side * 1.16;
-          box2(LIMESTONE, a2 - 0.15, a2 + 0.15, y, h, z - 0.02, z + 0.32, 31);
-          box2(LIGHT, a2 - 0.072, a2 + 0.072, y, h, z + 0.315, z + 0.38, 31);
+          box(LIMESTONE, a2 - 0.15, a2 + 0.15, y, h, z - 0.02, z + 0.32, 31);
+          box(LIGHT, a2 - 0.072, a2 + 0.072, y, h, z + 0.315, z + 0.38, 31);
           const u = x + side * 0.5;
           panel(GLASS2, u - 0.493, u + 0.493, y + 0.08, h - 0.06, z + 0.038);
-          box2(METAL, u - 0.5, u + 0.5, y, y + 0.13, z + 0.035, z + 0.105, 31);
+          box(METAL, u - 0.5, u + 0.5, y, y + 0.13, z + 0.035, z + 0.105, 31);
           for (const j of [-1, 1]) {
             const p2 = u + 0.462 * j;
-            box2(METAL, p2 - 0.038, p2 + 0.038, y + 0.12, y + 2.25, z + 0.03, z + 0.103, 31);
+            box(METAL, p2 - 0.038, p2 + 0.038, y + 0.12, y + 2.25, z + 0.03, z + 0.103, 31);
           }
           const p = x + side * 0.145;
-          for (const v of [y + 0.83, y + 1.3]) box2(METAL, p - 0.021, p + 0.021, v, v + 0.045, z + 0.035, z + 0.206, 31);
-          box2(METAL, p - 0.024, p + 0.024, y + 0.83, y + 1.345, z + 0.19, z + 0.238);
+          for (const v of [y + 0.83, y + 1.3]) box(METAL, p - 0.021, p + 0.021, v, v + 0.045, z + 0.035, z + 0.206, 31);
+          box(METAL, p - 0.024, p + 0.024, y + 0.83, y + 1.345, z + 0.19, z + 0.238);
         }
-        for (const a2 of [y + 2.23, h - 0.08]) box2(METAL, x - 1.01, x + 1.01, a2, a2 + 0.086, z + 0.034, z + 0.103, 31);
+        for (const a2 of [y + 2.23, h - 0.08]) box(METAL, x - 1.01, x + 1.01, a2, a2 + 0.086, z + 0.034, z + 0.103, 31);
         arch(GRANITE, x, h, z + 0.026, 1.012, 0, true);
         vault(LIMESTONE, x, h, z + 0.32, 1.01, () => z + 0.022, true);
         arch(LIMESTONE, x, h, z + 0.32, 1.01, 0.3);
         arch(LIGHT, x, h, z + 0.38, 1.088, 0.144);
         vault(LIMESTONE, x, h, z + 0.32, 1.31, () => z, false);
-        quad5(
+        quad4(
           LIGHT,
           [x - 0.14, h + 0.96, z + 0.41],
           [x + 0.14, h + 0.96, z + 0.41],
@@ -8735,13 +8735,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       wing(-37.13, -15, -10.31, -6.63, 20.88, 4);
       wing(-8.75, 14.4, -10.27, 12.92, 12.58, 2);
       const y = env.groundAt(-3.3, 39.35) + 0.85, mid = 3.33, z = 33.8;
-      box2(BRICK, -16.675, 23.38, -4, 12.87, 12.88, z);
-      box2(GRANITE, -16.73, 23.44, -4, y, 12.81, z + 0.08, 51);
+      box(BRICK, -16.675, 23.38, -4, 12.87, 12.88, z);
+      box(GRANITE, -16.73, 23.44, -4, y, 12.81, z + 0.08, 51);
       for (const side of [-1, 1]) {
         const x = mid + side * 19.67;
         for (const u of [x, mid + side * 9.6]) {
-          box2(LIMESTONE, u - 0.38, u + 0.38, y, 12.12, z, z + 0.27, 31);
-          for (let v = y + 0.6; v < 12; v += 0.6) box2(GRANITE, u - 0.38, u + 0.38, v, v + 0.028, z + 0.27, z + 0.28, 16);
+          box(LIMESTONE, u - 0.38, u + 0.38, y, 12.12, z, z + 0.27, 31);
+          for (let v = y + 0.6; v < 12; v += 0.6) box(GRANITE, u - 0.38, u + 0.38, v, v + 0.028, z + 0.27, z + 0.28, 16);
         }
         frame3(0, 0, side * PI2 / 2);
         for (const a2 of [15, 19, 23, 27, 31]) for (const b2 of [y + 0.94, 6.73])
@@ -8755,17 +8755,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (Math.abs(i) <= 1) portal(x);
         else sash(x, y + 1.03, z, 1.35, 2.64, false, 6);
         sash(x, 6.74, z, 1.56, Math.abs(i) < 3 ? 3.42 : 3.18, Math.abs(i) < 3, Math.abs(i) < 3 ? 15 : 0);
-        if (Math.abs(i) > 2) box2(LIMESTONE, x - 0.86, x + 0.86, 10.76, 11.35, z, z + 0.135, 31);
+        if (Math.abs(i) > 2) box(LIMESTONE, x - 0.86, x + 0.86, 10.76, 11.35, z, z + 0.135, 31);
       }
       for (const [h, d2, t] of [[11.86, 0.19, 0.63], [12.45, 0.34, 0.17], [12.61, 0.53, 0.27], [12.88, 0.61, 0.16]])
-        box2(LIGHT, -16.67 - d2, 23.38 + d2, h, h + t, 12.88 - d2, z + d2, 51);
-      for (let x = -16.31; x < 23.36; x += 0.56) box2(LIGHT, x, x + 0.17, 12.22, 12.51, z + 0.18, z + 0.46, 23);
+        box(LIGHT, -16.67 - d2, 23.38 + d2, h, h + t, 12.88 - d2, z + d2, 51);
+      for (let x = -16.31; x < 23.36; x += 0.56) box(LIGHT, x, x + 0.17, 12.22, 12.51, z + 0.18, z + 0.46, 23);
       const a = [-17.28, 13.02, 34.41], b = [23.99, 13.02, 34.41], d = [23.99, 13.02, 12.27], e = [-17.28, 13.02, 12.27];
       const l = [-6.21, 16.6, 23.34], r = [12.92, 16.6, 23.34];
-      quad5(ROOF2, a, b, r, l, [0, 1, 0.324]);
-      quad5(ROOF2, d, e, l, r, [0, 1, -0.324]);
-      quad5(ROOF2, b, d, r, null, [0.324, 1, 0]);
-      quad5(ROOF2, e, a, l, null, [-0.324, 1, 0]);
+      quad4(ROOF2, a, b, r, l, [0, 1, 0.324]);
+      quad4(ROOF2, d, e, l, r, [0, 1, -0.324]);
+      quad4(ROOF2, b, d, r, null, [0.324, 1, 0]);
+      quad4(ROOF2, e, a, l, null, [-0.324, 1, 0]);
       const hipZ = (h) => 34.41 - (h - 13.02) * 11.07 / 3.58;
       for (const x of [mid - 12.1, mid + 12.1]) {
         const front = 33.34, foot = 13.02 + (34.41 - front) * 3.58 / 11.07, head = foot + 0.46;
@@ -8773,45 +8773,45 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         vault(FRAME2, x, head, front, 0.67, hipZ, false);
         for (const s2 of [-1, 1]) {
           const u = x + s2 * 0.67;
-          quad5(FRAME2, [u, foot, front], [u, head, front], [u, head, hipZ(head)], null, [s2, 0, 0]);
+          quad4(FRAME2, [u, foot, front], [u, head, front], [u, head, hipZ(head)], null, [s2, 0, 0]);
         }
-        box2(FRAME2, x - 0.67, x + 0.67, foot, head, front - 0.04, front, 16);
+        box(FRAME2, x - 0.67, x + 0.67, foot, head, front - 0.04, front, 16);
         arch(FRAME2, x, head, front, 0.67, 0, true);
-        box2(c2, x - 0.42, x + 0.42, foot + 0.055, head, front, front + 0.02, 16);
+        box(c2, x - 0.42, x + 0.42, foot + 0.055, head, front, front + 0.02, 16);
         arch(c2, x, head, front + 0.02, 0.42, 0, true);
         for (const s2 of [-1, 1]) stroke(DARK, x + s2 * 0.14, foot, x + s2 * 0.14, head + 0.39, front + 0.035, 0.035);
         stroke(DARK, x - 0.42, head, x + 0.42, head, front + 0.035, 0.05);
       }
-      box2(LIMESTONE, mid - 9.69, mid + 9.69, -3, y, z, 36.71);
+      box(LIMESTONE, mid - 9.69, mid + 9.69, -3, y, z, 36.71);
       stairs(mid, 19.38, 36.71, y, env.groundAt(-mid, 39.35), 7, [-5.51, -1.84, 1.84, 5.51]);
       for (let i = -2.5; i <= 2.5; i++) {
         const x = mid + i * 3.67;
-        box2(LIMESTONE, x - 0.81, x + 0.81, y, y + 0.23, 34.81, 36.43);
+        box(LIMESTONE, x - 0.81, x + 0.81, y, y + 0.23, 34.81, 36.43);
         drum(LIGHT, x, 35.62, y + 0.23, 0.22, 0.78, 0.68);
         drum(LIGHT, x, 35.62, y + 0.45, 10.59 - y, 0.64, 0.51, 20);
         drum(LIGHT, x, 35.62, 11.04, 0.19, 0.55, 0.72);
-        box2(LIGHT, x - 0.81, x + 0.81, 11.22, 11.64, 34.86, 36.38);
+        box(LIGHT, x - 0.81, x + 0.81, 11.22, 11.64, 34.86, 36.38);
         for (const s2 of [-1, 1]) arch(LIMESTONE, x + 0.51 * s2, 11.21, 36.4, 0.19, 0.096);
       }
-      box2(LIMESTONE, mid - 9.92, mid + 9.92, 11.63, 12.55, z - 0.1, 36.59);
-      box2(LIGHT, mid - 10.11, mid + 10.11, 12.55, 13.04, z - 0.12, 36.81);
-      for (let x = mid - 9.87; x < mid + 10; x += 0.52) box2(LIGHT, x, x + 0.16, 12.31, 12.58, 36.55, 36.78, 23);
-      quad5(LIGHT, [mid - 10, 13, 36.57], [mid + 10, 13, 36.57], [mid, 16.63, 36.57], null, [0, 0, 1]);
+      box(LIMESTONE, mid - 9.92, mid + 9.92, 11.63, 12.55, z - 0.1, 36.59);
+      box(LIGHT, mid - 10.11, mid + 10.11, 12.55, 13.04, z - 0.12, 36.81);
+      for (let x = mid - 9.87; x < mid + 10; x += 0.52) box(LIGHT, x, x + 0.16, 12.31, 12.58, 36.55, 36.78, 23);
+      quad4(LIGHT, [mid - 10, 13, 36.57], [mid + 10, 13, 36.57], [mid, 16.63, 36.57], null, [0, 0, 1]);
       for (const s2 of [-1, 1]) {
         const x = mid + s2 * 10.26;
-        quad5(ROOF2, [x, 13.12, 36.84], [mid, 16.83, 36.84], [mid, 16.83, 23.33], [x, 13.12, 23.33], [s2 * 0.36, 1, 0]);
+        quad4(ROOF2, [x, 13.12, 36.84], [mid, 16.83, 36.84], [mid, 16.83, 23.33], [x, 13.12, 23.33], [s2 * 0.36, 1, 0]);
         stroke(LIMESTONE, mid, 16.66, x, 12.98, 36.86, 0.4);
       }
       label("TOWN OF WEBSTER", DARK, mid, 14.66, 36.64, 0.59);
       const cz = 31.95;
-      box2(LIGHT, mid - 2.22, mid + 2.22, 13.06, 19.84, cz - 2.22, cz + 2.22);
-      for (const h of [16.19, 19.52, 19.81, 20.89]) box2(LIMESTONE, mid - 2.44, mid + 2.44, h, h + 0.18, cz - 2.44, cz + 2.44);
+      box(LIGHT, mid - 2.22, mid + 2.22, 13.06, 19.84, cz - 2.22, cz + 2.22);
+      for (const h of [16.19, 19.52, 19.81, 20.89]) box(LIMESTONE, mid - 2.44, mid + 2.44, h, h + 0.18, cz - 2.44, cz + 2.44);
       for (let i = 0; i < 4; i++) {
         frame3(-mid, cz, i * PI2 / 2);
         panel(DIAL, -1.42, 1.42, 16.56, 19.4, 2.24);
-        for (const s2 of [-1, 1]) box2(LIGHT, s2 * 2 - 0.13, s2 * 2 + 0.13, 15.76, 19.64, 2.21, 2.32, 31);
-        for (let j = -8; j <= 8; j++) box2(LIGHT, j * 0.27 - 0.055, j * 0.27 + 0.055, 19.95, 20.92, 2.2, 2.34, 51);
-        box2(LIGHT, 2, 2.4, 19.95, 21.39, 2, 2.4);
+        for (const s2 of [-1, 1]) box(LIGHT, s2 * 2 - 0.13, s2 * 2 + 0.13, 15.76, 19.64, 2.21, 2.32, 31);
+        for (let j = -8; j <= 8; j++) box(LIGHT, j * 0.27 - 0.055, j * 0.27 + 0.055, 19.95, 20.92, 2.2, 2.34, 51);
+        box(LIGHT, 2, 2.4, 19.95, 21.39, 2, 2.4);
         drum(LIGHT, 2.2, 2.2, 21.39, 0.39, 0.16, 0.025, 8);
       }
       frame3(0, 0, 0);
@@ -8839,38 +8839,38 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         frame3(-mid, cz, i * PI2 / 4);
         for (const [h, t, n] of [[low, 1.98, 1], [top, 2.04, -1]]) {
           const x = t * Math.sin(PI2 / 8), z2 = t * Math.cos(PI2 / 8);
-          quad5(LIMESTONE, [-x, h, z2], [x, h, z2], [0, h, 0], null, [0, n, 0]);
+          quad4(LIMESTONE, [-x, h, z2], [x, h, z2], [0, h, 0], null, [0, n, 0]);
         }
         for (const [z2, s2] of [[outer, 1], [inner, -1]]) {
           const edge = z2 * Math.tan(PI2 / 8);
           for (const a2 of [-1, 1])
-            quad5(LIGHT, [a2 * opening, low, z2], [a2 * edge, low, z2], [a2 * edge, top, z2], [a2 * opening, top, z2], [0, 0, s2]);
+            quad4(LIGHT, [a2 * opening, low, z2], [a2 * edge, low, z2], [a2 * edge, top, z2], [a2 * opening, top, z2], [0, 0, s2]);
           const arc = (a2) => [opening * Math.cos(a2), spring + opening * Math.sin(a2), z2];
           for (let j = 0; j < 12; j++) {
             const a2 = arc(j * PI2 / 12), b2 = arc((j + 1) * PI2 / 12);
-            quad5(LIGHT, a2, b2, [b2[0], top, z2], [a2[0], top, z2], [0, 0, s2]);
+            quad4(LIGHT, a2, b2, [b2[0], top, z2], [a2[0], top, z2], [0, 0, s2]);
           }
         }
         for (const a2 of [-opening, opening]) {
-          quad5(LIMESTONE, [a2, low, inner], [a2, low, outer], [a2, spring, outer], [a2, spring, inner], [-Math.sign(a2), 0, 0]);
+          quad4(LIMESTONE, [a2, low, inner], [a2, low, outer], [a2, spring, outer], [a2, spring, inner], [-Math.sign(a2), 0, 0]);
         }
         vault(LIMESTONE, 0, spring, outer, opening, () => inner, true);
         arch(LIMESTONE, 0, spring, outer + 0.024, opening, 0.08);
         for (let j = -1; j <= 1; j++) {
           const x = j * opening * 0.5;
-          box2(METAL, x - 0.014, x + 0.014, low, spring, 1.602, 1.63, 51);
+          box(METAL, x - 0.014, x + 0.014, low, spring, 1.602, 1.63, 51);
         }
         for (let j = 1; j <= 8; j++) {
           const y2 = low + j * (spring - low) / 8;
-          box2(METAL, -opening, opening, y2 - 0.016, y2 + 0.016, 1.627, 1.656, 60);
+          box(METAL, -opening, opening, y2 - 0.016, y2 + 0.016, 1.627, 1.656, 60);
         }
         arch(METAL, 0, spring, 1.64, opening * 0.55, 0.03);
         for (let j = 1; j < 4; j++) stroke(METAL, 0, spring, opening * Math.cos(j * PI2 / 4), spring + opening * Math.sin(j * PI2 / 4), 1.65, 0.033);
-        box2(DARK, -0.294, 0.294, 26.2, 28.09, 1.13, 1.15, 16);
+        box(DARK, -0.294, 0.294, 26.2, 28.09, 1.13, 1.15, 16);
         arch(DARK, 0, 28.09, 1.15, 0.294, 0, true);
         for (let j = 0; j < 17; j++) {
           const y2 = 26.25 + j * 0.128, w = Math.sqrt(0.294 ** 2 - Math.max(0, y2 - 28.09) ** 2);
-          quad5(METAL, [-w, y2, 1.195], [w, y2, 1.195], [w, y2 + 0.047, 1.149], [-w, y2 + 0.047, 1.149], [0, 0.046, 0.047]);
+          quad4(METAL, [-w, y2, 1.195], [w, y2, 1.195], [w, y2 + 0.047, 1.149], [-w, y2 + 0.047, 1.149], [0, 0.046, 0.047]);
         }
       }
     }
@@ -8928,42 +8928,42 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function quincyMarket(M3, env, seed, lift) {
     const base = M3.oy;
     M3.oy += lift;
-    const { frame: frame3, box: box2, quad: quad5, panel, stroke, label, drum, arch, finish } = civicKit(M3, seed);
+    const { frame: frame3, box, quad: quad4, panel, stroke, label, drum, arch, finish } = civicKit(M3, seed);
     function bay(x, z2, w2, y, h, arc = 0, n = 7) {
       const a = x - w2, b = x + w2;
-      box2(IRON, a - 0.07, b + 0.07, y - 0.07, h + 0.05, z2 - 0.027, z2 + 0.06, 31);
+      box(IRON, a - 0.07, b + 0.07, y - 0.07, h + 0.05, z2 - 0.027, z2 + 0.06, 31);
       panel(GLASS3, a, b, y, h, z2 + 0.075);
-      box2(LIGHT2, a - 0.12, b + 0.12, y - 0.135, y - 0.047, z2 - 0.045, z2 + 0.164, 23);
+      box(LIGHT2, a - 0.12, b + 0.12, y - 0.135, y - 0.047, z2 - 0.045, z2 + 0.164, 23);
       if (arc > 0) {
         const pt = (j, d, k = 0) => [x + (w2 + k) * cos(PI3 * j / n), h + (arc + k) * sin(PI3 * j / n), z2 + d];
         for (let j = 0; j < n; j++) {
-          quad5(IRON, pt(j, 0.072), pt(j + 1, 0.072), [x, h, z2 + 0.072], null, [0, 0, 1]);
-          quad5(CAP2, pt(j, 0.095), pt(j + 1, 0.095), pt(j + 1, 0.095, 0.167), pt(j, 0.095, 0.167), [0, 0, 1]);
+          quad4(IRON, pt(j, 0.072), pt(j + 1, 0.072), [x, h, z2 + 0.072], null, [0, 0, 1]);
+          quad4(CAP2, pt(j, 0.095), pt(j + 1, 0.095), pt(j + 1, 0.095, 0.167), pt(j, 0.095, 0.167), [0, 0, 1]);
         }
-      } else box2(CAP2, a - 0.15, b + 0.15, h + 0.035, h + 0.16, z2 - 0.04, z2 + 0.15, 19);
+      } else box(CAP2, a - 0.15, b + 0.15, h + 0.035, h + 0.16, z2 - 0.04, z2 + 0.15, 19);
     }
     function steps2(w2, z2, y, g) {
       for (let i = 0; i < 4; i++) {
         const h = y - (y - g) * i / 4, d = z2 + 0.33 * i;
-        box2(GRANITE2, -w2, w2, g - 0.9, h, d, d + 0.33, 23);
-        box2(LIGHT2, -w2, w2, h - 0.067, h, d + 0.315, d + 0.362, 23);
+        box(GRANITE2, -w2, w2, g - 0.9, h, d, d + 0.33, 23);
+        box(LIGHT2, -w2, w2, h - 0.067, h, d + 0.315, d + 0.362, 23);
       }
     }
     frame3(0, 0, 0);
-    box2(GRANITE2, -center, center, -4, 13.67, -depth, depth);
-    box2(SHADOW, -center - 0.16, center + 0.16, 12.9, 13.18, -depth - 0.16, depth + 0.16, 59);
-    box2(LIGHT2, -center - 0.24, center + 0.24, 13.5, 13.75, -depth - 0.24, depth + 0.24, 55);
+    box(GRANITE2, -center, center, -4, 13.67, -depth, depth);
+    box(SHADOW, -center - 0.16, center + 0.16, 12.9, 13.18, -depth - 0.16, depth + 0.16, 59);
+    box(LIGHT2, -center - 0.24, center + 0.24, 13.5, 13.75, -depth - 0.24, depth + 0.24, 55);
     for (const side of [-1, 1]) {
       const mid = side * (portico + center) / 2, span3 = (portico - center) / 2;
-      box2(GRANITE2, mid - span3, mid + span3, -4, eave, -wall, wall);
+      box(GRANITE2, mid - span3, mid + span3, -4, eave, -wall, wall);
       for (const [h, t, z2] of [[4.42, 0.14, wall + 0.16], [8.55, 0.24, wall + 0.18], [9.04, 0.27, wall + 0.37]])
-        box2(LIGHT2, mid - span3, mid + span3, h, h + t, -z2, z2, 59);
+        box(LIGHT2, mid - span3, mid + span3, h, h + t, -z2, z2, 59);
       const l = side * center, r2 = side * roofEnd;
       for (const k of [-1, 1]) {
         const z2 = k * (wall + 0.49);
-        quad5(SLATE, [l, eave, z2], [r2, eave, z2], [r2, ridge, 0], [l, ridge, 0], [0, Math.abs(z2), k * (ridge - eave)]);
+        quad4(SLATE, [l, eave, z2], [r2, eave, z2], [r2, ridge, 0], [l, ridge, 0], [0, Math.abs(z2), k * (ridge - eave)]);
       }
-      box2(SLATE, Math.min(l, r2), Math.max(l, r2), ridge - 0.16, ridge + 0.05, -0.136, 0.136, 55);
+      box(SLATE, Math.min(l, r2), Math.max(l, r2), ridge - 0.16, ridge + 0.05, -0.136, 0.136, 55);
     }
     for (const side of [-1, 1]) {
       frame3(0, 0, side === 1 ? 0 : PI3);
@@ -8971,68 +8971,68 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const pitch = j < 23 ? 173 * ft / 23 : (portico - center - 173 * ft) / 4;
         const u = end * (center + (j < 23 ? 0 : 173 * ft) + (j < 23 ? j + 0.5 : j - 22.5) * pitch);
         bay(u, wall, pitch * 0.319, 5.24, 8.18);
-        box2(PANEL2, u - pitch * 0.32, u + pitch * 0.32, 4.69, 5.018, wall + 4e-3, wall + 0.024, 16);
+        box(PANEL2, u - pitch * 0.32, u + pitch * 0.32, 4.69, 5.018, wall + 4e-3, wall + 0.024, 16);
         if (j >= 23) {
           bay(u, wall, 0.955, 1.02, 3.15, 0.96);
-          box2(CAP2, u + end * pitch * 0.46 - 0.17, u + end * pitch * 0.46 + 0.17, 0.55, 8.57, wall - 0.02, wall + 0.22, 19);
+          box(CAP2, u + end * pitch * 0.46 - 0.17, u + end * pitch * 0.46 + 0.17, 0.55, 8.57, wall - 0.02, wall + 0.22, 19);
         }
       }
       const floor = Math.min(1.68, Math.max(0.65, env.groundAt(0, side * (depth + 1.35)) - lift + 0.66));
       steps2(10.83, depth + 0.13, floor, floor - 0.66);
-      box2(GRANITE2, -10.83, 10.83, -3, floor, depth, depth + 0.135, 23);
+      box(GRANITE2, -10.83, 10.83, -3, floor, depth, depth + 0.135, 23);
       for (const h2 of [5.31, 5.62, 10.75, 12.76])
-        box2(LIGHT2, -center - 0.08, center + 0.08, h2, h2 + 0.125, depth - 0.03, depth + 0.23, 31);
+        box(LIGHT2, -center - 0.08, center + 0.08, h2, h2 + 0.125, depth - 0.03, depth + 0.23, 31);
       for (let i = -2; i <= 2; i++) {
         const u = i * 4.12, w2 = i === 0 ? 1.528 : 1.27;
         bay(u, depth, w2, Math.abs(i) === 1 ? floor + 0.51 : floor, 4.11, i === 0 ? 0.94 : 0.76, 12);
         bay(u, depth, w2, 6.06, 10.12, w2, 12);
         if (Math.abs(i) !== 1) {
-          box2(IRON, u - 0.052, u + 0.052, floor, 4.11, depth + 0.06, depth + 0.14, 31);
-          box2(IRON, u - w2, u + w2, floor + 2.3, floor + 2.406, depth + 0.06, depth + 0.14, 31);
+          box(IRON, u - 0.052, u + 0.052, floor, 4.11, depth + 0.06, depth + 0.14, 31);
+          box(IRON, u - w2, u + w2, floor + 2.3, floor + 2.406, depth + 0.06, depth + 0.14, 31);
         }
-        box2(IRON, u - 0.033, u + 0.033, 6.05, 10.12, depth + 0.06, depth + 0.12, 31);
-        for (const a of [6.82, 9.95]) box2(IRON, u - w2, u + w2, a, a + 0.08, depth + 0.06, depth + 0.12, 31);
+        box(IRON, u - 0.033, u + 0.033, 6.05, 10.12, depth + 0.06, depth + 0.12, 31);
+        for (const a of [6.82, 9.95]) box(IRON, u - w2, u + w2, a, a + 0.08, depth + 0.06, depth + 0.12, 31);
       }
       for (let j = -2.5; j < 3; j++) {
         const u = j * 4.12;
-        box2(CAP2, u - 0.38, u + 0.38, 5.676, 12.74, depth - 0.03, depth + 0.145, 19);
-        box2(LIGHT2, u - 0.513, u + 0.513, 10.04, 10.31, depth - 0.01, depth + 0.257, 31);
+        box(CAP2, u - 0.38, u + 0.38, 5.676, 12.74, depth - 0.03, depth + 0.145, 19);
+        box(LIGHT2, u - 0.513, u + 0.513, 10.04, 10.31, depth - 0.01, depth + 0.257, 31);
       }
       frame3(0, 0, side * PI3 / 2);
       const ground = env.groundAt(-side * (half + 1.39), 0) - lift;
       const sill = Math.min(1.55, Math.max(0.5, ground + 0.66)), head = sill + 21 * ft;
-      box2(GRANITE2, -8.14, 8.14, -4, sill, portico - 0.01, half + 0.09, 23);
+      box(GRANITE2, -8.14, 8.14, -4, sill, portico - 0.01, half + 0.09, 23);
       steps2(8.14, half + 0.09, sill, Math.min(sill - 0.35, ground));
       for (const u of [-4.28, 0, 4.28]) {
         bay(u, portico, 1.31, u === 0 ? sill : sill + 0.29, 3.05, 1.31, 12);
         bay(u, portico, 1.244, 5.09, 6.95);
-        for (const h2 of [3.04, 6.59]) box2(IRON, u - 1.31, u + 1.31, h2, h2 + 0.09, portico + 0.06, portico + 0.14, 31);
-        box2(IRON, u - 0.045, u + 0.045, sill, 3.05, portico + 0.06, portico + 0.145, 31);
+        for (const h2 of [3.04, 6.59]) box(IRON, u - 1.31, u + 1.31, h2, h2 + 0.09, portico + 0.06, portico + 0.14, 31);
+        box(IRON, u - 0.045, u + 0.045, sill, 3.05, portico + 0.06, portico + 0.145, 31);
       }
       for (const u of [-6.48, -2.16, 2.16, 6.48]) {
         const z3 = half - 0.63;
         drum(GRANITE2, u, z3, sill, 21 * ft - 0.43, 1.75 * ft, 0.438, 18);
         drum(LIGHT2, u, z3, head - 0.485, 0.085, 0.461, 0.461, 18);
         drum(CAP2, u, z3, head - 0.4, 0.205, 0.446, 0.643, 18);
-        box2(LIGHT2, u - 0.684, u + 0.684, head - 0.195, head + 0.026, z3 - 0.684, z3 + 0.684, 59);
+        box(LIGHT2, u - 0.684, u + 0.684, head - 0.195, head + 0.026, z3 - 0.684, z3 + 0.684, 59);
       }
-      box2(GRANITE2, -7.91, 7.91, head, eave, portico, half + 0.05);
-      box2(CAP2, -8, 8, head + 0.405, head + 0.547, portico, half + 0.14, 31);
-      box2(LIGHT2, -8.17, 8.17, eave - 0.319, eave + 0.065, portico, half + 0.31, 31);
+      box(GRANITE2, -7.91, 7.91, head, eave, portico, half + 0.05);
+      box(CAP2, -8, 8, head + 0.405, head + 0.547, portico, half + 0.14, 31);
+      box(LIGHT2, -8.17, 8.17, eave - 0.319, eave + 0.065, portico, half + 0.31, 31);
       label("QUINCY MARKET", GOLD, 0, head + 1.206, half + 0.119, 0.54);
-      quad5(GRANITE2, [-8.11, eave, half + 0.1], [8.11, eave, half + 0.1], [0, ridge, half + 0.1], null, [0, 0, 1]);
+      quad4(GRANITE2, [-8.11, eave, half + 0.1], [8.11, eave, half + 0.1], [0, ridge, half + 0.1], null, [0, 0, 1]);
       for (const k of [-1, 1]) {
         const u = 8.12 * k;
         stroke(LIGHT2, 0, ridge - 0.09, u, eave - 0.09, half + 0.37, 0.265);
         const z3 = roofEnd;
-        quad5(CAP2, [0, ridge, z3], [u, eave, z3], [u, eave - 0.21, z3], [0, ridge - 0.21, z3], [0, 0, 1]);
-        quad5(SHADOW, [0, ridge - 0.21, z3], [u, eave - 0.21, z3], [u, eave - 0.21, half + 0.09], [0, ridge - 0.21, half + 0.09], [k * 0.51, -1, 0]);
+        quad4(CAP2, [0, ridge, z3], [u, eave, z3], [u, eave - 0.21, z3], [0, ridge - 0.21, z3], [0, 0, 1]);
+        quad4(SHADOW, [0, ridge - 0.21, z3], [u, eave - 0.21, z3], [u, eave - 0.21, half + 0.09], [0, ridge - 0.21, half + 0.09], [k * 0.51, -1, 0]);
       }
       const h = eave + 1.49, z2 = half + 0.136;
       for (let j = 0; j < 24; j++) {
         const point2 = (i, r2, d) => [r2 * cos(i * PI3 / 12), h + r2 * sin(i * PI3 / 12), z2 + d];
-        quad5(IRON, point2(j, 0.783, 0), point2(j + 1, 0.783, 0), [0, h, z2], null, [0, 0, 1]);
-        quad5(LIGHT2, point2(j, 0.775, 0.084), point2(j + 1, 0.775, 0.084), point2(j + 1, 0.975, 0.084), point2(j, 0.975, 0.084), [0, 0, 1]);
+        quad4(IRON, point2(j, 0.783, 0), point2(j + 1, 0.783, 0), [0, h, z2], null, [0, 0, 1]);
+        quad4(LIGHT2, point2(j, 0.775, 0.084), point2(j + 1, 0.775, 0.084), point2(j + 1, 0.975, 0.084), point2(j, 0.975, 0.084), [0, 0, 1]);
         if (j % 2 === 0) stroke(CAP2, 0, h, 0.76 * cos(j * PI3 / 12), h + 0.76 * sin(j * PI3 / 12), z2 + 0.027, 0.029);
       }
       arch(CAP2, 0, h, z2 + 0.03, 0.32, 0.032);
@@ -9042,7 +9042,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const pt = (i, t, H) => [a * t * sin((i - 0.5) * 2 * PI3 / n), H, b * t * cos((i - 0.5) * 2 * PI3 / n)];
       for (let i = 0; i < n; i++) {
         const u = i * 2 * PI3 / n;
-        quad5(
+        quad4(
           c2,
           pt(i, f2, h),
           pt(i + 1, f2, h),
@@ -9057,15 +9057,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     ring2(LIGHT2, 8, ar + 0.12, br + 0.12, drumY - 0.19, drumY + 0.08);
     for (let i = 0; i < 8; i++) {
       const pt = (j) => [(ar + 0.12) * sin((j - 0.5) * PI3 / 4), drumY + 0.08, (br + 0.12) * cos((j - 0.5) * PI3 / 4)];
-      quad5(GREEN, pt(i), pt(i + 1), [0, drumY + 0.08, 0], null, [0, 1, 0]);
+      quad4(GREEN, pt(i), pt(i + 1), [0, drumY + 0.08, 0], null, [0, 1, 0]);
     }
-    const shape = (t) => [cos(t), drumY + 0.08 + (crown - drumY - 0.08) * sin(t)];
+    const shape2 = (t) => [cos(t), drumY + 0.08 + (crown - drumY - 0.08) * sin(t)];
     for (let j = 0; j < 9; j++) {
-      const [f2, h] = shape(1.423 * j / 9), [g, k] = shape(1.423 * (j + 1) / 9);
+      const [f2, h] = shape2(1.423 * j / 9), [g, k] = shape2(1.423 * (j + 1) / 9);
       ring2(j === 0 ? COPPER2 : GREEN, 48, ax, az, h, k, f2, g);
       for (let i = 0; i < 24; i++) {
         const a = i * PI3 / 12, pt = (q, H, w2) => [ax * q * sin(a) + w2 * cos(a), H + 0.038, az * q * cos(a) - w2 * sin(a)];
-        quad5(
+        quad4(
           SEAM,
           pt(f2, h, -0.026),
           pt(f2, h, 0.026),
@@ -9081,17 +9081,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let i = 0; i < 12; i++) {
       frame3(0, 0, i * PI3 / 6);
       panel(GLASS3, -w, w, crown + 0.39, peak - 0.8, z);
-      box2(TRIM, -w - 0.061, -w + 0.061, crown + 0.38, peak - 0.77, z - 0.075, z + 0.087, 31);
-      box2(TRIM, -w, w, peak - 1.31, peak - 1.249, z, z + 0.059, 31);
+      box(TRIM, -w - 0.061, -w + 0.061, crown + 0.38, peak - 0.77, z - 0.075, z + 0.087, 31);
+      box(TRIM, -w, w, peak - 1.31, peak - 1.249, z, z + 0.059, 31);
     }
     frame3(0, 0, 0);
     drum(TRIM, 0, 0, peak - 0.81, 0.196, 1.74, 1.74, 24);
     drum(COPPER2, 0, 0, peak - 0.62, 0.62, 1.83, 0.081, 24);
     drum(SEAM, 0, 0, peak - 0.06, 1.35, 0.044, 0.025, 8);
-    box2(SEAM, -0.91, 0.91, peak + 0.43, peak + 0.478, -0.031, 0.031);
-    box2(GOLD, -0.53, 0.36, peak + 0.85, peak + 1.19, -0.034, 0.034);
-    box2(GOLD, 0.31, 0.59, peak + 1.029, peak + 1.282, -0.043, 0.043);
-    for (const x of [-0.47, 0.246]) box2(GOLD, x, x + 0.057, peak + 0.579, peak + 0.86, -0.031, 0.031);
+    box(SEAM, -0.91, 0.91, peak + 0.43, peak + 0.478, -0.031, 0.031);
+    box(GOLD, -0.53, 0.36, peak + 0.85, peak + 1.19, -0.034, 0.034);
+    box(GOLD, 0.31, 0.59, peak + 1.029, peak + 1.282, -0.043, 0.043);
+    for (const x of [-0.47, 0.246]) box(GOLD, x, x + 0.057, peak + 0.579, peak + 0.86, -0.031, 0.031);
     M3.oy = base;
     finish();
   }
@@ -9123,26 +9123,26 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function blackTavern(M3, env, seed, lift = 0) {
     const save = M3.oy;
     M3.oy += lift;
-    const { frame: frame3, box: box2, quad: quad5, panel, drum, stroke, arch, finish } = civicKit(M3, seed);
+    const { frame: frame3, box, quad: quad4, panel, drum, stroke, arch, finish } = civicKit(M3, seed);
     const west2 = () => frame3(0, 0, PI4 / 2), south4 = () => frame3(0, 0, PI4);
     const terrain = (u, v) => env.groundAt(u, v) - lift;
     const floor = Math.min(3.59, Math.max(3.22, terrain(-11.53, -12) + 0.32));
     function sash(x, y, z, w = 0.84, h = 1.29, shutters = true, rows2 = 6) {
       const l2 = x - w / 2, r2 = x + w / 2;
-      box2(CREAM, l2 - 0.075, r2 + 0.075, y - 0.05, y + h + 0.078, z - 0.024, z + 0.071, 31);
-      box2(IRON2, l2 - 0.025, r2 + 0.025, y - 0.022, y + h + 0.032, z + 0.07, z + 0.088, 31);
+      box(CREAM, l2 - 0.075, r2 + 0.075, y - 0.05, y + h + 0.078, z - 0.024, z + 0.071, 31);
+      box(IRON2, l2 - 0.025, r2 + 0.025, y - 0.022, y + h + 0.032, z + 0.07, z + 0.088, 31);
       panel(GLASS4, l2, r2, y, y + h, z + 0.094);
       const cols = rows2 <= 3 ? 3 : 4;
       for (let j = 1; j < cols; j++) stroke(CREAM, l2 + w * j / cols, y, l2 + w * j / cols, y + h, z + 0.105, 0.019);
       for (let j = 1; j < rows2; j++) stroke(CREAM, l2, y + h * j / rows2, r2, y + h * j / rows2, z + 0.107, j === rows2 / 2 ? 0.046 : 0.018);
-      box2(CREAM, l2 - 0.103, r2 + 0.103, y - 0.078, y - 0.023, z - 0.014, z + 0.165, 31);
-      box2(CREAM, l2 - 0.113, r2 + 0.113, y + h + 0.067, y + h + 0.116, z - 6e-3, z + 0.133, 31);
+      box(CREAM, l2 - 0.103, r2 + 0.103, y - 0.078, y - 0.023, z - 0.014, z + 0.165, 31);
+      box(CREAM, l2 - 0.113, r2 + 0.113, y + h + 0.067, y + h + 0.116, z - 6e-3, z + 0.133, 31);
       if (shutters) for (const d of [-1, 1]) {
         const a = x + d * (w * 0.5 + 0.27);
-        box2(DARK2, a - 0.178, a + 0.178, y - 0.01, y + h + 0.055, z + 0.017, z + 0.089, 31);
+        box(DARK2, a - 0.178, a + 0.178, y - 0.01, y + h + 0.055, z + 0.017, z + 0.089, 31);
         for (const t of [0, 1]) {
           const b = y + 0.052 + t * h / 2;
-          quad5(
+          quad4(
             MOSS,
             [a - 0.132, b, z + 0.094],
             [a + 0.132, b, z + 0.094],
@@ -9155,64 +9155,64 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     function entry(x, y, z, w, h, deep = false) {
       const a = x - w / 2, b = x + w / 2;
-      box2(IRON2, a - 0.043, b + 0.043, y, y + h + 0.035, z, z + 0.074, 31);
-      box2(deep ? DARK2 : GREY2, a, b, y + 0.02, y + h - 0.01, z + 0.073, z + 0.09, 31);
+      box(IRON2, a - 0.043, b + 0.043, y, y + h + 0.035, z, z + 0.074, 31);
+      box(deep ? DARK2 : GREY2, a, b, y + 0.02, y + h - 0.01, z + 0.073, z + 0.09, 31);
       const pan = deep ? MOSS : WHITE;
       for (const s2 of [-1, 1]) {
         const u = x + s2 * w * 0.225;
         for (let j = 0; j < 3; j++) {
           const v = y + 0.115 + j * (h - 0.16) / 3;
-          box2(pan, u - w * 0.174, u + w * 0.174, v, v + (h - 0.16) / 3 - 0.087, z + 0.09, z + 0.112, 31);
+          box(pan, u - w * 0.174, u + w * 0.174, v, v + (h - 0.16) / 3 - 0.087, z + 0.09, z + 0.112, 31);
         }
         const f2 = x + s2 * (w / 2 + 0.119);
-        box2(CREAM, f2 - 0.084, f2 + 0.084, y, y + h + 0.065, z - 0.011, z + 0.154, 31);
+        box(CREAM, f2 - 0.084, f2 + 0.084, y, y + h + 0.065, z - 0.011, z + 0.154, 31);
         if (deep) for (const dx of [-0.043, 0, 0.043])
           stroke(GREY2, f2 + dx, y + 0.12, f2 + dx, y + h - 0.14, z + 0.156, 0.016);
       }
-      box2(CREAM, a - 0.24, b + 0.24, y + h + 0.013, y + h + 0.103, z, z + 0.21, 31);
-      box2([137, 108, 54], b - 0.106, b - 0.046, y + 0.88, y + 0.965, z + 0.091, z + 0.155, 31);
+      box(CREAM, a - 0.24, b + 0.24, y + h + 0.013, y + h + 0.103, z, z + 0.21, 31);
+      box([137, 108, 54], b - 0.106, b - 0.046, y + 0.88, y + 0.965, z + 0.091, z + 0.155, 31);
     }
     function column2(x, z, b, t, r2) {
-      box2(CREAM, x - r2 * 1.22, x + r2 * 1.22, b, b + 0.105, z - r2 * 1.22, z + r2 * 1.22);
+      box(CREAM, x - r2 * 1.22, x + r2 * 1.22, b, b + 0.105, z - r2 * 1.22, z + r2 * 1.22);
       drum(CREAM, x, z, b + 0.104, t - b - 0.266, r2, r2 * 0.78, 10);
       drum(CREAM, x, z, t - 0.164, 0.088, r2 * 0.84, r2 * 1.17, 10);
-      box2(CREAM, x - r2 * 1.29, x + r2 * 1.29, t - 0.079, t, z - r2 * 1.29, z + r2 * 1.29);
+      box(CREAM, x - r2 * 1.29, x + r2 * 1.29, t - 0.079, t, z - r2 * 1.29, z + r2 * 1.29);
     }
     function gable(l2, r2, b, f2, h, top, ridge2, wall3, trim2 = CREAM, back = h) {
       const a = l2 - 0.18, d = r2 + 0.18, peak2 = top + 0.054;
       for (const [z, side, eave2] of [[b, -1, back], [f2, 1, h]]) {
         const end = z + side * 0.24, low = eave2 + 0.054 - 0.24 * (top - eave2) / Math.abs(z - ridge2);
-        quad5(ROOF3, [a, low, end], [d, low, end], [d, peak2, ridge2], [a, peak2, ridge2], [0, Math.abs(end - ridge2), side * (peak2 - low)]);
-        quad5(trim2, [a, low - 0.135, end], [d, low - 0.135, end], [d, eave2 - 0.081, z], [a, eave2 - 0.081, z], [0, -1, 0]);
-        box2(trim2, a, d, low - 0.14, low, end - 0.045, end + 0.045);
+        quad4(ROOF3, [a, low, end], [d, low, end], [d, peak2, ridge2], [a, peak2, ridge2], [0, Math.abs(end - ridge2), side * (peak2 - low)]);
+        quad4(trim2, [a, low - 0.135, end], [d, low - 0.135, end], [d, eave2 - 0.081, z], [a, eave2 - 0.081, z], [0, -1, 0]);
+        box(trim2, a, d, low - 0.14, low, end - 0.045, end + 0.045);
         for (const [u, s2] of [[a, -1], [d, 1]]) {
-          quad5(trim2, [u, low, end], [u, peak2, ridge2], [u, peak2 - 0.136, ridge2], [u, low - 0.136, end], [s2, 0, 0]);
+          quad4(trim2, [u, low, end], [u, peak2, ridge2], [u, peak2 - 0.136, ridge2], [u, low - 0.136, end], [s2, 0, 0]);
         }
       }
-      quad5(wall3, [l2, back, b], [r2, back, b], [r2, back + 0.054, b], [l2, back + 0.054, b], [0, 0, -1]);
-      if (back > h) quad5(wall3, [l2, h, b], [r2, h, b], [r2, back, b], [l2, back, b], [0, 0, -1]);
-      quad5(wall3, [l2, h, f2], [r2, h, f2], [r2, h + 0.054, f2], [l2, h + 0.054, f2], [0, 0, 1]);
+      quad4(wall3, [l2, back, b], [r2, back, b], [r2, back + 0.054, b], [l2, back + 0.054, b], [0, 0, -1]);
+      if (back > h) quad4(wall3, [l2, h, b], [r2, h, b], [r2, back, b], [l2, back, b], [0, 0, -1]);
+      quad4(wall3, [l2, h, f2], [r2, h, f2], [r2, h + 0.054, f2], [l2, h + 0.054, f2], [0, 0, 1]);
       for (const [x, s2] of [[l2, -1], [r2, 1]])
-        quad5(wall3, [x, h, b], [x, h, f2], [x, peak2, ridge2], [x, back + 0.054, b], [s2, 0, 0]);
-      box2(ROOF3, a, d, top + 0.033, top + 0.079, ridge2 - 0.093, ridge2 + 0.093);
+        quad4(wall3, [x, h, b], [x, h, f2], [x, peak2, ridge2], [x, back + 0.054, b], [s2, 0, 0]);
+      box(ROOF3, a, d, top + 0.033, top + 0.079, ridge2 - 0.093, ridge2 + 0.093);
     }
     function pediment(x, z, back, h, half4, rise) {
       const a = x - half4, b = x + half4, t = h + rise;
-      quad5(WHITE, [a, h, z], [b, h, z], [x, t, z], null, [0, 0, 1]);
+      quad4(WHITE, [a, h, z], [b, h, z], [x, t, z], null, [0, 0, 1]);
       for (const u of [a, b]) {
-        quad5(ROOF3, [u, h, z], [u, h, back], [x, t, back], [x, t, z], [u < x ? -rise : rise, half4, 0]);
+        quad4(ROOF3, [u, h, z], [u, h, back], [x, t, back], [x, t, z], [u < x ? -rise : rise, half4, 0]);
         stroke(CREAM, u, h, x, t, z + 0.026, 0.112);
       }
-      box2(CREAM, a, b, h - 0.123, h, z - 0.11, z + 0.032);
+      box(CREAM, a, b, h - 0.123, h, z - 0.11, z + 0.032);
     }
     west2();
-    box2(STONE2, 4.325, 19.55, -0.72, floor, -1.49, 7.575);
-    box2(WHITE, 4.325, 19.55, floor, 8.55, -1.49, 7.575);
+    box(STONE2, 4.325, 19.55, -0.72, floor, -1.49, 7.575);
+    box(WHITE, 4.325, 19.55, floor, 8.55, -1.49, 7.575);
     gable(4.325, 19.55, -1.49, 7.575, 8.55, 12.18, 1.497, WHITE, CREAM, 10.382);
-    box2(STONE2, -1.825, 4.325, -0.71, floor - 0.03, 3.475, 7.573);
-    box2(WHITE, -1.825, 4.325, floor - 0.03, 8.55, 3.475, 7.573);
+    box(STONE2, -1.825, 4.325, -0.71, floor - 0.03, 3.475, 7.573);
+    box(WHITE, -1.825, 4.325, floor - 0.03, 8.55, 3.475, 7.573);
     gable(-1.825, 4.325, 3.475, 7.573, 8.55, 10.8, 4.13, WHITE, CREAM, 10.46);
-    for (const x of [-1.775, 4.32, 19.47]) box2(CREAM, x - 0.075, x + 0.075, floor, 8.48, 7.535, 7.658, 31);
+    for (const x of [-1.775, 4.32, 19.47]) box(CREAM, x - 0.075, x + 0.075, floor, 8.48, 7.535, 7.658, 31);
     const main = 11.94;
     for (const x of [6.05, 8.32, 15.57, 17.84]) {
       sash(x, floor + 0.665, 7.575, 0.96, 1.45);
@@ -9236,51 +9236,51 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       stroke(CREAM, main + d * 0.907, fy + 0.41, main + d * 0.08, fy + 0.783, 7.739, 0.105);
       for (let j = 1; j < 8; j++) {
         const x = main + d * j * 0.105, y = fy + 0.736 - j * 0.047;
-        box2(CREAM, x - 0.019, x + 0.019, y - 0.088, y - 0.043, 7.695, 7.755, 31);
+        box(CREAM, x - 0.019, x + 0.019, y - 0.088, y - 0.043, 7.695, 7.755, 31);
       }
     }
     for (const [x, z, w, b, t] of [[main, 1.52, 0.69, 10.84, 13.62], [0.455, 4.81, 0.355, 9.64, 11.965]]) {
-      box2(BRICK2, x - w, x + w, b, t, z - 0.407, z + 0.407);
-      box2(BRICK2, x - w - 0.075, x + w + 0.075, t - 0.26, t - 0.117, z - 0.477, z + 0.477);
-      box2(STONE2, x - w - 0.086, x + w + 0.086, t - 0.07, t + 0.013, z - 0.49, z + 0.49);
+      box(BRICK2, x - w, x + w, b, t, z - 0.407, z + 0.407);
+      box(BRICK2, x - w - 0.075, x + w + 0.075, t - 0.26, t - 0.117, z - 0.477, z + 0.477);
+      box(STONE2, x - w - 0.086, x + w + 0.086, t - 0.07, t + 0.013, z - 0.49, z + 0.49);
     }
     const l = -1.825, r = 19.55, front = 11.55;
-    box2(STONE2, l, r, -0.6, floor - 0.15, 7.602, front);
-    box2(GREY2, l - 0.033, r + 0.033, floor - 0.15, floor, 7.58, front + 0.061);
+    box(STONE2, l, r, -0.6, floor - 0.15, 7.602, front);
+    box(GREY2, l - 0.033, r + 0.033, floor - 0.15, floor, 7.58, front + 0.061);
     const posts = [l + 0.36, 2, 5.43, 9.83, 14.05, 17.06, r - 0.36];
     function steps2(x, w, edge, base) {
       const n = Math.max(1, Math.ceil((floor - base) / 0.17));
       const rise = Math.max(0.024, (floor - base) / (n + 1));
       for (let k = 0; k < n; k++)
-        box2(STONE2, x - w, x + w, Math.min(floor, base) - 0.32, floor - (k + 1) * rise, edge + k * 0.32, edge + (k + 1) * 0.32);
+        box(STONE2, x - w, x + w, Math.min(floor, base) - 0.32, floor - (k + 1) * rise, edge + k * 0.32, edge + (k + 1) * 0.32);
     }
     for (const x of posts) {
-      box2(GREY2, x - 0.29, x + 0.29, floor, floor + 0.734, front - 0.51, front + 0.04);
-      box2(CREAM, x - 0.315, x + 0.315, floor + 0.734, floor + 0.814, front - 0.54, front + 0.068);
+      box(GREY2, x - 0.29, x + 0.29, floor, floor + 0.734, front - 0.51, front + 0.04);
+      box(CREAM, x - 0.315, x + 0.315, floor + 0.734, floor + 0.814, front - 0.54, front + 0.068);
       for (const d of [-1, 1]) column2(x + d * 0.147, front - 0.224, floor + 0.814, 6.073, 0.109);
     }
     for (let j = 1; j < posts.length; j++) {
       const a = posts[j - 1], b = posts[j];
       if (j !== 1 && j !== 4) {
-        box2(GREY2, a + 0.28, b - 0.28, floor, floor + 0.66, front - 0.345, front - 0.18);
-        box2(CREAM, a + 0.28, b - 0.28, floor + 0.658, floor + 0.748, front - 0.4, front - 0.122);
+        box(GREY2, a + 0.28, b - 0.28, floor, floor + 0.66, front - 0.345, front - 0.18);
+        box(CREAM, a + 0.28, b - 0.28, floor + 0.658, floor + 0.748, front - 0.4, front - 0.122);
       } else {
         const x = j === 1 ? 0.45 : main;
         steps2(x, j === 1 ? 0.82 : 1.41, front + 0.06, terrain(-front - 0.7, -x));
       }
     }
     for (const x of [l + 0.09, r - 0.09]) {
-      box2(GREY2, x - 0.065, x + 0.065, floor, floor + 0.65, 7.59, front - 0.45);
-      box2(CREAM, x - 0.1, x + 0.1, floor + 0.65, floor + 0.738, 7.59, front - 0.44);
+      box(GREY2, x - 0.065, x + 0.065, floor, floor + 0.65, 7.59, front - 0.45);
+      box(CREAM, x - 0.1, x + 0.1, floor + 0.65, floor + 0.738, 7.59, front - 0.44);
     }
     const e0 = l - 0.1, e1 = r + 0.1, z0 = 7.58, z1 = 11.795;
-    quad5(ROOF3, [e0, 6.2, z1], [e1, 6.2, z1], [r - 2.22, 6.607, z0], [l + 2.22, 6.607, z0], [0, 4, 0.407]);
+    quad4(ROOF3, [e0, 6.2, z1], [e1, 6.2, z1], [r - 2.22, 6.607, z0], [l + 2.22, 6.607, z0], [0, 4, 0.407]);
     for (const [x, i, sg] of [[e0, l + 2.22, -1], [e1, r - 2.22, 1]]) {
-      quad5(ROOF3, [x, 6.2, z1], [x, 6.2, z0], [i, 6.607, z0], null, [sg * 0.407, 2.32, 0]);
-      box2(CREAM, x - 0.052, x + 0.052, 6.02, 6.2, z0, z1);
+      quad4(ROOF3, [x, 6.2, z1], [x, 6.2, z0], [i, 6.607, z0], null, [sg * 0.407, 2.32, 0]);
+      box(CREAM, x - 0.052, x + 0.052, 6.02, 6.2, z0, z1);
     }
-    box2(CREAM, e0, e1, 6.005, 6.201, z1 - 0.317, z1 + 0.014);
-    for (let x = e0 + 0.1; x < e1; x += 0.393) box2(CREAM, x - 0.056, x + 0.056, 5.924, 6.01, z1 - 0.231, z1 - 0.072, 27);
+    box(CREAM, e0, e1, 6.005, 6.201, z1 - 0.317, z1 + 0.014);
+    for (let x = e0 + 0.1; x < e1; x += 0.393) box(CREAM, x - 0.056, x + 0.056, 5.924, 6.01, z1 - 0.231, z1 - 0.072, 27);
     pediment(main, z1 + 0.034, 7.565, 6.213, 2.34, 0.566);
     south4();
     for (const x of [-6.36, -4.2, -2.04, 0.16]) {
@@ -9291,26 +9291,26 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     entry(-2.04, floor, 19.55, 1.012, 2.04, true);
     panel(GLASS4, -2.54, -1.54, floor + 2.16, floor + 2.39, 19.64);
     for (let j = 1; j < 5; j++) stroke(CREAM, -2.54 + j * 0.2, floor + 2.16, -2.54 + j * 0.2, floor + 2.39, 19.672, 0.026);
-    box2(STONE2, -3.24, -0.84, -0.52, floor, 19.55, 21.02);
+    box(STONE2, -3.24, -0.84, -0.52, floor, 19.55, 21.02);
     steps2(-2.04, 0.873, 21.02, terrain(-2.04, -21.9));
     for (const x of [-2.96, -1.12]) column2(x, 20.783, floor, 6.097, 0.101);
     pediment(-2.04, 21.236, 19.55, 6.213, 1.393, 0.54);
-    box2(BRICK2, 1.475, 10.725, -0.75, floor - 0.045, 13.49, 19.53);
-    box2(WHITE, 1.475, 10.725, floor - 0.045, 6.62, 13.49, 19.53);
+    box(BRICK2, 1.475, 10.725, -0.75, floor - 0.045, 13.49, 19.53);
+    box(WHITE, 1.475, 10.725, floor - 0.045, 6.62, 13.49, 19.53);
     const shopStart = 3.375;
     for (const [z, sign] of [[13.49, -1], [19.53, 1]]) {
-      quad5(WHITE, [1.49, 6.62, z], [shopStart, 6.62, z], [shopStart, 9.13, z], [1.49, 10.35, z], [0, 0, sign]);
+      quad4(WHITE, [1.49, 6.62, z], [shopStart, 6.62, z], [shopStart, 9.13, z], [1.49, 10.35, z], [0, 0, sign]);
       stroke(CREAM, 1.49, 10.35, shopStart, 9.13, z + sign * 0.16, 0.14);
     }
-    quad5(WHITE, [shopStart, 6.62, 13.49], [shopStart, 6.62, 19.53], [shopStart, 9.13, 19.53], [shopStart, 9.13, 13.49], [1, 0, 0]);
-    quad5(ROOF3, [1.48, 10.399, 13.35], [3.57, 9.074, 13.35], [3.57, 9.074, 19.71], [1.48, 10.399, 19.71], [1.325, 2.09, 0]);
-    box2(CREAM, 3.53, 3.61, 8.95, 9.074, 13.35, 19.71);
+    quad4(WHITE, [shopStart, 6.62, 13.49], [shopStart, 6.62, 19.53], [shopStart, 9.13, 19.53], [shopStart, 9.13, 13.49], [1, 0, 0]);
+    quad4(ROOF3, [1.48, 10.399, 13.35], [3.57, 9.074, 13.35], [3.57, 9.074, 19.71], [1.48, 10.399, 19.71], [1.325, 2.09, 0]);
+    box(CREAM, 3.53, 3.61, 8.95, 9.074, 13.35, 19.71);
     gable(shopStart, 10.725, 13.49, 19.53, 6.62, 8.46, 16.385, WHITE);
     entry(2.637, floor, 19.53, 0.887, 2.17);
     for (const x of [4.75, 6.91, 9.34]) sash(x, floor + 0.759, 19.53, 0.89, 1.388, false);
     for (const x of [5.321, 9.13]) sash(x, 1.58, 19.53, 0.76, 0.87, false, 2);
     entry(7.26, 0.869, 19.53, 1.102, 2.11);
-    box2(WHITE, 5.103, 7.771, 6.615, 7.762, 17.614, 19.16);
+    box(WHITE, 5.103, 7.771, 6.615, 7.762, 17.614, 19.16);
     pediment(6.437, 19.275, 17.26, 7.872, 1.46, 0.503);
     for (const x of [5.89, 6.973]) sash(x, 6.805, 19.16, 0.815, 0.769, false, 4);
     frame3(0, 0, -PI4 / 2);
@@ -9324,24 +9324,24 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (const x of [4.51, 6.57]) sash(x, 6.844, 1.825, 0.75, 1.11, false);
     sash(5.526, 4.237, 1.825, 0.83, 1.36, false);
     west2();
-    box2(STONE2, -2.575, -1.825, -0.71, 2.55, 3.475, 5.5);
-    box2(WHITE, -2.575, -1.825, 2.55, 5.86, 3.475, 5.5);
-    box2(ROOF3, -2.576, -1.824, 5.86, 6.01, 3.41, 5.556);
-    box2(STONE2, -26.112, -2.575, -1.8, 2.448, -2.998, 5.5);
-    box2(STONE2, -13.7, -2.575, -1.8, 2.446, -3.85, -2.998);
-    box2(OCHRE, -13.7, -2.575, 2.446, 6.89, -3.85, 5.5);
-    box2(WOOD, -26.112, -13.7, 2.448, 5.963, -2.998, 5.5);
+    box(STONE2, -2.575, -1.825, -0.71, 2.55, 3.475, 5.5);
+    box(WHITE, -2.575, -1.825, 2.55, 5.86, 3.475, 5.5);
+    box(ROOF3, -2.576, -1.824, 5.86, 6.01, 3.41, 5.556);
+    box(STONE2, -26.112, -2.575, -1.8, 2.448, -2.998, 5.5);
+    box(STONE2, -13.7, -2.575, -1.8, 2.446, -3.85, -2.998);
+    box(OCHRE, -13.7, -2.575, 2.446, 6.89, -3.85, 5.5);
+    box(WOOD, -26.112, -13.7, 2.448, 5.963, -2.998, 5.5);
     gable(-13.7, -2.575, -3.85, 5.5, 6.89, 8.47, 0.84, OCHRE, WOOD, 7.08);
     gable(-26.112, -13.7, -2.998, 5.5, 5.963, 9.6, -0.498, WOOD, WOOD, 7.996);
     for (let x = -26.02; x < -2.61; x += 0.221) {
       const barn = x < -13.7;
-      box2(barn ? OAK2 : [144, 108, 57], x - 0.012, x + 0.012, 2.45, barn ? 5.94 : 6.86, 5.5, 5.529, 16);
+      box(barn ? OAK2 : [144, 108, 57], x - 0.012, x + 0.012, 2.45, barn ? 5.94 : 6.86, 5.5, 5.529, 16);
     }
     entry(-7.923, 2.61, 5.5, 0.967, 2.058);
     for (const x of [-12.39, -10.04, -8.02, -6.15, -3.65]) sash(x, 5.173, 5.5, 0.74, 1.115, false, 4);
-    box2(IRON2, -21.61, -18.188, 2.41, 5.697, 5.51, 5.588, 31);
+    box(IRON2, -21.61, -18.188, 2.41, 5.697, 5.51, 5.588, 31);
     for (const x of [-20.746, -19.05]) {
-      box2(OAK2, x - 0.824, x + 0.824, 2.46, 5.335, 5.591, 5.625, 31);
+      box(OAK2, x - 0.824, x + 0.824, 2.46, 5.335, 5.591, 5.625, 31);
       for (let n = -3; n <= 3; n++) stroke(WOOD, x + n * 0.207, 2.466, x + n * 0.207, 5.31, 5.629, 0.016);
       for (const y of [2.85, 4.907]) stroke(IRON2, x - 0.79, y, x + 0.79, y, 5.645, 0.062);
     }
@@ -9349,9 +9349,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let i = 1; i < 12; i++) stroke(GREY2, -21.54 + i * 3.28 / 12, 5.39, -21.54 + i * 3.28 / 12, 5.668, 5.643, 0.028);
     frame3(0, 0, -PI4 / 2);
     for (let x = 2.65; x < 13.7; x += 0.221)
-      box2([144, 108, 57], x - 0.012, x + 0.012, 2.45, 7.062, 3.85, 3.877, 16);
+      box([144, 108, 57], x - 0.012, x + 0.012, 2.45, 7.062, 3.85, 3.877, 16);
     for (let x = 13.82; x < 26.11; x += 0.221)
-      box2(OAK2, x - 0.012, x + 0.012, 2.45, 7.955, 2.998, 3.024, 16);
+      box(OAK2, x - 0.012, x + 0.012, 2.45, 7.955, 2.998, 3.024, 16);
     for (const x of [15.693, 19.72, 23.61]) sash(x, 4.91, 2.998, 0.824, 0.58, false, 2);
     for (const x of [16.512, 22.722]) sash(x, 0.5, 2.998, 0.848, 0.749, false, 2);
     entry(19.631, 0.1, 2.998, 0.997, 2.048);
@@ -9392,7 +9392,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const door = east3 ? 2.19 : len2 - 2.19;
     const floor = 18.03;
     const roof = Math.min(34.8, Math.max(28.9, Number.isFinite(eave2) ? eave2 + g : 31));
-    const cap3 = Math.min(29.92, roof - 0.17);
+    const cap2 = Math.min(29.92, roof - 0.17);
     const paint2 = (kind, rgb) => [kind, ...rgb.map((v2) => Math.pow(v2 / 255, 2.2))];
     const brick = paint2(1, east3 ? [137, 68, 51] : [126, 62, 48]), stone = paint2(2, [154, 148, 137]);
     const white = paint2(2, [222, 215, 191]), sill = paint2(2, [197, 188, 167]), ashlar = paint2(2, [126, 120, 111]);
@@ -9409,7 +9409,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       w[2] = col[3];
       w[3] = id;
     }
-    function box2(col, x, W, lo2, hi2, back, front, faces = 31) {
+    function box(col, x, W, lo2, hi2, back, front, faces = 31) {
       if (hi2 <= lo2 || front <= back) return;
       tint(col);
       M3.box(x - W / 2, x + W / 2, lo2 - g, hi2 - g, back, front, faces);
@@ -9424,20 +9424,20 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       w[0] = w[1] = w[2] = 0;
       w[3] = -2;
       sheet(x - width / 2, x + width / 2, y, 0.96, z, width);
-      box2(iron, x, width + 0.023, y + 0.9, y + 0.949, z - 0.032, z + 0.032, 63);
-      box2(iron, x, width + 0.023, y + 0.08, y + 0.11, z - 0.024, z + 0.024, 63);
+      box(iron, x, width + 0.023, y + 0.9, y + 0.949, z - 0.032, z + 0.032, 63);
+      box(iron, x, width + 0.023, y + 0.08, y + 0.11, z - 0.024, z + 0.024, 63);
     }
     let pane = 0;
     function windowAt(x, y, h, width = 1.25) {
       const r = width * 0.5;
-      box2(shadow, x, width + 0.18, y - 0.025, y + h + 0.05, 0.014, 0.076);
+      box(shadow, x, width + 0.18, y - 0.025, y + h + 0.05, 0.014, 0.076);
       tint(glass, ++pane);
       sheet(x - r, x + r, y, h, 0.081);
-      for (const k of [-1, 1]) box2(white, x + k * (r - 0.012), 0.066, y, y + h, 0.074, 0.128);
-      box2(sill, x, width + 0.37, y - 0.139, y, 0.034, 0.252);
-      box2(white, x, width + 0.28, y + h - 0.022, y + h + 0.175, 0.034, 0.165);
-      box2(white, x, width + 0.04, y + 0.49 * h, y + 0.49 * h + 0.058, 0.08, 0.135);
-      if (h > 1.4) box2(sill, x, 0.19, y + h - 0.046, y + h + 0.202, 0.144, 0.194);
+      for (const k of [-1, 1]) box(white, x + k * (r - 0.012), 0.066, y, y + h, 0.074, 0.128);
+      box(sill, x, width + 0.37, y - 0.139, y, 0.034, 0.252);
+      box(white, x, width + 0.28, y + h - 0.022, y + h + 0.175, 0.034, 0.165);
+      box(white, x, width + 0.04, y + 0.49 * h, y + 0.49 * h + 0.058, 0.08, 0.135);
+      if (h > 1.4) box(sill, x, 0.19, y + h - 0.046, y + h + 0.202, 0.144, 0.194);
     }
     const a = east3 ? 5.76 : 0.38, b = east3 ? len2 - 0.38 : len2 - 5.76, centre2 = (a + b) / 2;
     const radius2 = (b - a) * 0.5, depth2 = 1.17;
@@ -9446,22 +9446,22 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     function section(x, z, x1, z1, curve, k) {
       const l = Math.hypot(x1 - x, z1 - z), r = l / 2;
       frame3((x + x1) / 2, (z + z1) / 2, (x1 - x) / l, (z1 - z) / l);
-      const top = curve ? cap3 : roof;
-      box2(brick, 0, l + 0.012, floor - 0.12, top, -0.042, 0.044);
-      box2(ashlar, 0, l + 0.012, 13.26, floor, -0.046, 0.081);
-      for (let i = 0; i < 8; i++) box2(stone, 0, l + 0.018, floor - 0.37 * (i + 1), floor - 0.37 * i - 0.018, 0.075, 0.11);
-      box2(sill, 0, l + 0.048, floor - 0.202, floor + 0.036, 0.018, 0.238);
-      box2(sill, 0, l + 0.046, 21.54, 21.68, 0.021, 0.191);
-      box2(shadow, 0, l + 0.055, cap3 - 0.37, cap3 - 0.236, 0.018, 0.173);
-      box2(sill, 0, l + 0.065, cap3 - 0.3, cap3 - 0.121, 0.01, 0.265);
-      box2(white, 0, l + 0.125, cap3 - 0.131, cap3 + 0.032, -0.04, 0.4);
-      if (l > 0.6) for (let t = 0.14; t < l; t += 0.3) box2(white, t - r, 0.12, cap3 - 0.356, cap3 - 0.196, 0.144, 0.244);
+      const top = curve ? cap2 : roof;
+      box(brick, 0, l + 0.012, floor - 0.12, top, -0.042, 0.044);
+      box(ashlar, 0, l + 0.012, 13.26, floor, -0.046, 0.081);
+      for (let i = 0; i < 8; i++) box(stone, 0, l + 0.018, floor - 0.37 * (i + 1), floor - 0.37 * i - 0.018, 0.075, 0.11);
+      box(sill, 0, l + 0.048, floor - 0.202, floor + 0.036, 0.018, 0.238);
+      box(sill, 0, l + 0.046, 21.54, 21.68, 0.021, 0.191);
+      box(shadow, 0, l + 0.055, cap2 - 0.37, cap2 - 0.236, 0.018, 0.173);
+      box(sill, 0, l + 0.065, cap2 - 0.3, cap2 - 0.121, 0.01, 0.265);
+      box(white, 0, l + 0.125, cap2 - 0.131, cap2 + 0.032, -0.04, 0.4);
+      if (l > 0.6) for (let t = 0.14; t < l; t += 0.3) box(white, t - r, 0.12, cap2 - 0.356, cap2 - 0.196, 0.144, 0.244);
       if (curve) {
-        box2(stone, 0, l + 0.19, 21.48, 21.66, -0.01, 0.74);
-        box2(iron, 0, l + 0.19, 21.65, 21.717, 0, 0.75);
+        box(stone, 0, l + 0.19, 21.48, 21.66, -0.01, 0.74);
+        box(iron, 0, l + 0.19, 21.65, 21.717, 0, 0.75);
         rail(0, l + 0.15, 21.69, 0.7);
-        box2(iron, -r, 0.052, 21.62, 22.67, 0.66, 0.737, 63);
-        box2(iron, 0, 0.078, 21.09, 21.55, 0.032, 0.37);
+        box(iron, -r, 0.052, 21.62, 22.67, 0.66, 0.737, 63);
+        box(iron, 0, 0.078, 21.09, 21.55, 0.032, 0.37);
         if (k % 3 === 1) {
           windowAt(0, 18.59, 2.41);
           windowAt(0, 21.88, 2.87, 1.34);
@@ -9481,18 +9481,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let i = 0; i < segments; i++) {
       const x = a + i * (b - a) / segments, q = a + (i + 1) * (b - a) / segments;
       M3.face(
-        [x, cap3 - g, -0.07],
-        [q, cap3 - g, -0.07],
-        [q, cap3 - g, bow(q) + 0.05],
-        [x, cap3 - g, bow(x) + 0.05],
+        [x, cap2 - g, -0.07],
+        [q, cap2 - g, -0.07],
+        [q, cap2 - g, bow(q) + 0.05],
+        [x, cap2 - g, bow(x) + 0.05],
         [0, 1, 0],
         [1, 0, 0],
         [0, 0, 1]
       );
     }
-    box2(brick, centre2, b - a + 0.01, cap3 - 0.12, roof, -0.04, 0.038);
-    if (roof > cap3 + 1.81) for (let i = 0; i < 5; i++)
-      windowAt((0.115 + 0.192 * i) * len2, cap3 + 0.45, Math.min(1.46, roof - cap3 - 0.77), 1.01);
+    box(brick, centre2, b - a + 0.01, cap2 - 0.12, roof, -0.04, 0.038);
+    if (roof > cap2 + 1.81) for (let i = 0; i < 5; i++)
+      windowAt((0.115 + 0.192 * i) * len2, cap2 + 0.45, Math.min(1.46, roof - cap2 - 0.77), 1.01);
     for (const x of [a, b]) {
       frame3(x, 0, 0, 1);
       rail(0.37, 0.7, 21.69, 0);
@@ -9510,16 +9510,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const step3 = run / Math.max(1, count - 1), rise = (floor - base) / count;
     for (let k = 0; k < count; k++) {
       const y = floor - k * rise, z = land + k * step3;
-      box2(ashlar, door, 2.39, base - 0.51, y - 0.072, k ? z - step3 - 0.012 : -0.01, z);
-      box2(sill, door, 2.456, y - 0.076, y, k ? z - step3 - 0.01 : -0.01, z + 0.051);
+      box(ashlar, door, 2.39, base - 0.51, y - 0.072, k ? z - step3 - 0.012 : -0.01, z);
+      box(sill, door, 2.456, y - 0.076, y, k ? z - step3 - 0.01 : -0.01, z + 0.051);
     }
     for (const k of [-1, 1]) {
       const x = door + k * 1.045;
-      box2(white, x, 0.364, floor, 21.12, 0.041, 0.214);
-      box2(white, x, 0.415, floor, floor + 0.27, 0.57, 0.986, 63);
-      box2(white, x, 0.344, floor + 0.27, floor + 0.37, 0.61, 0.95, 63);
-      box2(white, x, 0.371, 20.87, 21.04, 0.59, 0.964, 63);
-      box2(white, x, 0.446, 21.04, 21.15, 0.55, 1.004, 63);
+      box(white, x, 0.364, floor, 21.12, 0.041, 0.214);
+      box(white, x, 0.415, floor, floor + 0.27, 0.57, 0.986, 63);
+      box(white, x, 0.344, floor + 0.27, floor + 0.37, 0.61, 0.95, 63);
+      box(white, x, 0.371, 20.87, 21.04, 0.59, 0.964, 63);
+      box(white, x, 0.446, 21.04, 21.15, 0.55, 1.004, 63);
       tint(white);
       for (let i = 0; i < 14; i++) {
         const vert = (j, y, r) => {
@@ -9530,8 +9530,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       if (run > 0.12) {
         const postZ = land + run - 0.05;
-        box2(iron, x, 0.061, base - 0.075, base + rise + 0.91, postZ - 0.03, postZ + 0.03, 63);
-        box2(gold, x, 0.076, base + rise + 0.904, base + rise + 0.962, postZ - 0.038, postZ + 0.038, 63);
+        box(iron, x, 0.061, base - 0.075, base + rise + 0.91, postZ - 0.03, postZ + 0.03, 63);
+        box(gold, x, 0.076, base + rise + 0.904, base + rise + 0.962, postZ - 0.038, postZ + 0.038, 63);
         m[0] = 7;
         m[1] = 1;
         w[3] = -2;
@@ -9568,8 +9568,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
     }
-    box2(shadow, door, 1.89, floor, 20.24, 0.046, 0.138);
-    box2(panel, door, 1.43, floor, 20.2, 0.128, 0.173);
+    box(shadow, door, 1.89, floor, 20.24, 0.046, 0.138);
+    box(panel, door, 1.43, floor, 20.2, 0.128, 0.173);
     function field(x, y, h) {
       const profile = [
         [0, 0.174],
@@ -9592,19 +9592,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           M3.quad(pt(-1, u2, z), pt(1, u2, z), pt(1, v2, d), pt(-1, v2, d));
         }
       }
-      box2(panel, x, 0.44, y + 0.055, y + h - 0.055, 0.175, 0.201, 16);
+      box(panel, x, 0.44, y + 0.055, y + h - 0.055, 0.175, 0.201, 16);
     }
     for (const sign of [-1, 1]) {
       const x = door + 0.346 * sign;
       for (const [y, h] of [[18.19, 0.47], [18.82, 0.42], [19.38, 0.681]]) field(x, y, h);
       knob(door + sign * 0.102);
-      box2(white, door + sign * 0.815, 0.145, floor, 20.28, 0.126, 0.241);
+      box(white, door + sign * 0.815, 0.145, floor, 20.28, 0.126, 0.241);
     }
-    box2(shadow, door, 0.014, floor + 0.04, 20.168, 0.17, 0.18);
-    box2(white, door, 1.486, floor - 0.01, floor + 0.039, 0.167, 0.281);
-    box2(stone, door, 1.54, floor - 0.015, floor + 0.021, 0.275, 0.355);
-    box2(gold, door, 1.434, floor + 0.036, floor + 0.045, 0.182, 0.264);
-    box2(white, door, 1.91, 20.169, 20.273, 0.12, 0.313);
+    box(shadow, door, 0.014, floor + 0.04, 20.168, 0.17, 0.18);
+    box(white, door, 1.486, floor - 0.01, floor + 0.039, 0.167, 0.281);
+    box(stone, door, 1.54, floor - 0.015, floor + 0.021, 0.275, 0.355);
+    box(gold, door, 1.434, floor + 0.036, floor + 0.045, 0.182, 0.264);
+    box(white, door, 1.91, 20.169, 20.273, 0.12, 0.313);
     const spring = 20.26 - g, N3 = 32, R2 = 0.748;
     const ring2 = [
       [R2, 0.166],
@@ -9660,9 +9660,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       M3.tri(arc(i, 0, 0.22, 0, 1), arc(i, 0.052, 0.22, 0, 1), arc(i + 2, 0.052, 0.22, 0, 1));
       M3.quad(arc(i, 0.052, 0.22, 1, 0), arc(i + 2, 0.052, 0.22, 1, 0), arc(i + 2, 0.052, 0.174, 1, 0), arc(i, 0.052, 0.174, 1, 0));
     }
-    box2(sill, door, 2.63, 21.13, 21.443, 0.036, 1.117);
-    box2(white, door, 2.73, 21.427, 21.54, 0.035, 1.21);
-    box2(iron, door, 2.775, 21.53, 21.617, 0.03, 1.232);
+    box(sill, door, 2.63, 21.13, 21.443, 0.036, 1.117);
+    box(white, door, 2.73, 21.427, 21.54, 0.035, 1.21);
+    box(iron, door, 2.775, 21.53, 21.617, 0.03, 1.232);
     [M3.ox, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz, M3.M, M3.W] = save;
   }
 
@@ -9710,7 +9710,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function carMesh(variant = 0, detail = 0) {
     const S = SPEC[variant], W = S.wheel;
     const P2 = [], N3 = [], M3 = [];
-    const tri4 = (a, b, c2, na, nb, nc, m) => {
+    const tri3 = (a, b, c2, na, nb, nc, m) => {
       P2.push(a[0], a[1], a[2], b[0], b[1], b[2], c2[0], c2[1], c2[2]);
       N3.push(na[0], na[1], na[2], nb[0], nb[1], nb[2], nc[0], nc[1], nc[2]);
       M3.push(m, m, m);
@@ -9724,9 +9724,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       nz /= l;
       const back = nx * want[0] + ny * want[1] + nz * want[2] < 0;
       const n = back ? [-nx, -ny, -nz] : [nx, ny, nz];
-      for (let i = 1; i < pts.length - 1; i++) back ? tri4(a, pts[i + 1], pts[i], n, n, n, m) : tri4(a, pts[i], pts[i + 1], n, n, n, m);
+      for (let i = 1; i < pts.length - 1; i++) back ? tri3(a, pts[i + 1], pts[i], n, n, n, m) : tri3(a, pts[i], pts[i + 1], n, n, n, m);
     };
-    const box2 = (x0, x1, y0, y1, z0, z1, m) => {
+    const box = (x0, x1, y0, y1, z0, z1, m) => {
       flat3([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], [1, 0, 0], m);
       flat3([[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]], [-1, 0, 0], m);
       flat3([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [0, 1, 0], m);
@@ -9819,10 +9819,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let i = 0; i < ns - 1; i++) for (let k = 0; k < RN; k++) {
       if (!live(i, k)) continue;
       const k1 = (k + 1) % RN, m = bandMat(k, (st2[i] + st2[i + 1]) / 2);
-      tri4(G[i][k], G[i][k1], G[i + 1][k1], nrm[i][k], nrm[i][k1], nrm[i + 1][k1], m);
-      tri4(G[i][k], G[i + 1][k1], G[i + 1][k], nrm[i][k], nrm[i + 1][k1], nrm[i + 1][k], m);
+      tri3(G[i][k], G[i][k1], G[i + 1][k1], nrm[i][k], nrm[i][k1], nrm[i + 1][k1], m);
+      tri3(G[i][k], G[i + 1][k1], G[i + 1][k], nrm[i][k], nrm[i + 1][k1], nrm[i + 1][k], m);
     }
-    const cap3 = (r, dir) => {
+    const cap2 = (r, dir) => {
       let cy = 0;
       for (const p of r) cy += p[1];
       cy /= r.length;
@@ -9833,8 +9833,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         flat3([c2, r[k], r[k1]], [0, 0, dir], CM.PAINT);
       }
     };
-    cap3(G[0], -1);
-    cap3(G[ns - 1], 1);
+    cap2(G[0], -1);
+    cap2(G[ns - 1], 1);
     const zF = st2[0] - 6e-3, zB = st2[ns - 1] + 6e-3;
     const wF = key(S.hw, st2[0]), bF = key(S.belt, st2[0]), uF = key(S.under, st2[0]);
     const wB = key(S.hw, st2[ns - 1]), bB = key(S.belt, st2[ns - 1]), uB = key(S.under, st2[ns - 1]);
@@ -9850,7 +9850,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const zm = S.a0 + 0.3, wm = key(S.hw, zm), ym = key(S.belt, zm) + 0.03;
       for (const sx2 of [-1, 1]) {
         const xa = sx2 * (wm - 0.06), xb = sx2 * (wm + 0.15);
-        box2(Math.min(xa, xb), Math.max(xa, xb), ym, ym + 0.105, zm - 0.04, zm + 0.045, CM.PAINT);
+        box(Math.min(xa, xb), Math.max(xa, xb), ym, ym + 0.105, zm - 0.04, zm + 0.045, CM.PAINT);
       }
     }
     if (detail && !variant) {
@@ -9874,7 +9874,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         rear(s2, [[0.22, 0.42], [0.25, 0.365], [0.52, 0.365], [0.55, 0.42]], CM.CLAD, 4e-3);
         rear(s2, [[0.33, 0.375], [0.47, 0.375], [0.483, 0.415], [0.32, 0.415]], CM.HUB, 9e-3);
         rear(s2, [[0.345, 0.382], [0.46, 0.382], [0.47, 0.409], [0.332, 0.409]], CM.DARK, 0.012);
-        const bar = (x0, x1, y0, y1, z0, z1, m) => box2(s2 > 0 ? x0 : -x1, s2 > 0 ? x1 : -x0, y0, y1, z0, z1, m);
+        const bar = (x0, x1, y0, y1, z0, z1, m) => box(s2 > 0 ? x0 : -x1, s2 > 0 ? x1 : -x0, y0, y1, z0, z1, m);
         bar(0.874, 1.009, 0.97, 1.044, -0.572, -0.566, CM.DARK);
         bar(0.885, 1.002, 0.978, 1.036, -0.565, -0.562, CM.HUB);
         bar(0.907, 0.925, 0.27, 0.304, -0.96, 0.92, CM.CLAD);
@@ -9896,14 +9896,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const o0 = [xo, yc + W.r * s0, zc + W.r * c0], o1 = [xo, yc + W.r * s1, zc + W.r * c1], i0 = [xi, yc + W.r * s0, zc + W.r * c0], i1 = [xi, yc + W.r * s1, zc + W.r * c1];
         const n0 = [0, s0, c0], n1 = [0, s1, c1];
         if (sx2 > 0) {
-          tri4(i0, o0, o1, n0, n0, n1, CM.TYRE);
-          tri4(i0, o1, i1, n0, n1, n1, CM.TYRE);
+          tri3(i0, o0, o1, n0, n0, n1, CM.TYRE);
+          tri3(i0, o1, i1, n0, n1, n1, CM.TYRE);
         } else {
-          tri4(i0, o1, o0, n0, n1, n0, CM.TYRE);
-          tri4(i0, i1, o1, n0, n1, n1, CM.TYRE);
+          tri3(i0, o1, o0, n0, n1, n0, CM.TYRE);
+          tri3(i0, i1, o1, n0, n1, n1, CM.TYRE);
         }
-        const h0 = [xo, yc + rh * s0, zc + rh * c0], h12 = [xo, yc + rh * s1, zc + rh * c1];
-        flat3([o0, o1, h12, h0], [sx2, 0, 0], CM.TYRE);
+        const h0 = [xo, yc + rh * s0, zc + rh * c0], h13 = [xo, yc + rh * s1, zc + rh * c1];
+        flat3([o0, o1, h13, h0], [sx2, 0, 0], CM.TYRE);
         const rc = rh * 0.3, spoke = Math.floor(k * 10 / seg) % 2 === 0;
         flat3([[xh, yc, zc], [xh, yc + rc * s0, zc + rc * c0], [xh, yc + rc * s1, zc + rc * c1]], [sx2, 0, 0], CM.HUB);
         flat3([[xh, yc + rc * s0, zc + rc * c0], [xh, yc + rh * s0, zc + rh * c0], [xh, yc + rh * s1, zc + rh * c1], [xh, yc + rc * s1, zc + rc * c1]], [sx2, 0, 0], spoke ? CM.HUB : CM.DARK);
@@ -10102,8 +10102,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const saved = w * d - (cut + half4) * (hi2 - lo2) - (half4 - cut) * (hi22 - lo22);
         if (saved <= gain) continue;
         gain = saved;
-        const box2 = (i, j, l, h) => axis ? [u + (l + h) / 2, v + (i + j) / 2, h - l, j - i] : [u + (i + j) / 2, v + (l + h) / 2, j - i, h - l];
-        result = [box2(-half4, cut, lo2, hi2), box2(cut, half4, lo22, hi22)];
+        const box = (i, j, l, h) => axis ? [u + (l + h) / 2, v + (i + j) / 2, h - l, j - i] : [u + (i + j) / 2, v + (l + h) / 2, j - i, h - l];
+        result = [box(-half4, cut, lo2, hi2), box(cut, half4, lo22, hi22)];
       }
     }
     return result;
@@ -11462,7 +11462,7 @@ uniform vec4 uApron[${capacity * 2}];
     const o1 = dep + 0.28;
     const q = (al, o, y) => [p0u + tu * al + nu * o, y, p0v + tv * al + nv * o];
     const pr = yd && yd.porchRoof !== 255 ? yd.porchRoof : 1, xa = a0 - 0.2, xb = a1 + 0.2, ye = roofY + 0.12;
-    const tri32 = (A, Bq, C3) => {
+    const tri3 = (A, Bq, C3) => {
       const ax2 = Bq[0] - A[0], ay = Bq[1] - A[1], az2 = Bq[2] - A[2], bx = C3[0] - A[0], by = C3[1] - A[1], bz = C3[2] - A[2];
       let x = ay * bz - az2 * by, y = az2 * bx - ax2 * bz, z = ax2 * by - ay * bx;
       const l = Math.hypot(x, y, z) || 1;
@@ -11475,10 +11475,10 @@ uniform vec4 uApron[${capacity * 2}];
     };
     if (pr === 3) {
       const am = (a0 + a1) / 2, hg = Math.min((xb - xa) / 2 * 0.55, 1.3), yr = ye + hg;
-      tri32(q(xa, 0, ye), q(xa, o1, ye), q(am, o1, yr));
-      tri32(q(xa, 0, ye), q(am, o1, yr), q(am, 0, yr));
-      tri32(q(xb, 0, ye), q(xb, o1, ye), q(am, o1, yr));
-      tri32(q(xb, 0, ye), q(am, o1, yr), q(am, 0, yr));
+      tri3(q(xa, 0, ye), q(xa, o1, ye), q(am, o1, yr));
+      tri3(q(xa, 0, ye), q(am, o1, yr), q(am, 0, yr));
+      tri3(q(xb, 0, ye), q(xb, o1, ye), q(am, o1, yr));
+      tri3(q(xb, 0, ye), q(am, o1, yr), q(am, 0, yr));
       setM(MAT.TRIM);
       const Pa = q(xa, o1 + 0.01, ye), Pb = q(xb, o1 + 0.01, ye), Pc = q(am, o1 + 0.01, yr);
       M3.tri(M3.v(Pa[0], Pa[1], Pa[2], nu, 0, nv, 0, 0), M3.v(Pb[0], Pb[1], Pb[2], nu, 0, nv, xb - xa, 0), M3.v(Pc[0], Pc[1], Pc[2], nu, 0, nv, am - xa, hg));
@@ -11487,8 +11487,8 @@ uniform vec4 uApron[${capacity * 2}];
       const rh = 0.45, ins = Math.min(o1, (xb - xa) / 2 - 0.05), yr = ye + rh;
       const sl = Math.hypot(o1, rh), n = [nu * rh / sl, o1 / sl, nv * rh / sl];
       M3.face(q(xa + ins, 0, yr), q(xb - ins, 0, yr), q(xb, o1, ye), q(xa, o1, ye), n, [tu, 0, tv], [nu, 0, nv]);
-      tri32(q(xa, 0, ye), q(xa, o1, ye), q(xa + ins, 0, yr));
-      tri32(q(xb, 0, ye), q(xb, o1, ye), q(xb - ins, 0, yr));
+      tri3(q(xa, 0, ye), q(xa, o1, ye), q(xa + ins, 0, yr));
+      tri3(q(xb, 0, ye), q(xb, o1, ye), q(xb - ins, 0, yr));
     } else {
       const sl = Math.hypot(o1, 0.3), n = [nu * 0.3 / sl, o1 / sl, nv * 0.3 / sl];
       M3.face(q(xa, 0, roofY + 0.42), q(xb, 0, roofY + 0.42), q(xb, o1, ye), q(xa, o1, ye), n, [tu, 0, tv], [nu, 0, nv]);
@@ -12953,7 +12953,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return s2 / 2;
   }
-  function ears(P2, tri4) {
+  function ears(P2, tri3) {
     const n0 = P2.length / 3;
     if (n0 < 3) return;
     let area3 = 0;
@@ -13003,7 +13003,7 @@ uniform vec4 uApron[${capacity * 2}];
           }
         }
         if (!ok) continue;
-        tri4(i0, i1, i2);
+        tri3(i0, i1, i2);
         idx.splice(k, 1);
         cut = true;
         break;
@@ -13011,13 +13011,13 @@ uniform vec4 uApron[${capacity * 2}];
       if (!cut) break;
     }
     if (idx.length === 3) {
-      if (cross(idx[0], idx[1], idx[2]) > 1e-9) tri4(idx[0], idx[1], idx[2]);
+      if (cross(idx[0], idx[1], idx[2]) > 1e-9) tri3(idx[0], idx[1], idx[2]);
       return;
     }
     for (let k = 1; k + 1 < idx.length; k++) {
       const a = idx[0], b = idx[k], c2 = idx[k + 1];
       if (cross(a, b, c2) <= 1e-9) continue;
-      if (inside2((X(a) + X(b) + X(c2)) / 3, (Y(a) + Y(b) + Y(c2)) / 3)) tri4(a, b, c2);
+      if (inside2((X(a) + X(b) + X(c2)) / 3, (Y(a) + Y(b) + Y(c2)) / 3)) tri3(a, b, c2);
     }
   }
   var _A = [];
@@ -13682,13 +13682,13 @@ uniform vec4 uApron[${capacity * 2}];
             M3.v(G02[0], ya - GUT, G02[1], 0, -1, 0, sa, GUT)
           );
           if (home) for (const end of [0, 1]) {
-            const kk = end ? k + 1 : k, vtx5 = end ? j : i;
-            if ((end ? ts[kk] < 1 : ts[kk] > 0) || spouts.has(vtx5)) continue;
+            const kk = end ? k + 1 : k, vtx4 = end ? j : i;
+            if ((end ? ts[kk] < 1 : ts[kk] > 0) || spouts.has(vtx4)) continue;
             if (len2 < 9 && (seed + i & 1) !== end) continue;
-            const sg = end ? -1 : 1, cu = P2[vtx5 * 3] + eu * sg * 0.16 + nu * 0.05, cv = P2[vtx5 * 3 + 1] + ew * sg * 0.16 + nw * 0.05;
+            const sg = end ? -1 : 1, cu = P2[vtx4 * 3] + eu * sg * 0.16 + nu * 0.05, cv = P2[vtx4 * 3 + 1] + ew * sg * 0.16 + nw * 0.05;
             const top = Oh[kk] - 0.02 - GUT, gy = env.groundAt(cu, cv);
             if (top - gy < 1.2) continue;
-            spouts.add(vtx5);
+            spouts.add(vtx4);
             obox(M3, cu, cv, eu, ew, 0.05, 0.04, gy - 0.05, top - 0.28);
             obox(M3, cu + nu * (o + GUT * 0.5 - 0.05) * 0.5, cv + nw * (o + GUT * 0.5 - 0.05) * 0.5, eu, ew, 0.05, (o + GUT * 0.5) * 0.5, top - 0.28, top);
           }
@@ -14542,10 +14542,10 @@ uniform vec4 uApron[${capacity * 2}];
     }
     const g = world2.groundH(mx, my, true), wg = world2.g;
     if (wg.water && !measured2) return 0;
-    let cap3 = 1e9;
+    let cap2 = 1e9;
     if (wg.deck > -1e8) {
-      cap3 = wg.deck - DECK_T - 0.8 - g;
-      if (cap3 < 2.6) return 0;
+      cap2 = wg.deck - DECK_T - 0.8 - g;
+      if (cap2 < 2.6) return 0;
     }
     const ca = Math.cos(a), sa = Math.sin(a);
     let gmin = g, gmax = g;
@@ -14561,7 +14561,7 @@ uniform vec4 uApron[${capacity * 2}];
     boxes.length = 0;
     const L2 = world2.liftOf ? world2.liftOf(reg, id) : null;
     let parsed = false, archiveSize = 0;
-    if (measured2 && cap3 > 1e8) {
+    if (measured2 && cap2 > 1e8) {
       const dv = real.dv, o = real.base + real.off[id];
       const nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
       if (ns && nv >= 3) {
@@ -14611,9 +14611,9 @@ uniform vec4 uApron[${capacity * 2}];
           const cut = trim2 && supportedSection(fit2, x0, v0, x1, v1);
           if (cut) {
             let [x, y, w2, d2] = cut;
-            const shape = !flat3 && planeProfile(pl, rc2, rs, rc2 * x - rs * y, rs * x + rc2 * y, w2, d2, turn, eave2, top);
-            if (shape || !profile) {
-              if (!shape && rise >= 1) {
+            const shape2 = !flat3 && planeProfile(pl, rc2, rs, rc2 * x - rs * y, rs * x + rc2 * y, w2, d2, turn, eave2, top);
+            if (shape2 || !profile) {
+              if (!shape2 && rise >= 1) {
                 if (turn) {
                   y = vq;
                   d2 = depth2;
@@ -14626,7 +14626,7 @@ uniform vec4 uApron[${capacity * 2}];
               v = rs * x + rc2 * y;
               width = w2;
               depth2 = d2;
-              profile = shape;
+              profile = shape2;
             }
           }
           if (refine && flat3 && trim2 && fit2 && width * depth2 >= 180) {
@@ -14674,7 +14674,7 @@ uniform vec4 uApron[${capacity * 2}];
       }
     }
     if (!parsed) {
-      const roof = cap3 < 1e8 ? ROOF4.FLAT : list[k + 7], wallH = cap3 < 1e8 ? Math.min(list[k + 5], cap3 - 0.6) : list[k + 5];
+      const roof = cap2 < 1e8 ? ROOF4.FLAT : list[k + 7], wallH = cap2 < 1e8 ? Math.min(list[k + 5], cap2 - 0.6) : list[k + 5];
       const r1 = h1(id, seed * 7 + 1);
       const flat3 = roof === ROOF4.FLAT;
       const pitch = PITCH2[cls] * (0.9 + 0.25 * r1) * (roof === ROOF4.HIP ? 0.8 : 1);
@@ -14722,7 +14722,7 @@ uniform vec4 uApron[${capacity * 2}];
     const wc = reg && reg.wall ? reg.wall[id] : 0;
     const bp = withProfile && reg && reg.fac ? (reg.fac[id * 4 + 3] >> 4 & 255) * 0.1 : 0;
     const plain = withProfile && world2.isPlain && world2.isPlain(reg, id);
-    const splitEntry = withProfile === "planes" && !L2 && cap3 >= 1e8 && !plain && mat !== 3 && mat !== 7 && isHome(cls) && styleOf(reg, id) === 1;
+    const splitEntry = withProfile === "planes" && !L2 && cap2 >= 1e8 && !plain && mat !== 3 && mat !== 7 && isHome(cls) && styleOf(reg, id) === 1;
     const baseFoot = parsed && withProfile === "planes" && !L2 && !plain && cls !== CLS.CANOPY ? measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) : yb;
     const P2 = _p3a, B = _p3b;
     cyl(mx, my, g, B);
@@ -14733,12 +14733,12 @@ uniform vec4 uApron[${capacity * 2}];
       cyl(fx, fy, g + foot, P2);
       const a2 = a + (b.length > 8 ? b[8] : 0);
       const yaw = turn ? a2 + Math.PI / 2 : a2, W = turn ? bd : bw, D2 = turn ? bw : bd;
-      out.push(P2[0] - cx, P2[1] - cy, P2[2] - cz, yaw, W, D2, Math.min(eave2, cap3) - foot, cap3 < 1e8 ? 0 : rise, seed, cls, mat, b.solid565 || rc, B[0] - cx, B[1] - cy, B[2] - cz, mul, b.solid565 || wc);
+      out.push(P2[0] - cx, P2[1] - cy, P2[2] - cz, yaw, W, D2, Math.min(eave2, cap2) - foot, cap2 < 1e8 ? 0 : rise, seed, cls, mat, b.solid565 || rc, B[0] - cx, B[1] - cy, B[2] - cz, mul, b.solid565 || wc);
       if (withProfile) {
-        const h = Math.min(eave2, cap3) - foot;
+        const h = Math.min(eave2, cap2) - foot;
         let bottom = clamp2(y0 - foot + FOUND3[cls], 0, Math.max(0, h - 0.4));
         let usable = Math.max(0.4, h - bottom - KNEE2[cls]);
-        let levels = parsed ? wallStoreys(cls, Math.max(0.3, Math.min(eave2, cap3) - y0), list[k + 9]) : Math.max(1, list[k + 9]);
+        let levels = parsed ? wallStoreys(cls, Math.max(0.3, Math.min(eave2, cap2) - y0), list[k + 9]) : Math.max(1, list[k + 9]);
         if (splitEntry && !b.solid565 && y0 > foot) {
           const wall3 = eave2 - y0, above = wall3 - SPLIT_FLOOR - KNEE2[cls];
           const n = clamp2(Math.round((wall3 - SPLIT_FLOOR - 0.3) / FLOOR2[cls]), 1, 3);
@@ -14945,20 +14945,20 @@ uniform vec4 uApron[${capacity * 2}];
         measured2 = false;
       }
       if (reg && reg.nDeck) {
-        let cap3 = 1e9;
+        let cap2 = 1e9;
         for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
           const px = mx + (ca * i * w - sa * j * d) / 4, py = my + (sa * i * w + ca * j * d) / 4;
           let zmax = 1e9;
           for (let t = 0; t < 4 && world2.nearestDeck(px, py, zmax) < 0.35; t++) {
             const zd = world2._nd.z;
-            if (zd > g + 1.5) cap3 = Math.min(cap3, zd - DECK_T - 0.8 - g);
+            if (zd > g + 1.5) cap2 = Math.min(cap2, zd - DECK_T - 0.8 - g);
             zmax = zd - 0.5;
           }
         }
-        if (cap3 < 2.6) continue;
-        if (cap3 < 1e8) {
+        if (cap2 < 2.6) continue;
+        if (cap2 < 1e8) {
           measured2 = false;
-          list[k + 5] = Math.min(list[k + 5], cap3 - 0.6);
+          list[k + 5] = Math.min(list[k + 5], cap2 - 0.6);
           list[k + 7] = ROOF4.FLAT;
           list[k + 11] = 0;
           list[k + 9] = clamp2(Math.floor(list[k + 5] / 3), 1, Math.max(1, list[k + 9]));
@@ -15010,6 +15010,558 @@ uniform vec4 uApron[${capacity * 2}];
     return { n: M3.n, count, carpentry: M3.carpentry ? new Float32Array(M3.carpentry) : null, walkShift: M3.walkShift, shops: M3.shops, drives: M3.drives, gardens: M3.gardens, entries: M3.entries, aprons: M3.aprons, laid: M3.laid ? new Float32Array(M3.laid) : null, pos: M3.pos.slice(0, M3.n * 3), nor: M3.nor.slice(0, M3.n * 4), uv: M3.uv.slice(0, M3.n * 2), w: M3.w.slice(0, M3.n * 4), m: M3.m.slice(0, M3.n * 4), c: M3.c.slice(0, M3.n * 3), k: M3.k.slice(0, M3.n * 4), j: M3.j.slice(0, M3.n * 4), t: M3.t.slice(0, M3.n * 4), l: M3.layoutStream(), dd: M3.anyLay ? M3.dd.slice(0, M3.n * 4) : null, idx: M3.idx.slice(0, M3.ni) };
   }
 
+  // src/steeple_shape.js
+  var WHITE2 = [226, 225, 218];
+  var TRIM2 = [232, 231, 225];
+  var BOARDS = [226, 225, 218, 3];
+  var STONE3 = [172, 166, 152, 2];
+  var LEAD = [112, 118, 120];
+  var SLATE2 = [74, 78, 84, 4];
+  var COPPER3 = [103, 141, 125];
+  var GILT = [214, 170, 84, 11];
+  var IRON4 = [44, 46, 47];
+  var DIAL2 = [231, 229, 219, 8];
+  var PI5 = Math.PI;
+  var clamp3 = (x, a, b) => Math.min(b, Math.max(a, x));
+  function stages({ a, S, T, fin, seed, dome: dome2, wooden, roof }) {
+    const spire = T - S > 1.2, wood = fin === 0 || fin === 1 && spire && a < 2.7 || !!dome2 || !!wooden;
+    const lowRoof = !wood && !spire && h12(seed, 13) < 0.45, top = lowRoof ? S - 0.55 * a : wood || spire ? S : S - 1.15;
+    let bh = wood ? clamp3(0.27 * S, 2.8, 8.5) : clamp3(0.3 * S, 3.4, 9.5);
+    if (roof > top - bh - 0.6) bh = Math.max(Math.min(bh, 2.7), top - roof - 0.6);
+    return { spire, wood, lowRoof, top, bh, b0: top - bh, two: wood && spire && bh > 4.6 };
+  }
+  var h12 = (s2, k) => {
+    let h = Math.imul((s2 | 0) + 7919 * k, 374761393);
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  };
+  function buildSteeple(M3, how) {
+    const kit = civicKit(M3, how.seed & 255), out = shape(M3, kit, how);
+    kit.finish();
+    return out;
+  }
+  function shape(M3, { frame: frame3, quad: quad4, box, drum, paint: paint2 }, how) {
+    const { a, S, T, fin, seed, wall: wall3, dome: dome2, roof = 0 } = how, { spire, wood, lowRoof, top, bh, b0, two } = stages(how), r = (k2) => h12(seed, k2);
+    const louvre = (light) => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 4;
+      M3.W[1] = light;
+      M3.W[2] = M3.W[3] = 0;
+    };
+    const spireOf = (f2) => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 2;
+      M3.W[1] = f2;
+      M3.W[2] = 1;
+      M3.W[3] = 0;
+    };
+    const ashlar = () => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 0;
+      M3.W[1] = 2;
+      M3.W[2] = 1;
+      M3.W[3] = 0;
+    };
+    const raw = (set2, p, n) => {
+      set2();
+      const v = (q) => M3.v(q[0], q[1], q[2], n[0], n[1], n[2], q[0], q[1]);
+      if (p.length === 3) M3.tri(v(p[0]), v(p[1]), v(p[2]));
+      else M3.quad(v(p[0]), v(p[1]), v(p[2]), v(p[3]));
+    };
+    const set = (c2) => typeof c2 === "function" ? c2 : () => paint2(c2);
+    const put2 = (c2, p, n) => raw(set(c2), p, n);
+    const sweep = (n, P2, c2) => {
+      const k0 = Math.tan(PI5 / n);
+      for (let f2 = 0; f2 < n; f2++) {
+        frame3(0, 0, f2 * 2 * PI5 / n);
+        for (let i = 0; i + 1 < P2.length; i++) {
+          const [w0, y0] = P2[i], [w1, y1] = P2[i + 1], l = Math.hypot(w0 - w1, y1 - y0);
+          if (l < 1e-4) continue;
+          const nn = [0, (w0 - w1) / l, (y1 - y0) / l], s0 = w0 * k0, s1 = w1 * k0;
+          set(c2)();
+          const v = (x, y, z, t) => M3.v(x, y, z, nn[0], nn[1], nn[2], x, t);
+          const t1 = Math.abs(nn[1]) > 0.15 ? y0 + l : y1;
+          if (s1 < 0.02) M3.tri(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(0, y1, w1, t1));
+          else M3.quad(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(s1, y1, w1, t1), v(-s1, y1, w1, t1));
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    const cornice = (n, w2, y, k2, to, c2 = TRIM2) => sweep(n, [[w2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.42 * k2], [w2 + 0.2 * k2, y - 0.34 * k2], [w2 + 0.4 * k2, y - 0.16 * k2], [w2 + 0.44 * k2, y - 0.15 * k2], [w2 + 0.44 * k2, y], [to, y + 0.12 * k2]], c2);
+    const head = (hw, pointed2) => {
+      const N3 = pointed2 ? 10 : 12, P2 = [];
+      for (let i = 0; i <= N3; i++) {
+        const u = pointed2 ? hw * (2 * i / N3 - 1) : -hw * Math.cos(PI5 * i / N3);
+        P2.push([u, pointed2 ? Math.sqrt(Math.max(0, 4 * hw * hw - (Math.abs(u) + hw) ** 2)) : Math.sqrt(Math.max(0, hw * hw - u * u))]);
+      }
+      return P2;
+    };
+    const pierced = (c2, x0, x1, y0, y1, z, hw, sill, spring, pointed2, depth2, frameC, light, open) => {
+      const xm = (x0 + x1) / 2, l = xm - hw, rr = xm + hw, H = head(hw, pointed2), F = [0, 0, 1];
+      const q = (a0, b02, a1, b1) => {
+        if (a1 - a0 > 5e-3 && b1 - b02 > 5e-3) put2(c2, [[a0, b02, z], [a1, b02, z], [a1, b1, z], [a0, b1, z]], F);
+      };
+      q(x0, y0, x1, sill);
+      q(x0, sill, l, spring);
+      q(rr, sill, x1, spring);
+      q(x0, spring, l, y1);
+      q(rr, spring, x1, y1);
+      const zb = z - depth2, shade = frameC;
+      for (let i = 0; i + 1 < H.length; i++) {
+        const [u0, v0] = H[i], [u1, v1] = H[i + 1], A = [xm + u0, spring + v0], B = [xm + u1, spring + v1], L2 = Math.hypot(u1 - u0, v1 - v0) || 1;
+        put2(c2, [[A[0], A[1], z], [B[0], B[1], z], [B[0], y1, z], [A[0], y1, z]], F);
+        put2(shade, [[A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], zb], [A[0], A[1], zb]], [(v1 - v0) / L2, -(u1 - u0) / L2, 0]);
+        if (!open) raw(() => louvre(light), [[A[0], spring, zb], [B[0], spring, zb], [B[0], B[1], zb], [A[0], A[1], zb]], F);
+        const k2 = 1 + (pointed2 ? 0.16 : 0.13) / hw, o = (p, s2) => [xm + p[0] * s2, spring + p[1] * s2, z + 0.045];
+        put2(frameC, [o(H[i], 1), o(H[i + 1], 1), o(H[i + 1], k2), o(H[i], k2)], F);
+      }
+      put2(shade, [[l, sill, z], [l, spring, z], [l, spring, zb], [l, sill, zb]], [1, 0, 0]);
+      put2(shade, [[rr, sill, z], [rr, spring, z], [rr, spring, zb], [rr, sill, zb]], [-1, 0, 0]);
+      if (!open) raw(() => louvre(light), [[l, sill, zb], [rr, sill, zb], [rr, spring, zb], [l, spring, zb]], F);
+      for (const s2 of [-1, 1]) box(Array.isArray(frameC) ? frameC : STONE3, xm + s2 * (hw + 0.065) - 0.065, xm + s2 * (hw + 0.065) + 0.065, sill, spring, z, z + 0.045, 19);
+      box(Array.isArray(frameC) ? frameC : STONE3, l - 0.2, rr + 0.2, sill - 0.14, sill, z - depth2, z + 0.12, 31);
+    };
+    const belfry = (n, w2, y0, y1, c2, o) => {
+      const hs2 = w2 * Math.tan(PI5 / n), m = o.pair ? 2 : 1;
+      for (let f2 = 0; f2 < n; f2++) {
+        frame3(0, 0, f2 * 2 * PI5 / n);
+        if (o.every && f2 % o.every) {
+          put2(c2, [[-hs2, y0, w2], [hs2, y0, w2], [hs2, y1, w2], [-hs2, y1, w2]], [0, 0, 1]);
+          continue;
+        }
+        const edge = o.edge || 0, step3 = 2 * (hs2 - edge) / m;
+        if (edge) for (const s2 of [-1, 1]) {
+          const A = s2 < 0 ? -hs2 : hs2 - edge;
+          put2(c2, [[A, y0, w2], [A + edge, y0, w2], [A + edge, y1, w2], [A, y1, w2]], [0, 0, 1]);
+        }
+        for (let i = 0; i < m; i++) {
+          const x0 = -hs2 + edge + i * step3, hw = Math.min(o.hw || 9, step3 * 0.33), rise = o.pointed ? 1.732 * hw : hw;
+          const sill = y0 + Math.min(o.sill ?? 0.5, 0.2 * (y1 - y0)), spring = Math.max(sill + 0.3, y1 - (o.over ?? 0.55) - rise);
+          pierced(c2, x0, x0 + step3, y0, y1, w2, hw, sill, spring, o.pointed, o.depth || 0.3, o.frame || TRIM2, o.light ?? 1);
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    const corners = (w2, y0, y1, b, out, c2 = TRIM2) => {
+      for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        box(c2, w2 - b, w2 + out, y0, y1, w2 - b, w2 + out, 51);
+      }
+      frame3(0, 0, 0);
+    };
+    const urn = (x, z, y, k2, c2 = TRIM2) => {
+      for (const [h, d, b, t] of [[0, 0.16, 0.1, 0.1], [0.16, 0.1, 0.1, 0.17], [0.26, 0.24, 0.19, 0.21], [0.5, 0.14, 0.21, 0.07], [0.64, 0.4, 0.07, 0.012]]) drum(c2, x, z, y + h * k2, d * k2, b * k2, t * k2, 6);
+    };
+    const disc = (c2, x, y, z, R2) => {
+      paint2(c2);
+      const N3 = 20, m = M3.v(x, y, z, 0, 0, 1, 0.5, 0.5);
+      let p = -1;
+      for (let i = 0; i <= N3; i++) {
+        const t = 2 * PI5 * i / N3, q = M3.v(x + R2 * Math.cos(t), y + R2 * Math.sin(t), z, 0, 0, 1, 0.5 + 0.5 * Math.cos(t), 0.5 + 0.5 * Math.sin(t));
+        if (p >= 0) M3.tri(m, p, q);
+        p = q;
+      }
+    };
+    const hoop = (c2, x, y, z, R2, w2, d) => {
+      const N3 = 20;
+      for (let i = 0; i < N3; i++) {
+        const t = 2 * PI5 * i / N3, u = 2 * PI5 * (i + 1) / N3, p = (g, R0, zz) => [x + R0 * Math.cos(g), y + R0 * Math.sin(g), zz];
+        quad4(c2, p(t, R2, z + d), p(u, R2, z + d), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [0, 0, 1]);
+        quad4(c2, p(t, R2 + w2, z), p(u, R2 + w2, z), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [Math.cos((t + u) / 2), Math.sin((t + u) / 2), 0]);
+      }
+    };
+    const vane = (y, k2, cross) => {
+      drum(cross ? IRON4 : GILT, 0, 0, y - 0.1, 0.16 * k2, 0.05 * k2, 0.17 * k2, 8);
+      drum(cross ? IRON4 : GILT, 0, 0, y - 0.1 + 0.16 * k2, 0.17 * k2, 0.17 * k2, 0.03 * k2, 8);
+      if (cross) {
+        box(GILT, -0.05, 0.05, y, y + 1.7 * k2, -0.05, 0.05);
+        box(GILT, -0.48 * k2, 0.48 * k2, y + 1.1 * k2, y + 1.1 * k2 + 0.1, -0.05, 0.05);
+        return;
+      }
+      box(IRON4, -0.022, 0.022, y, y + 1.6 * k2, -0.022, 0.022);
+      frame3(0, 0, 2 * PI5 * r(31));
+      box(GILT, -0.62 * k2, 0.5 * k2, y + 1.15 * k2, y + 1.21 * k2, -0.018, 0.018);
+      for (const z of [0.012, -0.012]) {
+        const n = [0, 0, Math.sign(z)];
+        quad4(GILT, [0.44 * k2, y + 1.04 * k2, z], [0.78 * k2, y + 1.18 * k2, z], [0.44 * k2, y + 1.32 * k2, z], null, n);
+        quad4(GILT, [-0.86 * k2, y + 1.02 * k2, z], [-0.5 * k2, y + 1.1 * k2, z], [-0.5 * k2, y + 1.26 * k2, z], [-0.86 * k2, y + 1.36 * k2, z], n);
+      }
+      frame3(0, 0, 0);
+    };
+    const walls = wall3 ? () => wall3(2 * a, S) : fin === 0 ? BOARDS : fin === 2 ? ashlar : [128, 70, 58, 1];
+    const shaft = (w2, y0, y1) => {
+      for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        set(walls)();
+        const v = (x, y) => M3.v(x, y, w2, 0, 0, 1, x + w2, y);
+        M3.quad(v(-w2, y0), v(w2, y0), v(w2, y1), v(-w2, y1));
+      }
+      frame3(0, 0, 0);
+    };
+    const portal = (face2, y) => {
+      frame3(0, 0, face2 * PI5 / 2);
+      const z = a + (wood || fin === 1 ? 0 : 0.02), w2 = Math.min(0.92, 0.46 * a), sill = y + 0.42, h = 2.45, leaf = [[108, 34, 29], [84, 58, 40], [38, 54, 46], [30, 31, 33], [218, 216, 208]][Math.floor(r(23) * (wood ? 5 : 3))];
+      for (let i = 0; i < 3; i++) box(STONE3, -w2 - 0.75 + 0.05 * i, w2 + 0.75 - 0.05 * i, y - 1, sill - 0.14 * (2 - i), z, z + 1.5 - 0.3 * i, 55);
+      quad4([20, 21, 22], [-w2, sill, z + 0.02], [w2, sill, z + 0.02], [w2, sill + h + 0.6, z + 0.02], [-w2, sill + h + 0.6, z + 0.02], [0, 0, 1]);
+      for (const s2 of [-1, 1]) {
+        const x0 = s2 < 0 ? -w2 : 0.012, x1 = s2 < 0 ? -0.012 : w2;
+        box(leaf, x0, x1, sill, sill + h, z + 0.02, z + 0.06, 31);
+        for (const [p, q] of [[0.12, 0.62], [0.74, 1.3], [1.42, 2.3]]) for (const [m, n] of [[0.1, 0.5], [0.5, 0.9]]) box(leaf, x0 + (x1 - x0) * m + 0.02, x0 + (x1 - x0) * n - 0.02, sill + p, sill + q, z + 0.06, z + 0.078, 31);
+        box(GILT, s2 * 0.09 - 0.022, s2 * 0.09 + 0.022, sill + 0.98, sill + 1.1, z + 0.06, z + 0.11, 31);
+      }
+      if (wood && fin === 0) {
+        box([52, 62, 66], -w2 + 0.03, w2 - 0.03, sill + h + 0.06, sill + h + 0.5, z + 0.03, z + 0.04, 16);
+        for (let i = 0; i <= 6; i++) box(TRIM2, -w2 + i * w2 / 3 - 0.02, -w2 + i * w2 / 3 + 0.02, sill + h, sill + h + 0.56, z + 0.04, z + 0.07, 19);
+        for (const v of [0, 0.5]) box(TRIM2, -w2, w2, sill + h + v, sill + h + v + 0.06, z + 0.04, z + 0.08, 31);
+        const H = sill + h + 0.56, W = w2 + 0.3;
+        for (const s2 of [-1, 1]) {
+          const x = s2 * (w2 + 0.15);
+          box(TRIM2, x - 0.15, x + 0.15, sill, H, z, z + 0.15, 51 | 16);
+          box(TRIM2, x - 0.19, x + 0.19, sill, sill + 0.22, z, z + 0.19, 55 | 16);
+          box(TRIM2, x - 0.19, x + 0.19, H - 0.16, H, z, z + 0.19, 59 | 16);
+        }
+        box(TRIM2, -W, W, H, H + 0.34, z, z + 0.17, 63);
+        box(TRIM2, -W - 0.14, W + 0.14, H + 0.34, H + 0.44, z, z + 0.36, 63);
+        quad4(TRIM2, [-W, H + 0.44, z + 0.15], [W, H + 0.44, z + 0.15], [0, H + 0.44 + 0.36 * W, z + 0.15], null, [0, 0, 1]);
+        for (const s2 of [-1, 1]) {
+          const A = [s2 * (W + 0.16), H + 0.42], B = [0, H + 0.52 + 0.4 * W], n = [s2 * 0.37, 0.93, 0];
+          quad4(TRIM2, [A[0], A[1] + 0.1, z], [B[0], B[1] + 0.1, z], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], n);
+          quad4(TRIM2, [A[0], A[1], z + 0.36], [B[0], B[1], z + 0.36], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], [0, 0, 1]);
+          quad4(TRIM2, [A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], z + 0.36], [A[0], A[1], z + 0.36], [-n[0], -n[1], 0]);
+        }
+      } else {
+        const cut2 = fin === 2 ? STONE3 : [186, 178, 160, 2], point2 = r(14) < (fin === 2 ? 0.85 : 0.62), H = head(w2, point2), y1 = sill + h;
+        for (const s2 of [-1, 1]) box(cut2, s2 * (w2 + 0.2) - 0.2, s2 * (w2 + 0.2) + 0.2, sill - 0.42, y1, z, z + 0.3, 19);
+        for (let i = 0; i + 1 < H.length; i++) {
+          const o = (q, k3, d) => [q[0] * k3, y1 + q[1] * k3, z + d], k2 = 1 + 0.4 / w2, A = H[i], B = H[i + 1], L2 = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, n = [-(B[1] - A[1]) / L2, (B[0] - A[0]) / L2];
+          quad4(cut2, o(A, 1, 0.3), o(B, 1, 0.3), o(B, k2, 0.3), o(A, k2, 0.3), [0, 0, 1]);
+          quad4(cut2, o(A, k2, 0), o(B, k2, 0), o(B, k2, 0.3), o(A, k2, 0.3), [n[0], n[1], 0]);
+          quad4(cut2, o(A, 1, 0.02), o(B, 1, 0.02), o(B, 1, 0.3), o(A, 1, 0.3), [-n[0], -n[1], 0]);
+          quad4(cut2, [A[0], y1, z + 0.1], [B[0], y1, z + 0.1], o(B, 1, 0.1), o(A, 1, 0.1), [0, 0, 1]);
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    if (how.door) portal(how.door.face, how.door.y);
+    if (wood) {
+      const k2 = clamp3(a / 2.4, 0.65, 1.25);
+      shaft(a, -0.6, b0 - 0.4);
+      if (fin === 0) corners(a, -0.6, b0 - 0.6, 0.2 + 0.05 * a, 0.045);
+      const yc2 = b0 - 0.8 * k2 - Math.min(1.25, 0.55 * a), R2 = Math.min(1, 0.42 * a), clock2 = b0 > 9 && r(3) < 0.45 && yc2 - R2 > roof + 0.3;
+      if (b0 > 6 && yc2 - 1.2 > roof) for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        if (clock2) {
+          disc(DIAL2, 0, yc2, a + 0.05, R2);
+          hoop(r(5) < 0.4 ? GILT : TRIM2, 0, yc2, a + 0.03, R2, 0.11, 0.07);
+        } else {
+          const hw = Math.min(0.46, 0.24 * a), H = head(hw, false), sp = yc2 + 0.15, si = yc2 - 1.05;
+          raw(() => louvre(1), [[-hw, si, a + 0.02], [hw, si, a + 0.02], [hw, sp, a + 0.02], [-hw, sp, a + 0.02]], [0, 0, 1]);
+          for (let i = 0; i + 1 < H.length; i++) {
+            const p = (q, s2, z) => [q[0] * s2, sp + q[1] * s2, z];
+            raw(() => louvre(1), [[H[i][0], sp, a + 0.02], [H[i + 1][0], sp, a + 0.02], p(H[i + 1], 1, a + 0.02), p(H[i], 1, a + 0.02)], [0, 0, 1]);
+            quad4(TRIM2, p(H[i], 1, a + 0.05), p(H[i + 1], 1, a + 0.05), p(H[i + 1], 1.3, a + 0.05), p(H[i], 1.3, a + 0.05), [0, 0, 1]);
+          }
+          for (const s2 of [-1, 1]) box(TRIM2, s2 * (hw + 0.07) - 0.07, s2 * (hw + 0.07) + 0.07, si, sp, a, a + 0.05, 19);
+          box(TRIM2, -hw - 0.2, hw + 0.2, si - 0.12, si, a, a + 0.11, 31);
+        }
+      }
+      frame3(0, 0, 0);
+      const wb = a * (two ? 0.8 : 0.84), b1 = two ? b0 + 0.6 * bh : S;
+      cornice(4, a, b0, k2, wb);
+      if (a > 1.7) {
+        const p = a + 0.14 * k2, rail = r(7) < 0.55;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          box(TRIM2, p - 0.17, p + 0.17, b0, b0 + 1.02, p - 0.17, p + 0.17, 55);
+          box(TRIM2, p - 0.22, p + 0.22, b0 + 1.02, b0 + 1.1, p - 0.22, p + 0.22);
+          urn(p, p, b0 + 1.1, 0.9 * k2);
+          if (rail) {
+            M3.M[0] = MAT.RAIL;
+            M3.M[1] = 0;
+            M3.W[0] = M3.W[1] = M3.W[2] = 0;
+            M3.W[3] = -1;
+            const v = (x, y) => M3.v(x, b0 + y, p, 0, 0, 1, x + p, y);
+            M3.quad(v(-p + 0.17, 0), v(p - 0.17, 0), v(p - 0.17, 1), v(-p + 0.17, 1));
+          }
+        }
+        frame3(0, 0, 0);
+      }
+      belfry(4, wb, b0 + 0.05, b1 - 0.35 * k2, r(9) < 0.5 ? WHITE2 : BOARDS, { hw: 1.05, sill: 0.95, over: 0.35, edge: 0.3 * k2, light: r(10) < 0.6 ? 1 : 0, depth: 0.34 });
+      corners(wb, b0 + 0.05, b1 - 0.5 * k2, 0.3 * k2, 0.06);
+      let w2 = wb;
+      if (two) {
+        const wo = a * 0.7;
+        cornice(4, wb, b1, 0.8 * k2, wo);
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          urn(wb + 0.05, wb + 0.05, b1 + 0.02, 0.75 * k2);
+        }
+        frame3(0, 0, 0);
+        belfry(8, wo, b1 + 0.05, S - 0.3 * k2, WHITE2, { hw: 0.42, sill: 0.4, over: 0.3, every: r(11) < 0.5 ? 1 : 2, light: 1, depth: 0.22 });
+        w2 = wo;
+        cornice(8, w2, S, 0.7 * k2, 0.94 * w2);
+      } else cornice(spire ? 4 : 4, w2, S, 0.85 * k2, spire ? 0.9 * w2 : 0.7 * w2);
+      if (spire) {
+        const r0 = 0.92 * w2, H = T - S;
+        if (H < 1.7 * r0 || dome2) {
+          const c2 = dome2 || (r(12) < 0.55 ? WHITE2 : r(12) < 0.8 ? LEAD : COPPER3), P2 = [[1.02 * r0, S + 0.08], [1.02 * r0, S + 0.16 * H], [1.1 * r0, S + 0.18 * H]];
+          for (let i = 0; i <= 7; i++) {
+            const t = PI5 / 2 * i / 7;
+            P2.push([Math.max(0.05, r0 * Math.cos(t)), S + 0.2 * H + 0.78 * H * Math.sin(t)]);
+          }
+          sweep(16, P2.slice(0, 3), TRIM2);
+          sweep(16, P2.slice(2), c2);
+        } else sweep(8, [[1.1 * r0, S + 0.08], [0.97 * r0, S + 0.05 * H], [0.86 * r0, S + 0.13 * H], [0.05, T - 0.1]], () => spireOf(0));
+        vane(T, clamp3(a / 2.4, 0.7, 1.15), false);
+      } else {
+        sweep(4, [[0.7 * w2, S + 0.1], [0.05, S + 0.1 + 0.22 * w2]], LEAD);
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          urn(w2 + 0.08, w2 + 0.08, S, 0.9 * k2);
+        }
+        frame3(0, 0, 0);
+      }
+      return spire ? two ? "octagon" : "belfry" : "wood tower";
+    }
+    const k = clamp3(a / 2.8, 0.7, 1.3);
+    const cut = fin === 2 ? STONE3 : [186, 178, 160, 2], pointed = r(14) < (fin === 2 ? 0.85 : 0.62);
+    shaft(a, -0.6, b0);
+    const bw = 0.2 * a + 0.1, deep = fin === 2 ? 0.62 * k : 0.2;
+    for (let f2 = 0; f2 < 4; f2++) {
+      frame3(0, 0, f2 * PI5 / 2);
+      for (const s2 of [-1, 1]) {
+        const wrap = fin === 2 ? 0 : deep, x0 = s2 > 0 ? a - bw : -a - wrap, x1 = x0 + bw + wrap;
+        let y = -0.6;
+        for (const [f1, d] of fin === 2 ? [[0.42, 1], [0.78, 0.66], [1, 0.36]] : [[1, 1]]) {
+          const y1 = b0 * f1 + (f1 === 1 ? bh * 0.12 : 0), z1 = a + deep * d, zn = a + deep * (d === 1 && fin === 2 ? 0.66 : d === 0.66 ? 0.36 : 0);
+          set(walls)();
+          const v = (x, yy, z, n, t) => M3.v(x, yy, z, n[0], n[1], n[2], t, yy);
+          M3.quad(v(x0, y, z1, [0, 0, 1], x0 + a), v(x1, y, z1, [0, 0, 1], x1 + a), v(x1, y1, z1, [0, 0, 1], x1 + a), v(x0, y1, z1, [0, 0, 1], x0 + a));
+          for (const [x, n] of [[x0, -1], [x1, 1]]) M3.quad(v(x, y, a, [n, 0, 0], 0), v(x, y, z1, [n, 0, 0], z1 - a), v(x, y1, z1, [n, 0, 0], z1 - a), v(x, y1, a, [n, 0, 0], 0));
+          const h = 0.9 * (z1 - zn) + 0.05;
+          quad4(cut, [x0 - 0.03, y1, z1 + 0.04], [x1 + 0.03, y1, z1 + 0.04], [x1 + 0.03, y1 + h, zn], [x0 - 0.03, y1 + h, zn], [0, 0.74, 0.67]);
+          for (const [x, n] of [[x0, -1], [x1, 1]]) quad4(cut, [x, y1, z1], [x, y1 + h, zn], [x, y1, zn], null, [n, 0, 0]);
+          y = y1;
+        }
+      }
+    }
+    frame3(0, 0, 0);
+    sweep(4, [[a, b0 - 0.16], [a + 0.09, b0 - 0.13], [a + 0.09, b0 + 0.05], [a, b0 + 0.14]], cut);
+    const face = wall3 ? () => wall3(2 * a, S) : walls;
+    belfry(4, a, b0, top - 0.55 * k, face, { pair: a > 2.5 && r(15) < 0.7, hw: 0.95, sill: 0.9, over: 0.5, pointed, frame: cut, light: 0, depth: 0.42, edge: bw * 0.9 });
+    const yc = b0 - 0.5 - Math.min(1.5, 0.6 * a), clock = b0 > 9 && r(3) < 0.3 && yc - 1.3 > roof;
+    if (b0 > 7 && yc - 0.8 > roof) for (let f2 = 0; f2 < 4; f2++) {
+      frame3(0, 0, f2 * PI5 / 2);
+      if (clock) {
+        disc(DIAL2, 0, yc, a + 0.05, Math.min(1.1, 0.4 * a));
+        hoop(cut, 0, yc, a, Math.min(1.1, 0.4 * a), 0.16, 0.1);
+      } else {
+        const R2 = Math.min(0.55, 0.22 * a);
+        paint2([20, 22, 26]);
+        const N3 = 16, m = M3.v(0, yc, a + 0.02, 0, 0, 1, 0.5, 0.5);
+        let p = -1;
+        for (let i = 0; i <= N3; i++) {
+          const t = 2 * PI5 * i / N3, q = M3.v(R2 * Math.cos(t), yc + R2 * Math.sin(t), a + 0.02, 0, 0, 1, 0, 0);
+          if (p >= 0) M3.tri(m, p, q);
+          p = q;
+        }
+        hoop(cut, 0, yc, a, R2, 0.16, 0.08);
+      }
+    }
+    frame3(0, 0, 0);
+    const cap2 = top - 0.55 * k;
+    sweep(4, [[a, cap2], [a + 0.1 * k, cap2 + 0.08 * k], [a + 0.1 * k, cap2 + 0.2 * k], [a + 0.24 * k, cap2 + 0.32 * k], [a + 0.24 * k, cap2 + 0.55 * k]], cut);
+    const w = a + 0.24 * k;
+    if (spire || !lowRoof) {
+      const merlon = !spire && r(16) < (fin === 2 ? 0.75 : 0.35), hp = spire ? 0.3 : merlon ? 0.55 : 1.15;
+      sweep(4, [[w, top], [w, top + hp], [w - 0.32, top + hp], [w - 0.32, top]], cut);
+      if (merlon) {
+        const n = Math.max(3, Math.round(2 * w / 1.15)) | 1, st2 = 2 * w / n;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          for (let i = 1; i < n; i += 2) box(cut, -w + i * st2, -w + (i + 1) * st2, top + hp, top + 1.15, w - 0.32, w, 55);
+        }
+        frame3(0, 0, 0);
+      }
+      quad4(LEAD, [-w + 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, w - 0.3], [-w + 0.3, top + 0.1, w - 0.3], [0, 1, 0]);
+      if (fin === 2 || r(17) < 0.6) {
+        const p = w - 0.28 * k, s2 = 0.3 * k, y1 = spire ? top + 1.3 * k : S + 0.15, tip = spire ? 1.9 * k : 1.3 * k;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          box(cut, p - s2, p + s2, top, y1, p - s2, p + s2, 51);
+          for (const [n, q0, q1] of [[[0, 0.35, 0.94], [-s2, s2], [s2, s2]], [[0.94, 0.35, 0], [s2, s2], [s2, -s2]], [[0, 0.35, -0.94], [s2, -s2], [-s2, -s2]], [[-0.94, 0.35, 0], [-s2, -s2], [-s2, s2]]]) quad4(cut, [p + 1.25 * q0[0], y1, p + 1.25 * q0[1]], [p + 1.25 * q1[0], y1, p + 1.25 * q1[1]], [p, y1 + tip, p], null, n);
+        }
+        frame3(0, 0, 0);
+      }
+    } else {
+      sweep(4, [[w, top], [w + 0.3, top + 0.02], [w + 0.3, top + 0.16], [0.05, T]], r(18) < 0.4 ? COPPER3 : SLATE2);
+      vane(T, 0.7, false);
+    }
+    if (spire && T - S < 1.7 * a) {
+      sweep(4, [[w + 0.05, S + 0.35], [w + 0.05, S + 0.5], [0.05, T]], r(19) < 0.25 ? COPPER3 : () => spireOf(2));
+      vane(T, 0.75 * k, r(20) < 0.7);
+    } else if (spire) {
+      const r0 = 0.9 * a, H = T - S, lead = r(19) < 0.25, f0 = S + 0.02;
+      sweep(8, [[1.02 * r0, f0], [0.96 * r0, f0 + 0.03 * H], [0.05, T - 0.1]], lead ? COPPER3 : () => spireOf(2));
+      const lu = 0.24 * a, yl = S + 0.1 * H, slope = 0.96 * r0 / (0.97 * H), at2 = (y) => 0.96 * r0 - slope * (y - f0 - 0.03 * H);
+      if (H > 2.8 * a) for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        const z = at2(yl) + 0.12, y1 = yl + 3 * lu, zb = (y) => at2(y) - 0.05;
+        box(cut, -lu, lu, yl - 0.4, y1, zb(y1), z, 3);
+        raw(() => louvre(0), [[-0.62 * lu, yl, z + 0.01], [0.62 * lu, yl, z + 0.01], [0.62 * lu, y1 - 0.1, z + 0.01], [-0.62 * lu, y1 - 0.1, z + 0.01]], [0, 0, 1]);
+        quad4(cut, [-lu, yl - 0.4, z], [lu, yl - 0.4, z], [lu, y1, z], [-lu, y1, z], [0, 0, 1]);
+        quad4(cut, [-lu, y1, z], [lu, y1, z], [0, y1 + 1.7 * lu, z], null, [0, 0, 1]);
+        for (const s2 of [-1, 1]) quad4(SLATE2, [s2 * lu * 1.2, y1 - 0.3 * lu, z + 0.1], [0, y1 + 1.75 * lu, z + 0.1], [0, y1 + 1.75 * lu, zb(y1 + 1.75 * lu)], [s2 * lu * 1.2, y1 - 0.3 * lu, zb(y1 - 0.3 * lu)], [s2 * 0.86, 0.5, 0]);
+      }
+      frame3(0, 0, 0);
+      vane(T, k, r(20) < 0.7);
+    }
+    return (fin === 2 ? "stone" : "brick") + (spire ? " spire" : lowRoof ? " low roof" : " parapet");
+  }
+
+  // src/steeple_fit.js
+  var ROOF_OVER = { 29209880: 18.6, 29514339: 12.5, 29551954: 9.7, 29559357: 17.7, 29561731: 12, 29588187: 7.4, 29608116: 9.3, 29624675: 15.7, 29633679: 8.1, 29644351: 9.5, 29684658: 12.5, 29708654: 10.1, 29727432: 13.1, 29738552: 6.9, 29746847: 12.5, 29764942: 12.6, 29791913: 19.7, 29796006: 20.2, 29806142: 13.3, 29812215: 16.2, 29812806: 11.8, 29812920: 9.8, 29819649: 14.5, 29820799: 18.3, 29821172: 15.8, 29821579: 7.8, 29839531: 13.4, 29839924: 12.7, 29840726: 9.9, 29865902: 6.7, 29890697: 10.3, 29908112: 13.2, 29914716: 13.9, 29922790: 15.3, 29931795: 12.3, 29941486: 14, 29965736: 9.8, 39561105: 7.6, 49160221: 4.9, 80143488: 9.4, 88615798: 6.3, 88969839: 13.4, 100227227: 11.1, 128310936: 12.3, 137185480: 8.6, 144945132: 12.8, 145639940: 19.1, 145696224: 8.6, 163775256: 15, 164024901: 15.4, 172760715: 11.7, 196513218: 15.3, 196759287: 12.4, 201286278: 11.8, 201352983: 12.1, 211783926: 10.5, 211813265: 15.3, 211836325: 4.8, 211836378: 13.7, 211842863: 12.9, 211845628: 7.1, 211859504: 9, 211860740: 5.2, 211966419: 15.2, 211982189: 6.7, 212002710: 12.3, 212061550: 9.6, 212238843: 13.2, 212263352: 12.1, 212321656: 9.1, 212336769: 15.2, 212475276: 7.9, 212475482: 14.7, 212521388: 9.3, 212572172: 10.9, 212579801: 7.1, 212580663: 8.8, 212583823: 11.9, 212638831: 9.8, 212641089: 13.1, 212912216: 8.4, 212912246: 12.2, 212973991: 16.6, 213005975: 16.6, 213230726: 15.5, 213230788: 7.1, 213232032: 11.4, 213263855: 7.5, 213281848: 19.8, 213399365: 7.7, 213606965: 9.8, 213616468: 12.3, 213671447: 12.7, 213687634: 19, 213716785: 16.8, 213744247: 24.5, 213756781: 10.3, 213769692: 11.1, 213779230: 7.3, 213796440: 6.6, 213962732: 9.1, 213969194: 12.4, 214009931: 10.7, 214021874: 12.8, 214105839: 8.6, 214106075: 12, 214130033: 12.9, 214141900: 9.9, 214146195: 12.3, 214176296: 17.4, 214184426: 18.5, 214207073: 17.1, 214252151: 7.3, 214278033: 6.6, 214285057: 11.9, 214314010: 6.7, 214321195: 9.9, 214328085: 19.5, 214330134: 7, 214353411: 12.6, 214389520: 11, 214391307: 11.2, 214397255: 3.9, 214578623: 17.7, 214642285: 12.2, 214644573: 11.2, 214713337: 7.6, 214725588: 10.2, 214746754: 36.9, 214819886: 10.9, 214832797: 12.9, 214843825: 14.9, 214873763: 18, 214923140: 13.4, 214982563: 16.4, 215147270: 14.2, 215697846: 17.7, 215698411: 16.2, 215699119: 8.9, 215710186: 13.6, 215766450: 12, 215883358: 12.1, 215936545: 12, 215957302: 9.3, 215965950: 11.8, 215970717: 11.3, 215980796: 14.5, 215990349: 11.2, 216168635: 13.2, 216182650: 5.4, 216356635: 17.4, 216367388: 9.5, 216372321: 16.1, 216425978: 11.8, 216433897: 10, 216434154: 11.3, 216446332: 11.6, 216446696: 11.3, 217028856: 11.8, 217034564: 14.6, 217053443: 8.5, 217059022: 11.4, 217077163: 9.9, 217079412: 9, 217219093: 14.6, 217227647: 8.9, 217242221: 15, 217242440: 22.1, 217252677: 9.4, 252705084: 17.3, 440558387: 5.1, 560485500: 17.3, 576050047: 10.9, 1193854504: 20.3, 1317655468: 13.3 };
+  var TOWER_TOPS = { 131: [[18435, 26628, 22729, 5, 788], [18435, 26628, 22729, 7, 788]], 186: [[18475, 25655, 37410, 5, 418]], 187: [[5536, 24917, 21221, 2, 648]], 238: [[6983, 52889, 20782, 5, 615]], 265: [[29922, 11959, 47666, 3, 914], [29922, 11959, 47666, 4, 914], [20322, 6043, 39922, 2, 511]], 266: [[10457, 27622, 51244, 3, 790], [10457, 27622, 51244, 6, 790]], 272: [[11911, 11671, 35846, 7, 686], [12454, 9893, 38422, 5, 801], [13055, 9363, 39382, 4, 645]], 287: [[5106, 24632, 25496, 1, 464], [12347, 39295, 37418, 3, 538]], 293: [[9482, 46032, 9926, 10, 800]], 295: [[29179, 52956, 57149, 5, 491]], 296: [[22053, 57393, 25600, 4, 537]], 297: [[27907, 56815, 16813, 3, 1024], [27907, 56815, 16813, 4, 1024]], 298: [[49201, 20159, 39442, 1, 1414], [16589, 48, 11349, 1, 516], [34368, 14549, 25913, 0, 419], [54608, 23799, 46750, 6, 661], [54608, 23799, 46750, 8, 661]], 325: [[55980, 8808, 35541, 5, 700], [55980, 8808, 35541, 7, 700], [55978, 7849, 35487, 6, 622], [23517, 26980, 14434, 5, 897]], 326: [[5814, 43249, 2446, 0, 1434], [5814, 43249, 2446, 1, 1434], [5814, 43249, 2446, 2, 1434]], 346: [[5609, 13452, 57488, 4, 749]], 349: [[20397, 14359, 45852, 3, 540]], 355: [[3117, 44475, 3654, 3, 595], [19970, 27566, 16957, 0, 803]], 380: [[39152, 38210, 39538, 4, 699], [8317, 44326, 12168, 2, 250], [8317, 44326, 12168, 4, 250], [26429, 32610, 26273, 6, 994]] };
+
+  // src/steeples.js
+  var DOMES = { 29577249: [214, 170, 84, 11] };
+  function steeplesIn(world2, ix, iy, s2) {
+    const S = world2.steeples;
+    if (!S) return false;
+    const X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
+    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
+      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
+        for (const i of S.cells.get(cy * 65536 + cx) || []) {
+          const e = S.L[i];
+          if (H && H.has(e.id)) continue;
+          if (e.x >= X0 && e.x < X0 + s2 && e.y >= Y0 && e.y < Y0 + s2) return true;
+        }
+    return false;
+  }
+  function addSteeples(M3, world2, ix, iy, s2, P2) {
+    const S = world2.steeples, X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
+    let count = 0;
+    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
+      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
+        for (const i of S.cells.get(cy * 65536 + cx) || []) {
+          const e = S.L[i];
+          if (H && H.has(e.id)) continue;
+          if (e.x < X0 || e.x >= X0 + s2 || e.y < Y0 || e.y >= Y0 + s2) continue;
+          steeple(M3, P2, e, world2);
+          count++;
+        }
+    return count;
+  }
+  var LIKE = [[0, 5], [1], [2, 6]];
+  var clad2 = (c2) => LIKE.findIndex((l) => l.includes(c2));
+  function churchOf(reg, e) {
+    if (!reg || !reg.nBld) return null;
+    const cs3 = RS3 / reg.cells, cx = Math.floor((e.x - reg.x0) / cs3), cy = Math.floor((e.y - reg.y0) / cs3);
+    let best = 6, r = null;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const B = cellBuildings(reg, cx + i, cy + j);
+      if (!B) continue;
+      for (let k = 0; k < B.length; k += 16) {
+        const dx = e.x - B[k], dy = e.y - B[k + 1];
+        if (dx * dx + dy * dy > 3600) continue;
+        const c2 = Math.cos(B[k + 4]), s2 = Math.sin(B[k + 4]), u = dx * c2 + dy * s2, v = dy * c2 - dx * s2;
+        const o = Math.max(Math.abs(u) - B[k + 2] / 2, Math.abs(v) - B[k + 3] / 2) + (B[k + 6] === 9 ? 0 : 3);
+        if (o < best) {
+          best = o;
+          r = { id: B[k + 14], clad: B[k + 12], cls: B[k + 6], seed: B[k + 13], c: c2, s: s2, u, v, w: B[k + 2], d: B[k + 3], side: B[k + 8] };
+        }
+      }
+    }
+    return r;
+  }
+  function churchWall(M3, reg, r) {
+    const wc = reg.wall ? reg.wall[r.id] : 0, J = wc > 0 ? [(wc >> 11 & 31) * 255 / 31, (wc >> 5 & 63) * 255 / 63, (wc & 31) * 255 / 31, 255] : [0, 0, 0, 0];
+    return (len2, eave2) => {
+      M3.M[0] = MAT.WALL;
+      M3.M[1] = r.clad;
+      M3.M[2] = r.cls;
+      M3.M[3] = r.seed;
+      M3.W[0] = len2;
+      M3.W[1] = eave2;
+      M3.W[2] = 1 + 16 * 64;
+      M3.W[3] = -1;
+      for (let k = 0; k < 4; k++) M3.J[k] = J[k];
+    };
+  }
+  function frontOf2(world2, e, r) {
+    const S = [[r.w / 2 - r.u, 1, 0], [r.d / 2 - r.v, 0, 1], [r.w / 2 + r.u, -1, 0], [r.d / 2 + r.v, 0, -1]];
+    let k = S[r.side][0] < e.a + 0.8 ? r.side : -1;
+    if (k < 0) {
+      for (const i of r.w > r.d ? [0, 2] : [1, 3]) if (S[i][0] < e.a + 0.8) k = i;
+    }
+    if (k < 0) return null;
+    const nx = S[k][1] * r.c - S[k][2] * r.s, ny = S[k][1] * r.s + S[k][2] * r.c, ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
+    const F = [[-uy, ux], [-ux, -uy], [uy, -ux], [ux, uy]];
+    let face = 0;
+    for (let f2 = 1; f2 < 4; f2++) if (F[f2][0] * nx + F[f2][1] * ny > F[face][0] * nx + F[face][1] * ny) face = f2;
+    const y = world2.groundH(e.x + F[face][0] * (e.a + 0.8), e.y + F[face][1] * (e.a + 0.8), true) - e.g;
+    return y > -2.5 && y < 2 ? { face, y } : null;
+  }
+  function steeple(M3, P2, e, world2) {
+    const q = P2(e.x, e.y, e.g), ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
+    const was = [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz], J = M3.J;
+    M3.ox = q[0];
+    M3.oy = q[1];
+    M3.oz = q[2];
+    M3.ux = ux;
+    M3.uz = -uy;
+    M3.vx = -uy;
+    M3.vz = -ux;
+    M3.C[0] = q[0];
+    M3.C[1] = q[1] + (e.t - e.g) / 2;
+    M3.C[2] = q[2];
+    M3.J = [0, 0, 0, 0];
+    M3.K[0] = M3.K[1] = M3.K[2] = M3.K[3] = 0;
+    M3.T[0] = M3.T[1] = M3.T[2] = M3.T[3] = 0;
+    const spire = e.s < e.t - 0.5;
+    const reg = world2.regionAt(e.x, e.y), r = churchOf(reg, e), own = r ? clad2(r.clad) : -1;
+    const fin = e.m === 0 && own > 0 ? own : e.m;
+    buildSteeple(M3, {
+      a: e.a,
+      S: (spire ? e.s : e.t) - e.g,
+      T: e.t - e.g,
+      fin,
+      seed: e.id | 0,
+      wooden: fin !== e.m,
+      dome: DOMES[e.id],
+      roof: ROOF_OVER[e.id] || 0,
+      wall: own === fin && r.clad !== 6 ? churchWall(M3, reg, r) : null,
+      door: r && frontOf2(world2, e, r)
+    });
+    [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz] = was;
+    M3.J = J;
+  }
+  function capTowers(buf, reg, key3) {
+    const L2 = TOWER_TOPS[key3], b = reg && reg.b, dv = new DataView(buf);
+    if (!L2 || !b || buf.byteLength < 12 || dv.getUint32(0, true) !== 860113986) return buf;
+    const n = dv.getUint32(4, true), base = 8 + (n + 1) * 4;
+    if (n * 12 !== b.length) return buf;
+    for (const [id, x, y, sec, top] of L2) {
+      if (id >= n || (b[id * 12] | b[id * 12 + 1] << 8) !== x || (b[id * 12 + 2] | b[id * 12 + 3] << 8) !== y) continue;
+      const a = dv.getUint32(8 + id * 4, true);
+      if (dv.getUint32(12 + id * 4, true) <= a || sec >= dv.getUint8(base + a + 1)) continue;
+      let p = base + a + 16 + dv.getUint8(base + a) * 4;
+      for (let i = 0; i <= sec; i++) {
+        const m = dv.getUint8(p + 8), k = dv.getUint8(p + 9);
+        if (i === sec) for (let q = 0; q < k; q++) {
+          dv.setInt16(p + 10 + q * 6, 0, true);
+          dv.setInt16(p + 12 + q * 6, 0, true);
+          dv.setInt16(p + 14 + q * 6, top, true);
+        }
+        p += 10 + k * 6 + (m & 64 ? 2 : 0);
+      }
+    }
+    return buf;
+  }
+
   // src/house_cells.js
   function streetCell(reg, ix, iy) {
     if (!reg?.nBld) return null;
@@ -15057,23 +15609,23 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function scan(reg, state, cx, cy, cell4) {
     const { real, bCell, cells } = reg, w = RS3 / cells, x = cx * w, y = cy * w;
-    const stop = Math.min(real.n, bCell[cell4 + 1]), box2 = [0, 0, 0, 0];
+    const stop = Math.min(real.n, bCell[cell4 + 1]), box = [0, 0, 0, 0];
     for (let id = bCell[cell4]; id < stop; id++) {
-      if (!bounds(real, id, box2)) continue;
-      const l = box2[0] - x, b = box2[1] - y, r = box2[2] - x, t = box2[3] - y;
+      if (!bounds(real, id, box)) continue;
+      const l = box[0] - x, b = box[1] - y, r = box[2] - x, t = box[3] - y;
       state.side[id] = (l <= PAD ? 1 : 0) | (r >= w - PAD ? 2 : 0) | (b <= PAD ? 4 : 0) | (t >= w - PAD ? 8 : 0);
       const reach2 = 4;
       if (l - reach2 < -PAD || b - reach2 < -PAD || r + reach2 > w + PAD || t + reach2 > w + PAD) {
         const wings = state.wings[cell4] || (state.wings[cell4] = []);
-        wings.push([box2[0] - reach2, box2[1] - reach2, box2[2] + reach2, box2[3] + reach2]);
+        wings.push([box[0] - reach2, box[1] - reach2, box[2] + reach2, box[3] + reach2]);
       }
     }
     state.done[cell4] = 1;
   }
-  function overlapsWing(real, id, wings, box2) {
-    if (!bounds(real, id, box2)) return false;
+  function overlapsWing(real, id, wings, box) {
+    if (!bounds(real, id, box)) return false;
     for (const a of wings)
-      if (box2[0] <= a[2] && box2[2] >= a[0] && box2[1] <= a[3] && box2[3] >= a[1]) return true;
+      if (box[0] <= a[2] && box[2] >= a[0] && box[1] <= a[3] && box[3] >= a[1]) return true;
     return false;
   }
   function adjacentPlans(reg, cx, cy) {
@@ -15087,7 +15639,7 @@ uniform vec4 uApron[${capacity * 2}];
     const own = cy * cells + cx;
     if (state.ids[own]) return state.ids[own];
     if (!state.done[own]) scan(reg, state, cx, cy, own);
-    const ids = [], wings = state.wings[own], box2 = [0, 0, 0, 0];
+    const ids = [], wings = state.wings[own], box = [0, 0, 0, 0];
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const x = cx + dx, y = cy + dy;
       if (!dx && !dy || x < 0 || y < 0 || x >= cells || y >= cells) continue;
@@ -15096,7 +15648,7 @@ uniform vec4 uApron[${capacity * 2}];
       const mask = (dx < 0 ? 2 : dx > 0 ? 1 : 0) | (dy < 0 ? 8 : dy > 0 ? 4 : 0);
       const stop = Math.min(real.n, bCell[cell4 + 1]);
       for (let id = bCell[cell4]; id < stop; id++)
-        if ((state.side[id] & mask) === mask || wings && overlapsWing(real, id, wings, box2)) ids.push(id);
+        if ((state.side[id] & mask) === mask || wings && overlapsWing(real, id, wings, box)) ids.push(id);
     }
     return state.ids[own] = ids.length ? Uint32Array.from(ids) : none;
   }
@@ -15298,7 +15850,7 @@ uniform vec4 uApron[${capacity * 2}];
         const r = world2._nr;
         amber = !!(r.reg.rFlags[r.road] & 1) && r.side < 0;
       }
-      const box2 = (x0, x1, y0, y1, z0, z1, mirror2) => {
+      const box = (x0, x1, y0, y1, z0, z1, mirror2) => {
         const face = (N3, a, b, c2, d, kind = 0) => {
           const u = b.map((x, i) => x - a[i]), v = d.map((x, i) => x - a[i]);
           const forward = (u[1] * v[2] - u[2] * v[1]) * N3[0] + (u[2] * v[0] - u[0] * v[2]) * N3[1] + (u[0] * v[1] - u[1] * v[0]) * N3[2] > 0;
@@ -15327,13 +15879,13 @@ uniform vec4 uApron[${capacity * 2}];
       if (A.look === 0 || A.look === 3) {
         for (const side of median ? [-1, 1] : [1]) {
           const w = median ? 0.275 : 0;
-          box2(side * (w + 0.014), side * (w + 0.058), -0.038, 0.038, 0.606, 0.664, false);
-          box2(side * (w + 0.047), side * (w + 0.129), -0.011, 0.011, 0.589, 0.681, true);
+          box(side * (w + 0.014), side * (w + 0.058), -0.038, 0.038, 0.606, 0.664, false);
+          box(side * (w + 0.047), side * (w + 0.129), -0.011, 0.011, 0.589, 0.681, true);
         }
       } else {
         const w = median ? 0 : -0.305;
-        box2(w - 0.068, w + 0.068, -0.044, 0.044, 0.806, 0.825, false);
-        box2(w - 0.055, w + 0.055, -0.016, 0.016, 0.825, 0.921, true);
+        box(w - 0.068, w + 0.068, -0.044, 0.044, 0.806, 0.825, false);
+        box(w - 0.055, w + 0.055, -0.016, 0.016, 0.825, 0.921, true);
       }
     }
   }
@@ -15764,6 +16316,14 @@ uniform vec4 uApron[${capacity * 2}];
       w = Math.max(w, hwAt(world2, mx - Math.cos(t) * 10, my - Math.sin(t) * 10, zD));
     }
     return w;
+  }
+  function stopSetback(world2, f2, i, mx, my, j, zD = null) {
+    return roadCount(f2, i) >= 3 ? junctionBack(world2, f2, i, mx, my, j, zD) + (f2.kind[i] === SIGNAL ? 2.6 : 1.6) : 0;
+  }
+  function signalPhase(reg, i, t) {
+    const cyc = hash2(i * 7 + 3, reg.x0 * 0.013 + reg.y0 * 7e-3);
+    const tm = (t % Math.PI + Math.PI) % Math.PI;
+    return (cyc + (tm > Math.PI / 4 && tm < 3 * Math.PI / 4 ? 0.5 : 0)) % 1;
   }
   function roadCount(f2, i) {
     let n = 0;
@@ -16826,14 +17386,14 @@ uniform vec4 uApron[${capacity * 2}];
         while (q < b - 1 && cum[q + 1] < sk) q++;
         const l = cum[q + 1] - cum[q] || 1, t = clamp2((sk - cum[q]) / l, 0, 1);
         const gx = Math.round((reg.x0 + px[q] + (px[q + 1] - px[q]) * t) / 10), gy = Math.round((reg.y0 + py[q] + (py[q + 1] - py[q]) * t) / 10);
-        const h12 = hash2(gx * 7 + 3, gy * 5 + cls + 17), h2 = hash2(gx * 13 + 1, gy * 3 + 29), h3 = hash2(gx * 5 + 11, gy + 41);
+        const h13 = hash2(gx * 7 + 3, gy * 5 + cls + 17), h2 = hash2(gx * 13 + 1, gy * 3 + 29), h3 = hash2(gx * 5 + 11, gy + 41);
         const ux = (px[q + 1] - px[q]) / l, uy = (py[q + 1] - py[q]) / l, dir = one || h2 < 0.5 ? 1 : -1, tx = ux * dir, ty = uy * dir;
         const ox = px[q] + (px[q + 1] - px[q]) * t + ty * hw, oy = py[q] + (py[q + 1] - py[q]) * t - tx * hw;
         if (ox < lx0 - 40 - M3 || ox >= lx0 + s2 + 40 + M3 || oy < ly0 - 40 - M3 || oy >= ly0 + s2 + 40 + M3) continue;
         const dev = world2.coverAt(reg.x0 + ox, reg.y0 + oy, 0);
         if (dev < 0.25) continue;
         const pk = big ? 0.02 + 0.33 * clamp2((dev - 0.35) / 0.45, 0, 1) : 0.12 * clamp2((dev - 0.5) / 0.35, 0, 1);
-        if (h12 > pk) continue;
+        if (h13 > pk) continue;
         const ca = 0.906, sa = 0.423;
         const nx = -ca * tx - sa * ty, ny = -ca * ty + sa * tx;
         const ex = -ny, ey = nx, hwF = big ? 7.3 : 3.5;
@@ -16846,7 +17406,7 @@ uniform vec4 uApron[${capacity * 2}];
           if (!clear) continue;
           const h = world2.groundH(mx, my, true);
           if (world2.g.water || world2.g.deck > -1e8 && world2.g.deck < h + 16) continue;
-          cand.push([mx, my, h, Math.atan2(nx, -ny), big ? 0 : 1, Math.floor(hash2(gx * 3 + 5, gy * 11 + 7) * N_ADS) % N_ADS, h12, x, y]);
+          cand.push([mx, my, h, Math.atan2(nx, -ny), big ? 0 : 1, Math.floor(hash2(gx * 3 + 5, gy * 11 + 7) * N_ADS) % N_ADS, h13, x, y]);
           break;
         }
       }
@@ -16919,19 +17479,15 @@ uniform vec4 uApron[${capacity * 2}];
       if (zD === null && k !== LAMP && besideBridge(world2, mx, my)) continue;
       hNode = world2.groundH(mx, my, true);
       if (k === SIGNAL || k === STOP || k === GIVEWAY || k === LEVEL) {
-        const nroad = roadCount(f2, i), junction = nroad >= 3;
-        const cyc = hash2(i * 7 + 3, reg.x0 * 0.013 + reg.y0 * 7e-3);
         for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) {
           if (f2.apFoot[j] || !f2.apFace[j]) continue;
           const t = f2.apH[j], dx = Math.cos(t), dy = Math.sin(t);
           const hw = hwAt(world2, mx - dx * 10, my - dy * 10, zD) || 4;
-          let back = junction ? junctionBack(world2, f2, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0;
-          if (k === LEVEL) back = 4.5;
+          const back = k === LEVEL ? 4.5 : stopSetback(world2, f2, i, mx, my, j, zD);
           const side = hw + (k === SIGNAL ? 1 : 0.7);
           const ox = mx - dx * back + dy * side, oy = my - dy * back - dx * side;
           if (k === SIGNAL) {
-            const tm = (t % Math.PI + Math.PI) % Math.PI;
-            const phase = (cyc + (tm > Math.PI / 4 && tm < 3 * Math.PI / 4 ? 0.5 : 0)) % 1;
+            const phase = signalPhase(reg, i, t);
             const C3 = zD === null ? approachLanes(world2, mx - dx * (back + 1), my - dy * (back + 1), dx, dy) : null;
             if (C3 && C3.length) {
               const n = put2(ox, oy, t - Math.PI / 2, PART.SIGNAL_MAST, phase, 0);
@@ -17006,9 +17562,9 @@ uniform vec4 uApron[${capacity * 2}];
         else if (zD === null && world2.nearestRoad(mx, my) < 12 && kerbSide(world2, mx, my, 0.6, ks)) put2(ks.x, ks.y, ks.yaw, part2, 0, 0);
         else put2(mx, my, hash2(i, 7) * 6.28, part2, 0, 0);
       } else if (k === BIKEPARK || k === BIKESHARE) {
-        const t = f2.sub[i], cap3 = Math.round(f2.h[i] * 2), share = k === BIKESHARE;
+        const t = f2.sub[i], cap2 = Math.round(f2.h[i] * 2), share = k === BIKESHARE;
         if (!share && t === 3) continue;
-        const n = share ? clamp2(cap3 || 15, 4, 40) : t === 2 ? clamp2(cap3 || 2, 1, 12) : clamp2(Math.ceil((cap3 || 4) / 2), 1, 12);
+        const n = share ? clamp2(cap2 || 15, 4, 40) : t === 2 ? clamp2(cap2 || 2, 1, 12) : clamp2(Math.ceil((cap2 || 4) / 2), 1, 12);
         const gap2 = share ? 0.75 : t === 2 ? 1.2 : 0.9, part2 = share ? PART.DOCK : t === 2 ? PART.BIKE_POST : PART.BIKE_HOOP;
         let x2 = mx, y2 = my, yaw = hash2(i, 13) * 6.28, tx = Math.cos(yaw), ty = Math.sin(yaw);
         if (zD === null && world2.nearestRoad(mx, my) < 15 && kerbSide(world2, mx, my, share ? -100 : 0.6, ks)) {
@@ -17057,11 +17613,11 @@ uniform vec4 uApron[${capacity * 2}];
     if (!MMK && !f2.nP && !f2.nW && !f2.dt) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3);
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
-    const WHITE2 = [0.78, 0.78, 0.74];
+    const WHITE3 = [0.78, 0.78, 0.74];
     let zD = null;
     let hNode = 0;
     const inside2 = (ox, oy, dx, dy, a, c2) => pavingEdge(world2, ox + dx * a + dy * c2, oy + dy * a - dx * c2) < -0.05;
-    const quad5 = (ox, oy, dx, dy, a0, a1, c0, c1, col, lift = 0.03, hold = 0) => {
+    const quad4 = (ox, oy, dx, dy, a0, a1, c0, c1, col, lift = 0.03, hold = 0) => {
       if (hold && zD === null) {
         const c2 = (c0 + c1) / 2, a2 = (a0 + a1) / 2;
         if (inside2(ox, oy, dx, dy, a2, c2)) {
@@ -17099,7 +17655,7 @@ uniform vec4 uApron[${capacity * 2}];
         v(D2);
       }
     };
-    const tri4 = (P1, P2, P3, col) => {
+    const tri3 = (P1, P2, P3, col) => {
       const V2 = [];
       for (const [x, y] of [P1, P2, P3]) {
         const h = surfaceH(world2, x, y, zD);
@@ -17152,38 +17708,37 @@ uniform vec4 uApron[${capacity * 2}];
         if (lines || sub === 1 || sub === 7) {
           for (const a of [-1.65, 1.35]) {
             if (sub !== 4) {
-              quad5(mx, my, dx, dy, a, a + 0.3, -hw, hw, WHITE2, 0.03, 1);
+              quad4(mx, my, dx, dy, a, a + 0.3, -hw, hw, WHITE3, 0.03, 1);
               continue;
             }
-            for (let c2 = -hw; c2 < hw - 0.2; c2 += 1.2) quad5(mx, my, dx, dy, a, a + 0.3, c2, Math.min(c2 + 0.6, hw), WHITE2, 0.03, 2);
+            for (let c2 = -hw; c2 < hw - 0.2; c2 += 1.2) quad4(mx, my, dx, dy, a, a + 0.3, c2, Math.min(c2 + 0.6, hw), WHITE3, 0.03, 2);
           }
         }
         if (bars) {
           const nb = Math.max(2, Math.floor((2 * hw - 0.3) / 1.2));
           const c0 = -nb * 0.6 + 0.3, a0 = sub === 2 ? -1.5 : -1.3, a1 = sub === 2 ? 1.5 : 1.3;
-          for (let b = 0; b < nb; b++) quad5(mx, my, dx, dy, a0, a1, c0 + b * 1.2 - 0.3, c0 + b * 1.2 + 0.3, WHITE2, 0.03, 2);
+          for (let b = 0; b < nb; b++) quad4(mx, my, dx, dy, a0, a1, c0 + b * 1.2 - 0.3, c0 + b * 1.2 + 0.3, WHITE3, 0.03, 2);
         }
       } else if (k === STOP || k === SIGNAL) {
-        const junction = roadCount(f2, i) >= 3;
         for (let j = f2.first[i], e = j + f2.napp[i]; j < e; j++) {
           if (f2.apFoot[j] || !f2.apFace[j]) continue;
           const t = f2.apH[j], dx = Math.cos(t), dy = Math.sin(t);
           const hw = hwAt(world2, mx - dx * 10, my - dy * 10, zD);
           if (hw < 2.5) continue;
-          const back = (junction ? junctionBack(world2, f2, i, mx, my, j, zD) + (k === SIGNAL ? 2.6 : 1.6) : 0) + 0.6;
-          quad5(mx, my, dx, dy, -back - 0.45, -back, f2.apOne[j] ? -hw + 0.3 : innerEdge(world2, mx - dx * (back + 0.2), my - dy * (back + 0.2), dx, dy, zD) + 0.15, hw - 0.3, WHITE2, 0.03, 1);
+          const back = stopSetback(world2, f2, i, mx, my, j, zD) + 0.6;
+          quad4(mx, my, dx, dy, -back - 0.45, -back, f2.apOne[j] ? -hw + 0.3 : innerEdge(world2, mx - dx * (back + 0.2), my - dy * (back + 0.2), dx, dy, zD) + 0.15, hw - 0.3, WHITE3, 0.03, 1);
         }
       }
     }
-    if (f2.nW) laneArrows(world2, reg, f2, lx0, ly0, s2, quad5, tri4, (h) => {
+    if (f2.nW) laneArrows(world2, reg, f2, lx0, ly0, s2, quad4, tri3, (h) => {
       hNode = h;
       zD = null;
-    }, WHITE2);
+    }, WHITE3);
     zD = null;
-    mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad5, tri4, (h) => {
+    mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad4, tri3, (h) => {
       hNode = h;
       zD = null;
-    }, WHITE2);
+    }, WHITE3);
     const dt = f2.dt;
     if (dt) {
       const COVER = [0.075, 0.07, 0.065];
@@ -17208,7 +17763,7 @@ uniform vec4 uApron[${capacity * 2}];
         hNode = world2.groundH(mx, my, true);
         if (world2.g.water) continue;
         if (kind === 1) {
-          grate(quad5, mx, my, dx, dy);
+          grate(quad4, mx, my, dx, dy);
           continue;
         }
         covers.push(out.length, mx, my);
@@ -17229,7 +17784,7 @@ uniform vec4 uApron[${capacity * 2}];
         }
       }
     }
-    ruleDrains(world2, reg, f2, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, (h) => {
+    ruleDrains(world2, reg, f2, lx0, ly0, s2, quad4, cx, cy, cz, out, p32, u3, (h) => {
       hNode = h;
       zD = null;
     }, covers);
@@ -17240,15 +17795,15 @@ uniform vec4 uApron[${capacity * 2}];
   var G_FRAME = [0.052, 0.049, 0.046];
   var G_HOLE = [7e-3, 7e-3, 7e-3];
   var G_BAR = [0.046, 0.044, 0.042];
-  function grate(quad5, mx, my, tx, ty) {
-    quad5(mx, my, tx, ty, -0.45, 0.45, -0.3, 0.3, G_FRAME, 0.045);
-    quad5(mx, my, tx, ty, -0.39, 0.39, -0.24, 0.24, G_HOLE, 0.048);
+  function grate(quad4, mx, my, tx, ty) {
+    quad4(mx, my, tx, ty, -0.45, 0.45, -0.3, 0.3, G_FRAME, 0.045);
+    quad4(mx, my, tx, ty, -0.39, 0.39, -0.24, 0.24, G_HOLE, 0.048);
     for (let b = 0; b < 7; b++) {
       const a = -0.33 + b * 0.11;
-      quad5(mx, my, tx, ty, a - 0.024, a + 0.024, -0.24, 0.24, G_BAR, 0.051);
+      quad4(mx, my, tx, ty, a - 0.024, a + 0.024, -0.24, 0.24, G_BAR, 0.051);
     }
   }
-  function ruleDrains(world2, reg, f2, lx0, ly0, s2, quad5, cx, cy, cz, out, p32, u3, setH, covers) {
+  function ruleDrains(world2, reg, f2, lx0, ly0, s2, quad4, cx, cy, cz, out, p32, u3, setH, covers) {
     if (!reg.nRoads || !reg.gstart) return;
     const COVER = [0.075, 0.07, 0.065];
     const px = reg.px, py = reg.py, cum = reg.cum, gw = reg.gw, gs = reg.gstart, gi = reg.gitems, segR = reg.segR;
@@ -17326,7 +17881,7 @@ uniform vec4 uApron[${capacity * 2}];
           const h0 = world2.groundH(mx, my, true);
           if (world2.g.water || world2.g.deck > -1e8) continue;
           setH(h0);
-          grate(quad5, mx, my, tx, ty);
+          grate(quad4, mx, my, tx, ty);
         }
       }
     }
@@ -17426,7 +17981,7 @@ uniform vec4 uApron[${capacity * 2}];
     return g;
   }
   var _lgM = {};
-  function mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad5, tri4, ground, col) {
+  function mlyMarkings(world2, reg, f2, lx0, ly0, s2, quad4, tri3, ground, col) {
     if (!MMK) return;
     const { X, Y, K, cells } = MMK, mx0 = reg.x0 + lx0, my0 = reg.y0 + ly0;
     const xs = [], ss = [];
@@ -17457,10 +18012,10 @@ uniform vec4 uApron[${capacity * 2}];
           const A = at2(e[1], e[2]), B = at2(e[3], e[4]), L2 = Math.hypot(B[0] - A[0], B[1] - A[1]), w = e[5] || 0.15;
           if (L2 < 1e-3) continue;
           const dx = (B[0] - A[0]) / L2, dy = (B[1] - A[1]) / L2;
-          quad5(A[0] - dx * w / 2, A[1] - dy * w / 2, dx, dy, 0, L2 + w, -w / 2, w / 2, col);
+          quad4(A[0] - dx * w / 2, A[1] - dy * w / 2, dx, dy, 0, L2 + w, -w / 2, w / 2, col);
         } else {
           const [, a, c2, da, dc, len2, hb] = e;
-          tri4(at2(a + dc * hb, c2 - da * hb), at2(a - dc * hb, c2 + da * hb), at2(a + da * len2, c2 + dc * len2), col);
+          tri3(at2(a + dc * hb, c2 - da * hb), at2(a - dc * hb, c2 + da * hb), at2(a + da * len2, c2 + dc * len2), col);
         }
       }
     };
@@ -17483,11 +18038,11 @@ uniform vec4 uApron[${capacity * 2}];
           if (kind === 1 || kind === 16) {
             if (near(xs, x, y, 12) || hw < 2.2 || dup(fx, fy, 0, 0, 1)) continue;
             if (kind === 16) {
-              for (const a of [-1.5, 1.2]) quad5(fx, fy, ntx, nty, a, a + 0.3, -hw + 0.15, hw - 0.15, col, 0.03, 1);
+              for (const a of [-1.5, 1.2]) quad4(fx, fy, ntx, nty, a, a + 0.3, -hw + 0.15, hw - 0.15, col, 0.03, 1);
               continue;
             }
             const nb = Math.max(2, Math.floor((2 * hw - 0.3) / 1.2)), c0 = -nb * 0.6 + 0.3;
-            for (let b = 0; b < nb; b++) quad5(fx, fy, ntx, nty, -1.5, 1.5, c0 + b * 1.2 - 0.3, c0 + b * 1.2 + 0.3, col, 0.03, 2);
+            for (let b = 0; b < nb; b++) quad4(fx, fy, ntx, nty, -1.5, 1.5, c0 + b * 1.2 - 0.3, c0 + b * 1.2 + 0.3, col, 0.03, 2);
             continue;
           }
           const G = lanesAt(R2, ri, sR, _lgM), one = G.style === 2 || R2.rFlags[ri] & 1;
@@ -17508,7 +18063,7 @@ uniform vec4 uApron[${capacity * 2}];
           if (kind === 2) {
             if (near(ss, x, y, 30) || hw < 2.5 || dup(fx, fy, tx, ty, 2)) continue;
             const c1 = hw - 0.3, c0 = one ? -hw + 0.3 : G.style === 1 ? le + 0.15 : 0.15;
-            if (c1 - c0 > 1.5) quad5(fx, fy, tx, ty, -0.225, 0.225, c0, c1, col, 0.03, 1);
+            if (c1 - c0 > 1.5) quad4(fx, fy, tx, ty, -0.225, 0.225, c0, c1, col, 0.03, 1);
             continue;
           }
           if (!(nd >= 1) || !(lw >= 2.2)) continue;
@@ -17548,7 +18103,7 @@ uniform vec4 uApron[${capacity * 2}];
   var GLYPH = [null, ARROW.through, ARROW.left, mirror(ARROW.left), ARROW.thl, mirror(ARROW.thl), ARROW.lr, ARROW.all, ARROW.uturn, ARROW.left];
   var arrowStats = { deck: 0, off: 0, angle: 0, style: 0, box: 0, short: 0, narrow: 0, count: 0, drawn: 0, arrows: 0, last: null };
   var _lg = {};
-  function laneArrows(world2, reg, f2, lx0, ly0, s2, quad5, tri4, ground, col) {
+  function laneArrows(world2, reg, f2, lx0, ly0, s2, quad4, tri3, ground, col) {
     const near = [];
     for (let q = 0; q < (f2.nP || 0); q++) {
       const k = f2.kind[q], x = f2.px[q], y = f2.py[q];
@@ -17644,10 +18199,10 @@ uniform vec4 uApron[${capacity * 2}];
             const A = at2(e[1], e[2]), B = at2(e[3], e[4]), L2 = Math.hypot(B[0] - A[0], B[1] - A[1]);
             if (L2 < 1e-3) continue;
             const dx = (B[0] - A[0]) / L2, dy = (B[1] - A[1]) / L2;
-            quad5(A[0] - dx * 0.075, A[1] - dy * 0.075, dx, dy, 0, L2 + 0.15, -0.075, 0.075, col);
+            quad4(A[0] - dx * 0.075, A[1] - dy * 0.075, dx, dy, 0, L2 + 0.15, -0.075, 0.075, col);
           } else {
             const [, a, c2, da, dc, len2, hb] = e;
-            tri4(at2(a + dc * hb, c2 - da * hb), at2(a - dc * hb, c2 + da * hb), at2(a + da * len2, c2 + dc * len2), col);
+            tri3(at2(a + dc * hb, c2 - da * hb), at2(a - dc * hb, c2 + da * hb), at2(a + da * len2, c2 + dc * len2), col);
           }
         }
       }
@@ -17873,24 +18428,24 @@ uniform vec4 uApron[${capacity * 2}];
   function groundPaint(world2, reg, mx0, my0, s2, cx, cy, cz) {
     const f2 = reg.feat;
     if (!f2 || !f2.nA && !f2.st) return new Float32Array(0);
-    const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), WHITE2 = [0.78, 0.78, 0.74];
+    const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), WHITE3 = [0.78, 0.78, 0.74];
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
-    const vtx5 = (x, y) => {
+    const vtx4 = (x, y) => {
       const h = world2.groundH(x, y, true);
       cyl(x, y, h + 0.03, p32);
       cyl(x, y, h + 1.03, u3);
       return [p32[0] - cx, p32[1] - cy, p32[2] - cz, u3[0] - p32[0], u3[1] - p32[1], u3[2] - p32[2]];
     };
     const push = (p, col) => out.push(p[0], p[1], p[2], p[3], p[4], p[5], col[0], col[1], col[2]);
-    const strip = (x0, y0, x1, y1, w, col = WHITE2) => {
+    const strip = (x0, y0, x1, y1, w, col = WHITE3) => {
       const L2 = Math.hypot(x1 - x0, y1 - y0);
       if (L2 < 0.05) return;
       const ux = (x1 - x0) / L2, uy = (y1 - y0) / L2, nx = -uy * w / 2, ny = ux * w / 2;
       const n = Math.max(1, Math.ceil(L2 / 2));
-      let A = vtx5(x0 - nx, y0 - ny), B = vtx5(x0 + nx, y0 + ny);
+      let A = vtx4(x0 - nx, y0 - ny), B = vtx4(x0 + nx, y0 + ny);
       for (let k = 1; k <= n; k++) {
         const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-        const C3 = vtx5(x - nx, y - ny), D2 = vtx5(x + nx, y + ny);
+        const C3 = vtx4(x - nx, y - ny), D2 = vtx4(x + nx, y + ny);
         push(A, col);
         push(C3, col);
         push(D2, col);
@@ -18212,7 +18767,7 @@ uniform vec4 uApron[${capacity * 2}];
       return r;
     };
     const push = (p, n, col) => out.push(p[0], p[1], p[2], n[0], n[1], n[2], col[0], col[1], col[2]);
-    const quad5 = (P0, P1, P2, P3, n0, n1, col, c1 = col, c2 = col, c3 = col) => {
+    const quad4 = (P0, P1, P2, P3, n0, n1, col, c1 = col, c2 = col, c3 = col) => {
       const ux = P1[0] - P0[0], uy = P1[1] - P0[1], uz = P1[2] - P0[2], wx = P2[0] - P0[0], wy = P2[1] - P0[1], wz = P2[2] - P0[2];
       const fx = uy * wz - uz * wy, fy = uz * wx - ux * wz, fz = ux * wy - uy * wx;
       if (fx * (n0[0] + n1[0]) + fy * (n0[1] + n1[1]) + fz * (n0[2] + n1[2]) >= 0) {
@@ -18231,7 +18786,7 @@ uniform vec4 uApron[${capacity * 2}];
         push(P2, n1, c2);
       }
     };
-    const tri4 = (P0, P1, P2, n, col) => {
+    const tri3 = (P0, P1, P2, n, col) => {
       const ux = P1[0] - P0[0], uy = P1[1] - P0[1], uz = P1[2] - P0[2], wx = P2[0] - P0[0], wy = P2[1] - P0[1], wz = P2[2] - P0[2];
       if ((uy * wz - uz * wy) * n[0] + (uz * wx - ux * wz) * n[1] + (ux * wy - uy * wx) * n[2] >= 0) {
         push(P0, n, col);
@@ -18342,11 +18897,11 @@ uniform vec4 uApron[${capacity * 2}];
               pt(Fb, qa, qb, P3);
               nrm(Fa, na, nb, N0);
               nrm(Fb, na, nb, N1);
-              if (Fa.look === 2) quad5(P0, P1, P22, P3, N0, N1, poly.col);
+              if (Fa.look === 2) quad4(P0, P1, P22, P3, N0, N1, poly.col);
               else {
                 const coping = poly.col === C_CONC && qb === rb;
                 const mat = poly.col === C_BEAM ? -704.5 : coping ? -769.5 : -768.5;
-                quad5(
+                quad4(
                   P0,
                   P1,
                   P22,
@@ -18378,11 +18933,11 @@ uniform vec4 uApron[${capacity * 2}];
                   return r;
                 };
                 const nA2 = Fa.Ac, nU = Fa.U, nT = Fa.T, mA = [-nA2[0], -nA2[1], -nA2[2]], mT = [-nT[0], -nT[1], -nT[2]];
-                quad5(c2(1, 0, 0, P0), c2(1, 1, 0, P1), c2(1, 1, 1, P22), c2(1, 0, 1, P3), nA2, nA2, ps.col);
-                quad5(c2(0, 0, 0, P0), c2(0, 1, 0, P1), c2(0, 1, 1, P22), c2(0, 0, 1, P3), mA, mA, ps.col);
-                quad5(c2(0, 0, 1, P0), c2(1, 0, 1, P1), c2(1, 1, 1, P22), c2(0, 1, 1, P3), nT, nT, ps.col);
-                quad5(c2(0, 0, 0, P0), c2(1, 0, 0, P1), c2(1, 1, 0, P22), c2(0, 1, 0, P3), mT, mT, ps.col);
-                quad5(c2(0, 1, 0, P0), c2(1, 1, 0, P1), c2(1, 1, 1, P22), c2(0, 1, 1, P3), nU, nU, ps.col);
+                quad4(c2(1, 0, 0, P0), c2(1, 1, 0, P1), c2(1, 1, 1, P22), c2(1, 0, 1, P3), nA2, nA2, ps.col);
+                quad4(c2(0, 0, 0, P0), c2(0, 1, 0, P1), c2(0, 1, 1, P22), c2(0, 0, 1, P3), mA, mA, ps.col);
+                quad4(c2(0, 0, 1, P0), c2(1, 0, 1, P1), c2(1, 1, 1, P22), c2(0, 1, 1, P3), nT, nT, ps.col);
+                quad4(c2(0, 0, 0, P0), c2(1, 0, 0, P1), c2(1, 1, 0, P22), c2(0, 1, 0, P3), mT, mT, ps.col);
+                quad4(c2(0, 1, 0, P0), c2(1, 1, 0, P1), c2(1, 1, 1, P22), c2(0, 1, 1, P3), nU, nU, ps.col);
               }
             }
           }
@@ -18395,7 +18950,7 @@ uniform vec4 uApron[${capacity * 2}];
             if (!poly.cap) continue;
             const Q = poly.pts;
             pt(Fe, Q[0][0], Q[0][1], P0);
-            for (let i = 1; i + 1 < Q.length; i++) tri4(P0, pt(Fe, Q[i][0], Q[i][1], P1), pt(Fe, Q[i + 1][0], Q[i + 1][1], P22), nT, poly.col);
+            for (let i = 1; i + 1 < Q.length; i++) tri3(P0, pt(Fe, Q[i][0], Q[i][1], P1), pt(Fe, Q[i + 1][0], Q[i + 1][1], P22), nT, poly.col);
           }
         }
       }
@@ -19127,7 +19682,7 @@ uniform vec4 uApron[${capacity * 2}];
       return h;
     };
     const inTile2 = (x, y) => x >= mx0 && x < mx0 + s2 && y >= my0 && y < my0 + s2;
-    const tri4 = (a, b, c2, col, want) => {
+    const tri3 = (a, b, c2, col, want) => {
       const P2 = [a, b, c2].map(([x, y, h]) => {
         cyl(x, y, h, p32);
         return [p32[0] - cx, p32[1] - cy, p32[2] - cz];
@@ -19167,15 +19722,15 @@ uniform vec4 uApron[${capacity * 2}];
         }
         return;
       }
-      tri4([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], col);
+      tri3([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], col);
     };
     const band2 = (a0, a1, b0, b1, ha, hb, col) => {
       const A0 = [a0[0], a0[1], ground(a0[0], a0[1]) + ha], A1 = [a1[0], a1[1], ground(a1[0], a1[1]) + ha];
       const B0 = [b0[0], b0[1], ground(b0[0], b0[1]) + hb], B1 = [b1[0], b1[1], ground(b1[0], b1[1]) + hb];
-      tri4(A0, A1, B1, col);
-      tri4(A0, B1, B0, col);
+      tri3(A0, A1, B1, col);
+      tri3(A0, B1, B0, col);
     };
-    const face = (a, b, h0, h12, col) => {
+    const face = (a, b, h0, h13, col) => {
       const L2 = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (L2 < 0.01) return;
       const wx = (b[1] - a[1]) / L2, wy = -(b[0] - a[0]) / L2;
@@ -19183,8 +19738,8 @@ uniform vec4 uApron[${capacity * 2}];
       cyl((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (g0 + g1) / 2, p32);
       cyl((a[0] + b[0]) / 2 + wx, (a[1] + b[1]) / 2 + wy, (g0 + g1) / 2, A3);
       const want = [A3[0] - p32[0], A3[1] - p32[1], A3[2] - p32[2]];
-      tri4([a[0], a[1], g0 + h12], [b[0], b[1], g1 + h0], [b[0], b[1], g1 + h12], col, want);
-      tri4([a[0], a[1], g0 + h12], [a[0], a[1], g0 + h0], [b[0], b[1], g1 + h0], col, want);
+      tri3([a[0], a[1], g0 + h13], [b[0], b[1], g1 + h0], [b[0], b[1], g1 + h13], col, want);
+      tri3([a[0], a[1], g0 + h13], [a[0], a[1], g0 + h0], [b[0], b[1], g1 + h0], col, want);
     };
     const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
     for (const I of ISL) {
@@ -19256,7 +19811,7 @@ uniform vec4 uApron[${capacity * 2}];
       for (let q = 0; q < k; q++) {
         const ta = t0 + q * (B + G), tb = ta + B, tm = (ta + tb) / 2;
         const a = [x + nx * ta, y + ny * ta], b = [x + nx * tb, y + ny * tb], c2 = [x + nx * tm - ux * Hh, y + ny * tm - uy * Hh];
-        tri4([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], COL.paint);
+        tri3([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], COL.paint);
       }
     }
     return new Float32Array(out);
@@ -19477,7 +20032,7 @@ uniform vec4 uApron[${capacity * 2}];
       return Math.max(LAID, CURB * r * Math.min(1, (v.mask - 0.6) * 2.5));
     };
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), A3 = new Float64Array(3);
-    const tri4 = (a, b, c2, col, want, wk) => {
+    const tri3 = (a, b, c2, col, want, wk) => {
       const P2 = [a, b, c2].map(([x, y, h]) => {
         cyl(x, y, h, p32);
         return [p32[0] - cx, p32[1] - cy, p32[2] - cz];
@@ -19579,8 +20134,8 @@ uniform vec4 uApron[${capacity * 2}];
         if (i !== j) Z[i ? 0 : 1] = lerp(Z[0], Z[1], a0 / (a0 - a1));
       }
       const [s0, s1] = Z;
-      const h0 = rise(s0), h12 = rise(s1);
-      if (h0 < LAID + 1e-3 && h12 < LAID + 1e-3 && s0.mask > 0.999 && s1.mask > 0.999) return;
+      const h0 = rise(s0), h13 = rise(s1);
+      if (h0 < LAID + 1e-3 && h13 < LAID + 1e-3 && s0.mask > 0.999 && s1.mask > 0.999) return;
       const [a, b, c2] = P2, ga = gOf(a, k), gb2 = gOf(b, k), gc = gOf(c2, k);
       const gx = (gb2 - ga) * (c2.y - a.y) - (gc - ga) * (b.y - a.y), gy = (gc - ga) * (b.x - a.x) - (gb2 - ga) * (c2.x - a.x);
       const sgn = ((b.x - a.x) * (c2.y - a.y) - (b.y - a.y) * (c2.x - a.x) > 0 ? 1 : -1) * (toward ? -1 : 1);
@@ -19591,9 +20146,9 @@ uniform vec4 uApron[${capacity * 2}];
       const want = [A3[0] - p32[0], A3[1] - p32[1], A3[2] - p32[2]];
       const band2 = k === 0 ? 3 : 4, ss = vv.sOK ? [s0.s, s1.s] : [-1e4, -1e4];
       const skirt = 0.34;
-      const W0 = [ss[0], h0, 1, band2], W0b = [ss[0], -skirt, 1, band2], W1 = [ss[1], h12, 1, band2], W1b = [ss[1], -skirt, 1, band2];
-      tri4([s0.x, s0.y, g0 + h0], [s1.x, s1.y, g1 - skirt], [s1.x, s1.y, g1 + h12], COL2.face, want, [W0, W1b, W1]);
-      tri4([s0.x, s0.y, g0 + h0], [s0.x, s0.y, g0 - skirt], [s1.x, s1.y, g1 - skirt], COL2.face, want, [W0, W0b, W1b]);
+      const W0 = [ss[0], h0, 1, band2], W0b = [ss[0], -skirt, 1, band2], W1 = [ss[1], h13, 1, band2], W1b = [ss[1], -skirt, 1, band2];
+      tri3([s0.x, s0.y, g0 + h0], [s1.x, s1.y, g1 - skirt], [s1.x, s1.y, g1 + h13], COL2.face, want, [W0, W1b, W1]);
+      tri3([s0.x, s0.y, g0 + h0], [s0.x, s0.y, g0 - skirt], [s1.x, s1.y, g1 - skirt], COL2.face, want, [W0, W0b, W1b]);
     };
     const laid = layer(world2);
     const triangle = (a, b, c2) => {
@@ -19625,7 +20180,7 @@ uniform vec4 uApron[${capacity * 2}];
           return [0, 1, 2].map((k) => w[k] + (COL2.grass[k] - w[k]) * f3);
         }) : null;
         const Wk = Q.map((q) => [vv.sOK ? q.s : -1e4, lo2 === 0 ? q.ue : lo2 === 1 ? q.ue - KERB_W : q.ue - q.w0, lo2 === 2 ? q.w1 - q.w0 : lo2 === 1 ? q.w0 - KERB_W : 1, lo2]);
-        for (let i = 1; i + 1 < H.length; i++) tri4(H[0], H[i], H[i + 1], C3 ? [C3[0], C3[i], C3[i + 1]] : col0, void 0, [Wk[0], Wk[i], Wk[i + 1]]);
+        for (let i = 1; i + 1 < H.length; i++) tri3(H[0], H[i], H[i + 1], C3 ? [C3[0], C3[i], C3[i + 1]] : col0, void 0, [Wk[0], Wk[i], Wk[i + 1]]);
       }
       faceAt(P2, 0, vv, true);
       faceAt(P2, 3, vv, false);
@@ -20015,7 +20570,7 @@ uniform vec4 uApron[${capacity * 2}];
       const nr = world2._nr;
       return nr.road >= 0 ? [nr.s, Math.max(0, nr.d - nr.hw), nr.road + (nr.reg.rx * 64 + nr.reg.ry) * 1e6] : [0, 0, -1];
     };
-    const tri4 = (a, b, c2, col, want, uv) => {
+    const tri3 = (a, b, c2, col, want, uv) => {
       const P2 = [a, b, c2].map(([x, y, h]) => {
         cyl(x, y, h, p32);
         return [p32[0] - cx, p32[1] - cy, p32[2] - cz];
@@ -20064,7 +20619,7 @@ uniform vec4 uApron[${capacity * 2}];
         }
         return;
       }
-      tri4([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], col);
+      tri3([a[0], a[1], h(a[0], a[1])], [b[0], b[1], h(b[0], b[1])], [c2[0], c2[1], h(c2[0], c2[1])], col);
     };
     const ox = mx0, oy = my0;
     const near = st2.ramps && st2.ramps.byTile.get(tj * 64 + ti) || [];
@@ -20140,12 +20695,12 @@ uniform vec4 uApron[${capacity * 2}];
         for (let s22 = 0; s22 < m; s22++) {
           const f0 = s22 / m, f1 = (s22 + 1) / m;
           const x0 = ax2 + (bx - ax2) * f0, y0 = ay + (by - ay) * f0, x1 = ax2 + (bx - ax2) * f1, y1 = ay + (by - ay) * f1;
-          const g0 = ground(x0, y0), g1 = ground(x1, y1), h0 = raisedH(x0, y0), h12 = raisedH(x1, y1);
+          const g0 = ground(x0, y0), g1 = ground(x1, y1), h0 = raisedH(x0, y0), h13 = raisedH(x1, y1);
           cyl((x0 + x1) / 2, (y0 + y1) / 2, (g0 + g1) / 2, p32);
           cyl((x0 + x1) / 2 + wx, (y0 + y1) / 2 + wy, (g0 + g1) / 2, A);
           const want = [A[0] - p32[0], A[1] - p32[1], A[2] - p32[2]];
-          tri4([x0, y0, h0], [x1, y1, g1 - 0.03], [x1, y1, h12], col, want);
-          tri4([x0, y0, h0], [x0, y0, g0 - 0.03], [x1, y1, g1 - 0.03], col, want);
+          tri3([x0, y0, h0], [x1, y1, g1 - 0.03], [x1, y1, h13], col, want);
+          tri3([x0, y0, h0], [x0, y0, g0 - 0.03], [x1, y1, g1 - 0.03], col, want);
         }
       }
     }
@@ -20168,8 +20723,8 @@ uniform vec4 uApron[${capacity * 2}];
         }
         for (let a = 0; a < rows2; a++) for (let b = 0; b < cols; b++) {
           const p = a * (cols + 1) + b, q = p + 1, s3 = p + cols + 1, t = s3 + 1;
-          tri4(G[p], G[q], G[t], col, void 0, [at2[p], at2[q], at2[t]]);
-          tri4(G[p], G[t], G[s3], col, void 0, [at2[p], at2[t], at2[s3]]);
+          tri3(G[p], G[q], G[t], col, void 0, [at2[p], at2[q], at2[t]]);
+          tri3(G[p], G[t], G[s3], col, void 0, [at2[p], at2[t], at2[s3]]);
         }
         return G;
       };
@@ -20181,7 +20736,7 @@ uniform vec4 uApron[${capacity * 2}];
       const foot = [...Lf.slice(0, nf), ...M3.slice(0, nm), ...Rf.slice(0, nf + 1)];
       wkKind = 3;
       for (let i = 0; i + 1 < foot.length; i++) {
-        const [x0, y0, h0] = foot[i], [x1, y1, h12] = foot[i + 1];
+        const [x0, y0, h0] = foot[i], [x1, y1, h13] = foot[i + 1];
         const g0 = ground(x0, y0), g1 = ground(x1, y1);
         const ex = x1 - x0, ey = y1 - y0, el = Math.hypot(ex, ey);
         if (el < 1e-4) continue;
@@ -20189,8 +20744,8 @@ uniform vec4 uApron[${capacity * 2}];
         cyl((x0 + x1) / 2, (y0 + y1) / 2, (g0 + g1) / 2, p32);
         cyl((x0 + x1) / 2 + wx, (y0 + y1) / 2 + wy, (g0 + g1) / 2, A);
         const want = [A[0] - p32[0], A[1] - p32[1], A[2] - p32[2]];
-        tri4([x0, y0, h0], [x1, y1, g1 - 0.03], [x1, y1, h12], COL3.kerb, want);
-        tri4([x0, y0, h0], [x0, y0, g0 - 0.03], [x1, y1, g1 - 0.03], COL3.kerb, want);
+        tri3([x0, y0, h0], [x1, y1, g1 - 0.03], [x1, y1, h13], COL3.kerb, want);
+        tri3([x0, y0, h0], [x0, y0, g0 - 0.03], [x1, y1, g1 - 0.03], COL3.kerb, want);
       }
       wkKind = -3;
       if (r.fl & 1) {
@@ -20371,11 +20926,11 @@ uniform vec4 uApron[${capacity * 2}];
       const x = V2[i] * step, y = V2[i + 1] * step, a = V2[j] * step, b = V2[j + 1] * step, u = V2[l] * step, v = V2[l + 1] * step;
       const det = (a - x) * (v - y) - (u - x) * (b - y);
       if (Math.abs(det) < 1e-6) continue;
-      const tri4 = [x, y, a, b, u, v, (v - y) / det, (x - u) / det, (y - b) / det, (a - x) / det];
+      const tri3 = [x, y, a, b, u, v, (v - y) / det, (x - u) / det, (y - b) / det, (a - x) / det];
       const i0 = Math.min(x, a, u) >> 3, i1 = Math.max(x, a, u) >> 3;
       const j0 = Math.min(y, b, v) >> 3, j1 = Math.max(y, b, v) >> 3;
       for (let gx = i0; gx <= i1; gx++) for (let gy = j0; gy <= j1; gy++)
-        (cells[_a = gx + 32 * gy] ?? (cells[_a] = [])).push(tri4);
+        (cells[_a = gx + 32 * gy] ?? (cells[_a] = [])).push(tri3);
     }
     return cells;
   }
@@ -20792,7 +21347,7 @@ uniform vec4 uApron[${capacity * 2}];
     const out = [], lines = kind === "wires" ? new ServiceLines([cx, cy, cz]) : null;
     const carries = (c2) => c2 === 1 ? 0.3 : c2 === 2 ? 0.05 : 0.9;
     if (!reg || !reg.nRoads) return new Float32Array(0);
-    const box2 = roadBoxes(reg), p32 = new Float64Array(3);
+    const box = roadBoxes(reg), p32 = new Float64Array(3);
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0, pad2 = lines ? POLE_WINDOW : 60;
     const A = { mx: 0, my: 0, h: 0, yaw: 0, tx: 0, ty: 0 }, B = { mx: 0, my: 0, h: 0, yaw: 0, tx: 0, ty: 0 };
     const inTile2 = (mx, my) => mx >= mx0 && mx < mx0 + s2 && my >= my0 && my < my0 + s2;
@@ -20874,7 +21429,7 @@ uniform vec4 uApron[${capacity * 2}];
       return PN;
     };
     for (let ri = 0; ri < reg.nRoads; ri++) {
-      if (box2[ri * 4] > lx0 + s2 + pad2 || box2[ri * 4 + 2] < lx0 - pad2 || box2[ri * 4 + 1] > ly0 + s2 + pad2 || box2[ri * 4 + 3] < ly0 - pad2) continue;
+      if (box[ri * 4] > lx0 + s2 + pad2 || box[ri * 4 + 2] < lx0 - pad2 || box[ri * 4 + 1] > ly0 + s2 + pad2 || box[ri * 4 + 3] < ly0 - pad2) continue;
       const q0 = reg.rStart[ri], sA = reg.cum[q0], sB = reg.cum[q0 + reg.rCount[ri] - 1], hw = reg.rHw[ri], cls = reg.rCls[ri];
       if (kind === "poles" || kind === "wires") {
         if (!polesOn(reg, ri)) continue;
@@ -21728,7 +22283,7 @@ uniform vec4 uApron[${capacity * 2}];
   // src/stations.js
   var TILE = RS3 / 32;
   var GC = 64;
-  var COPPER3 = [134, 188, 162, 255];
+  var COPPER4 = [134, 188, 162, 255];
   var COPPER_ROOF = [104, 150, 128, 255];
   var STEEL_ROOF = [84, 86, 88, 255];
   var TACTILE = [222, 182, 38, 255];
@@ -21816,15 +22371,15 @@ uniform vec4 uApron[${capacity * 2}];
     const i2 = V(M3, P2, xb, yb, tb, nx, ny, 0, u1, tb - v0), i3 = V(M3, P2, xa, ya, ta, nx, ny, 0, u0, ta - v0);
     M3.quad(i0, i1, i2, i3);
   }
-  function post(M3, P2, x, y, h0, h12, r, ux, uy) {
+  function post(M3, P2, x, y, h0, h13, r, ux, uy) {
     const c2 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [x + (ux * a - uy * b) * r, y + (uy * a + ux * b) * r]);
     for (let i = 0; i < 4; i++) {
       const A = c2[i], B = c2[(i + 1) % 4], dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy) || 1;
-      wall2(M3, P2, A[0], A[1], B[0], B[1], h0, h12, h0, h12, dy / l, -dx / l, 0, l, h0);
+      wall2(M3, P2, A[0], A[1], B[0], B[1], h0, h13, h0, h13, dy / l, -dx / l, 0, l, h0);
     }
-    flat(M3, P2, c2, [h12, h12, h12, h12], 1);
+    flat(M3, P2, c2, [h13, h13, h13, h13], 1);
   }
-  function column(M3, P2, x, y, h0, h12, r) {
+  function column(M3, P2, x, y, h0, h13, r) {
     const c2 = [];
     for (let i = 0; i < 8; i++) {
       const a = (i + 0.5) * Math.PI / 4;
@@ -21832,7 +22387,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     for (let i = 0; i < 8; i++) {
       const A = c2[i], B = c2[(i + 1) % 8], mx = (A[0] + B[0]) / 2 - x, my = (A[1] + B[1]) / 2 - y, ml = Math.hypot(mx, my) || 1;
-      wall2(M3, P2, A[0], A[1], B[0], B[1], h0, h12, h0, h12, mx / ml, my / ml, i * 0.35, (i + 1) * 0.35, h0);
+      wall2(M3, P2, A[0], A[1], B[0], B[1], h0, h13, h0, h13, mx / ml, my / ml, i * 0.35, (i + 1) * 0.35, h0);
     }
   }
   var edgeOf = (ring2, i) => {
@@ -21924,9 +22479,9 @@ uniform vec4 uApron[${capacity * 2}];
       }
       plain();
       if (it.f & 8) {
-        M3.J[0] = COPPER3[0];
-        M3.J[1] = COPPER3[1];
-        M3.J[2] = COPPER3[2];
+        M3.J[0] = COPPER4[0];
+        M3.J[1] = COPPER4[1];
+        M3.J[2] = COPPER4[2];
         M3.J[3] = 255;
         set(MAT.WALL, 4, 7);
         for (const i of back) {
@@ -22143,15 +22698,15 @@ uniform vec4 uApron[${capacity * 2}];
     _n[2] = nz / l;
     M3.tri(vtx(M3, P2, a[0], a[1], a[2], _n, a[3], a[4]), vtx(M3, P2, b[0], b[1], b[2], _n, b[3], b[4]), vtx(M3, P2, c2[0], c2[1], c2[2], _n, c2[3], c2[4]));
   }
-  function post2(M3, P2, x, y, ux, uy, ha, hc2, h0, h12) {
+  function post2(M3, P2, x, y, ux, uy, ha, hc2, h0, h13) {
     const vx = -uy, vy = ux;
     const c2 = (sa, sc) => [x + ux * ha * sa + vx * hc2 * sc, y + uy * ha * sa + vy * hc2 * sc];
     const k = [c2(-1, -1), c2(1, -1), c2(1, 1), c2(-1, 1)];
     for (let i = 0; i < 4; i++) {
       const A = k[i], B = k[i + 1 & 3], nx = (A[0] + B[0]) / 2 - x, ny = (A[1] + B[1]) / 2 - y;
-      quad(M3, P2, [A[0], A[1], h0, i, h0], [B[0], B[1], h0, i + 1, h0], [B[0], B[1], h12, i + 1, h12], [A[0], A[1], h12, i, h12], nx, ny, 0);
+      quad(M3, P2, [A[0], A[1], h0, i, h0], [B[0], B[1], h0, i + 1, h0], [B[0], B[1], h13, i + 1, h13], [A[0], A[1], h13, i, h13], nx, ny, 0);
     }
-    quad(M3, P2, [k[0][0], k[0][1], h12, 0, 0], [k[1][0], k[1][1], h12, 1, 0], [k[2][0], k[2][1], h12, 1, 1], [k[3][0], k[3][1], h12, 0, 1], 0, 0, 1);
+    quad(M3, P2, [k[0][0], k[0][1], h13, 0, 0], [k[1][0], k[1][1], h13, 1, 0], [k[2][0], k[2][1], h13, 1, 1], [k[3][0], k[3][1], h13, 0, 1], 0, 0, 1);
   }
   function setMat(M3, mat, seed, lev, half4, size) {
     M3.M[0] = mat;
@@ -22230,7 +22785,7 @@ uniform vec4 uApron[${capacity * 2}];
     centre(M3, P2, xm, ym, (tA + tB) / 2);
     const at2 = (x, y, n, e, h, u, v) => [x + n[0] * e, y + n[1] * e, h, u, v];
     if (kind === 1) {
-      const e0 = -0.12, e1 = e0 + WTH[mat], cap3 = Math.max(W.cap ? W.cap[wi] : 0.3, 0.05), cA = tA + cap3, cB = tB + cap3;
+      const e0 = -0.12, e1 = e0 + WTH[mat], cap2 = Math.max(W.cap ? W.cap[wi] : 0.3, 0.05), cA = tA + cap2, cB = tB + cap2;
       setMat(M3, WFACE[mat], seed, lev, half4, 1);
       quad(M3, P2, at2(xA, yA, nA, e0, bA, s0, bA), at2(xB, yB, nB, e0, bB, s1, bB), at2(xB, yB, nB, e0, cB, s1, cB), at2(xA, yA, nA, e0, cA, s0, cA), fx, fy, 0);
       setMat(M3, WTOP[mat], seed, lev, half4, 1);
@@ -22244,7 +22799,7 @@ uniform vec4 uApron[${capacity * 2}];
         setMat(M3, MAT.PILE, seed, lev, half4, 1);
         for (let k = Math.ceil(s0 / 2.4); k * 2.4 < s1; k++) {
           const t = (k * 2.4 - s0) / len2, x = xA + (xB - xA) * t, y = yA + (yB - yA) * t, n0 = nA[0] + (nB[0] - nA[0]) * t, n1 = nA[1] + (nB[1] - nA[1]) * t;
-          post2(M3, P2, x + n0 * (e0 - 0.1), y + n1 * (e0 - 0.1), ux, uy, 0.15, 0.15, bA + (bB - bA) * t, tA + (tB - tA) * t + cap3 + 0.25);
+          post2(M3, P2, x + n0 * (e0 - 0.1), y + n1 * (e0 - 0.1), ux, uy, 0.15, 0.15, bA + (bB - bA) * t, tA + (tB - tA) * t + cap2 + 0.25);
         }
       }
       return true;
@@ -22710,13 +23265,13 @@ uniform vec4 uApron[${capacity * 2}];
       else setMat2(M3, face, seed, dn, 0, 1);
       const fu = (Q, k2) => fall ? k2 === 2 ? 0 : len2 : Q.p[k2][1];
       quad2(M3, P2, v(A, 2, A.sa, fu(A, 2)), v(B, 2, B.sa, fu(B, 2)), v(B, 3, B.sa, fu(B, 3)), v(A, 3, A.sa, fu(A, 3)), nx, ny, 0.3);
-      const cap3 = (Q, dir) => {
+      const cap2 = (Q, dir) => {
         setMat2(M3, face, seed, up, 0, 1);
         const p0 = v(Q, 0, 0, Q.p[0][1]), p1 = v(Q, 1, 0, top), p2 = v(Q, 2, w, top), p32 = v(Q, 3, w + (Q.spill ? run : 0), Q.p[3][1]);
         quad2(M3, P2, p0, p1, p2, p32, ux * dir, uy * dir, 0);
       };
-      if (k === 0 || !prof[k - 1]) cap3(A, -1);
-      if (k + 2 === st2.length || !prof[k + 2]) cap3(B, 1);
+      if (k === 0 || !prof[k - 1]) cap2(A, -1);
+      if (k + 2 === st2.length || !prof[k + 2]) cap2(B, 1);
       count++;
     }
     return count;
@@ -22878,129 +23433,6 @@ uniform vec4 uApron[${capacity * 2}];
     return count;
   }
 
-  // src/steeples.js
-  var _n4 = [0, 0, 0];
-  function vtx4(M3, P2, x, y, h, n, tu, tv) {
-    const q = P2(x, y, h);
-    return M3.v(q[0], q[1], q[2], n[0], n[2], -n[1], tu, tv);
-  }
-  function quad4(M3, P2, a, b, c2, d, hx, hy, hz) {
-    const ux = c2[0] - a[0], uy = c2[1] - a[1], uz = c2[2] - a[2], vx = d[0] - b[0], vy = d[1] - b[1], vz = d[2] - b[2];
-    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    const l = Math.hypot(nx, ny, nz);
-    if (l < 1e-9) return;
-    if (nx * hx + ny * hy + nz * hz < 0) {
-      nx = -nx;
-      ny = -ny;
-      nz = -nz;
-    }
-    _n4[0] = nx / l;
-    _n4[1] = ny / l;
-    _n4[2] = nz / l;
-    M3.quad(
-      vtx4(M3, P2, a[0], a[1], a[2], _n4, a[3], a[4]),
-      vtx4(M3, P2, b[0], b[1], b[2], _n4, b[3], b[4]),
-      vtx4(M3, P2, c2[0], c2[1], c2[2], _n4, c2[3], c2[4]),
-      vtx4(M3, P2, d[0], d[1], d[2], _n4, d[3], d[4])
-    );
-  }
-  function tri2(M3, P2, a, b, c2, hx, hy, hz) {
-    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c2[0] - a[0], vy = c2[1] - a[1], vz = c2[2] - a[2];
-    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-    const l = Math.hypot(nx, ny, nz);
-    if (l < 1e-9) return;
-    if (nx * hx + ny * hy + nz * hz < 0) {
-      nx = -nx;
-      ny = -ny;
-      nz = -nz;
-    }
-    _n4[0] = nx / l;
-    _n4[1] = ny / l;
-    _n4[2] = nz / l;
-    M3.tri(vtx4(M3, P2, a[0], a[1], a[2], _n4, a[3], a[4]), vtx4(M3, P2, b[0], b[1], b[2], _n4, b[3], b[4]), vtx4(M3, P2, c2[0], c2[1], c2[2], _n4, c2[3], c2[4]));
-  }
-  function setMat4(M3, part2, fin, w, h, seed) {
-    M3.M[0] = MAT.STEEPLE;
-    M3.M[1] = 0;
-    M3.M[2] = 0;
-    M3.M[3] = seed & 255;
-    M3.W[0] = part2;
-    M3.W[1] = fin;
-    M3.W[2] = w;
-    M3.W[3] = h;
-    M3.K[0] = M3.K[1] = M3.K[2] = M3.K[3] = 0;
-  }
-  function steeplesIn(world2, ix, iy, s2) {
-    const S = world2.steeples;
-    if (!S) return false;
-    const X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
-    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
-      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
-        for (const i of S.cells.get(cy * 65536 + cx) || []) {
-          const e = S.L[i];
-          if (H && H.has(e.id)) continue;
-          if (e.x >= X0 && e.x < X0 + s2 && e.y >= Y0 && e.y < Y0 + s2) return true;
-        }
-    return false;
-  }
-  function addSteeples(M3, world2, ix, iy, s2, P2) {
-    const S = world2.steeples, X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
-    let count = 0;
-    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
-      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
-        for (const i of S.cells.get(cy * 65536 + cx) || []) {
-          const e = S.L[i];
-          if (H && H.has(e.id)) continue;
-          if (e.x < X0 || e.x >= X0 + s2 || e.y < Y0 || e.y >= Y0 + s2) continue;
-          steeple(M3, P2, e, i);
-          count++;
-        }
-    return count;
-  }
-  function box(M3, P2, e, a, h0, h12, part2, fin, seed, ux, uy, stage) {
-    const vx = -uy, vy = ux;
-    const c2 = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([su, sv]) => [e.x + (ux * su + vx * sv) * a, e.y + (uy * su + vy * sv) * a]);
-    setMat4(M3, part2, fin, 2 * a, stage ? h12 - h0 : 0, seed);
-    for (let k = 0; k < 4; k++) {
-      const A = c2[k], B = c2[k + 1 & 3], hx = (A[0] + B[0]) / 2 - e.x, hy = (A[1] + B[1]) / 2 - e.y;
-      const v0 = stage ? 0 : h0, v1 = stage ? h12 - h0 : h12;
-      quad4(M3, P2, [A[0], A[1], h0, 0, v0], [B[0], B[1], h0, 2 * a, v0], [B[0], B[1], h12, 2 * a, v1], [A[0], A[1], h12, 0, v1], hx, hy, 0);
-    }
-    return c2;
-  }
-  function cap(M3, P2, c2, h, fin, seed) {
-    setMat4(M3, 3, fin, 1, 0, seed);
-    quad4(M3, P2, [c2[0][0], c2[0][1], h, 0, 0], [c2[1][0], c2[1][1], h, 1, 0], [c2[2][0], c2[2][1], h, 1, 1], [c2[3][0], c2[3][1], h, 0, 1], 0, 0, 1);
-  }
-  function steeple(M3, P2, e, i) {
-    const seed = e.id * 31 + 7 & 255, fin = e.m, ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
-    const q = P2(e.x, e.y, (e.g + e.t) / 2);
-    M3.C[0] = q[0];
-    M3.C[1] = q[1];
-    M3.C[2] = q[2];
-    const a = e.a, spire = e.s < e.t - 0.5;
-    const top = spire ? e.s : e.t, bh = Math.min(5, Math.max(2.5, 0.22 * (top - e.g)));
-    const b0 = top - bh;
-    box(M3, P2, e, a, e.g - 0.5, b0, 0, fin, seed, ux, uy, false);
-    const ledge = box(M3, P2, e, a + 0.15, b0, b0 + 0.25, 3, fin, seed, ux, uy, false);
-    cap(M3, P2, ledge, b0 + 0.25, fin, seed);
-    const ab = spire ? a * 0.9 : a;
-    box(M3, P2, e, ab, b0 + 0.25, top, 1, fin, seed, ux, uy, true);
-    const corn = box(M3, P2, e, ab + 0.15, top, top + 0.35, 3, fin, seed, ux, uy, false);
-    cap(M3, P2, corn, top + 0.35, fin, seed);
-    if (!spire) return;
-    const r = ab * 0.92, h0 = top + 0.35, ang0 = Math.atan2(uy, ux) + Math.PI / 8;
-    setMat4(M3, 2, fin, 1, 0, seed);
-    const slant = Math.hypot(e.t - h0, r);
-    for (let k = 0; k < 8; k++) {
-      const a0 = ang0 + k * Math.PI / 4, a1 = a0 + Math.PI / 4;
-      const A = [e.x + Math.cos(a0) * r, e.y + Math.sin(a0) * r, h0, 0, 0], B = [e.x + Math.cos(a1) * r, e.y + Math.sin(a1) * r, h0, 2 * r * Math.sin(Math.PI / 8), 0];
-      const T = [e.x, e.y, e.t, r * Math.sin(Math.PI / 8), slant];
-      const mx = (A[0] + B[0]) / 2 - e.x, my = (A[1] + B[1]) / 2 - e.y;
-      tri2(M3, P2, A, B, T, mx, my, r / Math.max(e.t - h0, 0.1));
-    }
-  }
-
   // src/heritage_sites.js
   var historicSites = [
     [10, 216557.04, 126754.39],
@@ -23155,12 +23587,12 @@ ${stationOrigins}
         }
     return count;
   }
-  var _n5 = [0, 0, 0];
+  var _n4 = [0, 0, 0];
   function put(M3, P2, x, y, z, n, tu, tv) {
     const q = P2(x, y, z);
     return M3.v(q[0], q[1], q[2], n[0], n[2], -n[1], tu, tv);
   }
-  function tri3(M3, P2, a, b, c2, hx, hy, hz) {
+  function tri2(M3, P2, a, b, c2, hx, hy, hz) {
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c2[0] - a[0], vy = c2[1] - a[1], vz = c2[2] - a[2];
     let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
     const l = Math.hypot(nx, ny, nz);
@@ -23170,10 +23602,10 @@ ${stationOrigins}
       ny = -ny;
       nz = -nz;
     }
-    _n5[0] = nx / l;
-    _n5[1] = ny / l;
-    _n5[2] = nz / l;
-    M3.tri(put(M3, P2, a[0], a[1], a[2], _n5, a[3], a[4]), put(M3, P2, b[0], b[1], b[2], _n5, b[3], b[4]), put(M3, P2, c2[0], c2[1], c2[2], _n5, c2[3], c2[4]));
+    _n4[0] = nx / l;
+    _n4[1] = ny / l;
+    _n4[2] = nz / l;
+    M3.tri(put(M3, P2, a[0], a[1], a[2], _n4, a[3], a[4]), put(M3, P2, b[0], b[1], b[2], _n4, b[3], b[4]), put(M3, P2, c2[0], c2[1], c2[2], _n4, c2[3], c2[4]));
   }
   function area2(p) {
     let s2 = 0;
@@ -23399,8 +23831,8 @@ ${stationOrigins}
         const x0 = A[0] + (B[0] - A[0]) * t0, y0 = A[1] + (B[1] - A[1]) * t0, x1 = A[0] + (B[0] - A[0]) * t1, y1 = A[1] + (B[1] - A[1]) * t1;
         const z0 = pl ? Math.max(zE, envZ(pl, x0, y0)) : zE, z1 = pl ? Math.max(zE, envZ(pl, x1, y1)) : zE;
         const a = [x0, y0, zb, L2 * t0, zb - gq], b = [x1, y1, zb, L2 * t1, zb - gq], c2 = [x1, y1, z1, L2 * t1, z1 - gq], d = [x0, y0, z0, L2 * t0, z0 - gq];
-        tri3(M3, P2, a, b, c2, hx, hy, 0);
-        tri3(M3, P2, a, c2, d, hx, hy, 0);
+        tri2(M3, P2, a, b, c2, hx, hy, 0);
+        tri2(M3, P2, a, c2, d, hx, hy, 0);
       }
       u += L2;
     }
@@ -23426,7 +23858,7 @@ ${stationOrigins}
           const v0 = V2(poly[0]);
           for (let j = 1; j + 1 < poly.length; j++) {
             const v1 = V2(poly[j]), v2 = V2(poly[j + 1]);
-            tri3(M3, P2, v0, v1, v2, 0, 0, 1);
+            tri2(M3, P2, v0, v1, v2, 0, 0, 1);
           }
         }
       }
@@ -23462,8 +23894,8 @@ ${stationOrigins}
         const i2 = (i + 1) % pts.length;
         const a = [A[i][0], A[i][1], A[i][2], i, r], b = [A[i2][0], A[i2][1], A[i2][2], i + 1, r], c2 = [B[i2][0], B[i2][1], B[i2][2], i + 1, r + 1], d = [B[i][0], B[i][1], B[i][2], i, r + 1];
         const hx = (A[i][0] + A[i2][0]) / 2 - cxp, hy = (A[i][1] + A[i2][1]) / 2 - cyp;
-        tri3(M3, P2, a, b, c2, hx, hy, 0.6);
-        tri3(M3, P2, a, c2, d, hx, hy, 0.6);
+        tri2(M3, P2, a, b, c2, hx, hy, 0.6);
+        tri2(M3, P2, a, c2, d, hx, hy, 0.6);
       }
     }
   }
@@ -23477,7 +23909,7 @@ ${stationOrigins}
   };
   var lin = (v) => Math.pow(Math.max(0, Math.min(255, v)) / 255, 2.2);
   var PLAIN = 0;
-  var STONE3 = 2;
+  var STONE4 = 2;
   var WOOD3 = 3;
   var SHINGLE = 4;
   var CONCRETE = [172, 166, 152];
@@ -23550,33 +23982,33 @@ ${stationOrigins}
   function stair(M3, r, top, at2, way, c2) {
     const run = top / 0.78, n = Math.max(6, Math.ceil(run / 1.25)), a = (i) => at2 + way * (i / n) * run / (r + 0.45);
     for (let i = 0; i < n; i++) {
-      const t0 = a(i), t1 = a(i + 1), h0 = i / n * top + 0.15, h12 = (i + 1) / n * top + 0.15;
+      const t0 = a(i), t1 = a(i + 1), h0 = i / n * top + 0.15, h13 = (i + 1) / n * top + 0.15;
       const p = (t, q, h, nr, nh) => M3.v(Math.cos(t) * q, h, Math.sin(t) * q, Math.cos(t) * nr, nh, Math.sin(t) * nr, 0, h);
       paint(M3, c2, 0.8);
-      M3.quad(p(t0, r + 0.03, h0, 0, 1), p(t1, r + 0.03, h12, 0, 1), p(t1, r + 0.85, h12, 0, 1), p(t0, r + 0.85, h0, 0, 1));
+      M3.quad(p(t0, r + 0.03, h0, 0, 1), p(t1, r + 0.03, h13, 0, 1), p(t1, r + 0.85, h13, 0, 1), p(t0, r + 0.85, h0, 0, 1));
       const strip = (y0, y1, k) => {
         paint(M3, c2, k);
-        M3.quad(p(t0, r + 0.86, h0 + y0, 1, 0), p(t1, r + 0.86, h12 + y0, 1, 0), p(t1, r + 0.86, h12 + y1, 1, 0), p(t0, r + 0.86, h0 + y1, 1, 0));
+        M3.quad(p(t0, r + 0.86, h0 + y0, 1, 0), p(t1, r + 0.86, h13 + y0, 1, 0), p(t1, r + 0.86, h13 + y1, 1, 0), p(t0, r + 0.86, h0 + y1, 1, 0));
       };
       strip(-0.26, 0.05, 0.9);
       strip(0.5, 0.55, 1);
       strip(1, 1.05, 1);
     }
   }
-  function upright(M3, r, t, w, d, gap2, h0, h12, c2, k = 1, finish = PLAIN) {
+  function upright(M3, r, t, w, d, gap2, h0, h13, c2, k = 1, finish = PLAIN) {
     const ca = Math.cos(t), sa = Math.sin(t), at2 = (e2, o) => [ca * (r + gap2 + o) - sa * e2, sa * (r + gap2 + o) + ca * e2];
     const face = (p, q2, nx, nz) => {
       paint(M3, c2, k, finish);
       const v = (s2, h, u) => M3.v(s2[0], h, s2[1], nx, 0, nz, u, h);
       const l = Math.hypot(q2[0] - p[0], q2[1] - p[1]);
-      M3.quad(v(p, h0, 0), v(q2, h0, l), v(q2, h12, l), v(p, h12, 0));
+      M3.quad(v(p, h0, 0), v(q2, h0, l), v(q2, h13, l), v(p, h13, 0));
     };
     const a = at2(-w / 2, 0), b = at2(w / 2, 0), e = at2(w / 2, d), f2 = at2(-w / 2, d);
     face(f2, e, ca, sa);
     face(a, f2, sa, -ca);
     face(b, e, -sa, ca);
     paint(M3, c2, k, finish);
-    const q = [a, b, e, f2].map((s2) => M3.v(s2[0], h12, s2[1], 0, 1, 0, 0, 0));
+    const q = [a, b, e, f2].map((s2) => M3.v(s2[0], h13, s2[1], 0, 1, 0, 0, 0));
     M3.quad(q[0], q[1], q[2], q[3]);
   }
   function steel(M3, e, oil) {
@@ -23585,8 +24017,8 @@ ${stationOrigins}
     band(M3, [r + 0.4, -1.4, 1, 0], [r + 0.4, 0.3, 1, 0], n, FOOT);
     flat2(M3, r, r + 0.4, 0.3, n, FOOT);
     for (let i = 0; i < courses; i++) {
-      const h0 = i ? eave2 * i / courses : 0, h12 = eave2 * (i + 1) / courses, k = 1 + 0.035 * (hash(i, seed) - 0.5);
-      band(M3, [r, h0, 1, 0, k * (i ? 1 : 0.84)], [r, h12, 1, 0, k * (i + 1 < courses ? 1 : 0.94)], n, c2, { jit: 0.05, seed: seed + (i >> 1) });
+      const h0 = i ? eave2 * i / courses : 0, h13 = eave2 * (i + 1) / courses, k = 1 + 0.035 * (hash(i, seed) - 0.5);
+      band(M3, [r, h0, 1, 0, k * (i ? 1 : 0.84)], [r, h13, 1, 0, k * (i + 1 < courses ? 1 : 0.94)], n, c2, { jit: 0.05, seed: seed + (i >> 1) });
     }
     const lip = r + 0.13;
     band(M3, [lip, eave2 - 0.2, 1, 0, 0.93], [lip, eave2 + 0.02, 1, 0, 0.97], n, c2);
@@ -23633,7 +24065,7 @@ ${stationOrigins}
     const o = world2._nr;
     if (o && world2._near && world2._near(e.x, e.y, false, o, 1e9, false, 13) < 1e8 && o.road >= 0 && o.d < 400) toward = Math.atan2(o.side * o.tx, -o.side * o.ty);
     const turn = toward / TAU * n - 0.5, boards = [158, 141, 120], shingles = e.rgb && e.rgb[0] + e.rgb[1] + e.rgb[2] < 480 ? e.rgb : [112, 101, 90];
-    facets(M3, [r, -1.2], [r, 1], n, CONCRETE, { turn, finish: STONE3 });
+    facets(M3, [r, -1.2], [r, 1], n, CONCRETE, { turn, finish: STONE4 });
     facets(M3, [r, 1], [r, eave2], n, boards, { turn, jit: 0.16, seed, finish: WOOD3 });
     const y1 = eave2 + rise * 0.66, r1 = r * 0.5;
     facets(M3, [r + 0.5, eave2 - 0.25], [r1, y1], n, shingles, { turn, jit: 0.08, seed: seed + 3, finish: SHINGLE });
@@ -23669,9 +24101,9 @@ ${stationOrigins}
       return [q[0], q[1], (b[1] - a[1]) / l, (a[0] - b[0]) / l, i < 2 ? 0.86 : 1];
     });
     for (let i = 0; i + 1 < N3.length; i++) band(M3, N3[i], N3[i + 1], n, SHELL2, o);
-    const ring2 = (r0, h0, r1, h12, c2) => {
-      const l = Math.hypot(r1 - r0, h12 - h0) || 1;
-      band(M3, [r0, h0, (h12 - h0) / l, (r0 - r1) / l], [r1, h12, (h12 - h0) / l, (r0 - r1) / l], n, c2, { x, z });
+    const ring2 = (r0, h0, r1, h13, c2) => {
+      const l = Math.hypot(r1 - r0, h13 - h0) || 1;
+      band(M3, [r0, h0, (h13 - h0) / l, (r0 - r1) / l], [r1, h13, (h13 - h0) / l, (r0 - r1) / l], n, c2, { x, z });
     };
     ring2(4.6, 33.2, 6.6, 35.3, CAP4);
     ring2(6.6, 35.3, 6.6, 37, CAP4);
@@ -23687,14 +24119,14 @@ ${stationOrigins}
     M3.vx = -s2 * keep[0] + c2 * keep[2];
     M3.vz = -s2 * keep[1] + c2 * keep[3];
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b], i) => egg(M3, a * SPACE[0], b * SPACE[1], e.seed * 4 + i));
-    const box2 = (col, u0, u1, y0, y1, v0, v1) => {
+    const box = (col, u0, u1, y0, y1, v0, v1) => {
       paint(M3, col);
       M3.box(u0, u1, y0, y1, v0, v1);
     };
     const walk = (u0, u1, v0, v1) => {
-      box2(CAP4, u0, u1, 35.6, 37, v0, v1);
-      box2(STRIPE, u0 - 0.02, u1 + 0.02, 37, 37.8, v0 - 0.02, v1 + 0.02);
-      box2(CAP4, u0, u1, 37.8, 39.4, v0, v1);
+      box(CAP4, u0, u1, 35.6, 37, v0, v1);
+      box(STRIPE, u0 - 0.02, u1 + 0.02, 37, 37.8, v0 - 0.02, v1 + 0.02);
+      box(CAP4, u0, u1, 37.8, 39.4, v0, v1);
     };
     walk(-SPACE[0], SPACE[0], -1.7, 1.7);
     for (const a of [-1, 1]) for (const b of [-1, 1]) walk(a * SPACE[0] - 1.6, a * SPACE[0] + 1.6, b > 0 ? 1.7 : -(SPACE[1] - 5.6), b > 0 ? SPACE[1] - 5.6 : -1.7);
@@ -24209,17 +24641,17 @@ ${stationOrigins}
         setM(MAT.CONCRETE);
       }
       const en = reg.rEnd[ri], a0 = reg.rStart[ri], b0 = a0 + reg.rCount[ri] - 1, pLs = pL, pRs = pR;
-      const cap3 = (X, Y, Z, nn, dir, f2) => {
+      const cap2 = (X, Y, Z, nn, dir, f2) => {
         const pL2 = lin2(pLs, f2), pR2 = lin2(pRs, f2), eL = pL2 + PW, eR = pR2 + PW;
-        const face = (o0, o1, h0, h12) => {
+        const face = (o0, o1, h0, h13) => {
           let t = surface(X + nn[0] * o0, Y + nn[1] * o0, Z, h0);
           const i0 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o0 + eL, h0 + DT);
           t = surface(X + nn[0] * o1, Y + nn[1] * o1, Z, h0);
           const i1 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o1 + eL, h0 + DT);
-          t = surface(X + nn[0] * o1, Y + nn[1] * o1, Z, h12);
-          const i2 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o1 + eL, h12 + DT);
-          t = surface(X + nn[0] * o0, Y + nn[1] * o0, Z, h12);
-          const i3 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o0 + eL, h12 + DT);
+          t = surface(X + nn[0] * o1, Y + nn[1] * o1, Z, h13);
+          const i2 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o1 + eL, h13 + DT);
+          t = surface(X + nn[0] * o0, Y + nn[1] * o0, Z, h13);
+          const i3 = M3.v(t[0], t[1], t[2], tx * dir, 0, -ty * dir, o0 + eL, h13 + DT);
           M3.quad(i0, i1, i2, i3);
         };
         const bit = dir < 0 ? 1 : 2;
@@ -24237,8 +24669,8 @@ ${stationOrigins}
           } else face(hw, eR, 0, PH);
         }
       };
-      if (q === a0 && en & 1) cap3(ax2, ay, az2, n0, -1, 0);
-      if (q + 1 === b0 && en & 2) cap3(bx, by, bz, n1, 1, 1);
+      if (q === a0 && en & 1) cap2(ax2, ay, az2, n0, -1, 0);
+      if (q + 1 === b0 && en & 2) cap2(bx, by, bz, n1, 1, 1);
       if (great) {
         if (q === a0) greatArch(M3, P2, reg, ri, setM, DT, -pL - PW, pR + PW);
         count++;
@@ -24295,10 +24727,10 @@ ${stationOrigins}
         M3.uz = -ty;
         M3.vx = nx;
         M3.vz = -ny;
-        const top = Z - DT, th2 = 0.55 + Math.max(0, clear - 8) * 0.04, cap4 = 0.9 + Math.max(0, clear - 8) * 0.03;
+        const top = Z - DT, th2 = 0.55 + Math.max(0, clear - 8) * 0.04, cap3 = 0.9 + Math.max(0, clear - 8) * 0.03;
         const wide = clear < 12 ? half4 : Math.max(half4, hw * 0.8);
-        M3.box(-th2, th2, low - 1.5, top - cap4, -wide, wide, 1 | 2 | 16 | 32);
-        M3.box(-th2 - 0.25, th2 + 0.25, top - cap4, top, -(hw + PW * 0.5), hw + PW * 0.5, 1 | 2 | 8 | 16 | 32);
+        M3.box(-th2, th2, low - 1.5, top - cap3, -wide, wide, 1 | 2 | 16 | 32);
+        M3.box(-th2 - 0.25, th2 + 0.25, top - cap3, top, -(hw + PW * 0.5), hw + PW * 0.5, 1 | 2 | 8 | 16 | 32);
         M3.ox = 0;
         M3.oy = 0;
         M3.oz = 0;
@@ -24512,9 +24944,9 @@ ${stationOrigins}
       M3.quad(i0, i1, i2, i3);
       M3.M[0] = mat === 2 ? MAT.BRICK : MAT.CONCRETE;
     }
-    const endCap = (x, y, wn, bot, cap3, back, dir) => {
+    const endCap = (x, y, wn, bot, cap2, back, dir) => {
       const i0 = v(x, y, e0, bot, wn, ux * dir, uy * dir, 0, 0, bot), i1 = v(x, y, e1, back, wn, ux * dir, uy * dir, 0, e1 - e0, back);
-      const i2 = v(x, y, e1, cap3, wn, ux * dir, uy * dir, 0, e1 - e0, cap3), i3 = v(x, y, e0, cap3, wn, ux * dir, uy * dir, 0, 0, cap3);
+      const i2 = v(x, y, e1, cap2, wn, ux * dir, uy * dir, 0, e1 - e0, cap2), i3 = v(x, y, e0, cap2, wn, ux * dir, uy * dir, 0, 0, cap2);
       M3.quad(i0, i1, i2, i3);
     };
     if (i === a && !(jn & 1)) endCap(xA, yA, wnA, botA, capA, backA, -1);
@@ -24729,8 +25161,8 @@ ${stationOrigins}
         if (t < -1e-4 || t > 1.0001 || d > pad || d < -0.66 || hit && d >= hit.d) continue;
         const n = Math.ceil(a.l / 3), j2 = Math.min(n - 1, Math.max(0, Math.floor(t * n)));
         const h = (p) => world2.groundH(ox + a.x + a.dx * p, oy + a.y + a.dy * p, true);
-        const h0 = h(j2 / n), h12 = h((j2 + 1) / n);
-        hit = { d, h: h0 + (h12 - h0) * (t * n - j2) + 0.15, survey: true };
+        const h0 = h(j2 / n), h13 = h((j2 + 1) / n);
+        hit = { d, h: h0 + (h13 - h0) * (t * n - j2) + 0.15, survey: true };
       }
     }
     if (hit && streetsPaving(st2, x + u * (hit.d + 0.22) - reg.x0, y + v * (hit.d + 0.22) - reg.y0) < 0.205) return;
@@ -25487,7 +25919,7 @@ ${stationOrigins}
   var mall = lot([650, 163], [818, 152], [555, 301], [555, 267]);
   var lawnEdge = lot([311, 377], [416, 377], [413, 402], [310, 402]);
   var lane = lot([574, 163], [693, 163], [717, 183], [589, 242], [574, 239]);
-  var cap2 = lot([421, 377], [553, 407], [553, 426], [420, 401]);
+  var cap = lot([421, 377], [553, 407], [553, 426], [420, 401]);
   var water = lot([482, 199], [575, 199], [575, 217], [553, 231], [504, 231], [482, 217]);
   var neck = lot([514, 188], [520, 181], [537, 181], [543, 188], [543, 211], [514, 211]);
   var walks2 = [
@@ -25502,7 +25934,7 @@ ${stationOrigins}
     const dx = q[0] - p[0], dy = q[1] - p[1], span3 = Math.hypot(dx, dy);
     return [...p, dx / span3, dy / span3, span3, r];
   });
-  var greens = [lawn, island, treeLine, southRow, lawnEdge, lane, mall, cap2];
+  var greens = [lawn, island, treeLine, southRow, lawnEdge, lane, mall, cap];
   var fixed = (x) => x.toFixed(6);
   var shaderPatch = (list, id) => list.map((lot2, i) => {
     const sides = lot2.edges.map(([u, v, c2]) => "dot(cp,vec2(" + fixed(u) + "," + fixed(v) + "))+(" + fixed(c2) + ")");
@@ -25983,7 +26415,7 @@ ${ribbons}
   }
   function plantPrado(world2, x0, y0, size, cx, cy, cz, items, order) {
     if (x0 > 216812 || x0 + size < 216728 || y0 > 127430 || y0 + size < 127357) return;
-    const shape = SPECIES[3];
+    const shape2 = SPECIES[3];
     for (const { x, y, height, radius: radius2 } of lindens) {
       if (x < x0 || x >= x0 + size || y < y0 || y >= y0 + size) continue;
       const h = world2.groundH(x, y, true);
@@ -25993,11 +26425,11 @@ ${ribbons}
         a - cx,
         b - cy,
         c2 - cz,
-        height / shape.H,
+        height / shape2.H,
         6.283185 * hash2(i + 31, j - 11),
-        shape.conifer,
+        shape2.conifer,
         hash2(i + 59, j + 17),
-        radius2 / shape.R,
+        radius2 / shape2.R,
         3
       );
       order.push(hash2(i * 13 + 1, j * 17 + 5));
@@ -26390,7 +26822,7 @@ ${ribbons}
         if (r.err) throw r.err;
         const e = r.e;
         if (dir === "b3") {
-          reg.real = parseReal(settleRoofs(e.buffer, reg, ry * 28 + rx));
+          reg.real = parseReal(settleRoofs(capTowers(e.buffer, reg, ry * 28 + rx), reg, ry * 28 + rx));
           applyBostonColours(reg, world);
         } else if (dir === "g3") reg.ground = parseGround(e);
         else if (dir === "f1") reg.feat = parseFeat(e);
@@ -27590,7 +28022,7 @@ ${ribbons}
         for (let k = Math.ceil(u0 / 0.76); k * 0.76 <= u1; k++) {
           const u = k * 0.76, ok = hash2(k * 5 + 3, 17);
           for (let j = Math.floor(v0 / 1.5) - 1; (j + ok) * 1.5 <= v1 + 0.3; j++) {
-            const h12 = hash2(k * 7 + 13, j * 11 + 5), v = (j + ok) * 1.5 + (h12 - 0.5) * 0.4;
+            const h13 = hash2(k * 7 + 13, j * 11 + 5), v = (j + ok) * 1.5 + (h13 - 0.5) * 0.4;
             const mx = u * nx + v * dx, my = u * ny + v * dy;
             if (mx < mx0 || mx >= mx0 + s2 || my < my0 || my >= my0 + s2) continue;
             const c2 = code(mx, my);
@@ -27600,7 +28032,7 @@ ${ribbons}
             const h = world.groundH(mx, my, true), g = world.g;
             if (g.water || g.edge < 1.5 || g.deck > -1e8) continue;
             cyl(mx, my, h, p32);
-            out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, 2.12 + 0.3 * hash2(k * 3 + 1, j * 5 + 9), an, 4, h12, 1, -1);
+            out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, 2.12 + 0.3 * hash2(k * 3 + 1, j * 5 + 9), an, 4, h13, 1, -1);
           }
         }
       }
