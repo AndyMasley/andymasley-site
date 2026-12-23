@@ -16720,7 +16720,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var STONE565 = STONE.map(c5653);
   function blockTrim(add4, q) {
     const look2 = blockLook(q.seed), nb = blockBays(q.len, q.seed, q.spacing, q.rear), bw = q.len / nb, stone = STONE565[look2.stone];
-    const metal3 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span7 = q.hi - q.lo;
+    const metal3 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span8 = q.hi - q.lo;
     const { half: half2, sill, head } = blockPane(bw, q.fh), k = corniceSize(q.top);
     for (let fl = first; fl < Math.min(q.floors, 6); fl++) {
       const base3 = q.found + fl * q.fh, low = base3 + sill, top2 = base3 + head;
@@ -16742,8 +16742,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
       if (q.wood || q.rear) continue;
-      if (look2.belt === 1) add4(mid3, span7, low - 0.15, low - 0.02, 0.1, 9, stone);
-      else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add4(mid3, span7, base3 - 0.13, base3 + 0.09, 0.07, 9, stone);
+      if (look2.belt === 1) add4(mid3, span8, low - 0.15, low - 0.02, 0.1, 9, stone);
+      else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add4(mid3, span8, base3 - 0.13, base3 + 0.09, 0.07, 9, stone);
     }
     if (!q.cornice || look2.top !== 0 && !q.wood) return;
     const step3 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step3);
@@ -21788,8 +21788,8 @@ void poleStock(vec3 p,vec3 N,vec3 rel,float wire,vec3 lamp, inout vec3 paint,ino
     for (let k = 0; k < 2 * n6; k++) sine[k] = Math.sin(tau * k / n6);
     for (let j = 0; j < 128; j++) {
       const theta = along3 + spread * (random() + random() + random() - 1.5);
-      const radius2 = 4.5 * 2 ** (2.61 * random());
-      const x = Math.round(radius2 * Math.cos(theta)), y = Math.round(radius2 * Math.sin(theta));
+      const radius3 = 4.5 * 2 ** (2.61 * random());
+      const x = Math.round(radius3 * Math.cos(theta)), y = Math.round(radius3 * Math.sin(theta));
       const k = Math.hypot(x, y), u = x / k, v2 = y / k;
       const slope = (0.67 + 0.66 * random()) * Math.sqrt(10 / k);
       const amp = slope * (9 / k);
@@ -22488,8 +22488,8 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
     [449, 249, 288, 156, 0.79]
   ].map(([x, y, a, b2, r]) => {
     const p = grid([x, y]), q = grid([a, b2]);
-    const dx3 = q[0] - p[0], dy3 = q[1] - p[1], span7 = Math.hypot(dx3, dy3);
-    return [...p, dx3 / span7, dy3 / span7, span7, r];
+    const dx3 = q[0] - p[0], dy3 = q[1] - p[1], span8 = Math.hypot(dx3, dy3);
+    return [...p, dx3 / span8, dy3 / span8, span8, r];
   });
   var inside = ({ edges }, x, y) => Math.min(...edges.map(([a, b2, c2]) => a * x + b2 * y + c2));
   function walkDistance(x, y) {
@@ -23201,6 +23201,65 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
     float strength=.46/max(.46,length(reliefDir));
     detailN=normalize(detailN-reliefDir*(strength*winding));
   }
+`
+  );
+
+  // src/district_wall.js
+  var STREET_WALL = (
+    /* glsl */
+    `
+float wallStrip(float x,float width,float footprint){
+  float halfW=.5*width;
+  return clamp((x+halfW)/footprint+.5,0.,1.)-clamp((x-halfW)/footprint+.5,0.,1.);
+}
+
+vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
+                     float seed, float wet, float facing, float closeJoints){
+  vec2 footprint=max(pixel,vec2(.009));
+  float broad=1.-smoothstep(1.74,7.3,max(footprint.x,footprint.y));
+  bool fired=clad==1;
+  bool masonry=fired||clad==2||clad==6;
+  float gain=masonry?1.:clad==4?.76:.54;
+  float head=sizeM.y-st.y;
+  float foot=st.y;
+  float gap=min(st.x,sizeM.x-st.x);
+  // Independent variation arrives in patches as high as a storey,
+  // with much narrower streaks where water runs over a parapet.
+  float phase=fract(seed*.618034+.137);
+  float brickAge=fract(.7548777*seed+.371);
+  vec2 offset=vec2(phase,brickAge)*127.;
+  float body=vnoise(st*vec2(.176,.277)+offset)-.5;
+  float wash=vnoise(st*vec2(.743,.108)+offset.yx);
+  float stain=smoothstep(.49,.894,wash+.24*body);
+  float reveal=1.-smoothstep(.43,max(1.43,min(8.,sizeM.y*.51)),max(0.,head));
+  float damp=1.-smoothstep(-.67,1.84+body,foot);
+  float corner=1.-smoothstep(.0,.66+.86*footprint.x,gap);
+  float exposure=1.-gain*(.289*reveal*stain+.224*damp*(.69+wash));
+  float narrow=min(1.,.73/footprint.x);
+  if(fired){
+    // The clay and the lime matrix converge to a single reflectance.
+    // Keep photographed pigments, including light or painted brick.
+    vec3 mortar=min(vec3(.288,.26,.219),colour*.85+vec3(.126,.116,.094));
+    float joint=(.146+.033*brickAge)*(1.-closeJoints);
+    colour=mix(colour,mortar,joint);
+    float toneShift=(.42*body+.224*(wash-.5))*(1.-.52*closeJoints);
+    colour*=1.+vec3(.87,1.08,1.2)*toneShift*broad;
+    colour*=1.-.116*stain*reveal*wet;
+  }else{
+    colour*=1.+broad*gain*(body*.273+(wash-.5)*.111);
+  }
+  // The depth of the coping shadow changes with its exposure. The
+  // cap and its dark return are two independent areas in one pixel.
+  float below=wallStrip(head-.366,.547,footprint.y);
+  float cap=wallStrip(head-.097,.194,footprint.y);
+  float returnBand=wallStrip(head-.782,.247,footprint.y);
+  float parapet=1.-smoothstep(-.16,.13,-head);
+  float stepShade=parapet*(.31*below+.136*returnBand)*(.755+.49*facing);
+  float shade=1.-broad*(1.-exposure+stepShade+.126*corner*narrow);
+  colour*=shade;
+  colour+=broad*gain*cap*vec3(.089,.078,.061);
+  return max(colour,vec3(.0007));
+}
 `
   );
 
@@ -24976,15 +25035,15 @@ float roadTraffic(vec3 pos) {
       return field2;
     }
     function billows(n6) {
-      const field2 = new Float32Array(count), width3 = size2 / n6, radius2 = width3 * 1.04;
+      const field2 = new Float32Array(count), width3 = size2 / n6, radius3 = width3 * 1.04;
       for (let z = 0; z < n6; z++) for (let y = 0; y < n6; y++) for (let x = 0; x < n6; x++) {
         const px2 = (x + random()) * width3, py2 = (y + random()) * width3, pz = (z + random()) * width3;
-        for (let k = Math.ceil(pz - radius2); k <= pz + radius2; k++) for (let j = Math.ceil(py2 - radius2); j <= py2 + radius2; j++) {
-          const rr2 = 1 - ((k - pz) ** 2 + (j - py2) ** 2) / (radius2 * radius2);
+        for (let k = Math.ceil(pz - radius3); k <= pz + radius3; k++) for (let j = Math.ceil(py2 - radius3); j <= py2 + radius3; j++) {
+          const rr2 = 1 - ((k - pz) ** 2 + (j - py2) ** 2) / (radius3 * radius3);
           if (rr2 <= 0) continue;
-          const base3 = ((k + size2) % size2 * size2 + (j + size2) % size2) * size2, dx3 = radius2 * Math.sqrt(rr2);
+          const base3 = ((k + size2) % size2 * size2 + (j + size2) % size2) * size2, dx3 = radius3 * Math.sqrt(rr2);
           for (let i = Math.ceil(px2 - dx3); i <= px2 + dx3; i++) {
-            const ix2 = base3 + (i + size2) % size2, d2 = rr2 - ((i - px2) / radius2) ** 2;
+            const ix2 = base3 + (i + size2) % size2, d2 = rr2 - ((i - px2) / radius3) ** 2;
             if (d2 > field2[ix2]) field2[ix2] = d2;
           }
         }
@@ -25104,23 +25163,26 @@ void march(vec3 ray,float start,float end,float jitter,inout vec4 light) {
     float mass=baseDensity(p,h,q);
     if(mass>-.074) {
       vec4 shape=textureLod(cloudField,q*.324+drift*.048,0.);
-      mass+=(.39*(shape.g-.707)+.047*(shape.a-.5))*(1.-.63*smoothstep(.121,.51,stepKm));
+      mass+=(.406*(shape.g-.707)+.058*(shape.a-.5))*(1.-.63*smoothstep(.121,.51,stepKm));
       #ifndef ECONOMY
         if(mass>-.055 && mass<.219 && t<18.) {
           float resolved=1.-smoothstep(.089,.32,stepKm);
-          vec4 w=textureLod(cloudField,q*.839+drift*.21,0.);
-          mass+=resolved*(.193*(w.g-.704)+.062*(w.a-.51));
+          // Advect the small wisps along a billow, breaking up the
+          // hard spherical boundary without changing the clear lanes.
+          vec3 fine=q*.839+drift*.21+.168*(shape.agr-vec3(.51,.706,.5));
+          vec4 w=textureLod(cloudField,fine,0.);
+          mass+=resolved*(.209*(w.g-.704)+.142*(w.a-.51));
           if(mass>-.04 && mass<.14 && t<9.)
-            mass+=resolved*.079*(textureLod(cloudField,q*1.91+drift*.58,0.).b-.717);
+            mass+=resolved*.178*(textureLod(cloudField,fine*2.34+w.rag*.16+drift*.091,0.).b-.717);
         }
       #endif
-      float density=smoothstep(.023,.112,mass);
+      float density=smoothstep(.021,.127,mass);
       if(density>.001) {
         vec3 sun=normalize(lampKm-p);
         #ifdef ECONOMY
           float optical=coarseDensity(p+.099*sun)*1.73+coarseDensity(p+.376*sun)*2.71;
         #else
-          float optical=lobeToSun(p+.048*sun)*.64+lobeToSun(p+.153*sun)*1.27;
+          float optical=lobeToSun(p+.048*sun)*.91+lobeToSun(p+.153*sun)*1.54;
           optical+=coarseDensity(p+sun*.397)*2.3+coarseDensity(p+sun*.885)*2.6;
         #endif
         // Light reaching the rim, the next lobe and finally the
@@ -25131,7 +25193,7 @@ void march(vec3 ray,float start,float end,float jitter,inout vec4 light) {
         float powder=1.-exp(-density*4.6);
         float trans=1.-exp(-stepKm*density*12.3);
         float w=(1.-light.a)*trans*(1.-smoothstep(6.,27.,t));
-        light+=w*vec4(direct*(.59+.41*powder),.019+1.16*h+.153*powder,t/32.,1.);
+        light+=w*vec4(direct*(.54+.46*powder),.02+1.24*h+.114*powder,t/32.,1.);
       }
     }
   }
@@ -25205,7 +25267,17 @@ void main() {
   vec2 s=.5-.5*r.xy/(oldHalf*r.z);
   vec4 info=strata(s);
   if(dot(move,move)>1.e-9){
-    vec3 prev=r*max(.12,32.*info.z/max(.002,info.w))+move;
+    // With no cloud in this texel the depth moment is zero. Pulling
+    // that empty sky around as if it were just 120 metres away can
+    // copy a sliver of cloud through a gap during the next frame.
+    // Estimate the first visible layer along the ray, then let the
+    // measured distance take over as soon as it is well defined.
+    float height=30.-length(cameraKm.yz);
+    float clearance=max(1.22-height,height-2.86);
+    float rise=abs(dot(ray.yz,cameraKm.yz))/max(.1,30.-height);
+    float guess=clamp((max(0.,clearance)+.26)/max(.073,rise),.31,25.);
+    float depth=mix(guess,32.*info.z/max(.001,info.w),smoothstep(.001,.028,info.w));
+    vec3 prev=r*max(.12,depth)+move;
     s=.5-.5*prev.xy/(oldHalf*prev.z);
     info=strata(s);
   }
@@ -25218,15 +25290,18 @@ void main() {
   float sunHeight=clamp(-dot(normalize(p.yz),l.yz),0.,1.);
   float grazing=1.-smoothstep(.12,.58,sunHeight);
   float silver=pow(max(0.,mu),16.);
-  float bright=m.x*(.77+.35*max(0.,-mu)+.82*silver);
+  float bright=m.x*(.81+.42*max(0.,-mu)+.89*silver);
   vec3 tint=mix(vec3(1.,.992,.973),vec3(1.,.807,.577),grazing);
-  vec3 topLight=vec3(.109,.144,.226)*(.40+1.36*m.y)*(.74+.26*sunHeight);
+  vec3 topLight=vec3(.087,.111,.171)*(.34+1.61*m.y)*(.68+.32*sunHeight);
   vec3 shaft=sunlight*tint*bright*(.72+.33*sunHeight);
   // The bulb lights the thin rim through the full path. The shaded
   // base is lit by the blue and violet sky on the opposite side.
   topLight*=mix(vec3(1.),vec3(1.15,.657,.813),twilight);
   shaft*=mix(vec3(1.),vec3(1.07,.741,.772),twilight);
-  vec3 col=topLight+shaft;
+  // Denser centres screen the cool light from above. Let thin
+  // sunlit rims stay bright when the bank is almost backlit.
+  float shade=smoothstep(.0,.85,info.a)*smoothstep(.048,.39,.4-m.x);
+  vec3 col=topLight*(1.-.216*shade)+shaft*(1.12-.19*shade);
   col+=sunlight*silver*(.12+.63*pow(max(0.,mu),34.))*(.13+.87*(1.-info.a));
   col=mix(col,vec3(dot(col,vec3(.21,.71,.08)))*vec3(.97,1.,1.06),overcast*.65);
   // Extinction on a long view opens gaps through to the opposite land.
@@ -25238,7 +25313,7 @@ void main() {
   col=mix(col,mist,farAir*mix(.72,.83,overcast));
   // Sharpen only coverage. Reweighting the depth moment with it would
   // pull an edge through a closer building during a turn.
-  float cover=mix(info.a,smoothstep(.078,.759,info.a),.92-.41*overcast);
+  float cover=mix(info.a,smoothstep(.079,.817,info.a),.865-.39*overcast);
   float alpha=cover*intensity*(1.-smoothstep(6.,26.,d)*.985);
   // Depth-test against the foreground after the second scene draw.
   // The cap and radial shell intersections bound the far part of the ray.
@@ -26127,13 +26202,13 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       ];
       const first = this.part.length, start = this.idx.length, rings = [], sides3 = 5;
       for (let k = 0; k < profile2.length; k++) {
-        const [y, radius2] = profile2[k], row = [];
+        const [y, radius3] = profile2[k], row = [];
         for (let i = 0; i < sides3; i++) {
           const angle2 = i * TAU / sides3 + 0.17 + 0.15 * Math.sin(k * 1.2);
-          const r = radius2 * (0.89 + 0.11 * Math.sin(i * 2.1 + k * 0.8));
+          const r = radius3 * (0.89 + 0.11 * Math.sin(i * 2.1 + k * 0.8));
           const px2 = Math.cos(angle2) * r + 0.045 * Math.sin(k * 0.7), pz = Math.sin(angle2) * r + 0.045 * Math.cos(k * 1.1);
           const shade = 0.74 + 0.23 * (y - 3.25) / 11.15;
-          row.push(this.vertex(V2(px2, y + radius2 * 0.092 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
+          row.push(this.vertex(V2(px2, y + radius3 * 0.092 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
         }
         rings.push(row);
       }
@@ -26164,13 +26239,13 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         this.n[i * 3 + 2] = N3.z;
       }
     }
-    fit(part, height2, radius2, exactRadius = true) {
+    fit(part, height2, radius3, exactRadius = true) {
       let top2 = 0, reach2 = 0;
       for (let i = 0; i < this.part.length; i++) if (this.part[i] === part) {
         top2 = Math.max(top2, this.p[i * 3 + 1]);
         reach2 = Math.max(reach2, Math.hypot(this.p[i * 3], this.p[i * 3 + 2]));
       }
-      const sy3 = height2 / top2, sx3 = exactRadius ? radius2 / reach2 : Math.min(1, radius2 / reach2);
+      const sy3 = height2 / top2, sx3 = exactRadius ? radius3 / reach2 : Math.min(1, radius3 / reach2);
       for (let i = 0; i < this.part.length; i++) if (this.part[i] === part) {
         const j = i * 3;
         this.p[j] *= sx3;
@@ -27179,10 +27254,10 @@ vec3 farBough(vec3 p, float d, float pine) {
       const k = i * 16;
       const sx3 = Math.hypot(m[k], m[k + 2]), sy3 = m[k + 5];
       const g = Math.min(Math.sqrt(sx3 * sy3), 1.25 * Math.min(sx3, sy3));
-      const radius2 = g * (trunk2[t.inst[i * 4 + 2] - 1] || 0.18);
+      const radius3 = g * (trunk2[t.inst[i * 4 + 2] - 1] || 0.18);
       points2[3 * i] = span2 * 0.5 + m[k + 12];
       points2[3 * i + 1] = span2 * 0.5 + R * Math.atan2(-m[k + 14], R - m[k + 13]);
-      points2[3 * i + 2] = radius2 < 0.114 ? 0 : radius2 < 0.185 ? 1 : radius2 < 0.274 ? 2 : 3;
+      points2[3 * i + 2] = radius3 < 0.114 ? 0 : radius3 < 0.185 ? 1 : radius3 < 0.274 ? 2 : 3;
     }
     t.rootSerial = ++serial;
     return t.rootPoints = points2;
@@ -32842,6 +32917,7 @@ ${COAT_REFLECTION}
 ${VEHICLE_OPTICS}
 #ifdef BLD
 ${WINDOW_SUN}
+${STREET_WALL}
 #endif
 #ifdef DRIVER_LAMPS
 uniform vec2 uSignals;
@@ -33645,9 +33721,27 @@ ${BLOCK_FAR}
         float bayK=hash2(ivec2(floor(uvB))+ivec2(int(vAux*529.),9));
         visible*=inStoreys;
         float skin=dayB*sf*wall;
+        if(skin>.001 && px<7.3 && clad!=3 && clad!=7) {
+          vec2 metrePixel=max(pitch*fwB,vec2(px));
+          vec3 face=elevationFinish(alb,clad,vec2(u,vObj.y),vec2(len,h),metrePixel,vAux*255.,
+                                     uWet,nlB,0.);
+          // The narrow stone or painted return and the shadow below
+          // its sill survive as area before a bay becomes subpixel.
+          vec2 outer=min(aperture*.5+vec2(.104,.143)/pitch,vec2(.49));
+          float trim=litOpening(inBay,outer,vec2(0.),fwB,unresolved);
+          float jamb=max(0.,trim*inStoreys-glazing);
+          float fy=inBay.y*pitch.y+.5*aperture.y*pitch.y;
+          float ledge=wallStrip(fy+.252,.205,metrePixel.y);
+          float below=ledge*(1.-smoothstep(.41,.533,abs(inBay.x)))*visible;
+          float lightSash=.27+.21*fract(vAux*145.268);
+          vec3 stone=vec3(lightSash)*vec3(1.,.945,.872);
+          face=mix(face,stone,.76*jamb);
+          face*=1.-.296*below;
+          alb=mix(alb,face,skin);
+        }
         E-=sunE*(surfaceSun*nlB*skin*max(.0,glazing-sunlightB));
         float rim=smoothstep(.17,.86,max(edgeM.x,edgeM.y));
-        float bandB=1.-.31*cornice-.16*visible*spandrel-.15*(1.-rim);
+        float bandB=1.-mix(.103,.31,curtain)*cornice-.16*visible*spandrel-.15*(1.-rim);
         // Continuous bands of reflected light across curtain wall
         // panels, broken by vertical mullions and individual blinds.
         vec3 reflectedRay=reflect(-V,N);
@@ -33664,7 +33758,13 @@ ${BLOCK_FAR}
         bandB*=1.-visible*glazedTower*(.25*vertical+.21*belt);
         vec3 glassTint=uSkyRefl*(.49+facingB)*(.56+.44*y);
         alb*=mix(1.,baseShade*bandB*(.86+.093*vAux),skin);
-        emis+=skin*glassTint*reflected*(1.+visible*(bayK-.5)*.83);
+        float shadeRow=visible*(hash2(ivec2(int(floor(uvB.y)),int(vAux*397.)))-.5);
+        vec3 returned=glassTint*reflected*(1.+visible*(bayK-.5)*.86+.258*shadeRow);
+        // Upper floors see the open sky. Lower floors reflect mostly
+        // the warm stone and brick on the opposite side of the street.
+        float skyline=smoothstep(.094,.86,y+.19*facingB);
+        returned*=mix(vec3(.61,.54,.43),vec3(.97,1.08,1.159),skyline);
+        emis+=skin*returned;
         win=mix(win,glazing*sf*wall,dayB);
         // Coping, recessed shadow, runs of membrane and mottled gravel
         // on flat roofs. Project each mark by its width in metres.
@@ -34639,6 +34739,7 @@ ${PAVEMENT}
 ${COAST}
 ${SURVEY}
 ${WINDOW_SUN}
+${STREET_WALL}
 uniform vec2 uSurveyNorth;
 uniform vec4 uRoofRing;
 varying float vRoofHeight;
@@ -34753,6 +34854,12 @@ ${CHURCH_STONE}
 ${WALL_FACE}
       float underEave = (1.-smoothstep(.01,.34,abs(eave-v)))*step(v,eave);
       alb *= 1.-underEave*k*.37;
+    }
+    if(daySurface>.001 && !plain && !ashlar && clad!=3 && clad!=7){
+      float stretch=smoothstep(.028,.167,max(px.x,px.y));
+      float rate=daySurface*(.37+.63*stretch);
+      vec3 profile=elevationFinish(alb,clad,uv,vec2(len,eave),px,seed,uWet,max(0.,dot(Ld,N)),detailK);
+      alb=mix(alb,profile,rate);
     }
     // bays and storeys
     float bw0 = vBay > 0.05 ? vBay : ((cls == 3 || cls == 15 || cls == 14) ? 2.5 : ((cls >= 6 && cls != 9) ? 3.4 : 2.9));
@@ -40181,8 +40288,8 @@ void main(){
   var W = 512;
   var H = 64;
   function letter(g, name, w, h, ci, seed2) {
-    const span7 = H * w / h;
-    g.scale(W / span7, 1);
+    const span8 = H * w / h;
+    g.scale(W / span8, 1);
     const serif = ci === 0 || ci === 3 || ci === 6;
     const title = seed2 % 5 === 0 && name.length > 6;
     const font = serif ? 'Georgia, "Times New Roman", serif' : '"Helvetica Neue", Arial, sans-serif';
@@ -40193,7 +40300,7 @@ void main(){
     g.letterSpacing = title ? "0.35px" : serif ? "2px" : "1.15px";
     const text2 = (title ? name : name.toUpperCase()).replace(/\u200b/g, "");
     const bounds = g.measureText(text2);
-    const maxW = span7 - Math.max(0.102 * span7, 24);
+    const maxW = span8 - Math.max(0.102 * span8, 24);
     const height2 = bounds.actualBoundingBoxAscent + bounds.actualBoundingBoxDescent || 38;
     let lines2 = [text2], weight = Infinity;
     if (bounds.width > 1.58 * maxW) for (let i = 1; i < text2.length - 1; i++) {
@@ -40207,7 +40314,7 @@ void main(){
     }
     const sy3 = lines2.length === 1 ? Math.min(1.15, 37 / height2) : 0.5;
     const sx3 = lines2.length === 1 ? Math.min(sy3 * 1.1, maxW / bounds.width) : Math.min(0.57, maxW / weight);
-    g.translate(span7 * 0.5, H * 0.5);
+    g.translate(span8 * 0.5, H * 0.5);
     g.scale(sx3, sy3);
     for (let i = 0; i < lines2.length; i++) {
       const measure = g.measureText(lines2[i]);
@@ -42704,16 +42811,16 @@ void main(){
     // Keep the ends buried even on a slight slope and within the crown.
     buttresses(stem) {
       if (this.sp === SHRUB) return;
-      const r = rng4(15423 + this.sp * 43), radius2 = stem.rads[0] / 1.55;
+      const r = rng4(15423 + this.sp * 43), radius3 = stem.rads[0] / 1.55;
       const n6 = this.sp === 2 ? 3 : this.S.conifer ? 4 : 5;
       const dark4 = (P4) => 0.48 + 0.4 * smooth5(-0.09, 0.43, P4.y);
       for (let i = 0; i < n6; i++) {
         const direction = dirFrom((i + 0.45 * r()) * TAU4 / n6, Math.PI / 2);
-        const run = radius2 * (2.2 + 1.2 * r());
-        const start = pathAt(stem.pts, radius2 * (1.8 + r()));
+        const run = radius3 * (2.2 + 1.2 * r());
+        const start = pathAt(stem.pts, radius3 * (1.8 + r()));
         const join = pathAt(stem.pts, 0.065).addScaledVector(direction, run * 0.62);
         const end2 = pathAt(stem.pts, -0.18).addScaledVector(direction, run);
-        this.limb([start, join, end2], [radius2 * 0.75, radius2 * 0.61, radius2 * 0.22], 3, dark4);
+        this.limb([start, join, end2], [radius3 * 0.75, radius3 * 0.61, radius3 * 0.22], 3, dark4);
       }
     }
     // a spray on a card: its stem at base, reaching h along U, its face F (a unit vector across U); bend lifts its middle
@@ -43259,9 +43366,9 @@ void main(){
       const B2 = uv2[2 * idx[p + 1] + 1] === uv2[2 * A2 + 1] ? idx[p + 1] : idx[p + 2];
       const C3 = idx[p + 1] === B2 ? idx[p + 2] : idx[p + 1];
       const D = idx[p + 4] === C3 ? idx[p + 5] : idx[p + 4];
-      const lo3 = uv2[A2 * 2], hi3 = uv2[B2 * 2], span7 = hi3 - lo3;
+      const lo3 = uv2[A2 * 2], hi3 = uv2[B2 * 2], span8 = hi3 - lo3;
       const len2 = w[a], eave = w[a + 1], bits = w[a + 2], door = w[a + 3];
-      if (span7 < 1.15 || len2 < 1.5 || len2 > 90 || eave < 2.65 || uv2[B2 * 2 + 1] !== uv2[A2 * 2 + 1] || uv2[C3 * 2] !== hi3 || uv2[D * 2] !== lo3 || Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]) < eave - 0.04) continue;
+      if (span8 < 1.15 || len2 < 1.5 || len2 > 90 || eave < 2.65 || uv2[B2 * 2 + 1] !== uv2[A2 * 2 + 1] || uv2[C3 * 2] !== hi3 || uv2[D * 2] !== lo3 || Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]) < eave - 0.04) continue;
       p += 3;
       const clad = m[a + 1], cls = m[a + 2], seed2 = m[a + 3];
       const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
@@ -43273,7 +43380,7 @@ void main(){
       const front2 = flags & 2, wood3 = home && (clad === 0 || clad === 5);
       const split = (flags & 32) !== 0;
       if (split && (!home || !front2 && !measured)) continue;
-      const tx2 = (pos[B2 * 3] - pos[A2 * 3]) / span7, tz = (pos[B2 * 3 + 2] - pos[A2 * 3 + 2]) / span7;
+      const tx2 = (pos[B2 * 3] - pos[A2 * 3]) / span8, tz = (pos[B2 * 3 + 2] - pos[A2 * 3 + 2]) / span8;
       const sign = tx2 * nor[a + 2] - tz * nor[a] < 0 ? -1 : 1;
       const y = pos[A2 * 3 + 1] - uv2[A2 * 2 + 1];
       const tb = t ? t[a + 3] : 0;
@@ -43449,8 +43556,8 @@ void main(){
         }
       }
       if (!(flags & 1) && (wood3 || cls === 14) && fh2 + knee - head > 0.26) {
-        put((lo3 + hi3) * 0.5, span7, eave - 0.183, eave - 0.092, 0.063, FASCIA);
-        put((lo3 + hi3) * 0.5, span7, eave - 0.092, eave - 0.019, 0.118, CROWN);
+        put((lo3 + hi3) * 0.5, span8, eave - 0.183, eave - 0.092, 0.063, FASCIA);
+        put((lo3 + hi3) * 0.5, span8, eave - 0.092, eave - 0.019, 0.118, CROWN);
       }
       if (used === STRIDE * LIMIT) break;
     }
@@ -43912,6 +44019,7 @@ void main() {
       this.queue = [];
       this.loading = 0;
       this.chunks = [];
+      this.serial = 0;
       const q = game2.quality, F = game2.meta.files && game2.meta.files.far, t = game2.terrain;
       this.R = q.farR || 0;
       this.ready = !!(F && this.R > 0 && game2.realBuildings && t.bldMat && t.bldGeo && typeof DecompressionStream !== "undefined");
@@ -44094,6 +44202,7 @@ void main() {
     // a chunk's boxes onto the graphics card, in its four quarters (a quarter is drawn only where it can be seen): one
     // instance a box, by the box's own size, largest first, so a quarter far off draws only the start of its list
     build(r, c2, split) {
+      this.serial++;
       const B2 = r.B, X2 = r.X, x02 = r.rx * RS5 - PAD, y02 = r.ry * RS5 - PAD, nC = CLASS_UP.length, sz = CH / split;
       const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step3 = CH / sectors;
       const cell5 = (x) => Math.min(sectors - 1, Math.max(0, Math.floor(x / step3)));
@@ -44220,6 +44329,7 @@ void main() {
       c2.subs = null;
     }
     release(subs) {
+      this.serial++;
       for (const u of subs) {
         const g = u.mesh.geometry;
         this.game.scene.remove(u.mesh);
@@ -46766,6 +46876,38 @@ void main() {
       tex.anisotropy = 4;
       return tex;
     }
+    askScatter(kind, level, ix2, iy2, distance) {
+      const key5 = kind + "/" + ix2 + "/" + iy2;
+      let t = this.scatter.get(key5);
+      if (!t) {
+        t = { state: "pending", last: this.frame, cur: -1e9, kind, level, ix: ix2, iy: iy2 };
+        this.scatter.set(key5, t);
+        this.scatterQueue.push({ type: "scatter", key: key5, kind, level, ix: ix2, iy: iy2, prio: -distance });
+        this.dirty = true;
+      }
+      t.last = this.frame;
+      return t;
+    }
+    // Low omits the regional buildings. A cut across the Charles used
+    // to expose bare ground for the first few frames. Queue just the
+    // compact blocks for nearby stops, using the normal worker budget
+    // and eviction rules. The current camera still chooses what to draw.
+    prepareBlocks(spot, radius3) {
+      const level = 7, s31 = ROOT / (1 << level), reach2 = radius3 + s31 * 0.75;
+      const [mx2, my2] = this.game.camMap;
+      for (const { eye } of spot.angles) {
+        if (!eye) continue;
+        const [px2, py2] = eye;
+        const d = (px2 - mx2) ** 2 + (py2 - my2) ** 2;
+        if (d < 100 ** 2 || d > 1750 ** 2) continue;
+        const x02 = Math.max(0, Math.floor((px2 - reach2) / s31)), x1 = Math.min((NX2 << level) - 1, Math.floor((px2 + reach2) / s31));
+        const y02 = Math.floor((py2 - reach2) / s31), y1 = Math.floor((py2 + reach2) / s31);
+        for (let y = y02; y <= y1; y++) for (let x = x02; x <= x1; x++) {
+          const off = ((x + 0.5) * s31 - px2) ** 2 + ((y + 0.5) * s31 - py2) ** 2;
+          if (off <= reach2 * reach2) this.askScatter("buildings", level, x, y & (NY << level) - 1, 3e3);
+        }
+      }
+    }
     updateScatter(camC) {
       const g = this.game, q = g.quality;
       if (!q.scatter) return;
@@ -46814,21 +46956,15 @@ void main() {
             da2 = Math.hypot(dx3 - bx2 * tt, dy3 - by2 * tt);
             if (da2 > reach2) continue;
           }
-          const key5 = kind + "/" + x + "/" + yy2;
-          let t = this.scatter.get(key5);
-          if (!t) {
-            t = { state: "pending", last: this.frame, cur: -1e9, kind, level, ix: x, iy: yy2 };
-            this.scatter.set(key5, t);
-            this.scatterQueue.push({ type: "scatter", key: key5, kind, level, ix: x, iy: yy2, prio: -da2 });
-            this.dirty = true;
-          }
-          t.last = this.frame;
+          const t = this.askScatter(kind, level, x, yy2, da2);
           if (d <= reach2) {
             if (hidden) t.staged = this.stage;
             else t.cur = this.frame;
           }
         }
       }
+      if (!hidden && !q.farR && g.northVisit?.angles && (this.justArrived || !(this.frame & 15)))
+        this.prepareBlocks(g.northVisit, q.bldR);
       const vis = this.visScatter;
       vis.length = 0;
       const snowy = !!this.lush?.trees && this.U.uWinter.value > 0.5 && this.U.uSunCol.value.x > 0.06;
@@ -48120,13 +48256,13 @@ void main() {
     focus.addScaledVector(X2, (grid2.x - x) * texel);
     focus.addScaledVector(Y3, (grid2.y - y) * texel);
   }
-  function shadowFocus(focus, forward, up8, east9, radius2, agl, daylight) {
+  function shadowFocus(focus, forward, up8, east9, radius3, agl, daylight) {
     focus.fromArray(forward);
     focus.addScaledVector(up8, -focus.dot(up8));
     const length3 = focus.length();
     if (!daylight && length3 < 0.01) focus.fromArray(east9);
     const scale2 = daylight ? Math.max(0.6, length3) : focus.length();
-    focus.multiplyScalar(0.62 * radius2 / scale2).addScaledVector(up8, -agl);
+    focus.multiplyScalar(0.62 * radius3 / scale2).addScaledVector(up8, -agl);
   }
   function farCaster(kind) {
     return kind === "trees" || kind === "buildings" || kind === "decks";
@@ -49206,13 +49342,13 @@ void main(){
       else for (let i = 2; i < poly.length; i++) this.indices.push(first, first + i - 1, first + i);
     }
     panel(w, x02, x1, z02, z1, d, kind, tint, amount = 1) {
-      const p = w.p, span7 = x1 - x02;
+      const p = w.p, span8 = x1 - x02;
       this.face(
         [p(x02, z02, d), p(x1, z02, d), p(x1, z1, d), p(x02, z1, d)],
         kind,
         tint,
-        [[0, z02], [span7, z02], [span7, z1], [0, z1]],
-        span7,
+        [[0, z02], [span8, z02], [span8, z1], [0, z1]],
+        span8,
         amount
       );
     }
@@ -49330,22 +49466,22 @@ void main(){
       const normal3 = vec2().crossVectors(tangent, up8);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
       const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north8, cy2).addScaledVector(up8, centreZ);
-      const span7 = w.w + 1.4;
+      const span8 = w.w + 1.4;
       const offset3 = x;
-      const scale2 = pixels / width / span7;
+      const scale2 = pixels / width / span8;
       uniforms.uGlassWall.value[slot2].set(w.tx, w.ty, scale2, (x + pixels * 0.5) / width - scale2 * origin5.dot(tangent));
       x += pixels;
-      const half2 = vec2().copy(tangent).multiplyScalar(span7 / 2);
+      const half2 = vec2().copy(tangent).multiplyScalar(span8 / 2);
       const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
       const box3 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
         box3.expandByPoint(origin5.clone().addScaledVector(half2, a).addScaledVector(size2, b2));
-      return { tangent, normal: normal3, up: up8, origin: origin5, span: span7, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
+      return { tangent, normal: normal3, up: up8, origin: origin5, span: span8, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
     });
   }
   function glassProjection(matrix3, face4, centre2, d) {
-    const { normal: n6, tangent: t, up: up8, span: span7, origin: o } = face4;
-    const a = 2 / span7, b2 = 2 / spanZ;
+    const { normal: n6, tangent: t, up: up8, span: span8, origin: o } = face4;
+    const a = 2 / span8, b2 = 2 / spanZ;
     const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up8) + centre2.dot(up8));
     const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
     return matrix3.set(
@@ -49535,14 +49671,14 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       c2.lineWidth = w;
       c2.stroke();
     }
-    function letters2(text2, r, span7, flip) {
+    function letters2(text2, r, span8, flip) {
       const dir = flip ? -1 : 1;
       c2.font = "bold 24px Georgia,serif";
       c2.textAlign = "center";
       c2.textBaseline = "middle";
       for (let i = 0; i < text2.length; i++) {
         c2.save();
-        c2.rotate(dir * (i / (text2.length - 1) - 0.5) * span7 + (flip ? Math.PI : 0));
+        c2.rotate(dir * (i / (text2.length - 1) - 0.5) * span8 + (flip ? Math.PI : 0));
         c2.translate(0, -r);
         if (flip) c2.rotate(Math.PI);
         c2.fillText(text2[i], 0, 0, 16);
@@ -49858,16 +49994,16 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     c2.textBaseline = "middle";
     c2.textAlign = "center";
     const name = "CONSTITUTION";
-    const span7 = Array.from(name, (s31) => c2.measureText(s31).width);
-    const gap3 = (952 - span7.reduce((a, b2) => a + b2)) / (span7.length - 1);
+    const span8 = Array.from(name, (s31) => c2.measureText(s31).width);
+    const gap3 = (952 - span8.reduce((a, b2) => a + b2)) / (span8.length - 1);
     let p = 36;
     for (let i = 0; i < name.length; i++) {
-      const x = p + span7[i] / 2;
+      const x = p + span8[i] / 2;
       c2.fillStyle = "#a28e57";
       c2.fillText(name[i], x + 2, 940);
       c2.fillStyle = "#fffbe7";
       c2.fillText(name[i], x, 937);
-      p += span7[i] + gap3;
+      p += span8[i] + gap3;
     }
     pierSigns(c2);
     const texture = new vh(el);
@@ -50054,11 +50190,11 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     c2.textAlign = "center";
     c2.textBaseline = "middle";
     c2.scale(scale2, scale2);
-    for (const [i, [span7, line, font]] of rows4.entries()) {
+    for (const [i, [span8, line, font]] of rows4.entries()) {
       c2.save();
       c2.font = "bold 81px " + (font || "Georgia");
-      c2.translate(span7 * 0.5, rowHeight * (i + 0.544));
-      c2.scale((span7 - 24) / c2.measureText(line).width, 1);
+      c2.translate(span8 * 0.5, rowHeight * (i + 0.544));
+      c2.scale((span8 - 24) / c2.measureText(line).width, 1);
       c2.fillText(line, 0, 0);
       c2.restore();
     }
@@ -50343,9 +50479,9 @@ void main(){
   function flowering(item, x, y, h, winter) {
     if (!item?.beds) return;
     for (const patch2 of item.beds) {
-      const g = patch2.geometry, { center: c2, radius: radius2 } = g.boundingSphere;
+      const g = patch2.geometry, { center: c2, radius: radius3 } = g.boundingSphere;
       const dx3 = item.site.x + c2.x / 256 - x, dy3 = item.site.y - c2.z / 256 - y;
-      const d = Math.hypot(dx3, dy3, h - c2.y / 256) - radius2 / 256;
+      const d = Math.hypot(dx3, dy3, h - c2.y / 256) - radius3 / 256;
       const { close, far, compact } = g.userData;
       patch2.visible = winter < 0.5 && d < (compact ? 49 : 107);
       if (d < (compact ? 9 : 25)) g.setDrawRange(0, close);
@@ -51155,7 +51291,9 @@ void main() {
   vec3 col=tint*E*1.55+extra;
   vec3 T,S;
   atmosphere(P,T,S);
-  gl_FragColor=vec4(col*T+S,1.);
+  // Already shaded by blockShelter. Reserve 1 + 1/32 on the linear
+  // target, below the 1.06 threshold identifying moving vehicles.
+  gl_FragColor=vec4(col*T+S,1.03125);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -56231,6 +56369,7 @@ void main(){
     const { eye, name } = spot.angles[spot.index];
     if (!eye) return true;
     spot.ride = null;
+    g.arriving = 1;
     const [mx2, my2, agl, yaw, pitch] = eye;
     Object.assign(g.player.fly, {
       mx: mx2,
@@ -59709,7 +59848,7 @@ void main(){
         if (!heights) cache3.set(region.ground, heights = []);
       }
       for (let i = 0; i < willows.length; i++) {
-        const { x, y, height: height2, radius: radius2, diameter } = willows[i];
+        const { x, y, height: height2, radius: radius3, diameter } = willows[i];
         const d = Math.hypot(x - cam[0], y - cam[1], cam[2] - poolLevel);
         if (d > (low ? 509 : 935)) continue;
         let h = heights?.[i];
@@ -59720,7 +59859,7 @@ void main(){
         }
         const phase = (0.418 + i * 0.618034) % 1;
         const mesh = this.group(d < (low ? 38 : 126) ? "willow" : "grove", willows.length);
-        const k = radius2 / 8.5;
+        const k = radius3 / 8.5;
         const transform = gardenMatrix(x, y, h, phase * Math.PI * 2, eye).scale(scale2.set(k, height2 / 15, k));
         const size2 = Math.min(1.35, Math.max(0.63, diameter / (k * 1.04)));
         this.put(mesh, transform, phase, size2);
@@ -60087,6 +60226,322 @@ vec4 screenPixel(){
 }
 `
   );
+
+  // src/district_sun.js
+  var CITY_FILTER = (
+    /* glsl */
+    `
+uniform float uBoston;
+uniform vec3 uAnchor;
+${BLOCK_COVER}
+bool surveyed(vec3 origin,bool tower){
+  if(uBoston<.5)return false;
+  if(tower)return true;
+  if(uBoston<1.5)return false;
+  return cityShell((modelMatrix*vec4(origin,1.)).xyz+uAnchor);
+}
+`
+  );
+  var DISTRICT_SURVEY_VS = (
+    /* glsl */
+    `
+void main(){
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+}
+`
+  );
+  var radius2 = 2304;
+  var span5 = 4700;
+  var DISTRICT_HIGH_VS = (
+    /* glsl */
+    `
+${CITY_FILTER}
+attribute vec4 aInst, aCen;
+attribute float aPart;
+void main(){
+  if(surveyed(aCen.xyz,aCen.w<0. && aCen.w> -1.5)){
+    gl_Position=vec4(0.,0.,2.,1.);
+    return;
+  }
+  vec3 p=position;
+  // SCATTER_VS stores the roof rise in metres. The body of the box
+  // retains its surveyed eave height, even with a steep gable above.
+  if(aPart>.5 && aPart<1.5){
+    float h=max(.3,length(instanceMatrix[1].xyz));
+    p.y=1.+(p.y-1.)*aInst.y/(.42*h);
+  }
+  gl_Position=projectionMatrix*modelViewMatrix*(instanceMatrix*vec4(p,1.));
+}
+`
+  );
+  var DISTRICT_DEPTH_VS = (
+    /* glsl */
+    `
+${CITY_FILTER}
+attribute vec4 aP, aS, aK, aO;
+attribute float aPart;
+void main(){
+  const float radius=${R.toFixed(1)};
+  float th=aP.y/radius, r=radius-aP.z;
+  float ct=cos(th), st=sin(th), cy=cos(aP.w), sy=sin(aP.w);
+  if(uBoston>.5){
+    vec3 centre=aP.xyz+.05*aO.xyz;
+    float angle=centre.y/radius, base=radius-centre.z;
+    vec3 origin=vec3(centre.x,radius-base*cos(angle),-base*sin(angle));
+    if(surveyed(origin,aK.w>.5)){
+      gl_Position=vec4(0.,0.,2.,1.);
+      return;
+    }
+  }
+  vec3 foot=vec3(aP.x,radius-r*ct,-r*st);
+  vec3 p=position*vec3(.05*aS.x,max(.3,.05*aS.y),.05*aS.z);
+  // The compact far mesh contains a pair of walls and the whole
+  // roof. From the axis the light has no north component at any
+  // foot on the cylinder. Choose the two walls that face it.
+  if(aPart>1.5){
+    float east=cameraPosition.x-modelMatrix[3].x-aP.x;
+    if(dot(normal.xz,vec2(cy,sy))*east<0.)p.xz=-p.xz;
+  }else if(aPart>.5){
+    p.y=max(.3,.05*aS.y)+max(0.,position.y-1.)*(aS.w>3. ? aS.w*.1/.42:0.);
+  }
+  p.xz=mat2(cy,-sy,sy,cy)*p.xz;
+  p.yz=mat2(ct,st,-st,ct)*p.yz;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(foot+p,1.);
+}
+`
+  );
+  var DISTRICT_SHADE = (
+    /* glsl */
+    `
+#ifdef DISTRICT_SUN
+uniform highp sampler2DShadow uDistrictMap;
+uniform mat4 uDistrictClip;
+uniform float uDistrictLamp;
+uniform vec4 uDistrictSun; // daylight, metres per texel, inverse side, street radius
+
+// x is the covered fraction of a sunlit face. y is the confidence
+// that this part of the district is covered by the cached map.
+vec2 districtShade(vec3 p,vec3 n){
+  vec3 rel=toWorld*p;
+  float d=length(p), pitch=uDistrictSun.y;
+  float k=uDistrictSun.x*smoothstep(.67,1.04,d/uDistrictSun.w);
+  if(k<.001)return vec2(0.);
+  vec3 ray=normalize(vec3(uDistrictLamp,0.,0.)-eye-rel);
+  vec3 N=toWorld*n;
+  float incidence=clamp(dot(N,ray),0.,1.);
+  vec3 position=rel+N*(pitch*(1.22-.66*incidence))+ray*(.32*pitch);
+  vec4 q=uDistrictClip*vec4(position,1.);
+  vec3 at=q.xyz/q.w;
+  vec3 edge=abs(at-.5);
+  k*=1.-smoothstep(.377,.497,max(edge.x,max(edge.y,edge.z)));
+  if(k<.001 || incidence<.011)return vec2(0.,k);
+  vec3 u=vec3(.71,.28,0.)*uDistrictSun.z;
+  vec3 v=vec3(-u.y,u.x,0.);
+  float sun=texture(uDistrictMap,at+u)+texture(uDistrictMap,at-u)+
+            texture(uDistrictMap,at+v)+texture(uDistrictMap,at-v);
+  return vec2((1.-.25*sun)*smoothstep(.01,.46,incidence),k);
+}
+#endif
+`
+  );
+  var DistrictSun = class {
+    constructor(g) {
+      this.residential = g.qualityName === "high";
+      this.size = g.shadowS >= 4096 ? 2048 : 1536;
+      this.origin = new C();
+      this.relative = new C();
+      this.last = -Infinity;
+      this.tick = 0;
+      this.clip = new Ht();
+      this.shift = new Ht();
+      this.point = [];
+      this.scene = new xo();
+      this.camera = new Oe();
+      this.shapes = /* @__PURE__ */ new WeakMap();
+      this.draws = 0;
+      this.calls = this.tris = 0;
+      g.U.uDistrictLamp = { value: 0 };
+      g.U.uDistrictMap = { value: g.U.uShadowMap.value };
+      g.U.uDistrictClip = { value: new Ht() };
+      g.U.uDistrictSun = { value: new de(0, 2 * radius2 / this.size, 1 / this.size, g.shadowR2) };
+      g.dayPass.district(g.U);
+      g.renderer.domElement.addEventListener("webglcontextrestored", () => {
+        this.active = this.valid = this.checked = this.failed = false;
+        g.U.uDistrictMap.value = g.U.uShadowMap.value;
+        g.U.uDistrictSun.value.x = 0;
+      });
+    }
+    prepare(g) {
+      const s31 = this.size;
+      const depth2 = new ei(s31, s31, xn);
+      depth2.compareFunction = ku;
+      depth2.magFilter = depth2.minFilter = ye;
+      this.target = new je(s31, s31, {
+        format: Rl,
+        depthTexture: depth2,
+        depthBuffer: true,
+        stencilBuffer: false,
+        generateMipmaps: false
+      });
+      this.material = new Rn({
+        vertexShader: DISTRICT_DEPTH_VS,
+        fragmentShader: "void main(){gl_FragColor=vec4(0.);}",
+        side: Bn,
+        colorWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 2
+      });
+      this.highMaterial = this.material.clone();
+      this.highMaterial.vertexShader = DISTRICT_HIGH_VS;
+      this.surveyMaterial = this.material.clone();
+      this.surveyMaterial.vertexShader = DISTRICT_SURVEY_VS;
+      const { uBoston, uCityKeys } = g.U;
+      this.highMaterial.uniforms = this.material.uniforms = {
+        uAnchor: { value: this.origin },
+        uBoston,
+        uCityKeys,
+        uHistoric: { value: 0 },
+        uFenway: { value: 0 }
+      };
+    }
+    // Reproject the original transform from a fresh camera origin on
+    // every frame. The visible set and the shadow casters are independent.
+    draw(g, agl) {
+      const { U, far, player: p } = g, info = U.uDistrictSun.value;
+      this.calls = this.tris = 0;
+      this.tick++;
+      info.x = 0;
+      const sun = smoothstep(0.06, 0.22, U.uSunCol.value.x) * (1 - smoothstep(1020, 2210, agl));
+      if (!sun || this.failed || !(g.skyline?.ready || U.uBoston.value > 0.5 || this.residential && far?.regions?.size)) return;
+      const dy3 = Math.abs(p.camMap[1] - this.my);
+      const moved = (p.camMap[0] - this.mx) ** 2 + Math.min(dy3, 2 * Math.PI * R - dy3) ** 2;
+      const light = Math.abs(U.uSunPos.value.x - U.uDistrictLamp.value);
+      const changed = this.city !== U.uBoston.value || this.tall !== !!g.skyline?.ready || this.residential && this.serial !== far?.serial && this.tick - this.last > 9;
+      if (!this.valid || moved > 350 * 350 || light > 200 || changed) this.redraw(g);
+      if (!this.active) return;
+      const dr2 = this.relative.fromArray(p.camC).sub(this.origin);
+      U.uDistrictClip.value.copy(this.clip).multiply(this.shift.makeTranslation(dr2.x, dr2.y, dr2.z));
+      info.x = sun;
+    }
+    survey(items, c2, g) {
+      for (const t of items) {
+        const [px2, py2, pz] = t.p;
+        const x = px2 - c2.x, y = py2 - c2.y, z = pz - c2.z;
+        const limit4 = span5 + (t.mesh.geometry.boundingSphere?.radius || 1350);
+        if (x * x + y * y + z * z > limit4 * limit4) continue;
+        if (!this.target) this.prepare(g);
+        let shape = this.shapes.get(t);
+        if (!shape) {
+          shape = new Ce(t.mesh.geometry, this.surveyMaterial);
+          shape.matrixAutoUpdate = false;
+          this.shapes.set(t, shape);
+        }
+        shape.matrix.copy(t.mesh.matrix).setPosition(x, y, z);
+        shape.matrixWorldNeedsUpdate = true;
+        this.scene.add(shape);
+      }
+    }
+    redraw(g) {
+      const { player: p, far, U, renderer: r } = g;
+      this.last = this.tick;
+      this.city = U.uBoston.value;
+      this.tall = !!g.skyline?.ready;
+      this.serial = far?.serial;
+      U.uDistrictLamp.value = U.uSunPos.value.x;
+      const [mx2, my2] = p.camMap;
+      this.mx = mx2;
+      this.my = my2;
+      const c2 = this.origin.fromArray(cyl(mx2, my2, g.groundUnderCam, this.point));
+      const cam = this.camera, lamp2 = cam.position.subVectors(U.uSunPos.value, c2);
+      const d = lamp2.length();
+      cam.up.set(0, -c2.z, c2.y).normalize();
+      cam.lookAt(0, 0, 0);
+      cam.near = d - span5;
+      cam.far = d + span5;
+      cam.fov = 2 * Math.atan(radius2 / d) * 180 / Math.PI;
+      cam.updateProjectionMatrix();
+      cam.updateMatrixWorld(true);
+      this.clip.copy(g.shadowBias).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
+      this.scene.clear();
+      this.active = false;
+      if (g.skyline?.ready) for (const tile2 of g.skyline.chunks) {
+        if (tile2.band !== 1) continue;
+        const x = tile2.C[0] - c2.x, y = tile2.C[1] - c2.y, z = tile2.C[2] - c2.z;
+        const a = x + tile2.offset.x, b2 = y + tile2.offset.y, h = z + tile2.offset.z;
+        const limit4 = span5 + tile2.half;
+        if (a * a + b2 * b2 + h * h > limit4 * limit4) continue;
+        if (!this.target) this.prepare(g);
+        let shape = this.shapes.get(tile2);
+        if (!shape) {
+          const source = tile2.mesh;
+          shape = new bo(source.geometry, this.highMaterial, 0);
+          shape.instanceMatrix = source.instanceMatrix;
+          shape.boundingSphere = source.boundingSphere;
+          shape.count = source.count;
+          shape.matrixAutoUpdate = false;
+          this.shapes.set(tile2, shape);
+        }
+        shape.matrix.copy(tile2.basis).setPosition(x, y, z);
+        shape.matrixWorldNeedsUpdate = true;
+        this.scene.add(shape);
+      }
+      if (this.residential && far?.ready) for (const area2 of far.regions.values()) {
+        if (!area2.chunks) continue;
+        for (const chunk of area2.chunks) {
+          if (!chunk.subs) continue;
+          for (const tile2 of chunk.subs) {
+            const a = tile2.M[0] - c2.x, b2 = tile2.M[1] - c2.y, h = tile2.M[2] - c2.z;
+            const limit4 = span5 + tile2.half;
+            if (a * a + b2 * b2 + h * h > limit4 * limit4) continue;
+            if (!this.target) this.prepare(g);
+            let shape = this.shapes.get(tile2);
+            if (!shape) {
+              shape = new Ce(tile2.mesh.geometry, this.material);
+              shape.matrixAutoUpdate = false;
+              this.shapes.set(tile2, shape);
+            }
+            const [x, y, z] = tile2.C;
+            shape.matrix.copy(tile2.basis).setPosition(x - c2.x, y - c2.y, z - c2.z);
+            shape.matrixWorldNeedsUpdate = true;
+            this.scene.add(shape);
+          }
+        }
+      }
+      if (this.city > 0.5) {
+        this.survey(g.boston.towers, c2, g);
+        if (this.city > 1.5) this.survey(g.boston.blocks, c2, g);
+      }
+      if (this.scene.children.length) {
+        const prior = r.getRenderTarget();
+        try {
+          r.setRenderTarget(this.target);
+          if (!this.checked) {
+            const gl2 = r.getContext();
+            if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
+              r.setRenderTarget(prior);
+              this.target.dispose();
+              this.failed = true;
+              U.uDistrictMap.value = U.uShadowMap.value;
+              return;
+            }
+            this.checked = true;
+          }
+          r.clear(false, true, false);
+          r.render(this.scene, cam);
+          this.calls = r.info.render.calls;
+          this.tris = r.info.render.triangles;
+        } finally {
+          this.scene.clear();
+          r.setRenderTarget(prior);
+        }
+        U.uDistrictMap.value = this.target.depthTexture;
+        this.active = true;
+        this.draws++;
+      }
+      this.valid = true;
+    }
+  };
 
   // src/indirect.js
   var VIEW_SURFACE = (
@@ -60598,6 +61053,7 @@ uniform float clockTime, wet, exposure, twilight;
 uniform vec2 texel, extent, planes;
 uniform float strength;
 uniform vec3 viewLight, viewUp;
+${DISTRICT_SHADE}
 varying vec2 st;
 
 uniform sampler2D beamMap;
@@ -60893,8 +61349,22 @@ void main() {
       c=sceneReflection(c,p,n,scene.a,strength*(1.-smoothstep(.61*reach,reach,-p.z)));
     }
     if (p.z< -1.9 && p.z> -63.) c*=1.-vec3(.37,.34,.30)*fade*shortShadow(p,n);
-    if (horizon>.001)
-      c*=1.-vec3(.52,.49,.42)*horizon*contact*cityShadow(p,n)*(1.-.47*wet);
+    if(horizon>.001){
+      float shade;
+      #ifdef DISTRICT_SUN
+      // Surveyed Boston meshes solve sun visibility on their own
+      // direct component. Leave their sky reflection out of the mask.
+      bool survey=scene.a>1.012 && scene.a<1.054;
+      vec2 map=survey ? vec2(0.) : districtShade(p,n);
+      // Keep the view-space estimate for guardrails and tree crowns.
+      // Screen edges can no longer erase the tower casting the shadow.
+      float local=cityShadow(p,n);
+      shade=mix(local,max(local,1.39*map.x),map.y);
+      #else
+      shade=cityShadow(p,n);
+      #endif
+      c*=1.-vec3(.52,.49,.42)*horizon*contact*shade*(1.-.47*wet);
+    }
     float localK=blockEye.w*contact*smoothstep(1.9,3.7,-p.z)*(1.-smoothstep(55.,96.,length(p)));
     if(localK>.001 && scene.a<3.) c=streetLight(c,p,n,localK);
     c *= 1. - contact*ao*vec3(1.,.97,.90);
@@ -61116,6 +61586,12 @@ void main() {
       get indirect() {
         return !!light && !failed;
       },
+      district(world) {
+        U.uDistrictMap = world.uDistrictMap;
+        U.uDistrictSun = world.uDistrictSun;
+        U.uDistrictClip = world.uDistrictClip;
+        U.uDistrictLamp = world.uDistrictLamp;
+      },
       begin(strength, size2 = renderer.domElement) {
         const { width: w, height: h } = size2;
         U.enlarge.value = Math.max(0, Math.min(1, renderer.domElement.height / Math.max(1, h) - 1));
@@ -61152,6 +61628,7 @@ void main() {
           }
           material.defines = history ? { ACCUMULATE: 1 } : {};
           if (light) material.defines.INDIRECT = 1;
+          if (U.uDistrictMap) material.defines.DISTRICT_SUN = 1;
           material.toneMapped = !history;
           material.needsUpdate = true;
           air = new je(Math.ceil(w / 4), Math.ceil(h / 4), {
@@ -61322,12 +61799,18 @@ void main() {
   // src/visits.js
   var webster = [148480, 92275.5, 57.65625];
   var beacon = [215754.3, 126413.3, 250];
-  var square = [214903, 125612, 92];
+  var square = [214914.116, 125578.799, 251.49];
   var waterfront = [216544, 126766, 90];
+  var backBay = [
+    { name: "Commonwealth Avenue Mall", eye: [214124, 125633, 97, 58, -13] },
+    { name: "Over the Charles", eye: [214500, 126560, 32, 144, -3] },
+    { name: "200 Clarendon Street", eye: [214855, 125258, 77, 43, 5] },
+    { name: "Copley Square", eye: [214904.922, 125650.303, 1.77, 98.85, 11] }
+  ];
   var visits = [
     { id: "main", name: "Webster Main Street", road: webster, hours: 14.5 },
     { id: "beaconhill", name: "Beacon Street drive", road: beacon, cam: 0, hours: 15 },
-    { id: "copley", name: "Copley Square", road: square, eye: [214904.922, 125650.303, 1.77, 98.85, 11], hours: 14.4 },
+    { id: "copley", name: "Copley Square", road: square, eye: backBay[3].eye, hours: 14.4 },
     { id: "harborloop", name: "Boston Harbor ferry", road: waterfront, eye: [217466, 126786, 4.35, 285, 3], sailing: 4, hours: 8.42 },
     ...busViews,
     ...gardenViews,
@@ -61336,6 +61819,7 @@ void main() {
     ...northViews,
     { id: "northstation", name: "North Station and TD Garden", road: [216098.28, 127327.11, 53.9], eye: [216219, 127236, 80, 325, -1], hours: 11.7 },
     { id: "fenway", name: "Fenway Park", road: [213202, 125307.34, 259], eye: [213140, 125202, 2.2, 37.22, 2.77], hours: 14 },
+    { id: "backbay", name: "Back Bay from above", road: square, eye: backBay[0].eye, hours: 15.4, angles: backBay },
     { id: "sunrise", name: "Sunrise on the Charles", road: beacon, eye: [214433, 126084, 38, 87, 3.5], hours: 6.57 },
     { id: "stars", name: "Starry sky", road: webster, eye: [149625, 85875, 5, 211, -58], hours: 23.5, spin: Math.PI + 0.35 - 85875 / 3e4 },
     { id: "library", name: "Webster library", road: webster, eye: [148535, 92294, 1.9, 118, 7], hours: 14.5 },
@@ -62809,15 +63293,15 @@ void main() {
     const header = refs.length > 0, unit6 = Math.min(column / Math.max(1, refs.length), h * 0.785);
     if (header) {
       const size2 = Math.min(h * 0.314, unit6 * 0.55);
-      const span7 = Math.min(unit6 * 1.057, column * 0.89 / refs.length);
+      const span8 = Math.min(unit6 * 1.057, column * 0.89 / refs.length);
       for (let i = 0; i < refs.length; i++) {
         const [name, d] = refs[i];
         const wide = name.replace(/^\D+/, "").length > 2 ? 1.13 : 1;
-        const x = mid3 + span7 * (i - (refs.length - 1) * 0.5);
-        const centre2 = x - (d ? span7 * 0.231 : 0);
+        const x = mid3 + span8 * (i - (refs.length - 1) * 0.5);
+        const centre2 = x - (d ? span8 * 0.231 : 0);
         shield(c2, name, centre2 - size2 * wide * 0.5, h * 0.062, size2 * wide, size2, false);
         const direction = { N: "NORTH", S: "SOUTH", W: "WEST", E: "EAST" }[d];
-        if (d) type(c2, direction, x + span7 * 0.244, h * 0.072 + size2 * 0.485, Math.min(span7 * 0.206, size2 * 0.499), span7 * 0.477);
+        if (d) type(c2, direction, x + span8 * 0.244, h * 0.072 + size2 * 0.485, Math.min(span8 * 0.206, size2 * 0.499), span8 * 0.477);
       }
     }
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
@@ -62941,7 +63425,7 @@ void main() {
     const m = new CityModel({ x, y, base: base3 }, 0), f3 = wall2(p(0, 0), p(1, 0));
     const bar = (x02, x1, z02, z1, d02, d1, tint = zinc2, k = 1) => m.block(f3, x02, x1, z02, z1, d02, d1, tint, k);
     const beam = (u, z, d, v2, b2, e2, r, tint = zinc2, n6 = 6) => m.beam(p(u, z, d), p(v2, b2, e2), r, tint, 1, n6);
-    const span7 = type2 === "span", big = span7 || type2 === "guide", wide = big || type2 === "exit";
+    const span8 = type2 === "span", big = span8 || type2 === "guide", wide = big || type2 === "exit";
     const depth2 = big ? 0.048 : wide ? 0.025 : 9e-3;
     let top2 = 0;
     for (const r of rects) {
@@ -62979,7 +63463,7 @@ void main() {
         bar(u - 0.048, u + 0.048, h - 0.67, z + rh - 0.041, -0.164, -0.087);
       }
     }
-    if (!span7) {
+    if (!span8) {
       for (const [u, ground] of legs) {
         const lo3 = ground - base3, hi3 = (big ? h : top2) - 0.095;
         const r = big ? 0.124 : wide ? 0.062 : 0.041;
@@ -63473,11 +63957,11 @@ void main(){
     }
     return hit;
   }
-  function walksNear(terrain, x, y, radius2) {
+  function walksNear(terrain, x, y, radius3) {
     const tiles = [];
     if (!terrain?.scatter) return tiles;
-    for (let b2 = Math.floor((y - radius2) / size); b2 <= Math.floor((y + radius2) / size); b2++)
-      for (let a = Math.floor((x - radius2) / size); a <= Math.floor((x + radius2) / size); a++)
+    for (let b2 = Math.floor((y - radius3) / size); b2 <= Math.floor((y + radius3) / size); b2++)
+      for (let a = Math.floor((x - radius3) / size); a <= Math.floor((x + radius3) / size); a++)
         for (const kind of ["kerbs", "streets"]) {
           const t = terrain.scatter.get(kind + "/" + a + "/" + (b2 + rows5) % rows5);
           if (t?.mesh && t.show) tiles.push(t);
@@ -63658,7 +64142,7 @@ void main(){
   // src/fall_leaves.js
   var TAU6 = 2 * Math.PI;
   var edge6 = ROOT / 1024;
-  var span5 = ROOT / 256;
+  var span6 = ROOT / 256;
   var FLY = 42;
   var REST = 16;
   var V6 = () => new C();
@@ -63769,8 +64253,8 @@ void main(){
       return (mx2 - x) ** 2 + dy3 * dy3 < r * r;
     };
     const m = new Ht(), world = new Ht();
-    for (let b2 = Math.floor((y - reach2) / span5); b2 <= Math.floor((y + reach2) / span5); b2++)
-      for (let a = Math.floor((x - reach2) / span5); a <= Math.floor((x + reach2) / span5); a++) {
+    for (let b2 = Math.floor((y - reach2) / span6); b2 <= Math.floor((y + reach2) / span6); b2++)
+      for (let a = Math.floor((x - reach2) / span6); a <= Math.floor((x + reach2) / span6); a++) {
         const key5 = "trees/" + a + "/" + (b2 + rows6) % rows6, t = trees.get(key5);
         if (!t?.show || !t.nTrees || !t.mesh) continue;
         const origin5 = V6().fromArray(t.center);
@@ -64768,13 +65252,13 @@ void main(){
       }
       if (this.changed) this.finish();
     }
-    obstacle(x, y, h, radius2) {
+    obstacle(x, y, h, radius3) {
       for (const line of this.lines) {
         const { dx: dx3, dy: dy3, z0: z02, z1 } = line;
         if (h < z02 - 3.5 || h > z1 + 2) continue;
         const a = x - line.x, b2 = y - line.y, side2 = a * dy3 - b2 * dx3;
-        if (Math.abs(side2) >= radius2) continue;
-        const d = a * dx3 + b2 * dy3, r = Math.sqrt(radius2 * radius2 - side2 * side2);
+        if (Math.abs(side2) >= radius3) continue;
+        const d = a * dx3 + b2 * dy3, r = Math.sqrt(radius3 * radius3 - side2 * side2);
         this.block(line, d - r, d + r, h - 1, h + 3.5);
       }
     }
@@ -64794,8 +65278,8 @@ void main(){
     houses(t, x, y, z, a, b2, f3, g) {
       if (!t.houseRanges || !t.fullHouse) return;
       const p = t.fullHouse.attributes.position.array, ix2 = t.fullHouse.index.array;
-      for (const span7 of t.houseRanges) {
-        const { min, max } = span7.box;
+      for (const span8 of t.houseRanges) {
+        const { min, max } = span8.box;
         if (min.x + x > 94 || max.x + x < -94) continue;
         const yl = y + Math.min(a * min.y, a * max.y) + Math.min(b2 * min.z, b2 * max.z);
         const yh = y + Math.max(a * min.y, a * max.y) + Math.max(b2 * min.z, b2 * max.z);
@@ -64805,7 +65289,7 @@ void main(){
           const ox2 = x - l.x, oy2 = y - l.y, len2 = last * stride4;
           if (Math.min(0, dx3 * len2) > ox2 + max.x + gap2 || Math.max(0, dx3 * len2) < ox2 + min.x - gap2 || l.y + Math.min(0, dy3 * len2) > yh + gap2 || l.y + Math.max(0, dy3 * len2) < yl - gap2) continue;
           const low = l.z0 + 0.06, high = l.z1 + 2.03;
-          for (let j = span7.start; j < span7.end; j += 3) {
+          for (let j = span8.start; j < span8.end; j += 3) {
             const i0 = ix2[j] * 3, i1 = ix2[j + 1] * 3, i2 = ix2[j + 2] * 3;
             const h02 = z + f3 * p[i0 + 1] + g * p[i0 + 2], h1 = z + f3 * p[i1 + 1] + g * p[i1 + 2], h2 = z + f3 * p[i2 + 1] + g * p[i2 + 2];
             const top2 = Math.max(h02, h1, h2), foot2 = Math.min(h02, h1, h2);
@@ -66384,8 +66868,8 @@ void main(){
     for (let j = 0; j < 4; j++) {
       const ax3 = j === 0 ? b2.fx : j === 1 ? b2.fy : j === 2 ? fx2 : fy2;
       const ay2 = j === 0 ? b2.fy : j === 1 ? -b2.fx : j === 2 ? fy2 : -fx2;
-      const span7 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width2 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width2 * sine : w + width2 * cosine + length2 * sine;
-      const d = x * ax3 + y * ay2, depth2 = span7 - Math.abs(d);
+      const span8 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width2 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width2 * sine : w + width2 * cosine + length2 * sine;
+      const d = x * ax3 + y * ay2, depth2 = span8 - Math.abs(d);
       if (depth2 <= 0) return 0;
       if (depth2 < min) {
         min = depth2;
@@ -66487,8 +66971,8 @@ void main(){
   var UV = new Float64Array(3);
 
   // src/curb_fit.js
-  var span6 = RS5 / 64;
-  var step2 = span6 / 65535;
+  var span7 = RS5 / 64;
+  var step2 = span7 / 65535;
   var rays = Array.from({ length: 32 }, (_, i) => {
     const a = Math.ceil(i / 2) * Math.PI / 16 * (i % 2 ? 1 : -1);
     return [Math.cos(a), Math.sin(a)];
@@ -66903,7 +67387,7 @@ void main(){
   };
 
   // src/starting_flow.js
-  function startingFlow(world, cam, yaw, rate, radius2 = 265) {
+  function startingFlow(world, cam, yaw, rate, radius3 = 265) {
     const [x, y] = cam, fx2 = Math.sin(yaw), fy2 = Math.cos(yaw);
     const candidates = [];
     for (const r of world.regions.values()) {
@@ -66912,9 +67396,9 @@ void main(){
       let cy2 = y - r.y0;
       if (cy2 > C2 / 2) cy2 -= C2;
       if (cy2 < -C2 / 2) cy2 += C2;
-      if (cx2 < -radius2 || cx2 > RS5 + radius2 || cy2 < -radius2 || cy2 > RS5 + radius2) continue;
+      if (cx2 < -radius3 || cx2 > RS5 + radius3 || cy2 < -radius3 || cy2 > RS5 + radius3) continue;
       const cell5 = (t) => clamp2(Math.floor((t + RM) / RCELL), 0, r.gw - 1);
-      const x02 = cell5(cx2 - radius2), y02 = cell5(cy2 - radius2), x1 = cell5(cx2 + radius2), y1 = cell5(cy2 + radius2);
+      const x02 = cell5(cx2 - radius3), y02 = cell5(cy2 - radius3), x1 = cell5(cx2 + radius3), y1 = cell5(cy2 + radius3);
       const considered = /* @__PURE__ */ new Set(), gaps = /* @__PURE__ */ new Map();
       for (let j = y02; j <= y1; j++) for (let i = x02; i <= x1; i++) {
         const id2 = j * r.gw + i;
@@ -66923,7 +67407,7 @@ void main(){
           if (r.rFlags[ri2] & 78 || r.rCls[ri2] > 12 || considered.has(k)) continue;
           considered.add(k);
           const ax3 = r.px[k] - cx2, ay2 = r.py[k] - cy2, bx2 = r.px[k + 1] - cx2, by2 = r.py[k + 1] - cy2;
-          if (Math.min(ax3, bx2) > radius2 || Math.max(ax3, bx2) < -radius2 || Math.min(ay2, by2) > radius2 || Math.max(ay2, by2) < -radius2) continue;
+          if (Math.min(ax3, bx2) > radius3 || Math.max(ax3, bx2) < -radius3 || Math.min(ay2, by2) > radius3 || Math.max(ay2, by2) < -radius3) continue;
           const first = r.rStart[ri2], start = r.cum[first], end2 = r.cum[first + r.rCount[ri2] - 1];
           const length3 = r.cum[k + 1] - r.cum[k];
           if (length3 < 0.1 || end2 - start < 38) continue;
@@ -66941,7 +67425,7 @@ void main(){
             if (s31 < lo3 || s31 >= hi3) continue;
             const u = (s31 - r.cum[k]) / length3, dx3 = ax3 + (bx2 - ax3) * u, dy3 = ay2 + (by2 - ay2) * u;
             const d = Math.hypot(dx3, dy3);
-            if (d < 31 || d > radius2) continue;
+            if (d < 31 || d > radius3) continue;
             if (dx3 + cx2 < 0 || dy3 + cy2 < 0 || dx3 + cx2 >= RS5 || dy3 + cy2 >= RS5) continue;
             const front2 = (dx3 * fx2 + dy3 * fy2) / d;
             const order = d * (1 - 0.44 * front2) + hash2(seed2, q * 5) * 24;
@@ -67373,8 +67857,8 @@ void main(){
       c2.v += clamp2(vt - c2.v, -8 * dt, 2.6 * dt);
       c2.stuck = c2.v < 0.4 && !c2.waiting ? c2.stuck + dt : 0;
       c2.s += c2.dir * c2.v * dt;
-      const radius2 = (c2.variant ? 0.36 : 0.33) * c2.sy;
-      c2.wheelTurn = (c2.wheelTurn + c2.v * dt / radius2) % (2 * Math.PI);
+      const radius3 = (c2.variant ? 0.36 : 0.33) * c2.sy;
+      c2.wheelTurn = (c2.wheelTurn + c2.v * dt / radius3) % (2 * Math.PI);
       if (c2.dir > 0 ? c2.s >= b2 : c2.s <= a) {
         if (c2.next === void 0) c2.next = this.choose(c2);
         if (!c2.next && reg.rFlags[c2.ri] & 1) {
@@ -67581,10 +68065,10 @@ void main(){
     }
     const l = path.length;
     if (l < 3) return 0;
-    const sample = path[Math.max(l - 9, 0)], span7 = d - sample[2];
+    const sample = path[Math.max(l - 9, 0)], span8 = d - sample[2];
     const offset3 = Math.cos(yaw) * (sample[0] - x) - Math.sin(yaw) * (sample[1] - y);
-    const k = Math.min(1, span7 / (0.51 * length3));
-    return k * Math.max(-0.65, Math.min(0.65, offset3 * length3 / Math.max(1, span7 * span7)));
+    const k = Math.min(1, span8 / (0.51 * length3));
+    return k * Math.max(-0.65, Math.min(0.65, offset3 * length3 / Math.max(1, span8 * span8)));
   }
   function wakeSurface() {
     const rows6 = 23, cols2 = 4, geo = new Yt(), p = [], indices = [];
@@ -67787,13 +68271,13 @@ void main(){
   var gold2 = [0.973, 0.55, 0.042];
   var rose = [0.518, 0.209, 0.168];
   function gullShape(near2 = true) {
-    const vertices = [], normal3 = [], tint = [], index3 = [], span7 = [];
+    const vertices = [], normal3 = [], tint = [], index3 = [], span8 = [];
     const vertex4 = (p, n6, c2, j = 0) => {
       const i = vertices.length / 3, k = 1 / (Math.hypot(...n6) || 1);
       vertices.push(...p);
       normal3.push(n6[0] * k, n6[1] * k, n6[2] * k);
       tint.push(...c2);
-      span7.push(j);
+      span8.push(j);
       return i;
     };
     const quad = (a, b2, c2, d) => index3.push(a, b2, c2, a, c2, d);
@@ -67935,9 +68419,9 @@ void main(){
       p: new Float32Array(vertices),
       n: new Float32Array(normal3),
       tint: new Float32Array(tint),
-      joints: new Int8Array(span7),
+      joints: new Int8Array(span8),
       tri: new Uint16Array(index3),
-      count: span7.length
+      count: span8.length
     };
   }
 
@@ -68086,9 +68570,9 @@ void main(){
       this.low = g.qualityName === "low" || g.software;
       this.reach = this.low ? 184 : 322;
     }
-    open(x, y, radius2) {
+    open(x, y, radius3) {
       const w = this.fleet.game.world;
-      return w.sdfAt(x, y) < -radius2 && w.levelAt(x, y) < 0.86 && (!w.zone || w.zoneAt(x, y) < -115);
+      return w.sdfAt(x, y) < -radius3 && w.levelAt(x, y) < 0.86 && (!w.zone || w.zoneAt(x, y) < -115);
     }
     circle(count, weight) {
       const { anchor: a, map: cam } = this;
@@ -68137,7 +68621,7 @@ void main(){
     // Additional foraging groups fixed to the map, independent of the
     // observer and of the ferry timetable. Water distance bounds the orbit.
     coastal() {
-      const span7 = 414, cam = this.map, a = this.anchor;
+      const span8 = 414, cam = this.map, a = this.anchor;
       if ((cam[0] - 217391) ** 2 + (cam[1] - 126785) ** 2 < (this.reach + 74) ** 2 && this.open(217391, 126785, 88)) {
         a.x = 217391;
         a.y = 126785;
@@ -68147,11 +68631,11 @@ void main(){
         a.z = 7.1;
         this.circle(this.low ? 3 : 4, 1);
       }
-      const x02 = Math.floor(cam[0] / span7), y02 = Math.floor(cam[1] / span7);
+      const x02 = Math.floor(cam[0] / span8), y02 = Math.floor(cam[1] / span8);
       for (let i = x02 - 1; i <= x02 + 1; i++) for (let j = y02 - 1; j <= y02 + 1; j++) {
         const k = frac(19.23 * sin2(i * 46.139 + j * 7.231));
         if (k > 0.57) continue;
-        const x = span7 * (i + 0.243 + 0.514 * frac(13.74 * k)), y = span7 * (j + 0.243 + 0.514 * frac(5.31 * k));
+        const x = span8 * (i + 0.243 + 0.514 * frac(13.74 * k)), y = span8 * (j + 0.243 + 0.514 * frac(5.31 * k));
         if ((x - cam[0]) ** 2 + (y - cam[1]) ** 2 > (this.reach + 107) ** 2) continue;
         const w = this.fleet.game.world;
         const sea = -w.sdfAt(x, y);
@@ -71236,12 +71720,12 @@ void main(){
       for (const h of [0.4, 1.63]) rod(low(h), low(h + 0.074), 0.129, h < 1 ? grey3 : band3);
       const top2 = high(0.438);
       rod(high(0.363), high(0.489), 0.113, zinc3);
-      const span7 = Math.hypot(x - q[0], y - q[1]);
+      const span8 = Math.hypot(x - q[0], y - q[1]);
       wire2(top2, center2, 0.065, 0.026);
       wire2(high(0.18), plus(q, 0.176), 0.045, 0.018);
       for (let k = 0; k < 4; k++) {
-        const u = (0.328 + 0.067 * k) / span7;
-        rod(interp(top2, center2, u), interp(top2, center2, u + 0.027 / span7), 0.077, ceramic, 0.041);
+        const u = (0.328 + 0.067 * k) / span8;
+        rod(interp(top2, center2, u), interp(top2, center2, u + 0.027 / span8), 0.077, ceramic, 0.041);
       }
     }
     rod(plus(q, 0.018), center2, 0.015, grey3);
@@ -75894,6 +76378,7 @@ void main() {
       }
       if (!this.dayPass && !this.software && (this.roadSun || this.quality.streetR) && params.get("contact") !== "0" && params.get("traffic") !== "0") this.roadContacts = new RoadContacts(this.U);
       this.initShadow();
+      if (this.dayPass && this.shadowOn && !this.roadSun && !this.touch && !this.software && (this.qualityName === "med" || this.qualityName === "high") && params.get("districtSun") !== "0") this.districtSun = new DistrictSun(this);
       setLoad("Waking the terrain crew", 0.66);
       const cores = navigator.hardwareConcurrency || 4, memGB = navigator.deviceMemory || 8;
       const nW = this.software ? 1 : Math.max(1, Math.min(this.quality.workers, cores - 2, memGB < 8 ? 2 : 8));
@@ -76059,7 +76544,13 @@ void main() {
       dt.type = xn;
       dt.compareFunction = ku;
       dt.magFilter = dt.minFilter = ye;
-      this.shadowRT = new je(width3, S2, { depthTexture: dt, depthBuffer: true, stencilBuffer: false, generateMipmaps: false });
+      this.shadowRT = new je(width3, S2, {
+        format: Rl,
+        depthTexture: dt,
+        depthBuffer: true,
+        stencilBuffer: false,
+        generateMipmaps: false
+      });
       this.shadowS = S2;
       const Rs2 = this.shadowR = this.roadSun ? ROAD_SUN_RADIUS : S2 >= 4096 ? 210 : 170;
       this.shadowD = 700;
@@ -76150,6 +76641,7 @@ void main() {
         U.uShadowMat2.value.copy(this.shadowM2).multiply(this.sv.T.makeTranslation(c2[0] - c02[0], c2[1] - c02[1], c2[2] - c02[2]));
       }
       if (!far) this.shadowFar = false;
+      this.districtSun?.draw(this, agl);
     }
     shadowPass(k, agl) {
       const U = this.U, p = this.player, c2 = p.camC, v2 = this.sv, S2 = this.shadowS;
@@ -77256,6 +77748,8 @@ void main() {
         const close = this.northVisit?.berth ? 0.132 : this.northVisit?.ride ? 0.09 : this.gardenTrip?.heading !== void 0 ? 0.14 : p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5 - 0.26 * (this.walkers?.close || 0), 40);
         const near2 = parkedNearPlane(p, cam, monumentClip(p.camMap, U.uHistoric.value, close));
         const saved = drawRanges(this, near2, nearFar, split, post2, this.sharedDepth);
+        this.drawCalls += this.districtSun?.calls || 0;
+        this.drawTris += this.districtSun?.tris || 0;
         this.drawCalls += weatherDraw + (berth?.calls || 0) + (mirror2?.calls || 0) + (this.carProbe?.calls || 0);
         this.drawTris += weatherDraw + (berth?.triangles || 0) + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0);
         if (post2) {
