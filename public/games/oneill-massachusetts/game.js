@@ -15988,6 +15988,103 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return lip + (Math.max(h, lip) - lip) * smooth(s31 / 3.3) + (h - Math.max(h, lip)) * smooth((s31 - 5) / 4);
   }
 
+  // src/navy_shore.js
+  var west = [
+    -24,
+    -119,
+    82,
+    -109,
+    80.29,
+    -55.87,
+    51,
+    -27,
+    -65,
+    52.5,
+    -92.37,
+    54.62,
+    -115.72,
+    39.65,
+    -131.42,
+    28.72,
+    -133.56,
+    25.39,
+    -139.65,
+    15.56,
+    -147.82,
+    19.64,
+    -152.48,
+    16.74,
+    -162.16,
+    10.74,
+    -161.41,
+    -4.05,
+    -40.92,
+    -78.81,
+    -31.61,
+    -84.59,
+    -25.24,
+    -88.53,
+    -24.77,
+    -92.51
+  ];
+  var east2 = [
+    45,
+    37,
+    67,
+    7,
+    101,
+    -33,
+    105,
+    -74,
+    140,
+    -110,
+    169,
+    -85,
+    164,
+    14,
+    123,
+    64,
+    107.64,
+    84.97,
+    89.16,
+    70.4,
+    83.75,
+    66.39,
+    81.26,
+    69.49,
+    66.43,
+    56.71,
+    68.91,
+    53.64,
+    56.37,
+    43.09
+  ];
+  var yardX = 216590;
+  var yardY = 128109;
+  function berthArea(x, y, size2 = 0) {
+    return x + size2 > 216425 && x < 216762 && y + size2 > 127987 && y < 128204;
+  }
+  var survey2;
+  function slipDistance(x, y) {
+    if (!survey2) {
+      survey2 = { water: {
+        nR: 2,
+        nV: (west.length + east2.length) / 2,
+        rings: new Uint32Array([0, west.length / 2, west.length / 2, east2.length / 2]),
+        pv: new Float32Array([...west, ...east2]),
+        grid: null
+      } };
+    }
+    return streetsWater(survey2, x - yardX, y - yardY);
+  }
+  function slipShore(x, y, s31) {
+    const cut2 = slipDistance(x, y);
+    if (cut2 >= 10) return s31;
+    if (cut2 >= s31) return s31;
+    const a = Math.max(0, cut2 / 10);
+    return cut2 + (s31 - cut2) * (a * a * (3 - 2 * a));
+  }
+
   // src/mills_data.js
   var MILLS = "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";
 
@@ -17270,19 +17367,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const sx3 = X2 + o.vx * o.len * side2, sy3 = Y3 + o.vy * o.len * side2;
       const ex2 = sx3 - tx2 * back2, ey2 = sy3 - ty2 * back2;
       const n6 = Math.max(2, Math.ceil(back2 / 1.5)), ps2 = [];
-      let foot2 = 1e9, shows = 0, road3 = false;
+      let foot2 = 1e9, shows = 0, road4 = false;
       for (let k = 0; k <= n6; k++) {
         const f3 = k / n6, x = sx3 + (ex2 - sx3) * f3, y = sy3 + (ey2 - sy3) * f3;
         const tp2 = wayPoint(reg, ri2, base3 + sg * Math.max(0, st - back2 * f3), _ab5)[2] + 0.3;
         world.groundH(x, y, true);
-        if (world.g.road >= 0 && world.g.edge < 0.2) road3 = true;
+        if (world.g.road >= 0 && world.g.edge < 0.2) road4 = true;
         const gh = world.groundH(x + side2 * o.vx * 0.6, y + side2 * o.vy * 0.6, true);
-        if (world.g.road >= 0 && world.g.edge < 0.3 && world._nr.z < tp2 - 2.3) road3 = true;
+        if (world.g.road >= 0 && world.g.edge < 0.3 && world._nr.z < tp2 - 2.3) road4 = true;
         foot2 = Math.min(foot2, gh);
         shows = Math.max(shows, tp2 - gh);
         ps2.push([x, y, tp2]);
       }
-      if (road3 || shows < 0.6) continue;
+      if (road4 || shows < 0.6) continue;
       for (let k = 0; k < n6; k++) o.wings.push([ps2[k][0], ps2[k][1], ps2[k + 1][0], ps2[k + 1][1], ps2[k][2], ps2[k + 1][2], foot2 - 0.5, foot2 - 0.5, side2]);
     }
     return true;
@@ -17720,9 +17817,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     cum[a] = cum[b2] - Math.hypot(X2 - px2[b2], Y3 - py2[b2]);
     return true;
   }
-  function pairedGrade(reg, road3, mx2, my2, z) {
+  function pairedGrade(reg, road4, mx2, my2, z) {
     const pair = reg.rimPair;
-    if (!pair || !pair.roads.includes(road3)) return z;
+    if (!pair || !pair.roads.includes(road4)) return z;
     const dx3 = mx2 - pair.x, dy3 = my2 - pair.y, s31 = -pair.ny * dx3 + pair.nx * dy3;
     if (Math.abs(s31) >= 16) return z;
     const [a, b2] = s31 < 0 ? pair.approach : pair.deck;
@@ -17775,13 +17872,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const roads = starts.map((a) => reg.segR[a]);
       const group = { roads, x: px2[joint] + reg.x0, y: py2[joint] + reg.y0 };
       reg.junctionFans ?? (reg.junctionFans = /* @__PURE__ */ new Map());
-      for (const road3 of roads) reg.junctionFans.set(road3, group);
+      for (const road4 of roads) reg.junctionFans.set(road4, group);
     }
     const approach = find(1, 17, 216690.1, 126914.45, -3.3, 216765.15, 126843.1, 2.85);
     if (approach >= 0 && matches(approach + 15, 216768.55, 126848.7, 2.5)) {
-      const east7 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
-      const west3 = find(4, 2, 216736.85, 126861.7, 2.95, 216765.15, 126843.1, 2.85);
-      if (east7 >= 0 && west3 >= 0 && matches(east7 + 1, 216790.6, 126825.25, 2.85)) fan(approach + 16, approach, east7, west3);
+      const east9 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
+      const west4 = find(4, 2, 216736.85, 126861.7, 2.95, 216765.15, 126843.1, 2.85);
+      if (east9 >= 0 && west4 >= 0 && matches(east9 + 1, 216790.6, 126825.25, 2.85)) fan(approach + 16, approach, east9, west4);
     }
     const through = find(4, 3, 214583.94, 126940.81, 2.75, 214620.47, 126937.78, 3.8);
     if (through >= 0 && matches(through + 1, 214602.13, 126938.9, 3.3)) {
@@ -17792,18 +17889,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     if (lower2 >= 0 && matches(lower2 + 7, 209629.91, 165305.79, 17.3)) reg.apronDecks = [lower2];
     const tube = find(0, 13, 87757.75, 99162.5, 22.05, 87659.35, 99307, 19.15, false, true);
     if (tube >= 0) {
-      const road3 = find(0, 16, 87659.35, 99307, 19.15, 87512.7, 99557.1, 18.3);
+      const road4 = find(0, 16, 87659.35, 99307, 19.15, 87512.7, 99557.1, 18.3);
       const over = find(1, 19, 87684.9, 99248.5, 22.4, 87512.7, 99557.1, 18.3);
-      if (road3 >= 0 && over >= 0 && matches(tube + 11, 87668.1, 99294.16, 20.9) && matches(road3 + 1, 87653.92, 99316.26, 18.1) && matches(road3 + 2, 87650.3, 99322.44, 17.55) && matches(over + 6, 87664.3, 99302.65, 22.4) && matches(over + 7, 87660.3, 99317.5, 22.05)) {
+      if (road4 >= 0 && over >= 0 && matches(tube + 11, 87668.1, 99294.16, 20.9) && matches(road4 + 1, 87653.92, 99316.26, 18.1) && matches(road4 + 2, 87650.3, 99322.44, 17.55) && matches(over + 6, 87664.3, 99302.65, 22.4) && matches(over + 7, 87660.3, 99317.5, 22.05)) {
         const b2 = tube + 12;
         for (const plane of [px2, py2, pz]) {
-          const left2 = plane[road3 + 1], right2 = plane[road3 + 2];
-          plane[b2] = plane[road3] = mix(left2, right2, 0.5);
-          plane[road3 + 1] = mix(left2, right2, 0.75);
+          const left2 = plane[road4 + 1], right2 = plane[road4 + 2];
+          plane[b2] = plane[road4] = mix(left2, right2, 0.5);
+          plane[road4 + 1] = mix(left2, right2, 0.75);
         }
         cum[b2] = cum[b2 - 1] + Math.hypot(px2[b2] - px2[b2 - 1], py2[b2] - py2[b2 - 1]);
-        cum[road3] = mix(cum[road3 + 1], cum[road3 + 2], 0.5);
-        cum[road3 + 1] = mix(cum[road3], cum[road3 + 2], 0.5);
+        cum[road4] = mix(cum[road4 + 1], cum[road4 + 2], 0.5);
+        cum[road4 + 1] = mix(cum[road4], cum[road4 + 2], 0.5);
       }
     }
     const exit = find(1, 15, 154746.75, 120205.5, 167.9, 154845.6, 119943.8, 169.1);
@@ -17850,9 +17947,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const z = project4(branch2, ramp), end2 = branch2 + 6;
         for (let q = branch2; q < end2; q++) pz[q] = mix(z, pz[end2], (cum[q] - cum[branch2]) / (cum[end2] - cum[branch2]));
       }
-      const north7 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
+      const north8 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
       const cross5 = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
-      if (north7 >= 0 && cross5 >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross5 + 8, 216672.7, 126973.95, 5.65) && matches(cross5 + 9, 216645.18, 126993.82, 6.4) && matches(north7 + 1, 216674, 126998.65, 5.3)) {
+      if (north8 >= 0 && cross5 >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross5 + 8, 216672.7, 126973.95, 5.65) && matches(cross5 + 9, 216645.18, 126993.82, 6.4) && matches(north8 + 1, 216674, 126998.65, 5.3)) {
         const a = ramp + 1, b2 = ramp + 7, z = project4(b2, cross5 + 8);
         const run = cum[b2] - cum[b2 - 1];
         const grade = (pz[cross5 + 9] - pz[cross5 + 8]) / (cum[cross5 + 9] - cum[cross5 + 8]);
@@ -17872,9 +17969,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         turn.push(0);
         reg.rampBend = { start: ramp, turn };
-        reg.joinedBeds = [ramp, north7];
-        pz[north7] = pz[b2];
-        reg.rampContinuation = north7;
+        reg.joinedBeds = [ramp, north8];
+        pz[north8] = pz[b2];
+        reg.rampContinuation = north8;
       }
     }
     const pike = find(0, 4, 218853.95, 128635.8, 4.25, 218798.8, 128562.6, 8.4);
@@ -18078,15 +18175,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return z + (other - z) * 0.5 * width3 * same * core2 * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge7)));
   }
   function salemCut(list) {
-    let south5 = null, north7 = false;
+    let south5 = null, north8 = false;
     for (const w of list) {
       const a = w.p[0], b2 = w.p[w.p.length - 1];
       if (w.src === "cut" && w.s === -1 && w.p.length === 46 && b2[0] === 220775.04 && b2[1] === 143879.68 && b2[2] === 35.91) south5 = w;
-      else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north7 = true;
+      else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north8 = true;
       else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list;
     }
-    if (!south5 || !north7) return list;
-    const west3 = [
+    if (!south5 || !north8) return list;
+    const west4 = [
       [220684.02, 143830.44, 38.62, 41.29],
       [220687.1, 143833, 38.51, 41.32],
       [220693.25, 143838.12, 38.28, 41.39],
@@ -18128,7 +18225,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [220830.64, 143966.91, 36.04, 41.14],
       [220837.88, 143976.61, 36.36, 41.15]
     ];
-    const east7 = [
+    const east9 = [
       [220776.6, 143877.97, 35.91, 41.14],
       [220778.86, 143879.2, 35.94, 41.12],
       [220781.47, 143882.35, 35.92, 41.12],
@@ -18159,10 +18256,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [220858.93, 143969.72, 36.78, 41.2]
     ];
     const joined = list.map((w) => {
-      if (w === south5) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east7[0]]) };
+      if (w === south5) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east9[0]]) };
       return w;
     });
-    return joined.concat([{ p: west3, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east7, s: -1, m: 0, c: 0.28, src: "cut" }]);
+    return joined.concat([{ p: west4, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east9, s: -1, m: 0, c: 0.28, src: "cut" }]);
   }
   function huntsLevel(x, y, level, pool) {
     if (!(pool > 0) || level <= pool || x < 134900 || x > 135600 || y < 162e3 || y > 162700) return level;
@@ -18512,7 +18609,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // A seawall's land side is land however the water map has it: within SEA_PAD of the wall the distance is at least the
     // distance to the wall (this._swHit keeps the seawall found, for groundH).
     sdfAt(mx2, my2) {
-      const s31 = this._sdfAt(mx2, my2);
+      let s31 = this._sdfAt(mx2, my2);
+      if (berthArea(mx2, my2)) s31 = slipShore(mx2, my2, s31);
       const sw = this._swHit = this.walls && this.walls.seaCells.size ? this._seaNear(mx2, wrapY(my2)) : null;
       return sw && sw.land > 0 && s31 < sw.sd ? s31 + (sw.sd - s31) * sw.land : s31;
     }
@@ -21406,6 +21504,56 @@ vec3 bankStone(vec2 p,float w) {
 `
   );
 
+  // src/navy_water.js
+  var NAVY_WATER = (
+    /* glsl */
+    `
+uniform mat4 uBerthMap;
+uniform vec2 uBerth;
+float waterline(vec2 p){
+  // Aft undercut, near-parallel midsection and the fine entrance
+  // of the two hulls. Coordinates are longitudinal and transverse.
+  vec2 a=p-vec2(216525.3584,128131.5542);
+  vec2 b=p-vec2(216695.1203,128107.3778);
+  a=mat2(.839736,.542995,-.542995,.839736)*a;
+  b=mat2(-.659640,-.751582,.751582,-.659640)*b;
+  float aft=-a.x;
+  float wa=6.47-1.4*smoothstep(3.,23.,aft)-2.06*smoothstep(18.,30.,aft);
+  wa-=1.291*smoothstep(8.,20.,a.x)+5.19*smoothstep(18.,26.4,a.x);
+  float frigate=max(abs(a.y)-wa,max(a.x-26.13,aft-27.31));
+  float wb=5.76-2.41*smoothstep(14.,54.,-b.x)-3.27*smoothstep(52.9,55.96,-b.x);
+  wb-=1.13*smoothstep(3.,41.,b.x)+4.61*smoothstep(29.,54.95,b.x);
+  float destroyer=max(abs(b.y)-wb,max(b.x-53.07,-b.x-55.55));
+  return min(frigate,destroyer);
+}
+float hullReflection(vec3 ray,vec3 up,vec3 Nw,float dist,float wall,
+                     float variance,inout vec3 sky){
+  vec4 a=uBerthMap*vec4(ray,1.);
+  if(a.w<.01)return 0.;
+  vec2 uv=.5+.5*a.xy/a.w;
+  vec3 warped=reflect(reflect(ray,Nw),up);
+  vec4 b=uBerthMap*vec4(warped,0.);
+  float path=clamp((max(wall,0.)+1.24)/(dist+.946*max(wall,0.)+1.53),.026,.79);
+  vec2 drift=.5*(b.xy/max(a.w*.65,b.w)-a.xy/a.w);
+  uv+=path*clamp(drift,vec2(-.19),vec2(.19));
+  float fade=smoothstep(.006,.054,min(.5-abs(uv.x-.5),.5-abs(uv.y-.5)));
+  if(fade<=.001)return 0.;
+  vec2 slope=(uBerthMap*vec4(up,0.)).xy;
+  vec2 spread=slope*inversesqrt(max(.0001,dot(slope,slope)));
+  float blur=path*(.007+sqrt(variance)*.69);
+  float lod=clamp(log2(max(1.,blur*.524/uBerth.y)),0.,3.5);
+  vec2 shift=spread*min(.032,blur);
+  vec4 lit=textureLod(uWebMask,uv,lod)*.48;
+  lit+=.26*(textureLod(uWebMask,uv+shift,lod)+textureLod(uWebMask,uv-shift,lod));
+  vec3 light=lit.rgb/max(.043,lit.a);
+  float weight=lit.a*fade*uBerth.x;
+  vec3 bounced=4.2*light*light*vec3(.88,.94,1.);
+  sky=mix(sky,bounced,weight*.951);
+  return weight;
+}
+`
+  );
+
   // src/freedom_walk.js
   var FREEDOM_WALK = (
     /* glsl */
@@ -21711,8 +21859,8 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
     return { points: points2, edges };
   }
   var core = lot([272, 143], [573, 143], [573, 413], [214, 413], [214, 201], [223, 175], [241, 157]);
-  var west = lot([214, 376], [326, 376], [326, 414], [243, 432], [226, 426], [214, 410]);
-  var east2 = lot([447, 379], [573, 379], [573, 440], [539, 434], [447, 412]);
+  var west2 = lot([214, 376], [326, 376], [326, 414], [243, 432], [226, 426], [214, 410]);
+  var east3 = lot([447, 379], [573, 379], [573, 440], [539, 434], [447, 412]);
   var avenue = lot([513, 143], [836, 143], [860, 155], [570, 310], [513, 308]);
   var lawn = lot([452, 239], [555, 301], [555, 412], [420, 391]);
   var island = lot([474, 242], [478, 219], [577, 215], [581, 256], [514, 283]);
@@ -21749,7 +21897,7 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
   var greens = [lawn, island, treeLine, southRow, lawnEdge, lane, mall, cap];
   function parkPatch(x, y) {
     const here = (o) => inside(o, x, y);
-    const border = Math.max(here(core), here(avenue), here(west), here(east2));
+    const border = Math.max(here(core), here(avenue), here(west2), here(east3));
     const path = walkDistance(x, y);
     const turf = Math.max(...greens.map(here));
     const pool = Math.max(here(water), here(neck));
@@ -21776,7 +21924,7 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
   if(abs(m.x-214910.)<115. && abs(m.y-125617.)<110. && dist<1370. &&
      uSunCol.r>.06 && (int(uHistoric+.5)&8)!=0){
     vec2 cp=mat2(${cs2},-${sn2},${sn2},${cs2})*(m-vec2(${origin[0]},${origin[1]}));
-${shaderPatch([core, west, east2, avenue], "marginC")}
+${shaderPatch([core, west2, east3, avenue], "marginC")}
     float aaC=clamp(fp*.53,.011,.77);
     float square=smoothstep(-aaC,aaC,marginC)*(1.-smoothstep(915.,1370.,dist));
     square*=surfaceDaylight()*(1.-paved)*(1.-bed);
@@ -25954,17 +26102,17 @@ vec3 farBough(vec3 p, float d, float pine) {
         const u = Math.cos(a), v2 = Math.sin(a), lean = 1.52 * Math.cos(3.23 * j + 4.56 * i);
         const start = part.length;
         for (let k = 0; k < 4; k++) {
-          const up7 = k >> 1, side2 = (k & 1) * 2 - 1;
-          const dx3 = x + side2 * w * u - v2 * lean * (up7 - 0.35);
-          const dz = z + side2 * w * v2 + u * lean * (up7 - 0.35);
+          const up8 = k >> 1, side2 = (k & 1) * 2 - 1;
+          const dx3 = x + side2 * w * u - v2 * lean * (up8 - 0.35);
+          const dz = z + side2 * w * v2 + u * lean * (up8 - 0.35);
           const scale2 = Math.min(1, 16.99 / Math.hypot(dx3, dz));
-          pos.push(dx3 * scale2, up7 ? h : -1.85, dz * scale2);
-          const N3 = new C(0.34 * x / Math.max(1, r) + 0.82 * side2 * u, up7 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side2 * v2).normalize();
+          pos.push(dx3 * scale2, up8 ? h : -1.85, dz * scale2);
+          const N3 = new C(0.34 * x / Math.max(1, r) + 0.82 * side2 * u, up8 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side2 * v2).normalize();
           nor.push(...N3.toArray());
           part.push(2);
-          const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up7;
+          const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up8;
           col.push(0.042 * gain, 0.084 * gain, 0.023 * gain);
-          uv2.push(side2 > 0 ? 0.992 : 8e-3, up7 ? 0.992 : 8e-3, i);
+          uv2.push(side2 > 0 ? 0.992 : 8e-3, up8 ? 0.992 : 8e-3, i);
           axes2.push(u, 0, v2);
         }
         indices.push(start, start + 2, start + 1, start + 1, start + 2, start + 3);
@@ -26196,15 +26344,15 @@ vec3 farBough(vec3 p, float d, float pine) {
         const topWidth = limit4(end2, width3), bottomWidth = limit4(root.clone(), width3);
         const id2 = attributes.aTuv.length / 2;
         for (let k = 0; k < 4; k++) {
-          const right2 = k & 1, up7 = k >> 1, sgn = right2 ? 1 : -1;
-          const off = (up7 ? end2 : root).clone().sub(root).addScaledVector(side2, sgn * (up7 ? topWidth : bottomWidth));
+          const right2 = k & 1, up8 = k >> 1, sgn = right2 ? 1 : -1;
+          const off = (up8 ? end2 : root).clone().sub(root).addScaledVector(side2, sgn * (up8 ? topWidth : bottomWidth));
           const normal3 = dir.clone().addScaledVector(top2, 0.62).addScaledVector(side2, sgn * 0.45).normalize();
           attributes.position.push(...root.toArray());
           attributes.aOff.push(...off.toArray());
           attributes.normal.push(...normal3.toArray());
           attributes.aCol.push(1, 1, 1);
-          attributes.aWind.push(wind2.getX(b2), up7 ? 0.84 : wind2.getY(b2));
-          attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up7 ? 0.994 : 2e-3) / 2);
+          attributes.aWind.push(wind2.getX(b2), up8 ? 0.84 : wind2.getY(b2));
+          attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up8 ? 0.994 : 2e-3) / 2);
         }
         idx.push(id2, id2 + 1, id2 + 3, id2, id2 + 3, id2 + 2);
         ends.push(b2);
@@ -29852,7 +30000,8 @@ uniform float uWaterDepth;   // 1 when its alpha is 2 x the water's depth in met
 ${APRON_HEAD}
 uniform sampler2D uLc;       // NOAA C-CAP 2016 land cover, one ground kind per square metre (bake/c11_landcover.py)
 uniform float uRealRoads;    // 1 when every street is in the road data (no invented street pattern on distant towns)
-uniform sampler2D uWebMask;
+uniform sampler2D uWebMask; // Overview cutout or daylight pier reflection, mutually exclusive.
+${NAVY_WATER}
 #ifdef TERRAIN_COARSE
 // These tiles carry none of the local maps. Compile their lookups out entirely.
 const float uHasTun = 0.0, uHasShore = 0.0, uHasLc = 0.0, uLcAO = 0.0, uHasRoad = 0.0;
@@ -31369,6 +31518,14 @@ ${WOODLAND_SNOW}
     float elevation=dot(reflect(-V,Nw),up);
     vec3 airmix=mix(uAmbIrr*vec3(.42,.53,.58),uSkyRefl,smoothstep(-.03,.31,elevation));
     refl=mix(refl,airmix,daySurface*(.08+.23*smoothstep(.04,.24,sqrt(var))));
+    float shipImage=0.,shipContact=0.;
+    if(uBerth.x>.001 && daySurface>.0 && abs(m.x-216609.)<319. && abs(m.y-128119.)<286.){
+      float wall=waterline(m);
+      shipContact=uBerth.x*(1.-smoothstep(-.23,3.36,wall));
+      shipImage=hullReflection(vRel,up,Nw,dist,wall,var,refl);
+      spec*=1.-shipImage*.923;
+      fres=mix(fres,max(fres,.188),shipImage);
+    }
     vec3 wE = sunE * max(dot(Nw, Ld), 0.0) + uAmbIrr;
     wE*=1.-daySurface*.49*(1.-sh);
     vec3 wsurf = wcol * wE * (1.0 - fres) + refl * fres + sunE * spec * sh;
@@ -31401,8 +31558,10 @@ ${WOODLAND_SNOW}
       float edge=smoothstep(.065,.34,crest)*(1.-fres)*smoothstep(.16,1.2,depthM)*(1.-.7*lee);
       wsurf+=daySurface*edge*sh*sunE*mix(vec3(.006,.021,.014),vec3(.007,.043,.055),salt);
     }
+    wsurf*=1.-.563*shipContact;
     col = mix(col, wsurf, water * (1.0 - iceW));
     float shine=(.086+.74*fres)*water*(1.-iceW)*(1.-froth);
+    shine*=1.-.894*shipImage;
     if (shine>.02) surfaceTag=3.+shine;
   }
 
@@ -36259,9 +36418,9 @@ void main(){
     for (let i = 0; i < curb.length; i += 5) {
       const id2 = curb[i], j = 16 * id2;
       const y = curb[i + 2], z = curb[i + 3];
-      const xyz = [curb[i + 1], inv[5] * y + inv[6] * z, inv[9] * y + inv[10] * z];
+      const xyz2 = [curb[i + 1], inv[5] * y + inv[6] * z, inv[9] * y + inv[10] * z];
       const scale2 = m.geometry.attributes.aInst.getY(id2) === 28 ? Math.min(20, Math.max(1, curb[i + 4])) / Math.hypot(src[j], src[j + 1], src[j + 2]) : 1;
-      const edit = { a: src, b: src, j, k: j, day: xyz, night: [src[j + 12], src[j + 13], src[j + 14]] };
+      const edit = { a: src, b: src, j, k: j, day: xyz2, night: [src[j + 12], src[j + 13], src[j + 14]] };
       if (scale2 !== 1) {
         edit.arm = [src[j], src[j + 1], src[j + 2]];
         edit.extended = edit.arm.map((q) => q * scale2);
@@ -36970,7 +37129,7 @@ void main(){
     const geo = readModels(data, postShapes, meshStart(count));
     if (!geo || geo.offset !== data.byteLength) return;
     const bins = /* @__PURE__ */ new Map(), sites2 = [];
-    let west3 = Infinity, east7 = -Infinity, south5 = Infinity, north7 = -Infinity;
+    let west4 = Infinity, east9 = -Infinity, south5 = Infinity, north8 = -Infinity;
     for (let i = 0; i < count; i++) {
       const j = 8 + i * 10;
       const x = postX + (src.getUint32(j, true) & 16777215) * 0.01;
@@ -36986,13 +37145,13 @@ void main(){
       const post2 = { x, y, h, yaw, base: base3, style, pole: shaft[slot2], known: !!(flags & 32) };
       list.push(post2);
       sites2.push(post2);
-      west3 = Math.min(west3, x);
-      east7 = Math.max(east7, x);
+      west4 = Math.min(west4, x);
+      east9 = Math.max(east9, x);
       south5 = Math.min(south5, y);
-      north7 = Math.max(north7, y);
+      north8 = Math.max(north8, y);
     }
     function nearby(x, y, r, callback) {
-      if (x + r < west3 || x - r > east7 || y + r < south5 || y - r > north7) return;
+      if (x + r < west4 || x - r > east9 || y + r < south5 || y - r > north8) return;
       const x02 = Math.floor((x - r) / cell2), x1 = Math.floor((x + r) / cell2);
       const y02 = Math.floor((y - r) / cell2), y1 = Math.floor((y + r) / cell2);
       for (let j = y02; j <= y1; j++) for (let i = x02; i <= x1; i++) {
@@ -37013,7 +37172,7 @@ void main(){
       });
       return closest;
     }
-    return { models: geo.models, sites: sites2, count, nearby, match, west: west3, east: east7, north: north7, south: south5 };
+    return { models: geo.models, sites: sites2, count, nearby, match, west: west4, east: east9, north: north8, south: south5 };
   }
   async function loadPosts() {
     if (typeof DecompressionStream === "undefined") return;
@@ -38112,7 +38271,7 @@ void main(){
   function fleetCar(style) {
     const { pos, nor, mat, poly, surface } = panelKit();
     const sedan = style === 0, sport = style === 1, wagon = style === 2, truck = style === 3, tall = !!(style & 1);
-    const up7 = [0, 1, 0], down = [0, -1, 0];
+    const up8 = [0, 1, 0], down = [0, -1, 0];
     const L2 = tall ? 2.29 : 2.31, W3 = tall ? 0.935 : 0.91, H2 = tall ? 1.09 : 0.955;
     const wheel = tall ? { zf: -1.38, zr: 1.36, r: 0.36, x: 0.8, w: 0.24, arch: 0.433 } : { zf: -1.4, zr: 1.36, r: 0.33, x: 0.775, w: 0.23, arch: 0.402 };
     const { zf: zf2, zr: zr2, r, arch: arch2 } = wheel;
@@ -38204,7 +38363,7 @@ void main(){
         U.length - 1,
         cuts[k + 1] - j02,
         (u, v2, i, j) => hood(U[i], Z[j02 + j]),
-        up7,
+        up8,
         (u, v2, i, j) => {
           const z = (Z[j02 + j] + Z[j02 + j + 1]) * 0.5;
           if (k !== 1 || z > wind2 && z < hatch) return truck && k === 2 ? CLAD2 : PAINT2;
@@ -38257,7 +38416,7 @@ void main(){
           const p = rail(u, 1);
           p[0] -= v2 * s31 * 0.041;
           return p;
-        }, up7, truck ? CLAD2 : HUB2);
+        }, up8, truck ? CLAD2 : HUB2);
       }
       for (const h of [tall ? 0.108 : 0.241, truck ? 0.61 : tall ? 0.926 : 0.945]) {
         surface(4, 2, (u, v2) => {
@@ -39741,8 +39900,8 @@ void main() {
     });
     for (const [mid3, L2] of course2(0.09, old ? 0.28 : 0.42, old ? 0.7 : 0.95)) {
       const b2 = old ? 0.09 + 0.07 * r() : 0.045 + 0.03 * r();
-      const c2 = old ? 0.17 + 0.13 * r() : 0.37 + 0.05 * r(), z = old ? 0.5 * (r() - 0.5) : 0.05 * (r() - 0.5), up7 = (old ? 0.94 + 0.13 * (r() - 0.4) : 0.955) - b2 / TALL2 * 0.55;
-      add4(20, mid3, up7, z, L2 / 2 * (old ? 1.06 : 1), b2, c2, old ? 0.7 : 0.07, [0, 1, 0]);
+      const c2 = old ? 0.17 + 0.13 * r() : 0.37 + 0.05 * r(), z = old ? 0.5 * (r() - 0.5) : 0.05 * (r() - 0.5), up8 = (old ? 0.94 + 0.13 * (r() - 0.4) : 0.955) - b2 / TALL2 * 0.55;
+      add4(20, mid3, up8, z, L2 / 2 * (old ? 1.06 : 1), b2, c2, old ? 0.7 : 0.07, [0, 1, 0]);
     }
     for (let i = 0; i < 9; i++) {
       const side2 = i % 2 ? 1 : -1, y = rows6[1 + i % (rows6.length - 1)][0] + 0.03 * (r() - 0.5), s31 = 0.035 + 0.03 * r();
@@ -41393,12 +41552,12 @@ void main(){
       for (let i = 0; i < buffer.count; i++) {
         if (signs && info[i * 4 + 1] !== (mall3 ? 17 : 8)) continue;
         const k = 16 * i;
-        const east7 = x + m[k + 12] + L * 0.5;
+        const east9 = x + m[k + 12] + L * 0.5;
         if (mall3) {
-          if (east7 < 216727 || east7 > 216814) continue;
-        } else if (east7 < 214808 || east7 > 214936 || east7 > 214822 && (east7 < 214882 || !signs)) continue;
+          if (east9 < 216727 || east9 > 216814) continue;
+        } else if (east9 < 214808 || east9 > 214936 || east9 > 214822 && (east9 < 214882 || !signs)) continue;
         const a = m[k + 13], c2 = m[k + 14];
-        const q = uncyl([east7 - L * 0.5, y + b2[5] * a + b2[9] * c2, z + b2[6] * a + b2[10] * c2], []);
+        const q = uncyl([east9 - L * 0.5, y + b2[5] * a + b2[9] * c2, z + b2[6] * a + b2[10] * c2], []);
         if (shrub) {
           if (Math.hypot(q[0] - 216763.365, q[1] - 127399.899) < 0.05)
             (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m.slice(k, k + 12), flag: lindenFlag });
@@ -41410,15 +41569,15 @@ void main(){
           (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m.slice(k, k + 12), flag: lindenFlag, replacement });
           continue;
         }
-        const hotel = east7 > 214822;
+        const hotel = east9 > 214822;
         if (!(mall3 ? pradoSeats : hotel ? hotelPoints : points2).some(([u, v2]) => Math.hypot(q[0] - u, q[1] - v2) < 0.085)) continue;
         (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m.slice(k, k + 12), flag: mall3 ? pradoFlag : hotel ? hotelFlag : libraryFlag });
       }
     }
   }
-  function placeFixtures(tile2, mask3, north7) {
-    const seats = north7?.site.seats?.length === 4 && north7.mesh.visible && north7.mesh.geometry.drawRange.count > north7.site.silhouette;
-    const trees = mask3 & pradoFlag && north7?.mesh.visible && north7.site.lindens === lindens.length;
+  function placeFixtures(tile2, mask3, north8) {
+    const seats = north8?.site.seats?.length === 4 && north8.mesh.visible && north8.mesh.geometry.drawRange.count > north8.site.silhouette;
+    const trees = mask3 & pradoFlag && north8?.mesh.visible && north8.site.lindens === lindens.length;
     const next = mask3 & (libraryFlag | hotelFlag | (seats ? pradoFlag : 0)) | (trees ? lindenFlag : 0);
     const changed = tile2.fitted == null ? ~0 : next ^ tile2.fitted;
     if (!changed) return;
@@ -41435,8 +41594,8 @@ void main(){
 
   // src/copley_clearance.js
   var flag = 1 << historicSites.length + copleySites.findIndex(([id2]) => id2 === 23);
-  var [west2, north3] = copleyPlan(470, 177);
-  var [east3, south4] = copleyPlan(574, 196);
+  var [west3, north3] = copleyPlan(470, 177);
+  var [east4, south4] = copleyPlan(574, 196);
   function oldFountain({ kind, center: center2, my: my2, data, stride: stride5 }) {
     if (kind !== "rails" || stride5 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
     const keep = [], well = [], origin5 = center2.slice();
@@ -41448,7 +41607,7 @@ void main(){
         for (let j2 = 0; j2 < 3; j2++)
           origin5[j2] = center2[j2] + (data[i + j2] + data[i + 9 + j2] + data[i + 18 + j2]) / 3;
         const [x, y, z] = uncyl(origin5, []), [u, v2] = parkFrame(x, y);
-        remove = u > west2 && u < east3 && v2 > south4 && v2 < north3 && z > 2.65 && z < 4.31;
+        remove = u > west3 && u < east4 && v2 > south4 && v2 < north3 && z > 2.65 && z < 4.31;
       }
       const j = i / 9;
       (remove ? well : keep).push(j, j + 1, j + 2);
@@ -42038,10 +42197,10 @@ void main(){
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side2 = V5(-out.z, 0, out.x);
       const at4 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half2 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
-      const slip = [0.06, -0.08, -0.05, 0.09][k], up7 = [1, 0.93, 0.97, 0.88][k];
+      const slip = [0.06, -0.08, -0.05, 0.09][k], up8 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
         const r = at4 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
-        p.push(out.x * r + side2.x * u, t * up7, out.z * r + side2.z * u);
+        p.push(out.x * r + side2.x * u, t * up8, out.z * r + side2.z * u);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
         c2.push(ao2, ao2, ao2);
@@ -42498,7 +42657,7 @@ void main() {
     const matrix3 = new Float32Array(16 * n6), inst = new Float32Array(4 * n6);
     const m = new Ht(), p = new C(), scale2 = new C();
     const q = new ke(), e2 = new wn(), tilt = new ke();
-    const inv = t.basis.clone().transpose(), east7 = new C(1, 0, 0);
+    const inv = t.basis.clone().transpose(), east9 = new C(1, 0, 0);
     let count = 0;
     for (let j = 0; j < records.length; j += 8) {
       const i = records[j];
@@ -42507,7 +42666,7 @@ void main() {
       p.fromArray(records, j + 1).applyMatrix4(inv);
       scale2.setFromMatrixScale(m.fromArray(src, i * 16));
       e2.set(records[j + 5], records[j + 4], records[j + 6], "YXZ");
-      tilt.setFromAxisAngle(east7, Math.atan2(-p.z, R - p.y));
+      tilt.setFromAxisAngle(east9, Math.atan2(-p.z, R - p.y));
       q.setFromEuler(e2).premultiply(tilt);
       m.compose(p, q, scale2).toArray(matrix3, count * 16);
       inst.set(attrs.subarray(i * 4, i * 4 + 4), count * 4);
@@ -46981,13 +47140,13 @@ void main() {
     focus.addScaledVector(X2, (grid2.x - x) * texel);
     focus.addScaledVector(Y3, (grid2.y - y) * texel);
   }
-  function shadowFocus(focus, forward, up7, east7, radius2, agl, daylight) {
+  function shadowFocus(focus, forward, up8, east9, radius2, agl, daylight) {
     focus.fromArray(forward);
-    focus.addScaledVector(up7, -focus.dot(up7));
+    focus.addScaledVector(up8, -focus.dot(up8));
     const length3 = focus.length();
-    if (!daylight && length3 < 0.01) focus.fromArray(east7);
+    if (!daylight && length3 < 0.01) focus.fromArray(east9);
     const scale2 = daylight ? Math.max(0.6, length3) : focus.length();
-    focus.multiplyScalar(0.62 * radius2 / scale2).addScaledVector(up7, -agl);
+    focus.multiplyScalar(0.62 * radius2 / scale2).addScaledVector(up8, -agl);
   }
   function farCaster(kind) {
     return kind === "trees" || kind === "buildings" || kind === "decks";
@@ -47371,6 +47530,487 @@ void main() {
     }
   };
 
+  // src/yard_finish.js
+  var STAY_VS = (
+    /* glsl */
+    `
+attribute vec4 aTint;
+uniform float uPxK;
+varying vec3 vRel,vTint;
+varying vec2 vWidth;
+void main(){
+  vRel=(modelMatrix*vec4(position,1.)).xyz;
+  vec4 p=viewMatrix*vec4(vRel,1.);
+  vec3 t=mat3(viewMatrix)*normalize(mat3(modelMatrix)*normal);
+  // Normal to the projected tangent, in pixels. Offset the vertices
+  // before projection so vertical and horizontal lines weigh the same.
+  vec2 d=t.xy*(-p.z)+p.xy*t.z;
+  vec2 ortho=vec2(-d.y,d.x)*inversesqrt(max(.000000001,dot(d,d)));
+  float metres=max(.000014,-p.z*uPxK);
+  float radius=abs(uv.x)/metres;
+  float w=sign(uv.x)*(radius+.86);
+  p.xy+=ortho*w*metres;
+  vWidth=vec2(w,radius);
+  vTint=pow(aTint.rgb,vec3(2.15));
+  gl_Position=projectionMatrix*p;
+}
+`
+  );
+  var STAY_FS = (
+    /* glsl */
+    `
+precision highp float;
+precision highp int;
+${ATMOS}
+varying vec3 vRel,vTint;
+varying vec2 vWidth;
+void main(){
+  float r=vWidth.y,w=abs(vWidth.x);
+  float a=clamp(min(2.*r,r+.56-w),0.,1.)*(1.-smoothstep(496.,986.,length(vRel)));
+  if(a<.012)discard;
+  vec3 T,S;
+  atmosphere(uCam+vRel,T,S);
+  vec3 light=uAmbIrr+uSunCol*.277;
+  vec3 color=vTint*light*(1.295-.48*min(1.,w/max(.12,r)))+.006*uSunCol;
+  gl_FragColor=vec4(color*T+S,a);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+  var YARD_VS = (
+    /* glsl */
+    `
+attribute float aKind;
+attribute vec4 aTint;
+uniform float uTime;
+varying vec3 vRel,vPos,vNorm,vInside;
+varying vec4 vBase;
+varying vec2 vUV;
+flat varying float vKind;
+void main(){
+  float scale=length(modelMatrix[0].xyz);
+  vec3 p=position*scale,n=normal;
+  vPos=p;
+  vUV=uv;
+  if(aKind==13. || aKind==14.){
+    float f=aKind==13.?1.:.476;
+    float a=uv.x*9.16+uv.y*1.73-uTime*3.36;
+    float b=a*1.731+1.42*uv.y-uTime*1.33;
+    float k=uv.x*f;
+    p.y+=k*(.41*sin(a)+.13*sin(b)+.098*cos(a*.68));
+    p.z+=k*(.096*cos(a-.92)+.065*cos(1.5*b)-.15);
+    p.x-=sign(n.y)*k*(.105*cos(b)+.176);
+    n.x+=uv.x*(.59*cos(a)+.343*cos(b));
+    n.z+=n.y*uv.x*(.213*sin(b)-.15*cos(a));
+  }
+  vKind=aKind;
+  vRel=(modelMatrix*vec4(p/scale,1.)).xyz;
+  vInside=transpose(mat3(modelMatrix))*vRel/scale;
+  vNorm=normalize(mat3(modelMatrix)*n);
+  vBase=vec4(pow(aTint.rgb,vec3(2.175)),aTint.a);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}
+`
+  );
+  var YARD_MARK = (
+    /* glsl */
+    `
+vec3 registry(int k,vec2 uv){
+  vec4 rect=k==22?vec4(454.,557.,546.,201.):vec4(447.,784.,562.,67.);
+  vec2 mark=texture2D(uRigCloth,(rect.xy+vec2(uv.x,1.-uv.y)*rect.zw)/1024.).rg;
+  if(mark.y<.24)discard;
+  return mix(vec3(.011,.013,.016),vec3(.877,.883,.843),clamp(mark.x/mark.y,0.,1.));
+}
+`
+  );
+  var YARD_FS = (
+    /* glsl */
+    `
+precision highp float;
+precision highp int;
+${ATMOS}
+${SHADOW}
+${NOISE}
+${MIRROR}
+uniform sampler2D uRigCloth;
+uniform vec3 uSkyRefl;
+uniform float uWet;
+varying vec3 vRel,vPos,vNorm,vInside;
+varying vec4 vBase;
+varying vec2 vUV;
+flat varying float vKind;
+
+${YARD_MARK}
+float joint(float x,float period,float halfWidth,float px){
+  float a=abs(fract(x/period+.5)-.5)*period;
+  return (1.-smoothstep(max(0.,halfWidth-px*.5),halfWidth+px*.56,a))*
+      min(1.,2.*halfWidth/max(.0001,px))*(1.-smoothstep(.18,.62,px/period));
+}
+float roughness(vec2 st,float pix){
+  float g=vnoise(st*18.)-.5;
+  return g+.68*(vnoise(st*61.)-.5)*(1.-smoothstep(.006,.051,pix));
+}
+// Continue a ray through the bridge to the opposite bulkhead,
+// instrument shelf, floor or overhead. Use the same local coordinates
+// as the windows. The view through each pane moves as the ship rolls.
+vec3 pilotHouse(vec3 q,vec3 r){
+  vec3 end=mix(vec3(16.139,-2.329,9.55),vec3(23.996,2.329,11.568),step(vec3(0.),r));
+  vec3 t=abs(end-q)/max(vec3(.0001),abs(r));
+  float depth=min(t.z,min(t.x,t.y));
+  vec3 at=q+r*depth;
+  float face=step(min(t.x,t.y),t.z);
+  float along=t.x<t.y?at.y+2.27:at.x-16.21;
+  float gap=abs(fract(along/.94)-.5);
+  float light=(1.-smoothstep(.367,.472,gap))*smoothstep(10.622,10.68,at.z)*(1.-smoothstep(11.27,11.347,at.z))*face;
+  float bright=smoothstep(9.58,11.62,at.z);
+  float cabinet=smoothstep(9.943,10.,at.z)*(1.-smoothstep(10.36,10.53,at.z))*face;
+  float rim=smoothstep(.444,.484,gap);
+  vec3 room=mix(vec3(.012,.018,.023),vec3(.143,.168,.166),bright);
+  room=mix(room,vec3(.016,.036,.048),.89*cabinet+.11*rim);
+  vec2 gauge=vec2((fract(along/.422)-.5)*.422,at.z-10.227);
+  float dial=(1.-smoothstep(.052,.084,length(gauge)))*cabinet;
+  float scale=1.-smoothstep(.008,.025,abs(gauge.x+.52*gauge.y));
+  return room*uAmbIrr*.539 + dial*(.32+.62*scale)*vec3(.037,.041,.038)
+    + uSkyRefl*light*vec3(.127,.167,.209);
+}
+vec3 sailMark(vec4 rect){
+  return texture2D(uRigCloth,(rect.xy+vec2(vUV.x,1.-vUV.y)*rect.zw)/1024.).rgb;
+}
+void main(){
+  vec3 V=normalize(-vRel),P=uCam+vRel;
+  vec3 N=normalize(vNorm);
+  if(dot(V,N)<0.)N=-N;
+  vec3 up=vec3(0.,-normalize(P.yz));
+  vec3 L,D;
+  irradiance(P,N,up,L,D);
+  float shadow=sunShadowFast(vRel,N,L);
+  vec3 p=vPos;
+  vec3 dp=fwidth(p);
+  float pixel=max(.00001,length(dp));
+  float eye=length(vRel);
+  float nearEnough=1.-smoothstep(.074,.372,pixel);
+  float ao=mix(.342,1.,vBase.a);
+  vec3 a=vBase.rgb,specular=vec3(.026);
+  float rough=.61,metal=0.,transmit=0.;
+  float wet=uWet;
+  float surface=0.;
+  int k=int(vKind+.5);
+  vec3 foam=vec3(0.);
+  if(k==1 || k==4){
+    // Black topsides, white gun stripe, copper at the turn of the
+    // bilge. Broad strakes follow the sheer of the gun deck.
+    float z=p.z-(.000249*p.x+.00787)*p.x;
+    float row=joint(z,.266,.004,dp.z);
+    float seed=hash2(ivec2(floor(p.x/6.83),floor(z/.266)));
+    vec2 st=vec2(p.x-.52*p.y,z);
+    float grain=vnoise(st*vec2(1.34,27.)+seed*5.);
+    float cloud=vnoise(st*vec2(.67,.86)+5.9);
+    a*=1.+(.23*(grain-.5)-.47*row+.078*(seed-.5))*nearEnough+.156*(cloud-.5);
+    float waterline=1.-smoothstep(.024,.292,p.z+.057*cloud);
+    if(k==4){
+      metal=.61;
+      a=mix(a,vec3(.038,.135,.104),.567*cloud);
+    }
+    a*=mix(vec3(1.),vec3(.41,.57,.485),waterline);
+    float tide=1.-smoothstep(.04,1.78,p.z);
+    float gloss=vnoise(st*vec2(3.6,2.9)-uTime*vec2(.56,.13));
+    float bands=vnoise(vec2(st.x*2.71+.5*gloss+uTime*.24,st.y*6.45+2.68*gloss-uTime*.65));
+    foam+=uSkyRefl*vec3(.009,.021,.019)*tide*(.293+.417*gloss+bands*bands);
+    wet=max(wet,waterline);
+    rough=.521-.145*gloss*tide;
+  }else if(k==2){
+    // Staggered oak planks, tarred seams and paired wooden plugs.
+    float pitch=.205;
+    float row=floor(p.y/pitch);
+    float x=p.x+mod(row,4.)*1.633;
+    float y=fract(p.y/pitch)-.5;
+    float id=hash2(ivec2(floor(x/6.532),row));
+    float end=joint(x,6.532,.004,dp.x);
+    float seam=joint(p.y,pitch,.005,dp.y);
+    float edge=abs(fract(x/6.532+.5)-.5)*6.532;
+    vec2 plug=vec2(edge-.072,(abs(y)-.252)*pitch);
+    float peg=(1.-smoothstep(.008,.013+pixel*.45,length(plug)))*
+         (1.-smoothstep(.005,.038,pixel));
+    float w1=vnoise(vec2(x*.621,p.y*11.17)+id*9.);
+    float w2=vnoise(vec2(x*2.241,p.y*108.+2.74*w1)+id*5.7);
+    float timber=(w1-.5)*.26+(w2-.5)*.261*(1.-smoothstep(.003,.024,dp.y));
+    a*=1.+((id-.5)*.229+timber)*(1.-smoothstep(.036,.176,dp.y));
+    a*=1.-max(.78*seam,max(.711*end,.47*peg));
+    a*=1.+.076*(vnoise(p.xy)-.5);
+    surface=.31*(w1-.5)*nearEnough;
+    rough=.756;
+  }else if(k==3){
+    float g=vnoise(vec2(p.x*2.15+p.z*1.544,p.y*2.21+p.z*.57));
+    float grain=vnoise(vec2(p.x-p.y,p.z)*vec2(3.58,43.)+1.8*g);
+    a*=1.+.202*(g-.5)+.169*(grain-.5)*nearEnough;
+    rough=.527;
+  }else if(k==5 || k==6 || k==12){
+    rough=k==6?.246:k==12?.369:.442;
+    metal=k==6?.93:k==5?.547:.362;
+    if(k==6)a*=1.31;
+  }else if(k==7||k==28){
+    rough=.135;
+    specular=vec3(.155);
+    a*=k==28?.283:.56;
+  }else if(k==9||k==22||k==23){
+    // Haze gray. Lap and butt welds, brush texture, faint run-off
+    // below the plate boundaries, and a salt stain at the waterline.
+    if(k!=9)a=registry(k,vUV);
+    vec2 q=vec2(p.x+p.y*.892,p.z);
+    float bend=.45*max(0.,p.x-26.);
+    q.y-=.0014*bend*bend;
+    float X=q.x+mod(floor(q.y/1.537),3.)*2.257;
+    float weld=max(joint(q.y,1.537,.009,dp.z),joint(X,6.771,.006,dp.x+dp.y));
+    float stain=vnoise(q*vec2(1.87,.46));
+    float drip=vnoise(q*vec2(14.,.69)+stain*.37);
+    float grit=roughness(q,pixel);
+    float stripe=1.-smoothstep(.08,1.9,p.z);
+    a*=1.+.141*(stain-.5)+(.125*(drip-.5)+.112*grit-.148*weld)*nearEnough;
+    a*=mix(vec3(1.),vec3(.47,.62,.58),stripe);
+    a=mix(a,vec3(.166,.061,.026),.291*smoothstep(.735,.97,drip*.68+stain*.32)*nearEnough*(1.-stripe));
+    float beam=vnoise(vec2(q.x*2.1+uTime*.27,q.y*4.81+stain*5.7-uTime*.71));
+    foam+=uSkyRefl*vec3(.012,.024,.023)*stripe*(.24+beam*beam*1.56);
+    wet=max(wet,stripe*.8);
+    rough=.54+.115*grit-.07*weld;
+  }else if(k==10){
+    float mottle=vnoise(p.xy*1.394);
+    float grit=roughness(p.xy,pixel);
+    float seam=max(joint(p.x,3.65,.008,dp.x),joint(p.y,1.6,.009,dp.y));
+    a*=1.+.137*(mottle-.5)+nearEnough*(grit*.442-.337*seam);
+    rough=.811+.191*grit;
+  }else if(k==13||k==14||k==17){
+    if(k==13)a=sailMark(vec4(18.5,12.5,987.,519.));
+    if(k==14)a=sailMark(vec4(18.5,559.5,394.,279.));
+    transmit=.418;
+    rough=.91;
+  }else if(k==20){
+    // A shallow relief on the wood lattice, filtered down to open area.
+    vec2 d=abs(fract(p.xy/.092)-.5);
+    float w=clamp(max(dp.x,dp.y)/.092,.004,.8);
+    float hole=1.-smoothstep(.306-w*.45,.306+w*.45,max(d.x,d.y));
+    a*=mix(1.-.93*hole,.618,smoothstep(.19,.63,w));
+    rough=.823;
+  }else if(k==16){
+    a=sailMark(vec4(12.,888.,1000.,102.));
+    rough=.435;
+  }
+  // Varnish and water tighten the specular lobe. High-frequency
+  // features broaden again when their footprint falls below a pixel.
+  rough=mix(rough,max(.174,rough*.443),wet*.76)+surface;
+  rough=clamp(rough+.16*smoothstep(.029,.347,pixel),.142,.975);
+  a*=1.-.202*wet;
+  vec3 H=normalize(L+V);
+  float nl=max(0.,dot(N,L)),nv=max(.021,dot(N,V));
+  float nh=clamp(dot(N,H),0.,1.),hv=clamp(dot(H,V),0.,1.);
+  float q=rough*rough;
+  float b=nh*nh*(q*q-1.)+1.;
+  float distr=q*q/max(.0000001,b*b);
+  float vis=.5/max(.003,nl*(nv*(1.-q)+q)+nv*(nl*(1.-q)+q));
+  vec3 base=mix(specular+vec3(.012*wet),a,metal);
+  vec3 direct=base+(1.-base)*pow(1.-hv,5.);
+  vec3 light=ambient(N,up)*ao+D*(nl*shadow+transmit*max(0.,-dot(N,L))*(.4+.6*shadow));
+  vec3 col=a*(1.-metal)*light*1.371;
+  col+=direct*D*(min(8.2,distr*vis)*nl*shadow);
+  vec3 R=reflect(-V,N);
+  float h=dot(R,up);
+  vec3 sky=mix(uAmbIrr*vec3(.14,.21,.222),uSkyRefl,smoothstep(-.19,.21,h));
+  if((k==7||k==28) && eye<241.){
+    vec3 view=farWallMirror(P,R,up,.019);
+    sky=mix(sky,view,.732)+uSkyRefl*vec3(.086,.119,.153);
+    if(k==28){
+      float w=1.-smoothstep(59.,123.,eye);
+      col+=w*pilotHouse(p,normalize(vInside));
+      sky+=uSkyRefl*vec3(.117,.153,.218)*(.74+.54*(1.-nv));
+    }
+  }
+  vec3 F=base+(max(vec3(1.-rough),base)-base)*pow(max(0.,1.-nv),5.);
+  col+=sky*F*ao*(1.127-.731*rough)+foam;
+  vec3 trans,inscatter;
+  atmosphere(P,trans,inscatter);
+  gl_FragColor=vec4(col*trans+inscatter,1.75);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+
+  // src/yard_mirror.js
+  function berthUniforms() {
+    return { uBerthMap: { value: new Ht() }, uBerth: { value: new et() } };
+  }
+  var BERTH_VS = (
+    /* glsl */
+    `
+attribute vec4 aTint;
+attribute float aKind;
+uniform vec3 uCam;
+uniform mat4 uBerthMap;
+varying vec3 vN,vRay,vAlbedo;
+varying float vH,vSky;
+varying vec2 vUV;
+flat varying float vKind;
+void main(){
+  vec3 p=(modelMatrix*vec4(position,1.)).xyz;
+  vec3 view=uCam+p;
+  float r=length(view.yz);
+  vec3 up=vec3(0.,-view.yz/r);
+  vH=30000.-r;
+  vec3 reflected=p-2.*vH*up;
+  // Natural colours from the underside of the original view.
+  vRay=reflect(reflected,up);
+  vN=normalize(mat3(modelMatrix)*normal);
+  vAlbedo=pow(aTint.rgb,vec3(2.175));
+  vSky=.4+.6*aTint.a;
+  vKind=aKind;
+  vUV=uv;
+  gl_Position=uBerthMap*vec4(reflected,1.);
+}
+`
+  );
+  var BERTH_FS = (
+    /* glsl */
+    `
+precision highp float;
+uniform vec3 uSunPos,uCam,uSunCol,uAmbIrr,uBounce;
+uniform sampler2D uRigCloth;
+varying vec3 vN,vRay,vAlbedo;
+varying float vH,vSky;
+varying vec2 vUV;
+flat varying float vKind;
+${YARD_MARK}
+void main(){
+  if(vH<-.08)discard;
+  vec3 up=vec3(0.,-normalize(uCam.yz));
+  vec3 N=normalize(vN);
+  if(dot(N,vRay)>0.)N=-N;
+  vec3 albedo=vAlbedo;
+  int k=int(vKind+.5);
+  if(k==22||k==23)albedo=registry(k,vUV);
+  if(k==13||k==14||k==16){
+    vec4 rect=k==13?vec4(18.5,12.5,987.,519.):
+      k==14?vec4(18.5,559.5,394.,279.):vec4(12.,888.,1000.,102.);
+    albedo=texture2D(uRigCloth,(rect.xy+vec2(vUV.x,1.-vUV.y)*rect.zw)/1024.).rgb;
+  }
+  vec3 sun=normalize(uSunPos-uCam);
+  float tilt=dot(N,up);
+  vec3 E=(uAmbIrr*(.55+.45*max(0.,tilt))+uBounce*(.5-.5*tilt))*vSky;
+  E+=uSunCol*(.72*max(0.,dot(sun,N)));
+  vec3 c=max(vec3(.0),albedo*E*1.28+uAmbIrr*.012);
+  // Square-root encoding keeps the dark hull in an 8-bit target.
+  gl_FragColor=vec4(sqrt(c*.238),1.);
+}
+`
+  );
+  var YardMirror = class {
+    constructor(g) {
+      this.g = g;
+      this.original = g.U.uWebMask.value;
+      this.look = new Ht();
+      this.frustum = new ti();
+      this.bound = new Ie(new C(), 1);
+      this.colour = new bt();
+      this.scene = new xo();
+      this.scene.matrixWorldAutoUpdate = false;
+      this.copies = [];
+      this.calls = 0;
+      this.triangles = 0;
+    }
+    build(yard) {
+      const g = this.g;
+      const w = g.touch ? 320 : g.qualityName === "low" ? 416 : g.qualityName === "high" ? 832 : 608;
+      const rt = this.target = new je(w, Math.round(0.64 * w), {
+        minFilter: In,
+        magFilter: ye,
+        generateMipmaps: true,
+        depthBuffer: true,
+        stencilBuffer: false
+      });
+      rt.texture.name = "Charlestown Harbor reflections";
+      this.material = new Rn({
+        vertexShader: BERTH_VS,
+        fragmentShader: BERTH_FS,
+        side: Bn,
+        uniforms: { ...g.U, uRigCloth: { value: yard.sheet } },
+        toneMapped: false
+      });
+    }
+    clear() {
+      this.calls = this.triangles = 0;
+      const U = this.g.U;
+      U.uBerth.value.set(0, 0);
+      if (U.uWebMask.value === this.target?.texture) U.uWebMask.value = this.original;
+    }
+    dispose() {
+      this.clear();
+      this.scene.children.length = 0;
+      this.copies.length = 0;
+      this.target?.dispose();
+      this.material?.dispose();
+      this.material = this.target = null;
+    }
+    draw(yard, eye) {
+      this.clear();
+      const g = this.g, U = g.U, [x, y, h] = g.camMap;
+      if (!g.realBuildings || U.uWebRect.value.w || g.software || yard.active < 0) return;
+      const d = Math.hypot(Math.max(0, Math.abs(x - 216609) - 86), y - 128119, h);
+      if (d > 763) {
+        if (this.target) this.dispose();
+        return;
+      }
+      if (d > 488 || h > 276 || h < 0.07) return;
+      const list = yard.slots.get(0);
+      if (!list) {
+        yard.request(0);
+        return;
+      }
+      const cam = g.camera, k = 1 / (Math.tan(cam.fov * Math.PI / 360) * 1.22);
+      this.look.set(k / cam.aspect, 0, 0, 0, 0, k, 0, 0, 0, 0, -1.0003, -0.261, 0, 0, -1, 0);
+      const matrix3 = U.uBerthMap.value.multiplyMatrices(this.look, cam.matrixWorldInverse);
+      this.frustum.setFromProjectionMatrix(matrix3);
+      let n6 = 0;
+      for (const { item, mesh, solid } of list) {
+        if (!solid) continue;
+        const basis = item.mirrorBasis ?? (item.mirrorBasis = new Ht());
+        yard.place(item, basis, eye, g.time);
+        const pos = this.bound.center.setFromMatrixPosition(basis);
+        this.bound.radius = item.id === "constitution" ? 72 : item.id === "cassinyoung" ? 67 : 183;
+        if (!this.frustum.intersectsSphere(this.bound)) continue;
+        if (!this.target) this.build(yard);
+        let reflected = this.copies[n6];
+        if (!reflected) {
+          reflected = new Ce(mesh.geometry, this.material);
+          reflected.matrixAutoUpdate = false;
+          reflected.frustumCulled = false;
+          this.scene.add(reflected);
+          this.copies.push(reflected);
+        }
+        reflected.geometry = mesh.geometry;
+        reflected.matrixWorld.copy(basis);
+        reflected.visible = true;
+        n6++;
+      }
+      if (!n6) return;
+      for (let j = n6; j < this.copies.length; j++) this.copies[j].visible = false;
+      const r = g.renderer, previous = r.getRenderTarget(), alpha = r.getClearAlpha();
+      r.getClearColor(this.colour);
+      try {
+        r.setRenderTarget(this.target);
+        r.setClearColor(0, 0);
+        r.clear();
+        r.render(this.scene, cam);
+        this.calls = r.info.render.calls;
+        this.triangles = r.info.render.triangles;
+      } finally {
+        r.setRenderTarget(previous);
+        r.setClearColor(this.colour, alpha);
+      }
+      U.uWebMask.value = this.target.texture;
+      const amount = (1 - smoothstep(250, 488, d)) * (1 - smoothstep(163, 276, h));
+      U.uBerth.value.set(amount, 1 / this.target.width);
+    }
+  };
+
   // src/city_model.js
   var SURF = {
     masonry: 0,
@@ -47585,31 +48225,31 @@ void main() {
     if (site2.id !== 7 || site2.corners.length !== 14) return [];
     const n6 = [], u = [];
     frame(site2.y, null, n6, u);
-    const north7 = vec2().fromArray(n6), up7 = uniforms.uGlassUp.value.fromArray(u);
+    const north8 = vec2().fromArray(n6), up8 = uniforms.uGlassUp.value.fromArray(u);
     let x = 0;
     return panels.map(([i, j, pixels], slot2) => {
       const w = wall(site2.corners[i], site2.corners[j]);
-      const tangent = vec2().set(w.tx, 0, 0).addScaledVector(north7, w.ty);
-      const normal3 = vec2().crossVectors(tangent, up7);
+      const tangent = vec2().set(w.tx, 0, 0).addScaledVector(north8, w.ty);
+      const normal3 = vec2().crossVectors(tangent, up8);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
-      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north7, cy2).addScaledVector(up7, centreZ);
+      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north8, cy2).addScaledVector(up8, centreZ);
       const span7 = w.w + 1.4;
       const offset3 = x;
       const scale2 = pixels / width / span7;
       uniforms.uGlassWall.value[slot2].set(w.tx, w.ty, scale2, (x + pixels * 0.5) / width - scale2 * origin5.dot(tangent));
       x += pixels;
       const half2 = vec2().copy(tangent).multiplyScalar(span7 / 2);
-      const size2 = vec2().copy(up7).multiplyScalar(spanZ / 2);
+      const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
       const box3 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
         box3.expandByPoint(origin5.clone().addScaledVector(half2, a).addScaledVector(size2, b2));
-      return { tangent, normal: normal3, up: up7, origin: origin5, span: span7, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
+      return { tangent, normal: normal3, up: up8, origin: origin5, span: span7, offset: offset3, pixels, box: box3, slot: slot2, eye: vec2(), last: -1 };
     });
   }
   function glassProjection(matrix3, face4, centre2, d) {
-    const { normal: n6, tangent: t, up: up7, span: span7, origin: o } = face4;
+    const { normal: n6, tangent: t, up: up8, span: span7, origin: o } = face4;
     const a = 2 / span7, b2 = 2 / spanZ;
-    const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up7) + centre2.dot(up7));
+    const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up8) + centre2.dot(up8));
     const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
     return matrix3.set(
       a * d * t.x - x * n6.x,
@@ -47617,8 +48257,8 @@ void main() {
       a * d * t.z - x * n6.z,
       -2 * d * x,
       -y * n6.x,
-      b2 * d * up7.y - y * n6.y,
-      b2 * d * up7.z - y * n6.z,
+      b2 * d * up8.y - y * n6.y,
+      b2 * d * up8.z - y * n6.z,
       -2 * d * y,
       k * n6.x,
       k * n6.y,
@@ -47895,6 +48535,277 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     }
     if (city.walkMap && U.uGndTex.value === city.walkMap) eye.set(x, y, 1);
   }
+
+  // src/yard_models.js
+  function yardModels(data, lod) {
+    let pos = new DataView(data).getUint32(0, true);
+    if (pos < 32 || pos > 8192 || pos % 2) throw Error("Charlestown header");
+    const { format, parts, lod: level } = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, pos - 4)));
+    if (format !== "CNY1" || level !== lod || !parts?.length || parts.length > 12) throw Error("Charlestown level");
+    function read(Type, n6) {
+      const a = new Type(data, pos, n6);
+      pos += a.byteLength;
+      return a;
+    }
+    function section4([size2, count]) {
+      if (!Number.isInteger(size2) || !Number.isInteger(count) || count % 3 || count < 0 || size2 < 0 || size2 > 45e4 || count > 24e5 || !count !== !size2) throw Error("Charlestown counts");
+      if (!count) return null;
+      const geo = new Yt();
+      const attr = (k2, Type, n6, norm2 = false) => geo.setAttribute(k2, new me(read(Type, n6 * size2), n6, norm2));
+      attr("position", Int16Array, 3);
+      attr("uv", Int16Array, 2, true);
+      attr("normal", Int8Array, 3, true);
+      attr("aTint", Uint8Array, 4, true);
+      attr("aKind", Uint8Array, 1);
+      const delta = read(Int16Array, count);
+      const idx = size2 < 65536 ? new Uint16Array(count) : new Uint32Array(count);
+      let k = 0;
+      for (let i = 0; i < count; i++) {
+        k += delta[i];
+        if (k < 0 || k >= size2) throw Error("Charlestown index");
+        idx[i] = k;
+      }
+      geo.setIndex(new me(idx, 1));
+      geo.boundingSphere = new Ie(new C(), 245);
+      return geo;
+    }
+    const items = parts.map(({ id: id2, site: site2, scale: scale2, sections }) => {
+      if (!Number.isFinite(site2.x + site2.y + site2.angle) || scale2 < 64 || scale2 > 1024 || !Number.isInteger(scale2) || sections.length !== 2 || !sections[0][0]) throw Error("Charlestown site");
+      return { id: id2, site: site2, scale: scale2, body: section4(sections[0]), lines: section4(sections[1]) };
+    });
+    if (pos !== data.byteLength) throw Error("Charlestown length");
+    return items;
+  }
+  async function loadYard(lod) {
+    const src = vurl("data/navy-yard-" + lod + ".bin");
+    if (!src.includes("?h=")) return;
+    const r = await fetchRetry(src, { priority: "low" });
+    if (!r.ok || !r.body) return;
+    const stream = r.body.pipeThrough(new DecompressionStream("deflate"));
+    return yardModels(await new Response(stream).arrayBuffer(), lod);
+  }
+
+  // src/yard_cloth.js
+  function union(c2, x, y, w, h) {
+    c2.fillStyle = "#213665";
+    c2.fillRect(x, y, w, h);
+    c2.fillStyle = "#fffdf4";
+    for (let j = 0; j < 9; j++) {
+      const odd = j % 2;
+      for (let i = 0; i < 6 - odd; i++) {
+        c2.beginPath();
+        for (let a = 0; a < 10; a++) {
+          const t = a * Math.PI / 5, r = h * (a % 2 ? 0.0218 : 0.057);
+          c2.lineTo(x + w * (2 * i + 1 + odd) / 12 + r * Math.sin(t), y + h * (j + 1) / 10 - r * Math.cos(t));
+        }
+        c2.fill();
+      }
+    }
+  }
+  function registry(c2) {
+    c2.fillStyle = "#000";
+    c2.fillRect(432, 542, 592, 329);
+    const digits = [
+      [[[0, 0], [150, 0], [150, 33], [66, 180], [24, 180], [108, 34], [0, 34]]],
+      [
+        [[0, 25], [26, 0], [124, 0], [150, 25], [150, 154], [124, 180], [26, 180], [0, 154], [0, 134], [36, 134], [36, 146], [114, 146], [114, 108], [26, 108], [0, 83]],
+        [[36, 34], [114, 34], [114, 74], [36, 74]]
+      ],
+      [[[0, 26], [26, 0], [124, 0], [150, 26], [150, 72], [132, 90], [150, 108], [150, 154], [124, 180], [26, 180], [0, 154], [0, 128], [36, 128], [36, 146], [114, 146], [114, 108], [57, 108], [57, 74], [114, 74], [114, 34], [36, 34], [36, 52], [0, 52]]]
+    ];
+    for (let i = 12; i >= 0; i--) {
+      c2.fillStyle = i ? "#0f0" : "#ff0";
+      for (let j = 0; j < 3; j++) {
+        c2.beginPath();
+        for (const shape of digits[j]) {
+          for (let k = 0; k < shape.length; k++) {
+            const [x, y] = shape[k];
+            c2[k === 0 ? "moveTo" : "lineTo"](x + 467 + 179 * j + i, y + 561 + i);
+          }
+          c2.closePath();
+        }
+        c2.fill("evenodd");
+      }
+    }
+    c2.textAlign = "center";
+    c2.textBaseline = "middle";
+    c2.font = "bold 64px Arial,sans-serif";
+    c2.fillStyle = "#ff0";
+    c2.fillText("CASSIN YOUNG", 728, 819, 549);
+  }
+  function yardCloth() {
+    const el = document.createElement("canvas");
+    el.width = el.height = 1024;
+    const c2 = el.getContext("2d", { alpha: false });
+    c2.fillStyle = "#101619";
+    c2.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 13; i++) {
+      c2.fillStyle = i % 2 ? "#fffcf0" : "#be1638";
+      c2.fillRect(18, 12 + i * 40, 988, 40);
+    }
+    union(c2, 18, 12, 988 * 0.4, 280);
+    union(c2, 18, 559, 395, 280);
+    registry(c2);
+    c2.font = "bold 88px Georgia,serif";
+    c2.textBaseline = "middle";
+    c2.textAlign = "center";
+    const name = "CONSTITUTION";
+    const span7 = Array.from(name, (s31) => c2.measureText(s31).width);
+    const gap3 = (952 - span7.reduce((a, b2) => a + b2)) / (span7.length - 1);
+    let p = 36;
+    for (let i = 0; i < name.length; i++) {
+      const x = p + span7[i] / 2;
+      c2.fillStyle = "#a28e57";
+      c2.fillText(name[i], x + 2, 940);
+      c2.fillStyle = "#fffbe7";
+      c2.fillText(name[i], x, 937);
+      p += span7[i] + gap3;
+    }
+    const texture = new vh(el);
+    texture.flipY = false;
+    texture.colorSpace = sn;
+    texture.anisotropy = 4;
+    return texture;
+  }
+
+  // src/navy_yard.js
+  var east5 = [];
+  var north4 = [];
+  var up4 = [];
+  var xyz = [];
+  function placeYard(item, M2, eye, time) {
+    const { x, y, angle: angle2 } = item.site;
+    const c2 = Math.cos(angle2), s31 = Math.sin(angle2), r = 1 / item.scale;
+    const moving = item.id === "constitution" || item.id === "cassinyoung";
+    const t = time + (item.id === "constitution" ? 1.26 : 10.4);
+    const roll = moving ? 24e-4 * Math.sin(0.628 * t) + 15e-4 * Math.cos(1.162 * t) : 0;
+    const heave = moving ? 0.029 * Math.sin(0.771 * t) + 0.016 * Math.sin(1.343 * t) : 0;
+    const u = Math.sin(roll), v2 = Math.cos(roll);
+    cyl(x, y, heave, xyz);
+    frame(y, east5, north4, up4);
+    const m = M2.elements;
+    for (let i = 0; i < 3; i++) {
+      const beam = c2 * north4[i] - s31 * east5[i];
+      m[i] = (c2 * east5[i] + s31 * north4[i]) * r;
+      m[4 + i] = (v2 * beam + u * up4[i]) * r;
+      m[8 + i] = (v2 * up4[i] - u * beam) * r;
+      m[12 + i] = xyz[i] - eye[i];
+    }
+  }
+  var NavyYard = class {
+    constructor(game2) {
+      this.game = game2;
+      this.slots = /* @__PURE__ */ new Map();
+      this.loading = /* @__PURE__ */ new Map();
+      this.active = -1;
+      if (game2.realBuildings && game2.U?.uWebMask && !game2.software) this.mirror = new YardMirror(game2);
+      this.place = placeYard;
+    }
+    models(items) {
+      const game2 = this.game;
+      if (!this.paint) {
+        this.sheet = yardCloth();
+        this.paint = new Rn({
+          vertexShader: YARD_VS,
+          fragmentShader: YARD_FS,
+          defines: game2.defs(2, 2),
+          uniforms: { ...game2.U, uRigCloth: { value: this.sheet } },
+          side: Bn
+        });
+        this.rope = new Rn({
+          vertexShader: STAY_VS,
+          fragmentShader: STAY_FS,
+          defines: game2.defs(2, 2),
+          uniforms: game2.U,
+          depthWrite: false,
+          transparent: true,
+          side: Bn
+        });
+        this.rope.forceSinglePass = true;
+      }
+      const list = [];
+      for (const item of items) {
+        for (const [geometry, material] of [[item.body, this.paint], [item.lines, this.rope]]) {
+          if (!geometry) continue;
+          const mesh = new Ce(geometry, material);
+          mesh.name = "Charlestown " + item.id;
+          mesh.matrixAutoUpdate = false;
+          mesh.frustumCulled = false;
+          if (material === this.rope) mesh.renderOrder = 101;
+          mesh.visible = false;
+          game2.scene.add(mesh);
+          list.push({ item, mesh, solid: material === this.paint });
+        }
+      }
+      return list;
+    }
+    request(level) {
+      if (this.slots.has(level) || this.loading.has(level)) return;
+      const promise = loadYard(level).then((items) => {
+        if (!items || this.loading.get(level) !== promise) return false;
+        this.slots.set(level, this.models(items));
+        return true;
+      }).catch(() => false);
+      this.loading.set(level, promise);
+    }
+    drop(level) {
+      const group = this.slots.get(level);
+      if (group) for (const { mesh } of group) {
+        this.game.scene.remove(mesh);
+        mesh.geometry.dispose();
+      }
+      this.slots.delete(level);
+      this.loading.delete(level);
+    }
+    update(eye, day) {
+      const g = this.game, [x, y, z] = g.camMap;
+      const d = Math.hypot(Math.max(0, Math.abs(x - 216609) - 84), y - 128119, z);
+      const enabled = day && d < 3620 && typeof DecompressionStream !== "undefined";
+      if (!enabled) this.mirror?.clear();
+      if (d > 4940) {
+        if (this.mirror?.target) this.mirror.dispose();
+        this.loading.clear();
+      }
+      if (!enabled && !this.slots.size) return;
+      let level = -1;
+      if (enabled) {
+        const high = g.qualityName === "high", low = g.qualityName === "low" || g.touch;
+        const reach2 = low ? 118 : high ? 362 : 236;
+        const target = d < reach2 ? 2 : d < (low ? 507 : 982) ? 1 : 0;
+        this.request(target);
+        if (!this.slots.size && target > 0) this.request(0);
+        for (const j of [target, Math.min(target + 1, 2), 1, 0, 2]) {
+          if (this.slots.has(j)) {
+            level = j;
+            break;
+          }
+        }
+      }
+      for (const [j, list] of this.slots) {
+        if (j !== level && (d > 4940 || j === 2 && d > 982 || j === 1 && d > 2370)) {
+          this.drop(j);
+          continue;
+        }
+        for (const { mesh, item, solid } of list) {
+          mesh.visible = j === level && (solid || d < 1090);
+          if (!mesh.visible) continue;
+          placeYard(item, mesh.matrix, eye, g.time);
+          mesh.matrixWorld.copy(mesh.matrix);
+        }
+      }
+      this.active = level;
+    }
+    cast(k, sw) {
+      const group = this.slots.get(this.active);
+      if (group) for (const { mesh, solid } of group) {
+        if (mesh.visible && solid) {
+          mesh.layers.enable(1);
+          sw.push(mesh, mesh.material);
+          mesh.material = this.game.depthMat.plain;
+        } else mesh.layers.disable(1);
+      }
+    }
+  };
 
   // src/copley_type.js
   var rows4 = [
@@ -50562,7 +51473,7 @@ void main(){
         const surface = top2 ? 20 : hub ? hubWall(a, b2, c2) : kind;
         const spacing2 = surface >= 28 ? bayPitch[surface - 28] : pitch;
         for (const p of points2) {
-          const north7 = p.y + s31.y - y, l = north7 / R, q = Math.sin(l), r = Math.cos(l);
+          const north8 = p.y + s31.y - y, l = north8 / R, q = Math.sin(l), r = Math.cos(l);
           const t = k * 3;
           position[t] = p.x + s31.x - x;
           position[t + 1] = R - (R - p.z) * r;
@@ -51046,6 +51957,7 @@ void main(){
       this.copley = [];
       this.copleyFine = [];
       this.north = [];
+      if (game2.scene && game2.quality) this.yard = new NavyYard(game2);
     }
     async read() {
       const game2 = this.game;
@@ -51097,6 +52009,7 @@ void main(){
       const g = this.game, U = g.U, [x, y] = g.camMap;
       const near2 = (x - 215500) ** 2 + (y - 126e3) ** 2 < 24e3 ** 2;
       const day = U.uSunCol.value.x > 0.083;
+      this.yard?.update(camC, day);
       if (near2 && day && !this.loading && typeof DecompressionStream !== "undefined")
         this.loading = this.read().catch(() => false);
       const enabled = near2 && day && this.towers.length === 7;
@@ -53908,13 +54821,13 @@ void main(){
   };
 
   // src/river_drive.js
-  var east4 = [87, 199, 253, 1449, 1450, 1425, 1426, 1432, 1433, 1452, 1451, 1434, 1413, 1559, 1448];
+  var east6 = [87, 199, 253, 1449, 1450, 1425, 1426, 1432, 1433, 1452, 1451, 1434, 1413, 1559, 1448];
   var lane3 = 1.55;
   var margin = 7;
   function riverRoute(reg, direction) {
     if (reg?.greatBridge !== 1449 || !reg.rEnd?.[1449] || ![1, -1].includes(direction)) return null;
     const points2 = [];
-    for (const i of east4) {
+    for (const i of east6) {
       const a = reg.rStart[i], n6 = reg.rCount[i];
       if (!(n6 >= 2 && reg.rHw[i] >= 3.5) || reg.rFlags[i] & 1) return null;
       for (let j = 0; j < n6; j++) {
@@ -54139,7 +55052,7 @@ void main(){
     Object.assign(g.player.fly, {
       mx: mx2,
       my: my2,
-      alt: g.world.groundH(mx2, my2, false) + agl,
+      alt: spot.berth ? agl : g.world.groundH(mx2, my2, false) + agl,
       yaw: yaw * deg2,
       pitch: pitch * deg2,
       vx: 0,
@@ -57491,12 +58404,12 @@ void main(){
 
   // src/public_garden.js
   var n5 = [];
-  var up4 = [];
+  var up5 = [];
   var origin2 = [];
   var matrix2 = new Ht();
   function gardenMatrix(x, y, h, angle2, eye) {
     const c2 = Math.cos(angle2), s31 = Math.sin(angle2);
-    frame(y, null, n5, up4);
+    frame(y, null, n5, up5);
     cyl(x, y, h, origin2);
     return matrix2.set(
       c2,
@@ -57504,11 +58417,11 @@ void main(){
       s31,
       origin2[0] - eye[0],
       n5[1] * s31,
-      up4[1],
+      up5[1],
       -n5[1] * c2,
       origin2[1] - eye[1],
       n5[2] * s31,
-      up4[2],
+      up5[2],
       -n5[2] * c2,
       origin2[2] - eye[2],
       0,
@@ -59173,6 +60086,31 @@ void main() {
     };
   }
 
+  // src/navy_visit.js
+  var road3 = [216467, 128201, 53.3];
+  var frigate = [
+    { name: "Old Ironsides", eye: [216545.864, 128094.573, 2.116, 338.962, 10.36] },
+    { name: "The anchors", eye: [216540.921, 128106.099, 4.1, 340.725, 7.329] },
+    { name: "The gun deck", eye: [216476.482, 128107.534, 2.94, 63.828, 1.458] },
+    { name: "The stern galleries", eye: [216490.039, 128157.965, 4, 135.882, 2.789] },
+    { name: "The double wheel", eye: [216505.559, 128142.464, 6.345, 85.188, -13.583] },
+    { name: "The spar deck", eye: [216522.993, 128136.736, 6.242, 133.041, -3.57] },
+    { name: "Across the harbor", eye: [216483.744, 128072.722, 3.2, 35.274, 12.442] }
+  ];
+  var destroyer = [
+    { name: "The bow of 793", eye: [216663.517, 128166.125, 3.3, 164.909, 7.245] },
+    { name: "The forecastle", eye: [216667.451, 128142.967, 7.69, 157.225, 3.01] },
+    { name: "The bridge wing", eye: [216683.008, 128126.901, 11.147, 190.001, -6.415] },
+    { name: "The tripod mast", eye: [216686.523, 128134.426, 19.7, 182.707, 5.48] },
+    { name: "The main deck", eye: [216685.725, 128124.678, 6.07, 142.52, -2.272] },
+    { name: "The quarterdeck", eye: [216728.745, 128073.024, 4.644, 307.186, 7.918] },
+    { name: "The Boston skyline", eye: [216755.019, 128124.025, 13.38, 246.642, -5.136] }
+  ];
+  var navyViews = [
+    { id: "constitution", name: "USS Constitution", road: road3, eye: frigate[0].eye, hours: 14.365, angles: frigate, berth: true },
+    { id: "cassinyoung", name: "USS Cassin Young", road: road3, eye: destroyer[0].eye, hours: 8.958, angles: destroyer, berth: true }
+  ];
+
   // src/visits.js
   var webster = [148480, 92275.5, 57.65625];
   var beacon = [215754.3, 126413.3, 250];
@@ -59185,6 +60123,7 @@ void main() {
     { id: "harborloop", name: "Boston Harbor ferry", road: waterfront, eye: [217466, 126786, 4.35, 285, 3], sailing: 4, hours: 8.42 },
     ...busViews,
     ...gardenViews,
+    ...navyViews,
     ...northViews,
     { id: "northstation", name: "North Station and TD Garden", road: [216098.28, 127327.11, 53.9], eye: [216219, 127236, 80, 325, -1], hours: 11.7 },
     { id: "fenway", name: "Fenway Park", road: [213202, 125307.34, 259], eye: [213140, 125202, 2.2, 37.22, 2.77], hours: 14 },
@@ -59226,7 +60165,8 @@ void main() {
         pitch -= narrow;
       }
     }
-    return { mx: x, my: y, agl, yaw, pitch, hours: s31.hours, run: false };
+    const height2 = s31.berth ? { alt: agl } : { agl };
+    return { mx: x, my: y, ...height2, yaw, pitch, hours: s31.hours, run: false };
   }
   async function visit(g, scene, active, behindCover = false) {
     const allowed = () => active() && !(g.story?.active && !g.story.s.landed);
@@ -59239,6 +60179,7 @@ void main() {
     }
     const loads = [...areas.values()].map(([a, b2]) => g.loadRegion(a, b2));
     if (scene.service && g.buses) loads.push(g.buses.load());
+    if (scene.berth && typeof DecompressionStream !== "undefined") g.boston?.yard?.request(2);
     await Promise.all(loads);
     if (!allowed()) return false;
     for (const [x, y] of targets2) {
@@ -59259,7 +60200,7 @@ void main() {
     g.debugView({ ...view, paused: g.paused }, behindCover);
     if (scene.spin !== void 0) g.sky.spin = scene.spin;
     g.sailingTime = scene.sailing;
-    g.northVisit = scene.angles ? { angles: scene.angles, index: 0 } : null;
+    g.northVisit = scene.angles ? { angles: scene.angles, index: 0, berth: scene.berth } : null;
     g.gardenTrip = scene.garden ? { ride: !!scene.ride, start: scene.sailing } : null;
     if (scene.id === "greenline" && g.trains) g.trains.tau = null;
     if (scene.service) startBusVisit(g, scene);
@@ -59698,20 +60639,20 @@ void main() {
       const glass3 = !t && w.zoneAt(mx2, my2) > -70;
       $("h-town").textContent = t ? t.n : this.seaName(mx2, my2, glass3);
       $("h-county").textContent = t ? t.c + " County" : glass3 ? "Hull glass" : "Open water";
-      let road3 = "";
+      let road4 = "";
       if (walk) {
         const k = p.walk, d = w.nearestRoad(k.mx, k.my), nr2 = w._nr;
         const nm2 = d < nr2.hw + 4 && nr2.road >= 0 && nr2.reg.rCls[nr2.road] < 14 && g.names ? g.names[nr2.reg.rName[nr2.road]] : "";
-        road3 = "On foot" + (k.deck ? ", on a bridge" : k.tun ? ", in a tunnel" : "") + (nm2 ? "  \xB7  " + nm2 : "");
+        road4 = "On foot" + (k.deck ? ", on a bridge" : k.tun ? ", in a tunnel" : "") + (nm2 ? "  \xB7  " + nm2 : "");
       } else if (!fly && p.car.road >= 0 && p.car.reg) {
         const reg = p.car.reg, ri2 = p.car.road, nm2 = g.names ? g.names[reg.rName[ri2]] : "";
         const cls = reg.rCls[ri2];
-        road3 = cls >= 14 ? ["Railway", "Railway siding", "Runway", "Taxiway"][cls - 14] || "" : (nm2 || (cls >= 13 ? "Service road" : "Unnamed road")) + "  \xB7  limit " + limitMph(reg, ri2);
-      } else if (!fly && p.car.water) road3 = "Afloat";
-      else if (g.northVisit) road3 = g.northVisit.angles[g.northVisit.index].name;
-      else if (g.gardenTrip) road3 = g.gardenTrip.heading !== void 0 ? "Public Garden \xB7 Swan Boat" : "Public Garden lagoon";
-      else if (fly) road3 = "Jetpack \xD7" + p.fly.mul + (g.inp.boost ? " boosted" : "");
-      $("h-road").textContent = road3;
+        road4 = cls >= 14 ? ["Railway", "Railway siding", "Runway", "Taxiway"][cls - 14] || "" : (nm2 || (cls >= 13 ? "Service road" : "Unnamed road")) + "  \xB7  limit " + limitMph(reg, ri2);
+      } else if (!fly && p.car.water) road4 = "Afloat";
+      else if (g.northVisit) road4 = g.northVisit.angles[g.northVisit.index].name;
+      else if (g.gardenTrip) road4 = g.gardenTrip.heading !== void 0 ? "Public Garden \xB7 Swan Boat" : "Public Garden lagoon";
+      else if (fly) road4 = "Jetpack \xD7" + p.fly.mul + (g.inp.boost ? " boosted" : "");
+      $("h-road").textContent = road4;
       const sp = g.gardenTrip?.heading !== void 0 ? swanSpeed : g.northVisit?.ride ? g.northVisit.ride.v : fly ? Math.hypot(p.fly.vx, p.fly.vy, p.fly.vz) : walk ? Math.hypot(p.walk.ve, p.walk.vn) : Math.abs(p.car.v);
       $("tools").classList.toggle("cruising", sp > 2);
       $("h-speed").textContent = String(Math.round(sp * 2.23694));
@@ -60275,12 +61216,12 @@ void main() {
           this[prop] = true;
           e2.preventDefault();
         });
-        const up7 = () => {
+        const up8 = () => {
           this[prop] = false;
         };
-        b2.addEventListener("pointerup", up7);
-        b2.addEventListener("pointercancel", up7);
-        b2.addEventListener("pointerleave", up7);
+        b2.addEventListener("pointerup", up8);
+        b2.addEventListener("pointercancel", up8);
+        b2.addEventListener("pointerleave", up8);
       };
       hold2("t-up", "tUp");
       hold2("t-down", "tDown");
@@ -60560,7 +61501,7 @@ void main() {
     c2.fill();
     c2.restore();
   }
-  function shield(c2, name, x, y, w, h, road3) {
+  function shield(c2, name, x, y, w, h, road4) {
     const num = name.replace(/^(SR|I|US)/, "");
     c2.save();
     c2.translate(x, y);
@@ -60569,7 +61510,7 @@ void main() {
       box2(c2, 128, 128, white3, black5, 0.067, 0.03);
       type(c2, num, 64, 65, num.length > 2 ? 100 : 108, 104, black5, 650);
     } else if (name.startsWith("I")) {
-      if (road3) box2(c2, 128, 128, white3, black5, 0.024, 0.01);
+      if (road4) box2(c2, 128, 128, white3, black5, 0.024, 0.01);
       c2.save();
       c2.beginPath();
       c2.moveTo(7, 20);
@@ -60594,7 +61535,7 @@ void main() {
       type(c2, num, 64, 74, 72, 103, white3, 630);
       c2.restore();
     } else {
-      if (road3) box2(c2, 128, 128, black5, null, 0.048);
+      if (road4) box2(c2, 128, 128, black5, null, 0.048);
       c2.strokeStyle = black5;
       c2.lineWidth = 2.7;
       c2.fillStyle = white3;
@@ -61287,7 +62228,7 @@ void main(){
     const table2 = cache2.get(t) || index(t);
     if (!table2) return previous;
     const { v: v2, co: co3, sn: sn4, grid: grid2 } = table2;
-    const { pos, up: up7 } = ground;
+    const { pos, up: up8 } = ground;
     const x = pos.x - t.center[0], y = pos.y - t.center[1], z = pos.z - t.center[2];
     const cells = grid2.get(key3(x, sn4 * y - co3 * z));
     if (!cells) return previous;
@@ -61296,17 +62237,17 @@ void main(){
       const dx3 = v2[k] - x, dy3 = v2[k + 1] - y, dz = v2[k + 2] - z;
       const ax3 = v2[k + 13] - v2[k], ay2 = v2[k + 14] - v2[k + 1], az2 = v2[k + 15] - v2[k + 2];
       const bx2 = v2[k + 26] - v2[k], by2 = v2[k + 27] - v2[k + 1], bz = v2[k + 28] - v2[k + 2];
-      const a = ay2 * up7.z - az2 * up7.y, b2 = by2 * up7.z - bz * up7.y;
+      const a = ay2 * up8.z - az2 * up8.y, b2 = by2 * up8.z - bz * up8.y;
       const det = ax3 * b2 - bx2 * a;
       if (Math.abs(det) < 1e-8) continue;
-      const q = dy3 * up7.z - dz * up7.y;
+      const q = dy3 * up8.z - dz * up8.y;
       const u = (bx2 * q - dx3 * b2) / det, w = (dx3 * a - ax3 * q) / det;
       if (u < -1e-5 || w < -1e-5 || u + w > 1.00001) continue;
-      const d = (dy3 + ay2 * u + by2 * w) * up7.y + (dz + az2 * u + bz * w) * up7.z;
+      const d = (dy3 + ay2 * u + by2 * w) * up8.y + (dz + az2 * u + bz * w) * up8.z;
       if (d <= (hit?.d || 4e-4) || d > 0.52) continue;
-      const n6 = up7.clone().set(ay2 * bz - az2 * by2, az2 * bx2 - ax3 * bz, ax3 * by2 - ay2 * bx2).normalize();
-      if (n6.dot(up7) < 0) n6.negate();
-      if (n6.dot(up7) < 0.82) continue;
+      const n6 = up8.clone().set(ay2 * bz - az2 * by2, az2 * bx2 - ax3 * bz, ax3 * by2 - ay2 * bx2).normalize();
+      if (n6.dot(up8) < 0) n6.negate();
+      if (n6.dot(up8) < 0.82) continue;
       hit = { d, n: n6, kind: v2[k + 12] };
     }
     return hit;
@@ -61520,10 +62461,10 @@ void main(){
     const w = new Array(6);
     if (!rootAt(p, u, n6, x - i * edge6, y - j * edge6, edge6, w)) return null;
     const pos = V6().fromArray(w).add(V6().fromArray(t.center));
-    const up7 = V6().set(0, -pos.y, -pos.z).normalize(), normal3 = V6().fromArray(w, 3).normalize();
-    if (normal3.dot(up7) < 0) normal3.negate();
-    if (normal3.dot(up7) < 0.74 || R - Math.hypot(pos.y, pos.z) < 0.32) return null;
-    return { pos, normal: normal3, up: up7 };
+    const up8 = V6().set(0, -pos.y, -pos.z).normalize(), normal3 = V6().fromArray(w, 3).normalize();
+    if (normal3.dot(up8) < 0) normal3.negate();
+    if (normal3.dot(up8) < 0.74 || R - Math.hypot(pos.y, pos.z) < 0.32) return null;
+    return { pos, normal: normal3, up: up8 };
   }
   var normal2 = V6();
   var W2 = V6();
@@ -62962,10 +63903,10 @@ void main(){
       const r = world.regionAt(tx2, ty2);
       if (!r?.nRoads || r.partial) return;
       const st = r.streets;
-      const survey2 = st && streetsCovered(st, tx2 - r.x0, ty2 - r.y0);
-      const edge7 = survey2 ? streetsPaving(st, tx2 - r.x0, ty2 - r.y0) : world.g.edge;
+      const survey3 = st && streetsCovered(st, tx2 - r.x0, ty2 - r.y0);
+      const edge7 = survey3 ? streetsPaving(st, tx2 - r.x0, ty2 - r.y0) : world.g.edge;
       if (!i && (edge7 < 0.14 || edge7 > 2.73)) return;
-      const curb = survey2 ? 0.122 : 0.13;
+      const curb = survey3 ? 0.122 : 0.13;
       const rise = h + curb * smoothstep(-0.02, 0.13, edge7);
       const boarding = smoothstep(length3 - 1.08, length3 - 0.428, s31);
       row.push(rise + boarding * (step3 + lowered - rise));
@@ -63351,24 +64292,24 @@ void main(){
 
   // src/prado_visitors.js
   var plot = axes(pradoAxis);
-  var [east5, north4] = pradoAxis;
-  var origin3 = cyl(east5, north4, 0, []);
-  var way = { c: origin3, co: Math.cos(north4 / R), sn: Math.sin(north4 / R) };
+  var [east7, north5] = pradoAxis;
+  var origin3 = cyl(east7, north5, 0, []);
+  var way = { c: origin3, co: Math.cos(north5 / R), sn: Math.sin(north5 / R) };
   var step = 0.1;
   function passage(world, knots, side2, offset3) {
     const strip = [], heights = [];
     let previous, station = 0, target = 0;
     const point2 = (u, v2) => {
       const pinch = side2 < 0 && v2 < 9 ? 0.624 * Math.exp(-(((u - basin[0]) / 10.2) ** 4)) : 0;
-      const [a, b2] = plot.world(u, basin[1] + side2 * (v2 + offset3 - pinch)), x = a - east5, y = b2 - north4;
+      const [a, b2] = plot.world(u, basin[1] + side2 * (v2 + offset3 - pinch)), x = a - east7, y = b2 - north5;
       previous ?? (previous = [x, y]);
       const dx3 = x - previous[0], dy3 = y - previous[1], d = Math.hypot(dx3, dy3);
       while (target <= station + d) {
         const t = d ? (target - station) / d : 0;
         const q = previous[0] + t * dx3, r = previous[1] + t * dy3;
         if (strip.length % 8 === 0) {
-          const h = world.groundH(east5 + q, north4 + r, true);
-          if (!Number.isFinite(h) || h < 2 || h > 13 || world.g.water || world.nearestRoad(east5 + q, north4 + r) < 1.1) return false;
+          const h = world.groundH(east7 + q, north5 + r, true);
+          if (!Number.isFinite(h) || h < 2 || h > 13 || world.g.water || world.nearestRoad(east7 + q, north5 + r) < 1.1) return false;
           heights.push(h + r * r / (2 * R));
         }
         strip.push(q, r);
@@ -64014,8 +64955,8 @@ void main(){
         }
       }
       if (g.U.uHistoric.value & pradoFlag && Math.abs(x - 216774) < 180 && Math.abs(y - 127390) < 164) {
-        const north7 = g.boston?.north?.[0], seats = north7?.site.seats;
-        if (seats?.length === 4 && north7.mesh.visible && north7.mesh.geometry.drawRange.count > north7.site.silhouette) {
+        const north8 = g.boston?.north?.[0], seats = north8?.site.seats;
+        if (seats?.length === 4 && north8.mesh.visible && north8.mesh.geometry.drawRange.count > north8.site.silhouette) {
           const wet2 = g.U.uWet.value > 0.31;
           if (!this.mall || this.mall.season !== g.season || this.mall.wet !== wet2 || this.mall.seats !== seats) {
             const walkers = pradoRoutes(g.world).map((route2) => newWalker(route2, g.season, wet2));
@@ -65828,21 +66769,21 @@ void main(){
   var left = new Float32Array(7);
   var right = new Float32Array(7);
   var e = [];
-  var north5 = [];
-  var up5 = [];
+  var north6 = [];
+  var up6 = [];
   var origin4 = [];
   var A = new Float32Array(9);
   function poseGull(p, shape, cam, position, normal3, start = 0) {
     const { x, y, z, h, pitch, bank } = p;
     cyl(x, y, z, origin4);
-    frame(y, e, north5, up5);
+    frame(y, e, north6, up6);
     const sx3 = sin2(h), cx2 = cos2(h), sp = sin2(pitch), cp2 = cos2(pitch), sb = sin2(bank), cb = cos2(bank);
     for (let k = 0; k < 3; k++) {
-      const forward = e[k] * sx3 + north5[k] * cx2, across2 = e[k] * cx2 - north5[k] * sx3;
-      const vertical = up5[k] * cp2 - forward * sp;
+      const forward = e[k] * sx3 + north6[k] * cx2, across2 = e[k] * cx2 - north6[k] * sx3;
+      const vertical = up6[k] * cp2 - forward * sp;
       A[k] = across2 * cb - vertical * sb;
       A[k + 3] = vertical * cb + across2 * sb;
-      A[k + 6] = -forward * cp2 - up5[k] * sp;
+      A[k + 6] = -forward * cp2 - up6[k] * sp;
     }
     const ox2 = origin4[0] - cam[0], oy2 = origin4[1] - cam[1], oz = origin4[2] - cam[2];
     bones(p, 1, right);
@@ -66604,15 +67545,15 @@ void main(){
     ferryAt(f3, t, out) {
       const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half2 = len2 / 2, E2 = 140, vmin = 0.12;
       const x02 = vmin * E2;
-      const up7 = (x) => x <= x02 ? x / (vmin * v2) : x <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x - E2) / v2;
-      const Th = up7(half2), trip = 2 * Th, lapT = 2 * (trip + 45);
+      const up8 = (x) => x <= x02 ? x / (vmin * v2) : x <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x - E2) / v2;
+      const Th = up8(half2), trip = 2 * Th, lapT = 2 * (trip + 45);
       let tt = ((t + f3.phase * lapT) % lapT + lapT) % lapT, back2 = false;
       if (tt > lapT / 2) {
         tt = lapT - tt;
         back2 = true;
       }
       const tm2 = tt - 22.5, moving = tm2 > 0 && tm2 < trip;
-      const T = (s32) => s32 <= half2 ? up7(s32) : trip - up7(len2 - s32);
+      const T = (s32) => s32 <= half2 ? up8(s32) : trip - up8(len2 - s32);
       let lo0 = 0, hi0 = len2;
       const want = clamp2(tm2, 0, trip);
       for (let i = 0; i < 26; i++) {
@@ -68863,9 +69804,9 @@ void main(){
   );
 
   // src/bus_fleet.js
-  var east6 = [];
-  var north6 = [];
-  var up6 = [];
+  var east8 = [];
+  var north7 = [];
+  var up7 = [];
   var centre = [];
   function busModels(buffer) {
     const { parts, unpack, complete } = meshReader(buffer, "BUS-1");
@@ -68884,15 +69825,15 @@ void main(){
   }
   function place(bus, M2, eye) {
     cyl(bus.mx, bus.my, bus.h, centre);
-    frame(bus.my, east6, north6, up6);
+    frame(bus.my, east8, north7, up7);
     const { fx: x, fy: y, grade } = bus;
     const inv = 1 / Math.sqrt(1 + grade * grade);
     const m = M2.elements;
     for (let j = 0; j < 3; j++) {
-      const horizontal = x * east6[j] + y * north6[j];
-      m[j] = y * east6[j] - x * north6[j];
-      m[4 + j] = (up6[j] - grade * horizontal) * inv;
-      m[8 + j] = -(horizontal + grade * up6[j]) * inv;
+      const horizontal = x * east8[j] + y * north7[j];
+      m[j] = y * east8[j] - x * north7[j];
+      m[4 + j] = (up7[j] - grade * horizontal) * inv;
+      m[8 + j] = -(horizontal + grade * up7[j]) * inv;
       m[12 + j] = centre[j] - eye[j];
     }
   }
@@ -72308,8 +73249,8 @@ void main() {
     }
     test(k) {
       const g = this.g, p = g.player, sky = g.sky;
-      const yaw = (p.viewYaw / DEG % 360 + 360) % 360, east7 = Math.abs(yaw - 90) < 32;
-      if (k === "axisEast") return east7 && p.viewPitch > 0.2;
+      const yaw = (p.viewYaw / DEG % 360 + 360) % 360, east9 = Math.abs(yaw - 90) < 32;
+      if (k === "axisEast") return east9 && p.viewPitch > 0.2;
       if (k === "up") return p.viewPitch > 1.05;
       if (k === "sunrise") return sky.hours > 5.9 && sky.hours < 7.25 && Math.abs(yaw - 90) < 45;
       if (k === "overhead") {
@@ -72320,8 +73261,8 @@ void main() {
         const c2 = p.here();
         if (g.world.zoneAt(c2.mx, c2.my) <= -70) return false;
         const sp = g.U.uSpin.value, d = [DEST[0], DEST[1] * Math.cos(sp), -DEST[1] * Math.sin(sp)];
-        const cc2 = p.camC, rr2 = Math.hypot(cc2[1], cc2[2]) || 1, up7 = [0, -cc2[1] / rr2, -cc2[2] / rr2];
-        const f3 = p.fwd, cosA = f3[0] * d[0] + f3[1] * d[1] + f3[2] * d[2], below = d[1] * up7[1] + d[2] * up7[2];
+        const cc2 = p.camC, rr2 = Math.hypot(cc2[1], cc2[2]) || 1, up8 = [0, -cc2[1] / rr2, -cc2[2] / rr2];
+        const f3 = p.fwd, cosA = f3[0] * d[0] + f3[1] * d[1] + f3[2] * d[2], below = d[1] * up8[1] + d[2] * up8[2];
         return cosA > Math.cos(16 * DEG) && below < -4e-3;
       }
       return false;
@@ -73672,6 +74613,7 @@ void main() {
         uSdf: { value: tex(sdf.data, sdf.w, sdf.h, Rl) },
         uCover: { value: tex(png.cover.data, png.cover.w, png.cover.h, on) },
         uAux: { value: tex(aux2, png.aux.w, png.aux.h, bi) },
+        ...berthUniforms(),
         uWebMask: { value: tex(web.webFoot, wb.n, wb.n, Rl, false, false) },
         uWebRect: { value: new de(wb.mx0 - 0.5 * wb.g, wb.my0 - 0.5 * wb.g, 1 / (wb.n * wb.g), 0) },
         uBorders: { value: 0 },
@@ -73846,8 +74788,8 @@ void main() {
       this.title = true;
       if (params.get("auto")) this.autoPlay = true;
       if (this.autoPlay && !this.openView && !params.has("story") && params.get("backstage") !== "0") {
-        const up7 = saved && saved.fly ? saved : this.reportFly;
-        if (up7) Object.assign(f3, { mx: up7.fx, my: up7.fy, alt: up7.alt, yaw: up7.yaw, pitch: up7.pitch });
+        const up8 = saved && saved.fly ? saved : this.reportFly;
+        if (up8) Object.assign(f3, { mx: up8.fx, my: up8.fy, alt: up8.alt, yaw: up8.yaw, pitch: up8.pitch });
         else this.player.mode = "drive";
       }
       if (this.autoPlay && this.openView) {
@@ -74081,6 +75023,7 @@ void main() {
         this.walkers?.cast(k, sw);
         this.harbor?.cast(k, sw);
       }
+      this.boston?.yard?.cast(k, sw);
       this.guides?.cast(k, sw);
       this.catenary?.cast(k, sw);
       this.terrain.hardware?.cast(k);
@@ -74512,9 +75455,9 @@ void main() {
       const p = this.player, f3 = p.fly, T = this.terrain, U = this.U, r = this.renderer;
       if (T.staging === void 0) T.staging = !this.software && !this.story.active && !this.preparedView && !this.openView && !navigator.connection?.saveData && params.get("backstage") !== "0";
       if (!T.staging || (this.stageT = (this.stageT || 0) - dt) > 0) return;
-      const up7 = this.resume?.fly ? this.resume : this.reportFly, was = { mode: p.mode, mx: f3.mx, my: f3.my, alt: f3.alt, yaw: f3.yaw, pitch: f3.pitch };
-      if (up7) Object.assign(f3, { mx: up7.fx, my: up7.fy, alt: up7.alt, yaw: up7.yaw, pitch: up7.pitch });
-      p.mode = up7 ? "fly" : "drive";
+      const up8 = this.resume?.fly ? this.resume : this.reportFly, was = { mode: p.mode, mx: f3.mx, my: f3.my, alt: f3.alt, yaw: f3.yaw, pitch: f3.pitch };
+      if (up8) Object.assign(f3, { mx: up8.fx, my: up8.fy, alt: up8.alt, yaw: up8.yaw, pitch: up8.pitch });
+      p.mode = up8 ? "fly" : "drive";
       try {
         p.placeCamera(this.camera);
         const camC = p.camC, cm2 = this.camMap = p.camMap;
@@ -75007,9 +75950,9 @@ void main() {
       }
       updateMasonry(this, dt, above, U.uSunCol.value.x);
       if (this.sky.dayness > 0 && above < 22) {
-        const woods = this.world.coverBilinear(cm2[0], cm2[1], 1), road3 = this.world.nearestRoad(cm2[0], cm2[1]);
+        const woods = this.world.coverBilinear(cm2[0], cm2[1], 1), road4 = this.world.nearestRoad(cm2[0], cm2[1]);
         if (!this.title) this.nearPictures(above, woods);
-        target *= 1 + 0.8 * this.sky.dayness * smoothstep(0.3, 0.85, woods) * (1 - smoothstep(8, 22, above)) * smoothstep(5, 18, road3);
+        target *= 1 + 0.8 * this.sky.dayness * smoothstep(0.3, 0.85, woods) * (1 - smoothstep(8, 22, above)) * smoothstep(5, 18, road4);
       } else if (!this.title) this.nearPictures(above, 0);
       if (U.uGround.value.x && U.uGround.value.y < 1) U.uGround.value.y = Math.min(1, U.uGround.value.y + dt * 1.6);
       U.uGround.value.z = this.terrain.verge?.turf.ready && above < TURF_REACH ? Math.min(1, U.uGround.value.z + dt * 1.6) : 0;
@@ -75074,14 +76017,16 @@ void main() {
         const mirror2 = this.boston?.mirror;
         if (mirror2) mirror2.draw(this, this.boston.towers[2], this.boston.copley, camC);
         const weatherDraw = this.clouds?.prepare(r, cam, U, day, this.dayPass, this.scenePixels) || 0;
+        const berth = this.boston?.yard?.mirror;
+        berth?.draw(this.boston.yard, camC);
         this.carProbe?.draw();
         const post2 = this.dayPass && this.dayPass.begin(day * (1 - smoothstep(820, 2350, agl)), this.scenePixels);
         r.clear();
-        const close = this.northVisit?.ride ? 0.09 : this.gardenTrip?.heading !== void 0 ? 0.14 : p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5 - 0.26 * (this.walkers?.close || 0), 40);
+        const close = this.northVisit?.berth ? 0.132 : this.northVisit?.ride ? 0.09 : this.gardenTrip?.heading !== void 0 ? 0.14 : p.cabin.visible ? 0.24 : clamp2(agl * 0.02, 0.5 - 0.26 * (this.walkers?.close || 0), 40);
         const near2 = parkedNearPlane(p, cam, monumentClip(p.camMap, U.uHistoric.value, close));
         const saved = drawRanges(this, near2, nearFar, split, post2, this.sharedDepth);
-        this.drawCalls += weatherDraw + (mirror2?.calls || 0) + (this.carProbe?.calls || 0);
-        this.drawTris += weatherDraw + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0);
+        this.drawCalls += weatherDraw + (berth?.calls || 0) + (mirror2?.calls || 0) + (this.carProbe?.calls || 0);
+        this.drawTris += weatherDraw + (berth?.triangles || 0) + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0);
         if (post2) {
           this.dayPass.finish(cam, U, p.cabin, this.clouds, this.terrain, this.traffic);
           const resolves = (this.dayPass.accumulating ? 3 : 2) + (saved ? 1 : 0) + (this.dayPass.indirect ? 1 : 0);

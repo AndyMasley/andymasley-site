@@ -1153,6 +1153,103 @@
     return lip + (Math.max(h, lip) - lip) * smooth(s2 / 3.3) + (h - Math.max(h, lip)) * smooth((s2 - 5) / 4);
   }
 
+  // src/navy_shore.js
+  var west = [
+    -24,
+    -119,
+    82,
+    -109,
+    80.29,
+    -55.87,
+    51,
+    -27,
+    -65,
+    52.5,
+    -92.37,
+    54.62,
+    -115.72,
+    39.65,
+    -131.42,
+    28.72,
+    -133.56,
+    25.39,
+    -139.65,
+    15.56,
+    -147.82,
+    19.64,
+    -152.48,
+    16.74,
+    -162.16,
+    10.74,
+    -161.41,
+    -4.05,
+    -40.92,
+    -78.81,
+    -31.61,
+    -84.59,
+    -25.24,
+    -88.53,
+    -24.77,
+    -92.51
+  ];
+  var east = [
+    45,
+    37,
+    67,
+    7,
+    101,
+    -33,
+    105,
+    -74,
+    140,
+    -110,
+    169,
+    -85,
+    164,
+    14,
+    123,
+    64,
+    107.64,
+    84.97,
+    89.16,
+    70.4,
+    83.75,
+    66.39,
+    81.26,
+    69.49,
+    66.43,
+    56.71,
+    68.91,
+    53.64,
+    56.37,
+    43.09
+  ];
+  var yardX = 216590;
+  var yardY = 128109;
+  function berthArea(x, y, size = 0) {
+    return x + size > 216425 && x < 216762 && y + size > 127987 && y < 128204;
+  }
+  var survey2;
+  function slipDistance(x, y) {
+    if (!survey2) {
+      survey2 = { water: {
+        nR: 2,
+        nV: (west.length + east.length) / 2,
+        rings: new Uint32Array([0, west.length / 2, west.length / 2, east.length / 2]),
+        pv: new Float32Array([...west, ...east]),
+        grid: null
+      } };
+    }
+    return streetsWater(survey2, x - yardX, y - yardY);
+  }
+  function slipShore(x, y, s2) {
+    const cut = slipDistance(x, y);
+    if (cut >= 10) return s2;
+    if (cut >= s2) return s2;
+    const a = Math.max(0, cut / 10);
+    return cut + (s2 - cut) * (a * a * (3 - 2 * a));
+  }
+
   // src/garden_trees.js
   var parkBoundary = [
     -5693,
@@ -3834,7 +3931,7 @@
   }
 
   // src/market_walks.js
-  var east = 216675.2;
+  var east2 = 216675.2;
   var north = 126775.46;
   var bearing = 0.1315;
   var c = Math.cos(bearing);
@@ -3868,7 +3965,7 @@
     /* glsl */
     `
   // Fit the material to the survey rather than screen coordinates.
-  vec2 mq=m-vec2(${east},${north});
+  vec2 mq=m-vec2(${east2},${north});
   if(abs(mq.x)<100. && abs(mq.y)<55. && dist<2600.) {
     vec2 q=mat2(${c},-${s},${s},${c})*mq;
     float edgeM=min(min(q.x-(${westEnd.toFixed(1)}),${eastEnd.toFixed(1)}-q.x),
@@ -6077,9 +6174,9 @@
     }
     const approach = find(1, 17, 216690.1, 126914.45, -3.3, 216765.15, 126843.1, 2.85);
     if (approach >= 0 && matches(approach + 15, 216768.55, 126848.7, 2.5)) {
-      const east3 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
-      const west2 = find(4, 2, 216736.85, 126861.7, 2.95, 216765.15, 126843.1, 2.85);
-      if (east3 >= 0 && west2 >= 0 && matches(east3 + 1, 216790.6, 126825.25, 2.85)) fan(approach + 16, approach, east3, west2);
+      const east4 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
+      const west3 = find(4, 2, 216736.85, 126861.7, 2.95, 216765.15, 126843.1, 2.85);
+      if (east4 >= 0 && west3 >= 0 && matches(east4 + 1, 216790.6, 126825.25, 2.85)) fan(approach + 16, approach, east4, west3);
     }
     const through = find(4, 3, 214583.94, 126940.81, 2.75, 214620.47, 126937.78, 3.8);
     if (through >= 0 && matches(through + 1, 214602.13, 126938.9, 3.3)) {
@@ -6384,7 +6481,7 @@
       else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list;
     }
     if (!south4 || !north3) return list;
-    const west2 = [
+    const west3 = [
       [220684.02, 143830.44, 38.62, 41.29],
       [220687.1, 143833, 38.51, 41.32],
       [220693.25, 143838.12, 38.28, 41.39],
@@ -6426,7 +6523,7 @@
       [220830.64, 143966.91, 36.04, 41.14],
       [220837.88, 143976.61, 36.36, 41.15]
     ];
-    const east3 = [
+    const east4 = [
       [220776.6, 143877.97, 35.91, 41.14],
       [220778.86, 143879.2, 35.94, 41.12],
       [220781.47, 143882.35, 35.92, 41.12],
@@ -6457,10 +6554,10 @@
       [220858.93, 143969.72, 36.78, 41.2]
     ];
     const joined = list.map((w) => {
-      if (w === south4) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east3[0]]) };
+      if (w === south4) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east4[0]]) };
       return w;
     });
-    return joined.concat([{ p: west2, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east3, s: -1, m: 0, c: 0.28, src: "cut" }]);
+    return joined.concat([{ p: west3, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east4, s: -1, m: 0, c: 0.28, src: "cut" }]);
   }
   function huntsLevel(x, y, level, pool) {
     if (!(pool > 0) || level <= pool || x < 134900 || x > 135600 || y < 162e3 || y > 162700) return level;
@@ -6810,7 +6907,8 @@
     // A seawall's land side is land however the water map has it: within SEA_PAD of the wall the distance is at least the
     // distance to the wall (this._swHit keeps the seawall found, for groundH).
     sdfAt(mx, my) {
-      const s2 = this._sdfAt(mx, my);
+      let s2 = this._sdfAt(mx, my);
+      if (berthArea(mx, my)) s2 = slipShore(mx, my, s2);
       const sw = this._swHit = this.walls && this.walls.seaCells.size ? this._seaNear(mx, wrapY(my)) : null;
       return sw && sw.land > 0 && s2 < sw.sd ? s2 + (sw.sd - s2) * sw.land : s2;
     }
@@ -9124,7 +9222,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const save = M3.oy;
     M3.oy += lift;
     const { frame: frame3, box, quad: quad4, panel, drum, stroke, arch, finish } = civicKit(M3, seed);
-    const west2 = () => frame3(0, 0, PI4 / 2), south4 = () => frame3(0, 0, PI4);
+    const west3 = () => frame3(0, 0, PI4 / 2), south4 = () => frame3(0, 0, PI4);
     const terrain = (u, v) => env.groundAt(u, v) - lift;
     const floor = Math.min(3.59, Math.max(3.22, terrain(-11.53, -12) + 0.32));
     function sash(x, y, z, w = 0.84, h = 1.29, shutters = true, rows2 = 6) {
@@ -9205,7 +9303,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       box(CREAM, a, b, h - 0.123, h, z - 0.11, z + 0.032);
     }
-    west2();
+    west3();
     box(STONE2, 4.325, 19.55, -0.72, floor, -1.49, 7.575);
     box(WHITE, 4.325, 19.55, floor, 8.55, -1.49, 7.575);
     gable(4.325, 19.55, -1.49, 7.575, 8.55, 12.18, 1.497, WHITE, CREAM, 10.382);
@@ -9323,7 +9421,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     frame3(0, 0, 0);
     for (const x of [4.51, 6.57]) sash(x, 6.844, 1.825, 0.75, 1.11, false);
     sash(5.526, 4.237, 1.825, 0.83, 1.36, false);
-    west2();
+    west3();
     box(STONE2, -2.575, -1.825, -0.71, 2.55, 3.475, 5.5);
     box(WHITE, -2.575, -1.825, 2.55, 5.86, 3.475, 5.5);
     box(ROOF3, -2.576, -1.824, 5.86, 6.01, 3.41, 5.556);
@@ -9388,16 +9486,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       M3.vx = bx * c2 - ax2 * s2;
       M3.vz = bz * c2 - az2 * s2;
     }
-    const g = env.g, east3 = no === 39, handed = east3 ? 1 : -1;
-    const door = east3 ? 2.19 : len2 - 2.19;
+    const g = env.g, east4 = no === 39, handed = east4 ? 1 : -1;
+    const door = east4 ? 2.19 : len2 - 2.19;
     const floor = 18.03;
     const roof = Math.min(34.8, Math.max(28.9, Number.isFinite(eave2) ? eave2 + g : 31));
     const cap2 = Math.min(29.92, roof - 0.17);
     const paint2 = (kind, rgb) => [kind, ...rgb.map((v2) => Math.pow(v2 / 255, 2.2))];
-    const brick = paint2(1, east3 ? [137, 68, 51] : [126, 62, 48]), stone = paint2(2, [154, 148, 137]);
+    const brick = paint2(1, east4 ? [137, 68, 51] : [126, 62, 48]), stone = paint2(2, [154, 148, 137]);
     const white = paint2(2, [222, 215, 191]), sill = paint2(2, [197, 188, 167]), ashlar = paint2(2, [126, 120, 111]);
     const shadow = paint2(0, [42, 35, 31]), iron = paint2(0, [35, 39, 37]), gold = paint2(11, [205, 159, 80]);
-    const panel = paint2(12, east3 ? [44, 59, 52] : [75, 39, 24]), glass = paint2(9, [51, 62, 68]);
+    const panel = paint2(12, east4 ? [44, 59, 52] : [75, 39, 24]), glass = paint2(9, [51, 62, 68]);
     const m = [39, 0, 10, seed], w = [0, 0, 0, 0];
     M3.M = m;
     M3.W = w;
@@ -9439,10 +9537,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       box(white, x, width + 0.04, y + 0.49 * h, y + 0.49 * h + 0.058, 0.08, 0.135);
       if (h > 1.4) box(sill, x, 0.19, y + h - 0.046, y + h + 0.202, 0.144, 0.194);
     }
-    const a = east3 ? 5.76 : 0.38, b = east3 ? len2 - 0.38 : len2 - 5.76, centre2 = (a + b) / 2;
+    const a = east4 ? 5.76 : 0.38, b = east4 ? len2 - 0.38 : len2 - 5.76, centre2 = (a + b) / 2;
     const radius2 = (b - a) * 0.5, depth2 = 1.17;
     const bow = (x) => depth2 * (1 - Math.pow((x - centre2) / radius2, 2));
-    const n = east3 ? 3 : 2, segments = n * 3;
+    const n = east4 ? 3 : 2, segments = n * 3;
     function section(x, z, x1, z1, curve, k) {
       const l = Math.hypot(x1 - x, z1 - z), r = l / 2;
       frame3((x + x1) / 2, (z + z1) / 2, (x1 - x) / l, (z1 - z) / l);
@@ -15570,9 +15668,9 @@ uniform vec4 uApron[${capacity * 2}];
     if (!list) return null;
     const side = RS3 / reg.cells;
     const x = reg.x0 + (cx + 0.5) * side, y = reg.y0 + (cy + 0.5) * side;
-    const east3 = !!(ix & 1), north3 = !!(iy & 1), sel = [];
+    const east4 = !!(ix & 1), north3 = !!(iy & 1), sel = [];
     for (let k = 0; k < list.length; k += 16)
-      if (list[k] >= x === east3 && list[k + 1] >= y === north3) sel.push(k);
+      if (list[k] >= x === east4 && list[k + 1] >= y === north3) sel.push(k);
     return sel.length ? { list, sel, cx, cy } : null;
   }
 
@@ -25253,19 +25351,19 @@ ${stationOrigins}
     if (Math.hypot((B - A) * by - (C3 - A) * ay, (C3 - A) * ax2 - (B - A) * bx) >= 0.39 * Math.abs(det)) return;
     return p[2] * A + q[2] * B + r[2] * C3 + 0.15;
   }
-  function finishedTop(world2, p, points, survey2) {
+  function finishedTop(world2, p, points, survey3) {
     const reg = world2.regionAt(p[0], p[1]), st2 = reg?.streets;
     if (st2) {
       const x = p[0] - reg.x0, y = p[1] - reg.y0;
       if (streetsCovered(st2, x, y) && streetsPaving(st2, x, y) < 0.21) return;
-      const lookup = survey2 ? pavement : raised;
+      const lookup = survey3 ? pavement : raised;
       let cells = lookup.get(st2);
       if (!cells || cells.size > 16) lookup.set(st2, cells = /* @__PURE__ */ new Map());
-      const top = walkTriangle(st2, x, y, cells, !survey2);
-      if (!!top !== survey2) return;
-      if (survey2) return surveyTop(world2, reg, top);
+      const top = walkTriangle(st2, x, y, cells, !survey3);
+      if (!!top !== survey3) return;
+      if (survey3) return surveyTop(world2, reg, top);
     }
-    if (!survey2) return gridTop(world2, p[0], p[1], points);
+    if (!survey3) return gridTop(world2, p[0], p[1], points);
   }
   function edgeOfWalk(world2, x, y, u, v, points = /* @__PURE__ */ new Map()) {
     const reg = world2.regionAt(x, y);
@@ -25283,12 +25381,12 @@ ${stationOrigins}
     for (const f2 of [-0.5, 0.5, 0]) {
       const side = f2 + 0.5, o = tip.lo + (tip.ro - tip.lo) * side;
       const y = tip.yl + (tip.yr - tip.yl) * side;
-      const [pu, pv] = at2(a + width * f2, o), east3 = ca * pu - sa * pv, north3 = sa * pu + ca * pv;
-      const p = [base[0] + east3, base[1] + s2 * north3 + c2 * y, base[2] - c2 * north3 + s2 * y];
+      const [pu, pv] = at2(a + width * f2, o), east4 = ca * pu - sa * pv, north3 = sa * pu + ca * pv;
+      const p = [base[0] + east4, base[1] + s2 * north3 + c2 * y, base[2] - c2 * north3 + s2 * y];
       const q = uncyl(p, []);
       const hit = edgeOfWalk(world2, q[0], q[1], u, v, points);
       if (!hit) return;
-      const { d, h, survey: survey2 } = hit;
+      const { d, h, survey: survey3 } = hit;
       const reach2 = o + d + overlap;
       const rise = h - q[2];
       const begin = prev.lo + (prev.ro - prev.lo) * side;
@@ -25296,7 +25394,7 @@ ${stationOrigins}
       if (reach2 < begin + 0.146 || Math.abs(rise) > 0.119 + 0.34 * Math.abs(d) || Math.abs(y + rise - old) > 0.126 + 0.289 * (reach2 - begin)) return;
       const stop = cyl(q[0] + (d + overlap) * u, q[1] + (d + overlap) * v, h - 0.011, []);
       const dy = stop[1] - p[1], dz = stop[2] - p[2];
-      result.push({ x: stop[0] - p[0], y: dy * c2 + dz * s2, z: dz * c2 - dy * s2, d, h, reach: reach2, survey: survey2, stop });
+      result.push({ x: stop[0] - p[0], y: dy * c2 + dz * s2, z: dz * c2 - dy * s2, d, h, reach: reach2, survey: survey3, stop });
     }
     const [l, r, m] = result;
     if (l.survey !== m.survey || r.survey !== m.survey || Math.abs(l.h - r.h) > 0.224 || Math.abs(l.reach - r.reach) > 1.18 * width || Math.abs((l.reach + r.reach) * 0.5 - m.reach) > 0.035 || Math.abs((l.h + r.h) * 0.5 - m.h) > 0.039) return;
@@ -25908,8 +26006,8 @@ ${stationOrigins}
     return { points, edges };
   }
   var core = lot([272, 143], [573, 143], [573, 413], [214, 413], [214, 201], [223, 175], [241, 157]);
-  var west = lot([214, 376], [326, 376], [326, 414], [243, 432], [226, 426], [214, 410]);
-  var east2 = lot([447, 379], [573, 379], [573, 440], [539, 434], [447, 412]);
+  var west2 = lot([214, 376], [326, 376], [326, 414], [243, 432], [226, 426], [214, 410]);
+  var east3 = lot([447, 379], [573, 379], [573, 440], [539, 434], [447, 412]);
   var avenue = lot([513, 143], [836, 143], [860, 155], [570, 310], [513, 308]);
   var lawn = lot([452, 239], [555, 301], [555, 412], [420, 391]);
   var island = lot([474, 242], [478, 219], [577, 215], [581, 256], [514, 283]);
@@ -25949,7 +26047,7 @@ ${stationOrigins}
   if(abs(m.x-214910.)<115. && abs(m.y-125617.)<110. && dist<1370. &&
      uSunCol.r>.06 && (int(uHistoric+.5)&8)!=0){
     vec2 cp=mat2(${cs2},-${sn2},${sn2},${cs2})*(m-vec2(${origin[0]},${origin[1]}));
-${shaderPatch([core, west, east2, avenue], "marginC")}
+${shaderPatch([core, west2, east3, avenue], "marginC")}
     float aaC=clamp(fp*.53,.011,.77);
     float square=smoothstep(-aaC,aaC,marginC)*(1.-smoothstep(915.,1370.,dist));
     square*=surfaceDaylight()*(1.-paved)*(1.-bed);
@@ -26051,12 +26149,12 @@ ${ribbons}
     [521, 411]
   ];
   var newTrees = rows.map(([x, y], i) => {
-    const [east3, north3] = parkXY(x, y);
+    const [east4, north3] = parkXY(x, y);
     const grove = i >= 8 && i < 22;
     const sp = grove ? [0, 3, 1, 2, 3, 1][i % 6] : [0, 0, 1, 3, 0, 2, 3][i % 7];
     const height = (grove ? 6.06 : 4.28) + (grove ? 3.68 : 2.02) * hash2(x, y);
     const radius2 = Math.min(grove ? 3.32 : 2.69, (sp === 2 ? 0.276 : 0.364) * height * (0.91 + 0.21 * hash2(y, x)));
-    return { x, y, east: east3, north: north3, height, radius: radius2, sp };
+    return { x, y, east: east4, north: north3, height, radius: radius2, sp };
   });
   function plantGrove(world2, x0, y0, s2, cx, cy, cz, items, order) {
     if (x0 > 215047 || x0 + s2 < 214800 || y0 > 125702 || y0 + s2 < 125525) return;
@@ -27541,7 +27639,8 @@ ${ribbons}
     const wantTun = reg && reg.nTun && level >= 6 && tunnelsNear(reg, mx0, my0, s2);
     const garden = level >= 4 && gardenExtent(mx0, my0, s2);
     const cityShore = level >= 6 && shoreNear(mx0, my0, s2);
-    const wantShore = garden || cityShore;
+    const yard = level >= 5 && berthArea(mx0, my0, s2);
+    const wantShore = garden || yard || cityShore;
     if (wantTun || wantShore) {
       const nc = wantShore ? 4 : 2, data = new Uint16Array(T * T * nc);
       let any = false;
@@ -27565,7 +27664,7 @@ ${ribbons}
             data[k + 1] = none2;
           }
           if (wantShore) {
-            if (garden && gardenExtent(mx, my) || cityShore && (surveyedAt(mx, my) || seawallAt(mx, my))) {
+            if (garden && gardenExtent(mx, my) || yard && berthArea(mx, my) || cityShore && (surveyedAt(mx, my) || seawallAt(mx, my))) {
               data[k + 2] = toHalf(world.sdfAt(mx, my));
               data[k + 3] = one;
               any = true;
