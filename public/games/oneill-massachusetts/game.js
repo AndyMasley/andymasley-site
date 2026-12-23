@@ -37827,6 +37827,240 @@ void main(){
     return out;
   }
 
+  // src/street_batches.js
+  function localLabel(part) {
+    return part === 30 || part === 31 || part === 38;
+  }
+  var TRAVEL = 8;
+  var TURN = 0.043;
+  function extents(geometry, range) {
+    const ix2 = geometry.index, position2 = geometry.attributes.position;
+    let u = 0, v2 = 0, w = 0;
+    for (let i = range.start; i < range.start + range.count; i++) {
+      const j = ix2.getX(i);
+      const x = position2.getX(j), y = position2.getY(j), z = position2.getZ(j);
+      u = Math.max(u, Math.abs(x));
+      v2 = Math.max(v2, Math.abs(y));
+      w = Math.max(w, Math.abs(z));
+    }
+    return { x: (u + 0.06) ** 2, y: (v2 + 0.5) ** 2, z: (w + 0.4) ** 2 };
+  }
+  var Batch = class {
+    constructor(scene, base3, mat, range) {
+      this.scene = scene;
+      this.base = base3;
+      this.mat = mat;
+      this.range = { ...range };
+      this.size = extents(base3, range);
+      this.max = 0;
+      this.n = 0;
+    }
+    grow() {
+      const n6 = Math.max(32, this.max * 2);
+      const geometry = new Yt();
+      for (const [key5, attr] of Object.entries(this.base.attributes)) geometry.setAttribute(key5, attr);
+      geometry.setIndex(this.base.index);
+      geometry.setDrawRange(this.range.start, this.range.count);
+      const slots = new Zh(new Float32Array(n6 * 12), 12).setUsage(Zm);
+      geometry.setAttribute("aInst", new Wi(slots, 4, 0));
+      geometry.setAttribute("aTile", new Wi(slots, 3, 4));
+      geometry.setAttribute("aTilt", new Wi(slots, 2, 7));
+      geometry.setAttribute("aSubTile", new Wi(slots, 3, 9));
+      const m = new bo(geometry, this.mat, n6);
+      m.name = "Road fixtures";
+      m.instanceMatrix.setUsage(Zm);
+      m.visible = false;
+      m.frustumCulled = false;
+      m.matrixAutoUpdate = false;
+      if (this.mesh) {
+        const old = this.mesh;
+        slots.array.set(this.slots.array);
+        m.instanceMatrix.array.set(old.instanceMatrix.array);
+        this.scene.remove(old);
+        old.dispose();
+        for (const key5 in this.base.attributes) old.geometry.deleteAttribute(key5);
+        old.geometry.setIndex(null);
+        old.geometry.dispose();
+      }
+      this.mesh = m;
+      this.slots = slots;
+      this.scene.add(m);
+      this.max = n6;
+    }
+    append(source, planes) {
+      const m = source.matrixWorld.elements;
+      const c2 = m[5], s31 = m[6], x = m[12], y = m[13], z = m[14];
+      const a = source.instanceMatrix.array, b2 = source.geometry.attributes.aInst.array;
+      const f3 = this.mat.uniforms.uFade.value;
+      const end2 = Math.max(f3.x, f3.y) + 21 + TRAVEL;
+      for (let i = 0; i < source.count; i++) {
+        if (b2[i * 4 + 1] < 0) continue;
+        const k = i * 16;
+        const u = x + a[k + 12], v2 = y + c2 * a[k + 13] - s31 * a[k + 14], w = z + s31 * a[k + 13] + c2 * a[k + 14];
+        const d2 = u * u + v2 * v2 + w * w;
+        if (d2 > end2 * end2) continue;
+        const l = a[k] * a[k] + a[k + 1] * a[k + 1] + a[k + 2] * a[k + 2];
+        const h = a[k + 4] * a[k + 4] + a[k + 5] * a[k + 5] + a[k + 6] * a[k + 6];
+        const d = a[k + 8] * a[k + 8] + a[k + 9] * a[k + 9] + a[k + 10] * a[k + 10];
+        const margin2 = Math.sqrt(this.size.x * l + this.size.y * h + this.size.z * d) + 1 + TRAVEL + Math.sqrt(d2) * TURN;
+        if (outside(planes, u, v2, w, margin2)) continue;
+        if (this.n === this.max) this.grow();
+        const dst = this.mesh.instanceMatrix.array, extra = this.slots.array;
+        const row = this.n * 12, j = this.n++ * 16, t = i * 4;
+        for (let q = 0; q < 16; q++) dst[j + q] = a[k + q];
+        extra[row] = b2[t];
+        extra[row + 1] = b2[t + 1];
+        extra[row + 2] = b2[t + 2];
+        extra[row + 3] = b2[t + 3];
+        extra[row + 4] = x;
+        extra[row + 5] = y;
+        extra[row + 6] = z;
+        extra[row + 7] = c2;
+        extra[row + 8] = s31;
+        extra[row + 9] = x - extra[row + 4];
+        extra[row + 10] = y - extra[row + 5];
+        extra[row + 11] = z - extra[row + 6];
+      }
+    }
+    finish() {
+      if (!this.mesh) return;
+      this.mesh.visible = this.n > 0;
+      this.mesh.count = this.n;
+      if (!this.n) return;
+      for (const attr of [this.mesh.instanceMatrix, this.slots]) {
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0, this.n * (attr.stride || attr.itemSize));
+        attr.needsUpdate = true;
+      }
+    }
+  };
+  function outside(planes, x, y, z, r) {
+    for (const p of planes) {
+      const n6 = p.normal;
+      if (x * n6.x + y * n6.y + z * n6.z + p.constant < -r) return true;
+    }
+    return false;
+  }
+  function combined(source) {
+    return new Rn({
+      vertexShader: source.vertexShader,
+      fragmentShader: source.fragmentShader,
+      uniforms: source.uniforms,
+      defines: { ...source.defines, TILE_PARTS: 1 },
+      side: source.side,
+      alphaToCoverage: source.alphaToCoverage
+    });
+  }
+  var Range = class {
+    constructor() {
+      this.pending = [];
+      this.sources = [];
+      this.versions = [];
+      this.draws = [];
+      this.signs = /* @__PURE__ */ new Map();
+      this.towers = /* @__PURE__ */ new Map();
+      this.start = new C();
+      this.turn = new ke();
+      this.offset = new C();
+      this.valid = false;
+    }
+    begin(cam, eye) {
+      const m = cam.projectionMatrix.elements;
+      this.pending.length = 0;
+      this.clean = this.valid && this.start.distanceToSquared(eye) <= TRAVEL ** 2 && Math.abs(this.turn.dot(cam.quaternion)) >= Math.cos(TURN * 0.5) && this.near === cam.near && this.far === cam.far && this.h === m[0] && this.v === m[5] && this.x === m[8] && this.y === m[9];
+    }
+    push(part, group) {
+      const i = this.pending.length / 2;
+      this.pending.push(part, group);
+      if (this.clean && (part !== this.sources[i] || part.count !== this.versions[3 * i] || part.instanceMatrix.version !== this.versions[3 * i + 1] || part.geometry.attributes.aInst.version !== this.versions[3 * i + 2])) this.clean = false;
+    }
+    finish(cam, eye, planes) {
+      if (!this.clean || this.sources.length * 2 !== this.pending.length) {
+        const m = cam.projectionMatrix.elements;
+        this.h = m[0];
+        this.v = m[5];
+        this.x = m[8];
+        this.y = m[9];
+        this.near = cam.near;
+        this.far = cam.far;
+        this.start.copy(eye);
+        this.turn.copy(cam.quaternion);
+        this.valid = true;
+        for (const group of this.draws) group.n = 0;
+        this.sources.length = this.versions.length = 0;
+        for (let k = 0; k < this.pending.length; k += 2) {
+          const part = this.pending[k];
+          this.sources.push(part);
+          this.versions.push(part.count, part.instanceMatrix.version, part.geometry.attributes.aInst.version);
+          this.pending[k + 1].append(part, planes);
+        }
+        for (const group of this.draws) group.finish();
+      }
+      const shift = this.offset.subVectors(this.start, eye);
+      for (const group of this.draws) if (group.mesh) {
+        const mesh = group.mesh;
+        mesh.visible = group.n > 0;
+        mesh.matrix.setPosition(shift);
+        mesh.matrixWorld.copy(mesh.matrix);
+      }
+    }
+    clear() {
+      this.sources.length = this.versions.length = this.pending.length = 0;
+      this.valid = false;
+    }
+  };
+  var StreetBatches = class {
+    constructor(t) {
+      this.terrain = t;
+      this.clip = new ti();
+      this.matrix = new Ht();
+      this.draws = [];
+      this.near = new Range();
+      this.far = new Range();
+    }
+    hide() {
+      this.near.clear();
+      this.far.clear();
+      for (const group of this.draws) if (group.mesh) group.mesh.visible = false;
+    }
+    begin(camera, near2 = true) {
+      this.current = near2 ? this.near : this.far;
+      for (const group of (near2 ? this.far : this.near).draws) if (group.mesh) group.mesh.visible = false;
+      this.camera = camera;
+      this.clip.setFromProjectionMatrix(
+        this.matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+      );
+      this.current.begin(camera, this.terrain.U.uCam.value);
+    }
+    add(t, on2) {
+      const range = this.current, power2 = t.kind === "power", table2 = power2 ? range.towers : range.signs;
+      const terrain = this.terrain;
+      const visible2 = on2 && this.clip.intersectsObject(t.mesh);
+      t.mesh.visible = false;
+      for (const part of t.parts) {
+        part.visible = false;
+        if (!visible2 || part.count === 0 || part.userData.detailRange && t.d - t.rad >= part.userData.detailRange) continue;
+        const p = part.userData.streetPart;
+        if (!power2 && localLabel(p)) {
+          part.visible = true;
+          continue;
+        }
+        let batch3 = table2.get(p);
+        if (!batch3) {
+          const mat = power2 ? this.power ?? (this.power = combined(terrain.towerMat)) : this.sign ?? (this.sign = combined(terrain.signMat));
+          batch3 = new Batch(terrain.scene, power2 ? terrain.towerGeo : terrain.signGeo, mat, part.geometry.drawRange);
+          table2.set(p, batch3);
+          this.draws.push(batch3);
+          range.draws.push(batch3);
+        }
+        range.push(part, batch3);
+      }
+    }
+    finish() {
+      this.current.finish(this.camera, this.terrain.U.uCam.value, this.clip.planes);
+    }
+  };
+
   // src/tile_bounds.js
   function streetSphere(data, stride5) {
     let x = 0, y = 0, z = 0;
@@ -44348,7 +44582,9 @@ void main() {
       this.y1 = Math.max(this.y1, y + r, y + dy3);
       this.z0 = Math.min(this.z0, z - r, z + dz);
       this.z1 = Math.max(this.z1, z + r, z + dz);
-      this.reach = Math.max(this.reach, Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz) + r);
+      const reach2 = Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz) + r;
+      this.reach = Math.max(this.reach, reach2);
+      return reach2;
     }
     finish() {
       this.x = (this.x1 + this.x0) / 2;
@@ -47693,6 +47929,7 @@ void main() {
           }
         }
         g.setAttribute("aInst", new vi(ia2, 4));
+        pm.userData.streetPart = p;
         noteLampSlots(t, p, list2, pm);
         noteStopSlots(t, p, list2, pm);
         g.setDrawRange(r[0], r[1]);
@@ -47714,6 +47951,10 @@ void main() {
       this.lanterns?.passVisibility(nearPass);
       this.busStops?.passVisibility(nearPass);
       this.porches?.passVisibility(nearPass);
+      const game2 = this.game;
+      const join = game2?.camera?.isPerspectiveCamera && this.U?.uSunCol?.value.x > 0.06 && !game2.software && !game2.rawSigns && (this.signGeo || this.towerGeo);
+      if (join) (this.streetBatches ?? (this.streetBatches = new StreetBatches(this))).begin(game2.camera, nearPass);
+      else this.streetBatches?.hide();
       for (const t of this.visScatter) {
         const on2 = nearPass ? t.d - t.rad < nearFar : t.d + t.rad > nearFar;
         t.mesh.visible = on2 && t.plain !== false;
@@ -47728,6 +47969,10 @@ void main() {
           t.cables.visible = on2 && day && t.d - t.rad < (t.kind === "pwires" ? 350 : 180);
           continue;
         }
+        if (join && t.parts && (t.kind === "signs" || t.kind === "power")) {
+          this.streetBatches.add(t, t.mesh.visible);
+          continue;
+        }
         if (t.parts) for (const pm of t.parts) pm.visible = t.mesh.visible && (!pm.userData.detailRange || t.d - t.rad < pm.userData.detailRange);
         if (t.fullHouse) {
           t.mesh.geometry = t.fullHouse;
@@ -47739,6 +47984,7 @@ void main() {
         }
         if (t.near && t.nm) for (const m of t.nm) m.visible = on2 && m.userData.want && !m.userData.cast;
       }
+      if (join) this.streetBatches.finish();
     }
     // COVER measures to instance origins, including those of parking
     // rows extending past a tile edge. Keep the entire 20 m fade on
@@ -48292,6 +48538,10 @@ ${MOUNT}
 #if defined(CAR) && defined(COVER)
 uniform float uParked;     // the share of the kerbside spaces taken just now (main.js)
 #endif
+#ifdef TILE_PARTS
+attribute vec3 aTile,aSubTile;
+attribute vec2 aTilt;
+#endif
 attribute vec4 aInst;      // trees: tint, species.  buildings: seed, roof rise (m), cladding, class
 #ifdef BLD
 uniform float uBoston;
@@ -48307,7 +48557,13 @@ attribute vec3 aPitch;
 attribute vec4 aCen;       // the building's origin (tile frame): a box and the detailed model switch at its distance;
                            // w: the share of the tiles' reach it shows to (its size)
 #ifdef SKY
+#ifdef SKY_PACKED
+attribute vec4 aSkyX,aSkyY,aSkyZ,aSkyOrigin;
+attribute vec2 aSkyTurn;
+uniform vec3 uSkyTravel;
+#else
 attribute float aFar;      // the skyline (skyline.js): how far off the building still shows, by its height
+#endif
 uniform vec2 uSky;         // where the skyline's near band ends (0: none), and a scale on aFar
 #if defined(SKYIN) && !defined(FOLIAGE)
 // nearer than its tile's reach the skyline draws a building while the tile that would is not in (far.js uIn and
@@ -48379,6 +48635,21 @@ flat varying vec4 vEnvelope;
 flat varying vec4 vProfile;
 #endif
 void main() {
+  #ifdef SKY_PACKED
+    // Reconstruct the original survey's cylinder basis. Only the
+    // eye-relative offset changes while the draw list is reused.
+    mat4 skyModel=mat4(vec4(1.,0.,0.,0.),vec4(0.,aSkyTurn,0.),
+      vec4(0.,-aSkyTurn.y,aSkyTurn.x,0.),vec4(aSkyOrigin.xyz+uSkyTravel,1.));
+    mat4 skyBox=mat4(vec4(aSkyX.xyz,0.),vec4(aSkyY.xyz,0.),vec4(aSkyZ.xyz,0.),
+      vec4(aSkyX.w,aSkyY.w,aSkyZ.w,1.));
+    float aFar=aSkyOrigin.w;
+    #define modelMatrix skyModel
+    #define instanceMatrix skyBox
+  #elif defined(TILE_PARTS)
+    mat4 streetBasis=mat4(vec4(1.,0.,0.,0.),vec4(0.,aTilt,0.),
+      vec4(0.,-aTilt.y,aTilt.x,0.),vec4(aTile+(aSubTile+modelMatrix[3].xyz),1.));
+    #define modelMatrix streetBasis
+  #endif
   vec3 pos = position;
   #ifdef TRAIN
     // a car going into a tunnel: what is past the portal folds onto it (trains.js: aInst.z, aInst.w the part of its
@@ -48608,6 +48879,20 @@ void main() {
   if (f==0. || keep==0.) {gl_Position=vec4(0.,0.,2.,1.);return;}
   #ifdef BLD
     if (cityShell(wc.xyz+uCam)) {gl_Position=vec4(0.,0.,2.,1.);return;}
+    #ifdef SKY_PACKED
+      // Front-side rendering, with a half turn about the box
+      // centre when the opposite face is nearer. The sloping roof
+      // and both gable ends are left intact.
+      if(aPart>1.5){
+        vec3 eye=-modelMatrix[3].xyz*mat3(modelMatrix)-instanceMatrix[3].xyz;
+        if(normal.y>.5){
+          if(dot(eye,aSkyY.xyz)<0.){pos.y=1.-pos.y;pos.z=-pos.z;nl.y=-nl.y;}
+        }else if(dot(eye,mat3(instanceMatrix)*normal)<0.){
+          pos.xz=-pos.xz;
+          nl.xz=-nl.xz;
+        }
+      }
+    #endif
   #endif
   pos *= keep * f;
   #ifdef FOLIAGE
@@ -48771,6 +49056,12 @@ void main() {
     #endif
   #endif
   gl_Position = projectionMatrix * viewMatrix * wp;
+  #ifdef SKY_PACKED
+    #undef instanceMatrix
+  #endif
+  #if defined(SKY_PACKED) || defined(TILE_PARTS)
+    #undef modelMatrix
+  #endif
 }
 `
   );
@@ -75907,6 +76198,207 @@ void main() {
     }
   };
 
+  // src/sky_groups.js
+  var STRIDE2 = 34;
+  var TRAVEL2 = 48;
+  var TURN2 = 0.078;
+  var DEPTH = 32;
+  function skyIndices(src, pitched) {
+    const { normal: N3, aPart: A2 } = src.attributes, I = src.index, ix2 = [];
+    for (let i = 0; i < I.count; i += 3) {
+      const a = I.getX(i);
+      if (A2.getX(a) > 1.5) {
+        if (N3.getX(a) < 0 || N3.getY(a) < 0 || N3.getZ(a) < 0) continue;
+      } else if (!pitched) continue;
+      ix2.push(a, I.getX(i + 1), I.getX(i + 2));
+    }
+    return ix2;
+  }
+  var fields = [
+    ["aSkyX", 4, 0],
+    ["aSkyY", 4, 4],
+    ["aSkyZ", 4, 8],
+    ["aSkyOrigin", 4, 12],
+    ["aSkyTurn", 2, 16],
+    ["aCen", 4, 18],
+    ["aInst", 4, 22],
+    ["aRoof", 4, 26],
+    ["aWall", 4, 30]
+  ];
+  var Draw = class {
+    constructor(game2, source, near2, indices, shift) {
+      this.near = near2;
+      this.src = game2.terrain.bldGeo;
+      this.indices = indices;
+      this.mat = new Rn({
+        defines: { ...source.defines, SKY_PACKED: 1 },
+        uniforms: { ...source.uniforms, uSkyTravel: shift },
+        side: Mi,
+        vertexShader: source.vertexShader,
+        fragmentShader: source.fragmentShader
+      });
+      this.game = game2;
+      this.capacity = 0;
+      this.n = 0;
+    }
+    grow() {
+      const n6 = Math.max(128, this.capacity * 2);
+      const geo = new gl();
+      for (const name of ["position", "normal", "aPart", "aCol"]) {
+        if (this.src.attributes[name]) geo.setAttribute(name, this.src.attributes[name]);
+      }
+      geo.setIndex(this.indices);
+      const data = new Float32Array(n6 * STRIDE2);
+      if (this.data) data.set(this.data);
+      this.data = data;
+      this.capacity = n6;
+      this.buf = new Zh(data, STRIDE2).setUsage(Zm);
+      for (const [name, w, off] of fields) geo.setAttribute(name, new Wi(this.buf, w, off));
+      if (!this.mesh) {
+        this.mesh = new Ce(geo, this.mat);
+        this.mesh.name = "Daylight skyline";
+        this.mesh.matrixAutoUpdate = false;
+        this.mesh.frustumCulled = false;
+        this.mesh.visible = false;
+        this.game.scene.add(this.mesh);
+      } else {
+        const old = this.mesh.geometry;
+        for (const name of Object.keys(this.src.attributes)) old.deleteAttribute(name);
+        old.dispose();
+        this.mesh.geometry = geo;
+      }
+    }
+    // Tight loop. No temporary typed arrays per house.
+    add(i, m, C3, I, R2, W3, F, x, y, z, c2, s31) {
+      if (this.n === this.capacity) this.grow();
+      const a = this.data, k = this.n++ * STRIDE2, j = i * 16, b2 = i * 4;
+      a[k] = m[j];
+      a[k + 1] = m[j + 1];
+      a[k + 2] = m[j + 2];
+      a[k + 3] = m[j + 12];
+      a[k + 4] = m[j + 4];
+      a[k + 5] = m[j + 5];
+      a[k + 6] = m[j + 6];
+      a[k + 7] = m[j + 13];
+      a[k + 8] = m[j + 8];
+      a[k + 9] = m[j + 9];
+      a[k + 10] = m[j + 10];
+      a[k + 11] = m[j + 14];
+      a[k + 12] = x;
+      a[k + 13] = y;
+      a[k + 14] = z;
+      a[k + 15] = F[i];
+      a[k + 16] = c2;
+      a[k + 17] = s31;
+      for (let t = 0; t < 4; t++) {
+        a[k + 18 + t] = C3[b2 + t];
+        a[k + 22 + t] = I[b2 + t];
+        a[k + 26 + t] = R2[b2 + t];
+        a[k + 30 + t] = W3[b2 + t];
+      }
+    }
+    finish() {
+      if (!this.mesh) return;
+      this.mesh.geometry.instanceCount = this.n;
+      if (this.n) {
+        this.buf.clearUpdateRanges();
+        this.buf.addUpdateRange(0, this.n * STRIDE2);
+        this.buf.needsUpdate = true;
+      }
+    }
+  };
+  var SkyGroups = class {
+    constructor(sky) {
+      this.sky = sky;
+      this.indices = [false, true].map((pitched) => skyIndices(sky.game.terrain.bldGeo, pitched));
+      this.shift = { value: new C() };
+      this.sets = /* @__PURE__ */ new Map();
+      this.draws = [];
+      this.start = new C();
+      this.turn = new ke();
+      this.clip = new ti();
+      this.matrix = new Ht();
+      this.valid = false;
+    }
+    group(material) {
+      const list2 = [];
+      for (const near2 of [false, true]) for (const ix2 of this.indices) {
+        const draw3 = new Draw(this.sky.game, material, near2, ix2, this.shift);
+        list2.push(draw3);
+        this.draws.push(draw3);
+      }
+      this.sets.set(material, list2);
+      return list2;
+    }
+    hide() {
+      for (const d of this.draws) if (d.mesh) d.mesh.visible = false;
+      this.valid = false;
+    }
+    show(near2, limit4, eye) {
+      const cam = this.sky.game.camera;
+      const m = cam.projectionMatrix.elements;
+      const sh = this.shift.value.set(this.start.x - eye[0], this.start.y - eye[1], this.start.z - eye[2]);
+      const scale2 = this.sky.U.uSky.value;
+      if (!this.valid || sh.lengthSq() > TRAVEL2 * TRAVEL2 || Math.abs(this.turn.dot(cam.quaternion)) < Math.cos(TURN2 / 2) || Math.abs(this.limit - limit4) > DEPTH || Math.abs(m[0] - this.h) > 1e-8 || Math.abs(m[5] - this.v) > 1e-8 || Math.abs(m[8] - this.x) > 1e-8 || Math.abs(m[9] - this.y) > 1e-8 || scale2.x !== this.ns || scale2.y !== this.fs) {
+        this.h = m[0];
+        this.v = m[5];
+        this.x = m[8];
+        this.y = m[9];
+        this.ns = scale2.x;
+        this.fs = scale2.y;
+        this.turn.copy(cam.quaternion);
+        this.start.fromArray(eye);
+        sh.set(0, 0, 0);
+        this.limit = limit4;
+        this.build(cam, eye);
+        this.valid = true;
+      }
+      for (const d of this.draws) if (d.mesh) d.mesh.visible = d.n > 0 && d.near === near2;
+    }
+    build(cam, eye) {
+      for (const d of this.draws) d.n = 0;
+      const plane = this.clip.setFromProjectionMatrix(
+        this.matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)
+      ).planes;
+      const view = cam.matrixWorldInverse.elements;
+      const near2 = this.ns, far = this.fs;
+      const lo3 = this.limit / 1.5 - DEPTH, hi3 = this.limit + DEPTH;
+      for (const ch of this.sky.chunks) {
+        const first = ch.band === 1;
+        const slack = ch.half + TRAVEL2 + 1;
+        if (first ? ch.d > near2 + slack : ch.d > ch.far * far + slack || ch.d + slack < near2 * 0.9) continue;
+        const mesh = ch.mesh, o = ch.offset;
+        const x = ch.C[0] - eye[0], y = ch.C[1] - eye[1], z = ch.C[2] - eye[2];
+        if (outside2(plane, x + o.x, y + o.y, z + o.z, slack + ch.d * TURN2)) continue;
+        const list2 = this.sets.get(mesh.material) ?? this.group(mesh.material);
+        const m = mesh.instanceMatrix.array, g = mesh.geometry.attributes;
+        const C3 = g.aCen.array, I = g.aInst.array, R2 = g.aRoof.array, W3 = g.aWall.array, F = g.aFar.array;
+        const c2 = ch.basis.elements[5], s31 = ch.basis.elements[6];
+        for (let i = 0; i < mesh.count; i++) {
+          const k = i * 4;
+          const dx3 = x + C3[k], dy3 = y + c2 * C3[k + 1] - s31 * C3[k + 2], dz = z + s31 * C3[k + 1] + c2 * C3[k + 2];
+          const dist = Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz);
+          const jit = I[k] / 255, cut2 = near2 * (0.9 + 0.1 * jit);
+          if (first ? dist > cut2 + TRAVEL2 + 1 : dist < cut2 - TRAVEL2 - 1 || dist > F[i] * far * (0.92 + 0.08 * jit) + TRAVEL2 + 1) continue;
+          const depth2 = -(view[2] * dx3 + view[6] * dy3 + view[10] * dz);
+          const pad = ch.radii[i] + TRAVEL2 + 1 + TURN2 * dist;
+          if (depth2 < -pad || outside2(plane, dx3, dy3, dz, pad)) continue;
+          const j = I[k + 1] > 0.3 ? 1 : 0;
+          if (depth2 + pad >= lo3) list2[j].add(i, m, C3, I, R2, W3, F, x, y, z, c2, s31);
+          if (depth2 - pad <= hi3) list2[2 + j].add(i, m, C3, I, R2, W3, F, x, y, z, c2, s31);
+        }
+      }
+      for (const d of this.draws) d.finish();
+    }
+  };
+  function outside2(planes, x, y, z, margin2) {
+    for (let i = 0; i < 4; i++) {
+      const p = planes[i], n6 = p.normal;
+      if (x * n6.x + y * n6.y + z * n6.z + p.constant < -margin2) return true;
+    }
+    return false;
+  }
+
   // src/skyline.js
   var Skyline = class {
     constructor(game2) {
@@ -76017,6 +76509,7 @@ void main() {
         const inv = basis.clone().transpose();
         const mesh = new bo(t.bldGeo, G.band === 1 ? G.hid ? this.matH1 : this.mat1 : G.hid ? this.matH2 : this.mat2, n6);
         const inst = new Float32Array(n6 * 4), roofA = new Float32Array(n6 * 4), cenA = new Float32Array(n6 * 4), farA = new Float32Array(n6), wallA = new Float32Array(n6 * 4);
+        const radii = new Float32Array(n6);
         let k = 0;
         for (const [ob, x02, use, rx2, ry2] of G.idx) {
           const rcx = (rx2 + 0.5) * RS5, rcy = (ry2 + 0.5) * RS5;
@@ -76040,7 +76533,7 @@ void main() {
             S2.set(W3, Math.max(H2, 0.3), D);
             M2.compose(V7, Q, S2);
             mesh.setMatrixAt(k, M2);
-            bounds.add(V7.x, V7.y, V7.z, cenX - V7.x, cenY - V7.y, cenZ - V7.z, W3, D, S2.y + rise);
+            radii[k] = bounds.add(V7.x, V7.y, V7.z, cenX - V7.x, cenY - V7.y, cenZ - V7.z, W3, D, S2.y + rise);
             inst[k * 4] = seed2;
             inst[k * 4 + 1] = rise;
             inst[k * 4 + 2] = clad;
@@ -76083,13 +76576,24 @@ void main() {
         mesh.matrixAutoUpdate = false;
         mesh.visible = false;
         g.scene.add(mesh);
-        this.chunks.push({ mesh, basis, C: [Cc2[0], Cc2[1], Cc2[2]], band: G.band, far: G.far, half: bounds.radius, offset: offset3, reach: bounds.reach, d: 0, on: false });
+        this.chunks.push({ mesh, basis, C: [Cc2[0], Cc2[1], Cc2[2]], band: G.band, far: G.far, half: bounds.radius, offset: offset3, radii, reach: bounds.reach, d: 0, on: false });
       }
       this.ready = true;
     }
     // which regions' boxes can show from here, and where they are relative to the camera
     update(camC) {
       if (!this.ready) return;
+      const g = this.game;
+      const soft = this.U.uSky.value.x * 0.9;
+      const stacked = !this.mat1?.defines.SKYIN || g.terrain.bldMat.uniforms.uFade.value.y <= soft;
+      const use = stacked && g.U.uSunCol?.value.x > 0.06 && g.terrain.bldGeo.attributes.aPart && !g.software && !g.rawSky;
+      if (use) {
+        this.groups ?? (this.groups = new SkyGroups(this));
+        this.eye = camC;
+      } else if (this.eye) {
+        this.groups.hide();
+        this.eye = null;
+      }
       const near2 = this.U.uSky.value.x, sc2 = this.U.uSky.value.y;
       const dr2 = (this.game.terrain.deckReach || this.game.quality.deckR || 4e3) + 60;
       this.uFadeH.value.set(dr2, dr2);
@@ -76097,8 +76601,8 @@ void main() {
         const dx3 = ch.C[0] - camC[0], dy3 = ch.C[1] - camC[1], dz = ch.C[2] - camC[2];
         ch.d = Math.hypot(dx3 + ch.offset.x, dy3 + ch.offset.y, dz + ch.offset.z);
         ch.on = ch.band === 1 ? ch.d - ch.half < near2 : ch.d - ch.half < ch.far * sc2 && ch.d + ch.half > near2 * 0.9 - 1;
-        ch.mesh.visible = ch.on;
-        if (ch.on) {
+        ch.mesh.visible = !use && ch.on;
+        if (ch.on && !use) {
           const m = ch.mesh.matrix;
           m.copy(ch.basis);
           m.elements[12] = dx3;
@@ -76111,6 +76615,10 @@ void main() {
     // the frame's two depth ranges: nothing of a region beyond the near range is drawn in it
     passVisibility(nearPass, nearFar) {
       if (!this.ready) return;
+      if (this.eye) {
+        this.groups.show(nearPass, nearFar, this.eye);
+        return;
+      }
       const limit4 = nearPass ? cornerDistance(this.game.camera, nearFar) : 0;
       const switchAt = 0.9 * this.U.uSky.value.x;
       for (const ch of this.chunks) {
