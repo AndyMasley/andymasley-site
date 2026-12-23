@@ -5310,14 +5310,14 @@
         if (!En.isClockWise(R2)) {
           R2 = R2.reverse();
           for (let j = 0, ct = L2.length; j < ct; j++) {
-            let at4 = L2[j];
-            En.isClockWise(at4) && (L2[j] = at4.reverse());
+            let at5 = L2[j];
+            En.isClockWise(at5) && (L2[j] = at5.reverse());
           }
         }
         function H2(j) {
-          let at4 = 10000000000000001e-36, Tt = j[0];
+          let at5 = 10000000000000001e-36, Tt = j[0];
           for (let gt = 1; gt <= j.length; gt++) {
-            let qt = gt % j.length, Lt = j[qt], te = Lt.x - Tt.x, ne = Lt.y - Tt.y, ae = te * te + ne * ne, U = Math.max(Math.abs(Lt.x), Math.abs(Lt.y), Math.abs(Tt.x), Math.abs(Tt.y)), Ee = at4 * U * U;
+            let qt = gt % j.length, Lt = j[qt], te = Lt.x - Tt.x, ne = Lt.y - Tt.y, ae = te * te + ne * ne, U = Math.max(Math.abs(Lt.x), Math.abs(Lt.y), Math.abs(Tt.x), Math.abs(Tt.y)), Ee = at5 * U * U;
             if (ae <= Ee) {
               j.splice(qt, 1), gt--;
               continue;
@@ -5331,14 +5331,14 @@
           let ct = L2[j];
           R2 = R2.concat(ct);
         }
-        function X2(j, ct, at4) {
-          return ct || Dt("ExtrudeGeometry: vec does not exist"), j.clone().addScaledVector(ct, at4);
+        function X2(j, ct, at5) {
+          return ct || Dt("ExtrudeGeometry: vec does not exist"), j.clone().addScaledVector(ct, at5);
         }
         let G = R2.length;
-        function nt(j, ct, at4) {
-          let Tt, gt, qt, Lt = j.x - ct.x, te = j.y - ct.y, ne = at4.x - j.x, ae = at4.y - j.y, U = Lt * Lt + te * te, Ee = Lt * ae - te * ne;
+        function nt(j, ct, at5) {
+          let Tt, gt, qt, Lt = j.x - ct.x, te = j.y - ct.y, ne = at5.x - j.x, ae = at5.y - j.y, U = Lt * Lt + te * te, Ee = Lt * ae - te * ne;
           if (Math.abs(Ee) > Number.EPSILON) {
-            let Qt = Math.sqrt(U), fe = Math.sqrt(ne * ne + ae * ae), ft2 = ct.x - te / Qt, Se = ct.y + Lt / Qt, Bt = at4.x - ae / fe, Vt = at4.y + ne / fe, w = ((Bt - ft2) * ae - (Vt - Se) * ne) / (Lt * ae - te * ne);
+            let Qt = Math.sqrt(U), fe = Math.sqrt(ne * ne + ae * ae), ft2 = ct.x - te / Qt, Se = ct.y + Lt / Qt, Bt = at5.x - ae / fe, Vt = at5.y + ne / fe, w = ((Bt - ft2) * ae - (Vt - Se) * ne) / (Lt * ae - te * ne);
             Tt = ft2 + Lt * w - j.x, gt = Se + te * w - j.y;
             let M2 = Tt * Tt + gt * gt;
             if (M2 <= 2) return new et(Tt, gt);
@@ -5350,20 +5350,20 @@
           return new et(Tt / qt, gt / qt);
         }
         let W3 = [];
-        for (let j = 0, ct = k.length, at4 = ct - 1, Tt = j + 1; j < ct; j++, at4++, Tt++) at4 === ct && (at4 = 0), Tt === ct && (Tt = 0), W3[j] = nt(k[j], k[at4], k[Tt]);
+        for (let j = 0, ct = k.length, at5 = ct - 1, Tt = j + 1; j < ct; j++, at5++, Tt++) at5 === ct && (at5 = 0), Tt === ct && (Tt = 0), W3[j] = nt(k[j], k[at5], k[Tt]);
         let Q = [], tt, Et = W3.concat();
         for (let j = 0, ct = D; j < ct; j++) {
-          let at4 = L2[j];
+          let at5 = L2[j];
           tt = [];
-          for (let Tt = 0, gt = at4.length, qt = gt - 1, Lt = Tt + 1; Tt < gt; Tt++, qt++, Lt++) qt === gt && (qt = 0), Lt === gt && (Lt = 0), tt[Tt] = nt(at4[Tt], at4[qt], at4[Lt]);
+          for (let Tt = 0, gt = at5.length, qt = gt - 1, Lt = Tt + 1; Tt < gt; Tt++, qt++, Lt++) qt === gt && (qt = 0), Lt === gt && (Lt = 0), tt[Tt] = nt(at5[Tt], at5[qt], at5[Lt]);
           Q.push(tt), Et = Et.concat(tt);
         }
         let zt;
         if (m === 0) zt = En.triangulateShape(k, L2);
         else {
           let j = [], ct = [];
-          for (let at4 = 0; at4 < m; at4++) {
-            let Tt = at4 / m, gt = f3 * Math.cos(Tt * Math.PI / 2), qt = p * Math.sin(Tt * Math.PI / 2) + _;
+          for (let at5 = 0; at5 < m; at5++) {
+            let Tt = at5 / m, gt = f3 * Math.cos(Tt * Math.PI / 2), qt = p * Math.sin(Tt * Math.PI / 2) + _;
             for (let Lt = 0, te = k.length; Lt < te; Lt++) {
               let ne = X2(k[Lt], W3[Lt], qt);
               Ot(ne.x, ne.y, -gt), Tt === 0 && j.push(ne);
@@ -5387,21 +5387,21 @@
           y ? (x.copy(E2.normals[0]).multiplyScalar(ct.x), A2.copy(E2.binormals[0]).multiplyScalar(ct.y), b2.copy(S2[0]).add(x).add(A2), Ot(b2.x, b2.y, b2.z)) : Ot(ct.x, ct.y, 0);
         }
         for (let j = 1; j <= h; j++) for (let ct = 0; ct < G; ct++) {
-          let at4 = u ? X2(R2[ct], Et[ct], xt) : R2[ct];
-          y ? (x.copy(E2.normals[j]).multiplyScalar(at4.x), A2.copy(E2.binormals[j]).multiplyScalar(at4.y), b2.copy(S2[j]).add(x).add(A2), Ot(b2.x, b2.y, b2.z)) : Ot(at4.x, at4.y, d / h * j);
+          let at5 = u ? X2(R2[ct], Et[ct], xt) : R2[ct];
+          y ? (x.copy(E2.normals[j]).multiplyScalar(at5.x), A2.copy(E2.binormals[j]).multiplyScalar(at5.y), b2.copy(S2[j]).add(x).add(A2), Ot(b2.x, b2.y, b2.z)) : Ot(at5.x, at5.y, d / h * j);
         }
         for (let j = m - 1; j >= 0; j--) {
-          let ct = j / m, at4 = f3 * Math.cos(ct * Math.PI / 2), Tt = p * Math.sin(ct * Math.PI / 2) + _;
+          let ct = j / m, at5 = f3 * Math.cos(ct * Math.PI / 2), Tt = p * Math.sin(ct * Math.PI / 2) + _;
           for (let gt = 0, qt = k.length; gt < qt; gt++) {
             let Lt = X2(k[gt], W3[gt], Tt);
-            Ot(Lt.x, Lt.y, d + at4);
+            Ot(Lt.x, Lt.y, d + at5);
           }
           for (let gt = 0, qt = L2.length; gt < qt; gt++) {
             let Lt = L2[gt];
             tt = Q[gt];
             for (let te = 0, ne = Lt.length; te < ne; te++) {
               let ae = X2(Lt[te], tt[te], Tt);
-              y ? Ot(ae.x, ae.y + S2[h - 1].y, S2[h - 1].x + at4) : Ot(ae.x, ae.y, d + at4);
+              y ? Ot(ae.x, ae.y + S2[h - 1].y, S2[h - 1].x + at5) : Ot(ae.x, ae.y, d + at5);
             }
           }
         }
@@ -5409,24 +5409,24 @@
         function wt() {
           let j = i.length / 3;
           if (u) {
-            let ct = 0, at4 = G * ct;
+            let ct = 0, at5 = G * ct;
             for (let Tt = 0; Tt < Y3; Tt++) {
               let gt = zt[Tt];
-              _e(gt[2] + at4, gt[1] + at4, gt[0] + at4);
+              _e(gt[2] + at5, gt[1] + at5, gt[0] + at5);
             }
-            ct = h + m * 2, at4 = G * ct;
+            ct = h + m * 2, at5 = G * ct;
             for (let Tt = 0; Tt < Y3; Tt++) {
               let gt = zt[Tt];
-              _e(gt[0] + at4, gt[1] + at4, gt[2] + at4);
+              _e(gt[0] + at5, gt[1] + at5, gt[2] + at5);
             }
           } else {
             for (let ct = 0; ct < Y3; ct++) {
-              let at4 = zt[ct];
-              _e(at4[2], at4[1], at4[0]);
+              let at5 = zt[ct];
+              _e(at5[2], at5[1], at5[0]);
             }
             for (let ct = 0; ct < Y3; ct++) {
-              let at4 = zt[ct];
-              _e(at4[0] + G * h, at4[1] + G * h, at4[2] + G * h);
+              let at5 = zt[ct];
+              _e(at5[0] + G * h, at5[1] + G * h, at5[2] + G * h);
             }
           }
           n6.addGroup(j, i.length / 3 - j, 0);
@@ -5434,16 +5434,16 @@
         function Ft() {
           let j = i.length / 3, ct = 0;
           vt(k, ct), ct += k.length;
-          for (let at4 = 0, Tt = L2.length; at4 < Tt; at4++) {
-            let gt = L2[at4];
+          for (let at5 = 0, Tt = L2.length; at5 < Tt; at5++) {
+            let gt = L2[at5];
             vt(gt, ct), ct += gt.length;
           }
           n6.addGroup(j, i.length / 3 - j, 1);
         }
         function vt(j, ct) {
-          let at4 = j.length;
-          for (; --at4 >= 0; ) {
-            let Tt = at4, gt = at4 - 1;
+          let at5 = j.length;
+          for (; --at5 >= 0; ) {
+            let Tt = at5, gt = at5 - 1;
             gt < 0 && (gt = j.length - 1);
             for (let qt = 0, Lt = h + m * 2; qt < Lt; qt++) {
               let te = G * qt, ne = G * (qt + 1), ae = ct + Tt + te, U = ct + gt + te, Ee = ct + gt + ne, Qt = ct + Tt + ne;
@@ -5451,16 +5451,16 @@
             }
           }
         }
-        function Ot(j, ct, at4) {
-          l.push(j), l.push(ct), l.push(at4);
+        function Ot(j, ct, at5) {
+          l.push(j), l.push(ct), l.push(at5);
         }
-        function _e(j, ct, at4) {
-          Kt(j), Kt(ct), Kt(at4);
+        function _e(j, ct, at5) {
+          Kt(j), Kt(ct), Kt(at5);
           let Tt = i.length / 3, gt = v2.generateTopUV(n6, i, Tt - 3, Tt - 2, Tt - 1);
           jt(gt[0]), jt(gt[1]), jt(gt[2]);
         }
-        function kt(j, ct, at4, Tt) {
-          Kt(j), Kt(ct), Kt(Tt), Kt(ct), Kt(at4), Kt(Tt);
+        function kt(j, ct, at5, Tt) {
+          Kt(j), Kt(ct), Kt(Tt), Kt(ct), Kt(at5), Kt(Tt);
           let gt = i.length / 3, qt = v2.generateSideWallUV(n6, i, gt - 6, gt - 3, gt - 2, gt - 1);
           jt(qt[0]), jt(qt[1]), jt(qt[3]), jt(qt[1]), jt(qt[2]), jt(qt[3]);
         }
@@ -12726,9 +12726,9 @@ Program Info Log: ` + D + `
         let yt = o.getVertexShaderStage(x), he = o.getFragmentShaderStage(x);
         o.update(x, yt, he), xt = yt.id, wt = he.id;
       }
-      let Ft = s31.getRenderTarget(), vt = s31.state.buffers.depth.getReversed(), Ot = L2.isInstancedMesh === true, _e = L2.isBatchedMesh === true, kt = !!x.map, Kt = !!x.matcap, jt = !!G, j = jt && G.isPMREMTexture === true, ct = !!x.aoMap, at4 = !!x.lightMap, Tt = !!x.bumpMap && x.wireframe === false, gt = !!x.normalMap, qt = !!x.displacementMap, Lt = !!x.emissiveMap, te = !!x.metalnessMap, ne = !!x.roughnessMap, ae = x.anisotropy > 0, U = x.clearcoat > 0, Ee = x.diffuseRoughness > 0, Qt = x.dispersion > 0, fe = x.retroreflectivity > 0, ft2 = x.iridescence > 0, Se = x.sheen > 0, Bt = x.transmission > 0, Vt = ae && !!x.anisotropyMap, w = U && !!x.clearcoatMap, M2 = U && !!x.clearcoatNormalMap, B2 = U && !!x.clearcoatRoughnessMap, it = Ee && !!x.diffuseRoughnessMap, K = ft2 && !!x.iridescenceMap, ot = ft2 && !!x.iridescenceThicknessMap, pt = Se && !!x.sheenColorMap, Z = Se && !!x.sheenRoughnessMap, J2 = !!x.specularMap, ht = !!x.specularColorMap, P4 = !!x.specularIntensityMap, $4 = Bt && !!x.transmissionMap, q = Bt && !!x.thicknessMap, ut = !!x.gradientMap, rt = !!x.alphaMap, lt = x.alphaTest > 0, Nt = !!x.alphaHash, Jt = !!x.extensions, st = zn;
+      let Ft = s31.getRenderTarget(), vt = s31.state.buffers.depth.getReversed(), Ot = L2.isInstancedMesh === true, _e = L2.isBatchedMesh === true, kt = !!x.map, Kt = !!x.matcap, jt = !!G, j = jt && G.isPMREMTexture === true, ct = !!x.aoMap, at5 = !!x.lightMap, Tt = !!x.bumpMap && x.wireframe === false, gt = !!x.normalMap, qt = !!x.displacementMap, Lt = !!x.emissiveMap, te = !!x.metalnessMap, ne = !!x.roughnessMap, ae = x.anisotropy > 0, U = x.clearcoat > 0, Ee = x.diffuseRoughness > 0, Qt = x.dispersion > 0, fe = x.retroreflectivity > 0, ft2 = x.iridescence > 0, Se = x.sheen > 0, Bt = x.transmission > 0, Vt = ae && !!x.anisotropyMap, w = U && !!x.clearcoatMap, M2 = U && !!x.clearcoatNormalMap, B2 = U && !!x.clearcoatRoughnessMap, it = Ee && !!x.diffuseRoughnessMap, K = ft2 && !!x.iridescenceMap, ot = ft2 && !!x.iridescenceThicknessMap, pt = Se && !!x.sheenColorMap, Z = Se && !!x.sheenRoughnessMap, J2 = !!x.specularMap, ht = !!x.specularColorMap, P4 = !!x.specularIntensityMap, $4 = Bt && !!x.transmissionMap, q = Bt && !!x.thicknessMap, ut = !!x.gradientMap, rt = !!x.alphaMap, lt = x.alphaTest > 0, Nt = !!x.alphaHash, Jt = !!x.extensions, st = zn;
       x.toneMapped && (Ft === null || Ft.isXRRenderTarget === true) && (st = s31.toneMapping);
-      let Ut = j ? G.isCompressedCubeTexture ? G.image[0].mipmaps : G.mipmaps : null, Zt = { shaderID: nt, shaderType: x.type, shaderName: x.name, vertexShader: zt, fragmentShader: Y3, defines: x.defines, customVertexShaderID: xt, customFragmentShaderID: wt, isRawShaderMaterial: x.isRawShaderMaterial === true, glslVersion: x.glslVersion, precision: W3, batching: _e, batchingColor: _e && L2._colorsTexture !== null, instancing: Ot, instancingColor: Ot && L2.instanceColor !== null, instancingMorph: Ot && L2.morphTexture !== null, outputColorSpace: Ft === null ? s31.outputColorSpace : Ft.isXRRenderTarget === true ? Ft.texture.colorSpace : ee.workingColorSpace, alphaToCoverage: !!x.alphaToCoverage, map: kt, matcap: Kt, envMap: jt, envMapMode: jt && G.mapping, envMapPMREM: j, envMapMaxLod: j ? Ut.length - 1 : null, envMapSize: j ? Ut[0].width : null, aoMap: ct, lightMap: at4, bumpMap: Tt, normalMap: gt, displacementMap: qt, emissiveMap: Lt, normalMapObjectSpace: gt && x.normalMapType === op, normalMapTangentSpace: gt && x.normalMapType === ai, packedNormalMap: gt && x.normalMapType === ai && vS(x.normalMap.format), metalnessMap: te, roughnessMap: ne, anisotropy: ae, anisotropyMap: Vt, clearcoat: U, clearcoatMap: w, clearcoatNormalMap: M2, clearcoatRoughnessMap: B2, diffuseRoughness: Ee, diffuseRoughnessMap: it, dispersion: Qt, retroreflection: fe, iridescence: ft2, iridescenceMap: K, iridescenceThicknessMap: ot, sheen: Se, sheenColorMap: pt, sheenRoughnessMap: Z, specularMap: J2, specularColorMap: ht, specularIntensityMap: P4, transmission: Bt, transmissionMap: $4, thicknessMap: q, gradientMap: ut, opaque: x.transparent === false && x.blending === Ws && x.alphaToCoverage === false, alphaMap: rt, alphaTest: lt, alphaHash: Nt, combine: x.combine, mapUv: kt && f3(x.map.channel), aoMapUv: ct && f3(x.aoMap.channel), lightMapUv: at4 && f3(x.lightMap.channel), bumpMapUv: Tt && f3(x.bumpMap.channel), normalMapUv: gt && f3(x.normalMap.channel), displacementMapUv: qt && f3(x.displacementMap.channel), emissiveMapUv: Lt && f3(x.emissiveMap.channel), metalnessMapUv: te && f3(x.metalnessMap.channel), roughnessMapUv: ne && f3(x.roughnessMap.channel), anisotropyMapUv: Vt && f3(x.anisotropyMap.channel), clearcoatMapUv: w && f3(x.clearcoatMap.channel), clearcoatNormalMapUv: M2 && f3(x.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: B2 && f3(x.clearcoatRoughnessMap.channel), diffuseRoughnessMapUv: it && f3(x.diffuseRoughnessMap.channel), iridescenceMapUv: K && f3(x.iridescenceMap.channel), iridescenceThicknessMapUv: ot && f3(x.iridescenceThicknessMap.channel), sheenColorMapUv: pt && f3(x.sheenColorMap.channel), sheenRoughnessMapUv: Z && f3(x.sheenRoughnessMap.channel), specularMapUv: J2 && f3(x.specularMap.channel), specularColorMapUv: ht && f3(x.specularColorMap.channel), specularIntensityMapUv: P4 && f3(x.specularIntensityMap.channel), transmissionMapUv: $4 && f3(x.transmissionMap.channel), thicknessMapUv: q && f3(x.thicknessMap.channel), alphaMapUv: rt && f3(x.alphaMap.channel), vertexTangents: !!D.attributes.tangent && (gt || ae), vertexNormals: !!D.attributes.normal, vertexColors: x.vertexColors, vertexAlphas: x.vertexColors === true && !!D.attributes.color && D.attributes.color.itemSize === 4, pointsUvs: L2.isPoints === true && !!D.attributes.uv && (kt || rt), fog: !!H2, useFog: x.fog === true, fogExp2: !!H2 && H2.isFogExp2, flatShading: x.wireframe === false && (x.flatShading === true || D.attributes.normal === void 0 && gt === false && (x.isMeshLambertMaterial || x.isMeshPhongMaterial || x.isMeshStandardMaterial || x.isMeshPhysicalMaterial)), sizeAttenuation: x.sizeAttenuation === true, logarithmicDepthBuffer: d, reversedDepthBuffer: vt, skinning: L2.isSkinnedMesh === true, hasPositionAttribute: D.attributes.position !== void 0, morphTargets: D.morphAttributes.position !== void 0, morphNormals: D.morphAttributes.normal !== void 0, morphColors: D.morphAttributes.color !== void 0, morphTargetsCount: tt, morphTextureStride: Et, numSunLights: b2.sun.length, numDirLights: b2.directional.length, numPointLights: b2.point.length, numSpotLights: b2.spot.length, numSpotLightMaps: b2.spotLightMap.length, numRectAreaLights: b2.rectArea.length, numHemiLights: b2.hemi.length, numSunLightShadows: b2.sunShadowMap.length, numDirLightShadows: b2.directionalShadowMap.length, numPointLightShadows: b2.pointShadowMap.length, numSpotLightShadows: b2.spotShadowMap.length, numSpotLightShadowsWithMaps: b2.numSpotLightShadowsWithMaps, numLightProbes: b2.numLightProbes, numLightProbeGrids: F.filter((yt) => yt.texture !== null).length, numClippingPlanes: r.numPlanes, numClipIntersection: r.numIntersection, dithering: x.dithering, shadowMapEnabled: s31.shadowMap.enabled && I.length > 0, shadowMapType: s31.shadowMap.type, toneMapping: st, decodeVideoTexture: kt && x.map.isVideoTexture === true && ee.getTransfer(x.map.colorSpace) === ce, decodeVideoTextureEmissive: Lt && x.emissiveMap.isVideoTexture === true && ee.getTransfer(x.emissiveMap.colorSpace) === ce, premultipliedAlpha: x.premultipliedAlpha, doubleSided: x.side === Bn, flipSided: x.side === tn, useDepthPacking: x.depthPacking >= 0, depthPacking: x.depthPacking || 0, index0AttributeName: x.index0AttributeName, extensionClipCullDistance: Jt && x.extensions.clipCullDistance === true && e2.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (Jt && x.extensions.multiDraw === true || _e) && e2.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: e2.has("KHR_parallel_shader_compile"), customProgramCacheKey: x.customProgramCacheKey() };
+      let Ut = j ? G.isCompressedCubeTexture ? G.image[0].mipmaps : G.mipmaps : null, Zt = { shaderID: nt, shaderType: x.type, shaderName: x.name, vertexShader: zt, fragmentShader: Y3, defines: x.defines, customVertexShaderID: xt, customFragmentShaderID: wt, isRawShaderMaterial: x.isRawShaderMaterial === true, glslVersion: x.glslVersion, precision: W3, batching: _e, batchingColor: _e && L2._colorsTexture !== null, instancing: Ot, instancingColor: Ot && L2.instanceColor !== null, instancingMorph: Ot && L2.morphTexture !== null, outputColorSpace: Ft === null ? s31.outputColorSpace : Ft.isXRRenderTarget === true ? Ft.texture.colorSpace : ee.workingColorSpace, alphaToCoverage: !!x.alphaToCoverage, map: kt, matcap: Kt, envMap: jt, envMapMode: jt && G.mapping, envMapPMREM: j, envMapMaxLod: j ? Ut.length - 1 : null, envMapSize: j ? Ut[0].width : null, aoMap: ct, lightMap: at5, bumpMap: Tt, normalMap: gt, displacementMap: qt, emissiveMap: Lt, normalMapObjectSpace: gt && x.normalMapType === op, normalMapTangentSpace: gt && x.normalMapType === ai, packedNormalMap: gt && x.normalMapType === ai && vS(x.normalMap.format), metalnessMap: te, roughnessMap: ne, anisotropy: ae, anisotropyMap: Vt, clearcoat: U, clearcoatMap: w, clearcoatNormalMap: M2, clearcoatRoughnessMap: B2, diffuseRoughness: Ee, diffuseRoughnessMap: it, dispersion: Qt, retroreflection: fe, iridescence: ft2, iridescenceMap: K, iridescenceThicknessMap: ot, sheen: Se, sheenColorMap: pt, sheenRoughnessMap: Z, specularMap: J2, specularColorMap: ht, specularIntensityMap: P4, transmission: Bt, transmissionMap: $4, thicknessMap: q, gradientMap: ut, opaque: x.transparent === false && x.blending === Ws && x.alphaToCoverage === false, alphaMap: rt, alphaTest: lt, alphaHash: Nt, combine: x.combine, mapUv: kt && f3(x.map.channel), aoMapUv: ct && f3(x.aoMap.channel), lightMapUv: at5 && f3(x.lightMap.channel), bumpMapUv: Tt && f3(x.bumpMap.channel), normalMapUv: gt && f3(x.normalMap.channel), displacementMapUv: qt && f3(x.displacementMap.channel), emissiveMapUv: Lt && f3(x.emissiveMap.channel), metalnessMapUv: te && f3(x.metalnessMap.channel), roughnessMapUv: ne && f3(x.roughnessMap.channel), anisotropyMapUv: Vt && f3(x.anisotropyMap.channel), clearcoatMapUv: w && f3(x.clearcoatMap.channel), clearcoatNormalMapUv: M2 && f3(x.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: B2 && f3(x.clearcoatRoughnessMap.channel), diffuseRoughnessMapUv: it && f3(x.diffuseRoughnessMap.channel), iridescenceMapUv: K && f3(x.iridescenceMap.channel), iridescenceThicknessMapUv: ot && f3(x.iridescenceThicknessMap.channel), sheenColorMapUv: pt && f3(x.sheenColorMap.channel), sheenRoughnessMapUv: Z && f3(x.sheenRoughnessMap.channel), specularMapUv: J2 && f3(x.specularMap.channel), specularColorMapUv: ht && f3(x.specularColorMap.channel), specularIntensityMapUv: P4 && f3(x.specularIntensityMap.channel), transmissionMapUv: $4 && f3(x.transmissionMap.channel), thicknessMapUv: q && f3(x.thicknessMap.channel), alphaMapUv: rt && f3(x.alphaMap.channel), vertexTangents: !!D.attributes.tangent && (gt || ae), vertexNormals: !!D.attributes.normal, vertexColors: x.vertexColors, vertexAlphas: x.vertexColors === true && !!D.attributes.color && D.attributes.color.itemSize === 4, pointsUvs: L2.isPoints === true && !!D.attributes.uv && (kt || rt), fog: !!H2, useFog: x.fog === true, fogExp2: !!H2 && H2.isFogExp2, flatShading: x.wireframe === false && (x.flatShading === true || D.attributes.normal === void 0 && gt === false && (x.isMeshLambertMaterial || x.isMeshPhongMaterial || x.isMeshStandardMaterial || x.isMeshPhysicalMaterial)), sizeAttenuation: x.sizeAttenuation === true, logarithmicDepthBuffer: d, reversedDepthBuffer: vt, skinning: L2.isSkinnedMesh === true, hasPositionAttribute: D.attributes.position !== void 0, morphTargets: D.morphAttributes.position !== void 0, morphNormals: D.morphAttributes.normal !== void 0, morphColors: D.morphAttributes.color !== void 0, morphTargetsCount: tt, morphTextureStride: Et, numSunLights: b2.sun.length, numDirLights: b2.directional.length, numPointLights: b2.point.length, numSpotLights: b2.spot.length, numSpotLightMaps: b2.spotLightMap.length, numRectAreaLights: b2.rectArea.length, numHemiLights: b2.hemi.length, numSunLightShadows: b2.sunShadowMap.length, numDirLightShadows: b2.directionalShadowMap.length, numPointLightShadows: b2.pointShadowMap.length, numSpotLightShadows: b2.spotShadowMap.length, numSpotLightShadowsWithMaps: b2.numSpotLightShadowsWithMaps, numLightProbes: b2.numLightProbes, numLightProbeGrids: F.filter((yt) => yt.texture !== null).length, numClippingPlanes: r.numPlanes, numClipIntersection: r.numIntersection, dithering: x.dithering, shadowMapEnabled: s31.shadowMap.enabled && I.length > 0, shadowMapType: s31.shadowMap.type, toneMapping: st, decodeVideoTexture: kt && x.map.isVideoTexture === true && ee.getTransfer(x.map.colorSpace) === ce, decodeVideoTextureEmissive: Lt && x.emissiveMap.isVideoTexture === true && ee.getTransfer(x.emissiveMap.colorSpace) === ce, premultipliedAlpha: x.premultipliedAlpha, doubleSided: x.side === Bn, flipSided: x.side === tn, useDepthPacking: x.depthPacking >= 0, depthPacking: x.depthPacking || 0, index0AttributeName: x.index0AttributeName, extensionClipCullDistance: Jt && x.extensions.clipCullDistance === true && e2.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (Jt && x.extensions.multiDraw === true || _e) && e2.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: e2.has("KHR_parallel_shader_compile"), customProgramCacheKey: x.customProgramCacheKey() };
       return Zt.vertexUv1s = l.has(1), Zt.vertexUv2s = l.has(2), Zt.vertexUv3s = l.has(3), l.clear(), Zt;
     }
     function _(x) {
@@ -13321,7 +13321,7 @@ void main() {
       }
       rt = rt || $4, lt = lt || q, Nt = Nt || ut, ($4 !== v2 || rt !== E2) && (s31.blendEquationSeparate(jt[$4], jt[rt]), v2 = $4, E2 = rt), (q !== S2 || ut !== y || lt !== A2 || Nt !== x) && (s31.blendFuncSeparate(j[q], j[ut], j[lt], j[Nt]), S2 = q, y = ut, A2 = lt, x = Nt), (Jt.equals(b2) === false || st !== I) && (s31.blendColor(Jt.r, Jt.g, Jt.b, st), b2.copy(Jt), I = st), g = P4, R2 = false;
     }
-    function at4(P4, $4) {
+    function at5(P4, $4) {
       P4.side === Bn ? Ot(s31.CULL_FACE) : vt(s31.CULL_FACE);
       let q = P4.side === tn;
       $4 && (q = !q), Tt(q), P4.blending === Ws && P4.transparent === false ? ct(Qi) : ct(P4.blending, P4.blendEquation, P4.blendSrc, P4.blendDst, P4.blendEquationAlpha, P4.blendSrcAlpha, P4.blendDstAlpha, P4.blendColor, P4.blendAlpha, P4.premultipliedAlpha), a.setFunc(P4.depthFunc), a.setTest(P4.depthTest), a.setMask(P4.depthWrite), r.setMask(P4.colorWrite);
@@ -13450,7 +13450,7 @@ void main() {
     function ht() {
       s31.disable(s31.BLEND), s31.disable(s31.CULL_FACE), s31.disable(s31.DEPTH_TEST), s31.disable(s31.POLYGON_OFFSET_FILL), s31.disable(s31.SCISSOR_TEST), s31.disable(s31.STENCIL_TEST), s31.disable(s31.SAMPLE_ALPHA_TO_COVERAGE), s31.blendEquation(s31.FUNC_ADD), s31.blendFunc(s31.ONE, s31.ZERO), s31.blendFuncSeparate(s31.ONE, s31.ZERO, s31.ONE, s31.ZERO), s31.blendColor(0, 0, 0, 0), s31.colorMask(true, true, true, true), s31.clearColor(0, 0, 0, 0), s31.depthMask(true), s31.depthFunc(s31.LESS), a.setReversed(false), s31.clearDepth(1), s31.stencilMask(4294967295), s31.stencilFunc(s31.ALWAYS, 0, 4294967295), s31.stencilOp(s31.KEEP, s31.KEEP, s31.KEEP), s31.clearStencil(0), s31.cullFace(s31.BACK), s31.frontFace(s31.CCW), s31.polygonOffset(0, 0), s31.activeTexture(s31.TEXTURE0), s31.bindFramebuffer(s31.FRAMEBUFFER, null), s31.bindFramebuffer(s31.DRAW_FRAMEBUFFER, null), s31.bindFramebuffer(s31.READ_FRAMEBUFFER, null), s31.useProgram(null), s31.lineWidth(1), s31.scissor(0, 0, s31.canvas.width, s31.canvas.height), s31.viewport(0, 0, s31.canvas.width, s31.canvas.height), s31.pixelStorei(s31.PACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_FLIP_Y_WEBGL, false), s31.pixelStorei(s31.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), s31.pixelStorei(s31.UNPACK_COLORSPACE_CONVERSION_WEBGL, s31.BROWSER_DEFAULT_WEBGL), s31.pixelStorei(s31.PACK_ROW_LENGTH, 0), s31.pixelStorei(s31.PACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.PACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_ROW_LENGTH, 0), s31.pixelStorei(s31.UNPACK_IMAGE_HEIGHT, 0), s31.pixelStorei(s31.UNPACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.UNPACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_SKIP_IMAGES, 0), h = {}, d = {}, Q = null, tt = {}, u = {}, l = {}, f3 = /* @__PURE__ */ new WeakMap(), p = [], _ = null, m = false, g = null, v2 = null, S2 = null, y = null, E2 = null, A2 = null, x = null, b2 = new bt(0, 0, 0), I = 0, R2 = false, L2 = null, F = null, H2 = null, D = null, k = null, Y3.set(0, 0, s31.canvas.width, s31.canvas.height), xt.set(0, 0, s31.canvas.width, s31.canvas.height), r.reset(), a.reset(), o.reset();
     }
-    return { buffers: { color: r, depth: a, stencil: o }, enable: vt, disable: Ot, bindFramebuffer: _e, drawBuffers: kt, useProgram: Kt, setBlending: ct, setMaterial: at4, setFlipSided: Tt, setCullFace: gt, setLineWidth: qt, setPolygonOffset: Lt, setScissorTest: te, activeTexture: ne, bindTexture: ae, unbindTexture: U, compressedTexImage2D: Ee, compressedTexImage3D: Qt, texImage2D: M2, texImage3D: B2, pixelStorei: K, getParameter: it, updateUBOMapping: Z, uniformBlockBinding: J2, texStorage2D: Vt, texStorage3D: w, texSubImage2D: fe, texSubImage3D: ft2, compressedTexSubImage2D: Se, compressedTexSubImage3D: Bt, scissor: ot, viewport: pt, reset: ht };
+    return { buffers: { color: r, depth: a, stencil: o }, enable: vt, disable: Ot, bindFramebuffer: _e, drawBuffers: kt, useProgram: Kt, setBlending: ct, setMaterial: at5, setFlipSided: Tt, setCullFace: gt, setLineWidth: qt, setPolygonOffset: Lt, setScissorTest: te, activeTexture: ne, bindTexture: ae, unbindTexture: U, compressedTexImage2D: Ee, compressedTexImage3D: Qt, texImage2D: M2, texImage3D: B2, pixelStorei: K, getParameter: it, updateUBOMapping: Z, uniformBlockBinding: J2, texStorage2D: Vt, texStorage3D: w, texSubImage2D: fe, texSubImage3D: ft2, compressedTexSubImage2D: Se, compressedTexSubImage3D: Bt, scissor: ot, viewport: pt, reset: ht };
   }
   function FS(s31, t, e2, n6, i, r, a) {
     let o = t.has("WEBGL_multisampled_render_to_texture") ? t.get("WEBGL_multisampled_render_to_texture") : null, l = typeof navigator > "u" ? false : /OculusBrowser/g.test(navigator.userAgent), c2 = new et(), h = /* @__PURE__ */ new WeakMap(), d = /* @__PURE__ */ new Set(), u, f3 = /* @__PURE__ */ new WeakMap(), p = /* @__PURE__ */ new Set(), _ = new FinalizationRegistry((w) => p.delete(w)), m = false;
@@ -13591,7 +13591,7 @@ void main() {
         if (it === null) _t("WebGLRenderer: Texture marked for update but no image data found.");
         else if (it.complete === false) _t("WebGLRenderer: Texture marked for update but image is incomplete");
         else {
-          at4(B2, w, M2);
+          at5(B2, w, M2);
           return;
         }
       } else w.isExternalTexture && (B2.__webglTexture = w.sourceTexture ? w.sourceTexture : null);
@@ -13600,7 +13600,7 @@ void main() {
     function wt(w, M2) {
       let B2 = n6.get(w);
       if (w.isRenderTargetTexture === false && w.version > 0 && B2.__version !== w.version) {
-        at4(B2, w, M2);
+        at5(B2, w, M2);
         return;
       } else w.isExternalTexture && (B2.__webglTexture = w.sourceTexture ? w.sourceTexture : null);
       e2.bindTexture(s31.TEXTURE_2D_ARRAY, B2.__webglTexture, s31.TEXTURE0 + M2);
@@ -13608,7 +13608,7 @@ void main() {
     function Ft(w, M2) {
       let B2 = n6.get(w);
       if (w.isRenderTargetTexture === false && w.version > 0 && B2.__version !== w.version) {
-        at4(B2, w, M2);
+        at5(B2, w, M2);
         return;
       }
       e2.bindTexture(s31.TEXTURE_3D, B2.__webglTexture, s31.TEXTURE0 + M2);
@@ -13667,7 +13667,7 @@ void main() {
         w.clearUpdateRanges(), e2.pixelStorei(s31.UNPACK_ROW_LENGTH, Z), e2.pixelStorei(s31.UNPACK_SKIP_PIXELS, J2), e2.pixelStorei(s31.UNPACK_SKIP_ROWS, ht);
       }
     }
-    function at4(w, M2, B2) {
+    function at5(w, M2, B2) {
       let it = s31.TEXTURE_2D;
       (M2.isDataArrayTexture || M2.isCompressedArrayTexture) && (it = s31.TEXTURE_2D_ARRAY), M2.isData3DTexture && (it = s31.TEXTURE_3D);
       let K = jt(w, M2), ot = M2.source;
@@ -14450,7 +14450,7 @@ void main() {
       this.domElement = e2, this.debug = { checkShaderErrors: true, diagnostics: { keywords: false }, onShaderError: null }, this.autoClear = true, this.autoClearColor = true, this.autoClearDepth = true, this.autoClearStencil = true, this.sortObjects = true, this.clippingPlanes = [], this.localClippingEnabled = false, this.toneMapping = zn, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
       let R2 = this, L2 = false, F = null, H2 = null, D = null, k = null;
       this._outputColorSpace = sn;
-      let X2 = 0, G = 0, nt = null, W3 = -1, Q = null, tt = new de(), Et = new de(), zt = null, Y3 = new bt(0), xt = 0, wt = e2.width, Ft = e2.height, vt = 1, Ot = null, _e = null, kt = new de(0, 0, wt, Ft), Kt = new de(0, 0, wt, Ft), jt = false, j = new ti(), ct = new Tr(), at4 = false, Tt = false, gt = new Ht(), qt = new C(), Lt = new de(), te = { background: null, fog: null, environment: null, overrideMaterial: null, isScene: true }, ne = false;
+      let X2 = 0, G = 0, nt = null, W3 = -1, Q = null, tt = new de(), Et = new de(), zt = null, Y3 = new bt(0), xt = 0, wt = e2.width, Ft = e2.height, vt = 1, Ot = null, _e = null, kt = new de(0, 0, wt, Ft), Kt = new de(0, 0, wt, Ft), jt = false, j = new ti(), ct = new Tr(), at5 = false, Tt = false, gt = new Ht(), qt = new C(), Lt = new de(), te = { background: null, fog: null, environment: null, overrideMaterial: null, isScene: true }, ne = false;
       function ae() {
         return nt === null ? vt : 1;
       }
@@ -14619,14 +14619,14 @@ void main() {
         } else pe.render(Ct, we);
       };
       function ad(T, N3, V7, O) {
-        F !== null && T.isNodeMaterial && F.setObject(O, T), at4 === true && J2.setState(T, V7, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N3, O), T.side = Mi, T.needsUpdate = true, Js(T, N3, O), T.side = Bn) : Js(T, N3, O);
+        F !== null && T.isNodeMaterial && F.setObject(O, T), at5 === true && J2.setState(T, V7, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N3, O), T.side = Mi, T.needsUpdate = true, Js(T, N3, O), T.side = Bn) : Js(T, N3, O);
       }
       this.compile = function(T, N3, V7 = null) {
         V7 === null && (V7 = T), F !== null && F.renderStart(T, N3, V7), A2 = Z.get(V7), A2.init(N3), b2.push(A2), V7.traverseVisible(function(z) {
           z.isLight && z.layers.test(N3.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
         }), T !== V7 && T.traverseVisible(function(z) {
           z.isLight && z.layers.test(N3.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
-        }), A2.setupLights(), F !== null && F.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at4 = J2.init(this.clippingPlanes, Tt), at4 === true && J2.setGlobalState(this.clippingPlanes, N3), F !== null && ht.render(A2.state.shadowsArray, V7, N3);
+        }), A2.setupLights(), F !== null && F.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), at5 === true && J2.setGlobalState(this.clippingPlanes, N3), F !== null && ht.render(A2.state.shadowsArray, V7, N3);
         let O = /* @__PURE__ */ new Set();
         return T.traverse(function(z) {
           if (!(z.isMesh || z.isPoints || z.isLine || z.isSprite)) return;
@@ -14674,13 +14674,13 @@ void main() {
         if (L2 === true) return;
         F !== null && F.renderStart(T, N3);
         let V7 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V7) && I.begin(R2, nt);
-        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N3.parent === null && N3.matrixWorldAutoUpdate === true && N3.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N3), N3 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N3, nt), A2 = Z.get(T, b2.length), A2.init(N3), A2.state.textureUnits = Vt.getTextureUnits(), b2.push(A2), gt.multiplyMatrices(N3.projectionMatrix, N3.matrixWorldInverse), N3.isArrayCamera ? ct.setFromArrayCamera(N3) : j.setFromProjectionMatrix(gt, dn, N3.reversedDepth), Tt = this.localClippingEnabled, at4 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x.length), E2.init(), x.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
+        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N3.parent === null && N3.matrixWorldAutoUpdate === true && N3.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N3), N3 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N3, nt), A2 = Z.get(T, b2.length), A2.init(N3), A2.state.textureUnits = Vt.getTextureUnits(), b2.push(A2), gt.multiplyMatrices(N3.projectionMatrix, N3.matrixWorldInverse), N3.isArrayCamera ? ct.setFromArrayCamera(N3) : j.setFromProjectionMatrix(gt, dn, N3.reversedDepth), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x.length), E2.init(), x.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
           let Rt = R2.xr.getDepthSensingMesh();
           Rt !== null && _c(Rt, N3, -1 / 0, R2.sortObjects);
         }
-        _c(T, N3, 0, R2.sortObjects), E2.finish(), F !== null && F.updateLights(A2.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P4.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at4 === true && J2.beginShadows();
+        _c(T, N3, 0, R2.sortObjects), E2.finish(), F !== null && F.updateLights(A2.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P4.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at5 === true && J2.beginShadows();
         let z = A2.state.shadowsArray;
-        if (ht.render(z, T, N3), at4 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
+        if (ht.render(z, T, N3), at5 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
           let Rt = E2.opaque, dt = E2.transmissive;
           if (A2.setupLights(), N3.isArrayCamera) {
             let Mt = N3.cameras;
@@ -14695,7 +14695,7 @@ void main() {
             }
           } else dt.length > 0 && hd(Rt, dt, T, N3), ne && P4.render(T), cd(E2, T, N3);
         }
-        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N3), lt.resetDefaultState(), W3 = -1, Q = null, b2.pop(), b2.length > 0 ? (A2 = b2[b2.length - 1], Vt.setTextureUnits(A2.state.textureUnits), at4 === true && J2.setGlobalState(R2.clippingPlanes, A2.state.camera)) : A2 = null, x.pop(), x.length > 0 ? E2 = x[x.length - 1] : E2 = null, F !== null && F.renderEnd();
+        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N3), lt.resetDefaultState(), W3 = -1, Q = null, b2.pop(), b2.length > 0 ? (A2 = b2[b2.length - 1], Vt.setTextureUnits(A2.state.textureUnits), at5 === true && J2.setGlobalState(R2.clippingPlanes, A2.state.camera)) : A2 = null, x.pop(), x.length > 0 ? E2 = x[x.length - 1] : E2 = null, F !== null && F.renderEnd();
       };
       function _c(T, N3, V7, O) {
         if (T.visible === false) return;
@@ -14729,7 +14729,7 @@ void main() {
       }
       function cd(T, N3, V7, O) {
         let { opaque: z, transmissive: mt, transparent: Rt } = T;
-        A2.setupLightsView(V7), at4 === true && J2.setGlobalState(R2.clippingPlanes, V7), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N3, V7), mt.length > 0 && fa(mt, N3, V7), Rt.length > 0 && fa(Rt, N3, V7), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
+        A2.setupLightsView(V7), at5 === true && J2.setGlobalState(R2.clippingPlanes, V7), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N3, V7), mt.length > 0 && fa(mt, N3, V7), Rt.length > 0 && fa(Rt, N3, V7), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
       }
       function hd(T, N3, V7, O) {
         if ((V7.isScene === true ? V7.overrideMaterial : null) !== null) return;
@@ -14744,7 +14744,7 @@ void main() {
         let Xt = R2.toneMapping;
         R2.toneMapping = zn;
         let ie = O.viewport;
-        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at4 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V7, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
+        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at5 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V7, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
           let Ct = false;
           for (let se = 0, we = N3.length; se < we; se++) {
             let ge = N3[se], { object: pe, geometry: Ve, material: It, group: $e } = ge;
@@ -14805,7 +14805,7 @@ void main() {
         let mt = N3.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N3.environment : null, dt = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V7.attributes.color && V7.attributes.color.itemSize === 4, ie = !!V7.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V7.morphAttributes.position, se = !!V7.morphAttributes.normal, we = !!V7.morphAttributes.color, ge = zn;
         O.toneMapped && (nt === null || nt.isXRRenderTarget === true) && (ge = R2.toneMapping);
         let pe = V7.morphAttributes.position || V7.morphAttributes.normal || V7.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A2.state.lights;
-        if (at4 === true && (Tt === true || T !== Q)) {
+        if (at5 === true && (Tt === true || T !== Q)) {
           let xe = T === Q && O.id === W3;
           J2.setState(O, T, xe);
         }
@@ -15833,19 +15833,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       bx1 = by1 = 1;
     }
     const ox2 = bx0 - GR, oy2 = by0 - GR;
-    const NX2 = Math.max(1, Math.ceil((bx1 - bx0 + 2 * GR) / GC)), NY2 = Math.max(1, Math.ceil((by1 - by0 + 2 * GR) / GC));
-    const cnt = new Uint32Array(NX2 * NY2 + 1);
+    const NX3 = Math.max(1, Math.ceil((bx1 - bx0 + 2 * GR) / GC)), NY2 = Math.max(1, Math.ceil((by1 - by0 + 2 * GR) / GC));
+    const cnt = new Uint32Array(NX3 * NY2 + 1);
     const each2 = (fn2) => {
       for (let i = 0; i < nV; i++) {
         const j = next[i], ax3 = pv2[i * 2], ay2 = pv2[i * 2 + 1], bx2 = pv2[j * 2], by2 = pv2[j * 2 + 1];
-        const x02 = Math.max(0, Math.floor((Math.min(ax3, bx2) - GR - ox2) / GC)), x1 = Math.min(NX2 - 1, Math.floor((Math.max(ax3, bx2) + GR - ox2) / GC));
+        const x02 = Math.max(0, Math.floor((Math.min(ax3, bx2) - GR - ox2) / GC)), x1 = Math.min(NX3 - 1, Math.floor((Math.max(ax3, bx2) + GR - ox2) / GC));
         const y02 = Math.max(0, Math.floor((Math.min(ay2, by2) - GR - oy2) / GC)), y1 = Math.min(NY2 - 1, Math.floor((Math.max(ay2, by2) + GR - oy2) / GC));
-        for (let y = y02; y <= y1; y++) for (let x = x02; x <= x1; x++) fn2(y * NX2 + x, i);
+        for (let y = y02; y <= y1; y++) for (let x = x02; x <= x1; x++) fn2(y * NX3 + x, i);
       }
     };
     each2((c2) => cnt[c2 + 1]++);
-    for (let c2 = 0; c2 < NX2 * NY2; c2++) cnt[c2 + 1] += cnt[c2];
-    const items = new Uint32Array(cnt[NX2 * NY2]), fill2 = cnt.slice(0, NX2 * NY2);
+    for (let c2 = 0; c2 < NX3 * NY2; c2++) cnt[c2 + 1] += cnt[c2];
+    const items = new Uint32Array(cnt[NX3 * NY2]), fill2 = cnt.slice(0, NX3 * NY2);
     each2((c2, i) => {
       items[fill2[c2]++] = i;
     });
@@ -15870,16 +15870,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         xs.push(x);
         if (kind[i] & 1) xu.push(x);
       }
-      for (const [list, ras] of [[xs, all2], [xu, sub2]]) {
-        if (list.length < 2) continue;
-        list.sort((a, b2) => a - b2);
-        for (let k = 0; k + 1 < list.length; k += 2) {
-          const c02 = Math.max(0, Math.ceil((list[k] - bx0) / IC - 0.5)), c1 = Math.min(MX - 1, Math.floor((list[k + 1] - bx0) / IC - 0.5));
+      for (const [list2, ras] of [[xs, all2], [xu, sub2]]) {
+        if (list2.length < 2) continue;
+        list2.sort((a, b2) => a - b2);
+        for (let k = 0; k + 1 < list2.length; k += 2) {
+          const c02 = Math.max(0, Math.ceil((list2[k] - bx0) / IC - 0.5)), c1 = Math.min(MX - 1, Math.floor((list2[k + 1] - bx0) / IC - 0.5));
           for (let c2 = c02; c2 <= c1; c2++) ras[r * rowB + (c2 >> 3)] |= 1 << (c2 & 7);
         }
       }
     }
-    rs2.grid = { GC, ox: ox2, oy: oy2, NX: NX2, NY: NY2, start: cnt, items, next, prev, kind, bx0, by0, MX, MY, rowB, all: all2, sub: sub2 };
+    rs2.grid = { GC, ox: ox2, oy: oy2, NX: NX3, NY: NY2, start: cnt, items, next, prev, kind, bx0, by0, MX, MY, rowB, all: all2, sub: sub2 };
     return rs2.grid;
   }
   var _d2 = { sub: false, far: false };
@@ -16215,8 +16215,84 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var TANKS = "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";
   var EGGS = { "groups": [[224935, 125361, 7.5], [224944, 125290.5, 7], [224862, 125315.5, 11]], "eggs": [[224915.9, 125340.7], [224958.7, 125346.4], [224954.1, 125381.3], [224911.3, 125375.6], [224924.7, 125270.4], [224967.6, 125275.7], [224963.3, 125310.6], [224920.4, 125305.3], [224844.2, 125294.1], [224886.6, 125302.3], [224879.8, 125336.9], [224837.4, 125328.7]], "gas": [[224911, 125412], [224954, 125420]], "outline": [[10.6, -1], [11.6, 3], [12.9, 8], [13.5, 13], [13.7, 18], [13.3, 21.5], [12.3, 24.2], [10.6, 26.8], [8.4, 29.2], [6.2, 31.2], [4.9, 32.4], [4.6, 33.2]] };
 
+  // src/doubled_data.js
+  var DOUBLED = { 105: [19438, 20226], 129: [47087, 14698, 47236, 14752, 47101, 15025, 47065, 14979, 46920, 14830, 47086, 14749], 130: [53341, 5222, 49575, 12940], 132: [6556, 9657], 133: [36698, 26748], 135: [52980, 7202, 53123, 7253, 36080, 9595], 137: [55122, 30520, 55007, 30487], 160: [41074, 4901, 48811, 5511, 54740, 3913], 162: [17330, 11361, 19626, 14533], 184: [50587, 50610], 211: [10094, 54055], 214: [13044, 27099, 19156, 54397, 39669, 56022, 28464, 58880], 215: [50120, 4420], 231: [13808, 6695, 54897, 44932], 232: [4716, 15896, 14702, 18826, 4950, 29861, 27074, 50750], 240: [54794, 13390], 241: [44219, 40471, 15846, 48904, 15876, 49013], 242: [4363, 31175, 4365, 31149, 3408, 32360, 3418, 31820, 4279, 31294, 4272, 32670, 18506, 32522, 3961, 37976, 28894, 52935, 27848, 56147], 243: [21957, 34340], 264: [54088, 16046, 55134, 16327], 265: [40768, 32903, 7757, 47758, 10284, 46526, 10671, 46096], 269: [53344, 523, 44929, 38339], 270: [18033, 11860, 46783, 44780, 46668, 44792, 47174, 44846, 10128, 58223], 271: [661, 34461], 287: [30843, 51089, 31006, 51164, 31088, 50932, 30995, 50911], 288: [3166, 26813, 4682, 52357], 292: [56382, 12999], 295: [44297, 26975, 43499, 50560], 296: [39543, 47933], 297: [57104, 28590, 19454, 38790, 32435, 45132, 4209, 48311, 28325, 58772], 298: [29223, 19501, 29431, 18907, 29368, 19340, 29615, 18437, 14074, 29019, 15575, 30559, 15185, 30474, 15442, 30283, 41095, 32927, 41136, 32957, 2120, 33215, 9234, 37731, 10694, 37003, 11586, 38034, 3020, 39551, 13427, 39157, 25846, 39958, 25902, 40055, 25790, 39861, 38379, 45416, 38064, 45319, 38030, 45286, 38293, 45412, 38020, 45417, 38292, 45887, 37963, 45441, 10118, 46110, 38145, 46481, 38219, 46184, 23782, 48985, 37921, 49894, 9708, 55711], 310: [51508, 4975, 51495, 4951], 311: [24690, 50612], 324: [57561, 4600, 55436, 19129, 27241, 35309], 325: [46156, 5505, 17063, 47657, 22650, 53410], 326: [11844, 991, 4608, 20028, 16477, 28475, 35767, 39125, 3861, 58338], 327: [13712, 25415], 349: [20357, 44134, 15098, 49079, 24825, 54153, 28688, 55582, 28547, 55454, 28228, 57445, 28194, 57415, 31027, 57435], 352: [19721, 36361, 20402, 36229], 353: [48922, 7625], 355: [28754, 10066, 30129, 17427, 32575, 17105, 37911, 21333, 3907, 31979, 4066, 32053, 12509, 41645, 10803, 42849, 58808, 55549], 368: [6976, 57507], 378: [8966, 28089, 9191, 27945, 9696, 27753, 9437, 27791, 9276, 27896, 9323, 27865, 9390, 27822, 9357, 27842, 9482, 27762], 380: [30743, 12015, 34810, 25042, 34495, 24870, 34793, 24861, 34891, 24190, 34589, 24932, 34398, 25050, 35243, 24419, 35073, 25868, 41256, 41364], 381: [46252, 32178, 44042, 36082, 23311, 51686, 23487, 51738, 23456, 51723, 44345, 58624, 45136, 58750], 384: [40469, 11973, 40314, 11954, 40356, 12079, 40416, 12024, 40243, 11881, 40797, 12473, 40680, 12443, 40754, 12386, 40579, 12452, 40529, 12412], 385: [10266, 11955], 409: [34240, 20726], 410: [2195, 36713, 12300, 42990, 598, 45739, 569, 45758], 439: [37845, 648, 38152, 901, 38424, 1244, 38837, 1256, 38992, 791, 38766, 1465, 38779, 1451, 23348, 13208, 19709, 20590, 7288, 37061] };
+  var SAME = { 106: [9958, 39310, 42631], 129: [5494, 35087, 21450], 133: [9196, 19201, 51265, 9206, 19100, 51248], 136: [2832, 14062, 6998, 2834, 13880, 6927, 2836, 13959, 7244], 213: [14045, 7438, 43238], 241: [24265, 14683, 56656, 25187, 18289, 57487, 25212, 18439, 57437], 242: [9457, 41678, 7487, 31168, 4270, 31309], 243: [19890, 20065, 33860], 269: [9441, 22129, 11484], 297: [40172, 18833, 28067, 62131, 38359, 40136], 298: [40631, 10874, 32331, 41690, 25538, 32966, 46982, 6271, 38457, 47012, 9141, 37936, 49053, 17132, 39730, 49180, 18934, 40259, 54359, 12130, 46808, 56663, 20028, 48199], 322: [14956, 57718, 58534, 14958, 57117, 57827], 324: [10649, 47568, 41266], 326: [14285, 16808, 10401], 345: [1760, 47690, 41965, 1762, 47801, 42078, 1764, 47659, 42296, 1775, 47922, 42205], 347: [6470, 38937, 45004, 6472, 39169, 45008, 6474, 39128, 45088, 6477, 39189, 45310, 6479, 39115, 45294, 6481, 39438, 45161, 6483, 39025, 45272, 6485, 38952, 45256, 6487, 39426, 45226, 6490, 39416, 45286, 6492, 39237, 45375], 349: [25282, 30891, 50430, 25284, 31048, 50088, 25287, 30836, 50026, 25289, 30921, 50056, 25291, 30768, 50260, 29482, 28480, 57660, 29484, 28167, 57393], 354: [37747, 57728, 54919, 37749, 58087, 54883], 355: [19998, 28086, 18158], 380: [24186, 34252, 25421, 24197, 34567, 25153, 24210, 35260, 25315, 24217, 35378, 24403, 24218, 35378, 24403, 24248, 35675, 24680, 26569, 37913, 26999, 30237, 28328, 30754], 381: [31538, 41843, 58301, 31669, 44636, 58670, 31684, 44688, 58830], 409: [1637, 43594, 170, 1647, 44369, 373, 1649, 45462, 542, 1651, 45435, 217], 410: [19227, 519, 45329], 439: [1591, 31831, 2190, 8809, 8775, 23124] };
+
+  // src/feet_data.js
+  var FEET = { far: { 25: [11348, "/////////////////////////////////////////////////////////0MG"], 26: [1565, "//////92Bg=="], 47: [244, "JgcoB2oL"], 48: [3150, "/8MJpAiJ9g=="], 49: [6286, "//+zBf///3P7////1fv//////////////wL6Nfk="], 50: [6390, "////5gf/rgf///////////////+1Bf9VBv///5EF9QiJBhQI"], 75: [210, "FwiBDA=="], 76: [131, "PAkhBg=="], 77: [11484, "/////+8G///lCgAH///oBv//AAYcCv//////////////2Qj/////////////Tg7//4EL/80K/1QHDPv///9e+A=="], 101: [1576, "DPgJDQ=="], 102: [11585, "/3oGQwYZCmwGBQZ5BcIUHg8HDwIHVwcABzcaABkAIwAGJQ//qAUGBQL7aPv//68F"], 103: [25994, "//////////////////////////////oH"], 104: [705, "2QcACr0K"], 105: [20012, "/5AFDPkz+v//+/kCC/////+H+///////////h/r/////////qPjA+////////////////////yf6dvj/////YPoH+f////+XB///Swb//6oKBAUy+XoJFQcABhcG3AXbBpoHNvlJ91H5AwcMChH6BAb/vfoV+gcJNQoDB//n+g0K1Qb/WPuz+f//////////QPotB5EIEvrCBgv6FPt/Bg=="], 106: [16113, "/2cF/8YGAgZ1CP96+f8GBgEF//////8X+v+k+iMH//9TBgAGAvr/RghnBjQHZgbB+/8GBf8V+//////////////////7Bw8HLAcMBQAJAgcYBgX7aAdeBR/6bgZL+jUHIgcgBWYFKvr///8FBRgGP/jLCHQGdAoACAT6/z35PAcECv8S+QD7QQcABpIH/////54JVPdjBgX3AQeJBv8F+v//////MPqsCwAKBwj///+NBgAO"], 107: [3590, "/6ELlgjbCP8R+v/nCNUGvfk9BroHiAcK+skF////pAU="], 108: [281, "FQg="], 129: [36030, "/////////////////////////////////////////////////////////////////////////////0n7//9c+1QI////////////////////////////////////////////////////////SfdDCU8J/1cHVgab+isLtAZ7+/8NB/wIOPoQB5MN6gb/FQaiCDIG/4oH"], 130: [8617, "////////////////////HPn/////////////////Rvk="], 131: [29506, "////////////////Ofr/////////////////////////////////////////////////////////////////////////aRM="], 132: [11003, "/////////////0gJHQ4ABTEOAAsqBwAHAAgACAAGAAUAD///////////////////////Bwr/Qgf///8DBv////////+yBQ=="], 133: [13239, "4Qn/////0Al4Df///4IG//////8dCP///////6IGuAYACgAL/yAJbgkAB///vwUHEP//WQUDEP/PBv+aBxUGMwoeBf8vCP/DDQALBAb/ZwgEBb4OAAszBjYF//9nBf////////+x+wAFAAf/4AU="], 134: [15613, "/3v5A/r//xgIAA//gwb//8sICAkACv/IB///3PkA+f//////Qwb/7gb/2wUACAYHDfqZBwIMAQb/gvnKBwALAg4AEQIFAAcCDAMHAQgFB+D2ewthCXMHlQb/gBD//xwU/zQF/3kKAAYBBwAGYwr9+AkIgAjtBXgHAAYBBf8oC///////P/ofBcgF"], 135: [22678, "/////////2cIbfrY+/9VBf////9l+////////8j1Afb///9V+///A/j/////////////////////////////////////////////BvkS+zsG/4H6///l+2cG/4cG///QBf///////6T6/////////////yQG/y4G"], 136: [35002, "////////////////////////////////////////////////////////////////FPn//////////3v4APn///+y+//////uB2kHiPj/BPo0+wD7wAoACZ4GCAb//////wIF////5wcABwIG////CAYDCP//////AgfuCKII/zf7/1sG/+QH/////////8cMU/pWBQAI/4v3YwcBB////+H1fgUZBfv7/0MGpPb///+PBv9VCQAKoAr//////////+IG/////1f6/////1QHU/q/B3IH/5MFAAbXBg=="], 137: [20043, "xQgFBgkFtAb/RPr////////////////////////////CBv//YPkA+f///xj7/3L4////jgUo9xUJ//9K90D7TQb/Vgn/////////////////tPr/6vggB/MGsvkDBv//gPb//wsPBQZ1EQANEAsABv9DBSAL1QZLDgMSFw3dEQgLAApF+QAG//j6VAcCBgAJAA4AC3EHBQgDDwAMAA0ADb0GyQjZ+oQG///w9+8FAAYAB/9rBVcH"], 138: [4552, "/0cF/////Qr///+8EAEMgQas+kMJAwn/1wtECQMGdAgBBwIHAPv////jB0AGCAoDBQcGDAsEBhP7OAUBCQ=="], 157: [15452, "/////////////////////////////////////////////////////////////////9AJ"], 158: [9162, "/////7gG///////////////UBf//////////xAY="], 159: [7856, "/076/2f3E/v/////Ygb//1sFAAUFBkQHowgABlYI//////////////////9tCP8RBkIKMAYpBiAL"], 160: [9805, "////////6Aj/////0Af/7QgACAAGAgj//y4FAQYHBwEGAQf/QwUEBgAI////tfvJBf//////AAU/BQf6/////////////7H6"], 161: [14675, "///6BSX6/vv/CAauBQAFdfuQ+v8r+BAH////FAcTDwAKAAr//1v7uwcPBv+5BpMJcg3/U/gnBgQLAAj///8PBQMGAAfaCf/C+yf7APsA+zH7AfoqC3EGAgb/QQkBBgAFAAYABgAGxfv/Evr/5QiX9wD4r/YG+f////+tB6UGEQ9D+QT2/xr6APsuCAEGtQYA+wEIAA8ADwARABEABhD4AAsACAH7CgcDCAAJOwX//wcFhQkCCQQPkRcBCwoI/7AKAAwADQAIAAgCCA32CPoH+UsO2g9HCAALJgg2+v/IEAMKBPcA+gQIwwv//////2wKtPme+dX0"], 162: [6619, "/////////////////////////////////2kF"], 165: [11628, "Nwn/2wcuDJsFAg0ABgAKAAYACQAI/2EH///////////////kB/9L+P///////////4X4/7f5//91BgAH//9VBv////QH/////6MH//9BBt4H"], 166: [5397, "kQYL+g4FkPsyCgcHKwZHDAMIBwWdBmz7M/oBBzkH//8zBR0FugX//8MH/6oMOAsDBgcHAAYdBQAGAAxKBXj5KfkRBzgLAAlTCAoGzgZFBgsLAAccCUYFAAayBh4GAQuBBQIIDAUtCQAHogUSBf8SCv+n+v80+w=="], 184: [23053, "//////////z7APv//wP6yfn/C/sM9v////////////////////////////////8oBisG//////8VCf+nBv//////egf/////////////////////////wQeXBv////8jCP//CPv//////////z/3"], 186: [26121, "//8I+v+h+v////////////////////////////9kBgAHAAf///////////9E+/////+B+v////9G+I36//////////////////////////////////////////////////oF//8gC//pBw=="], 187: [12260, "/////////////////1H5///////////////p+f/////////////////X+g=="], 188: [12687, "/////////////////////////////275/5D6AAf/QQcCDf//PPjaBQcJPvkB+D73/7kFbfd9+P9nBwEK8AUK+1H5CAdr+v//vPv//833/9gG//H50Pvn+xP7/y36r/v/EvoC+jYH"], 189: [13368, "7AYACBMJAQYD+xb1awUACRQJAQYNDAIRxgkhDC8RYggpBQUJAAwEBicW/+/7APsEB0P5HQ85+woFBQcACSUHSvj/Tvr//////+j5YhKXFwEKMwj/////lhVgCKP4d/r//8QFbAb/////JfsC+v////89Bf+gB04Y////ifv/Dvv///+yFAAO//////D4"], 190: [1990, "/+f5APr/qQX////RBwcKIAUADAAQHAk="], 193: [8351, "//////////////84BmoGAwVqBgAGBAYACAcKAAcBB3AKABEABwAOAQYACwANAgsABgAFBwgDBhEFKAYABgAGAAcABQEGBAUHCQAHAAsACgAGAAwBBwEIAAXTBgMGAAYkBwkGAQhPBQAFBAUDCwAHAAcABpEJAQYIBZkQ////IQkHBwAG////zxL//5UFAwkACgkG//82DgAJBAf/Jw7/mQsADAAHPwf/Bgb/DAU="], 202: [5115, "//+6+j0HKAiEBz77CA8ACAAHK/vFD7sG///MCIkFGQYAC3ULAAr/cQcqB/8rB9wK////OQc="], 203: [9285, "//////////r7////////////tPo="], 206: [2563, "Ufu2Bjf2EAg/9i76DgYRBxwG/yYFNwUABWUGfgb/APoUCSf6H/oA9xoG/yoIAQwCBQAH/zEHAAb/EPuLBUH6"], 208: [10998, "////////////////////////4fkoBggF"], 210: [5918, "xPv///95+v8U+cD7///VBv9uBf//////Kvs="], 211: [10111, "c/je9/8pCSgGBgr/B/v/RQYABSAM/1AI5Qz/////////////////////////////////////Gfs="], 212: [20136, "////////////////////////////////////////////////////////////////2fsbCv/5+VT7CQWV+tgIHAaE+v///////yD6//97BwIH////zwb///+m+737/w/3F/b/TPtCBQ=="], 213: [19191, "//////////////////////////////////////////////////////////////////////////////////////+f+g=="], 215: [17848, "/////////////////////////////3/7////////FQXIDAAQAA/fDgAIAA0ADwMNAAnvCFAGAggADzALAgXKBksHeBD//0oF//////////////////////////////////////9nCjoQ//8oDgAJ/4IJ"], 216: [17786, "/4kF////Cwf/////////////////////7QaFIAAhACEAHx0MzwhPCwQPAAkABv/oCAUGAA0ADQALAQc/C/8bCAgHAg0BDgAJMRRyJAAIFAwnFgUkDwgTBhAeABIAHBUXABACGgEIBgsIBgghACABCQYaABoDCwAMLgoEBg0NAAcMGwAkCB4BFAAPJAgVDQgKAA8AEgEXAAgKEQAHCAcZCQAKEwYABgMNOgsFCgAFSxciBhAGKAUYCgAJAAoBFAAcAhEADgAGABAACQMGQRMAFgAPnQ8CFwAcAAYACgAKABgoBwEcOw0HEAAHbAYABwAXABYeBxUGBAYPDyIIOBdk+aYNBAgUFZn6fvoNCUAMBw4eIO4HABR1+/+X+wr6////////////NwkADB8WAAwBCSYPJgsBDwANVRAFBgALAQ1oHwAhAx8MBwAMfxUAHAAKAAcBFQAGBgcAEhAIAAYABlQKIwUDKAAnAAgDCm8iABYNDwARAAp6DQEIAwUAGQAZBAUBDAgFAAsOHBMlZQ4ADSYHKRgAGAAWABgBFgANAA8EEDYHAA8eD1v6/xEIFgVSBv/S+g75/7H6vwf//////0oF"], 217: [3902, "//+JBv////AGUAY5CwIHAAagBe0LAQwFDBoIBh8ABgMZAR0CBgEMAgsAChITAAcNEgAUAAYAFAAMBQY8DwsIAQcAFAQIABIBBwAaAAUAEQAXABEBCAEUABIACAYWAA4CECAHBwgCFAAIAA0ADAAQAhAAFQANHwYCDlIYACAAIgINAA0AHwIVABUADQAHAwcADQAHBw8MDgEMChYADAAKDQ0ADQALABYAFgAWCwoeElEXAgkABgEbBRIACwAIAA0ABwENABYBEgAMCgcDGQAYBQwABQIWABYFDAENAAZLEAAOAgUABQoXABMAFxQF/yL7xgY="], 220: [3016, "DAY="], 221: [4560, "/yf7ywY3BgEFAAggDxELMg8ACSwM//////95BgIH"], 225: [1141, "KwU="], 228: [2155, "/////5P7"], 229: [1980, "/////////5kK"], 230: [21072, "/////////////////////////wn2APn///9q8v///0f7///////A+ob6/xL7Afr/pfoI+oz6//8j+f///////////////////yb1//////////9+Bg=="], 231: [64580, "//////////////////8s+v//////////////////////////////////////////////////////////////////////////////////TPr///9z+zL5Bvn////j9v//////uPoB+f///+zy/////////////////////////////////////wz4//////+Q+v////8q9wD6//+R+v///////////////////////////////////////////////////////////////////////////////////////////////////////////zoFdPn/kPr///////+j9gD2AvcK+gH6APj//////2/6APkB+////////5AF//////+5B/////////////v6"], 232: [41219, "//////////////////////////////////////////////////+kBgAIAvn/////////HQYDBgQF/////38F////////cPv/////////////////////////////////////////////////////////////////////////////////////////////////////BAb//////////////xAK/////5wHOAayB1MH////ugf//xMFB/r//1L4"], 233: [8841, "/ygG////////lvv/////////W/mkCf///4b71/j/////0gb/QfslB/92+v////+w+Q=="], 235: [11771, "////////////C/j//4/7WvX/////////////7Pr//////1UFqvpD+v//////kwX///cGiweX+6sIZfka9jH5//////9k+AD3"], 236: [11795, "gQYABdT6fPn/DAjV+///////bQiLBQEFAAWIBQAG/6sG/////7QG//////////////////////////84+wD6//////+Q9gH5"], 237: [9526, "Xwb/cAgAB5QGUwcP+wP6//////////9o+h/7/7AF//AFQgb/XQj///////+KB7AJAgkACQEJAAYCBgUGAAYBBqIKAQwABQUGF/h3+EwGswkABgP7EAYyBiAHAAvOCgAK3ApIBgAKUwUD+v///AY="], 238: [19105, "//819v//////////////////Pfv//////////////////8n3/4QG///xBv/////////////////////////f+gf6//9D+g=="], 239: [26020, "//////////9a+gD5////////////////////////////////////////////////////////////////////IglMBv///////////3j5////////////////////////Jvkk+wD0Avo="], 240: [19602, "//////////+XC1IFjwUADAAGEgeyBTn6/xj6MfoB9wET/7oFAQ1j+k8M//8i+//a+AT6bwf/////////////C/gG+v///////////////+EF/20HAfsBCgAKAAv/MAfFCQYOHfX/QAu5Ew=="], 241: [25569, "//8dBQoGYPv/ZwYGDQoI/2sF//////////+jCf8ACP//////////////////////////////////////////Ivr/////////////////////////Lvv///////////////b4/////////////////xYGSPs="], 242: [47708, "////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////T/v///////////////98+f84+QD6"], 243: [32743, "////////////////////////////////////////////////////////////////////////////////////rPrU+f//////////////////////////////////////////////////////////////////9fkA+g=="], 244: [15478, "////////////////////zvj///+x+/////////////////////////////////////////////////////8yBwEIFgYGBgcGBAU9BR0GAgVRBh0G"], 254: [5276, "////xvpaBYn4oPn/Jff/OPr/////ovo="], 255: [2183, "/xwFYPtjBhL6/6P67Ag="], 256: [3164, "//8B9075////////2/sH+VwG1wcDB/8+Bw=="], 257: [3225, "/////5T6/yn0n/oA+sL5/x/5"], 258: [8628, "///////ZCZgGXQb/PQYOCgkF"], 259: [36357, "////////////////////////////////7AX/////////////////////////////////////////////////////////////ZAqx9gDz//////////////////////////////////////////////////////////9v+f////////////////////9o+QD6"], 260: [12041, "////////////ZQX//////////////0kF"], 261: [9182, "CPj/Dfoq+uf4bvoB9E37APpX+gDzvvkE+gD4APoA+/9yBREIUfn/pfoA9P8J+AP6///////////CCv9r+P////////////////8PBv9XBw=="], 262: [8327, "/////////////////6D6IPsA+/9K+wD6NwoSBUMGiAUBCQsHAAgC+y4FHgUFBmMGAwUQDP////94+v///////8j5/zMLAPp++Q=="], 263: [10555, "/74I//////////////////9Y+soGDPorB+z7gQUBBUEGAAb///////////////////////////87+QL6/zoFBgc="], 264: [25038, "////////////////4gX//////yoIAQaFCQEG////q/f/////////////////////YgWVBv//////ygZuBQAJAAoBCP88CTcG/w8HPwcBCMkGawb/NPYA8///wveO+v/////i+6f5APQP9f///////////5sGBAUAB///////////////////////7vo="], 265: [40306, "6wqd+f//P/v/////RPr/Wfr//5/5////F/n////////////////////////////Y+///agWjB/+2Bf8+BgAHAAYABgAFgAX///cFAAb//////4H6////////IPv///////////9B+/////////////////////////////9q+k0LAQcG+wH5Gfs/BgEIBPsSDwEIAAsBBwAP//9fBgAHR/ssBgMLAA1hBggIFAUSDP9S+isNEgUtBgoHAAULBbIHHgb//////////////////////////////////////////////4kF//////////////0GAggdCdz4////aweq+g=="], 266: [12793, "FvkB+v9b+f////9w+f//tAbH+WoJZAYABjgGBwgABwAJIAj/ePv//////60F/yUH///////////////////xBYYG"], 267: [24448, "////////////////////////////////////////////////p/kA+v//////////////////////////////////////////////////GAY="], 268: [15949, "//////////9v+P///////////////////////////////////////80K/3EI//97Bf81BgAH////////MQY="], 269: [48330, "/wQH//8gBf///////////////////////////////////////////////////////////////////////////////////////////////2oH/2P3/yMH///5+/////////////////////////////////////////////////////+59v//cfb//////////xMO////Mgn/////////////DQYBCwAWAAYAEgAH////////////mQcAEgMMABgABf//////pw8="], 270: [61557, "//////////////////////////////////////////////////////////////////90BQEG////////0hglD////8wGAA0ADwUKgBUBJAAcDwX//////2UFHQYCIf8JFAIIAysBBgAIACEAGgAPBAgABwcH///cDAARig0EFAARAR3/ZQcAEwAY/////////0b4//////////////////////////////////////////////////YMzAYBBv////////+BBgIIAQkBCP//////////////////////////////////////////////////////////////S/n//////zr2///////////////////////////////////////////////////////////////////////HBwEL////mAkBCQAOARAABQYJ///xBf9NEA=="], 271: [33007, "/////4n6Avv/////kg0DBQz5Afb//xj6///////6+f//////////////////kwwACv///////wcGAAkMBf///////////8P7/ykIGQmPFQYLRQeo+v+wBwAZAwcBDhgLCgYBBq4Klwz///0fABpJBg8O9QcABf9PESIFbfmzDf//////U/qhC/wG//9ODAAM/////+IGCA0ABv+fBWAHAAYIDP//Agb/////DAUPBSMGAAcAC/+KBf//AwgADBEF9RoCBv/EEAAGAQcABQAIABAAEQoGBAsAIgQFAQz/oREDG7wG/////////5kKAAj///9TCP//////////SQb///+2BgAF/////xsMHgcBCgAJOgkzCAwebwYDCAgKAAjwFboLAgcECgAKAAcABwAGCAUECAAJAAbpCU4IAAgACCgHKw7REAMbAxABEwENIAX/NwwADQMSAAwFFAMVABYAEggfBxsHE2sGfQXZBwUVFyINBukMAyE6Bk8QAAwBGA=="], 272: [14106, "////0fv///////////////oGAAgACf////////+tBgEG//////////////////////8wD/8ICwEIBAwVCSMF//8mBQIUACAAHAMH//9x+W8J/ygI1wcJBgUTBBIqEgEYBAYQCUwFAAwsCgAXHBdZBbQZBQr/Hwj/AQUQBQ37BQUAF4ILBQgADgIKAAsBDwIJAQc8CwMLXQYiBjMIAQYYBiML"], 282: [7031, "/xv4lvuD+P9X+Wr6//////////////8pBQf4aQg6BlYH6gU="], 283: [3503, "//9QBkQF//9I8QD0//+W9v////89+g=="], 284: [2713, "lQlABSX3//////9F+g=="], 286: [6086, "/////////////////////w36"], 287: [16162, "////////mfj/F/r//////////////////////////////////////////////+QK//9FCg=="], 288: [9821, "EQhG+0f5Dfj///////////////9O+g=="], 290: [3447, "//+d9w=="], 291: [4249, "//8PBgD5AAYtBwEMLPsdDgAL/xUGUwcADQALOAr//////////3AFMgpXB6cF"], 292: [15997, "//////////////////////////////////////////////////////////////X7gAX/////////////jfrU9w=="], 293: [28675, "/////////////////////////zT5////PgYD+AAXCAn////BEfP7Agn/DQYABv9sBv//1we0+wUGAwwACAQHAQj//ywLAQpbBqIL/////////////////////////////////////////////////////////zoP/////////////////////////////1wH/////4QHSgc="], 294: [19376, "PwgACgAJ//////////////////////////////8g+2v5/////yv1APj//////w4G//////////////////////////////////////////////+09v9C9//z+QAHAQkuBgH6/5AF/2oIBwU="], 295: [28986, "////////////lPr//////////9P5Ew3///////////////+TBgEMAfr///////////////////////8sBf/////gBv///////1wFdwceBsIFQ/r/////////////////////////MQj////////////Z+v/++m35Qvr//836Bftr+SsG"], 296: [32763, "bQYAC/+UB/8dEWIGggosBwH6BA0aBgAH//+2DAL4XQwABgAMAAbZDQALIfc2B////2P7/////xT7wAn///////9oCf//fftsCgAI/wcG/7j6qfYCBf//XgcACQEHlwYCBwQFBAcACQALAAsACP//5AcBBgAJAAv//////////////2wHEBacDmwPAhNd9AAJGQYiBwn7sgsBED0L0xQABgQLM/iKCAIJIwgADSoGBg1E+S0K4AcCDwAPAAoACv9pGnQFbPEDBwANAPlMChwGIAsADgAFAQiSCwAQKgZN+TEVAA9g+gINAA4sCiYHrAUT+//////////////////////////////////////////////////////////b+f///xEHAQUABgQJkQmtBwAFgghv+0AHAQYABYoG////////////////7Qr//////376"], 297: [100976, "////afn//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////2376vb//////////5H5APoO+2X7/////////////////////////////////////////////////////////////////////////////////////////////////////////737////////////3/r//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////2X6///////////G+w=="], 298: [64819, "////////////////////////////////////////////////////////////////////////////////////DAoAB///YxgSGP//AgkAGhQGHQcBCwAaFQ0ADwAOAgcBFP////kHAQ4CBiUOBhsAHAANIiUBJwsl//9mBf9JCwAUESAPHqoJpgsBEv////////////////////////////////////////////////////////////96CBIF/////////ygQAAb/////Iwf/////PQUCBf////////////////////////+E+v////////////8GBm8HAAg8BwAG///////////////////////////////////////////////////NBv//////////0Qb/JgUAB+AIABEIEAAQAA8ADwAPAg4ADAYMABEADgAPAQ4ADf/mBv//qQ0AEQkJCAgACwAJ////zggECB0F//8+BgAIAAcBBwEH//+ADcoG/////////6gFAQj///////+8BQ=="], 299: [3702, "URT/pA8HER4FAAmgEgAXABD///9hCAAG////////2QYMDf0GZhEAFAAL"], 310: [7949, "/////////////////////////////////wn7///iBu4G"], 311: [18481, "///p+///9gj///////////////////////////////////////////////////////////////////////////8q+///VPpW+gr6APoC+///APoQ9f///5P7"], 312: [2310, "/wn5OPj//yUFGwcr+wUGAQXIBYgI"], 314: [2861, "//////9s+g=="], 315: [6608, "/////34J"], 316: [4708, "///////////S9/////8u+g=="], 319: [3628, "/////wYF//////+4Bg=="], 321: [10564, "/////////////////70JAQf//6kHAAcJ9v88DQoOAQkYBgIG//////IHAxH/gwU="], 322: [14860, "/////////////////////7oG/276////Mvr////////////////////////FBf/////////////////++P8DCf/YB/8qBw=="], 323: [20958, "////AgUCBgv7UwcMBXj7mvsCBhIFRQYqBnD6BgcnCAAI/wAF////////////////////////////////////////////////////////////////d/sJBf+D9kv7/+X5VfQ="], 324: [15303, "////////////V/v//9YG////CPqlCKIGUQb///////////+B+n35/////////////////////////7kG"], 325: [78245, "Ogj//////////////8wHAAYKBf///xQF//////////////////////////+oCv9/9v///////////7L3APf/////0gbl+AT5////////////////////////////////////////////////////////////////////////////////////////////////////////////tQb/VAb/////////////RQgADP//////////////eAoAC///////////////////////////////////////////////////////////mgX/////////lgX///////////////////9uBgEIAhYABcYF//+gCv/eCAoG/+AG/2YKCgX/TA0G+v8DCP+XCAAJ//9/+x0H/////78J//////8P+gD5"], 326: [97339, "////////////////////////egX///////////////////////////////////////////////////////////////////////////////////////////+/BQAGIQYACP////8eBwAHHggVBv//////////////////////VQf/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////oQr///929/8K+////////////////////////////5D6/////yn7//8Z+f//////cfn/////////0Pv/////////////////////////////////aAYT+v////+Y+28IAQW4+f///////4IGJgX/////ogYDBQAJ////LQxVBwAJ/531////////E/sF+gj5APn//1H2E/s="], 327: [26482, "LQiDBfsKAAYCCQ4GAQbbCAAGzAYpHgAPAAUeCAQGAAuKD6EGBApJBU8MBAnWFCcIKQcCBgAHAhME+toF////vAf///////////////////////////////////////////////8rBQQFCfn/////////////kwf//////6YJAAUFBv///zwQEgz/////////mAz//////////////////7MKAAsGBf////9S8////9f7cPX//////40FEQc="], 339: [5896, "vgUABgEG/1IH/ygG/2MFcQf/////////khIGBf////+o+wwG"], 342: [2949, "/////xP7////////ggc="], 343: [7169, "////////////////////Mfc="], 344: [4062, "////SQb///////////8g+g=="], 345: [5218, "//////+uD00HrwhJDQAIDgkVDAsF////////////wAcQ+w74APgq+g=="], 346: [5731, "/9MH/wIHZwX/Egf//////////////wkFrgb/Avv/rQb/tAdTBg=="], 347: [11183, "////EwX//////xkF/////////////////5j5/////////zr7//+8CQAG"], 348: [8141, "/5AGAvv/jQYgBf8n+///rwcWCgAFdBYAEQ4GJggAEP+9Bv///////////2f4Afr//zL3E/f/////KBkUBf96+qn4////ifs="], 349: [29455, "//////////8fBf//////////Hfj/rPf/////////////////////////////////HPr//yD6//P4AfgDBf8PBv////////////////9V+P//////////evv//5z6oQb/QQoACAEJPgUGCAEHRQccCjMGAAUaBv////////v7///////b+v//////oPqz+P/o+f///zj5////0vL//x7r"], 350: [9630, "JwZqBv//QQb/MAb//+X3////////xQkACm4HAQUCBxD5/0EGAvgXBgAHBwhYCf/////6+//j+///2Ab/EQgDB1IH/2gIDQbyCw=="], 351: [14918, "/////ygH/2QJTgg1Cf///////ywI////////////////8Pv/7PsA9QEKYArXCP///5r7////////////B/uRCT74APtPB1IRjvuoBgAFXAgABf91Bl/6Cfv/XQYy+wD6"], 352: [22821, "///////////////////////////////////e+///5Ab//8sG"], 353: [43291, "////////////////////////////////////////////////////////LPsC+QD7"], 354: [38607, "//////////////////////////////////////////////////////+s+gD6//P7/ygOsAz/WPoo+gEMAPkICQX6//9D9///4Ash+wH3Bfv///8M+hMG3gUABgAGAgf/IwV3CwAO////////////////////////////////gwX//wn7///3+////5gH/////////////////////////////////////6r6p/v//////////////////////0z4/9D6APgA+Q=="], 355: [53347, "VfKn+gT5A/r/cwf///8u9976////////qPgXB/9++/+T9/9B+v//////////////////ERD//1UPAAX//////10NAhIDEvYFOggCCP//xQn//+0cARUBFAEOAAoACgAOAA7/Hgb///8WBU8nAgv/SQZq+f9h+T4LBfr//zQF/xwGFQgBB/////8KBf/cBw0FAQ+dBgkQ////////////////////////////////////////////////////hvv///+CBv/HCAAHAAYNBv+mCAAGFwg4Bf//////EAcJBbkJgAd1ByoG////////////////////nAa3Bv8Z+036APurBhX6////J/liBiYFJwb6+gEG/////60G//9bBgL7APr///////////////////////////////////9UCe8IBgj/////////////////////////pfk="], 356: [5323, "AgoABgAIAAgMBkQLCwgBCwgF/+T6/7n3CwkECQcIOA0UBQHwBwgdCRwHAPL////BEf+XBQAH/////2cQ////RAdkBw0MAAU="], 357: [240, "NgkaBTYJAQg2Bg=="], 367: [3223, "//////8h+v9B+v//////lwpdDA=="], 368: [5166, "////qfk="], 370: [3568, "/yYPoPsA+k/6gROO+v////+s+RoF/6r7/+4F"], 371: [9470, "/////////////////////zr3///////0+wD7////////////////yfos+wD7"], 372: [3928, "cgdvBgAIHgUOBv8p+v/RCQ=="], 374: [3740, "AvlkBv/n+///e/qP+QT6AA8b+2P6Avi0+f//dfor+gAMAQp8C8n6APoD+zn6BvYv+jX5E/s+9g=="], 375: [7135, "/////////+4FUAb/////Lgf////j+/+V+Qj5/475AvkB+v/////////A+kH6R/g="], 376: [5259, "Uwy1CP//////////rPr/Svv///9B+AD7AfoKBYT4oPqa+w=="], 377: [8042, "/////1D6////8Ae++yYHBwWoBwAFAgfYBkUH/////////zT7//8t+///pfn/Ofl9+v//Ifk="], 378: [11567, "//////////////////+S9f//+PsA9///////////////jQf//////7n5////////bAg="], 379: [12739, "/////////zQH/zQGY/oACQAIiwj/Kvv/CPcDBf9gBv+3Bwb5////IAf///86CP92CBcFAvoA+4kHVAY+7EnsKfL/////////////4/r/aPj///89BY4GAgX//0sI"], 380: [47910, "////////////////////////////////////////////////////////sgUCBf///////4QF////////OPr///////9hCAT5Ifn//////////2UGAQn///////+uB///////////Rfr///92CP////////8iCP//NwZuBv8RB///////////////////////////////////////////Cvs="], 381: [31764, "////////////////////////////////////////////////////////////////////mvr/////////////////////////////jPv/////////////TQv////////////////BBf////////9U9////////44H////////VPgC+Q=="], 382: [11239, "//////////////////+RC//////////////////////yCv//TQn/egjTCVT7/w37Twb/jwYOB/+99Q=="], 383: [14027, "///////l+v///8L5/////////////////////////////////////////////////2P7//+E+w=="], 384: [7718, "XPoZ+P9YBQAFQgcAB2UJIQY9B//uCgAHHQ8CBXAnABUEBwAQABEAFwAtABoADgAFAQ4ADQAJLAkBBjIaABMABQAIAAcACBQMAAcqBkEGXQwABgEgAAdSBwoLABcBFwEPAAgABxEIAAdLBgAHAQsCEAELOA0CCAAbHAcEFAIHAAkAEAAJCQsiEQAPAAoQBxsSAAwUDv//wvr/////1/r//wT6Hw0PFAkUARMABwUGAAZzDAEyACYAHwgFAQkTCQIJAgsADQAUBQoBDAANAgsBBgEFAAUABwAJAAkDCLcHKAgYBjwINA0ACQI+ADYAIQAQABAJBg4NBgwAOAQJAQgADAALAAYACgMGHgfFLJgGCBIACxQQADsKNwAICgkABwIFBAYABwAHAAcABx8JKApRCwAFBwoACf//XwwPCqwFAAiQCwUJAAcP+UIGCwU3Dw4GSgccC/+9Cg=="], 385: [13820, "PRZsCRMNFQUKBiQKBAYmEUEPKAhvBQMLAQUwCEwGAAbHChkHpAoDDH4HCgkaBwEMGCYBJgQFAA4yBwALAQkABwALIAUABQIHAAf/eSsBGQMIACsAIgIKAAoCH5sOAA8ABQAGAAWhBpoIAREADwUGAQcACv8YDQAPBQzbCRYGGwobFQIIAxAAEQIWABAACVAFFRwADwEHAQcRBQIFAAb/vRP/CQZHBk0IIgalBxMLDg8CFAAGMRkAEwEL/wkOVwYBBQAFKQsABkANAAlC8ugHrwmVBjAdAhYICwQR/0wLAAkLGgAIGgYCBwAOAA4gBuoJAwW+GTQNAAYBCBAVmggAFhQIAAhrGREHiu4EB8L4//+898gK2goA+m8IBzkEBgMJAQpYBgoFAgUFCwIJIvoRB6ILQwcACgYFxCYiC2IJAAYDCAEHAAsDBisFmvsV+gQH/ycH//82Bv///0X5eQf//Pv/PwwiCAIMuAYBCJoJVwpgEQAOAAn//0UFRg1VBVX5JQax+AEIAAs4Bf+HBQII"], 395: [4663, "///////////////////////E9w=="], 396: [4649, "//9U+v92+gH5Aff///+v+AD5AfoB+A=="], 397: [605, "Ggn/svM="], 403: [537, "/woFgAU="], 404: [129, "SQYI9hv4CgY="], 409: [29063, "///78v////////+5+v/////////////////////////////////////////////aCf////////////////9pCP//Xwz//5wN/////////////////////////////////////////////////xv1APL/rvsD+g=="], 410: [26107, "/7L6lfr//0kG////////////////////////////////////MPr///////////////////////////////////////////////////////////////////////////////////+0B///Zw4ACw=="], 411: [10699, "//////////////////8aBf/////6Cv////98CQ4HBQYB+i0KEQmRBwAREAYADQAJrA0BBgARRg8HDuwIgwX//////////1D5//////9zBZYG"], 412: [1144, "TgtWBxcLAAZkCzUI"], 438: [5313, "////////////KgoAB////////zf5//92BYsGAQgyDx4H5wcABxoNAArMBgsG"], 439: [15267, "+gUADMoIBQYICP95Cf///wUI////////////////////+QX//3b7/////84F//////////95+zv6vPn//////////////////y/6"] }, sky: [35165, "MAf///90B///////3vrD+v9UDwEPART///91+RQX//////////////9UBg4J//9y+l/5hQb///////////9p+f//zQa9BQAFTBABJCsIBwcAB////wcGlwb//0f7/28H/////////////9Eb/yoJ////////////////////////////////////////////EwX/////////uQb/////////sfr/9wf/////ZwYq+4kKR/r/////////////bvoIBigGSwf////ZCQcLNQsBBQILGA8KDicJABQ="] };
+
+  // src/feet.js
+  function feetOf(code, each2) {
+    const s31 = atob(code);
+    let i = -1;
+    for (let k = 0; k < s31.length; ) {
+      let b2 = s31.charCodeAt(k++), step3 = b2;
+      while (b2 === 255) step3 += b2 = s31.charCodeAt(k++);
+      i += step3 + 1;
+      const d = s31.charCodeAt(k++);
+      each2(i, (d > 127 ? d - 256 : d) / 2);
+    }
+  }
+  function moveFar(key5, oz, feet = FEET) {
+    const f3 = feet.far[key5];
+    let n6 = 0;
+    if (!f3 || f3[0] !== oz.length) return 0;
+    feetOf(f3[1], (i, up8) => {
+      oz[i] += Math.round(up8 * 10);
+      n6++;
+    });
+    return n6;
+  }
+  function skyFeet(count, feet = FEET) {
+    const m = /* @__PURE__ */ new Map();
+    if (feet.sky[0] === count) feetOf(feet.sky[1], (i, up8) => m.set(i, up8));
+    return m;
+  }
+
+  // src/place_list.js
+  var RS3 = 11780.97;
+  var NX = 28;
+  var rec = (rx2, ry2, x, y) => [ry2 * NX + rx2, Math.round((x - rx2 * RS3) / 0.2), Math.round((y - ry2 * RS3) / 0.2), x, y];
+  var PLACES = [
+    { id: "pilgrim", name: "Pilgrim Monument", x: 288550.26, y: 93303.53, look: 220.3, h: 77, hide: [rec(24, 7, 288550.13, 93303.41)] },
+    { id: "greylock", name: "Veterans War Memorial Tower", x: 43366.41, y: 158788.66, look: 178.9, h: 28, r: 8.1, lamp: [26.35, 1.72], was: [43350, 158767], far: 1, hide: [[367, 40117, 28180, 43366.32, 158788.64]] },
+    { id: "standish", name: "Myles Standish Monument", x: 247740, y: 88538, look: 270, h: 39, r: 4.9, was: [247469, 88058], far: 1 },
+    { id: "bluehill", name: "Blue Hill Observatory", x: 211858.34, y: 110298.17, look: 90, h: 15, was: [211873, 110309], far: 1, hide: [[269, 57910, 21348, 211858.53, 110298.35]] },
+    { id: "quabbin", name: "Quabbin Observation Tower", x: 111186.6, y: 120202.9, look: 270.7, h: 28.6, was: [110071, 118084], far: 1, hide: [[289, 25813, 11956, 111191.35, 120200.92]] },
+    { id: "campanile", name: "Campanile", x: 89833.2, y: 98471.6, look: 138.5, h: 83.3, hide: [rec(7, 8, 89833.21, 98471.58)] },
+    // (the ships at Battleship Cove, from the aerial photographs: their middles, and the way their bows point)
+    { id: "massachusetts", name: "USS Massachusetts", x: 208059.9, y: 54169.5, look: 51.7, h: 47, afloat: 1 },
+    { id: "kennedy", name: "USS Joseph P. Kennedy Jr.", x: 208046.6, y: 54033.7, look: -50.4, h: 31, afloat: 1 },
+    { id: "ayer", name: "Ayer Mill Clock Tower", x: 208298.1, y: 164814.2, look: 90, h: 81, hide: [rec(17, 13, 208298.13, 164814.23)] }
+  ];
+  for (const [u, v2] of [[4.2, 22.6], [42, 17.6]]) {
+    const a = -7.84 * Math.PI / 180, c2 = Math.cos(a), s31 = Math.sin(a);
+    PLACES.push({ id: "union", name: "Union Station", x: 155650.47 + u * c2 - v2 * s31, y: 115726.59 + u * s31 + v2 * c2, look: 90 - 7.84, h: 53.3 });
+  }
+  PLACES.push({ id: "unionfront", name: "Union Station", x: 155650.47 + 22.8 * 0.99065 + 23.85 * 0.13641, y: 115726.59 - 22.8 * 0.13641 + 23.85 * 0.99065, look: 90 - 16.94, h: 18.4 });
+  var c5652 = (r, g, b2) => r >> 3 << 11 | g >> 2 << 5 | b2 >> 3;
+  var PALE = c5652(203, 204, 200);
+  var DECK = c5652(196, 192, 182);
+  var ROOF = c5652(214, 214, 210);
+  var PLACE_LOOKS = [
+    [265, 12559, 48390, 10, 2, c5652(229, 224, 210), c5652(98, 102, 104), 0],
+    ...[[37889, 46227], [38972, 48457], [36866, 50401], [36689, 47309], [35501, 46394], [35461, 52689], [36164, 48865], [36183, 52386], [35050, 46664], [36952, 49477], [35278, 45244]].map(([x, y]) => [298, x, y, -1, 2, PALE, ROOF, 0]),
+    [298, 37337, 48417, -1, 2, DECK, DECK, 0]
+  ];
+  var placeRecords = () => PLACES.flatMap((e2) => e2.hide || []);
+  function placesNear(x, y, within) {
+    const out = [];
+    for (const e2 of PLACES) if (e2.r && Math.abs(x - e2.x) < within + e2.r && Math.abs(y - e2.y) < within + e2.r) out.push([e2.x, e2.y, e2.r]);
+    return out;
+  }
+  var DONE = [[90382, 120663], [148182, 141096]];
+  var at = (x, y, p, r) => !!p && Math.hypot(p[0] - x, p[1] - y) < r;
+  var placeFor = (x, y) => PLACES.find((e2) => at(x, y, e2.was || [e2.x, e2.y], 15)) || null;
+  var placeDone = (x, y) => DONE.some((p) => at(x, y, p, 15));
+
   // src/settled.js
-  var RS3 = 329867.2286269283 / 28;
+  var RS4 = 329867.2286269283 / 28;
   var HOUSE = 0;
   var RANCH = 2;
   var TRIPLE = 3;
@@ -16250,12 +16326,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return l;
     };
     const s31 = bytes(SETTLED), u16 = (b2, o) => b2[o] | b2[o + 1] << 8;
-    const recs = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map(), under = /* @__PURE__ */ new Map(), tanks = /* @__PURE__ */ new Map(), list = [];
+    const recs = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map(), under = /* @__PURE__ */ new Map(), tanks = /* @__PURE__ */ new Map(), list2 = [];
     for (let o = 0; o + 8 <= s31.length; o += 8) byRegion2(recs, u16(s31, o), () => /* @__PURE__ */ new Map()).set(u16(s31, o + 4) * 65536 + u16(s31, o + 2), u16(s31, o + 6));
     for (const [k, m] of [[bytes(KEPT), kept], [bytes(UNDER), under]]) for (let o = 0; o + 4 <= k.length; ) {
-      const at4 = byRegion2(m, u16(k, o), () => /* @__PURE__ */ new Set()), n6 = u16(k, o + 2);
+      const at5 = byRegion2(m, u16(k, o), () => /* @__PURE__ */ new Set()), n6 = u16(k, o + 2);
       o += 4;
-      for (let i = 0; i < n6; i++, o += 4) at4.add(u16(k, o + 2) * 65536 + u16(k, o));
+      for (let i = 0; i < n6; i++, o += 4) at5.add(u16(k, o + 2) * 65536 + u16(k, o));
     }
     const t = bytes(TANKS), i8 = (v2) => v2 << 24 >> 24;
     for (let o = 0; o + 16 <= t.length; o += 16) {
@@ -16265,18 +16341,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         kind: kk >> 10,
         xu,
         yu: yu2,
-        x: key5 % 28 * RS3 + xu * 0.2 + i8(t[o + 6]) / 10,
-        y: Math.floor(key5 / 28) * RS3 + yu2 * 0.2 + i8(t[o + 7]) / 10,
+        x: key5 % 28 * RS4 + xu * 0.2 + i8(t[o + 6]) / 10,
+        y: Math.floor(key5 / 28) * RS4 + yu2 * 0.2 + i8(t[o + 7]) / 10,
         r: u16(t, o + 8) * 0.02,
         eave: u16(t, o + 10) * 0.05,
         rise: u16(t, o + 12) * 0.05,
         rgb: c2 ? [(c2 >> 11 & 31) * 255 / 31, (c2 >> 5 & 63) * 255 / 63, (c2 & 31) * 255 / 31] : null,
         seed: xu * 7 + yu2 * 13 & 255
       };
-      list.push(e2);
+      list2.push(e2);
       byRegion2(tanks, key5, () => /* @__PURE__ */ new Map()).set(yu2 * 65536 + xu, e2);
     }
-    return made = { recs, kept, under, tanks, list };
+    return made = { recs, kept, under, tanks, list: list2 };
   }
   var tankList = () => tables().list;
   function digestersNear(x, y, within) {
@@ -16286,30 +16362,52 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (const [gx2, gy2] of EGGS.gas) out.push([gx2, gy2, 15.4]);
     return out;
   }
+  var twice = null;
+  function isDoubled(key5, xu, yu2) {
+    if (!twice) {
+      twice = /* @__PURE__ */ new Map();
+      for (const k in DOUBLED) {
+        const s32 = /* @__PURE__ */ new Set(), L2 = DOUBLED[k];
+        for (let i = 0; i < L2.length; i += 2) s32.add(L2[i + 1] * 65536 + L2[i]);
+        twice.set(+k, s32);
+      }
+    }
+    const s31 = twice.get(key5);
+    return !!s31 && s31.has(yu2 * 65536 + xu);
+  }
   function hiddenRecords() {
     const T = tables(), out = T.list.map((e2) => [e2.key, e2.xu, e2.yu]);
-    for (const [key5, m] of T.recs) for (const [at4, code] of m) if (code >> 13 === GONE) out.push([key5, at4 % 65536, Math.floor(at4 / 65536)]);
+    for (const [key5, m] of T.recs) for (const [at5, code] of m) if (code >> 13 === GONE) out.push([key5, at5 % 65536, Math.floor(at5 / 65536)]);
+    for (const k in DOUBLED) for (let i = 0; i < DOUBLED[k].length; i += 2) out.push([+k, DOUBLED[k][i], DOUBLED[k][i + 1]]);
+    out.push(...placeRecords());
     return out;
   }
   function settleRecords(reg, key5) {
-    const T = tables(), want = T.recs.get(key5), tk = T.tanks.get(key5), low = T.under.get(key5), b2 = reg && reg.b;
+    const T = tables(), want = T.recs.get(key5), tk = T.tanks.get(key5), low = T.under.get(key5), b2 = reg && reg.b, twin = b2 && SAME[key5];
+    if (twin) for (let i = 0; i < twin.length; i += 3) {
+      const o = twin[i] * 12;
+      if ((b2[o] | b2[o + 1] << 8) !== twin[i + 1] || (b2[o + 2] | b2[o + 3] << 8) !== twin[i + 2]) continue;
+      (reg.twins || (reg.twins = [])).push([twin[i], b2[o + 4], b2[o + 5], b2[o + 7]]);
+      b2[o + 4] = b2[o + 5] = b2[o + 7] = 0;
+      (reg.gone || (reg.gone = [])).push(twin[i]);
+    }
     if (!b2 || !want && !tk && !low) return 0;
     const n6 = reg.nBld || b2.length / 12 | 0;
     let done = 0;
     for (let i = 0; i < n6; i++) {
-      const o = i * 12, at4 = (b2[o + 2] | b2[o + 3] << 8) * 65536 + (b2[o] | b2[o + 1] << 8);
-      if (tk && tk.has(at4)) {
+      const o = i * 12, at5 = (b2[o + 2] | b2[o + 3] << 8) * 65536 + (b2[o] | b2[o + 1] << 8);
+      if (tk && tk.has(at5)) {
         b2[o + 8] = b2[o + 8] & 192 | INDUS;
         b2[o + 9] = 1;
         done++;
         continue;
       }
-      if (low && low.has(at4)) {
+      if (low && low.has(at5)) {
         (reg.lower || (reg.lower = /* @__PURE__ */ new Map())).set(i, wallHeight(b2[o + 8] & 15, b2[o + 9] & 63) * 1.25 + 1.5);
         done++;
         continue;
       }
-      const code = want && want.get(at4);
+      const code = want && want.get(at5);
       if (code === void 0) continue;
       done++;
       if (code >> 13 === GONE) {
@@ -16331,7 +16429,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var SHAFT = 3.5;
   var SMALL = 0.3;
   var N = 255;
-  var at = new Int32Array(N);
+  var at2 = new Int32Array(N);
   var mod = new Uint8Array(N);
   var npl = new Uint8Array(N);
   var len = new Int32Array(N);
@@ -16362,15 +16460,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     };
     const rx2 = key5 % 28, ry2 = Math.floor(key5 / 28);
     for (const e2 of (T.tanks.get(key5) || /* @__PURE__ */ new Map()).values()) {
-      put(e2.x - rx2 * RS3, e2.y - ry2 * RS3, -1);
+      put(e2.x - rx2 * RS4, e2.y - ry2 * RS4, -1);
       put(e2.xu * 0.2, e2.yu * 0.2, -1);
     }
-    for (const [at4, code] of T.recs.get(key5) || []) {
+    for (const [at5, code] of T.recs.get(key5) || []) {
       const w = code >> 13;
-      if (w !== 3) put(at4 % 65536 * 0.2, Math.floor(at4 / 65536) * 0.2, w === GONE ? -1 : code);
+      if (w !== 3) put(at5 % 65536 * 0.2, Math.floor(at5 / 65536) * 0.2, w === GONE ? -1 : code);
     }
-    for (const at4 of T.under.get(key5) || []) put(at4 % 65536 * 0.2, Math.floor(at4 / 65536) * 0.2, -3);
-    for (const at4 of T.kept.get(key5) || []) put(at4 % 65536 * 0.2 - 50, Math.floor(at4 / 65536) * 0.2 - 50, -2);
+    for (const at5 of T.under.get(key5) || []) put(at5 % 65536 * 0.2, Math.floor(at5 / 65536) * 0.2, -3);
+    for (const at5 of T.kept.get(key5) || []) put(at5 % 65536 * 0.2 - 50, Math.floor(at5 / 65536) * 0.2 - 50, -2);
     const find = (x, y) => {
       const cx2 = Math.floor(x / 4), cy2 = Math.floor(y / 4);
       let best = 1.6, v2;
@@ -16414,14 +16512,22 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function settleSkyline(u8) {
     const dv2 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
     if (dv2.getUint32(0, true) !== 861490003) return 0;
-    const nReg = dv2.getUint32(4, true), nB = dv2.getUint32(8, true), oB = 16 + nReg * 20, oX = oB + nB * 18;
+    const nReg = dv2.getUint32(4, true), nB = dv2.getUint32(8, true), oB = 16 + nReg * 20, oX = oB + nB * 18, feet = skyFeet(nB);
     let done = 0;
     for (let r = 0; r < nReg; r++) {
       const o = 16 + r * 20, find = finder(u8[o + 1] * 28 + u8[o]), b02 = dv2.getUint32(o + 4, true), nb = dv2.getUint32(o + 8, true);
       let xi2 = dv2.getUint32(o + 12, true);
       for (let i = 0; i < nb; i++) {
-        const ob = oB + (b02 + i) * 18, nbx = u8[ob + 14], z = dv2.getInt16(ob + 4, true) / 10, first = xi2;
+        const ob = oB + (b02 + i) * 18, nbx = u8[ob + 14], first = xi2, up8 = feet.get(b02 + i);
         xi2 += nbx;
+        if (up8) {
+          dv2.setInt16(ob + 4, dv2.getInt16(ob + 4, true) + up8 * 10, true);
+          for (let j = 0; j < nbx; j++) {
+            const ox2 = oX + (first + j) * 16;
+            dv2.setInt16(ox2 + 4, dv2.getInt16(ox2 + 4, true) + up8 * 10, true);
+          }
+        }
+        const z = dv2.getInt16(ob + 4, true) / 10;
         let top2 = 0, area2 = 0, rise = 0;
         for (let j = 0; j < nbx; j++) {
           const ox2 = oX + (first + j) * 16, h = dv2.getInt16(ox2 + 4, true) / 10 - z + dv2.getUint16(ox2 + 12, true) / 20 + u8[ox2 + 14] / 4;
@@ -16431,7 +16537,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           }
           area2 += dv2.getUint16(ox2 + 8, true) / 20 * dv2.getUint16(ox2 + 10, true) / 20;
         }
-        const f3 = farRule(find, RS3 / 2 + dv2.getInt16(ob, true) / 4, RS3 / 2 + dv2.getInt16(ob + 2, true) / 4, u8[ob + 7], top2, area2, u8[o] === 18 && u8[o + 1] === 10, rise);
+        const f3 = farRule(find, RS4 / 2 + dv2.getInt16(ob, true) / 4, RS4 / 2 + dv2.getInt16(ob + 2, true) / 4, u8[ob + 7], top2, area2, u8[o] === 18 && u8[o + 1] === 10, rise);
         if (!f3) continue;
         done++;
         if (f3.cls >= 0) {
@@ -16465,6 +16571,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   function settleFar(r) {
     const { B: B2, X: X2 } = r, find = finder(r.ry * 28 + r.rx), core2 = r.rx === 18 && r.ry === 10;
+    moveFar(r.ry * 28 + r.rx, B2.oz);
     let done = 0;
     for (const c2 of r.chunks || []) for (let b2 = c2.b0, x = c2.x0; b2 < c2.b0 + c2.nb; b2++) {
       const first = x, cc2 = B2.cc[b2], cls = cc2 & 15;
@@ -16535,8 +16642,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const T = tables(), key5 = ry2 * 28 + rx2, want = T.recs.get(key5), tk = T.tanks.get(key5), n6 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getUint32(4, true);
     let done = 0;
     for (let i = 0; i < n6 && (want || tk); i++) {
-      const o = 8 + i * 8, at4 = (u8[o + 2] | u8[o + 3] << 8) * 65536 + (u8[o] | u8[o + 1] << 8);
-      const code = want && want.get(at4), gone = tk && tk.has(at4) || code !== void 0 && code >> 13 === GONE;
+      const o = 8 + i * 8, at5 = (u8[o + 2] | u8[o + 3] << 8) * 65536 + (u8[o] | u8[o + 1] << 8);
+      const code = want && want.get(at5), gone = tk && tk.has(at5) || code !== void 0 && code >> 13 === GONE;
       if (!gone && code === void 0) continue;
       const lev = gone ? 0 : code >> 7 & 63, c2 = code & 15, most = gone || c2 === GARAGE || c2 === BARN ? 0 : 5 * lev;
       if (gone || code >> 13 === RESET) u8[o + 4] = gone ? 0 : Math.min(u8[o + 4], Math.round(wallHeight(c2, lev)));
@@ -16548,13 +16655,346 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return done;
   }
 
+  // src/main_street.js
+  var BLOCK = 16384;
+  var PARTY = 32768;
+  var CORNICE = 65536;
+  var REAR = 131072;
+  var APART = 6;
+  var COMM2 = 7;
+  var RETAIL = 13;
+  var GARAGE2 = 4;
+  var CANOPY = 12;
+  var CLAP = 0;
+  var BRICK = 1;
+  var CONCRETE = 2;
+  var CEDAR = 5;
+  var STUCCO = 6;
+  function blockLook(seed2) {
+    const s31 = seed2 & 255, head = HEADS[s31 * 37 + 11 & 15];
+    return {
+      pitch: 2.05 + 0.1 * (s31 % 6),
+      head,
+      round: head > 0 && (s31 * 13 + 5 & 15) < 5,
+      stone: s31 % 3,
+      belt: BELTS[s31 * 11 + 7 & 15],
+      pier: PIERS[s31 * 29 + 3 & 15],
+      top: TOPS[s31 * 23 + 9 & 15],
+      paint: s31 * 7 + 2 & 15
+    };
+  }
+  var HEADS = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 3];
+  var BELTS = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2];
+  var PIERS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 3];
+  var TOPS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2];
+  var blockBays = (len2, seed2, spacing2, rear2 = false) => Math.max(1, Math.floor((len2 - 0.4) / (spacing2 > 0 ? spacing2 : (2.05 + 0.1 * ((seed2 & 255) % 6)) * (rear2 ? 1.4 : 1)) + 0.5));
+  function blockPane(bw, fh2) {
+    const head = Math.min(fh2 - 0.55, 2.95);
+    return { half: Math.min(0.47, bw * 0.5 - 0.2), sill: Math.max(0.6, head - 2.15), head };
+  }
+  var corniceSize = (height2) => Math.min(1.2, Math.max(0.45, 0.62 + height2 / 30 - 0.045 * Math.max(0, 9 - height2)));
+  var PAINT = [
+    [0.6, 0.54, 0.41],
+    [0.4, 0.32, 0.21],
+    [0.105, 0.068, 0.047],
+    [0.05, 0.088, 0.066],
+    [0.66, 0.64, 0.58],
+    [0.29, 0.3, 0.3],
+    [0.56, 0.5, 0.39],
+    [0.12, 0.08, 0.055],
+    [0.44, 0.37, 0.26],
+    [0.045, 0.07, 0.058],
+    [0.46, 0.47, 0.46],
+    [0.62, 0.6, 0.55],
+    [0.21, 0.098, 0.07],
+    [0.035, 0.037, 0.036],
+    [0.52, 0.47, 0.37],
+    [0.17, 0.31, 0.26]
+  ];
+  var STONE = [[0.37, 0.365, 0.355], [0.235, 0.15, 0.115], [0.49, 0.455, 0.38]];
+  var c5653 = (c2) => {
+    const q = (x, n6) => Math.round(Math.pow(x, 1 / 2.2) * n6);
+    return q(c2[0], 31) << 11 | q(c2[1], 63) << 5 | q(c2[2], 31);
+  };
+  var PAINT565 = PAINT.map(c5653);
+  var STONE565 = STONE.map(c5653);
+  function blockTrim(add4, q) {
+    const look2 = blockLook(q.seed), nb = blockBays(q.len, q.seed, q.spacing, q.rear), bw = q.len / nb, stone = STONE565[look2.stone];
+    const metal3 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span7 = q.hi - q.lo;
+    const { half: half2, sill, head } = blockPane(bw, q.fh), k = corniceSize(q.top);
+    for (let fl = first; fl < Math.min(q.floors, 6); fl++) {
+      const base3 = q.found + fl * q.fh, low = base3 + sill, top2 = base3 + head;
+      if (top2 + 0.3 > q.top) break;
+      for (let i = 0; i < nb; i++) {
+        const x = (i + 0.5) * bw;
+        if (x - half2 - 0.12 < q.lo || x + half2 + 0.12 > q.hi || fl === 0 && q.blocked(x, half2)) continue;
+        if (q.wood) {
+          for (const d of [-1, 1]) add4(x + d * (half2 + 0.05), 0.1, low - 0.03, top2 + 0.03, 0.05, 0, metal3);
+          add4(x, 2 * half2 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal3);
+          add4(x, 2 * half2 + 0.34, top2 + 0.02, top2 + 0.17, 0.09, 2, metal3);
+          continue;
+        }
+        if (look2.belt !== 1 || q.rear) add4(x, 2 * half2 + 0.22, low - 0.15, low - 0.02, 0.105, 9, stone);
+        if (look2.head === 0 || look2.head === 3) add4(x, 2 * half2 + 0.32, top2 + 0.02, top2 + 0.27, 0.035, 9, stone);
+        if (look2.head === 3 && !q.rear) {
+          add4(x, 2 * half2 + 0.5, top2 + 0.27, top2 + 0.37, 0.19, 9, stone);
+          for (const d of [-1, 1]) add4(x + d * (half2 + 0.12), 0.09, top2 + 0.05, top2 + 0.27, 0.13, 9, stone);
+        }
+      }
+      if (q.wood || q.rear) continue;
+      if (look2.belt === 1) add4(mid3, span7, low - 0.15, low - 0.02, 0.1, 9, stone);
+      else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add4(mid3, span7, base3 - 0.13, base3 + 0.09, 0.07, 9, stone);
+    }
+    if (!q.cornice || look2.top !== 0 && !q.wood) return;
+    const step3 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step3);
+    for (let i = 0; i <= n6; i++) {
+      const x = Math.min(Math.max(i * step3, 0.12), q.len - 0.12);
+      if (x - 0.08 < q.lo || x + 0.08 > q.hi) continue;
+      add4(x, 0.13, q.top - 0.56 * k, q.top - 0.35 * k, 0.4 * k, 10, metal3);
+      add4(x, 0.13, q.top - 0.8 * k, q.top - 0.56 * k, 0.17 * k, 10, metal3);
+    }
+  }
+  function dressBlocks(reg, world) {
+    const n6 = reg.nBld || 0, b2 = reg.b, out = reg.blockRec = new Uint8Array(n6);
+    if (!n6 || !reg.bCell) return out;
+    const cells = reg.cells, off = reg.bCell, fac = reg.fac, wall3 = reg.wall, key5 = reg.ry * 28 + reg.rx;
+    const twice2 = (o) => isDoubled(key5, b2[o] | b2[o + 1] << 8, b2[o + 2] | b2[o + 3] << 8);
+    const W3 = new Float32Array(n6), D = new Float32Array(n6);
+    for (let i = 0, o = 0; i < n6; i++, o += 12) {
+      const p = b2[o + 4] / 16, q = b2[o + 5] / 16;
+      W3[i] = p * p;
+      D[i] = q * q;
+    }
+    for (let cy2 = 0; cy2 < cells; cy2++) for (let cx2 = 0; cx2 < cells; cx2++) {
+      const c2 = cy2 * cells + cx2;
+      for (let i = off[c2]; i < off[c2 + 1]; i++) {
+        const o = i * 12, cls = b2[o + 8] & 15, lev = b2[o + 9] & 63, clad = b2[o + 10] & 7, w = W3[i], d = D[i];
+        if (cls !== COMM2 && cls !== APART && cls !== RETAIL || lev < 2 || lev > 7) continue;
+        if (cls === APART ? clad !== BRICK && clad !== CONCRETE && clad !== STUCCO || lev < 3 || w * d < 110 || w * d > 1700 : clad === 3 || clad === 4 || clad === 7 || w * d < 45 || w * d > (cls === COMM2 ? 2600 : 1500)) continue;
+        const hq = b2[o + 7] / 16;
+        if (hq * hq > 6.5 * lev || twice2(o)) continue;
+        const wood3 = clad === CLAP || clad === CEDAR;
+        if (wood3 && (b2[o + 8] >> 4 & 3) !== 0) continue;
+        const x = (b2[o] | b2[o + 1] << 8) * 0.2, y = (b2[o + 2] | b2[o + 3] << 8) * 0.2, a = b2[o + 6] / 256 * Math.PI, ca2 = Math.cos(a), sa2 = Math.sin(a), r = Math.hypot(w, d) / 2;
+        let touch = 0, near2 = 0, shops = 0;
+        for (let j = Math.max(0, cy2 - 1); j <= Math.min(cells - 1, cy2 + 1); j++) {
+          const row = j * cells;
+          for (let q = off[row + Math.max(0, cx2 - 1)]; q < off[row + Math.min(cells - 1, cx2 + 1) + 1]; q++) {
+            const s31 = q * 12, dx3 = (b2[s31] | b2[s31 + 1] << 8) * 0.2 - x, dy3 = (b2[s31 + 2] | b2[s31 + 3] << 8) * 0.2 - y;
+            if (dx3 > 90 || dx3 < -90 || dy3 > 90 || dy3 < -90 || q === i) continue;
+            const w2 = W3[q], d2 = D[q], R2 = r + (w2 + d2) / 2 + 6, k = b2[s31 + 8] & 15;
+            if (dx3 * dx3 + dy3 * dy3 > R2 * R2 || w2 * d2 < 50 || k === GARAGE2 || k === CANOPY || twice2(s31)) continue;
+            const t = b2[s31 + 6] / 256 * Math.PI - a, ct = Math.abs(Math.cos(t)), st = Math.abs(Math.sin(t));
+            const gap3 = Math.max(Math.abs(dx3 * ca2 + dy3 * sa2) - (w + w2 * ct + d2 * st) / 2, Math.abs(dy3 * ca2 - dx3 * sa2) - (d + w2 * st + d2 * ct) / 2);
+            if (gap3 < 1.3) {
+              touch++;
+              if ((k === COMM2 || k === RETAIL) && (b2[s31 + 9] & 63) > 1) shops++;
+            } else if (gap3 < 6) near2++;
+          }
+        }
+        const mx2 = reg.x0 + x, my2 = reg.y0 + y, core2 = world.coreAt ? world.coreAt(mx2, my2) : 0, seed2 = b2[o + 11];
+        if (cls === APART ? touch + 0.35 * Math.min(near2, 3) + 0.9 * core2 < 1.1 : touch + 0.45 * Math.min(near2, 3) + (lev >= 3 ? 0.5 : 0) + 0.6 * core2 < (cls === COMM2 ? 0.9 : 1.2) || seed2 % 13 === 5) continue;
+        const guessed = (clad === CONCRETE || clad === STUCCO) && !(fac && fac[i * 4 + 3] & 15) && !(wall3 && wall3[i]) && !cityRecord(world, mx2, my2);
+        if (guessed && (seed2 * 5 + 3) % 8 !== 0) b2[o + 10] = b2[o + 10] & 248 | BRICK;
+        else if (cls === APART && clad !== BRICK) continue;
+        out[i] = cls === APART ? shops && core2 >= 0.25 ? 4 : 3 : wood3 ? 2 : 1;
+      }
+    }
+    return out;
+  }
+  function cityRecord(world, mx2, my2) {
+    const T = world.meta && world.meta.towns, t = T && world.townAt ? world.townAt(mx2, my2) : 0;
+    return t > 0 && (T[t - 1].n === "Boston" || T[t - 1].n === "Cambridge");
+  }
+
+  // src/rims.js
+  var CLEAR = 4;
+  var NEAR = 2.5;
+  var FAR = 16;
+  var WET = 8;
+  var STEP = 0.5;
+  var DROP = 2.5;
+  var LEAVE = 1;
+  function clearRims(reg) {
+    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, rHw, cum, segR, gstart, gitems, gw } = reg;
+    let moved = 0;
+    const lead2 = [], under = [];
+    for (let i = 0; i < reg.nRoads; i++) {
+      const en2 = rEnd[i];
+      if (!(en2 & 3) || rCls[i] > 15) continue;
+      const a = rStart[i], b2 = a + rCount[i] - 1;
+      if (reg.rimPair && reg.rimPair.roads.includes(i) || reg.apronDecks && reg.apronDecks.includes(a)) continue;
+      for (let bit = 1; bit < 3; bit++) {
+        if (!(en2 & bit)) continue;
+        const q = bit === 1 ? a : b2, q2 = bit === 1 ? a + 1 : b2 - 1, x = px2[q], y = py2[q], z = pz[q];
+        const cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
+        if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) continue;
+        const c2 = cy2 * gw + cx2, e2 = gstart[c2 + 1];
+        lead2.length = under.length = 0;
+        let w = rHw[i], through = false;
+        for (let k = gstart[c2]; k < e2; k++) {
+          const s31 = gitems[k], j = segR[s31], wet = rCls[j] === 18 || rCls[j] === 19;
+          if (j === i || rCls[j] > 15 && !wet || rEnd[j] || rTun[j]) continue;
+          const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3;
+          if (l2 < 1e-6) continue;
+          let t = ((x - px2[s31]) * dx3 + (y - py2[s31]) * dy3) / l2;
+          t = t < 0 ? 0 : t > 1 ? 1 : t;
+          const d = Math.hypot(x - px2[s31] - dx3 * t, y - py2[s31] - dy3 * t), zs = pz[s31] + (pz[s31 + 1] - pz[s31]) * t;
+          if (zs < z - DROP) {
+            if (d < rHw[j] + 20 + FAR) under.push(s31);
+            continue;
+          }
+          if (wet || d >= 0.5 || Math.abs(zs - z) >= 1) continue;
+          const sj = rStart[j], ej = sj + rCount[j] - 1;
+          if (t === 0 && s31 === sj) lead2.push(j, 0);
+          else if (t === 1 && s31 + 1 === ej) lead2.push(j, 1);
+          else if (t > 0 && t < 1) through = true;
+        }
+        if (!under.length || !lead2.length || through) continue;
+        let g = -1, ge = 0, best = -2;
+        const ox2 = px2[q] - px2[q2], oy2 = py2[q] - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+        for (let k = 0; k < lead2.length; k += 2) {
+          const j = lead2[k], s0 = lead2[k + 1] ? rStart[j] + rCount[j] - 1 : rStart[j], s1 = lead2[k + 1] ? s0 - 1 : s0 + 1;
+          const ux2 = px2[s1] - px2[s0], uy2 = py2[s1] - py2[s0], dot4 = (ux2 * ox2 + uy2 * oy2) / ((Math.hypot(ux2, uy2) || 1) * ol2);
+          if (dot4 > best) {
+            best = dot4;
+            g = j;
+            ge = lead2[k + 1];
+          }
+        }
+        if (best < 0.7 || reg.rimPair && reg.rimPair.roads.includes(g)) continue;
+        w = Math.max(w, rHw[g]);
+        const n6 = rCount[g], g02 = ge ? rStart[g] + n6 - 1 : rStart[g], dir = ge ? -1 : 1, len2 = cum[rStart[g] + n6 - 1] - cum[rStart[g]];
+        let X2 = 0, Y3 = 0, Z = 0, dry = 1e9;
+        const clear = (D2) => {
+          let k = 1;
+          while (k < n6 - 1 && Math.abs(cum[g02 + dir * k] - cum[g02]) <= D2) k++;
+          const p02 = g02 + dir * (k - 1), p1 = g02 + dir * k, d02 = Math.abs(cum[p02] - cum[g02]), L2 = Math.abs(cum[p1] - cum[p02]) || 1e-6, f3 = (D2 - d02) / L2;
+          X2 = px2[p02] + (px2[p1] - px2[p02]) * f3;
+          Y3 = py2[p02] + (py2[p1] - py2[p02]) * f3;
+          Z = pz[p02] + (pz[p1] - pz[p02]) * f3;
+          const tx2 = (px2[p1] - px2[p02]) / L2, ty2 = (py2[p1] - py2[p02]) / L2;
+          let m2 = 1e9;
+          dry = 1e9;
+          for (const s31 of under) {
+            const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3, hw = rCls[segR[s31]] === 18 ? 4 : rHw[segR[s31]];
+            for (let v2 = -1; v2 <= 1; v2 += 0.5) {
+              const ux2 = X2 - ty2 * v2 * w - px2[s31], uy2 = Y3 + tx2 * v2 * w - py2[s31];
+              let t = (ux2 * dx3 + uy2 * dy3) / l2;
+              t = t < 0 ? 0 : t > 1 ? 1 : t;
+              const d = Math.hypot(ux2 - dx3 * t, uy2 - dy3 * t) - hw;
+              if (d < m2) m2 = d;
+              if (d < dry && rCls[segR[s31]] < 16) dry = d;
+            }
+          }
+          return m2;
+        };
+        const m02 = clear(0);
+        if (m02 >= NEAR) continue;
+        const lim = Math.min(dry < NEAR ? FAR : WET, len2 - LEAVE);
+        let D = 0, md = m02;
+        for (let d = STEP; d <= lim; d += STEP) {
+          const m2 = clear(d);
+          if (m2 > md + 0.01) {
+            md = m2;
+            D = d;
+          }
+          if (m2 >= CLEAR) break;
+        }
+        if (md < m02 + 0.5 && md < CLEAR) continue;
+        clear(D);
+        let m = 1;
+        while (m < n6 - 1 && Math.abs(cum[g02 + dir * m] - cum[g02]) <= D + 0.5) m++;
+        const pm = g02 + dir * m, rest = Math.hypot(px2[pm] - X2, py2[pm] - Y3);
+        for (let k = 0; k < m; k++) {
+          const p = g02 + dir * k, f3 = k / m;
+          px2[p] = X2 + (px2[pm] - X2) * f3;
+          py2[p] = Y3 + (py2[pm] - Y3) * f3;
+          pz[p] = Z + (pz[pm] - Z) * f3;
+          cum[p] = cum[pm] - dir * rest * (1 - f3);
+        }
+        for (let k = 0; k < lead2.length; k += 2) {
+          const j = lead2[k];
+          if (j === g) continue;
+          const p = lead2[k + 1] ? rStart[j] + rCount[j] - 1 : rStart[j], p2 = lead2[k + 1] ? p - 1 : p + 1;
+          px2[p] = X2;
+          py2[p] = Y3;
+          pz[p] = Z;
+          cum[p] = cum[p2] + (lead2[k + 1] ? 1 : -1) * Math.hypot(X2 - px2[p2], Y3 - py2[p2]);
+        }
+        const was = cum[q];
+        px2[q] = X2;
+        py2[q] = Y3;
+        pz[q] = Z;
+        cum[q] = cum[q2] + (bit === 1 ? -1 : 1) * Math.hypot(X2 - px2[q2], Y3 - py2[q2]);
+        if (bit === 1) (reg.rimBack || (reg.rimBack = /* @__PURE__ */ new Map())).set(i, was - cum[q]);
+        (reg.rimsMoved || (reg.rimsMoved = [])).push([i, bit, D, +m02.toFixed(2), +md.toFixed(2)]);
+        moved++;
+      }
+    }
+    return moved;
+  }
+  function squareEnds(reg) {
+    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, segR, gstart, gitems, gw } = reg;
+    let S2 = null;
+    for (let i = 0; i < reg.nRoads; i++) {
+      const en2 = rEnd[i];
+      if (!(en2 & 3) || rCls[i] > 15) continue;
+      for (let bit = 1; bit < 3; bit++) {
+        if (!(en2 & bit)) continue;
+        const q = bit === 1 ? rStart[i] : rStart[i] + rCount[i] - 1, q2 = bit === 1 ? q + 1 : q - 1, x = px2[q], y = py2[q], z = pz[q];
+        const cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
+        if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) continue;
+        const c2 = cy2 * gw + cx2, e2 = gstart[c2 + 1], ox2 = x - px2[q2], oy2 = y - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+        for (let k = gstart[c2]; k < e2; k++) {
+          const s31 = gitems[k], j = segR[s31];
+          if (rEnd[j] || rTun[j] || rCls[j] > 15 || rCls[j] >= 14 !== rCls[i] >= 14) continue;
+          const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l = Math.hypot(dx3, dy3);
+          if (l < 1e-3) continue;
+          const dot4 = (dx3 * ox2 + dy3 * oy2) / (l * ol2);
+          if (s31 === rStart[j] && dot4 > 0.6 && Math.hypot(px2[s31] - x, py2[s31] - y) < 0.5 && Math.abs(pz[s31] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 1;
+          if (s31 + 2 === rStart[j] + rCount[j] && dot4 < -0.6 && Math.hypot(px2[s31 + 1] - x, py2[s31 + 1] - y) < 0.5 && Math.abs(pz[s31 + 1] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 2;
+        }
+      }
+    }
+    reg.sqEnd = S2;
+  }
+
+  // src/banks_data.js
+  var BANKS = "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";
+
+  // src/banks.js
+  var PARAPET = 0.85;
+  var COPING = 0.35;
+  var list = null;
+  function bankWalls() {
+    if (list) return list;
+    const s31 = atob(BANKS), at5 = (i) => s31.charCodeAt(i), i8 = (i) => at5(i) << 24 >> 24;
+    list = [];
+    for (let i = 0; i < s31.length; ) {
+      const c2 = at5(i), k = at5(i + 1), p = [];
+      let x = at5(i + 2) | at5(i + 3) << 8 | at5(i + 4) << 16, y = at5(i + 5) | at5(i + 6) << 8 | at5(i + 7) << 16, f3 = (at5(i + 8) | at5(i + 9) << 8) / 2, t = (at5(i + 10) | at5(i + 11) << 8) / 2;
+      p.push([x / 10, y / 10, f3 / 10 - 100, t / 10 - 100]);
+      i += 12;
+      for (let q = 1; q < c2; q++, i += 4) {
+        x += i8(i);
+        y += i8(i + 1);
+        f3 += i8(i + 2);
+        t += i8(i + 3);
+        p.push([x / 10, y / 10, f3 / 10 - 100, t / 10 - 100]);
+      }
+      list.push({ s: k & 1 ? 1 : -1, m: 0, c: k & 2 ? PARAPET : COPING, src: "bank", b: 1 + (k & 4 ? 2 : 0) + (k & 8 ? 4 : 0), p });
+    }
+    return list;
+  }
+
   // src/common.js
   var R = 3e4;
   var C2 = 2 * Math.PI * R;
   var ROOT = C2 / 4;
-  var NX = 7;
+  var NX2 = 7;
   var NY = 4;
-  var L = NX * ROOT;
+  var L = NX2 * ROOT;
   var G02 = 9.81;
   var OMEGA = Math.sqrt(G02 / R);
   async function decodePNG(buf) {
@@ -16665,8 +17105,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     out[2] = R - r;
     return out;
   }
-  var RS4 = ROOT / 4;
-  var RNX = NX * 4;
+  var RS5 = ROOT / 4;
+  var RNX = NX2 * 4;
   var RNY = NY * 4;
   var RM = 160;
   var RCELL = 128;
@@ -16723,6 +17163,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var DREACH = 240;
   var SEA_PAD = 40;
   var DECK_T = 0.95;
+  var RIM_FLAT = 1.2;
+  var LEVELS = 14.6;
   var DECK_JOINT = 2;
   var ROAD_RANK = [0, 5, 1, 6, 2, 7, 3, 8, 4, 9, 10, 11, 12, 13, 22, 23, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37];
   var VERSIONS = null;
@@ -16763,7 +17205,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const dv2 = new DataView(buf);
     if (dv2.getUint32(0, true) !== 844254799) throw new Error("bad region file");
     const nR = dv2.getUint32(4, true), nP = dv2.getUint32(8, true), nB = dv2.getUint32(12, true), cells = dv2.getUint32(16, true);
-    const reg = { rx: rx2, ry: ry2, x0: rx2 * RS4, y0: ry2 * RS4, nRoads: nR, nPts: nP, nBld: nB, cells, used: 0 };
+    const reg = { rx: rx2, ry: ry2, x0: rx2 * RS5, y0: ry2 * RS5, nRoads: nR, nPts: nP, nBld: nB, cells, used: 0 };
     const rStart = reg.rStart = new Int32Array(nR), rCount = reg.rCount = new Int32Array(nR);
     reg.rCls = new Uint8Array(nR);
     reg.rLanes = new Uint8Array(nR);
@@ -16786,7 +17228,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const lm2 = LANES ? LANES.get(ry2 * RNX + rx2) : null;
     if (lm2) {
-      for (const [ri2, rec] of lm2) if (rec[3] > 0 && ri2 < nR) reg.rHw[ri2] = rec[3] / 100;
+      for (const [ri2, rec2] of lm2) if (rec2[3] > 0 && ri2 < nR) reg.rHw[ri2] = rec2[3] / 100;
     }
     const xs = new Int32Array(buf.slice(p, p + nP * 4));
     p += nP * 4;
@@ -16862,7 +17304,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     clearLawrenceRamp(reg);
     joinHighwayGrades(reg);
-    const gw = reg.gw = Math.ceil((RS4 + 2 * RM) / RCELL);
+    const gw = reg.gw = Math.ceil((RS5 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1);
     const visit2 = (fill2) => {
       for (let i = 0; i < nR; i++) {
@@ -16918,8 +17360,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       joinTunnelForks(reg);
     }
     if (nDeck) {
+      clearRims(reg);
       easeRims(reg);
       snapMerges(reg);
+      squareEnds(reg);
     }
     return reg;
   }
@@ -16977,7 +17421,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (!rTun[i] || rCls[i] >= 14 || rCount[i] < 2) continue;
       for (const e2 of [0, 1]) {
         const q = e2 ? rStart[i] + rCount[i] - 1 : rStart[i], x = px2[q], y = py2[q];
-        if (x < -RM / 2 || y < -RM / 2 || x > RS4 + RM / 2 || y > RS4 + RM / 2) continue;
+        if (x < -RM / 2 || y < -RM / 2 || x > RS5 + RM / 2 || y > RS5 + RM / 2) continue;
         const ends = endsAt(x, y, pz[q]), outs = ends.filter((o) => !rTun[o[0]]), ins = ends.filter((o) => rTun[o[0]]);
         if (outs.length !== 1 || outs[0][0] === i) continue;
         const main = ins.reduce((m, o) => (rCls[o[0]] - rCls[m[0]] || rHw[m[0]] - rHw[o[0]] || o[0] - m[0]) < 0 ? o : m, ins[0]);
@@ -17218,11 +17662,41 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const tw = S2[0] / 10;
     if (!(n6 > 0) || tw > 4.6 * n6) return o;
     const sum = 2 * hw - Math.max(tw, st === 1 || st === 2 ? n6 * (reg.rCls[ri2] <= 3 ? 3.35 : 2.75) : 0);
-    if (!(sum > 0)) return o;
-    const r = Math.min(15, Math.round(sum * S2[3] / 25)), l = Math.min(15, Math.round(sum * (100 - S2[3]) / 25));
-    o.r = r * 0.25;
-    o.l = l * 0.25;
-    o.b = r | l << 4;
+    if (!(sum > 0.12)) return o;
+    o.r = Math.min(3.75, sum * S2[3] / 100);
+    o.l = Math.min(3.75, sum * (100 - S2[3]) / 100);
+    o.b = Math.round(o.r * 16) | Math.round(o.l * 8) << 6;
+    return o;
+  }
+  var _shJ = { r: 0, l: 0, b: 0 };
+  function plainShoulder(N3, ri2, hw) {
+    if (N3[ri2 * 4] === 2) return clamp2(hw - N3[ri2 * 4 + 1] * 1.75, 0.25, 3);
+    const n6 = N3[ri2 * 4 + 1] + N3[ri2 * 4 + 2] + N3[ri2 * 4 + 3];
+    return clamp2(hw - n6 * Math.min(3.5, (2 * hw - 0.5) / Math.max(n6, 1)) / 2, 0.25, 3);
+  }
+  function shouldersAt(reg, ri2, s31, hw, o) {
+    shoulderOf(reg, ri2, hw, o);
+    const N3 = laneCounts(reg), st = N3[ri2 * 4];
+    if (st !== 1 && st !== 2) return o;
+    if (!reg.endWay) endHw(reg);
+    const W3 = reg.endWay, a = reg.rStart[ri2], L2 = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
+    let known = o.b > 0, r02 = o.r, l02 = o.l;
+    for (let e2 = 0; e2 < 2; e2++) {
+      const rj = W3[ri2 * 2 + e2], d = e2 ? L2 - s31 : s31;
+      if (rj < 0 || d >= T || N3[rj * 4] !== st) continue;
+      const same = e2 !== joinEnd(reg, ri2, e2, rj);
+      if (st === 2 && !same) continue;
+      shoulderOf(reg, rj, hw, _shJ);
+      if (!known && !_shJ.b) continue;
+      const pj = _shJ.b ? 0 : plainShoulder(N3, rj, hw), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
+      if (!known) {
+        known = true;
+        r02 = l02 = o.r = o.l = plainShoulder(N3, ri2, hw);
+      }
+      const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri2, rj);
+      o.r += (r1 - r02) * w;
+      o.l += (l1 - l02) * w;
+    }
     return o;
   }
   function setLanes(m) {
@@ -17233,21 +17707,25 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const m = LANES && reg ? LANES.get(reg.ry * RNX + reg.rx) : null;
     return m ? m.get(ri2) : void 0;
   }
-  var PIERS = null;
+  var PIERS2 = null;
   var PIER_E = null;
   function setPiers(m, e2) {
-    PIERS = m;
+    PIERS2 = m;
     PIER_E = e2 || null;
   }
   function piersOf(reg, ri2) {
-    const m = PIERS && reg ? PIERS.get(reg.ry * RNX + reg.rx) : null;
-    return m ? m.get(ri2) : void 0;
+    const m = PIERS2 && reg ? PIERS2.get(reg.ry * RNX + reg.rx) : null, l = m ? m.get(ri2) : void 0;
+    const back2 = l && l.length && reg.rimBack ? reg.rimBack.get(ri2) : 0;
+    if (!back2) return l;
+    const P4 = reg.pierBack || (reg.pierBack = /* @__PURE__ */ new Map());
+    if (!P4.has(ri2)) P4.set(ri2, l.map((v2, k) => k % 3 ? v2 : v2 + back2 * 10));
+    return P4.get(ri2);
   }
   function wayAngle(reg, ri2) {
     const m = PIER_E && reg ? PIER_E.get(reg.ry * RNX + reg.rx) : null;
     return m && m.get(ri2) || 0;
   }
-  var piersSet = () => PIERS !== null;
+  var piersSet = () => PIERS2 !== null;
   function piersFromJSON(j) {
     const M2 = /* @__PURE__ */ new Map(), E2 = /* @__PURE__ */ new Map();
     for (const [k, v2] of Object.entries(j && j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, l]) => [+ri2, l])));
@@ -17356,8 +17834,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (G.road >= 0 && G.edge < 0.6 && world._nr.z < Z - 2) return false;
       if (gh < low) low = gh;
     }
-    for (const sd2 of [-1, 1]) {
-      world.groundH(X2 - o.ux * o.th + o.vx * o.len * sd2, Y3 - o.uy * o.th + o.vy * o.len * sd2, true);
+    for (const sd2 of [-1, 1]) for (let k = 1; k <= Math.ceil(o.th / 1.5); k++) {
+      const b2 = o.th * k / Math.ceil(o.th / 1.5);
+      world.groundH(X2 - o.ux * b2 + o.vx * o.len * sd2, Y3 - o.uy * b2 + o.vy * o.len * sd2, true);
       if (world.g.road >= 0 && world.g.edge < 0.6 && world._nr.z < Z - 2) return false;
     }
     o.low = low - 0.8;
@@ -17365,6 +17844,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o.wings = [];
     for (const side2 of [-1, 1]) {
       const sx3 = X2 + o.vx * o.len * side2, sy3 = Y3 + o.vy * o.len * side2;
+      if (world.walls && world.walls.bank) {
+        const wl3 = world._wallNear(sx3, sy3, true);
+        if (wl3 && wl3.d < 0.8 && world.walls.bank[wl3.w]) continue;
+      }
       const ex2 = sx3 - tx2 * back2, ey2 = sy3 - ty2 * back2;
       const n6 = Math.max(2, Math.ceil(back2 / 1.5)), ps2 = [];
       let foot2 = 1e9, shows = 0, road4 = false;
@@ -17493,7 +17976,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const fj = N3[rj * 4 + (same ? 1 : 2)], bj = N3[rj * 4 + (same ? 2 : 1)], cj = N3[rj * 4 + 3];
       if (st === 2 && !same) continue;
       if (fj === f02 && bj === b02 && cj === c02) continue;
-      const w = (1 - smoothstep(0, T, d)) / 2;
+      const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri2, rj);
       o[0] += (fj - f02) * w;
       o[1] += (bj - b02) * w;
       o[2] += (cj - c02) * w;
@@ -17539,7 +18022,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     paintLanesDir(reg, ri2, s31, _lc);
     const hw = paintHw(reg, ri2, s31);
     const rZ = xs ? bikeZone(bikeByte(xs[1], xs[2], xs[3])) : 0, lZ = xs ? bikeZone(bikeByte(xs[4], xs[5], xs[6])) : 0;
-    shoulderOf(reg, ri2, hw, _shA);
+    shouldersAt(reg, ri2, s31, hw, _shA);
     laneGeom(st, _lc[0], _lc[1], _lc[2], hw, rZ, lZ, o, _shA.r, _shA.l);
     o.style = st;
     o.nF = _lc[0];
@@ -17672,13 +18155,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     return reg.endHw = E2;
   }
+  var joinShare = (reg, ri2, rj) => !reg.rEnd[ri2] === !reg.rEnd[rj] ? 0.5 : reg.rEnd[ri2] ? 0 : 1;
   function paintHw(reg, ri2, s31) {
     const E2 = reg.endHw || endHw(reg), hw = reg.rHw[ri2], h02 = E2[ri2 * 2], h1 = E2[ri2 * 2 + 1];
     if (!(Math.abs(h02 - hw) > 0.15) && !(Math.abs(h1 - hw) > 0.15)) return hw;
     const a = reg.rStart[ri2], L2 = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
     let out = hw;
-    if (Math.abs(h02 - hw) > 0.15 && s31 < T) out += (h02 - hw) / 2 * (1 - smoothstep(0, T, s31));
-    if (Math.abs(h1 - hw) > 0.15 && L2 - s31 < T) out += (h1 - hw) / 2 * (1 - smoothstep(0, T, L2 - s31));
+    if (Math.abs(h02 - hw) > 0.15 && s31 < T) out += (h02 - hw) * joinShare(reg, ri2, reg.endWay[ri2 * 2]) * (1 - smoothstep(0, T, s31));
+    if (Math.abs(h1 - hw) > 0.15 && L2 - s31 < T) out += (h1 - hw) * joinShare(reg, ri2, reg.endWay[ri2 * 2 + 1]) * (1 - smoothstep(0, T, L2 - s31));
     return out;
   }
   function deckHalfWidth(reg, ri2, s31) {
@@ -17774,7 +18258,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return k[ri2];
   }
   var GSEG = 1472;
-  var GS2 = RS4 / GSEG;
+  var GS2 = RS5 / GSEG;
   function parseGround(u8) {
     const dv2 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
     if (dv2.getUint32(0, true) !== 860114503) throw new Error("bad ground file");
@@ -17795,7 +18279,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function clearLawrenceRamp(reg) {
     const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
     const x = 209646.8 - reg.x0, y = 165371.4 - reg.y0;
-    if (x < -RM || y < -RM || x > RS4 + RM || y > RS4 + RM) return false;
+    if (x < -RM || y < -RM || x > RS5 + RM || y > RS5 + RM) return false;
     let deck2 = -1, approach = -1;
     for (let i = 0; i < reg.nRoads; i++) {
       if (rCls[i] !== 0 || rCount[i] < 2 || rTun[i]) continue;
@@ -17832,7 +18316,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
     const matches = (q, x, y, z) => Math.hypot(px2[q] + reg.x0 - x, py2[q] + reg.y0 - y, pz[q] - z) < 0.075;
     function find(cls, n6, x, y, z, u, v2, h, deck2 = false, tunnel = false) {
-      if (x - reg.x0 < -RM || y - reg.y0 < -RM || x - reg.x0 > RS4 + RM || y - reg.y0 > RS4 + RM) return -1;
+      if (x - reg.x0 < -RM || y - reg.y0 < -RM || x - reg.x0 > RS5 + RM || y - reg.y0 > RS5 + RM) return -1;
       for (let i = 0; i < reg.nRoads; i++) {
         if (rCls[i] !== cls || rCount[i] !== n6 || !!rEnd[i] !== deck2 || !!rTun[i] !== tunnel) continue;
         const a = rStart[i];
@@ -17868,8 +18352,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         };
       }
     }
-    function fan(joint, ...starts) {
-      const roads = starts.map((a) => reg.segR[a]);
+    function fan(joint, ...starts2) {
+      const roads = starts2.map((a) => reg.segR[a]);
       const group = { roads, x: px2[joint] + reg.x0, y: py2[joint] + reg.y0 };
       reg.junctionFans ?? (reg.junctionFans = /* @__PURE__ */ new Map());
       for (const road4 of roads) reg.junctionFans.set(road4, group);
@@ -18032,7 +18516,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { px: px2, py: py2, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
     for (const [cls, n6, x, y, z, u, v2, h, kind] of crossings) {
       const X2 = x - reg.x0, Y3 = y - reg.y0;
-      if (X2 < -RM || Y3 < -RM || X2 > RS4 + RM || Y3 > RS4 + RM) continue;
+      if (X2 < -RM || Y3 < -RM || X2 > RS5 + RM || Y3 > RS5 + RM) continue;
       for (let i = 0; i < reg.nRoads; i++) {
         if (rEnd[i] || rTun[i] || rCount[i] !== n6 || rCls[i] !== cls) continue;
         const a = rStart[i], b2 = a + n6 - 1;
@@ -18052,7 +18536,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { rTun, rCls, rStart, rCount, px: px2, py: py2, pz, cum } = reg;
     for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
       const X2 = x - reg.x0, Y3 = y - reg.y0;
-      if (X2 < -RM || Y3 < -RM || X2 > RS4 + RM || Y3 > RS4 + RM) continue;
+      if (X2 < -RM || Y3 < -RM || X2 > RS5 + RM || Y3 > RS5 + RM) continue;
       const branches = [];
       for (let i = 0; i < reg.nRoads; i++) {
         if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
@@ -18174,15 +18658,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const core2 = smoothstep(-1.2, -0.88, Math.min(edge7, near2));
     return z + (other - z) * 0.5 * width3 * same * core2 * (1 - smoothstep(0, 2.1, Math.abs(near2 - edge7)));
   }
-  function salemCut(list) {
+  function salemCut(list2) {
     let south5 = null, north8 = false;
-    for (const w of list) {
+    for (const w of list2) {
       const a = w.p[0], b2 = w.p[w.p.length - 1];
       if (w.src === "cut" && w.s === -1 && w.p.length === 46 && b2[0] === 220775.04 && b2[1] === 143879.68 && b2[2] === 35.91) south5 = w;
       else if (w.src === "cut" && w.s === -1 && w.p.length === 32 && a[0] === 220858.93 && a[1] === 143969.72 && a[2] === 36.78) north8 = true;
-      else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list;
+      else if (w.p.some(([x, y]) => x > 220676 && x < 220865 && y > 143824 && y < 143988 && Math.abs((x - 220748) * 0.643 - (y - 143860) * 0.766 + 8) < 27)) return list2;
     }
-    if (!south5 || !north8) return list;
+    if (!south5 || !north8) return list2;
     const west4 = [
       [220684.02, 143830.44, 38.62, 41.29],
       [220687.1, 143833, 38.51, 41.32],
@@ -18255,7 +18739,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [220855.53, 143963.69, 36.67, 41.21],
       [220858.93, 143969.72, 36.78, 41.2]
     ];
-    const joined = list.map((w) => {
+    const joined = list2.map((w) => {
       if (w === south5) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east9[0]]) };
       return w;
     });
@@ -18393,14 +18877,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // with the dam as a wall (water the fills did not reach keeps the map's level); within 12 m of the dam's spillway, its
     // line.  Each: X, Y, S (the centre line and metres along it), w (crest width), sd (+1 where the downstream side is left
     // of the line's direction), up, dn, top, sp (the spillway's stretches along the line), the grid (x0, y0, nx, ny, lab).
-    setDams(list) {
+    setDams(list2) {
       this.huntsPool = 0;
-      if (!list || !list.length) {
+      if (!list2 || !list2.length) {
         this.dams = null;
         return;
       }
       const D = [], cells = /* @__PURE__ */ new Map();
-      for (const e2 of list) {
+      for (const e2 of list2) {
         if (e2.id === 247781197 && Math.abs(e2.up - 291.91) < 0.02 && Math.abs(e2.x[0] - 135019.76) < 0.1)
           this.huntsPool = e2.up;
         const n6 = e2.x.length, X2 = Float64Array.from(e2.x), Y3 = Float64Array.from(e2.y), S2 = new Float64Array(n6);
@@ -18534,13 +19018,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // ---- solar arrays on the ground (item 69; bake/c66_solar.py -> data/solar.json, drawn by solar.js): each block's
     // outer ring and holes ([X, Y] metres), its rows' direction (a, radians from map +x toward +y) and box, indexed by
     // cells of DCELL
-    setSolar(list) {
-      if (!list || !list.length) {
+    setSolar(list2) {
+      if (!list2 || !list2.length) {
         this.solar = null;
         return;
       }
       const B2 = [], cells = /* @__PURE__ */ new Map();
-      for (const e2 of list) {
+      for (const e2 of list2) {
         const rings = [[e2.x, e2.y], ...e2.h || []].map(([X2, Y3]) => [Float64Array.from(X2), Float64Array.from(Y3)]);
         let x02 = 1e18, y02 = 1e18, x1 = -1e18, y1 = -1e18;
         for (let k = 0; k < e2.x.length; k++) {
@@ -18562,18 +19046,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     // ---- church steeples and towers (item 70; bake/c67_steeples.py -> data/steeples.json, drawn by steeples.js): each
     // {x, y, g, t, s, a, m, o, id}, indexed by cells of DCELL
-    setSteeples(list) {
-      if (!list || !list.length) {
+    setSteeples(list2) {
+      if (!list2 || !list2.length) {
         this.steeples = null;
         return;
       }
       const cells = /* @__PURE__ */ new Map();
-      list.forEach((e2, i) => {
+      list2.forEach((e2, i) => {
         const k = Math.floor(e2.y / DCELL) * 65536 + Math.floor(e2.x / DCELL);
         if (!cells.has(k)) cells.set(k, []);
         cells.get(k).push(i);
       });
-      this.steeples = { L: list, cells };
+      this.steeples = { L: list2, cells };
     }
     // does any dam's step or structure reach into the square (x0, y0, size)?
     damsNear(x02, y02, size2) {
@@ -18616,13 +19100,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     _sdfAt(mx2, my2) {
       const c2 = this.sdfCoarseAt(mx2, my2);
-      const wy2 = wrapY(my2), rx2 = Math.floor(mx2 / RS4);
+      const wy2 = wrapY(my2), rx2 = Math.floor(mx2 / RS5);
       if (rx2 < 0 || rx2 >= RNX) return c2;
       if (gardenExtent(mx2, wy2)) {
         const d = lagoonDistance(mx2, wy2);
         if (d < 17) return gardenShore(d, c2);
       }
-      const rg = this.regions.get(Math.floor(wy2 / RS4) * RNX + rx2);
+      const rg = this.regions.get(Math.floor(wy2 / RS5) * RNX + rx2);
       if (!rg || !rg.streets || !streetsCovered(rg.streets, mx2 - rg.x0, wy2 - rg.y0)) return c2;
       const f3 = streetsWater(rg.streets, mx2 - rg.x0, wy2 - rg.y0), a = Math.abs(f3);
       if (a <= SHORE_R - 16) return f3;
@@ -18722,7 +19206,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // The region holding (mx, my): loaded data, EMPTY_REGION where there is nothing, or null while it is still on its way.
     regionAt(mx2, my2) {
       if (this.pinned) return this.pinned;
-      const rx2 = Math.floor(mx2 / RS4), ry2 = Math.floor(my2 / RS4);
+      const rx2 = Math.floor(mx2 / RS5), ry2 = Math.floor(my2 / RS5);
       if (rx2 < 0 || ry2 < 0 || rx2 >= RNX || ry2 >= RNY) return EMPTY_REGION;
       const k = ry2 * RNX + rx2, r = this.regions.get(k);
       if (r !== void 0) {
@@ -18799,22 +19283,23 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const room = Math.max(32, e2 - a);
         K = { room, n: 0, reg: null, li: new Int32Array(room), k: new Int32Array(room * 2), f: new Float64Array(room * 7), ed: new Float64Array(room) };
       }
-      const li = K.li, ed2 = K.ed, f3 = K.f, k = K.k, opening = !!reg.frenchRiver;
+      const li = K.li, ed2 = K.ed, f3 = K.f, k = K.k, opening = !!reg.frenchRiver, sqEnd = reg.sqEnd;
       let n6 = 0, emin = 1e9, smin = 1e9;
       for (let q = a; q < e2; q++) {
         const pi2 = items[q], ri2 = segR[pi2];
         if (rTun[ri2] || rEnd[ri2] !== 0) continue;
         const ax3 = px2[pi2], ay2 = py2[pi2], dx3 = px2[pi2 + 1] - ax3, dy3 = py2[pi2 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3, ux2 = lx2 - ax3, uy2 = ly2 - ay2;
         let t = l2 > 0 ? (ux2 * dx3 + uy2 * dy3) / l2 : 0;
+        const over = sqEnd && sqEnd[pi2] && (t < 0 ? sqEnd[pi2] & 1 : t > 1 && sqEnd[pi2] & 2) ? (t < 0 ? -t : t - 1) * Math.sqrt(l2) : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex2 = ux2 - dx3 * t, ey2 = uy2 - dy3 * t, edge7 = Math.sqrt(ex2 * ex2 + ey2 * ey2) - rHw[ri2];
+        const ex2 = ux2 - dx3 * t, ey2 = uy2 - dy3 * t, edge7 = over > 0 ? Math.max(Math.abs(ux2 * dy3 - uy2 * dx3) / Math.sqrt(l2) - rHw[ri2], over - this.rimFlat) : Math.sqrt(ex2 * ex2 + ey2 * ey2) - rHw[ri2];
         ed2[n6] = edge7;
         li[n6++] = pi2;
         if (opening && (ri2 === 253 || ri2 === 1450)) continue;
         if (edge7 < emin) emin = edge7;
         if (edge7 < smin && rCls[ri2] < 14) smin = edge7;
       }
-      const near2 = Math.max(12 + r, emin + 2 * r) + 0.01, street = Math.max(12 + r, smin + 2 * r) + 0.01;
+      const near2 = Math.max(LEVELS + r, emin + 2 * r) + 0.01, street = Math.max(LEVELS + r, smin + 2 * r) + 0.01;
       let m = 0;
       for (let i = 0; i < n6; i++) {
         const pi2 = li[i], ri2 = segR[pi2], cl = rCls[ri2];
@@ -18840,15 +19325,23 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const reg = K.reg, lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, f3 = K.f, k = K.k, n6 = K.n;
       let best = 1e9, bq = -1, bt2 = 0, bd2 = 0, bx2 = 0, by2 = 0, bpr = 99, umin = 1e9, firstRoad = -1, shared = false, highway = false;
       let lim = 1e9;
-      const opening = reg.frenchRiver && inGreatOpening(mx2, my2);
+      const opening = reg.frenchRiver && inGreatOpening(mx2, my2), sqEnd = reg.sqEnd;
       for (let q = 0, p2 = 0; q < n6; q++, p2 += 7) {
         if (opening && (k[q * 2] === 253 || k[q * 2] === 1450)) continue;
         const dx4 = f3[p2 + 2], dy4 = f3[p2 + 3], l2 = f3[p2 + 4], hw = f3[p2 + 5], ux2 = lx2 - f3[p2], uy2 = ly2 - f3[p2 + 1];
-        let t = l2 > 0 ? (ux2 * dx4 + uy2 * dy4) / l2 : 0;
-        t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex2 = ux2 - dx4 * t, ey2 = uy2 - dy4 * t, d2 = ex2 * ex2 + ey2 * ey2, w = lim + hw;
-        if (d2 > w * w) continue;
-        const d = Math.sqrt(d2), edge7 = d - hw, cl = k[q * 2 + 1];
+        let t = l2 > 0 ? (ux2 * dx4 + uy2 * dy4) / l2 : 0, d;
+        const w = lim + hw;
+        if ((t < 0 || t > 1) && sqEnd && sqEnd[K.li[q]] & (t < 0 ? 1 : 2)) {
+          d = Math.max(Math.abs(ux2 * dy4 - uy2 * dx4) / f3[p2 + 6], (t < 0 ? -t : t - 1) * f3[p2 + 6] - this.rimFlat + hw);
+          t = t < 0 ? 0 : 1;
+          if (d > w) continue;
+        } else {
+          t = t < 0 ? 0 : t > 1 ? 1 : t;
+          const ex2 = ux2 - dx4 * t, ey2 = uy2 - dy4 * t, d2 = ex2 * ex2 + ey2 * ey2;
+          if (d2 > w * w) continue;
+          d = Math.sqrt(d2);
+        }
+        const edge7 = d - hw, cl = k[q * 2 + 1];
         if (edge7 < 0 && cl <= 9) {
           if (cl <= 3 || K.li[q] === reg.rampContinuation) highway = true;
           if (firstRoad < 0) firstRoad = k[q * 2];
@@ -18977,7 +19470,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return 1e9;
       const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
       let best = 1e9, bi2 = -1, bt2 = 0, bd2 = 0, bside = 1, bon = false, bz = -1e9, bpr = 99, umin = 1e9, bcls = 99, firstRoad = -1, shared = false, highway = false;
-      const rCls = reg.rCls;
+      const rCls = reg.rCls, sqEnd = deck2 || tun ? null : reg.sqEnd;
       for (let q = li ? 0 : reg.gstart[c2]; q < e2; q++) {
         const pi2 = items[q], ri3 = segR[pi2], en2 = rEnd[ri3];
         if (rTun[ri3] ? !tun : tun || en2 !== 0 !== deck2) continue;
@@ -18989,10 +19482,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (deck2 && !tun && (t < 0 && en2 & 1 && pi2 === reg.rStart[ri3] || t > 1 && en2 & 2 && pi2 + 2 === reg.rStart[ri3] + reg.rCount[ri3])) continue;
         if (deck2 && !tun && (t < 0 || t > 1) && pastDeckEnd(reg, ri3, lx2, ly2)) continue;
         if (tun && (t < 0 || t > 1) && pastDeckEnd(reg, ri3, lx2, ly2, DECK_JOINT, ~reg.rTunJ[ri3] & 3)) continue;
+        const over = sqEnd && (t < 0 || t > 1) && sqEnd[pi2] & (t < 0 ? 1 : 2) ? (t < 0 ? -t : t - 1) * Math.hypot(dx4, dy4) : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ux2 - dx4 * t, ey2 = uy2 - dy4 * t;
         const width3 = en2 ? deckHalfWidth(reg, ri3, reg.cum[pi2] + Math.sqrt(l2) * t) : rHw[ri3];
-        const d = Math.sqrt(ex2 * ex2 + ey2 * ey2), edge7 = d - width3 - (tun ? WALL_GAP : 0);
+        const d = over > 0 ? Math.max(Math.abs(ux2 * dy4 - uy2 * dx4) / Math.hypot(dx4, dy4), over - this.rimFlat + width3) : Math.sqrt(ex2 * ex2 + ey2 * ey2), edge7 = d - width3 - (tun ? WALL_GAP : 0);
         if (!deck2 && edge7 < 0 && rCls[ri3] <= 9) {
           if (rCls[ri3] <= 3 || pi2 === reg.rampContinuation) highway = true;
           if (firstRoad < 0) firstRoad = ri3;
@@ -19048,33 +19542,33 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     // building records drawn by something else instead (data/stations.json "hide": [region, x, y] as lifted.json names
     // them): the houses and far boxes leave them out; a car still meets their walls
-    setHidden(list) {
+    setHidden(list2) {
       const m = this.hidden || /* @__PURE__ */ new Set();
-      for (const e2 of list || []) m.add(e2[0] * 4294967296 + e2[2] * 65536 + e2[1]);
+      for (const e2 of list2 || []) m.add(e2[0] * 4294967296 + e2[2] * 65536 + e2[1]);
       this.hidden = m;
     }
     // the landmarks drawn from their mapped parts or the LiDAR (data/landmarks.json, bake/c73_landmark_models.py;
     // landmarks.js), by cell; and the steeples (steeples.js) a landmark draws itself
-    setLandmarks(list, steeples) {
+    setLandmarks(list2, steeples) {
       this.steepleHide = new Set(steeples || []);
-      if (!list || !list.length) {
+      if (!list2 || !list2.length) {
         this.landmarks = null;
         return;
       }
       const cells = /* @__PURE__ */ new Map();
-      list.forEach((e2, i) => {
+      list2.forEach((e2, i) => {
         const k = Math.floor(e2.y / DCELL) * 65536 + Math.floor(e2.x / DCELL);
         if (!cells.has(k)) cells.set(k, []);
         cells.get(k).push(i);
       });
-      this.landmarks = { L: list, cells };
+      this.landmarks = { L: list2, cells };
     }
     // what a landmark's own records are (bake/c73_landmark_models.py: data/landmarks.json "rec"): [region key, x, y (the
     // record's 0.2 m units), class, cladding, wall colour, roof colour (RGB565), plain], -1 where the record keeps its own;
     // applied to a region's records as it is read (applyOverrides), and plain walls (no storeys of windows) by isPlain
-    setOverrides(list) {
+    setOverrides(list2) {
       const m = /* @__PURE__ */ new Map(), P4 = this.plainRecs || /* @__PURE__ */ new Set();
-      for (const e2 of list || []) {
+      for (const e2 of [...PLACE_LOOKS, ...list2 || []]) {
         if (!m.has(e2[0])) m.set(e2[0], []);
         m.get(e2[0]).push(e2);
         if (e2[7] > 0) P4.add(e2[0] * 4294967296 + e2[2] * 65536 + e2[1]);
@@ -19085,6 +19579,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     applyOverrides(reg) {
       landmarkRecords(this.overrides, reg);
       if (reg && reg.b) dressMills(reg, regionKey(reg.rx, reg.ry));
+      if (reg && reg.b) dressBlocks(reg, this);
     }
     isPlain(reg, id2) {
       const H2 = this.plainRecs;
@@ -19167,14 +19662,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // top] with s (1: the high side is left of the way's direction, -1: right of it, 0: a freestanding wall) and m (0
     // concrete, 1 stone, 2 brick).  ws holds five numbers a wall: first point, points, s, m, and the ends that run on into
     // another wall (1 its start, 2 its end).
-    setWalls(list) {
-      list = salemCut(list);
+    // (banks: and the ones that stand by rule, banks.js; bake/c104_banks.mjs, which finds them, asks for none)
+    setWalls(list2, banks = true) {
+      list2 = salemCut(list2);
+      if (banks) list2 = list2.filter((w) => w.src !== "bank").concat(bankWalls());
       let n6 = 0;
-      for (const w of list) n6 += w.p.length;
+      for (const w of list2) n6 += w.p.length;
       const X2 = new Float64Array(n6), Y3 = new Float64Array(n6), F = new Float32Array(n6), T = new Float32Array(n6), Wi2 = new Int32Array(n6);
       const ws2 = [];
       let k = 0;
-      for (const w of list) {
+      for (const w of list2) {
         const wi2 = ws2.length / 5;
         ws2.push(k, w.p.length, w.s, w.m, 0);
         for (const q of w.p) {
@@ -19212,11 +19709,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           }
         }
       }
-      const cap3 = Float32Array.from(list, (w) => w.c > 0 ? w.c : 0.35);
-      const cut2 = Uint8Array.from(list, (w) => w.src === "cut" ? 1 : 0);
-      const mouth = Float32Array.from(list, (w) => w.o > 0 ? w.o : 0);
-      const mouthB = Float32Array.from(list, (w) => w.ob > 0 ? w.ob : 0);
-      const kind = Uint8Array.from(list, (w) => w.k > 0 ? w.k : 0);
+      const cap3 = Float32Array.from(list2, (w) => w.c > 0 ? w.c : 0.35);
+      const cut2 = Uint8Array.from(list2, (w) => w.src === "cut" || w.src === "bank" ? 1 : 0), bank = Uint8Array.from(list2, (w) => w.src === "bank" ? w.b || 1 : 0);
+      const mouth = Float32Array.from(list2, (w) => w.o > 0 ? w.o : 0);
+      const mouthB = Float32Array.from(list2, (w) => w.ob > 0 ? w.ob : 0);
+      const kind = Uint8Array.from(list2, (w) => w.k > 0 ? w.k : 0);
       const seaCells = /* @__PURE__ */ new Map();
       for (let wi2 = 0; wi2 < ws2.length / 5; wi2++) {
         if (!kind[wi2] || !ws2[wi2 * 5 + 2]) continue;
@@ -19232,7 +19729,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           }
         }
       }
-      this.walls = { X: X2, Y: Y3, F, T, Wi: Wi2, ws: ws2, cells, cap: cap3, cut: cut2, mouth, mouthB, kind, seaCells, n: ws2.length / 5 };
+      this.walls = { X: X2, Y: Y3, F, T, Wi: Wi2, ws: ws2, cells, cap: cap3, cut: cut2, bank, mouth, mouthB, kind, seaCells, n: ws2.length / 5 };
       this._wl = { d: 0, sd: 0, foot: 0, top: 0, t: 0, i: -1, w: -1, s: 0, m: 0, ux: 1, uy: 0, nx: 0, ny: 1, end: false };
       this._sw = { d: 0, sd: 0, past: 0, land: 0, i: -1, w: -1 };
     }
@@ -19439,8 +19936,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       } else {
         let terr = NaN, rg = this.pinned;
         if (!rg) {
-          const rx2 = Math.floor(mx2 / RS4);
-          if (rx2 < RNX) rg = this.regions.get(Math.floor(my2 / RS4) * RNX + rx2);
+          const rx2 = Math.floor(mx2 / RS5);
+          if (rx2 < RNX) rg = this.regions.get(Math.floor(my2 / RS5) * RNX + rx2);
         }
         if (rg && rg.ground) {
           terr = this.fineH(rg, mx2, my2);
@@ -19470,17 +19967,27 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (edge7 < 40) {
           const nr2 = this._nr, cls = nr2.reg.rCls[nr2.road], brook = cls === 19;
           if (edge7 > 0 && edge7 < 8 && cls <= 1 && nr2.reg.apronDecks) edge7 = apronEdge(nr2.reg, nr2, edge7);
-          const shoulder2 = brook ? Math.max(1.5, Math.min(h - nr2.z, 6)) : Math.max(nr2.hw < 5 ? 3 : 4 + nr2.hw * 0.5, Math.min(h - nr2.z, 14));
+          const shoulder2 = brook ? Math.max(1.5, Math.min(h - nr2.z, 6)) : Math.max(nr2.hw < 5 ? 3 : 4 + nr2.hw * 0.5, Math.min(cls < 16 ? Math.abs(h - nr2.z) : h - nr2.z, 14));
           let wgt = 1 - smoothstep(brook ? 0.4 : 0.6, (brook ? 0.4 : 0.6) + shoulder2, edge7);
+          if (wl2 && wl2.sd < 0 && edge7 > 0 && !water2 && this.walls.bank[wl2.w] && (!wl2.end || this.walls.bank[wl2.w] & (wl2.t <= 0 ? 2 : 4))) {
+            h = this._atFoot(mx2, my2, h, nr2.reg, wl2);
+            if (wgt > 0 && cls < 18) {
+              gi2.road = nr2.road;
+              gi2.reg = nr2.reg;
+              gi2.edge = edge7;
+            }
+            wgt = 0;
+          }
           if (wgt > 0 && wl2 && wl2.sd > 0 && !wl2.end && edge7 > 0.5) {
             const qx2 = mx2 - nr2.side * nr2.d * nr2.ty, qy2 = my2 + nr2.side * nr2.d * nr2.tx;
             if ((qx2 - this.walls.X[wl2.i]) * wl2.nx + (qy2 - this.walls.Y[wl2.i]) * wl2.ny < 0) wgt = 0;
           }
           if (wgt > 0 && brook) {
             if (!water2) {
-              const zb = nr2.z - 0.45;
+              const zb = nr2.z - 0.45, h02 = h;
               if (zb < h) h += (zb - h) * wgt;
               if (edge7 < 0) water2 = true;
+              else h = this._between(mx2, my2, h, h02, zb < h02 ? wgt : 0, edge7, nr2, zb, wl2);
             }
           } else if (wgt > 0 && cls === 18) {
             if (nr2.road === nr2.reg.frenchRiver && Math.abs(my2 - 92214) < 65) {
@@ -19488,8 +19995,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
               h += (nr2.z - cut2 - h) * wgt;
               if (edge7 < 0) water2 = true;
             } else if (!water2) {
+              const h02 = h;
               h = h + (nr2.z - 0.7 - h) * wgt;
               if (edge7 < 0) water2 = true;
+              else h = this._between(mx2, my2, h, h02, wgt, edge7, nr2, nr2.z - 0.7, wl2);
             }
           } else if (wgt > 0) {
             let zr2 = nr2.hwOverlap && edge7 < 0 ? highwayBed(nr2.reg, mx2 - nr2.reg.x0, my2 - nr2.reg.y0, nr2, this._bed) : nr2.z;
@@ -19502,16 +20011,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
               zr2 = medianGrade(nr2.reg, mx2 - nr2.reg.x0, my2 - nr2.reg.y0, nr2, zr2);
             if (water2) {
               const z02 = Math.max(zr2, lev + 0.3);
-              const raised2 = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s31);
+              const raised2 = z02 + Math.max(0, lev + 3.5 - z02) * smoothstep(4, 30, -s31) * (1 - smoothstep(0.12, 0.38, zr2 - lev));
               const grade = zr2;
               zr2 += (raised2 - zr2) * (cls <= 3 ? smoothstep(2, 22, -s31) : 1);
               if (cls === 2 && this.huntsPool) zr2 = huntsApproach(mx2, my2, zr2, grade, lev);
             }
+            const h02 = h;
             h = h + (zr2 - h) * wgt;
             if (wgt > 0.5) water2 = false;
             gi2.road = nr2.road;
             gi2.reg = nr2.reg;
             gi2.edge = edge7;
+            if (edge7 > 0 && !water2 && Math.abs(zr2 - nr2.z) < 0.02) h = this._between(mx2, my2, h, h02, wgt, edge7, nr2, nr2.z, wl2);
           }
         }
         const seaHold = wl2 && wl2.sd > 0 && this.walls.kind[wl2.w] > 0;
@@ -19524,6 +20035,71 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       gi2.water = water2;
       return h;
+    }
+    // Beside a road (or a stream), where another at another level is near enough to shape the ground too (a street on its
+    // bridge's fill over the highway it crosses, a ramp climbing away beside it, a railway or a brook below): the ground goes
+    // from the one's level at its edge to the other's at its own, on one slope across all that lies between.  From the
+    // nearest alone it stepped from one level to the other halfway, a bank with a sheer face 2 to 16 m high at 1,200 places
+    // along the highways and a lower one at 2,400 more.  h: the ground as the nearest way (nr, its edge `edge` off, its level
+    // zA, weight wgt there) leaves it; h0: as it was before.  What lies past a retaining wall from the point is held off by it.
+    _between(mx2, my2, h, h02, wgt, edge7, nr2, zA, wl2) {
+      const reg = nr2.reg, K = this._blk && this._blk.size && reg === this.pinned ? this._blockAt(mx2, my2) : null;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px2, py: py2, pz, segR, rHw, rCls, rEnd, rTun } = reg;
+      let li, a = 0, e2 = 0;
+      if (K) {
+        li = K.li;
+        e2 = K.n;
+      } else {
+        const c2 = Math.floor((ly2 + RM) / RCELL) * reg.gw + Math.floor((lx2 + RM) / RCELL);
+        li = reg.gitems;
+        a = reg.gstart[c2];
+        e2 = reg.gstart[c2 + 1];
+      }
+      const mine = nr2.road, hwA = nr2.hw, wetA = rCls[mine] > 17, W3 = this.walls, sqEnd = reg.sqEnd;
+      let best = 0, hB = 0;
+      for (let q = a; q < e2; q++) {
+        const pi2 = li[q], ri2 = segR[pi2], cl = rCls[ri2], wet = cl === 18 || cl === 19;
+        if (ri2 === mine || cl > 15 && !wet || rEnd[ri2] || rTun[ri2]) continue;
+        const ax3 = px2[pi2], ay2 = py2[pi2], dx3 = px2[pi2 + 1] - ax3, dy3 = py2[pi2 + 1] - ay2, hw = rHw[ri2], far = LEVELS + hw, l2 = dx3 * dx3 + dy3 * dy3;
+        let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
+        const over = sqEnd && (t < 0 || t > 1) && sqEnd[pi2] & (t < 0 ? 1 : 2) ? (t < 0 ? -t : t - 1) * Math.sqrt(l2) : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const qx2 = ax3 + dx3 * t, qy2 = ay2 + dy3 * t, d2 = (lx2 - qx2) * (lx2 - qx2) + (ly2 - qy2) * (ly2 - qy2);
+        if (d2 >= far * far) continue;
+        const z = pz[pi2] + (pz[pi2 + 1] - pz[pi2]) * t - (cl === 18 ? 0.7 : cl === 19 ? 0.45 : 0), dz = Math.abs(z - zA), other = smoothstep(0.5, 1.2, dz);
+        if (other <= 0 && wet === wetA && Math.abs(hw - hwA) < 0.3 || cl === 19 && z >= h02) continue;
+        const in0 = cl === 19 ? 0.4 : 0.6, ed2 = over > 0 ? Math.max(Math.abs((lx2 - ax3) * dy3 - (ly2 - ay2) * dx3) / Math.sqrt(l2) - hw, over - this.rimFlat) : Math.sqrt(d2) - hw;
+        const w = 1 - smoothstep(in0, in0 + (cl === 19 ? Math.max(1.5, Math.min(h02 - z, 6)) : Math.max(hw < 5 ? 3 : 4 + hw * 0.5, Math.min(wet ? h02 - z : Math.abs(h02 - z), 14))), ed2);
+        if (w <= 0) continue;
+        const om2 = w / Math.max(ed2 - 0.6, 0.02) * Math.max(other, 1 - wgt);
+        if (om2 <= best) continue;
+        if (wl2 && !wl2.end && ((qx2 + reg.x0 - W3.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W3.Y[wl2.i]) * wl2.ny) * wl2.sd < 0) continue;
+        best = om2;
+        hB = h02 + (z - h02) * w;
+      }
+      if (best <= 0) return h;
+      const oA = wgt / Math.max(edge7 - 0.6, 0.02);
+      return (h * oA + hB * best) / (oA + best);
+    }
+    // In front of a wall of banks.js: a slope from the edge of the nearest way on this side of it up to its foot
+    _atFoot(mx2, my2, h, reg, wl2) {
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px2, py: py2, pz, segR, rHw, rCls, rEnd, rTun, gitems } = reg, W3 = this.walls;
+      const c2 = Math.floor((ly2 + RM) / RCELL) * reg.gw + Math.floor((lx2 + RM) / RCELL), e2 = reg.gstart[c2 + 1];
+      let best = LEVELS, zB = 0;
+      for (let q = reg.gstart[c2]; q < e2; q++) {
+        const pi2 = gitems[q], ri2 = segR[pi2], cl = rCls[ri2];
+        if (cl > 15 && cl !== 18 && cl !== 19 || rEnd[ri2] || rTun[ri2]) continue;
+        const ax3 = px2[pi2], ay2 = py2[pi2], dx3 = px2[pi2 + 1] - ax3, dy3 = py2[pi2 + 1] - ay2, hw = rHw[ri2], l2 = dx3 * dx3 + dy3 * dy3, far = best + hw;
+        let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const qx2 = ax3 + dx3 * t, qy2 = ay2 + dy3 * t, d2 = (lx2 - qx2) * (lx2 - qx2) + (ly2 - qy2) * (ly2 - qy2);
+        if (d2 >= far * far || (qx2 + reg.x0 - W3.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W3.Y[wl2.i]) * wl2.ny > 0) continue;
+        best = Math.sqrt(d2) - hw;
+        zB = pz[pi2] + (pz[pi2 + 1] - pz[pi2]) * t - (cl === 18 ? 0.7 : cl === 19 ? 0.45 : 0);
+      }
+      if (best >= LEVELS || zB > wl2.foot) return Math.min(h, wl2.foot);
+      const a = Math.max(best - 0.6, 0), b2 = Math.max(wl2.d - 0.1, 0);
+      return zB + (wl2.foot - zB) * a / Math.max(a + b2, 1e-3);
     }
     // Every deck within 2.6 m of the point: the ground keeps under the lowest of them, and gi.deck is the highest one
     // the point lies under.  Just inside a rim the ground only has to keep under the road surface (it is the abutment,
@@ -19760,6 +20336,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return out;
     }
   };
+  World.prototype.rimFlat = RIM_FLAT;
   function unpackWebster(meta, pngH, pngW) {
     const n6 = meta.webster.n, { scale: scale2, offset: offset3 } = meta.height;
     const webH = new Float32Array(n6 * n6), webW = new Uint8Array(n6 * n6), webWater = new Uint8Array(n6 * n6), webFoot = new Uint8Array(n6 * n6);
@@ -19894,12 +20471,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const woodVerts = p.length / 3;
     take(g);
-    const at4 = (A2, j) => V(A2[j * 3], A2[j * 3 + 1], A2[j * 3 + 2]);
+    const at5 = (A2, j) => V(A2[j * 3], A2[j * 3 + 1], A2[j * 3 + 2]);
     const lerp4 = (q, s31, t) => q[0].clone().multiplyScalar((1 - s31) * (1 - t)).addScaledVector(q[1], s31 * (1 - t)).addScaledVector(q[2], s31 * t).addScaledVector(q[3], (1 - s31) * t);
     const twigs = [];
     let was = [0, 0, 0], wasA = 0, owed = 0.5;
     for (const f3 of fansOf(g)) {
-      const A2 = at4(src.position, f3[0]), off = f3.map((j) => at4(src.aOff, j)), nor = f3.map((j) => at4(src.normal, j)), col = f3.map((j) => at4(src.aCol, j));
+      const A2 = at5(src.position, f3[0]), off = f3.map((j) => at5(src.aOff, j)), nor = f3.map((j) => at5(src.normal, j)), col = f3.map((j) => at5(src.aCol, j));
       const foot2 = off[0].clone().add(off[1]).multiplyScalar(0.5), tip = off[2].clone().add(off[3]).multiplyScalar(0.5);
       const Uf2 = tip.clone().sub(foot2), h = Uf2.length(), Sf2 = off[1].clone().sub(off[0]), wide = Sf2.length();
       if (h < 0.05 || wide < 0.05) continue;
@@ -20585,10 +21162,10 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     renderer.initTexture(texture);
     try {
       texture.mipmapsAutoUpdate = false;
-      const at4 = new C(0, 0, layer2);
+      const at5 = new C(0, 0, layer2);
       tileLevels(rgba, false, w, 1).forEach((data, k) => {
         const source = new an(data, w >> k, w >> k);
-        renderer.copyTextureToTexture(source, texture, null, at4, 0, k);
+        renderer.copyTextureToTexture(source, texture, null, at5, 0, k);
       });
     } finally {
       texture.mipmapsAutoUpdate = auto;
@@ -21304,6 +21881,28 @@ vec3 bankStone(vec2 p,float w) {
   float height=.33*stone+.54*smoothstep(.032,.38,seam)+.13*tone;
   return vec3(tone,stone,height);
 }
+// The same stones in the round: cells in space, so a face cuts through them at their own size whichever way it runs and
+// however steep it is.  (Laid out in plan and slid along with the height, they smeared into streaks on every face that ran
+// the way they slid.)  q: metres east and north in the 48 m square the ground's textures close over (ml) and up, times the
+// stones to a metre; per: how many of them go to the square, where the pattern closes too.
+vec3 bankRock(vec3 q,int per,float w) {
+  vec3 c=floor(q),f=q-c;
+  ivec3 cell=ivec3(c);
+  cell.xy=((cell.xy%per)+per)%per;
+  float d=9., second=9., tone=.5;
+  for(int k=-1;k<=1;k++) for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++) {
+    ivec2 n=(cell.xy+ivec2(i,j)+per)%per+ivec2(131,37)*(cell.z+k);
+    float seed=hash2(n);
+    vec3 v=vec3(i,j,k)+.146+.708*vec3(seed,fract(53.*seed),fract(151.*seed))-f;
+    float s=dot(v,v);
+    if(s<d){ second=d; d=s; tone=seed; }
+    else second=min(second,s);
+  }
+  float seam=sqrt(second)-sqrt(d);
+  float stone=smoothstep(.041-w,.124+w,seam);
+  float height=.33*stone+.54*smoothstep(.032,.38,seam)+.13*tone;
+  return vec3(tone,stone,height);
+}
 `
   );
   var BANK_LIGHT = (
@@ -21343,16 +21942,23 @@ vec3 bankStone(vec2 p,float w) {
   float edgeK=1.-smoothstep(.67,3.52,margin);
   edgeK*=1.-gardenPool*smoothstep(.24,.75,margin);
   float daylightBank=kT*surfaceDaylight()*(1.-uWinter)*(1.-water);
-  float rockK=max(wing,face*max(max(lcPave,cutBank),.84*edgeK));
+  // (and any bank too steep to hold soil, whatever grows round it: broken stone, as the state lays it on the slopes under its
+  // bridges; not on a beach's or a dune's)
+  float cliff=(1.-smoothstep(.61,.71,incline))*(1.-sand)*(1.-paved)*(1.-max(walk,kerb));
+  float rockK=max(max(wing,cliff),face*max(max(lcPave,cutBank),.84*edgeK));
   float stripK=edgeK*(1.-max(max(paved,walk),kerb))*(1.-smoothstep(.22,.78,mark));
   if(daylightBank>.002 && max(rockK,stripK)>.002) {
     float drift=vnoise(m*.815+9.43), reed=vnoise(m*2.86-23.52);
-    vec2 bankUV=m+vec2(.743,.616)*h;
-    bankUV+=.082*vec2(drift,reed);
+    vec3 bankAt=vec3(ml,h)+.082*vec3(drift,reed,drift-reed);
     float close=1.-smoothstep(.068,.27,fp);
-    vec3 facets=bankStone(bankUV*vec2(1.64,2.29)+.154*reed,min(.28,fp*1.87));
-    vec3 stones=bankStone(bankUV*vec2(6.69,7.24)+.26*drift,min(.33,fp*5.6));
-    float grain=textureGrad(uMatTex,vec3((tm+h*.65)*.73,4.),tmx*.73,tmy*.73).g;
+    vec3 facets=bankRock(bankAt*vec3(2.,2.,2.4),96,min(.28,fp*1.87));
+    vec3 stones=close>.001 ? mix(vec3(.5,.86,.62),bankRock(bankAt*7.,336,min(.33,fp*5.6)),close) : vec3(.5,.86,.62);
+    // (the granite's grain on the plane the face is nearest to, so it is not drawn out down a steep one)
+    vec3 turned=abs(vec3(dot(normalize(vNor),east),dot(normalize(vNor),north),incline));
+    float hx=dFdx(h),hy=dFdy(h);
+    bool level=turned.z>.72,faceEast=turned.x>turned.y;
+    vec2 gp=level?tm:faceEast?vec2(tm.y,h):vec2(tm.x,h),gpx=level?tmx:vec2(faceEast?tmx.y:tmx.x,hx),gpy=level?tmy:vec2(faceEast?tmy.y:tmy.x,hy);
+    float grain=textureGrad(uMatTex,vec3(gp*.73,4.),gpx*.73,gpy*.73).g;
     float sandK=clamp(.18+facets.x*.69+.26*drift,0.,1.);
     vec3 granite=mix(vec3(.062,.071,.074),vec3(.228,.203,.171),sandK);
     granite*=mix(.54,1.07,facets.y)*(.71+.65*facets.z)*(.56+1.62*grain);
@@ -21911,7 +22517,7 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
     return p.border >= 0 && (p.use !== "green" || p.path < 0.16 || p.turf < 0.16);
   }
   var fixed = (x) => x.toFixed(6);
-  var shaderPatch = (list, id2) => list.map((lot2, i) => {
+  var shaderPatch = (list2, id2) => list2.map((lot2, i) => {
     const sides3 = lot2.edges.map(([u, v2, c2]) => "dot(cp,vec2(" + fixed(u) + "," + fixed(v2) + "))+(" + fixed(c2) + ")");
     const s31 = sides3.reduce((e2, f3) => "min(" + e2 + "," + f3 + ")");
     return i ? "      " + id2 + "=max(" + id2 + "," + s31 + ");" : "      float " + id2 + "=" + s31 + ";";
@@ -23027,7 +23633,7 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
       }
       mat.push(finish2, finish2, finish2);
     }
-    function plate(poly, dir, finish2) {
+    function plate2(poly, dir, finish2) {
       for (let j = 1; j < poly.length - 1; j++) tri(poly[0], poly[j], poly[j + 1], null, null, null, dir, finish2);
     }
     for (const s31 of [-1, 1]) {
@@ -23037,14 +23643,14 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
       for (let j = 1; j < zs.length; j++) {
         const a = zs[j - 1], b3 = zs[j];
         const edge7 = (z2, h2) => out(width3 - 0.04 + Math.max(0, -h2) * 0.92, side2(z2) + h2, z2);
-        plate([edge7(a, -0.012), edge7(b3, -0.012), edge7(b3, 6e-3), edge7(a, 6e-3)], flank2, CM.HUB);
+        plate2([edge7(a, -0.012), edge7(b3, -0.012), edge7(b3, 6e-3), edge7(a, 6e-3)], flank2, CM.HUB);
       }
       for (const z2 of variant ? [0.108, 0.926] : [0.241, 0.945]) {
         const h2 = side2(z2) - 0.121;
         const grip = (t, y2) => out(width3 + 3e-3 + 0.023 * Math.min(1, 2.8 * (1 - Math.abs(t))), h2 + y2, z2 + 0.093 * t);
         for (const [a, b3] of [[-1, -0.61], [-0.61, 0.61], [0.61, 1]]) {
-          plate([grip(a, -0.012), grip(a, 0.018), grip(b3, 0.018), grip(b3, -0.012)], flank2, CM.HUB);
-          plate([grip(a, 0.018), grip(b3, 0.018), out(width3, h2 + 0.017, z2 + 0.093 * b3), out(width3, h2 + 0.017, z2 + 0.093 * a)], [0, 1, 0], CM.PAINT);
+          plate2([grip(a, -0.012), grip(a, 0.018), grip(b3, 0.018), grip(b3, -0.012)], flank2, CM.HUB);
+          plate2([grip(a, 0.018), grip(b3, 0.018), out(width3, h2 + 0.017, z2 + 0.093 * b3), out(width3, h2 + 0.017, z2 + 0.093 * a)], [0, 1, 0], CM.PAINT);
         }
       }
       const y = side2(mz) + 0.084;
@@ -23052,21 +23658,21 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
       const outline3 = [[-0.094, -0.035], [0.068, -0.057], [0.108, -0.031], [0.099, 0.028], [0.065, 0.063], [-0.069, 0.057]];
       const ring = (r, z2) => outline3.map(([t, h2]) => mirror2(t * r, h2 * r, z2));
       const nose2 = ring(0.58, -0.074), rim3 = ring(1, 4e-3), back2 = ring(0.925, 0.056), glass3 = ring(0.79, 0.057);
-      plate(nose2, [0, 0, -1], CM.PAINT);
-      plate(glass3, [0, 0, 1], CM.GLASS);
+      plate2(nose2, [0, 0, -1], CM.PAINT);
+      plate2(glass3, [0, 0, 1], CM.GLASS);
       const mount = (t, z2) => out(width3 - 0.088 + 0.101 * t, y - 0.09 + 0.063 * t, mz + z2);
-      plate([mount(0, -0.041), mount(1, -0.037), mount(1, 9e-3), mount(0, 0.024)], [-s31, 0.4, 0], CM.CLAD);
-      plate([mount(0, 0.024), mount(1, 9e-3), mirror2(6e-3, -0.058, 0.014), mount(0.24, 0.029)], [0, 0, 1], CM.CLAD);
+      plate2([mount(0, -0.041), mount(1, -0.037), mount(1, 9e-3), mount(0, 0.024)], [-s31, 0.4, 0], CM.CLAD);
+      plate2([mount(0, 0.024), mount(1, 9e-3), mirror2(6e-3, -0.058, 0.014), mount(0.24, 0.029)], [0, 0, 1], CM.CLAD);
       for (let j = 0; j < 6; j++) {
         const q = (j + 1) % 6;
         const [dx3, dy3] = outline3[j], [ex2, ey2] = outline3[q];
         const d = [s31 * (ey2 - dy3), dx3 - ex2, 0];
-        plate([nose2[j], nose2[q], rim3[q], rim3[j]], d, CM.PAINT);
-        plate([rim3[j], rim3[q], back2[q], back2[j]], d, CM.CLAD);
-        plate([back2[j], back2[q], glass3[q], glass3[j]], [0, 0, 1], CM.DARK);
+        plate2([nose2[j], nose2[q], rim3[q], rim3[j]], d, CM.PAINT);
+        plate2([rim3[j], rim3[q], back2[q], back2[j]], d, CM.CLAD);
+        plate2([back2[j], back2[q], glass3[q], glass3[j]], [0, 0, 1], CM.DARK);
       }
       const h = variant ? 0.36 : 0.289;
-      plate([
+      plate2([
         out(width3 - 9e-3, h - 0.041, -0.942),
         out(width3 - 9e-3, h - 0.041, 0.886),
         out(width3 + 4e-3, h, 0.886),
@@ -23074,31 +23680,31 @@ vec4 wallSample(int layer,vec2 uv,vec2 du,vec2 dv,vec2 shift) {
       ], flank2, CM.CLAD);
       const z = m.len / 2, b2 = variant ? 0.76 : 0.69;
       const front2 = (x, h2) => out(x, b2 + h2, -z - 8e-3 + 0.047 * Math.max(0, x - 0.25) ** 2);
-      plate([front2(0, -0.034), front2(0.331, -0.034), front2(0.377, -0.017), front2(0, -0.019)], [0, 0, -1], CM.HUB);
+      plate2([front2(0, -0.034), front2(0.331, -0.034), front2(0.377, -0.017), front2(0, -0.019)], [0, 0, -1], CM.HUB);
       const rear2 = (x, h2) => out(x, (variant ? 0.93 : 0.87) + h2, z + 4e-3);
-      plate([rear2(0, -0.155), rear2(0.315, -0.155), rear2(0.343, -0.14), rear2(0, -0.14)], [0, 0, 1], CM.HUB);
-      plate([rear2(0.155, -0.333), rear2(0.174, -0.333), rear2(0.18, -0.159), rear2(0.155, -0.159)], [0, 0, 1], CM.CLAD);
-      plate([rear2(0, -0.333), rear2(0.155, -0.333), rear2(0.155, -0.32), rear2(0, -0.32)], [0, 0, 1], CM.CLAD);
+      plate2([rear2(0, -0.155), rear2(0.315, -0.155), rear2(0.343, -0.14), rear2(0, -0.14)], [0, 0, 1], CM.HUB);
+      plate2([rear2(0.155, -0.333), rear2(0.174, -0.333), rear2(0.18, -0.159), rear2(0.155, -0.159)], [0, 0, 1], CM.CLAD);
+      plate2([rear2(0, -0.333), rear2(0.155, -0.333), rear2(0.155, -0.32), rear2(0, -0.32)], [0, 0, 1], CM.CLAD);
     }
     const wheelStart = mat.length;
     const segments = 12;
     for (const s31 of [-1, 1]) for (const z of [W3.zf, W3.zr]) {
       const x = W3.x + W3.w * 0.5, face4 = [s31, 0, 0], inward = [-s31, 0, 0];
       const radial2 = (i) => [0, Math.sin(i * Math.PI * 2 / segments), Math.cos(i * Math.PI * 2 / segments)];
-      const at4 = (r, d, i) => {
+      const at5 = (r, d, i) => {
         const a = radial2(i);
         return [s31 * (x + d), W3.r + r * W3.r * a[1], z + r * W3.r * a[2]];
       };
       for (let i = 0; i < segments; i++) {
-        const a = at4(1, -0.014, i), b2 = at4(1, -0.014, i + 1), c2 = at4(1, -W3.w, i + 1), d = at4(1, -W3.w, i);
+        const a = at5(1, -0.014, i), b2 = at5(1, -0.014, i + 1), c2 = at5(1, -W3.w, i + 1), d = at5(1, -W3.w, i);
         const u = radial2(i), v2 = radial2(i + 1);
         tri(a, b2, c2, u, v2, v2, u, CM.TYRE);
         tri(a, c2, d, u, v2, u, u, CM.TYRE);
-        const e2 = at4(0.897, 4e-3, i), f3 = at4(0.897, 4e-3, i + 1);
-        plate([a, b2, f3, e2], face4, CM.TYRE);
-        plate([e2, f3, at4(0.611, 0, i + 1), at4(0.611, 0, i)], face4, CM.TYRE);
-        plate([at4(0.611, 0, i), at4(0.611, 0, i + 1), at4(0, -0.023, 0)], face4, CM.HUB);
-        plate([c2, d, at4(0, -W3.w, 0)], inward, CM.TYRE);
+        const e2 = at5(0.897, 4e-3, i), f3 = at5(0.897, 4e-3, i + 1);
+        plate2([a, b2, f3, e2], face4, CM.TYRE);
+        plate2([e2, f3, at5(0.611, 0, i + 1), at5(0.611, 0, i)], face4, CM.TYRE);
+        plate2([at5(0.611, 0, i), at5(0.611, 0, i + 1), at5(0, -0.023, 0)], face4, CM.HUB);
+        plate2([c2, d, at5(0, -W3.w, 0)], inward, CM.TYRE);
       }
     }
     return {
@@ -23498,9 +24104,9 @@ vec3 roadGlass(vec3 p,vec3 sight,float tall,float pix,float key,vec3 env,
       c2.fillText(text2, 0, (metric.actualBoundingBoxAscent - metric.actualBoundingBoxDescent) / 2);
       c2.restore();
     }
-    const blue3 = "#12386e";
-    label("Massachusetts", 512, 67, 564, 77, 'italic bold 84px "Apple Chancery",Georgia,serif', blue3);
-    label("The Spirit of America", 512, 450, 564, 49, "italic bold 55px Georgia,serif", blue3);
+    const blue4 = "#12386e";
+    label("Massachusetts", 512, 67, 564, 77, 'italic bold 84px "Apple Chancery",Georgia,serif', blue4);
+    label("The Spirit of America", 512, 450, 564, 49, "italic bold 55px Georgia,serif", blue4);
     label("OCT", 88, 66, 99, 47, "bold 59px Arial,sans-serif", "#8d1420");
     c2.fillStyle = "#1a5796";
     c2.fillRect(875, 35, 104, 78);
@@ -23750,7 +24356,7 @@ float roadTraffic(vec3 pos) {
   );
 
   // src/touring.js
-  var { PAINT, GLASS, DARK, TYRE, HUB, HEAD, TAIL, PLATE, CLAD } = CM;
+  var { PAINT: PAINT2, GLASS, DARK, TYRE, HUB, HEAD, TAIL, PLATE, CLAD } = CM;
   var tau2 = 2 * Math.PI;
   var mix3 = (a, b2, t) => a + (b2 - a) * t;
   var sat = (x) => Math.max(0, Math.min(1, x));
@@ -23834,9 +24440,9 @@ float roadTraffic(vec3 pos) {
       }
       mat.push(finish2, finish2, finish2);
     }
-    function surface(n6, m, at4, face4, finish2) {
+    function surface(n6, m, at5, face4, finish2) {
       const S2 = n6 + 1, G = [], N3 = [];
-      for (let j = 0; j <= m; j++) for (let i = 0; i <= n6; i++) G.push(at4(i / n6, j / m, i, j));
+      for (let j = 0; j <= m; j++) for (let i = 0; i <= n6; i++) G.push(at5(i / n6, j / m, i, j));
       for (let j = 0; j <= m; j++) for (let i = 0; i <= n6; i++) {
         const k = i + j * S2;
         const u = diff(G[k + (i < n6 ? 1 : 0)], G[k - (i ? 1 : 0)]);
@@ -23891,7 +24497,7 @@ float roadTraffic(vec3 pos) {
         axis,
         (u, v2, i, j) => {
           const z = (Z[j + start] + Z[j + start + 1]) * 0.5, edge7 = Math.abs(U[i] + U[i + 1]) * 0.5;
-          if (k !== 1 || z > -0.147 && z < 0.791 || edge7 > 0.976) return PAINT;
+          if (k !== 1 || z > -0.147 && z < 0.791 || edge7 > 0.976) return PAINT2;
           return z < -0.88 || z > 1.632 || z > -0.167 && z < 0.812 || edge7 > 0.94 ? DARK : GLASS;
         }
       );
@@ -23913,7 +24519,7 @@ float roadTraffic(vec3 pos) {
         levels.length - 1,
         (u, v2, i, j) => side2(s31, levels[j], Z[i]),
         out,
-        (u, v2, i, j) => j === 0 && arch(Z[i]) > 0.397 ? CLAD : PAINT
+        (u, v2, i, j) => j === 0 && arch(Z[i]) > 0.397 ? CLAD : PAINT2
       );
       surface(last, 1, (u, v2, i) => {
         const [x, y, z] = side2(s31, 0, Z[i]);
@@ -23931,7 +24537,7 @@ float roadTraffic(vec3 pos) {
         (u, v2, p) => [s31, 0.69, 0],
         (u, v2, i, j) => {
           const z = (Z[i] + Z[i + 1]) * 0.5, t = (bands[j] + bands[j + 1]) * 0.5;
-          if (z < -0.88 || z > 1.34 || t > 0.933) return PAINT;
+          if (z < -0.88 || z > 1.34 || t > 0.933) return PAINT2;
           if (t < 0.043 || t > 0.887) return HUB;
           if (t < 0.081 || t > 0.832 || z < -0.78 || z > 1.265 || z > 0.327 && z < 0.471 || z > 1.01 && z < 1.067) return DARK;
           return GLASS;
@@ -23948,7 +24554,7 @@ float roadTraffic(vec3 pos) {
           const p = shape(u, t);
           p[0] -= s31 * v2 * 0.028;
           return p;
-        }, [0, t ? 1 : -1, 0], t ? PAINT : DARK);
+        }, [0, t ? 1 : -1, 0], t ? PAINT2 : DARK);
       }
       const mirror2 = (a, r, d) => {
         const u = r * Math.cos(a), v2 = r * Math.sin(a), x = 0.973 + u * 0.118;
@@ -23960,7 +24566,7 @@ float roadTraffic(vec3 pos) {
         rim3.length - 1,
         (u, v2, i, j) => mirror2(u * tau2, ...rim3[j]),
         (u, v2, p) => [s31 * Math.cos(u * tau2), Math.sin(u * tau2), v2 < 0.4 ? -1 : 1],
-        (u, v2, i, j) => j === 6 ? GLASS : j < 3 && u < 0.52 ? PAINT : j === 2 ? HUB : CLAD
+        (u, v2, i, j) => j === 6 ? GLASS : j < 3 && u < 0.52 ? PAINT2 : j === 2 ? HUB : CLAD
       );
       poly([[s31 * 0.826, 0.917, -0.72], [s31 * 0.916, 0.971, -0.62], [s31 * 0.945, 1.013, -0.592], [s31 * 0.807, 0.997, -0.72]], [0, 0.34, 1], DARK);
       poly([[s31 * 0.813, 0.948, -0.75], [s31 * 0.835, 0.936, -0.675], [s31 * 0.944, 0.987, -0.576], [s31 * 0.941, 0.969, -0.644]], [0, -0.2, -1], DARK);
@@ -24019,13 +24625,13 @@ float roadTraffic(vec3 pos) {
         return a2.map((n6, i) => mix3(n6, b3[i], k));
       };
       const press = back2 ? [0.308, 0.324, 0.36, 0.39, 0.42, 0.451, 0.48, 0.495, 0.515, 0.534, 0.55, 0.576, 0.603, 0.649, 0.696, 0.723, 0.75, 0.814, 0.85, 0.881, 0.899, 0.919, 0.929] : levels.map((t) => mix3(floor(z), waist(z), t));
-      surface(back2 ? 46 : 36, press.length - 1, (u, v2, i, j) => cap3(2 * u - 1, press[j]), dir, PAINT);
+      surface(back2 ? 46 : 36, press.length - 1, (u, v2, i, j) => cap3(2 * u - 1, press[j]), dir, PAINT2);
       const closing = (j, s31) => pane3(s31, [0, 0.043, 0.081, 0.205, 0.437, 0.663, 0.832, 0.886, 0.932, 0.97, 1][j], z);
       const edge7 = [];
       for (let i = 0; i <= 10; i++) edge7.push(closing(i, -1));
       for (let i = 1; i < U.length - 1; i++) edge7.push(topPoint(U[i], z));
       for (let i = 10; i >= 0; i--) edge7.push(closing(i, 1));
-      surface(edge7.length - 1, 1, (u, v2, i) => v2 ? edge7[i] : pt(edge7[i][0], waist(z)), dir, PAINT);
+      surface(edge7.length - 1, 1, (u, v2, i) => v2 ? edge7[i] : pt(edge7[i][0], waist(z)), dir, PAINT2);
       if (back2) {
         strip(-0.318, 0.318, 0.762, 0.844, 9e-3, CLAD, 18);
         strip(-0.334, 0.334, 0.846, 0.856, 0.015, HUB, 18);
@@ -24071,11 +24677,11 @@ float roadTraffic(vec3 pos) {
         surface(32, 4, (u, v2) => {
           const x = (2 * u - 1) * 0.719, d2 = 2.181 + 0.107 * v2;
           return [x, crown(Math.min(inset(d2), Math.abs(x)), d2) + 0.027 * (1 - u * u * (1 - u) * (1 - u)) * Math.sin(v2 * Math.PI) * smooth2((0.72 - Math.abs(x)) / 0.088), corner(x, 1, d2)];
-        }, axis, PAINT);
+        }, axis, PAINT2);
         surface(14, 12, (u, v2) => {
           const x = 0.032 * Math.cos(u * tau2) * (1 - v2), d2 = 0.606 + 0.117 * v2 + 0.111 * (1 - v2) * Math.sin(u * tau2);
           return [x, top(d2) - 3e-3 + 0.087 * v2, d2];
-        }, (u, v2) => [Math.cos(u * tau2), 0.2, Math.sin(u * tau2)], PAINT);
+        }, (u, v2) => [Math.cos(u * tau2), 0.2, Math.sin(u * tau2)], PAINT2);
       } else {
         const grille = (v2) => 0.48 - 0.128 * smooth2((0.42 - v2) / 0.42) - 0.075 * smooth2((v2 - 0.5) / 0.5);
         surface(30, 12, (u, v2) => pt((2 * u - 1) * grille(v2), 0.277 + 0.418 * v2, 9e-3), dir, DARK);
@@ -24108,13 +24714,13 @@ float roadTraffic(vec3 pos) {
     }
     const wheelStart = mat.length;
     for (const s31 of [-1, 1]) for (const z of [wheel.zf, wheel.zr]) {
-      const at4 = (angle2, r, x) => [s31 * x, 0.33 + r * Math.cos(angle2), z + r * Math.sin(angle2)];
+      const at5 = (angle2, r, x) => [s31 * x, 0.33 + r * Math.cos(angle2), z + r * Math.sin(angle2)];
       const face4 = [s31, 0, 0], back2 = [-s31, 0, 0];
       const band4 = (r02, x02, r1, x1, m, tangent = false) => {
         surface(
           40,
           1,
-          (u, v2) => at4(u * tau2, mix3(r02, r1, v2), mix3(x02, x1, v2)),
+          (u, v2) => at5(u * tau2, mix3(r02, r1, v2), mix3(x02, x1, v2)),
           tangent ? (u, v2) => [0, Math.cos(u * tau2), Math.sin(u * tau2)] : x1 < 0.7 ? back2 : face4,
           m
         );
@@ -24141,12 +24747,12 @@ float roadTraffic(vec3 pos) {
           const spoke = (u, v2, i, j) => {
             const angle2 = a + d * (0.108 + 0.167 * v2) + (u - 0.5) * mix3(0.38, 0.093, v2) + 0.195 * v2;
             const x = [0.859, 0.882, 0.886, 0.875, 0.855][i] + 8e-3 * v2 - 0.019 * Math.sin(Math.PI * v2);
-            return at4(angle2, 0.058 + 0.153 * v2, x);
+            return at5(angle2, 0.058 + 0.153 * v2, x);
           };
           surface(4, 6, spoke, face4, (u, v2, i) => i === 0 || i === 3 ? CLAD : HUB);
         }
         surface(8, 1, (u, v2) => {
-          const q = at4(a, 0.042, 0.891);
+          const q = at5(a, 0.042, 0.891);
           q[1] += 7e-3 * v2 * Math.cos(u * tau2);
           q[2] += 7e-3 * v2 * Math.sin(u * tau2);
           return q;
@@ -25769,7 +26375,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     return g;
   }
   function bough(rows6, idx, b2, q, k) {
-    const at4 = rows6.length, p = corners(b2, BROAD), e2 = q && corners(q, PINE), middle = (c2) => [0, 1, 2].map((n6) => c2.reduce((s31, v2) => s31 + v2.P.getComponent(n6), 0) / 4);
+    const at5 = rows6.length, p = corners(b2, BROAD), e2 = q && corners(q, PINE), middle = (c2) => [0, 1, 2].map((n6) => c2.reduce((s31, v2) => s31 + v2.P.getComponent(n6), 0) / 4);
     const M2 = middle(p), M22 = e2 ? middle(e2) : [0, 6, 0];
     for (let i = 0; i < 4; i++) rows6.push({
       P: p[i].P.toArray(),
@@ -25784,7 +26390,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       c2: e2 ? e2[i].c : PINE.col,
       M2: M22
     });
-    idx.push(at4, at4 + 1, at4 + 3, at4, at4 + 3, at4 + 2);
+    idx.push(at5, at5 + 1, at5 + 3, at5, at5 + 3, at5 + 2);
   }
   function timber(rows6, idx, A2, B2) {
     function spike(broad2, needle) {
@@ -25861,7 +26467,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       if (a.aPart.array[j] !== 2) continue;
       if (!seen.has(j)) {
         seen.set(j, rows6.length);
-        const at4 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3)), P4 = at4("position"), N3 = at4("normal"), c2 = at4("aCol");
+        const at5 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3)), P4 = at5("position"), N3 = at5("normal"), c2 = at5("aCol");
         rows6.push({ P: P4, N: N3, c: c2, part: 2, uv: [-1, -1], P2: P4, N2: N3, c2 });
       }
       idx.push(seen.get(j));
@@ -25876,13 +26482,13 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       const i = k * 7 % CARDS;
       bough(rows6, idx, A2[i], B2[i], k);
     }
-    const at4 = rows6.length, bark = [0.07, 0.052, 0.036];
+    const at5 = rows6.length, bark = [0.07, 0.052, 0.036];
     for (let i = 0; i < 3; i++) for (const [y, w] of [[-0.4, 0.4], [6.4, 0.18]]) {
       const t = i * 2.0944, P4 = [Math.cos(t) * w, y, Math.sin(t) * w], N3 = [Math.cos(t), 0, Math.sin(t)];
       rows6.push({ P: P4, N: N3, c: bark, part: 2, uv: [-1, -1], P2: P4, N2: N3, c2: bark });
     }
     for (let i = 0; i < 3; i++) {
-      const p = at4 + 2 * i, q = at4 + 2 * ((i + 1) % 3);
+      const p = at5 + 2 * i, q = at5 + 2 * ((i + 1) % 3);
       idx.push(p, p + 1, q + 1, p, q + 1, q);
     }
     return pack(rows6, true, idx);
@@ -26058,13 +26664,13 @@ vec3 farBough(vec3 p, float d, float pine) {
     const head = new DataView(data);
     if (head.byteLength < 12 || head.getUint32(0) !== magic || head.getUint16(4, true) !== width3 || head.getUint16(6, true) !== height2 || head.getUint8(8) !== levels || head.getUint8(9) !== channels || head.getUint16(10) !== 1026) throw Error("Invalid canopy sheet");
     const images = [];
-    let at4 = 12;
+    let at5 = 12;
     for (let k = 0; k < levels; k++) {
       const w = width3 >> k, h = height2 >> k;
-      images.push({ data: new Uint8Array(data, at4, w * h * channels), width: w, height: h });
-      at4 += w * h * channels;
+      images.push({ data: new Uint8Array(data, at5, w * h * channels), width: w, height: h });
+      at5 += w * h * channels;
     }
-    if (at4 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
+    if (at5 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
     const image = images[0];
     const format = channels === 2 ? bi : on;
     const tex = new an(image.data, width3, height2, format, cn);
@@ -26416,14 +27022,14 @@ vec3 farBough(vec3 p, float d, float pine) {
       const tip = radial(theta, 1.925 - 0.128 * j, root.y + 2.18 + 0.325 * j);
       const axis = tip.clone().sub(root).normalize();
       const tangent = radial(theta + Math.PI * 0.5, 1, 0);
-      const at4 = first + 4 * (1 + j);
+      const at5 = first + 4 * (1 + j);
       for (let k = 0; k < 3; k++) {
         const n6 = tangent.clone().applyAxisAngle(axis, k * 2 * Math.PI / 3);
-        put(N3, at4 + k, n6);
-        put(P4, at4 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
+        put(N3, at5 + k, n6);
+        put(P4, at5 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
       }
-      put(P4, at4 + 3, tip);
-      put(N3, at4 + 3, axis);
+      put(P4, at5 + 3, tip);
+      put(N3, at5 + 3, axis);
       for (let k = 0; k < 3; k++) {
         const start = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
         const az2 = theta + [-0.779, 0.641, 0.08][k] + 0.151 * Math.sin(3.41 * j + 0.51);
@@ -26740,17 +27346,17 @@ vec3 farBough(vec3 p, float d, float pine) {
   var sites = /* @__PURE__ */ new WeakMap();
   function wells(t) {
     if (sites.has(t)) return sites.get(t);
-    const a = t.mesh.geometry.attributes.position.data, p = a.array, list = [];
+    const a = t.mesh.geometry.attributes.position.data, p = a.array, list2 = [];
     const sn4 = -t.center[2] / R, co3 = -t.center[1] / R;
     if (a.stride === 13) for (let k = 0; k < p.length; k += 39) {
       if (p[k + 12] !== -4) continue;
       const x = (p[k] + p[k + 13] + p[k + 26]) / 3;
       const y = (p[k + 1] + p[k + 14] + p[k + 27]) / 3;
       const z = (p[k + 2] + p[k + 15] + p[k + 28]) / 3;
-      list.push(x + edge / 2, edge / 2 + R * Math.atan2(sn4 * y - co3 * z, R - (co3 * y + sn4 * z)));
+      list2.push(x + edge / 2, edge / 2 + R * Math.atan2(sn4 * y - co3 * z, R - (co3 * y + sn4 * z)));
     }
-    sites.set(t, list);
-    return list;
+    sites.set(t, list2);
+    return list2;
   }
   function linkBeds(data, tile2) {
     const pts = tile2.beds;
@@ -26758,9 +27364,9 @@ vec3 farBough(vec3 p, float d, float pine) {
       const x = pts[k] + tile2.x, y = pts[k + 1] + tile2.y;
       const i = Math.floor(x), j = Math.floor(y);
       if (i < 0 || i >= n2 || j < 0 || j >= n2) continue;
-      const at4 = 4 * (j * n2 + i);
-      if (!data[at4 + 2]) continue;
-      const X2 = 32 * i + (data[at4 + 2] & 127) - 48, Y3 = 32 * j + (data[at4 + 3] & 127) - 48;
+      const at5 = 4 * (j * n2 + i);
+      if (!data[at5 + 2]) continue;
+      const X2 = 32 * i + (data[at5 + 2] & 127) - 48, Y3 = 32 * j + (data[at5 + 3] & 127) - 48;
       const dx3 = Math.round((x - X2 / 32) * 64), dy3 = Math.round((y - Y3 / 32) * 64);
       const d = dx3 * dx3 + dy3 * dy3;
       if (d > 104 * 104) continue;
@@ -27372,6 +27978,330 @@ vec3 tradingRoom(vec2 origin,vec2 ray,vec2 px,float depthView,float len,float ri
         warpGlass=mix(warpGlass,.5-fract(wh*7.31+wh2*3.17),sashK);
       }
 `
+  );
+
+  // src/front_walks.js
+  var DEEP = 13.5;
+  var REACH2 = DEEP + 1;
+  var FRONT_SHARE = (
+    /* glsl */
+    `
+// How much of the paving round a point is a sidewalk in front of shops (front_walks.js)
+float frontShare(vec2 loc) {
+  vec2 q = loc / uSize * (uRoadT - 1.0), f = fract(q);
+  ivec2 hi = ivec2(int(uRoadT) - 1), a = clamp(ivec2(floor(q)), ivec2(0), hi), b = min(a + 1, hi);
+  int l = int(uPave);
+  return mix(mix(texelFetch(uRoadK, ivec3(a, l), 0).g, texelFetch(uRoadK, ivec3(b.x, a.y, l), 0).g, f.x),
+             mix(texelFetch(uRoadK, ivec3(a.x, b.y, l), 0).g, texelFetch(uRoadK, ivec3(b, l), 0).g, f.x), f.y);
+}`
+  );
+  var FRONT_WALK = (
+    /* glsl */
+    `
+  if (uPave > -0.5 && max(lcPave, walk) > 0.0 && slabQ.y > -1e2) {
+    float fa = max(fp, 0.02) * 0.4, fs = smoothstep(0.5 - fa, 0.5 + fa, frontShare(vLoc)), frontK = lcPave * (1.0 - paved) * fs;
+    walkConc = max(walkConc, fs);                    // (and the street's own walk before the shops)
+    if (frontK > 0.0) {
+      // (joints 1.52 m apart along the street, by its own metres, and out from its edge)
+      vec2 sq = vec2(slabQ.x, slabQ.y / 1.524), off = abs(fract(sq + 0.5) - 0.5) * 1.524;
+      float jl = 1.0 - smoothstep(0.004, 0.010 + 0.7 * fp, min(off.x, off.y));
+      frontSlab = (hash2(ivec2(floor(sq)) + ivec2(3, 71)) - 0.5) * frontK * (1.0 - walk) * (1.0 - smoothstep(0.25, 0.9, fp));
+      joint = max(joint, jl * frontK * clamp(0.016 / max(fp, 0.004), 0.0, 1.0));
+      walk = max(walk, frontK);
+    }
+  }`
+  );
+
+  // src/quincy_market.js
+  var ft = 0.3048;
+  var center = 74.5 * ft / 2;
+  var half = 535 * ft / 2;
+  var wall = 50 * ft / 2;
+  var depth = 55 * ft / 2;
+  var ax2 = 35 * ft;
+  var az = 25 * ft;
+  var peak = 77 * ft;
+  var portico = half - 4.4;
+  var { PI, sin, cos } = Math;
+
+  // src/footprint.js
+  function footprintPolygon(reg, l, k) {
+    const real = reg.real, id2 = l[k + 14];
+    let pts = null, rings = null;
+    if (real && id2 < real.n && real.off[id2 + 1] > real.off[id2]) {
+      const dv2 = real.dv, o = real.base + real.off[id2], nv2 = dv2.getUint8(o);
+      if (nv2 >= 3) {
+        const mx2 = reg.x0 + dv2.getInt32(o + 4, true) * 0.01, my2 = reg.y0 + dv2.getInt32(o + 8, true) * 0.01, a = dv2.getInt16(o + 12, true) / 1e4;
+        const ca2 = Math.cos(a), sa2 = Math.sin(a), nh2 = dv2.getUint8(o + 3);
+        const all2 = [], at5 = [0];
+        for (let i = 0; i < nv2; i++) all2.push(dv2.getInt16(o + 16 + i * 4, true) * 0.025, dv2.getInt16(o + 18 + i * 4, true) * 0.025);
+        if (nh2) {
+          let p = o + 16 + nv2 * 4;
+          for (let s31 = 0, ns2 = dv2.getUint8(o + 1); s31 < ns2; s31++) p += 10 + dv2.getUint8(p + 9) * 6 + (dv2.getUint8(p + 8) & 64 ? 2 : 0);
+          for (let h = 0; h < nh2; h++) {
+            const m = dv2.getUint8(p);
+            p += 1;
+            if (m >= 3) {
+              at5.push(all2.length / 2);
+              for (let i = 0; i < m; i++) all2.push(dv2.getInt16(p + i * 4, true) * 0.025, dv2.getInt16(p + 2 + i * 4, true) * 0.025);
+            }
+            p += m * 4;
+          }
+        }
+        pts = new Float64Array(all2.length);
+        for (let i = 0; i < all2.length; i += 2) {
+          pts[i] = mx2 + ca2 * all2[i] - sa2 * all2[i + 1];
+          pts[i + 1] = my2 + sa2 * all2[i] + ca2 * all2[i + 1];
+        }
+        if (at5.length > 1) {
+          at5.push(all2.length / 2);
+          rings = at5;
+        }
+      }
+    }
+    if (!pts) {
+      const mx2 = l[k], my2 = l[k + 1], hu = l[k + 2] / 2, hv2 = l[k + 3] / 2, ca2 = Math.cos(l[k + 4]), sa2 = Math.sin(l[k + 4]);
+      pts = new Float64Array(8);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([su, sv2], i) => {
+        pts[i * 2] = mx2 + ca2 * su * hu - sa2 * sv2 * hv2;
+        pts[i * 2 + 1] = my2 + sa2 * su * hu + ca2 * sv2 * hv2;
+      });
+    }
+    const n6 = pts.length / 2, no2 = rings ? rings[1] : n6;
+    let area2 = 0, cx2 = 0, cy2 = 0;
+    for (let i = 0; i < no2; i++) {
+      const j = (i + 1) % no2;
+      area2 += pts[i * 2] * pts[j * 2 + 1] - pts[j * 2] * pts[i * 2 + 1];
+      cx2 += pts[i * 2];
+      cy2 += pts[i * 2 + 1];
+    }
+    if (Math.abs(area2) < 0.5) return null;
+    if (area2 < 0) {
+      for (let i = 0, j = no2 - 1; i < j; i++, j--) {
+        const tx2 = pts[i * 2], ty2 = pts[i * 2 + 1];
+        pts[i * 2] = pts[j * 2];
+        pts[i * 2 + 1] = pts[j * 2 + 1];
+        pts[j * 2] = tx2;
+        pts[j * 2 + 1] = ty2;
+      }
+    }
+    cx2 /= no2;
+    cy2 /= no2;
+    let rad = 0;
+    for (let i = 0; i < no2; i++) rad = Math.max(rad, Math.hypot(pts[i * 2] - cx2, pts[i * 2 + 1] - cy2));
+    return { pts, n: n6, cx: cx2, cy: cy2, rad, rings };
+  }
+
+  // src/fence_rows.js
+  var PICKET = 3;
+  var BOARD = 4;
+  var BARS = 5;
+  var FENCE_KIND = { [PICKET]: { pitch: 0.15, most: 28 }, [BOARD]: { pitch: 0.142, most: 30 }, [BARS]: { pitch: 0.127, most: 34 } };
+
+  // src/porch_plan.js
+  var PITCH2 = 12;
+  var WOOD = 1;
+  var TURNED = 2;
+  var LATTICE = 3;
+  var IRON = 4;
+  var STAIR = 5;
+  var COLUMN = 6;
+  var CASING = 7;
+  var STEPS = 8;
+  var DECK2 = 9;
+  var CHAIR = 10;
+  var LEFT = 1;
+  var RIGHT = 2;
+  var METAL = 4;
+  var BASE2 = 8;
+  var CAP = 16;
+  var LINKED = 32;
+
+  // src/houses.js
+  var CLS = { HOUSE: 0, CAPE: 1, RANCH: 2, TRIPLE: 3, GARAGE: 4, BARN: 5, APART: 6, COMM: 7, INDUS: 8, CHURCH: 9, CIVIC: 10, TOWER: 11, CANOPY: 12, RETAIL: 13, ROW: 14, MULTI: 15 };
+  var MAT = {
+    WALL: 0,
+    ROOF: 1,
+    TRIM: 2,
+    FLATROOF: 3,
+    BRICK: 4,
+    CONCRETE: 5,
+    DECK: 6,
+    RAIL: 7,
+    METAL: 8,
+    GLASSBOX: 9,
+    ASPHALT: 10,
+    CAR: 11,
+    CARDARK: 12,
+    CARGLASS: 13,
+    CARPALE: 14,
+    CARTAIL: 15,
+    ROADWAY: 16,
+    TRACK: 17,
+    TUNROAD: 18,
+    TUNWALL: 19,
+    // the engineered coast (coast.js): seawalls of poured concrete, of granite blocks, of timber, of steel sheet piling;
+    // armour stone (revetments, groins, jetties, breakwaters); a pier's deck planks; piles
+    SEACONC: 20,
+    SEASTONE: 21,
+    TIMBER: 22,
+    SHEETPILE: 23,
+    ARMOR: 24,
+    PLANKS: 25,
+    PILE: 26,
+    // water falling over a dam's spillway (dams.js); a solar panel (solar.js); a church's steeple (steeples.js)
+    FALLS: 27,
+    SOLAR: 28,
+    STEEPLE: 29,
+    // a shop's sign (shopSigns, HOUSE_FS); a shrub planted along a home's front (site, HOUSE_FS)
+    SIGN: 30,
+    SHRUB: 31,
+    MULCH: 32,
+    // a front fence's panel and its posts (site, fence; HOUSE_FS)
+    FENCE: 33,
+    FENCEPOST: 34,
+    // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
+    AC: 35,
+    DISH: 36,
+    CART: 37,
+    // a shop's awning (awnings; HOUSE_FS)
+    AWNING: 38,
+    CIVIC_DETAIL: 39
+  };
+  var BREC = 12;
+  function cellBuildings(reg, cx2, cy2) {
+    if (!reg || !reg.nBld || cx2 < 0 || cy2 < 0 || cx2 >= reg.cells || cy2 >= reg.cells) return null;
+    const c2 = cy2 * reg.cells + cx2, a = reg.bCell[c2], n6 = reg.bCell[c2 + 1] - a;
+    if (n6 <= 0) return null;
+    const out = new Float32Array(n6 * 16), b2 = reg.b;
+    for (let i = 0; i < n6; i++) {
+      const o = (a + i) * BREC, k = i * 16;
+      out[k] = reg.x0 + (b2[o] | b2[o + 1] << 8) * 0.2;
+      out[k + 1] = reg.y0 + (b2[o + 2] | b2[o + 3] << 8) * 0.2;
+      const wq = b2[o + 4] / 16, dq = b2[o + 5] / 16, hq = b2[o + 7] / 16;
+      out[k + 2] = wq * wq;
+      out[k + 3] = dq * dq;
+      out[k + 4] = b2[o + 6] / 256 * Math.PI;
+      out[k + 5] = hq * hq;
+      const cb = b2[o + 8], lb = b2[o + 9];
+      out[k + 6] = cb & 15;
+      out[k + 7] = cb >> 4 & 3;
+      out[k + 8] = cb >> 6 & 3;
+      out[k + 9] = lb & 63;
+      out[k + 10] = lb >> 6 & 1;
+      out[k + 11] = lb >> 7 & 1;
+      out[k + 12] = b2[o + 10] & 7;
+      out[k + 13] = b2[o + 11];
+      out[k + 14] = a + i;
+      out[k + 15] = reg.roof ? reg.roof[a + i] : 0;
+    }
+    return out;
+  }
+  var CAR_MAT = [MAT.CAR, MAT.CARGLASS, MAT.CARDARK, MAT.CARDARK, MAT.CARPALE, MAT.CARPALE, MAT.CARTAIL, MAT.CARPALE, MAT.CARDARK];
+  var SIGNED = new Uint8Array(16);
+  for (const c2 of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c2] = 1;
+  var DOORSTEP = { [CLS.APART]: 1, [CLS.COMM]: 1, [CLS.CIVIC]: 1, [CLS.TOWER]: 1, [CLS.RETAIL]: 1 };
+  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
+  var AC_SHARE = { [CLS.TRIPLE]: 0.18, [CLS.MULTI]: 0.13, [CLS.APART]: 0.1, [CLS.ROW]: 0.06, [CLS.HOUSE]: 0.04, [CLS.CAPE]: 0.03, [CLS.RANCH]: 0.03 };
+  var DISH_SHARE = { [CLS.TRIPLE]: 0.14, [CLS.MULTI]: 0.09, [CLS.APART]: 0.06, [CLS.HOUSE]: 0.05, [CLS.CAPE]: 0.04, [CLS.RANCH]: 0.04, [CLS.ROW]: 0.03 };
+  var DISH_AZ = 220 * Math.PI / 180;
+  var DISH_EL = 36 * Math.PI / 180;
+  var PLANT = { [CLS.HOUSE]: 0.85, [CLS.CAPE]: 0.85, [CLS.RANCH]: 0.9, [CLS.TRIPLE]: 0.4, [CLS.ROW]: 0.3, [CLS.MULTI]: 0.6 };
+  function parseReal(buf) {
+    const dv2 = new DataView(buf);
+    if (dv2.getUint32(0, true) !== 860113986) throw new Error("bad building file");
+    const n6 = dv2.getUint32(4, true);
+    return { n: n6, off: new Uint32Array(buf.slice(8, 8 + (n6 + 1) * 4)), dv: dv2, base: 8 + (n6 + 1) * 4 };
+  }
+  var _p3a = new Float64Array(3);
+  var _p3b = new Float64Array(3);
+
+  // src/block_fronts.js
+  var BLOCK_GRID = (
+    /* glsl */
+    `
+    float gridW = bw;
+    bool blockWall = (wallBits & ${BLOCK}) != 0, partyWall = (wallBits & ${PARTY}) != 0, tall = blockWall && (fl > 0.5 || !shop), rearWall = (wallBits & ${REAR}) != 0;
+    int blockS = int(seed + 0.5);
+    if (tall) {
+      nb = max(1.0, floor((len - 0.4) / (vBay > 0.05 ? vBay : (2.05 + 0.1 * float(blockS % 6)) * (rearWall ? 1.4 : 1.0)) + 0.5)); bw = len / nb;
+      bi = min(floor(u / bw), nb - 1.0); bu = u - (bi + 0.5) * bw;
+    }`
+  );
+  var BLOCK_PANE = (
+    /* glsl */
+    `
+    float blockTop = head;
+    int blockHead = 0;
+    bool blockRound = false;
+    if (tall) {
+      ww = min(0.47, bw * 0.5 - 0.20); head = min(fh - 0.55, 2.95); sill = max(0.60, head - 2.15); blockTop = head;
+      int hk = (blockS * 37 + 11) & 15;
+      blockHead = hk < 5 ? 0 : (hk < 10 ? 1 : (hk < 13 ? 2 : 3));
+      if (rearWall && blockHead > 1) blockHead = 3 - blockHead;                // (no stone hoods or caps there)
+      if (clad == 0 || clad == 5) blockHead = 0;
+      blockRound = !rearWall && blockHead > 0 && fl > levels - 1.5 && levels > 2.5 && ((blockS * 13 + 5) & 15) < 5;
+      if (blockRound) head -= ww - sqrt(max(ww * ww - bu * bu, 0.0));
+      else if (blockHead == 1 || blockHead == 2) head -= 0.14 * min(1.0, bu * bu / (ww * ww));
+    }`
+  );
+  var BLOCK_BLANK = (
+    /* glsl */
+    `
+    float partyLit = partyWall ? step(0.58, wh) * smoothstep(0.0, 0.25, dark) : 1.0;
+    if (partyWall && partyLit <= 0.0) hasWin = false;`
+  );
+  var BLOCK_WALL = (
+    /* glsl */
+    `
+    if (partyWall) { gw *= partyLit; frame = 0.0; lintel = 0.0; band = 0.0; }
+    if (tall) {
+      band = 0.0;
+      if (hasWin && (clad == 1 || clad == 2 || clad == 6)) {
+        lintel = 0.0;
+        frame = box2(wp, vec2(-ww - 0.045, sill - 0.02), vec2(ww + 0.045, head + 0.045), px) - gw;
+        int sk = blockS % 3;
+        vec3 stoneC = (sk == 0 ? vec3(0.37, 0.365, 0.355) : (sk == 1 ? vec3(0.235, 0.15, 0.115) : vec3(0.49, 0.455, 0.38))) * (0.88 + 0.24 * vnoise(wp * 6.0 + seed));
+        alb = mix(alb, stoneC, box2(wp, vec2(-ww - 0.11, sill - 0.15), vec2(ww + 0.11, sill - 0.02), px));
+        alb *= 1.0 - 0.40 * daySurface * detailK * box2(wp, vec2(-ww - 0.11, sill - 0.25), vec2(ww + 0.11, sill - 0.15), px);
+        // over the opening: how far this point is above its head, measured square to a round one
+        float over = blockRound && fv > blockTop - ww ? length(vec2(bu, fv - blockTop + ww)) - ww : fv - head;
+        float side = blockRound ? (fv > blockTop - ww ? 0.0 : 1e3) : abs(bu) - ww;
+        if (blockHead == 0 || blockHead == 3) alb = mix(alb, stoneC, box2(wp, vec2(-ww - 0.16, blockTop + 0.02), vec2(ww + 0.16, blockTop + 0.27), px));
+        else {
+          float wide = 1.0 - seg(side, 0.13, 1e3, px.x);
+          float ring = seg(over, 0.045, 0.27, px.y) * wide;
+          float run = blockRound ? atan(bu, fv - blockTop + ww) * (ww + 0.15) : wp.x;
+          float onEnd = (1.0 - seg(abs(fract(run / 0.076) - 0.5), 0.0, 0.42, px.x / 0.076)) * (1.0 - smoothstep(0.02, 0.05, px.x));
+          alb *= 1.0 - ring * (0.08 + 0.26 * onEnd * daySurface);
+          if (blockHead == 2) {
+            // the hood: a stone roll round the arch, light along its top, its shade on the brick below
+            float roll = seg(over, 0.20, 0.33, px.y) * (1.0 - seg(side, 0.19, 1e3, px.x));
+            alb = mix(alb, stoneC * (1.0 + daySurface * detailK * (0.30 * seg(over, 0.29, 0.33, px.y) - 0.30 * seg(over, 0.20, 0.23, px.y))), roll);
+            alb *= 1.0 - 0.42 * daySurface * detailK * seg(over, 0.13, 0.20, px.y) * (1.0 - seg(side, 0.19, 1e3, px.x));
+          }
+        }
+      }
+      // corbel teeth under a brick cornice
+      int topK = (blockS * 23 + 9) & 15;
+      if (clad == 1 && (wallBits & ${CORNICE}) != 0 && topK > 8 && topK < 14) {
+        float under = eave - v - 0.86 * clamp(0.62 + eave / 30.0, 0.8, 1.2);
+        float tooth = seg(abs(fract(u / 0.30) - 0.5), 0.0, 0.25, px.x / 0.30);
+        alb *= 1.0 - daySurface * detailK * 0.38 * seg(under, 0.0, 0.17, px.y) * (1.0 - tooth);
+      }
+    }`
+  );
+  var BLOCK_NIGHT = (
+    /* glsl */
+    `
+      if (tall) pLit *= clamp((cls == 13 ? 0.1216 * fh : 1.792 / gridW) / max(2.0 * ww * (blockTop - sill) / bw, 0.01), 0.1, 1.0);`
+  );
+  var BLOCK_FAR = (
+    /* glsl */
+    `
+          if ((cls == 6 || cls == 7 || cls == 13) && millBay > 2.0 && millBay < 2.6 && (cls == 6 || aboveBase > fh)) {
+            ww = min(0.47, bw * 0.5 - 0.20); head = min(fh - 0.55, 2.95); sill = max(0.60, head - 2.15);
+          }`
   );
 
   // src/road_finish.js
@@ -29977,6 +30907,12 @@ uniform sampler2DArray uGndTex;   // grass, forest floor, soil, waves and option
 ${FREEDOM_WALK}
 ${WAVE_FIELD}
 ${BANK_FACE}
+// What a kind of land cover is, in shares that can be mixed where two meet: the woods' floor, marsh, beach, bare soil; how much
+// of it is conifers; and whether it is a lawn, or a field or marsh that takes its tone straight from the photographs
+vec4 lcKind(int c) { return vec4((c >= 6 && c <= 8) || c == 10 ? 1.0 : c == 9 || c == 11 ? 0.55 : 0.0, c == 11 || c == 12 ? 1.0 : 0.0, c == 13 ? 1.0 : 0.0, c == 14 ? 1.0 : 0.0); }
+float lcConifer(int c) { return c == 7 ? 0.95 : c == 8 ? 0.5 : c == 10 ? 0.35 : 0.04; }
+float lcGrass(int c) { return c == 2 || c == 16 || c == 17 ? 1.0 : 0.0; }
+float lcField(int c) { return (c >= 3 && c <= 5) || c == 12 ? 1.0 : 0.0; }
 ${SURVEY}
 uniform sampler2DArray uMatTex;   // the surface set: asphalt is layer 2, concrete 3, granite 4
 ${FLOOR2}
@@ -30054,6 +30990,7 @@ float pavedShare(vec2 loc) {
   return mix(mix(texelFetch(uRoadK, ivec3(a, l), 0).r, texelFetch(uRoadK, ivec3(b.x, a.y, l), 0).r, f.x),
              mix(texelFetch(uRoadK, ivec3(a.x, b.y, l), 0).r, texelFetch(uRoadK, ivec3(b, l), 0).r, f.x), f.y);
 }
+${FRONT_SHARE}
 // A road texel (worker.js: metres right of the centre line, half width, phase in 12.192 m cycles, and the direction
 // the phase grows in, the offset growing to its right; above 6.5 none) carried d metres to a point along its own road:
 // the offset, half width and phase there
@@ -30289,6 +31226,7 @@ void main() {
   int surf = 0; vec2 surfQ = vec2(0.0), surfSpan = vec2(12.192, 1e6);    // a street's own surface (roadSurface), and where on it
   float streetEdge = 1e3;                           // metres outside the streets' paving (in reach of the road texture)
   float gravelK = 0.0;                              // 1 where the inventory gives the street gravel shoulders
+  vec2 slabQ = vec2(0.0, -1e3); float frontSlab = 0.0;                  // where a point lies along its street, in slabs of 1.52 m, and out from its edge
   float closeK = uGround.y * surfaceDaylight() * (1. - uWinter) * (1. - smoothstep(30., 66., dist));      // near the camera by day (ground_plates.js)
   vec3 markCol = vec3(0.0), bedCol = vec3(0.0), airLamp = vec3(0.0);
   const vec3 yellow = vec3(0.78, 0.55, 0.06), white = vec3(0.82);
@@ -30362,8 +31300,7 @@ void main() {
       nbf += wi * (L4[i].a > 0.0 ? L4[i].a * 255.0 / 32.0 : fi);
       ccf += wi * float(int(L4[i].b * 255.0 + 0.5) >> 4) / 15.0;
       if (L4[i].r > 0.0) { tbs += wi * L4[i].r; tbw += wi; }      // (and the tone, where it is known: no texel steps)
-      int shb = int(J4[i].a * 255.0 + 0.5);
-      rsf += wi * float(shb & 15) * 0.25; lsf += wi * float(shb >> 4) * 0.25;
+      rsf += wi * J4[i].a * 6.375; lsf += wi * Q4[i].a * 6.375;      // (fortieths of a metre)
     }
     rf.xyz /= rf.w;
     nlf /= rf.w; nbf /= rf.w; ccf /= rf.w; rsf /= rf.w; lsf /= rf.w;
@@ -30459,6 +31396,7 @@ void main() {
       if (R4[own].a <= 6.5) { vec2 rn = vec2(sin(R4[own].a), -cos(R4[own].a)); across = abs(dot(rn, trackDx)) + abs(dot(rn, trackDy)); }
       float aa = clamp(across, 0.03, spanM);
       float edge = dc - hw, edge0 = edge;
+      slabQ = vec2(phs * 8.0, edge0);
       if (style != 3) {
         // a street's paving, shoulders, kerbs and sidewalks follow the edge of all the streets' paving together, read
         // from the four texels round the point like a distance (the lines still follow this street's own centre).  Near
@@ -30694,9 +31632,13 @@ ${TRACK_GROUND}
   float lawnMix = 0., lawnGain = 0.;
   float lcPaveS = -1.0;                 // the paving's share where squares of it are near (below), else -1
   float vergeK = 0.;
+  // (the kinds of the four square metres round the point and their shares: the one kind, unless they are mixed below)
+  ivec4 lcq = ivec4(0);
+  vec4 lcw = vec4(1.0, 0.0, 0.0, 0.0);
   if (kLc > 0.0) {
     // a nudge of up to half a metre breaks the square metres into ragged edges close up
     vec2 jit = (vec2(fineNoise(ml, 40.0, 17), fineNoise(ml, 40.0, 171)) - 0.5) * 1.1 * (1.0 - smoothstep(0.8, 2.5, fp));
+    ivec4 lcFour; vec2 lcAtIn;            // (the four square metres round the point, and where between their middles it lies)
     vec4 groundCell = texture2D(uLc, vLoc / uSize);
     rootBytes = groundCell.ba;
     int lc0 = int(groundCell.r * 255.0 + 0.5);
@@ -30710,6 +31652,7 @@ ${TRACK_GROUND}
       ivec2 liq = ivec2(floor(ltq));
       int c00 = int(texelFetch(uLc, clamp(liq, ivec2(0), lhi), 0).r * 255.0 + 0.5), c10 = int(texelFetch(uLc, clamp(liq + ivec2(1, 0), ivec2(0), lhi), 0).r * 255.0 + 0.5);
       int c01 = int(texelFetch(uLc, clamp(liq + ivec2(0, 1), ivec2(0), lhi), 0).r * 255.0 + 0.5), c11 = int(texelFetch(uLc, clamp(liq + ivec2(1, 1), ivec2(0), lhi), 0).r * 255.0 + 0.5);
+      lcFour = ivec4(c00, c10, c01, c11); lcAtIn = lf;
       float q00 = c00 == 1 ? 1.0 : 0.0, q10 = c10 == 1 ? 1.0 : 0.0, q01 = c01 == 1 ? 1.0 : 0.0, q11 = c11 == 1 ? 1.0 : 0.0;
       // (near the camera the edge is where half the ground about it is paved, which runs smooth past the corners of the
       // squares; a grass edge frays by a few centimetres over it, blade by blade)
@@ -30741,6 +31684,27 @@ ${TRACK_GROUND}
     // hay and pasture or cropland, with its crop drawn over it (fieldPattern)
     if (lc >= 64) { fcode = lc - 64; lc = (fcode >> 4) <= 1 ? 4 : 3; }
     if (lc == 0) kLc = 0.0;
+    // Where one kind of ground meets another by day they go over into each other across a metre.  Each took its colour a
+    // square metre at a time, and past the ragged edge they have near the camera a patch of scrub or meadow lay on a lawn
+    // like a piece of cut paper, stair-steps and all.  What has an edge of its own (paving, water, a court) is not mixed.
+    // (the three kinds of lawn, in the open, thin, or under trees, differ by a shade: those are mixed right up to the camera)
+    lcq = ivec4(lc);
+    float softK = surfaceDaylight(), lawns = lcGrass(lc);
+    if (softK > 0.001 && (closeK < 0.999 || lawns > 0.5) && lc > 1 && lc < 18 && lc != 15) {
+      ivec4 c4 = lcFour;
+      if (c4 != ivec4(lc)) {
+        vec2 jf = clamp(lcAtIn + jit / uSize * vec2(textureSize(uLc, 0)), 0.0, 1.0);
+        for (int i = 0; i < 4; i++) {
+          if (c4[i] >= 64) c4[i] = ((c4[i] - 64) >> 4) <= 1 ? 4 : 3;
+          if (c4[i] < 2 || c4[i] > 17 || c4[i] == 15) c4[i] = lc;
+          lawns *= lcGrass(c4[i]);
+        }
+        softK *= 1.0 - closeK * (1.0 - lawns);
+        vec2 js = mix(step(vec2(0.5), jf), smoothstep(vec2(0.04), vec2(0.96), jf), softK);
+        lcq = c4;
+        lcw = vec4((1.0 - js.x) * (1.0 - js.y), js.x * (1.0 - js.y), (1.0 - js.x) * js.y, js.x * js.y);
+      }
+    }
     // along a street's edge the street's own paving, shoulders and sidewalks decide: the 1 m squares of paving and
     // soil the survey found there step along any street that is not square to the grid (the "staircase" at gores and
     // down medians), so within a few metres of the paving the ground goes back to the 30 m cover
@@ -30749,31 +31713,32 @@ ${TRACK_GROUND}
     // and drives that lie past it (lc_clean.js streetside has put into the squares along it what lies 4 m out)
     vergeK = lc > 0 && lc < 20 ? closeK : 0.;
     if (beside < 1. && vergeK > .001) {
-      if (lc == 1) { lc = 2; lcPaveS = 1.; }
+      if (lc == 1) { lc = 2; lcPaveS = 1.; lcq = ivec4(2); lcw = vec4(1.0, 0.0, 0.0, 0.0); }
       beside = mix(beside, 1., vergeK);
     }
     kLc *= beside;
   }
   float lcPave = 0.0, lcSoil = 0.0, lcWater = 0.0, lcConc = 0.0, lcLawn = 0.0;
   if (kLc > 0.0) {
-    lcLawn = (lc == 2 || lc == 16 || lc == 17) ? kLc * (lcPaveS >= 0.0 ? 1.0 - lcPaveS : 1.0) : 0.0;
-    float fF = (lc >= 6 && lc <= 8) || lc == 10 ? 1.0 : (lc == 9 || lc == 11) ? 0.55 : 0.0;
+    vec4 kinds = lcKind(lcq.x) * lcw.x + lcKind(lcq.y) * lcw.y + lcKind(lcq.z) * lcw.z + lcKind(lcq.w) * lcw.w;
+    lcLawn = dot(lcw, vec4(lcGrass(lcq.x), lcGrass(lcq.y), lcGrass(lcq.z), lcGrass(lcq.w))) * kLc * (lcPaveS >= 0.0 ? 1.0 - lcPaveS : 1.0);
+    float fF = kinds.x;
     if(lawnGain>0.) {
       lcLawn=mix(lcLawn,kLc*lawnMix,lawnGain);
       fF=mix(fF,1.-lawnMix,lawnGain);
     }
     forest = mix(forest, fF, kLc);
-    sand = mix(sand, lc == 13 ? 1.0 : 0.0, kLc);
-    marsh = mix(marsh, (lc == 11 || lc == 12) ? 1.0 : 0.0, kLc);
+    sand = mix(sand, kinds.z, kLc);
+    marsh = mix(marsh, kinds.y, kLc);
     lcPave = lcPaveS >= 0.0 ? lcPaveS * kLc : lc == 1 ? kLc : 0.0;
-    lcSoil = (lc == 14 ? 1.0 : 0.0) * kLc;
+    lcSoil = kinds.w * kLc;
     lcWater = lc == 15 ? kLc : 0.0;
     lcConc = smoothstep(0.42, 0.62, vnoise(m / 9.0 + 5.1)) * 0.6;          // some lots and walks are concrete
   }
 
   // forest: canopy seen from afar, leaf litter underfoot (the trees themselves are geometry nearby)
   float conif = uHasCover2 > 0.5 ? cov2.g : clamp(0.22 + 0.4 * smoothstep(380.0, 850.0, h) + 0.45 * cov.b, 0.0, 1.0);
-  if (kLc > 0.0) conif = mix(conif, lc == 7 ? 0.95 : lc == 8 ? 0.5 : lc == 10 ? 0.35 : 0.04, kLc);
+  if (kLc > 0.0) conif = mix(conif, dot(lcw, vec4(lcConifer(lcq.x), lcConifer(lcq.y), lcConifer(lcq.z), lcConifer(lcq.w))), kLc);
   float cmix = smoothstep(conif - 0.25, conif + 0.25, fp >= 37.0 ? 0.5 : mix(0.5, vnoise(m / 37.0), 1.0 - smoothstep(14.0, 37.0, fp)));
   vec3 decid = vec3(0.030, 0.064, 0.018);
   if (uAutumn > 0.0) decid = autumnWoods(decid, m, h, fp);
@@ -30857,7 +31822,12 @@ ${TRACK_GROUND}
     vec3 cropC = parcel < 0.62 ? mix(vec3(0.056, 0.104, 0.026), vec3(0.078, 0.122, 0.030), nB)
                : parcel < 0.86 ? mix(vec3(0.100, 0.076, 0.046), vec3(0.122, 0.094, 0.055), nB)
                : mix(vec3(0.165, 0.140, 0.066), vec3(0.185, 0.155, 0.075), nB);
-    vec3 fc = lc == 2 ? lawnC : lc == 16 ? lawnC * vec3(0.80, 0.82, 0.78) : lc == 17 ? lawnC * vec3(0.84, 0.78, 0.70) : lc == 3 ? cropC * (0.9 + 0.2 * nC) : lc == 4 ? hayC : lc == 5 ? meadowC : fieldCol;
+    vec3 fc = vec3(0.0);
+    for (int i = 0; i < 4; i++) {
+      if (lcw[i] <= 0.0) continue;
+      int c = lcq[i];
+      fc += lcw[i] * (c == 2 ? lawnC : c == 16 ? lawnC * vec3(0.80, 0.82, 0.78) : c == 17 ? lawnC * vec3(0.84, 0.78, 0.70) : c == 3 ? cropC * (0.9 + 0.2 * nC) : c == 4 ? hayC : c == 5 ? meadowC : fieldCol);
+    }
     if(lawnGain>0. && lc>=6 && lc<=8) fc=mix(fc,lawnC*vec3(.8,.82,.78),lawnGain);
     fieldCol = mix(fieldCol, fc, kLc);
     devMask *= 1.0 - kLc;                      // the 1 m data says where the paving is
@@ -30866,7 +31836,8 @@ ${TRACK_GROUND}
   land = mix(land, devCol, devMask * (1.0 - 0.55 * forest * (1.0 - dev)));
   land = mix(land, vec3(0.115, 0.125, 0.045) * (0.8 + 0.4 * nB), marsh * (1.0 - devMask));
   land = mix(land, vec3(0.50, 0.43, 0.29) * (0.9 + 0.2 * nC), sand);
-  land = mix(land, vec3(0.15, 0.14, 0.13) * (0.8 + 0.4 * nB), steep * 0.8);
+  // (by day a bank keeps most of what grows on it, until it is steep enough for bare stone: water.js BANK_LIGHT)
+  land = mix(land, vec3(0.15, 0.14, 0.13) * (0.8 + 0.4 * nB), steep * (0.8 - 0.55 * surfaceDaylight() * (1.0 - uWinter) * (1.0 - smoothstep(45.0, 130.0, dist))));
   if (kLc > 0.0) {
     // a lot, a yard or a drive: worn asphalt of one tone (it had been patches of asphalt and concrete from a 9 m noise,
     // which mottled every lot like camouflage), lighter or darker as the photographs show the paving there taken over
@@ -30913,20 +31884,20 @@ ${APRON_EDGE}
     float kP = kN * smoothstep(30.0, 220.0, dist);
     if (uHasLc < 0.5) land = mix(land, aerN * (0.9 + 0.2 * nC), kP * 0.85);
     else if (kLc > 0.0 && lc > 1 && lc < 18 && lc != 15) {          // (paving takes its tone from them above)
-      bool fieldKind = (lc >= 3 && lc <= 5) || lc == 12;          // (and the marshes, whose grass takes its tone from them too)
-      vec3 aerX = aerN;
-      if (fieldKind && dist < 400.0) {
+      // (the fields, and the marshes, whose grass takes its tone from them too: their share of the ground here)
+      float fieldS = dot(lcw, vec4(lcField(lcq.x), lcField(lcq.y), lcField(lcq.z), lcField(lcq.w)));
+      vec3 aerX = aerN, mean = uPhotoMean[lcq.x] * lcw.x + uPhotoMean[lcq.y] * lcw.y + uPhotoMean[lcq.z] * lcw.z + uPhotoMean[lcq.w] * lcw.w;
+      if (fieldS > 0.0 && dist < 400.0) {
         float lay = aerK0 > 0.5 ? 1.0 : 0.0;
         vec3 cr = max(aerCrisp(lay > 0.5 ? aerRg : aerRg * 0.5, lay) * uAerCol.x + uAerCol.yzw, vec3(0.0));
-        aerX = mix(cr, aerN, smoothstep(250.0, 400.0, dist));
+        aerX = mix(aerN, mix(cr, aerN, smoothstep(250.0, 400.0, dist)), fieldS);
       }
       if (lc == 3) land = mix(land, aerX * (0.9 + 0.2 * nC), kN * kLc);
-      else if (fieldKind) land = mix(land, land * clamp(aerX / max(uPhotoMean[lc], vec3(0.003)), vec3(0.55), vec3(1.7)), kN * kLc);
       else {
         // (an open lawn by day right up to the camera, blades and all: turf.js; nearer in, less of the shadows the photo has on it)
-        float mown = lc == 2 ? surfaceDaylight() * (1.0 - uWinter) : 0.0;
-        vec3 seen = clamp(aerN / max(uPhotoMean[lc], vec3(0.003)), vec3(mix(0.55, 0.86, mown * (1.0 - smoothstep(30.0, 220.0, dist)))), vec3(1.7));
-        land = mix(land, land * seen, max(kP, kN * mown) * kLc * (1.0 - lcPave));      // (not what is drawn as paving there)
+        float mown = dot(lcw, vec4(equal(lcq, ivec4(2)))) * surfaceDaylight() * (1.0 - uWinter);
+        vec3 seen = clamp(aerX / max(mean, vec3(0.003)), vec3(mix(0.55, 0.86, (1.0 - fieldS) * mown * (1.0 - smoothstep(30.0, 220.0, dist)))), vec3(1.7));
+        land = mix(land, land * seen, mix(max(kP, kN * mown) * (1.0 - lcPave), kN, fieldS) * kLc);      // (not what is drawn as paving there)
       }
     }
   }
@@ -31051,7 +32022,8 @@ ${ROAD_SAND}  land = mix(land, vec3(0.115, 0.105, 0.088), shoulder * 0.7);
   land = mix(land, bedCol * (0.85 + 0.3 * nB), bed);
   // (concrete in the cities and the town centres, asphalt in the suburbs and the country towns: kerbs.js walkConc)
   float walkConc = max(smoothstep(0.50, 0.70, aux.b), smoothstep(0.86, 0.92, cov.r));
-  land = mix(land, mix(WALK_ASPH * (0.92 + 0.16 * nB), SIDEWALK * (1.0 - 0.45 * joint), walkConc), walk);
+${FRONT_WALK}
+  land = mix(land, mix(WALK_ASPH * (0.92 + 0.16 * nB), SIDEWALK * (1.0 - 0.45 * joint) * (1.0 + 0.16 * frontSlab), walkConc), walk);
   land = mix(land, KERB, kerb);
   if (surf == 2 || surf == 3 || surf == 10) mark *= 1.0 - paved;      // (no lines are painted on brick, setts or planks)
   // Rubber and sealant fill pores between the stones. The two ribbons
@@ -32645,6 +33617,7 @@ ${WOODLINE_FS}    #else
           if(splitB)fh=lowerB ? 1.25 : (vProfile.w-1.25)/vProfile.y;
           float millBay=vProfile.x;
 ${PANE_SHAPE}
+${BLOCK_FAR}
           if(lowerB) { sill=.35; head=1.05; }
           pitch.y=fh;
           uvB.y=(splitB && !lowerB) ? 1.+(aboveBase-1.25)/fh : aboveBase/fh;
@@ -33756,7 +34729,7 @@ void main() {
     // ---------------- a wall, laid out from its own length and the building's storeys
     float len = vW.x, eave = vW.y, lf = floor(vW.z / 64.0), levels = max(vW.z - lf * 64.0, 1.0), doorU = vW.w;
     int wallBits = int(lf + 0.5), flags = wallBits & 127, grille = (wallBits >> 7) & 3;      // grille: the windows' grilles (houses.js gb)
-    bool gableEnd = (flags & 1) != 0, front = (flags & 2) != 0, bigDoor = (flags & 4) != 0, shop = (flags & 8) != 0;
+    bool gableEnd = (flags & 1) != 0, front = (flags & 2) != 0, bigDoor = (flags & 4) != 0, shop = (flags & 8) != 0 && (cls != 6 || daySurface > 0.5);     // (flats over shops: their lights after dark stay the flats')
     bool plain = (flags & 16) != 0;                 // a landmark's plain part (landmarks.js): a column, a monument's shaft
     bool house = cls <= 5 || cls >= 14;
     float found = FOUND[cls];
@@ -33797,6 +34770,7 @@ ${WALL_FACE}
       if (v < ff) { fl = 0.0; fv = v; }
       else { fl = 1.0 + floor((v - ff) / fh); fv = v - ff - (fl - 1.0) * fh; }
     }
+${BLOCK_GRID}
     bool lay = (flags & 64) != 0, layWin = false;
     float layGap = 1e3;
     if (lay) {
@@ -33823,6 +34797,7 @@ ${WALL_FACE}
 ${PANE_SHAPE}
 ${CHURCH_PANE}
 ${MILL_ARCH}
+${BLOCK_PANE}
     if (split && fl < 0.5) { sill = 0.35; head = 1.05; }
     bool hasWin = inFloors && !(cls == 4 && !front && wh > 0.35) && !(cls == 5 && wh > 0.5) && !(clad == 4 && wh > 0.3) && !(house && !front && wh > 0.86);
     if (lay) {
@@ -33830,7 +34805,7 @@ ${MILL_ARCH}
       ww=min(ww,max(.14,.5*layGap-.045));
       hasWin = inFloors && layWin;
     }
-    if (cls == 13 && !front && len > 26.0) hasWin = false;      // a big store's side and back walls are blank; a shop's are not
+    if (cls == 13 && !front && len > 26.0 && !blockWall) hasWin = false;      // a big store's side and back walls are blank; a shop's are not
     float gw = 0.0, frame = 0.0, lintel = 0.0;
     vec2 wp = vec2(bu, fv);
     // storefront: glass nearly from wall to wall on the street floor
@@ -33858,7 +34833,7 @@ ${MILL_ARCH}
     bool doorBay = !plain && doorU >= 0.0 && fl < (split ? 1.5 : 0.5) && abs(du) < (lay ? dw + 0.45 : bw * 0.5) && v > found - 0.05;
     // A mapped entry can fall between the estimated bays. Reserve
     // the whole intersecting sash, independent of the fragment's u.
-    if ((wallBits & 2048) != 0 && !plain && doorU >= 0. && fl < (split ? 1.5 : .5) && v > found-.05)
+    if (((wallBits & 2048) != 0 || tall) && !plain && doorU >= 0. && fl < (split ? 1.5 : .5) && v > found-.05)
       doorBay = store ? abs(du)<dw+.31 : entryGap < ww+(house ? .92 : 1.12);
     // a transom light over the door of a row house, a two- or multi-family house or a triple-decker, in the same frame
     float transom = 0.0, tr = (!bigDoor && (cls == 3 || cls == 14 || cls == 15)) ? 0.42 : 0.0;
@@ -33904,6 +34879,7 @@ ${MILL_ARCH}
       }
       gframe -= gdoor;
     }
+${BLOCK_BLANK}
     if (hasWin) {
       gw = box2(wp, vec2(-ww, sill), vec2(ww, head), px);
       frame = box2(wp, vec2(-ww - 0.085, sill - 0.10), vec2(ww + 0.085, head + 0.10), px) - gw;
@@ -33952,6 +34928,7 @@ ${CHURCH_ARCH}
     }
     if (clad == 3 && inFloors) band = max(band, seg(fv, -0.2, 0.9, px.y) * 0.55);                    // spandrel panels on glass towers
 ${MILL_WALL}
+${BLOCK_WALL}
     // weather: rain running off each sill stains the wall under it, more stains streak down from the top of a big
     // building, and splashes darken the foot; stronger on masonry and concrete than on siding and metal, none on glass
     if (!plain && clad != 3 && clad != 7) {
@@ -34066,7 +35043,7 @@ ${WALL_HEAD}
     // much further than the houses': landmarks.js), their light shows as the far boxes' sparks (LIT_FS) instead of spread
     // over the wall, which made a far tower a glowing slab at night.  Houses, drawn within a few hundred metres, never
     // have windows that small, so they keep the windows below.
-    vec2 gqH = vec2(u / bw, (v - found) / fh);
+    vec2 gqH = vec2(u / gridW, (v - found) / fh);
     vec2 fwH = fwidth(gqH);
     float aaH = inFloors ? smoothstep(0.3, 0.8, max(fwH.x, fwH.y)) : 0.0;
     // glass: sash bars, a blind or curtain, the room behind, and light after dark
@@ -34141,6 +35118,7 @@ ${CHURCH_SASH}
       }
       float pLit = clad == 3 || clad == 7 || cls == 11 ? 0.55 : 0.42;
 ${MILL_NIGHT}
+${BLOCK_NIGHT}
       #ifdef DECKS
         // a landmark past the houses' reach (landmarks.js: the decks' tiles reach much further) stands among the far
         // boxes, so it lights about as much of its wall as they do (LIT_FS: an eighth), not a room in every other bay
@@ -34393,9 +35371,9 @@ ${SHOW_DISPLAY}
     float hw = vW.x, ts = uv.y, dc = abs(ts);
     float noR = step(1.5, vW.z), noL = step(0.5, vW.z - 2.0 * noR);
     // (vW.y: the kind byte, and above it a two-way street's lanes the other way where they are not as many as going its
-    // way (bits 8-10), its centre turn lane (bit 11) and its shoulders (bits 12-19, common.js shoulderOf's byte): decks.js)
+    // way (bits 8-10), its centre turn lane (bit 11) and its shoulders (bits 12-22, common.js shoulderOf's b): decks.js)
     int kv = int(vW.y + 0.5), kd = kv & 255, style = kd & 3;
-    float dRS = float((kv >> 12) & 15) * 0.25, dLS = float((kv >> 16) & 15) * 0.25;
+    float dRS = float((kv >> 12) & 63) * 0.0625, dLS = float((kv >> 18) & 31) * 0.125;
     float nl = float((kd >> 2) & 7), dirt = float((kd >> 5) & 1);
     float aa = max(px.y, 0.03), la = max(aa, 0.02), lw = 0.075;
     float vis = clamp(lw / (aa * 0.75), 0.0, 1.0);
@@ -35801,8 +36779,8 @@ void main() {
     if (!(c2.pave >= 0)) return -1;
     const im2 = c2.roadKTex.image, n6 = im2.width, d = im2.data, o = c2.pave * n6 * n6 * 4;
     const u = Math.max(0, Math.min(n6 - 1, x * (n6 - 1) / width3)), v2 = Math.max(0, Math.min(n6 - 1, y * (n6 - 1) / width3)), i = Math.min(n6 - 2, Math.floor(u)), j = Math.min(n6 - 2, Math.floor(v2));
-    const at4 = (a, b2) => d[o + (b2 * n6 + a) * 4], f3 = u - i, g = v2 - j;
-    return ((at4(i, j) * (1 - f3) + at4(i + 1, j) * f3) * (1 - g) + (at4(i, j + 1) * (1 - f3) + at4(i + 1, j + 1) * f3) * g) / 255;
+    const at5 = (a, b2) => d[o + (b2 * n6 + a) * 4], f3 = u - i, g = v2 - j;
+    return ((at5(i, j) * (1 - f3) + at5(i + 1, j) * f3) * (1 - g) + (at5(i, j + 1) * (1 - f3) + at5(i + 1, j + 1) * f3) * g) / 255;
   }
   function swardOf(mx2, my2, pick, wild) {
     if (wild && pick < 0.36) return 2;
@@ -35834,12 +36812,12 @@ void main() {
   function stripGeometry() {
     const p = [], q = [], ix2 = [];
     for (let k = 0; k < STRIPS; k++) {
-      const j = k * 7 % STRIPS, a = j * 2.39996, r = 0.27 * Math.sqrt((j + 0.4) / STRIPS), at4 = p.length / 3;
+      const j = k * 7 % STRIPS, a = j * 2.39996, r = 0.27 * Math.sqrt((j + 0.4) / STRIPS), at5 = p.length / 3;
       for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) {
         p.push(x, y, k);
         q.push(Math.cos(a) * r, Math.sin(a) * r, hash2(k, 41), hash2(k, 77));
       }
-      ix2.push(at4, at4 + 1, at4 + 3, at4, at4 + 3, at4 + 2);
+      ix2.push(at5, at5 + 1, at5 + 3, at5, at5 + 3, at5 + 2);
     }
     const g = new Yt();
     g.setAttribute("position", new At(p, 3));
@@ -35990,15 +36968,15 @@ void main() {
   var SEDGE = 2;
   var DAISY = 3;
   var ASTER = 4;
-  var STONE = 5;
+  var STONE2 = 5;
   var REED = 6;
   var OSMUNDA = 7;
   var ARALIA = 8;
   var GOLDENROD = 9;
   var BLUEBERRY = 10;
-  var TALL = { [FERN]: 0.62, [OSMUNDA]: 0.78, [SEDGE]: 0.3, [BLUEBERRY]: 0.36, [ASTER]: 0.46, [ARALIA]: 0.36, [GOLDENROD]: 0.86, [DAISY]: 0.48, [STONE]: 0.203, [REED]: 0.814 };
+  var TALL = { [FERN]: 0.62, [OSMUNDA]: 0.78, [SEDGE]: 0.3, [BLUEBERRY]: 0.36, [ASTER]: 0.46, [ARALIA]: 0.36, [GOLDENROD]: 0.86, [DAISY]: 0.48, [STONE2]: 0.203, [REED]: 0.814 };
   function plantOf(mx2, my2, pick, own, pine2, margin2) {
-    if (pick < 0.038) return STONE;
+    if (pick < 0.038) return STONE2;
     const fern = 0.11 + 0.54 * vnoise(mx2 * 0.163 + 74.4, my2 * 0.163 - 96.8);
     if (pick < fern) return vnoise(mx2 * 0.031 + 11.7, my2 * 0.031 - 5.3) + 0.16 * (own - 0.5) > 0.5 ? FERN : OSMUNDA;
     if (pick < fern + 0.19) return !margin2 ? ARALIA : own < 0.55 ? ASTER : GOLDENROD;
@@ -36010,12 +36988,12 @@ void main() {
   function cardGeometry() {
     const p = [], b2 = [], ix2 = [];
     for (let k = 0; k < CARDS2; k++) {
-      const a = k * 2.39996, at4 = p.length / 3;
+      const a = k * 2.39996, at5 = p.length / 3;
       for (const y of [0, 0.5, 1]) for (const x of [-1, 1]) {
         p.push(x, y, 0);
         b2.push(Math.cos(a), Math.sin(a), k / CARDS2, 0.74 + 0.34 * hash2(k, 7));
       }
-      for (const r of [0, 2]) ix2.push(at4 + r, at4 + r + 1, at4 + r + 3, at4 + r, at4 + r + 3, at4 + r + 2);
+      for (const r of [0, 2]) ix2.push(at5 + r, at5 + r + 1, at5 + r + 3, at5 + r, at5 + r + 3, at5 + r + 2);
     }
     const g = new Yt();
     g.setAttribute("position", new At(p, 3));
@@ -36051,11 +37029,11 @@ void main() {
   float fade = smoothstep(0., .5, growClock - plant.w) * (1. - smoothstep(.52 * reach, reach, d));
   // fewer and wider cards farther off
   float far = smoothstep(.22 * range, .75 * range, d), n = ceil(COUNT[k] * (1. - .45 * far) - .01), card = floor(blade.z * ${CARDS2}. + .5);
-  if (fade < .003 || (type != ${STONE}. && card >= n)) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  if (fade < .003 || (type != ${STONE2}. && card >= n)) { gl_Position = vec4(2., 2., 2., 1.); return; }
   vec3 up = vec3(0., -normalize((uCam + base).yz)), south = vec3(0., -up.z, up.y);
   mat2 spin = mat2(plant.xy, vec2(-plant.y, plant.x));
   float x = position.x, t = position.y;
-  if (type == ${STONE}.) {
+  if (type == ${STONE2}.) {
     // Seven sides of a single buried stone. Both edges of adjacent
     // sectors have to interpolate from the same foot and shoulder.
     float a = 6.2831853 * (card + step(0., x)) / 7.;
@@ -37139,11 +38117,11 @@ void main(){
       const flags = src.getUint8(j + 9), style = flags & 3, slot2 = flags >> 2 & 7;
       if (flags >= 64 || slot2 >= shaft.length || slot2 >= 3 !== style >= 2 || h < -6 || h > 260) return;
       const index3 = Math.floor(x / cell2) + Math.floor(y / cell2) * stride;
-      let list = bins.get(index3);
-      if (!list) bins.set(index3, list = []);
+      let list2 = bins.get(index3);
+      if (!list2) bins.set(index3, list2 = []);
       const base3 = cyl(x, y, h, []);
       const post2 = { x, y, h, yaw, base: base3, style, pole: shaft[slot2], known: !!(flags & 32) };
-      list.push(post2);
+      list2.push(post2);
       sites2.push(post2);
       west4 = Math.min(west4, x);
       east9 = Math.max(east9, x);
@@ -37374,7 +38352,7 @@ void main(){
   var point = [];
   var map = [];
   var matrix = new Ht();
-  function at2(post2, eye) {
+  function at3(post2, eye) {
     const [x, y, z] = post2.base, c2 = Math.cos(post2.yaw), s31 = Math.sin(post2.yaw);
     frame(post2.y, null, n4, up3);
     return matrix.set(
@@ -37549,7 +38527,7 @@ void main(){
         const { mesh, sizes, cap: cap3 } = item;
         if (mesh.count >= cap3) return;
         const i = mesh.count++;
-        mesh.setMatrixAt(i, at2(p, eye));
+        mesh.setMatrixAt(i, at3(p, eye));
         sizes.setXY(i, p.pole - (acorn ? 4.06 : 2.88), p.style);
       });
       for (const { mesh, sizes } of this.drawing) {
@@ -37672,7 +38650,7 @@ void main(){
     const deep = lagoon ? "#133c38" : harbor ? "#172e48" : "#23374b";
     const sea = lagoon ? "#377768" : harbor ? "#23759a" : "#328889";
     const gold3 = lagoon ? "#e59165" : harbor ? "#e27c49" : "#cd5137";
-    const cream2 = "#fff1cc", sky = lagoon ? "#e8c796" : harbor ? "#e9b478" : "#8ecfc2";
+    const cream3 = "#fff1cc", sky = lagoon ? "#e8c796" : harbor ? "#e9b478" : "#8ecfc2";
     g.save();
     g.translate(x, y);
     box(g, deep, -5, -5, w + 10, h + 10);
@@ -37686,7 +38664,7 @@ void main(){
       g.fillStyle = c2;
       g.fill();
     };
-    oval(g, lagoon ? gold3 : cream2, 178, 133, 65);
+    oval(g, lagoon ? gold3 : cream3, 178, 133, 65);
     for (let i = 0; i < 23; i++) {
       const x2 = i * 13, y2 = 137 + Math.sin(i * 17.31) * 18 + Math.cos(i * 0.83) * 23;
       if (lagoon) {
@@ -37708,20 +38686,20 @@ void main(){
       box(g, i % 3 === 1 ? deep : sky, i * 187.6 % 283, 212 + i * 13 % 93, w2, 1 + (i % 3 === 0));
     }
     if (lagoon) {
-      path(cream2, 45, 218, 115, 233, 154, 207, 184, 220, 166, 248, 89, 245);
-      g.strokeStyle = cream2;
+      path(cream3, 45, 218, 115, 233, 154, 207, 184, 220, 166, 248, 89, 245);
+      g.strokeStyle = cream3;
       g.lineWidth = 15;
       g.beginPath();
       g.moveTo(89, 233);
       g.bezierCurveTo(16, 119, 163, 104, 119, 174);
       g.stroke();
-      oval(g, cream2, 118, 171, 12, 10);
+      oval(g, cream3, 118, 171, 12, 10);
       oval(g, deep, 117, 170, 3);
       path(gold3, 121, 177, 129, 170, 147, 188);
-      for (let k = 0; k < 5; k++) box(g, cream2, 146 + k * 21, 230, 6, 24);
+      for (let k = 0; k < 5; k++) box(g, cream3, 146 + k * 21, 230, 6, 24);
     } else if (harbor) {
-      box(g, cream2, 54, 195, 141, 46);
-      box(g, cream2, 60, 170, 80, 26);
+      box(g, cream3, 54, 195, 141, 46);
+      box(g, cream3, 60, 170, 80, 26);
       for (let i = 0; i < 9; i++) {
         box(g, deep, 61 + i * 15, 202, 11, 13);
         if (i < 5) box(g, deep, 63 + i * 15, 175, 12, 12);
@@ -37731,14 +38709,14 @@ void main(){
       path(deep, 145, 176, 151, 143, 166, 143, 172, 176);
       box(g, gold3, 148, 166, 21, 9);
     } else {
-      path(cream2, 69, 230, 165, 93, 165, 224);
+      path(cream3, 69, 230, 165, 93, 165, 224);
       path(gold3, 173, 122, 173, 225, 228, 229);
       box(g, deep, 167, 87, 3, 160);
     }
     path(deep, 37, 237, 142, 244, 235, 235, 209, 260, 59, 260);
     box(g, gold3, 67, 260, 128, 4);
     box(g, deep, 0, 305, w, 131);
-    text(g, lagoon ? "PUBLIC GARDEN" : harbor ? "BOSTON HARBOR" : "CHARLES RIVER", cream2, w / 2, 354, 39, w - 48, 700, 1);
+    text(g, lagoon ? "PUBLIC GARDEN" : harbor ? "BOSTON HARBOR" : "CHARLES RIVER", cream3, w / 2, 354, 39, w - 48, 700, 1);
     text(g, lagoon ? "SWAN BOATS" : harbor ? "BY FERRY" : "ESPLANADE", sky, w / 2, 389, 16, 195, 700, 5);
     g.restore();
   }
@@ -38115,7 +39093,7 @@ void main(){
   }
   function bindStops(t, atlas) {
     const [x, y] = uncyl(t.center, []);
-    const labels = atlas.get(Math.floor(x / RS4) + "_" + Math.floor(y / RS4));
+    const labels = atlas.get(Math.floor(x / RS5) + "_" + Math.floor(y / RS5));
     const matches = t.stops = [];
     if (!labels) return;
     for (const { ids: ids2, part, batch: batch3 } of t.stopSlots) {
@@ -38185,7 +39163,7 @@ void main(){
     fill(vis, cam) {
       const day = this.t.U.uSunCol.value.x > 0.06;
       if (!this.atlas) {
-        if (!this.pending && day && cam[2] < 1200 && cam[0] > 16 * RS4 - 1e3 && cam[0] < 20 * RS4 + 1e3 && cam[1] > 8 * RS4 - 1e3 && cam[1] < 13 * RS4 + 1e3 && vis.some((t) => t.stopSlots)) {
+        if (!this.pending && day && cam[2] < 1200 && cam[0] > 16 * RS5 - 1e3 && cam[0] < 20 * RS5 + 1e3 && cam[1] > 8 * RS5 - 1e3 && cam[1] < 13 * RS5 + 1e3 && vis.some((t) => t.stopSlots)) {
           this.pending = loadStops().then((a) => this.prepare(a)).catch(() => {
           });
         }
@@ -38249,7 +39227,7 @@ void main(){
   };
 
   // src/fleet.js
-  var { PAINT: PAINT2, GLASS: GLASS2, DARK: DARK2, TYRE: TYRE2, HUB: HUB2, HEAD: HEAD3, TAIL: TAIL2, PLATE: PLATE2, CLAD: CLAD2 } = CM;
+  var { PAINT: PAINT3, GLASS: GLASS2, DARK: DARK2, TYRE: TYRE2, HUB: HUB2, HEAD: HEAD3, TAIL: TAIL2, PLATE: PLATE2, CLAD: CLAD2 } = CM;
   var mix4 = (a, b2, t) => a + (b2 - a) * t;
   var sat2 = (x) => Math.max(0, Math.min(1, x));
   var smooth4 = (x) => {
@@ -38366,7 +39344,7 @@ void main(){
         up8,
         (u, v2, i, j) => {
           const z = (Z[j02 + j] + Z[j02 + j + 1]) * 0.5;
-          if (k !== 1 || z > wind2 && z < hatch) return truck && k === 2 ? CLAD2 : PAINT2;
+          if (k !== 1 || z > wind2 && z < hatch) return truck && k === 2 ? CLAD2 : PAINT3;
           return Math.abs(U[i] + U[i + 1]) > 1.85 || z < start + 0.067 || z > stop2 - 0.06 ? DARK2 : GLASS2;
         }
       );
@@ -38386,7 +39364,7 @@ void main(){
       surface(last, footline.length - 1, (u, v2, i, j) => {
         const z = Z[i];
         return flankAt(mix4(foot2(z), waist2(z), footline[j]), z);
-      }, out, (u, v2, i, j) => j === 0 && (tall || belly(0.5 * (Z[i] + Z[i + 1])) > arch2) ? CLAD2 : PAINT2);
+      }, out, (u, v2, i, j) => j === 0 && (tall || belly(0.5 * (Z[i] + Z[i + 1])) > arch2) ? CLAD2 : PAINT3);
       surface(last, 1, (u, v2, i) => {
         const z = Z[i], p = flankAt(foot2(z), z);
         return [mix4(p[0], s31 * 0.556, v2), mix4(p[1], bottom(z), v2), p[2]];
@@ -38398,7 +39376,7 @@ void main(){
         (u, v2) => [s31, 0.46, 0],
         (u, v2, i, j) => {
           const z = 0.5 * (Z[i] + Z[i + 1]);
-          if (z < start + 0.033 || z > (sedan ? 1.29 : truck ? hatch : 1.866) || j === levels.length - 2) return PAINT2;
+          if (z < start + 0.033 || z > (sedan ? 1.29 : truck ? hatch : 1.866) || j === levels.length - 2) return PAINT3;
           if (j === 0) return truck ? DARK2 : HUB2;
           if (j === 1 || j === levels.length - 3 || z < start + 0.091 || Math.abs(z - bPillar) < 0.062 || !truck && z > 1.052 && z < 1.129 || truck && z > hatch - 0.051) return DARK2;
           return GLASS2;
@@ -38424,16 +39402,16 @@ void main(){
           return flankAt(y, z, 9e-3 + 0.018 * Math.sin(u * Math.PI));
         }, out, (u, v2) => v2 < 0.5 ? DARK2 : truck ? CLAD2 : HUB2);
       }
-      const at4 = (a, f3, k) => {
+      const at5 = (a, f3, k) => {
         const h = f3 * Math.cos(a);
         return [s31 * (W3 + 0.068 + h * 0.114), H2 + 0.045 + 0.066 * f3 * Math.sin(a) + 0.014 * h, start + 0.306 + 0.053 * h + k];
       };
       surface(
         10,
         4,
-        (u, v2, i, j) => at4(tau3 * u, ...[[0, -0.092], [0.87, -0.043], [1, 0.036], [0.87, 0.041], [0, 0.033]][j]),
+        (u, v2, i, j) => at5(tau3 * u, ...[[0, -0.092], [0.87, -0.043], [1, 0.036], [0.87, 0.041], [0, 0.033]][j]),
         (u, v2) => [s31 * Math.cos(tau3 * u), Math.sin(tau3 * u), v2 < 0.42 ? -1 : 1],
-        (u, v2, i, j) => j === 3 ? GLASS2 : j === 2 || u > 0.5 ? CLAD2 : PAINT2
+        (u, v2, i, j) => j === 3 ? GLASS2 : j === 2 || u > 0.5 ? CLAD2 : PAINT3
       );
       poly([
         [s31 * (W3 - 0.1), H2 - 0.054, start + 0.263],
@@ -38453,19 +39431,19 @@ void main(){
         footline.length - 1,
         (u, v2, i, j) => cap3(2 * u - 1, mix4(bottom(z), waist2(z), footline[j])),
         dir,
-        (u, v2, i, j) => j == 0 ? CLAD2 : PAINT2
+        (u, v2, i, j) => j == 0 ? CLAD2 : PAINT3
       );
       const trim3 = [];
       for (const t of levels) trim3.push(pane3(-1, t, z));
       for (let i = 1; i < U.length - 1; i++) trim3.push(hood(U[i], z));
       for (let j = levels.length - 1; j >= 0; j--) trim3.push(pane3(1, levels[j], z));
-      surface(trim3.length - 1, 1, (u, v2, i) => v2 ? trim3[i] : pt(trim3[i][0], waist2(z), 0), dir, PAINT2);
+      surface(trim3.length - 1, 1, (u, v2, i) => v2 ? trim3[i] : pt(trim3[i][0], waist2(z), 0), dir, PAINT3);
       const strip = (a2, b3, y, h2, d2, k, n6 = 5) => surface(n6, 1, (u, v2) => pt(mix4(a2, b3, u), y + h2 * v2, d2), dir, k);
       const outline3 = (s31, points2, k, d2) => poly(points2.map(([x, y]) => pt(s31 * x, y, d2)), dir, k);
       const b2 = rear2 ? 0.87 + 0.06 * (style & 1) : 0.69 + 0.07 * (style & 1);
       const tray = rear2 ? truck ? 0.411 : 0.618 + 0.076 * (style & 1) : truck ? 0.475 : 0.43;
       if (rear2) {
-        strip(-0.71, 0.71, b2 - 0.085, 0.075, 8e-3, truck ? PAINT2 : CLAD2, 12);
+        strip(-0.71, 0.71, b2 - 0.085, 0.075, 8e-3, truck ? PAINT3 : CLAD2, 12);
         strip(-0.587, 0.587, b2 - 0.032, 0.019, 0.016, sedan ? TAIL2 : HUB2, 10);
         strip(-0.671, 0.671, bottom(z) + 9e-3, tall ? 0.114 : 0.08, 9e-3, CLAD2, 12);
         if (truck) {
@@ -38557,7 +39535,7 @@ void main(){
         return [0.028 * (1 - v2) * Math.cos(u * tau3), crown2(z) + 0.087 * v2 - 6e-3, z];
       }, (u, v2) => [Math.cos(tau3 * u), 0.4, Math.sin(tau3 * u)], CLAD2);
     }
-    for (let i = 0; i < mat.length; i++) if (mat[i] === PAINT2) {
+    for (let i = 0; i < mat.length; i++) if (mat[i] === PAINT3) {
       const k = 3 * i, x = pos[k], y = pos[k + 1], z = pos[k + 2];
       const across2 = sat2((Math.abs(x) - W3 + 0.361) / 0.316);
       const along3 = sat2((Math.abs(z) - L2 + 0.31) / 0.311);
@@ -38609,26 +39587,26 @@ void main(){
   var capacity3 = 96;
   function markDriveways(tile2, h) {
     if (!tile2.houseRanges || !h.drives?.length) return;
-    const list = [], cars = [];
+    const list2 = [], cars = [];
     let i = 0;
     for (const row of tile2.houseRanges) {
       let lo3 = row.start;
       while (i < h.drives.length && h.drives[i][0] < row.end) {
         const a = h.drives[i++], [start, end2, seed2, tall] = a;
         if (a.length !== 20 || start < lo3 || end2 <= start || end2 > row.end || start % 3 || end2 % 3) return;
-        if (start > lo3) list.push({ ...row, start: lo3, end: start });
+        if (start > lo3) list2.push({ ...row, start: lo3, end: start });
         const local = new Ht().fromArray(a, 4);
         if (Math.abs(local.determinant() - 1) > 1e-3) return;
         const hash4 = (seed2 * 0.618 + 0.31) % 1;
         const car2 = { tall, hash: hash4, local, active: false };
         cars.push(car2);
-        list.push({ ...row, start, end: end2, car: car2 });
+        list2.push({ ...row, start, end: end2, car: car2 });
         lo3 = end2;
       }
-      if (lo3 < row.end) list.push(lo3 === row.start ? row : { ...row, start: lo3 });
+      if (lo3 < row.end) list2.push(lo3 === row.start ? row : { ...row, start: lo3 });
     }
     if (i !== h.drives.length) return;
-    tile2.houseRanges = list;
+    tile2.houseRanges = list2;
     tile2.drives = cars;
   }
   var DrivewayFleet = class {
@@ -38816,12 +39794,12 @@ void main(){
     const dx3 = x - i * span3 / (n6 - 1), dy3 = y - j * span3 / (n6 - 1);
     return Math.abs(d + dx3 * Math.sin(theta) - dy3 * Math.cos(theta)) - ah.fromHalfFloat(a[p + 1]);
   }
-  function grassShare(at4, w, x, y, turf, rim3) {
+  function grassShare(at5, w, x, y, turf, rim3) {
     const i = Math.floor(x), j = Math.floor(y), u = x - i, v2 = y - j;
     const x02 = Math.max(0, i), x1 = Math.min(w - 1, i + 1);
     const y02 = Math.max(0, j), y1 = Math.min(w - 1, j + 1);
-    const a = neighbour(rim3, i, j, lawnPart(at4(x02, y02))), b2 = neighbour(rim3, i + 1, j, lawnPart(at4(x1, y02)));
-    const c2 = neighbour(rim3, i, j + 1, lawnPart(at4(x02, y1))), d = neighbour(rim3, i + 1, j + 1, lawnPart(at4(x1, y1)));
+    const a = neighbour(rim3, i, j, lawnPart(at5(x02, y02))), b2 = neighbour(rim3, i + 1, j, lawnPart(at5(x1, y02)));
+    const c2 = neighbour(rim3, i, j + 1, lawnPart(at5(x02, y1))), d = neighbour(rim3, i + 1, j + 1, lawnPart(at5(x1, y1)));
     if (Math.min(a, b2, c2, d) < 0) return +turf;
     const f3 = (a + (b2 - a) * u) * (1 - v2) + (c2 + (d - c2) * u) * v2;
     const t = Math.max(0, Math.min(1, (f3 - 0.035) / 0.93));
@@ -38847,12 +39825,12 @@ void main(){
   function plantStrips(c2, walks2, ix2, iy2, level, avoid, sod) {
     const x02 = ix2 * edge2, y02 = iy2 * edge2, step3 = edge2 / cols, taken = new Uint8Array(cols * cols), P4 = new Float64Array(9), U = new Float64Array(6);
     for (const t of walks2) {
-      const list = strips(t).get(iy2 * 32768 + ix2);
-      if (!list) continue;
+      const list2 = strips(t).get(iy2 * 32768 + ix2);
+      if (!list2) continue;
       const { array: A2, stride: s31 } = t.mesh.geometry.attributes.aWalk.data, k = t.center;
-      for (const at4 of list) {
+      for (const at5 of list2) {
         for (let v2 = 0; v2 < 3; v2++) {
-          const i = at4 + v2 * s31;
+          const i = at5 + v2 * s31;
           for (let d = 0; d < 3; d++) P4[3 * v2 + d] = k[d] - c2.center[d] + A2[i + d];
           U[2 * v2] = k[0] + A2[i] + L / 2 - x02;
           let y = R * Math.atan2(-k[2] - A2[i + 2], -k[1] - A2[i + 1]) - y02;
@@ -38872,7 +39850,7 @@ void main(){
           if (u < 0 || v2 < 0 || w < 0) continue;
           taken[j * cols + i] = 1;
           if (hash2(a + 93, b2 * 27) > 1.24 * level) continue;
-          const put = (q2) => w * A2[at4 + q2] + u * A2[at4 + s31 + q2] + v2 * A2[at4 + 2 * s31 + q2], across2 = put(10), wide = put(11);
+          const put = (q2) => w * A2[at5 + q2] + u * A2[at5 + s31 + q2] + v2 * A2[at5 + 2 * s31 + q2], across2 = put(10), wide = put(11);
           if (across2 < 0.17 || t.kind === "kerbs" && wide - across2 < 0.13 || worn(put(9), across2)) continue;
           const e1 = [P4[3] - P4[0], P4[4] - P4[1], P4[5] - P4[2]], e2 = [P4[6] - P4[0], P4[7] - P4[1], P4[8] - P4[2]];
           let nx2 = e1[1] * e2[2] - e1[2] * e2[1], ny2 = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
@@ -38893,7 +39871,7 @@ void main(){
   function plantPatch(c2, patches2, ix2, iy2, level, world, walks2 = [], paths = null) {
     const x02 = ix2 * edge2, y02 = iy2 * edge2, ox2 = ix2 % 4 * edge2, oy2 = iy2 % 4 * edge2;
     const lc2 = c2.lcTex.image, w = lc2.width, nc2 = lc2.data.length / (w * w);
-    const at4 = (i, j) => lc2.data[(j * w + i) * nc2];
+    const at5 = (i, j) => lc2.data[(j * w + i) * nc2];
     const avoid = exclusion(patches2, x02, y02);
     const g = c2.mesh.geometry.attributes, p = g.position.array, u = g.aLoc.array;
     const n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
@@ -38904,13 +39882,13 @@ void main(){
       if (avoid[j * cols + i]) continue;
       const a = ix2 * cols + i, b2 = iy2 * cols + j;
       const seed2 = hash2(a + 732, b2 - 37), pick = hash2(71 - a, b2 * 23 + 87);
-      const mid3 = at4(Math.floor((ox2 + (i + 0.5) * step3) * w / span3), Math.floor((oy2 + (j + 0.5) * step3) * w / span3)), play = lawn2(mid3) || grazed(mid3) || mid3 === 1 ? 0.52 : 0.86;
+      const mid3 = at5(Math.floor((ox2 + (i + 0.5) * step3) * w / span3), Math.floor((oy2 + (j + 0.5) * step3) * w / span3)), play = lawn2(mid3) || grazed(mid3) || mid3 === 1 ? 0.52 : 0.86;
       const x = ox2 + (i + 0.5 + play * (hash2(a + 4, b2 - 8) - 0.5)) * step3;
       const y = oy2 + (j + 0.5 + play * (hash2(a + 32, b2 + 64) - 0.5)) * step3;
       const l = Math.floor(x * w / span3), h = Math.floor(y * w / span3);
       const mx2 = x02 + x - ox2, my2 = y02 + y - oy2;
       const green3 = paths && hillGreen(mx2, my2);
-      const hard = green3 ? 0 : pavedShare(c2, x, y, span3), cover = green3 ? 2 : at4(l, h) === 1 && hard >= 0 && hard < 0.44 ? 2 : at4(l, h);
+      const hard = green3 ? 0 : pavedShare(c2, x, y, span3), cover = green3 ? 2 : at5(l, h) === 1 && hard >= 0 && hard < 0.44 ? 2 : at5(l, h);
       const gap3 = roadGap(c2.roadTex, x, y, span3);
       const from = gap3 < 3.05 ? vergeFrom(c2, x, y, span3) : null;
       const beside = from !== null && gap3 >= from;
@@ -38920,7 +39898,7 @@ void main(){
       const toe = bank > 0.145 && bank < 2.03 && (turf || forest(cover) || cover === 12 || cover === 14 || cover === 15 && bank > 1.32);
       if (!toe && !turf && !forest(cover)) continue;
       if (!toe && hard > (turf ? 0.44 : 0.3)) continue;
-      if (hard < 0 && !toe && !(beside && turf) && (l > 0 && at4(l - 1, h) === 1 || l + 1 < w && at4(l + 1, h) === 1 || h > 0 && at4(l, h - 1) === 1 || h + 1 < w && at4(l, h + 1) === 1)) continue;
+      if (hard < 0 && !toe && !(beside && turf) && (l > 0 && at5(l - 1, h) === 1 || l + 1 < w && at5(l + 1, h) === 1 || h > 0 && at5(l, h - 1) === 1 || h + 1 < w && at5(l, h + 1) === 1)) continue;
       if (inMemorial(mx2, my2) || parkHardscape(mx2, my2) || paths && onPaving(paths, mx2, my2)) continue;
       if (!toe && gap3 < (turf ? beside ? from : 3.05 : 2.04)) continue;
       if (beside && turf && from === BARE && hash2(a * 5 + 7, b2 * 11 - 3) > 0.12 + 1.3 * gap3) continue;
@@ -38929,8 +39907,8 @@ void main(){
       let kind, height2;
       if (toe) {
         if (roll > level * (1.16 - 0.26 * bank)) continue;
-        kind = bank < 0.36 || pick < 0.55 - 0.24 * cluster ? STONE : pick < 0.782 ? REED : pick < 0.94 ? SEDGE : ASTER;
-        height2 = (kind === STONE ? 0.247 : kind === REED ? TALL[REED] : 0.4) * (0.41 + 0.87 * seed2) * (0.53 + 0.98 * cluster);
+        kind = bank < 0.36 || pick < 0.55 - 0.24 * cluster ? STONE2 : pick < 0.782 ? REED : pick < 0.94 ? SEDGE : ASTER;
+        height2 = (kind === STONE2 ? 0.247 : kind === REED ? TALL[REED] : 0.4) * (0.41 + 0.87 * seed2) * (0.53 + 0.98 * cluster);
       } else if (turf) {
         if (roll > 1.24 * level) continue;
         kind = pick > 0.985 && cluster > 0.6 ? DAISY : 0;
@@ -38947,7 +39925,7 @@ void main(){
       const slope = Math.abs(point2[4] * c2.center[1] + point2[5] * c2.center[2]) / R;
       if (z < 0.4 || slope < 0.798 * Math.hypot(point2[3], point2[4], point2[5])) continue;
       if (world && world.sdfAt(mx2, my2) < (toe ? 0.15 : 1.25)) continue;
-      const share2 = toe ? 0 : green3 ? 1 : grassShare(at4, w, x * w / span3 - 0.5, y * w / span3 - 0.5, turf, c2.lawnRim);
+      const share2 = toe ? 0 : green3 ? 1 : grassShare(at5, w, x * w / span3 - 0.5, y * w / span3 - 0.5, turf, c2.lawnRim);
       if (turf && kind === 0) {
         if (share2 < 0.3) continue;
         const own = hash2(a * 3 + 11, b2 * 7 - 5), strip = sward && own < 0.2 ? 2 : swardOf(mx2, my2, own, beside && from < 0.7 && gap3 < 2.2);
@@ -38962,7 +39940,7 @@ void main(){
         tone.push(Math.round(255 * share2));
         continue;
       }
-      if (!turf && kind !== STONE) height2 *= 1 - 0.61 * share2;
+      if (!turf && kind !== STONE2) height2 *= 1 - 0.61 * share2;
       weights.push(Math.round(255 * share2));
       const th = hash2(a + 785, b2 - 43) * 6.2831853;
       values.push(point2[0], point2[1], point2[2], height2);
@@ -39237,18 +40215,18 @@ void main(){
       g.fillText(lines2[i], 0, rise + (i - (lines2.length - 1) / 2) * 44);
     }
   }
-  function shopMaterial(t, base3, list) {
+  function shopMaterial(t, base3, list2) {
     const cv2 = document.createElement("canvas");
     cv2.width = W;
-    cv2.height = H * list.length;
+    cv2.height = H * list2.length;
     const g = cv2.getContext("2d");
     if (!g) return base3;
     g.fillStyle = "black";
     g.fillRect(0, 0, W, cv2.height);
-    for (let i = 0; i < list.length; i++) {
+    for (let i = 0; i < list2.length; i++) {
       g.save();
       g.translate(0, H * i);
-      letter(g, ...list[i]);
+      letter(g, ...list2[i]);
       g.restore();
     }
     const tex = t.nameTex = new vh(cv2);
@@ -39640,12 +40618,6 @@ void main(){
     }
   };
 
-  // src/fence_rows.js
-  var PICKET = 3;
-  var BOARD = 4;
-  var BARS = 5;
-  var FENCE_KIND = { [PICKET]: { pitch: 0.15, most: 28 }, [BOARD]: { pitch: 0.142, most: 30 }, [BARS]: { pitch: 0.127, most: 34 } };
-
   // src/fences.js
   var VARIANTS = { [PICKET]: 3, [BOARD]: 3, [BARS]: 2 };
   var fenceVariant = (look2, row) => Math.floor(Math.floor(row) * 0.6180339 % 1 * VARIANTS[look2]);
@@ -39962,10 +40934,10 @@ void main() {
     for (let i = 1; i < SIDE.length; i++) run.push(run[i - 1] + Math.hypot((SIDE[i][0] - SIDE[i - 1][0]) * HW, (SIDE[i][1] - SIDE[i - 1][1]) * HH));
     const all2 = run[run.length - 1];
     for (let j = 0; j < count; j++) {
-      const side2 = j % 2 ? 1 : -1, at4 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
+      const side2 = j % 2 ? 1 : -1, at5 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
       let k = 1;
-      while (k < run.length - 1 && run[k] < at4) k++;
-      const t = (at4 - run[k - 1]) / (run[k] - run[k - 1]), y = SIDE[k - 1][1] + (SIDE[k][1] - SIDE[k - 1][1]) * t, x = side2 * (SIDE[k - 1][0] + (SIDE[k][0] - SIDE[k - 1][0]) * t);
+      while (k < run.length - 1 && run[k] < at5) k++;
+      const t = (at5 - run[k - 1]) / (run[k] - run[k - 1]), y = SIDE[k - 1][1] + (SIDE[k][1] - SIDE[k - 1][1]) * t, x = side2 * (SIDE[k - 1][0] + (SIDE[k][0] - SIDE[k - 1][0]) * t);
       const dz = (SIDE[k][0] - SIDE[k - 1][0]) * HW, dy3 = (SIDE[k][1] - SIDE[k - 1][1]) * HH, l = Math.hypot(dz, dy3), out = [0, -dz / l, side2 * dy3 / l];
       const U = norm([0.55 * (r() - 0.5), 0.95 + 0.25 * out[1], 0.42 * out[2] + 0.3 * (r() - 0.5)]), a = 1.7 * (r() - 0.5);
       let F = [out[0] - U[0] * dot2(out, U), out[1] - U[1] * dot2(out, U), out[2] - U[2] * dot2(out, U)];
@@ -40405,14 +41377,14 @@ void main() {
         face4([a[i], a[j], b2[j], b2[i]], surface, k);
       }
     }
-    function board2(x, y, w, h, r, z) {
+    function board3(x, y, w, h, r, z) {
       const a = w * 0.5, b2 = h * 0.5;
       return [[-a + r, -b2], [a - r, -b2], [a, -b2 + r], [a, b2 - r], [a - r, b2], [-a + r, b2], [-a, b2 - r], [-a, -b2 + r]].map(([s31, t]) => [s31 + x, t + y, z]);
     }
     function rim3(x, y, w, h, r, z, d, col, front2 = col, k = 1) {
       const cutback = Math.min(4e-3, r * 0.75);
-      const a = board2(x, y, w, h, r, z), b2 = board2(x, y, w, h, r, z + d * 0.73);
-      const c2 = board2(x, y, w - 2 * cutback, h - 2 * cutback, r * 0.57, z + d);
+      const a = board3(x, y, w, h, r, z), b2 = board3(x, y, w, h, r, z + d * 0.73);
+      const c2 = board3(x, y, w - 2 * cutback, h - 2 * cutback, r * 0.57, z + d);
       shell(a, b2, col, k * 0.59);
       shell(b2, c2, col, k * 1.07);
       face4(c2, front2, k);
@@ -40707,25 +41679,6 @@ void main(){
     }
   };
 
-  // src/porch_plan.js
-  var PITCH2 = 12;
-  var WOOD = 1;
-  var TURNED = 2;
-  var LATTICE = 3;
-  var IRON = 4;
-  var STAIR = 5;
-  var COLUMN = 6;
-  var CASING = 7;
-  var STEPS = 8;
-  var DECK = 9;
-  var CHAIR = 10;
-  var LEFT = 1;
-  var RIGHT = 2;
-  var METAL = 4;
-  var BASE2 = 8;
-  var CAP = 16;
-  var LINKED = 32;
-
   // src/millwork.js
   var BEAM = 0;
   var SPINDLE = 1;
@@ -40734,7 +41687,7 @@ void main(){
   var TRIM = 0;
   var BLACK = 1;
   var BRASS = 2;
-  var STONE2 = 3;
+  var STONE3 = 3;
   var TREAD = 4;
   var TEAK = 5;
   var ZINC = 6;
@@ -40853,7 +41806,7 @@ void main(){
       bar(9e-3, w - 9e-3, 9e-3, extra * 0.022, 0.022, 0.052, TRIM, 0.94);
       bar(-5e-3, w + 5e-3, h + 4e-3, extra * 0.026, 0.019, 0.121, ZINC);
       bar(-7e-3, w + 7e-3, h - 0.015, extra * 0.083, 0.033, 0.012, ZINC, 0.84);
-    } else if (kind === DECK) {
+    } else if (kind === DECK2) {
       bar(0, w, -0.027, extra * 9e-3, 0.061, 0.067, TREAD, 0.94);
       bar(0, w, -0.085, extra * 6e-3, 0.048, 0.03, TRIM, 0.73);
       bar(0, w, -0.137, extra * 8e-3, 0.038, 0.039, TRIM, 0.92);
@@ -40863,12 +41816,12 @@ void main(){
       if (run > 0.064 && rise > 0.061) {
         for (let t = 0; t < flags; t++) {
           const y = -(t + 1) * rise, x = (t + 1) * run;
-          bar(x - 0.037, x + 6e-3, y - 8e-3, 0, 0.026, extra + 0.01, STONE2, 1.04);
-          bar(x + 5e-4, x + 4e-3, y - 0.032, 0, 0.019, extra - 2e-3, STONE2, 0.71);
+          bar(x - 0.037, x + 6e-3, y - 8e-3, 0, 0.026, extra + 0.01, STONE3, 1.04);
+          bar(x + 5e-4, x + 4e-3, y - 0.032, 0, 0.019, extra - 2e-3, STONE3, 0.71);
           for (const s31 of [-1, 1]) {
             const z = s31 * (extra / 2 + 2e-3);
-            bar(x - run + 2e-3, x - 0.027, y - 0.011, z, 0.029, 6e-3, STONE2, 0.95);
-            bar(x - run + 3e-3, x - 8e-3, y - 0.036, z, 0.016, 5e-3, STONE2, 0.64);
+            bar(x - run + 2e-3, x - 0.027, y - 0.011, z, 0.029, 6e-3, STONE3, 0.95);
+            bar(x - run + 3e-3, x - 8e-3, y - 0.036, z, 0.016, 5e-3, STONE3, 0.64);
           }
         }
       }
@@ -41157,35 +42110,35 @@ void main(){
     fill(tiles, center2) {
       if (this.t.U.uSunCol.value.x <= 0.06) return this.clear();
       const set = this.tiles;
-      const list = this.order;
-      list.length = 0;
+      const list2 = this.order;
+      list2.length = 0;
       const o = this.origin;
       let refresh = !set.size || (center2[0] - o.x) ** 2 + (center2[1] - o.y) ** 2 + (center2[2] - o.z) ** 2 > 16;
       for (const t of tiles) {
         if (!t.carpentry || t.d - t.rad > 44) continue;
         if (!set.has(t.carpentry)) refresh = true;
-        list.push(t);
+        list2.push(t);
       }
-      if (!list.length) return this.clear();
-      if (refresh || list.length !== set.size) {
+      if (!list2.length) return this.clear();
+      if (refresh || list2.length !== set.size) {
         set.clear();
-        for (const t of list) set.add(t.carpentry);
+        for (const t of list2) set.add(t.carpentry);
         o.fromArray(center2);
-        this.rebuild(list);
+        this.rebuild(list2);
       }
       for (const { mesh } of this.parts) {
         mesh.matrix.makeTranslation(o.x - center2[0], o.y - center2[1], o.z - center2[2]);
         mesh.matrixWorld.copy(mesh.matrix);
         mesh.visible = mesh.geometry.instanceCount > 0;
       }
-      list.length = 0;
+      list2.length = 0;
     }
-    rebuild(list) {
+    rebuild(list2) {
       const counts = this.counts;
       counts.fill(0);
       const rows6 = this.rows;
       rows6.length = 0;
-      for (const t of list) {
+      for (const t of list2) {
         const p = t.carpentry, b2 = t.mesh.matrixWorld.elements;
         let cache3 = this.cache.get(p);
         if (!cache3) this.cache.set(p, cache3 = /* @__PURE__ */ new Map());
@@ -41939,15 +42892,15 @@ void main(){
       const nl = Math.round(o.limbs / stems);
       for (let k = 0; k < nl; k++) {
         const f3 = (k + 0.5 * r()) / nl, y = yb + (top2.y - yb) * (0.02 + 0.8 * f3);
-        const at4 = pathAt(pts, y);
+        const at5 = pathAt(pts, y);
         const az22 = k * 2.39996 + s31 * 1.3 + (r() - 0.5) * 0.5 + (stems > 1 ? az2 : 0);
         const polar2 = o.polar[0] + (o.polar[1] - o.polar[0]) * f3 + (r() - 0.5) * 0.18;
         let d = dirFrom(az22, polar2);
         if (stems > 1) d.add(V5(Math.cos(az2), 0, Math.sin(az2)).multiplyScalar(0.35)).normalize();
-        const L2 = lim.exit(at4, d, o.reach || 0.9);
+        const L2 = lim.exit(at5, d, o.reach || 0.9);
         if (L2 < 0.12 * R2) continue;
-        const end2 = V5().copy(at4).addScaledVector(d, L2);
-        const lp2 = curve2(at4, end2, o.lift, o.wig, r, 3), lr2 = Math.min(stemR(pts, rads, y) * 0.62, 0.1 + 0.05 * L2 / R2);
+        const end2 = V5().copy(at5).addScaledVector(d, L2);
+        const lp2 = curve2(at5, end2, o.lift, o.wig, r, 3), lr2 = Math.min(stemR(pts, rads, y) * 0.62, 0.1 + 0.05 * L2 / R2);
         const radii = taper(lp2, lr2, 0.02);
         if (sp !== SHRUB) {
           radii[0] *= 1.3;
@@ -42013,21 +42966,21 @@ void main(){
     sk.stems.push({ pts, rads, level: 0 });
     let k = 0;
     for (let y = yb; y < H2 * 0.95; y += o.dy * (0.8 + 0.4 * r()), k++) {
-      const at4 = pathAt(pts, y), f3 = (y - yb) / (H2 - yb), az0 = k * 2.39996 + r();
+      const at5 = pathAt(pts, y), f3 = (y - yb) / (H2 - yb), az0 = k * 2.39996 + r();
       const per = o.per + (r() < 0.5 ? 1 : 0) - (f3 > 0.75 ? 1 : 0);
       for (let j = 0; j < per; j++) {
         if (r() < o.skip) continue;
         const az2 = az0 + (j + (r() - 0.5) * 0.5) / per * TAU4;
         const reach2 = Math.max(0.3, crown2.r(y) - o.h * o.ov) * (0.8 + 0.3 * r()) * (f3 > 0.85 ? 0.8 : 1);
         const d = V5(Math.cos(az2), o.tilt + (r() - 0.5) * 0.12, Math.sin(az2)).normalize();
-        const end2 = V5().copy(at4).addScaledVector(d, reach2);
+        const end2 = V5().copy(at5).addScaledVector(d, reach2);
         end2.y -= o.droop * reach2;
-        const bp2 = curve2(at4, end2, o.droop > 0 ? 0.05 : 0.1, o.wig * 0.5, r, 3), br = Math.min(stemR(pts, rads, y) * 0.5, 0.075);
+        const bp2 = curve2(at5, end2, o.droop > 0 ? 0.05 : 0.1, o.wig * 0.5, r, 3), br = Math.min(stemR(pts, rads, y) * 0.5, 0.075);
         sk.limbs.push({ pts: bp2, rads: taper(bp2, br, 0.012), level: 1, f: f3 });
-        sk.clusters.push({ Q: end2, D: V5().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f3, reach: reach2, at: at4 });
+        sk.clusters.push({ Q: end2, D: V5().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f3, reach: reach2, at: at5 });
         for (let m = 0; m < (o.sub || 0); m++) {
           const t = 0.4 + 0.4 * (m + r() * 0.5) / o.sub;
-          const Q = t < 2 / 3 ? V5().lerpVectors(at4, bp2[2], t * 1.5) : pathAt3(bp2, t);
+          const Q = t < 2 / 3 ? V5().lerpVectors(at5, bp2[2], t * 1.5) : pathAt3(bp2, t);
           const bd2 = V5().copy(d).applyAxisAngle(UP3, (m % 2 ? 1 : -1) * (0.6 + 0.5 * r())).addScaledVector(UP3, o.tilt + 0.15).normalize();
           const bl = reach2 * (1 - t) * (0.7 + 0.4 * r()) + 0.3, B2 = V5().copy(Q).addScaledVector(bd2, bl);
           B2.y -= o.droop * bl;
@@ -42136,9 +43089,9 @@ void main(){
     b2.limb(lod ? [s31.pts[0], s31.pts[2], s31.pts[5], s31.pts[7]] : s31.pts, lod ? [s31.rads[0], s31.rads[2], s31.rads[5], s31.rads[7]] : s31.rads, lod ? 5 : 8, barkShade);
     if (!lod) b2.buttresses(s31);
     if (sp === 4 && !lod) for (let j = 0; j < 9; j++) {
-      const y = crown2.y0 * (0.3 + 0.68 * j / 9), at4 = pathAt(s31.pts, y), az2 = j * 2.1 + r(), d = V5(Math.cos(az2), 0.05, Math.sin(az2));
+      const y = crown2.y0 * (0.3 + 0.68 * j / 9), at5 = pathAt(s31.pts, y), az2 = j * 2.1 + r(), d = V5(Math.cos(az2), 0.05, Math.sin(az2));
       const length3 = 0.5 + 0.9 * r();
-      b2.limb([at4, V5().copy(at4).addScaledVector(d, length3)], [0.03, 8e-3], 3, () => 0.9);
+      b2.limb([at5, V5().copy(at5).addScaledVector(d, length3)], [0.03, 8e-3], 3, () => 0.9);
     }
     let i = 0;
     for (const L2 of sk.limbs) {
@@ -42186,8 +43139,8 @@ void main(){
       }
     }
     if (sp === 6) for (let j = 0; j < 3; j++) {
-      const at4 = pathAt(s31.pts, crown2.y0 * (0.35 + 0.25 * j)), az2 = j * 2.4;
-      sprays(b2, { Q: at4, D: V5(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown2, r, { fan: true, ao: 0.9 });
+      const at5 = pathAt(s31.pts, crown2.y0 * (0.35 + 0.25 * j)), az2 = j * 2.4;
+      sprays(b2, { Q: at5, D: V5(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown2, r, { fan: true, ao: 0.9 });
     }
     if (sp !== 6) fill(b2, sp === 5 ? 12 : 5, o.h * 1.2, o.cell, crown2, r, [crown2.y0 + 0.5, crown2.y1 - 1.5]);
     return b2.finish(o.cell);
@@ -42196,10 +43149,10 @@ void main(){
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], idx = [];
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side2 = V5(-out.z, 0, out.x);
-      const at4 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half2 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
+      const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half2 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
       const slip = [0.06, -0.08, -0.05, 0.09][k], up8 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at4 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
         p.push(out.x * r + side2.x * u, t * up8, out.z * r + side2.z * u);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
@@ -42283,8 +43236,8 @@ void main(){
     const widths2 = new Float32Array(12);
     let data = new Float32Array(STRIDE * 256), used = 0;
     for (let p = 0; p + 5 < idx.length; p += 3) {
-      let put = function(x, width3, bottom, top2, depth2, kind) {
-        if (x - width3 * 0.5 < lo3 - 1e-3 || x + width3 * 0.5 > hi3 + 1e-3 || top2 > eave + 1e-3 || top2 - bottom < 0.016 || width3 < 0.016 || used === STRIDE * LIMIT) return;
+      let put = function(x, width3, bottom, top2, depth2, kind, colour = null, limit4 = eave) {
+        if (x - width3 * 0.5 < lo3 - 1e-3 || x + width3 * 0.5 > hi3 + 1e-3 || top2 > limit4 + 1e-3 || top2 - bottom < 0.016 || width3 < 0.016 || used === STRIDE * LIMIT) return;
         if (used === data.length) {
           const next = new Float32Array(used * 2);
           next.set(data);
@@ -42298,7 +43251,7 @@ void main(){
         data[used++] = width3;
         data[used++] = top2 - bottom;
         data[used++] = depth2;
-        data[used++] = kind === SHUTTER ? accent : paint3;
+        data[used++] = colour !== null ? colour : kind === SHUTTER ? accent : paint3;
         data[used++] = kind;
       };
       const A2 = idx[p], a = A2 * 4;
@@ -42313,9 +43266,9 @@ void main(){
       const clad = m[a + 1], cls = m[a + 2], seed2 = m[a + 3];
       const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
       const home = cls <= 3 || cls === 14 || cls === 15;
-      const shop = (cls === 7 || cls === 13) && flags & 8;
+      const shop = (cls === 6 || cls === 7 || cls === 13) && flags & 8;
       const mapped = !!(bits >> 6 & 2048) && cls >= 6 && cls <= 13 && door >= 0 && flags & 2 && !measured;
-      const panels3 = (home || cls === 6 || cls === 7 || shop) && (shop || clad !== 3 && clad !== 4) && clad !== 7 && floors <= 8;
+      const panels3 = (home || cls === 6 || cls === 7 || shop || bits >> 6 & BLOCK) && (shop || clad !== 3 && clad !== 4) && clad !== 7 && floors <= 8;
       if (!(panels3 || mapped) || flags & 20 || !floors || measured && !l) continue;
       const front2 = flags & 2, wood3 = home && (clad === 0 || clad === 5);
       const split = (flags & 32) !== 0;
@@ -42326,6 +43279,8 @@ void main(){
       const tb = t ? t[a + 3] : 0;
       const paint3 = tb & 1 ? t[a] : -1 - (clad * 4096 + cls * 256 + seed2);
       const accent = tb & 4 ? t[a + 1] : -1 - seed2;
+      const own = bits >> 6;
+      if (own & PARTY) continue;
       const found = split ? 0.1 : FOUND2[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
       const main = split ? 1.25 : found;
       const fh2 = Math.max(2.2, (eave - main - knee) / floors);
@@ -42388,6 +43343,28 @@ void main(){
             if (rail > sill2 + 1.19) put(x, 2 * r, rail - 0.027, rail + 0.027, 0.047, MULLION);
           }
         }
+      }
+      if (own & BLOCK) {
+        const wallTop = Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]);
+        blockTrim((x, w2, b2, t2, d, kind, colour) => put(x, w2, b2, t2, d, kind, colour, wallTop), {
+          seed: seed2,
+          len: len2,
+          eave,
+          floors,
+          found,
+          fh: fh2,
+          shop,
+          lo: lo3,
+          hi: hi3,
+          spacing: pitch,
+          top: wallTop,
+          wood: clad === 0 || clad === 5,
+          cornice: !!(own & CORNICE),
+          rear: !!(own & REAR),
+          trim: tb & 1 ? t[a] : -1,
+          blocked: (x, half2) => doors.some((d) => Math.abs(x - d) < half2 + 1.12)
+        });
+        continue;
       }
       if (shop && (cls === 13 || clad === 3 || clad === 4)) continue;
       if (measured && home && eave > 2.43) for (const [x, r] of garages) {
@@ -42554,6 +43531,9 @@ void main() {
       float cap=smoothstep(.018,.029,d.x);
       alb*=.86+sharp.x*(.19*cap-.38*bead);
       n.x+=sharp.x*sign(vLocal.x)*(.54*bead*sign(d.x-.014)+1.28*cap*(1.-cap));
+    } else if (k>=9.) {
+      // dressed stone, and the brackets of a cornice: no routing, a face a little worn (main_street.js)
+      if (k<10.) alb *= .90+.16*fract(sin(dot(floor(vLocal.xy*23.),vec2(12.9898,78.233)))*43758.5453)*sharp.x;
     } else if (k>=6.) {
       n.x+=sign(vLocal.x)*edge.x*.71;
       alb*=.63+.51*smoothstep(-.016,.011,vLocal.x);
@@ -42702,7 +43682,7 @@ void main() {
         continue;
       }
       const n6 = count < 4e3 ? 2 : count < 9e3 ? 3 : 4;
-      const list = new Array(n6 * n6);
+      const list2 = new Array(n6 * n6);
       const width3 = 4 * g.edge;
       const index3 = (coord, centre2, region) => Math.max(0, Math.min(
         n6 - 1,
@@ -42712,11 +43692,11 @@ void main() {
         const [ob, , , rx2, ry2] = row;
         const x = index3(view.getInt16(ob, true), g.cx, (rx2 + 0.5) * g.region);
         const y = index3(view.getInt16(ob + 2, true), g.cy, (ry2 + 0.5) * g.region);
-        const cell5 = list[_a8 = x + n6 * y] || (list[_a8] = { ...g, idx: [], far: 0 });
+        const cell5 = list2[_a8 = x + n6 * y] || (list2[_a8] = { ...g, idx: [], far: 0 });
         cell5.idx.push(row);
         cell5.far = Math.max(cell5.far, view.getUint16(ob + 12, true) * 4);
       }
-      for (const cell5 of list) if (cell5) yield cell5;
+      for (const cell5 of list2) if (cell5) yield cell5;
     }
   }
   var CityBounds = class {
@@ -42756,7 +43736,7 @@ void main() {
     const lower2 = v2 > 0.9999 ? 0 : Math.max(0, v2 - 1e-4);
     return 0.8 / (0.8 + 0.4 * lower2);
   });
-  var CH = RS4 / 4;
+  var CH = RS5 / 4;
   var TILES_IN = (
     /* glsl */
     `
@@ -42888,10 +43868,10 @@ void main() {
 }`
   );
   function regionDist(rx2, ry2, mx2, my2) {
-    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS4 - mx2) - RS4 / 2);
-    let dy3 = Math.abs((ry2 + 0.5) * RS4 - my2) % C2;
+    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS5 - mx2) - RS5 / 2);
+    let dy3 = Math.abs((ry2 + 0.5) * RS5 - my2) % C2;
     dy3 = Math.min(dy3, C2 - dy3);
-    return Math.hypot(ex2, Math.max(0, dy3 - RS4 / 2));
+    return Math.hypot(ex2, Math.max(0, dy3 - RS5 / 2));
   }
   function farGeometry(src) {
     const P4 = src.attributes.position, N3 = src.attributes.normal, A2 = src.attributes.aPart, I = src.index;
@@ -42988,7 +43968,7 @@ void main() {
         }
       }
       if ((this.tick = (this.tick || 0) + 1) % 30 === 1) {
-        const rx0 = Math.floor(cm2[0] / RS4), ry0 = Math.floor(my2 / RS4), n6 = Math.ceil(this.R / RS4) + 1, want = [];
+        const rx0 = Math.floor(cm2[0] / RS5), ry0 = Math.floor(my2 / RS5), n6 = Math.ceil(this.R / RS5) + 1, want = [];
         for (let dy3 = -n6; dy3 <= n6; dy3++) for (let dx3 = -n6; dx3 <= n6; dx3++) {
           const rx2 = rx0 + dx3, ry2 = ((ry0 + dy3) % RNY + RNY) % RNY;
           if (rx2 < 0 || rx2 >= RNX) continue;
@@ -43107,18 +44087,18 @@ void main() {
       r.chunks = [];
       for (let c2 = 0; c2 < 16; c2++) {
         const o = 16 + c2 * 16, b02 = dv2.getUint32(o, true), nb = dv2.getUint32(o + 4, true), x02 = dv2.getUint32(o + 8, true), nx2 = dv2.getUint32(o + 12, true);
-        const C3 = cyl(r.rx * RS4 + ((c2 & 3) + 0.5) * CH, r.ry * RS4 + ((c2 >> 2) + 0.5) * CH, 0, new Float64Array(3));
+        const C3 = cyl(r.rx * RS5 + ((c2 & 3) + 0.5) * CH, r.ry * RS5 + ((c2 >> 2) + 0.5) * CH, 0, new Float64Array(3));
         r.chunks.push({ ci: c2, b0: b02, nb, x0: x02, n: nx2, C: C3, half: CH * 0.7072 + 250, subs: null });
       }
     }
     // a chunk's boxes onto the graphics card, in its four quarters (a quarter is drawn only where it can be seen): one
     // instance a box, by the box's own size, largest first, so a quarter far off draws only the start of its list
     build(r, c2, split) {
-      const B2 = r.B, X2 = r.X, x02 = r.rx * RS4 - PAD, y02 = r.ry * RS4 - PAD, nC = CLASS_UP.length, sz = CH / split;
+      const B2 = r.B, X2 = r.X, x02 = r.rx * RS5 - PAD, y02 = r.ry * RS5 - PAD, nC = CLASS_UP.length, sz = CH / split;
       const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step3 = CH / sectors;
       const cell5 = (x) => Math.min(sectors - 1, Math.max(0, Math.floor(x / step3)));
       const q = new Uint8Array(c2.n), k = new Uint8Array(c2.n), cnt = new Uint32Array(sectors * sectors * nC);
-      const cx0 = r.rx * RS4 + (c2.ci & 3) * CH, cy0 = r.ry * RS4 + (c2.ci >> 2) * CH;
+      const cx0 = r.rx * RS5 + (c2.ci & 3) * CH, cy0 = r.ry * RS5 + (c2.ci >> 2) * CH;
       let j = 0;
       for (let b2 = c2.b0; b2 < c2.b0 + c2.nb; b2++) {
         const ox2 = x02 + B2.ox[b2] * 0.2, oy2 = y02 + B2.oy[b2] * 0.2;
@@ -43137,9 +44117,9 @@ void main() {
       c2.split = split;
       for (let qq = 0; qq < sectors * sectors; qq++) {
         let n6 = 0;
-        const ends = new Uint32Array(nC), at4 = new Uint32Array(nC);
+        const ends = new Uint32Array(nC), at5 = new Uint32Array(nC);
         for (let kk = 0; kk < nC; kk++) {
-          at4[kk] = n6;
+          at5[kk] = n6;
           n6 += cnt[qq * nC + kk];
           ends[kk] = n6;
         }
@@ -43157,7 +44137,7 @@ void main() {
           }
           const ox2 = x02 + B2.ox[b2] * 0.2, oy2 = y02 + B2.oy[b2] * 0.2, oz = B2.oz[b2] * 0.1;
           for (let i = 0; i < nbx; i++, j++) {
-            const x = c2.x0 + j, w = at4[k[j]]++, o = w * 4;
+            const x = c2.x0 + j, w = at5[k[j]]++, o = w * 4;
             const h = Math.max(X2.H[x] * 0.05, 0.3) + X2.rise[x] * 0.1, fz = oz + X2.dz[x] * 0.05;
             P4[o] = ox2 + X2.dx[x] * 0.05 - cxm;
             P4[o + 1] = oy2 + X2.dy[x] * 0.05 - cym;
@@ -43573,7 +44553,7 @@ void main() {
     }
     {
       const [x02, y02, w02, h02] = SIGN_RECTS.book, kx2 = w02 / 0.91, ky2 = h02 / 0.76;
-      const at4 = ([x, y]) => [x02 + w02 / 2 + x * kx2, y02 + h02 - y * ky2];
+      const at5 = ([x, y]) => [x02 + w02 / 2 + x * kx2, y02 + h02 - y * ky2];
       g.fillStyle = "#ffffff";
       g.fillRect(x02, y02, w02, h02);
       g.strokeStyle = "#000";
@@ -43581,7 +44561,7 @@ void main() {
       g.lineJoin = "round";
       g.beginPath();
       BOOKLEAF.forEach((p, i) => {
-        const [a, b2] = at4([p[0] * 0.96, p[1] * 0.965 + 0.0135]);
+        const [a, b2] = at5([p[0] * 0.96, p[1] * 0.965 + 0.0135]);
         if (i) g.lineTo(a, b2);
         else g.moveTo(a, b2);
       });
@@ -43637,7 +44617,7 @@ void main() {
   function msFaces(g, font, rrect) {
     const YEL = "#f3c300", FYG = "#c5e01b", RED3 = "#c8102e", BLK = "#000", WHT = "#fff";
     const F = MS_FACES;
-    const at4 = (i) => {
+    const at5 = (i) => {
       const [x, y, w2, h2] = F[i];
       g.save();
       g.translate(x + w2 / 2, y + h2 / 2);
@@ -43657,7 +44637,7 @@ void main() {
         g.restore();
       });
     };
-    const white6 = (w2, h2, border) => {
+    const white7 = (w2, h2, border) => {
       g.fillStyle = WHT;
       g.fillRect(-w2 / 2, -h2 / 2, w2, h2);
       g.strokeStyle = border || BLK;
@@ -43735,24 +44715,24 @@ void main() {
       g.stroke();
     };
     let w, h;
-    [w, h] = at4(0);
-    white6(w, h);
+    [w, h] = at5(0);
+    white7(w, h);
     text2(["NO", "TURN", "ON", "RED"], [30], -51, 34);
     g.restore();
-    [w, h] = at4(2);
-    white6(w, h);
+    [w, h] = at5(2);
+    white7(w, h);
     text2(["END", "SCHOOL", "ZONE"], [30], -42, 42);
     g.restore();
-    [w, h] = at4(3);
-    white6(w, h);
+    [w, h] = at5(3);
+    white7(w, h);
     text2(["DO", "NOT", "PASS"], [36], -44, 44);
     g.restore();
-    [w, h] = at4(4);
-    white6(w, h);
+    [w, h] = at5(4);
+    white7(w, h);
     text2(["DO NOT", "BLOCK", "INTER-", "SECTION"], [27], -51, 34);
     g.restore();
-    [w, h] = at4(1);
-    white6(w, h);
+    [w, h] = at5(1);
+    white7(w, h);
     g.fillStyle = BLK;
     rrect(-36, -4, 24, 58, 12);
     g.fill();
@@ -43765,8 +44745,8 @@ void main() {
     g.stroke();
     arrow2([[22, -10], [22, 52]], 13, 26);
     g.restore();
-    [w, h] = at4(5);
-    white6(w, h);
+    [w, h] = at5(5);
+    white7(w, h);
     text2(["LEFT TURN", "YIELD", "ON"], [26, 30, 30], -54, 32);
     g.fillStyle = "#111";
     g.beginPath();
@@ -43777,7 +44757,7 @@ void main() {
     g.arc(0, 50, 16, 0, 6.2832);
     g.fill();
     g.restore();
-    [w, h] = at4(6);
+    [w, h] = at5(6);
     g.fillStyle = YEL;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = BLK;
@@ -43795,22 +44775,22 @@ void main() {
     g.closePath();
     g.fill();
     g.restore();
-    [w, h] = at4(7);
-    white6(w, h, RED3);
+    [w, h] = at5(7);
+    white7(w, h, RED3);
     text2(["NO", "PARKING", "ANY", "TIME"], [36, 28, 30, 30], -62, 40, RED3);
     g.restore();
-    [w, h] = at4(8);
-    white6(w, h);
+    [w, h] = at5(8);
+    white7(w, h);
     arrow2([[12, 34], [12, -4], [-30, -4]], 12, 24);
     slash();
     g.restore();
-    [w, h] = at4(9);
-    white6(w, h);
+    [w, h] = at5(9);
+    white7(w, h);
     arrow2([[-12, 34], [-12, -4], [30, -4]], 12, 24);
     slash();
     g.restore();
-    [w, h] = at4(10);
-    white6(w, h);
+    [w, h] = at5(10);
+    white7(w, h);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
     g.beginPath();
@@ -43821,11 +44801,11 @@ void main() {
     arrow2([[-20, -6], [-20, 10], [-20, 26]], 12, 22);
     slash();
     g.restore();
-    [w, h] = at4(11);
-    white6(w, h);
+    [w, h] = at5(11);
+    white7(w, h);
     text2(["NO", "TURNS"], [36], -20, 42);
     g.restore();
-    [w, h] = at4(12);
+    [w, h] = at5(12);
     g.fillStyle = "#0b4ea2";
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = WHT;
@@ -43837,15 +44817,15 @@ void main() {
     g.fillRect(16, -38, 18, 76);
     g.fillRect(-16, -8, 32, 16);
     g.restore();
-    [w, h] = at4(13);
+    [w, h] = at5(13);
     diamond(YEL);
     curveArrow(-14, 40, -14, 4, 16, 2, 16, -38, 12, 22);
     g.restore();
-    [w, h] = at4(14);
+    [w, h] = at5(14);
     diamond(YEL);
     arrow2([[-12, 40], [-12, -10], [36, -10]], 12, 22);
     g.restore();
-    [w, h] = at4(15);
+    [w, h] = at5(15);
     diamond(YEL);
     arrow2([[0, 42], [0, -2]], 11, 18);
     g.fillStyle = RED3;
@@ -43857,7 +44837,7 @@ void main() {
     g.closePath();
     g.fill();
     g.restore();
-    [w, h] = at4(16);
+    [w, h] = at5(16);
     diamond(YEL);
     g.fillStyle = BLK;
     rrect(-13, -38, 26, 76, 6);
@@ -43869,7 +44849,7 @@ void main() {
       g.fill();
     });
     g.restore();
-    [w, h] = at4(17);
+    [w, h] = at5(17);
     diamond(YEL);
     arrow2([[-8, 42], [-8, -40]], 12, 22);
     g.strokeStyle = BLK;
@@ -43879,7 +44859,7 @@ void main() {
     g.quadraticCurveTo(26, 4, -6, -8);
     g.stroke();
     g.restore();
-    [w, h] = at4(18);
+    [w, h] = at5(18);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 10;
@@ -43894,12 +44874,12 @@ void main() {
     g.lineTo(2, -44);
     g.stroke();
     g.restore();
-    [w, h] = at4(19);
+    [w, h] = at5(19);
     diamond(YEL);
     arrow2([[-14, 42], [-14, -38]], 11, 20);
     curveArrow(30, 38, 26, 18, 14, 10, 14, -38, 11, 20);
     g.restore();
-    [w, h] = at4(20);
+    [w, h] = at5(20);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
@@ -43910,7 +44890,7 @@ void main() {
     g.lineTo(38, 4);
     g.stroke();
     g.restore();
-    [w, h] = at4(21);
+    [w, h] = at5(21);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
@@ -43921,7 +44901,7 @@ void main() {
     g.lineTo(46, 0);
     g.stroke();
     g.restore();
-    [w, h] = at4(22);
+    [w, h] = at5(22);
     diamond(FYG);
     g.strokeStyle = BLK;
     g.lineWidth = 5;
@@ -43950,7 +44930,7 @@ void main() {
     g.lineTo(-4, -10);
     g.stroke();
     g.restore();
-    [w, h] = at4(23);
+    [w, h] = at5(23);
     diamond(YEL);
     g.fillStyle = BLK;
     g.beginPath();
@@ -43968,7 +44948,7 @@ void main() {
     g.lineTo(32, -46);
     g.stroke();
     g.restore();
-    [w, h] = at4(25);
+    [w, h] = at5(25);
     diamond(FYG);
     g.fillStyle = BLK;
     g.strokeStyle = BLK;
@@ -43994,7 +44974,7 @@ void main() {
     g.lineTo(20, -2);
     g.stroke();
     g.restore();
-    [w, h] = at4(24);
+    [w, h] = at5(24);
     g.fillStyle = WHT;
     g.fillRect(-64, -64, 128, 128);
     g.fillStyle = FYG;
@@ -44043,7 +45023,7 @@ void main() {
       g.stroke();
     }
     g.restore();
-    [w, h] = at4(26);
+    [w, h] = at5(26);
     g.fillStyle = RED3;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = WHT;
@@ -44052,7 +45032,7 @@ void main() {
     g.stroke();
     text2(["WRONG", "WAY"], [26], -17, 32, WHT);
     g.restore();
-    [w, h] = at4(31);
+    [w, h] = at5(31);
     g.fillStyle = "#050505";
     g.fillRect(-w / 2, -h / 2, w, h);
     g.fillStyle = "#ff7a1a";
@@ -44071,7 +45051,7 @@ void main() {
     g.textBaseline = "middle";
     g.fillText("88", 22, 2);
     g.restore();
-    [w, h] = at4(27);
+    [w, h] = at5(27);
     g.fillStyle = YEL;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.fillStyle = BLK;
@@ -44561,7 +45541,7 @@ void main() {
         const px2 = clamp2(x + ax3 * t, 0, L - 1), py2 = wrapY(y + ay2 * t);
         pts.push([px2, py2]);
         for (const [ox2, oy2] of [[0, 0], [-700, 0], [700, 0], [0, -700], [0, 700]]) {
-          const rx2 = Math.floor(clamp2(px2 + ox2, 0, L - 1) / RS4), ry2 = Math.floor(wrapY(py2 + oy2) / RS4);
+          const rx2 = Math.floor(clamp2(px2 + ox2, 0, L - 1) / RS5), ry2 = Math.floor(wrapY(py2 + oy2) / RS5);
           regs.set(rx2 + "_" + ry2, [rx2, ry2]);
         }
       }
@@ -44721,7 +45701,7 @@ void main() {
         drawn.push(c2);
         return true;
       };
-      for (let iy2 = 0; iy2 < NY; iy2++) for (let ix2 = 0; ix2 < NX; ix2++) visit2(0, ix2, iy2);
+      for (let iy2 = 0; iy2 < NY; iy2++) for (let ix2 = 0; ix2 < NX2; ix2++) visit2(0, ix2, iy2);
       const now2 = performance.now();
       this.easing = false;
       for (const c2 of chunks.values()) if (c2.mesh) c2.mesh.visible = false;
@@ -44872,7 +45852,7 @@ void main() {
         g.setAttribute("aPart", new me(a, 1));
         return g;
       };
-      const byPart = (list) => list.map((g, i) => [g.attributes.aPart.array[0], i, g]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((e2) => e2[2]);
+      const byPart = (list2) => list2.map((g, i) => [g.attributes.aPart.array[0], i, g]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map((e2) => e2[2]);
       const partRanges = (g) => {
         const ix2 = g.index.array, pa = g.attributes.aPart.array, R2 = /* @__PURE__ */ new Map();
         for (let i = 0; i < ix2.length; i++) {
@@ -44882,15 +45862,15 @@ void main() {
         }
         return R2;
       };
-      const merge = (list) => {
+      const merge = (list2) => {
         let nv2 = 0, ni2 = 0;
-        for (const g of list) {
+        for (const g of list2) {
           nv2 += g.attributes.position.count;
           ni2 += g.index ? g.index.count : g.attributes.position.count;
         }
         const pos = new Float32Array(nv2 * 3), nor = new Float32Array(nv2 * 3), colr = new Float32Array(nv2 * 3), prt = new Float32Array(nv2), idx = nv2 > 65535 ? new Uint32Array(ni2) : new Uint16Array(ni2);
         let vo = 0, io = 0;
-        for (const g of list) {
+        for (const g of list2) {
           const n6 = g.attributes.position.count;
           pos.set(g.attributes.position.array, vo * 3);
           nor.set(g.attributes.normal.array, vo * 3);
@@ -44980,14 +45960,14 @@ void main() {
         const CC = [[-1, 0, 0], [0.03, 0.045, 0.06], [0.02, 0.02, 0.022], [0.015, 0.015, 0.017], [0.36, 0.37, 0.39], [-2, 0, 0], [-3, 0, 0], [0.55, 0.55, 0.52], [0.035, 0.035, 0.038]];
         const one = (variant, far, style = -1) => {
           const m = style >= 0 ? fleetCar(style) : far ? carFarMesh(variant) : roadCar(variant);
-          const at4 = /* @__PURE__ */ new Map(), P4 = [], N3 = [], c2 = [], idx = new Uint16Array(m.n);
+          const at5 = /* @__PURE__ */ new Map(), P4 = [], N3 = [], c2 = [], idx = new Uint16Array(m.n);
           for (let i = 0; i < m.n; i++) {
             const cc2 = m.mat[i] === CM.PLATE ? plateUV(m, i) : CC[m.mat[i]];
             const k = m.pos[i * 3] + "," + m.pos[i * 3 + 1] + "," + m.pos[i * 3 + 2] + "," + m.nor[i * 3] + "," + m.nor[i * 3 + 1] + "," + m.nor[i * 3 + 2] + "," + cc2[0] + "," + cc2[1] + "," + cc2[2];
-            let j = at4.get(k);
+            let j = at5.get(k);
             if (j === void 0) {
               j = P4.length / 3;
-              at4.set(k, j);
+              at5.set(k, j);
               P4.push(m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2]);
               N3.push(m.nor[i * 3], m.nor[i * 3 + 1], m.nor[i * 3 + 2]);
               c2.push(cc2[0], cc2[1], cc2[2]);
@@ -45094,7 +46074,7 @@ void main() {
           g.translate(x, y + h / 2, z);
           return g.toNonIndexed();
         };
-        const plate = (r, n6, a, t, x, y, z) => {
+        const plate2 = (r, n6, a, t, x, y, z) => {
           const g = new Rr(r, r, t, n6, 1);
           g.rotateY(a);
           g.rotateX(Math.PI / 2);
@@ -45103,18 +46083,18 @@ void main() {
         };
         const P4 = [];
         const add4 = (g, c2, p) => P4.push(part(col(g, ...c2), p));
-        const galv2 = [0.3, 0.31, 0.32], dark4 = [0.035, 0.038, 0.036], white6 = [0.62, 0.62, 0.6], red5 = [0.42, 0.025, 0.02], wood3 = [0.105, 0.082, 0.058];
+        const galv2 = [0.3, 0.31, 0.32], dark4 = [0.035, 0.038, 0.036], white7 = [0.62, 0.62, 0.6], red6 = [0.42, 0.025, 0.02], wood3 = [0.105, 0.082, 0.058];
         const head = (x, y, p) => {
           add4(box4(0.36, 1.06, 0.26, x, y, 0), dark4, p);
           add4(box4(0.62, 1.3, 0.02, x, y, -0.14), dark4, p);
-          [[-6, 0.33], [-7, 0], [-8, -0.33]].forEach(([code, dy3]) => add4(plate(0.105, 10, 0, 0.03, x, y + dy3, 0.14), [code, 0, 0], p));
+          [[-6, 0.33], [-7, 0], [-8, -0.33]].forEach(([code, dy3]) => add4(plate2(0.105, 10, 0, 0.03, x, y + dy3, 0.14), [code, 0, 0], p));
         };
         add4(box4(0.06, 2.15, 0.06, 0, 1.075, 0), galv2, 0);
-        add4(plate(0.4, 8, Math.PI / 8, 0.02, 0, 2.15, 0.035), white6, 0);
-        add4(plate(0.36, 8, Math.PI / 8, 0.02, 0, 2.15, 0.047), red5, 0);
+        add4(plate2(0.4, 8, Math.PI / 8, 0.02, 0, 2.15, 0.035), white7, 0);
+        add4(plate2(0.36, 8, Math.PI / 8, 0.02, 0, 2.15, 0.047), red6, 0);
         add4(box4(0.06, 2, 0.06, 0, 1, 0), galv2, 1);
-        add4(plate(0.5, 3, 0, 0.02, 0, 2.08, 0.035), red5, 1);
-        add4(plate(0.33, 3, 0, 0.02, 0, 2.08, 0.047), white6, 1);
+        add4(plate2(0.5, 3, 0, 0.02, 0, 2.08, 0.035), red6, 1);
+        add4(plate2(0.33, 3, 0, 0.02, 0, 2.08, 0.047), white7, 1);
         for (const [p, reach2, heads] of [[2, 5.2, [-4.6]], [3, 9.4, [-4.6, -8.8]]]) {
           add4(cylY(0.13, 0.18, 7, 8, 0, 0, 0), galv2, p);
           add4(beam(0, 6.6, 0, -reach2, 6.9, 0, 0.12), galv2, p);
@@ -45132,14 +46112,14 @@ void main() {
           const g = new qi(1.25, 0.23, 0.02);
           g.rotateZ(a);
           g.translate(0, 2.95, 0.05);
-          add4(g.toNonIndexed(), white6, 4);
+          add4(g.toNonIndexed(), white7, 4);
         }
         add4(cylY(0.14, 0.15, 0.58, 10, 0, 0, 0), [0.4, 0.035, 0.025], 5);
         add4(cylY(0.15, 0.08, 0.14, 10, 0, 0.58, 0), [0.4, 0.035, 0.025], 5);
         add4(beam(-0.24, 0.42, 0, 0.24, 0.42, 0, 0.09), [0.4, 0.035, 0.025], 5);
         add4(beam(0, 0.4, 0, 0, 0.4, 0.22, 0.11), [0.4, 0.035, 0.025], 5);
         add4(box4(0.06, 2.7, 0.06, 0, 1.35, 0), galv2, 6);
-        add4(box4(0.46, 0.62, 0.02, 0, 2.45, 0.04), white6, 6);
+        add4(box4(0.46, 0.62, 0.02, 0, 2.45, 0.04), white7, 6);
         add4(box4(0.46, 0.12, 0.022, 0, 2.7, 0.041), [0.05, 0.12, 0.35], 6);
         add4(box4(3.2, 2.2, 0.04, 0, 1.25, -0.75), [0.2, 0.24, 0.26], 7);
         add4(box4(0.04, 2.2, 1.4, -1.6, 1.25, -0.05), [0.2, 0.24, 0.26], 7);
@@ -45148,11 +46128,11 @@ void main() {
         for (const x of [-1.62, 1.62]) for (const z of [-0.78, 0.68]) add4(box4(0.07, 2.36, 0.07, x, 1.18, z), dark4, 7);
         add4(box4(2.2, 0.06, 0.4, 0, 0.45, -0.5), [0.16, 0.16, 0.17], 7);
         add4(box4(0.06, 2.7, 0.06, 2.1, 1.35, 0.6), galv2, 7);
-        add4(box4(0.46, 0.62, 0.02, 2.1, 2.45, 0.64), white6, 7);
+        add4(box4(0.46, 0.62, 0.02, 2.1, 2.45, 0.64), white7, 7);
         add4(cylY(0.05, 0.09, 10, 8, 0, 0, 0), [0.66, 0.66, 0.64], 8);
         add4(box4(1.5, 0.95, 0.01, 0.78, 9.4, 0), [0.4, 0.04, 0.05], 8);
         add4(box4(0.62, 0.52, 0.012, 0.34, 9.61, 0), [0.04, 0.06, 0.22], 8);
-        add4(box4(1.5, 0.12, 0.012, 0.78, 9.25, 0), white6, 8);
+        add4(box4(1.5, 0.12, 0.012, 0.78, 9.25, 0), white7, 8);
         add4(cylY(0.09, 0.13, 8.6, 8, 0, 0, 0), galv2, 9);
         add4(beam(0, 8.3, 0, 0, 8.55, 1.9, 0.07), galv2, 9);
         add4(box4(0.28, 0.12, 0.66, 0, 8.52, 2.2), galv2, 9);
@@ -45443,9 +46423,9 @@ void main() {
         const insul = [0.42, 0.4, 0.36];
         const lattice2 = (p, top2, arms2, peak2) => {
           const b2 = 3.5, t = 0.8, lv2 = [0, 7, 13, 18.5, top2];
-          const at4 = (y) => b2 + (t - b2) * (y / top2);
+          const at5 = (y) => b2 + (t - b2) * (y / top2);
           const corners2 = (y) => {
-            const w = at4(y);
+            const w = at5(y);
             return [[-w, y, -w], [w, y, -w], [w, y, w], [-w, y, w]];
           };
           for (let c2 = 0; c2 < 4; c2++) {
@@ -45756,8 +46736,8 @@ void main() {
     // abbreviated as Massachusetts signs have it ("Walnut St", "Massachusetts Ave"), inside a white border; and the lines
     // of its highway guide signs (feat.js exitSigns), bigger and with no border.  The names come with the page (main.js
     // names); a tile made before they arrive keeps blank blades.
-    nameAtlas(list) {
-      const W3 = 256, H2 = 40, n6 = list.length, names = this.game.names;
+    nameAtlas(list2) {
+      const W3 = 256, H2 = 40, n6 = list2.length, names = this.game.names;
       const cv2 = document.createElement("canvas");
       cv2.width = W3;
       cv2.height = H2 * n6;
@@ -45770,7 +46750,7 @@ void main() {
       g.textAlign = "center";
       g.textBaseline = "middle";
       for (let k = 0; k < n6; k++) {
-        const r = list[k];
+        const r = list2[k];
         if (!r.big) g.strokeRect(4, H2 * k + 4, W3 - 8, H2 - 8);
         g.font = "bold " + (r.big ? 31 : 27) + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
         const txt = r.text !== void 0 ? r.text : names ? signText(names[r.name] || "") : "";
@@ -45821,7 +46801,7 @@ void main() {
         const reach2 = Math.sqrt(Math.max(rad * rad - alt * alt, 0)) + s31 * 0.75;
         const x02 = Math.floor((cm2[0] + Math.min(0, bx2) - reach2) / s31), x1 = Math.floor((cm2[0] + Math.max(0, bx2) + reach2) / s31);
         const y02 = Math.floor((cm2[1] + Math.min(0, by2) - reach2) / s31), y1 = Math.floor((cm2[1] + Math.max(0, by2) + reach2) / s31);
-        const ny2 = NY << level, nx2 = NX << level;
+        const ny2 = NY << level, nx2 = NX2 << level;
         for (let y = y02; y <= y1; y++) for (let x = x02; x <= x1; x++) {
           if (x < 0 || x >= nx2) continue;
           const yy2 = (y % ny2 + ny2) % ny2;
@@ -46027,26 +47007,26 @@ void main() {
         a.push(i);
       }
       const src = mesh.instanceMatrix.array, base3 = mesh.geometry, parts = [];
-      for (const [p, list] of by2) {
-        const r = ranges.get(p), k = list.length, g = new Yt();
+      for (const [p, list2] of by2) {
+        const r = ranges.get(p), k = list2.length, g = new Yt();
         g.setIndex(base3.index);
         for (const name of t.shared) g.setAttribute(name, base3.attributes[name]);
         const ia2 = new Float32Array(k * 4), pm = new bo(g, mesh.material, k), dst = pm.instanceMatrix.array;
         for (let j = 0; j < k; j++) {
-          const i = list[j];
+          const i = list2[j];
           for (let c2 = 0; c2 < 4; c2++) ia2[j * 4 + c2] = inst[i * 4 + c2];
           for (let c2 = 0; c2 < 16; c2++) dst[j * 16 + c2] = src[i * 16 + c2];
         }
         if (edits) for (let j = 0; j < k; j++) {
-          const item = edits.get(list[j]);
+          const item = edits.get(list2[j]);
           if (item) {
             item.b = dst;
             item.k = j * 16;
           }
         }
         g.setAttribute("aInst", new vi(ia2, 4));
-        noteLampSlots(t, p, list, pm);
-        noteStopSlots(t, p, list, pm);
+        noteLampSlots(t, p, list2, pm);
+        noteStopSlots(t, p, list2, pm);
         g.setDrawRange(r[0], r[1]);
         g.boundingSphere = base3.boundingSphere;
         pm.boundingSphere = mesh.boundingSphere;
@@ -46186,10 +47166,10 @@ void main() {
       t.fillEnd = band4.y;
       const src = t.mesh.instanceMatrix.array, inst = t.inst, order = this._order || (this._order = []);
       for (const m of t.nm) {
-        const { list, drawn, lod: level } = m.userData, hi3 = level !== "mid" && level !== "bough", fine = level === "fine", leafy = level === "leafy", near2 = fine || leafy ? this.U.uFine.value : null;
+        const { list: list2, drawn, lod: level } = m.userData, hi3 = level !== "mid" && level !== "bough", fine = level === "fine", leafy = level === "leafy", near2 = fine || leafy ? this.U.uFine.value : null;
         order.length = 0;
-        for (let j = 0; j < list.length; j++) {
-          const i = list[j], p = i * 16;
+        for (let j = 0; j < list2.length; j++) {
+          const i = list2[j], p = i * 16;
           const dx3 = src[p + 12] - cam.x, dy3 = src[p + 13] - cam.y, dz = src[p + 14] - cam.z, d2 = dx3 * dx3 + dy3 * dy3 + dz * dz;
           const f3 = inst[i * 4] * 7.77 + 0.31, h = f3 - Math.floor(f3), wrap2 = h < 1e-3 || h > 0.999;
           const inner = lod.x + h * (lod.y - lod.x);
@@ -46477,10 +47457,10 @@ void main() {
           inst[i * 4] = d[o + 5];
           inst[i * 4 + 1] = d[o + 4];
           if (d[o + 4] === 2) {
-            const v2 = d[o + 6], gore = v2 % 2, w = (v2 - gore) / 2, at4 = uncyl([m.center[0] + d[o], m.center[1] + d[o + 1], m.center[2] + d[o + 2]], [0, 0, 0]);
-            (t.exitBoards ?? (t.exitBoards = [])).push({ i, x: at4[0], y: at4[1], a: -d[o + 3], gore });
+            const v2 = d[o + 6], gore = v2 % 2, w = (v2 - gore) / 2, at5 = uncyl([m.center[0] + d[o], m.center[1] + d[o + 1], m.center[2] + d[o + 2]], [0, 0, 0]);
+            (t.exitBoards ?? (t.exitBoards = [])).push({ i, x: at5[0], y: at5[1], a: -d[o + 3], gore });
             const wd2 = this.game.world, towns = this.game.meta && this.game.meta.towns;
-            const tw = wd2 && wd2.townAt ? wd2.townAt(at4[0] + 8 * (w % 2048 - 1024), at4[1] + 8 * (Math.floor(w / 2048) - 1024)) : 0;
+            const tw = wd2 && wd2.townAt ? wd2.townAt(at5[0] + 8 * (w % 2048 - 1024), at5[1] + 8 * (Math.floor(w / 2048) - 1024)) : 0;
             inst[i * 4] = 0;
             if (nameList.length + 3 <= 100) {
               inst[i * 4] = nameList.length + 1;
@@ -47593,9 +48573,10 @@ void main(){
   vec3 p=position*scale,n=normal;
   vPos=p;
   vUV=uv;
-  if(aKind==13. || aKind==14.){
-    float f=aKind==13.?1.:.476;
+  if(aKind==13. || aKind==14. || aKind==27.){
+    float f=aKind==13.?1.:aKind==27.?.326:.476;
     float a=uv.x*9.16+uv.y*1.73-uTime*3.36;
+    if(aKind==27.)a+=.87*p.z+sign(p.y);
     float b=a*1.731+1.42*uv.y-uTime*1.33;
     float k=uv.x*f;
     p.y+=k*(.41*sin(a)+.13*sin(b)+.098*cos(a*.68));
@@ -47616,9 +48597,20 @@ void main(){
   var YARD_MARK = (
     /* glsl */
     `
+vec3 yardAtlas(vec4 rect,vec2 uv){
+  vec2 st=(rect.xy+vec2(uv.x,1.-uv.y)*rect.zw)/vec2(1024.,2048.);
+  return texture2D(uRigCloth,st).rgb;
+}
+vec3 pierMark(int k,vec2 uv){
+  vec4 r=vec4(16.,1040.+float(k-35)*160.,984.,130.);
+  if(k==38)r=vec4(12.,1510.,236.,190.);
+  if(k==39)r=vec4(287.,1510.,714.,192.);
+  if(k>=40)r=vec4(k==40?10.:522.,1740.,492.,289.);
+  return yardAtlas(r,uv);
+}
 vec3 registry(int k,vec2 uv){
   vec4 rect=k==22?vec4(454.,557.,546.,201.):vec4(447.,784.,562.,67.);
-  vec2 mark=texture2D(uRigCloth,(rect.xy+vec2(uv.x,1.-uv.y)*rect.zw)/1024.).rg;
+  vec2 mark=yardAtlas(rect,uv).rg;
   if(mark.y<.24)discard;
   return mix(vec3(.011,.013,.016),vec3(.877,.883,.843),clamp(mark.x/mark.y,0.,1.));
 }
@@ -47675,7 +48667,7 @@ vec3 pilotHouse(vec3 q,vec3 r){
     + uSkyRefl*light*vec3(.127,.167,.209);
 }
 vec3 sailMark(vec4 rect){
-  return texture2D(uRigCloth,(rect.xy+vec2(vUV.x,1.-vUV.y)*rect.zw)/1024.).rgb;
+  return yardAtlas(rect,vUV);
 }
 void main(){
   vec3 V=normalize(-vRel),P=uCam+vRel;
@@ -47745,7 +48737,7 @@ void main(){
     float grain=vnoise(vec2(p.x-p.y,p.z)*vec2(3.58,43.)+1.8*g);
     a*=1.+.202*(g-.5)+.169*(grain-.5)*nearEnough;
     rough=.527;
-  }else if(k==5 || k==6 || k==12){
+  }else if(k==5 || k==6 || k==12 || k==42){
     rough=k==6?.246:k==12?.369:.442;
     metal=k==6?.93:k==5?.547:.362;
     if(k==6)a*=1.31;
@@ -47774,12 +48766,116 @@ void main(){
     wet=max(wet,stripe*.8);
     rough=.54+.115*grit-.07*weld;
   }else if(k==10){
-    float mottle=vnoise(p.xy*1.394);
-    float grit=roughness(p.xy,pixel);
-    float seam=max(joint(p.x,3.65,.008,dp.x),joint(p.y,1.6,.009,dp.y));
+    vec2 skin=abs(dot(N,up))>.5?p.xy:vec2(p.x+.671*p.y,p.z);
+    float mottle=vnoise(skin*1.394);
+    float grit=roughness(skin,pixel);
+    float seam=max(joint(skin.x,3.65,.008,dp.x),joint(skin.y,1.6,.009,dp.y));
     a*=1.+.137*(mottle-.5)+nearEnough*(grit*.442-.337*seam);
     rough=.811+.191*grit;
-  }else if(k==13||k==14||k==17){
+  }else if(k==11||k==30){
+    // Compact aggregate, tarred expansion joints and inserts in the
+    // concrete. Pitch follows the corresponding edge of the wharf.
+    vec2 along=k==30?vec2(-.65964,.751582):vec2(.839736,-.542995);
+    vec2 side=vec2(-along.y,along.x);
+    bool horizontal=abs(dot(N,up))>.7;
+    vec2 q=vec2(dot(p.xy,along),horizontal?dot(p.xy,side):p.z);
+    vec2 width=fwidth(q);
+    vec2 pitch=vec2(4.572,horizontal?3.6576:1.747);
+    float seed=hash2(ivec2(floor(q/pitch)));
+    float patina=fbm3(q*vec2(.239,.524));
+    float grime=vnoise(q*2.775+.31*patina);
+    float grit=roughness(q,pixel);
+    vec2 w=abs(fract(q/pitch)-.5);
+    float fray=.008+.012*grime;
+    float jointX=joint(q.x,pitch.x,fray,width.x);
+    float jointY=joint(q.y,pitch.y,fray,width.y);
+    float seam=max(jointX,jointY);
+    float rim=smoothstep(.422,.498,max(w.x,w.y));
+    float oil=0.;
+    if(k==30&&horizontal){
+      // The survey frame of the 20-foot rails.
+      float d=abs(abs(dot(p.xy,vec2(.76744,.64112))-62.19434)-3.048);
+      float l=dot(p.xy,vec2(.64112,-.76744))-12.14289;
+      float extent=smoothstep(-13.3,-13.1,l)*(1.-smoothstep(92.8,93.,l));
+      oil=extent*(1.-smoothstep(.181,.81+.356*patina,d));
+      a=mix(a,a*vec3(.714,.531,.425),oil*(.72+.28*grime));
+      ao*=1.-.27*oil;
+    }
+    a*=1.+.227*(seed-.5)+.247*(patina-.5);
+    a=mix(a,a*vec3(.56,.59,.53),.51*smoothstep(.59,.833,patina+.192*grime));
+    a*=1.-.727*seam+.262*(grime-.5)*nearEnough+.311*grit*nearEnough-.081*rim;
+    rough=.836+.156*grit-.081*oil;
+    wet*=.896+.104*grime;
+  }else if(k==18||k==31||k==32){
+    // Granite, interlocking sheet piles, timber. The old high-water
+    // mark stays above the moving water, with a softer wet band below.
+    vec2 face=vec2(.847*p.x-.656*p.y,p.z);
+    if(k==31)face.x=.713*p.x+.665*p.y;
+    float stone=vnoise(face*1.393);
+    float salt=vnoise(face*vec2(4.324,2.676)+stone);
+    float roughGrain=roughness(face,pixel);
+    if(k==18){
+      float x=face.x+.732*floor(face.y/.576);
+      float grain=hash2(ivec2(floor(vec2(x/1.464,face.y/.576))));
+      float line=max(joint(x,1.464,.019,dp.x+dp.y),joint(face.y,.576,.022,dp.z));
+      a*=1.+.295*(grain-.5)+.268*(salt-.5)+.286*roughGrain*nearEnough-.493*line;
+    }else if(k==31){
+      float rib=abs(fract(face.x/.511)-.5);
+      float stripe=smoothstep(.196,.362,rib);
+      float drip=vnoise(vec2(face.x*8.18,face.y*.65));
+      a*=mix(1.,.592,stripe);
+      a=mix(a,vec3(.204,.076,.032),smoothstep(.372,.873,salt*.488+drip*.713));
+      metal=.294;
+    }else{
+      float grain=vnoise(vec2(46.*(p.x+.711*p.y)+stone,face.y*1.263));
+      a*=1.+(.5*grain-.25)*nearEnough+.353*(stone-.5);
+    }
+    float weed=1.-smoothstep(.441,1.487,p.z-.33*salt);
+    float wetline=1.-smoothstep(.141,.675,p.z+.187*salt);
+    a*=mix(vec3(1.),vec3(.319,.445,.326),weed);
+    a+=vec3(.019,.02,.012)*salt*weed;
+    wet=max(wet,wetline);
+    rough=.853+.101*roughGrain;
+    float shine=vnoise(face*vec2(3.04,7.14)+uTime*.63);
+    foam+=uSkyRefl*vec3(.018,.036,.034)*wetline*(.412+shine*shine);
+  }else if(k==29){
+    // Portal crane. Break the enamel on corners, with rust bleeding
+    // down the plates from the exposed steel. A UV has no fixed size
+    // here, so keep the corrosion and crazing in local metres.
+    vec2 w=vec2(p.x+p.y*.91,p.z+.247*p.y-.191*p.x);
+    float fleck=roughness(w,pixel);
+    float stain=vnoise(vec2(w.x*2.6,p.z*.976)+fleck*.193);
+    float drip=vnoise(vec2(w.x*16.28+stain*.765,p.z*1.15));
+    float damage=stain*.72+drip*.28+fleck*.184*nearEnough;
+    float oxide=smoothstep(.612,.81,damage);
+    float bloom=1.-smoothstep(.34,1.15,abs(p.z-3.62));
+    float preserve=1.-max(.91*oxide,.36*bloom);
+    a*=1.+.237*(drip-.5)+.243*fleck*nearEnough;
+    vec3 scale=mix(vec3(.221,.078,.032),vec3(.078,.039,.027),stain);
+    a=mix(scale,a,preserve);
+    rough=.754-.195*preserve+.17*fleck;
+    metal=.294*preserve;
+  }else if(k==33||k==19){
+    float grain=roughness(vec2(p.x-p.z*.621,p.y+p.z),pixel);
+    float oxide=vnoise(vec2(6.233*p.x-2.818*p.y,p.z*2.)+grain*.198);
+    metal=k==33?.254:.041;
+    a*=1.+.296*grain*nearEnough;
+    if(k==33)a=mix(a,vec3(.149,.068,.038),smoothstep(.612,.956,oxide));
+    rough=k==33?.596:.713;
+  }else if(k==34){
+    // Three strands, a 16 cm lay and a second, tighter twist of yarn.
+    float turn=3.*vUV.x-250.*vUV.y;
+    float light=1.-smoothstep(.21,.68,fwidth(turn));
+    float rope=cos(6.283185*turn);
+    float yarn=cos(6.283185*(turn*7.125-138.*vUV.y));
+    a*=1.+light*(.318*rope+.142*yarn*light);
+    rough=.819;
+  }else if(k>=35&&k<=41){
+    a=pierMark(k,vUV);
+    if(!gl_FrontFacing&&k<=37)a=mix(vec3(.015,.043,.085),a,.027);
+    transmit=k<38?.181:0.;
+    rough=k<38?.827:.478;
+  }else if(k==13||k==14||k==17||k==27){
     if(k==13)a=sailMark(vec4(18.5,12.5,987.,519.));
     if(k==14)a=sailMark(vec4(18.5,559.5,394.,279.));
     transmit=.418;
@@ -47887,10 +48983,11 @@ void main(){
   vec3 albedo=vAlbedo;
   int k=int(vKind+.5);
   if(k==22||k==23)albedo=registry(k,vUV);
+  if(k>=35&&k<=41)albedo=pierMark(k,vUV);
   if(k==13||k==14||k==16){
     vec4 rect=k==13?vec4(18.5,12.5,987.,519.):
       k==14?vec4(18.5,559.5,394.,279.):vec4(12.,888.,1000.,102.);
-    albedo=texture2D(uRigCloth,(rect.xy+vec2(vUV.x,1.-vUV.y)*rect.zw)/1024.).rgb;
+    albedo=yardAtlas(rect,vUV);
   }
   vec3 sun=normalize(uSunPos-uCam);
   float tilt=dot(N,up);
@@ -47959,8 +49056,8 @@ void main(){
         return;
       }
       if (d > 488 || h > 276 || h < 0.07) return;
-      const list = yard.slots.get(0);
-      if (!list) {
+      const list2 = yard.slots.get(0);
+      if (!list2) {
         yard.request(0);
         return;
       }
@@ -47969,12 +49066,12 @@ void main(){
       const matrix3 = U.uBerthMap.value.multiplyMatrices(this.look, cam.matrixWorldInverse);
       this.frustum.setFromProjectionMatrix(matrix3);
       let n6 = 0;
-      for (const { item, mesh, solid } of list) {
+      for (const { item, mesh, solid } of list2) {
         if (!solid) continue;
         const basis = item.mirrorBasis ?? (item.mirrorBasis = new Ht());
         yard.place(item, basis, eye, g.time);
         const pos = this.bound.center.setFromMatrixPosition(basis);
-        this.bound.radius = item.id === "constitution" ? 72 : item.id === "cassinyoung" ? 67 : 183;
+        this.bound.radius = item.id === "constitution" ? 72 : item.id === "cassinyoung" ? 67 : item.id === "crane62" ? 48 : 148;
         if (!this.frustum.intersectsSphere(this.bound)) continue;
         if (!this.target) this.build(yard);
         let reflected = this.copies[n6];
@@ -48060,13 +49157,13 @@ void main(){
   function scale(points2, f3, centre2 = centered(points2)) {
     return points2.map((p) => [centre2[0] + (p[0] - centre2[0]) * f3, centre2[1] + (p[1] - centre2[1]) * f3]);
   }
-  function wall(a, b2) {
+  function wall2(a, b2) {
     const w = Math.hypot(b2[0] - a[0], b2[1] - a[1]);
     const tx2 = (b2[0] - a[0]) / w, ty2 = (b2[1] - a[1]) / w;
     const p = (x, z, relief = 0) => [a[0] + x * tx2 + relief * ty2, a[1] + x * ty2 - relief * tx2, z];
     return { a, b: b2, w, tx: tx2, ty: ty2, p };
   }
-  var walls = (points2) => points2.map((p, i) => wall(p, points2[(i + 1) % points2.length]));
+  var walls = (points2) => points2.map((p, i) => wall2(p, points2[(i + 1) % points2.length]));
   function rectangle(x, y, width3, depth2, angle2 = 0) {
     const s31 = Math.sin(angle2) * 0.5, c2 = Math.cos(angle2) * 0.5;
     return [[-width3, -depth2], [width3, -depth2], [width3, depth2], [-width3, depth2]].map(([u, v2]) => [x + u * c2 - v2 * s31, y + v2 * c2 + u * s31]);
@@ -48154,25 +49251,25 @@ void main(){
     beam(a, b2, r, tint, kind = SURF.metal, sides3 = 5, rt = r) {
       const u = unit3(sub(b2, a)), v2 = unit3(cross3(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0]));
       const w = cross3(u, v2);
-      const at4 = (end2, i, sz) => {
+      const at5 = (end2, i, sz) => {
         const t = 2 * Math.PI * i / sides3;
         return end2.map((p, k) => p + sz * (v2[k] * Math.cos(t) + w[k] * Math.sin(t)));
       };
       for (let i = 0; i < sides3; i++)
-        this.face([at4(a, i, r), at4(a, i + 1, r), at4(b2, i + 1, rt), at4(b2, i, rt)], kind, tint);
-      if (sides3 > 5) this.face(Array.from({ length: sides3 }, (_, i) => at4(b2, i, rt)), kind, tint);
+        this.face([at5(a, i, r), at5(a, i + 1, r), at5(b2, i + 1, rt), at5(b2, i, rt)], kind, tint);
+      if (sides3 > 5) this.face(Array.from({ length: sides3 }, (_, i) => at5(b2, i, rt)), kind, tint);
     }
     // Elliptical and turned elements. Normals come from the surface
     // facets, with the closing ring on the seam sharing the texture phase.
     oval(p, abc, tint, kind = SURF.masonry, n6 = 10, k = 6, rotation = 0) {
       const [a, b2, c2] = abc, s31 = Math.sin(rotation), co3 = Math.cos(rotation);
-      const at4 = (i, j) => {
+      const at5 = (i, j) => {
         const u = 2 * Math.PI * i / n6, v2 = Math.PI * (j / k - 0.5);
         const x = Math.cos(v2) * Math.cos(u) * a, y = Math.cos(v2) * Math.sin(u) * b2;
         return [p[0] + x * co3 - y * s31, p[1] + x * s31 + y * co3, p[2] + Math.sin(v2) * c2];
       };
       for (let i = 0; i < n6; i++) for (let j = 0; j < k; j++) {
-        const points2 = [at4(i, j), at4(i + 1, j), at4(i + 1, j + 1), at4(i, j + 1)];
+        const points2 = [at5(i, j), at5(i + 1, j), at5(i + 1, j + 1), at5(i, j + 1)];
         if (j === 0) points2.splice(0, 1);
         if (j === k - 1) points2.splice(2, 1);
         this.face(points2, kind, tint);
@@ -48228,7 +49325,7 @@ void main(){
     const north8 = vec2().fromArray(n6), up8 = uniforms.uGlassUp.value.fromArray(u);
     let x = 0;
     return panels.map(([i, j, pixels], slot2) => {
-      const w = wall(site2.corners[i], site2.corners[j]);
+      const w = wall2(site2.corners[i], site2.corners[j]);
       const tangent = vec2().set(w.tx, 0, 0).addScaledVector(north8, w.ty);
       const normal3 = vec2().crossVectors(tangent, up8);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
@@ -48404,15 +49501,15 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     for (let i = 0; i < 64 * 160 * 4; i += 4) {
       if (!data[i + 1]) continue;
       const start = 256 * dec(data[i]) + data[i + 3], n6 = dec(data[i + 1]);
-      const list = [];
+      const list2 = [];
       for (let j = 0; j < n6; j++) {
         const p = page + 12 * (start + j);
         const u = x(p), v2 = y(p), dx3 = x(p + 4) - u, dy3 = y(p + 4) - v2;
         const walk = dec(data[p + 9]), line = dec(data[p + 8]);
         const r = (halfWidths[walk] || (line === 4 ? 0.574 : 0.18)) + 0.088;
-        list.push({ x: u, y: v2, dx: dx3, dy: dy3, inv: 1 / Math.max(1e-5, dx3 * dx3 + dy3 * dy3), radius2: r * r });
+        list2.push({ x: u, y: v2, dx: dx3, dy: dy3, inv: 1 / Math.max(1e-5, dx3 * dx3 + dy3 * dy3), radius2: r * r });
       }
-      grid2.set(i / 4, list);
+      grid2.set(i / 4, list2);
     }
     return grid2;
   }
@@ -48452,7 +49549,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
         c2.restore();
       }
     }
-    function plate(x, y, a, b2, turn = 0) {
+    function plate2(x, y, a, b2, turn = 0) {
       c2.beginPath();
       c2.ellipse(x, y, a, b2, turn, 0, 2 * Math.PI);
       c2.fill();
@@ -48463,27 +49560,27 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     for (let i = 0; i < 44; i++) {
       c2.save();
       c2.rotate(2 * Math.PI * i / 44);
-      plate(0, -110, 7.5, 3.5, 0.74);
-      plate(7, -110, 6.5, 3.5, -0.76);
+      plate2(0, -110, 7.5, 3.5, 0.74);
+      plate2(7, -110, 6.5, 3.5, -0.76);
       c2.restore();
     }
     letters2("THE FREEDOM TRAIL", 84, 3.8, false);
     letters2("BOSTON", 84, 1.33, true);
-    for (const x of [-67, 67]) plate(x, 50, 4, 4);
-    plate(-4, -36, 8, 10);
-    plate(-5, -44, 15, 4, -0.18);
-    plate(-7, -47, 9, 6, 0.06);
-    plate(-3, -11, 14, 19, 0.23);
-    plate(-18, -12, 5, 16, 0.45);
-    plate(16, -12, 5, 15, -0.86);
-    plate(12, -4, 20, 5, 0.1);
-    plate(26, -11, 4, 10, 0.2);
-    plate(26, -1, 2.8, 46, 0.07);
-    plate(-11, 12, 18, 10, -0.06);
-    plate(-14, 31, 5, 24, 0.17);
-    plate(4, 31, 5, 24, -0.13);
-    plate(-24, 50, 9, 4, -0.1);
-    plate(12, 51, 9, 4, 0.04);
+    for (const x of [-67, 67]) plate2(x, 50, 4, 4);
+    plate2(-4, -36, 8, 10);
+    plate2(-5, -44, 15, 4, -0.18);
+    plate2(-7, -47, 9, 6, 0.06);
+    plate2(-3, -11, 14, 19, 0.23);
+    plate2(-18, -12, 5, 16, 0.45);
+    plate2(16, -12, 5, 15, -0.86);
+    plate2(12, -4, 20, 5, 0.1);
+    plate2(26, -11, 4, 10, 0.2);
+    plate2(26, -1, 2.8, 46, 0.07);
+    plate2(-11, 12, 18, 10, -0.06);
+    plate2(-14, 31, 5, 24, 0.17);
+    plate2(4, 31, 5, 24, -0.13);
+    plate2(-24, 50, 9, 4, -0.1);
+    plate2(12, 51, 9, 4, 0.04);
     const pixels = c2.getImageData(0, 0, 256, 256).data;
     for (let i = 0; i < 128 * 128; i++) {
       const p = (i >> 7) * 2048 + (i & 127) * 8 + 3;
@@ -48585,6 +49682,116 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     return yardModels(await new Response(stream).arrayBuffer(), lod);
   }
 
+  // src/pier_signs.js
+  var cream = "#fff4d8";
+  var white2 = "#fffdf1";
+  var blue = "#172f4c";
+  var navy2 = "#102439";
+  var brass2 = "#d5b679";
+  var red3 = "#943834";
+  function plate(c2, x, frigate2) {
+    c2.save();
+    c2.translate(x, 1740);
+    c2.fillStyle = "#e5e0cc";
+    c2.fillRect(-5, -5, 502, 300);
+    const fill2 = (x2, y, w, h, col) => {
+      c2.fillStyle = col;
+      c2.fillRect(x2, y, w, h);
+    };
+    const text2 = (s31, font, x2, y, color, width3 = 453) => {
+      c2.font = font;
+      c2.fillStyle = color;
+      c2.fillText(s31, x2, y, width3);
+    };
+    const line = (p, col, width3 = 1.2) => {
+      c2.strokeStyle = col;
+      c2.lineWidth = width3;
+      c2.beginPath();
+      c2.moveTo(...p[0]);
+      for (const q of p.slice(1)) c2.lineTo(...q);
+      c2.stroke();
+    };
+    const shape = (p, col) => {
+      c2.fillStyle = col;
+      c2.beginPath();
+      c2.moveTo(...p[0]);
+      for (const q of p.slice(1)) c2.lineTo(...q);
+      c2.closePath();
+      c2.fill();
+    };
+    fill2(0, 0, 492, 47, navy2);
+    c2.textAlign = "left";
+    c2.textBaseline = "middle";
+    text2(frigate2 ? "USS Constitution" : "USS Cassin Young", "bold 30px Georgia,serif", 18, 23, white2);
+    c2.textAlign = "right";
+    text2("PIER 1", "bold 18px Arial,sans-serif", 473, 23, brass2);
+    for (let k = 0; k < 5; k++) fill2(19, 150 + k * 6, 454, 1.4, "#a2b5b7");
+    const hull2 = frigate2 ? [[64, 124], [340, 125], [369, 119], [347, 146], [95, 146], [74, 140]] : [[22, 122], [274, 122], [465, 105], [447, 139], [423, 151], [86, 151], [25, 140]];
+    shape(hull2, navy2);
+    fill2(frigate2 ? 95 : 83, 146, frigate2 ? 252 : 344, 4, red3);
+    if (frigate2) {
+      fill2(81, 131, 266, 5, white2);
+      for (let x2 = 99; x2 < 343; x2 += 16) fill2(x2, 129, 7, 8, navy2);
+      for (const [x2, h] of [[123, 62], [212, 51], [308, 59]]) {
+        line([[x2 - 5, h], [x2, 129]], navy2, 3.3);
+        for (let i = 1; i < 4; i++) line([[x2 - 13 - 8 * i, h + 15 * i], [x2 + 8 + 8 * i, h + 15 * i]], navy2, 3.4);
+        for (const t of [-1, 1]) line([[x2 + 41 * t, 124], [x2 - 5, h], [x2 + 18 * t, 124]], navy2);
+      }
+      line([[124, 62], [307, 59], [412, 106], [349, 124]], navy2);
+      line([[124, 69], [307, 67], [398, 110], [367, 119]], navy2);
+      line([[353, 124], [414, 106]], navy2, 3.1);
+      shape([[124, 64], [87, 61], [86, 78], [123, 81]], red3);
+    } else {
+      fill2(116, 111, 227, 14, blue);
+      fill2(129, 91, 24, 28, blue);
+      fill2(188, 87, 21, 32, blue);
+      fill2(247, 103, 80, 16, blue);
+      fill2(269, 93, 32, 12, blue);
+      for (const [x2, y, d] of [[48, 112, -1], [91, 106, -1], [341, 104, 1], [385, 100, 1]]) {
+        fill2(x2, y, 24, 14, blue);
+        line([[x2 + 13, y + 6], [x2 + 13 + 32 * d, y - 5]], navy2, 4.3);
+      }
+      line([[250, 107], [261, 61], [268, 105], [250, 107]], navy2, 4);
+      line([[38, 114], [261, 61], [391, 99]], navy2);
+      fill2(249, 57, 23, 8, blue);
+      fill2(239, 77, 44, 4, blue);
+      text2("793", "bold 14px Arial,sans-serif", 455, 124, cream);
+    }
+    c2.textAlign = "left";
+    text2(frigate2 ? "1797     \u2022     U.S. NAVY FRIGATE" : "1943     \u2022     FLETCHER-CLASS DESTROYER", "bold 15px Arial,sans-serif", 19, 186, red3);
+    const body2 = frigate2 ? ["Shipwrights built her across the harbor in Boston\u2019s", "North End. In the War of 1812 her stout wooden", "sides earned her the name \u201COld Ironsides.\u201D"] : ["Built in San Pedro, California, she fought in the", "Pacific during World War II. Yard workers here in", "Charlestown modernized her in the 1950s."];
+    body2.forEach((s31, j) => text2(s31, "18px Georgia,serif", 19, 215 + 23 * j, navy2));
+    c2.restore();
+  }
+  function pierSigns(c2) {
+    c2.save();
+    c2.textAlign = "center";
+    c2.textBaseline = "middle";
+    for (const [i, s31] of ["USS CONSTITUTION", "USS CASSIN YOUNG", "CHARLESTOWN NAVY YARD"].entries()) {
+      const y = 1040 + i * 160;
+      c2.fillStyle = i === 1 ? "#183959" : navy2;
+      c2.fillRect(0, y - 9, 1024, 149);
+      c2.fillStyle = i === 2 ? brass2 : cream;
+      c2.fillRect(24, y + 5, 968, 3);
+      c2.fillRect(24, y + 121, 968, 3);
+      c2.font = i === 0 ? "bold 87px Georgia,serif" : "bold 87px Arial,sans-serif";
+      c2.fillText(s31, 508, y + 68, 916);
+    }
+    c2.fillStyle = "#3d4345";
+    c2.fillRect(0, 1501, 266, 220);
+    c2.fillStyle = cream;
+    c2.font = "bold 173px Arial,sans-serif";
+    c2.fillText("62", 130, 1613, 215);
+    c2.fillStyle = red3;
+    c2.fillRect(274, 1501, 750, 219);
+    c2.fillStyle = white2;
+    c2.font = "bold 115px Arial,sans-serif";
+    c2.fillText("PIER  1", 641, 1615, 631);
+    plate(c2, 10, true);
+    plate(c2, 522, false);
+    c2.restore();
+  }
+
   // src/yard_cloth.js
   function union(c2, x, y, w, h) {
     c2.fillStyle = "#213665";
@@ -48635,10 +49842,11 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
   }
   function yardCloth() {
     const el = document.createElement("canvas");
-    el.width = el.height = 1024;
+    el.width = 1024;
+    el.height = 2048;
     const c2 = el.getContext("2d", { alpha: false });
     c2.fillStyle = "#101619";
-    c2.fillRect(0, 0, 1024, 1024);
+    c2.fillRect(0, 0, 1024, 2048);
     for (let i = 0; i < 13; i++) {
       c2.fillStyle = i % 2 ? "#fffcf0" : "#be1638";
       c2.fillRect(18, 12 + i * 40, 988, 40);
@@ -48661,6 +49869,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       c2.fillText(name[i], x, 937);
       p += span7[i] + gap3;
     }
+    pierSigns(c2);
     const texture = new vh(el);
     texture.flipY = false;
     texture.colorSpace = sn;
@@ -48723,7 +49932,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
         });
         this.rope.forceSinglePass = true;
       }
-      const list = [];
+      const list2 = [];
       for (const item of items) {
         for (const [geometry, material] of [[item.body, this.paint], [item.lines, this.rope]]) {
           if (!geometry) continue;
@@ -48734,10 +49943,10 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
           if (material === this.rope) mesh.renderOrder = 101;
           mesh.visible = false;
           game2.scene.add(mesh);
-          list.push({ item, mesh, solid: material === this.paint });
+          list2.push({ item, mesh, solid: material === this.paint });
         }
       }
-      return list;
+      return list2;
     }
     request(level) {
       if (this.slots.has(level) || this.loading.has(level)) return;
@@ -48765,6 +49974,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
       if (d > 4940) {
         if (this.mirror?.target) this.mirror.dispose();
         this.loading.clear();
+        this.footing = null;
       }
       if (!enabled && !this.slots.size) return;
       let level = -1;
@@ -48781,12 +49991,12 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
           }
         }
       }
-      for (const [j, list] of this.slots) {
+      for (const [j, list2] of this.slots) {
         if (j !== level && (d > 4940 || j === 2 && d > 982 || j === 1 && d > 2370)) {
           this.drop(j);
           continue;
         }
-        for (const { mesh, item, solid } of list) {
+        for (const { mesh, item, solid } of list2) {
           mesh.visible = j === level && (solid || d < 1090);
           if (!mesh.visible) continue;
           placeYard(item, mesh.matrix, eye, g.time);
@@ -48869,7 +50079,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
   var tau6 = Math.PI * 2;
   function plant(spires, compact) {
     const p = [], f3 = [], idx = [], far = [], detail = [];
-    const at4 = (a, r, y) => [r * Math.cos(a), y, r * Math.sin(a)];
+    const at5 = (a, r, y) => [r * Math.cos(a), y, r * Math.sin(a)];
     const add4 = (a, b2) => a.map((v4, i) => v4 + b2[i]);
     function v2(q, part, light, u = 0) {
       p.push(...q);
@@ -48888,9 +50098,9 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
         const t = j / 3, fold2 = w * (0.053 + 0.919 * Math.sin(Math.PI * t));
         const r = 0.029 + t * t * 0.117 + reach2 * t * 0.73;
         const y = tip * t + 0.593 * k * t * (1 - t) - 0.022;
-        const core2 = at4(a, r, y);
+        const core2 = at5(a, r, y);
         const row = [-1, 0, 1].map((side2) => {
-          const off = at4(a + 1.5708, side2 * fold2, Math.abs(side2) * fold2 * (side2 * 0.245 - 0.437));
+          const off = at5(a + 1.5708, side2 * fold2, Math.abs(side2) * fold2 * (side2 * 0.245 - 0.437));
           return v2(add4(core2, off), 0, (0.48 + 0.716 * t) * phase, side2);
         });
         if (j) for (let h = 0; h < 2; h++)
@@ -48905,8 +50115,8 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
     }
     for (let i = 0; i < (spires ? 6 : 5); i++) {
       const a = tau6 * (i * 0.382 + 0.113), h = (spires ? 0.627 : 0.498) + 0.205 * rand(), r = 0.061 + 0.219 * rand();
-      const point2 = (t) => at4(a, r * (0.38 * t + 0.62 * t * t), t * h - 0.014);
-      const ring = (t, w, n6, k, y) => Array.from({ length: n6 }, (_, j) => v2(add4(point2(t), at4(tau6 * j / n6 + 0.1, w, 0)), k, y));
+      const point2 = (t) => at5(a, r * (0.38 * t + 0.62 * t * t), t * h - 0.014);
+      const ring = (t, w, n6, k, y) => Array.from({ length: n6 }, (_, j) => v2(add4(point2(t), at5(tau6 * j / n6 + 0.1, w, 0)), k, y));
       const join = (a2, b2) => {
         for (let j = 0; j < a2.length; j++) {
           const k = (j + 1) % a2.length;
@@ -48931,7 +50141,7 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
           for (let j = 0; j < 5; j++) {
             const u = tau6 * (j / 5 + l * 0.11);
             const petal2 = v2(
-              add4(point2(t), at4(u, (0.036 + 0.031 * rand()) * (1 - l * 0.127), 0.014 + 0.026 * rand())),
+              add4(point2(t), at5(u, (0.036 + 0.031 * rand()) * (1 - l * 0.127), 0.014 + 0.026 * rand())),
               2,
               tint * (0.703 + 0.641 * rand())
             );
@@ -48959,8 +50169,8 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
         }
         for (let j = 0; j < 3; j++) {
           const angle2 = j * tau6 / 3;
-          const corner2 = v2(add4(point2(0.788), at4(angle2, 0.041, 0)), 2, tint);
-          const other = v2(add4(point2(0.788), at4(angle2 + tau6 / 3, 0.041, 0)), 2, tint);
+          const corner2 = v2(add4(point2(0.788), at5(angle2, 0.041, 0)), 2, tint);
+          const other = v2(add4(point2(0.788), at5(angle2 + tau6 / 3, 0.041, 0)), 2, tint);
           far.push(base3[0], corner2, other, other, corner2, last[2]);
         }
       } else {
@@ -48970,9 +50180,9 @@ vec4 copleyView(vec3 normal,vec2 warp,out float strength){
         const outline3 = [];
         for (let j = 0; j < 10; j++) {
           const u = tau6 * j / 10, reach2 = 0.053 + 0.02 * rand();
-          const petal2 = (side2, d) => v2(add4(head, at4(u + side2, reach2 * d, -0.014 * d + 7e-3 * Math.sin(u + a) * d)), 2, 0.981 + d * 0.128, d);
+          const petal2 = (side2, d) => v2(add4(head, at5(u + side2, reach2 * d, -0.014 * d + 7e-3 * Math.sin(u + a) * d)), 2, 0.981 + d * 0.128, d);
           const l = petal2(-0.218, 0.836), r2 = petal2(0.218, 0.841), tip = petal2(0, 1);
-          const inner = rim3[j], base3 = v2(add4(head, at4(u, 0.013, 0)), 2, 0.644, 0);
+          const inner = rim3[j], base3 = v2(add4(head, at5(u, 0.013, 0)), 2, 0.644, 0);
           idx.push(disk, inner, rim3[(j + 1) % 10], base3, l, tip, base3, tip, r2);
           if (compact) detail.push(disk, inner, rim3[(j + 1) % 10], base3, l, tip, base3, tip, r2);
           if (j % 2 === 0) outline3.push(tip);
@@ -49224,7 +50434,7 @@ vec3 clockFace(vec2 p,float footprint){
   function stationPortal(s31, material) {
     const { x, y, ground: base3 } = s31;
     const origin5 = [216085.371 - x, 127337.531 - y], end2 = [216140.663 - x, 127377.756 - y];
-    const edge7 = wall(origin5, end2);
+    const edge7 = wall2(origin5, end2);
     const mid3 = 56.86;
     const bay = { p: (u, z, d) => edge7.p(mid3 + u, z, d) };
     const m = new CityModel({ x, y, base: base3 }, 8 + s31.slot);
@@ -50949,9 +52159,9 @@ void main(){
     }
     return placeDrawings(game2, drawings, NORTH_FS, { uDial, uTablet: northType() });
   }
-  function placeNorth(list, camC, local) {
-    const mask3 = placeHistoric(list, camC, local, northIndex, 0, 2350);
-    if (mask3) for (const { site: site2, p, mesh } of list) {
+  function placeNorth(list2, camC, local) {
+    const mask3 = placeHistoric(list2, camC, local, northIndex, 0, 2350);
+    if (mask3) for (const { site: site2, p, mesh } of list2) {
       if (!mesh.visible) continue;
       const close = (p[0] - camC[0]) ** 2 + (p[1] - camC[1]) ** 2 + (p[2] - camC[2]) ** 2 < 415 ** 2;
       const end2 = site2.spray ?? mesh.geometry.index.count;
@@ -50968,7 +52178,7 @@ void main(){
       uniforms: { ...game2.U, uPaneEye: { value: new C() }, ...uniforms },
       defines: { ...game2.terrain.defines, HERITAGE: 1 }
     });
-    const list = drawings.map(({ site: site2, geo }) => {
+    const list2 = drawings.map(({ site: site2, geo }) => {
       const mesh = new Ce(geo, mat);
       mesh.name = "Boston landmark " + site2.id;
       mesh.visible = false;
@@ -51001,13 +52211,13 @@ void main(){
       }
       return { site: site2, mesh, p: cyl(site2.x, site2.y, 0, []) };
     });
-    for (const { mesh } of list) game2.scene.add(mesh);
-    return list;
+    for (const { mesh } of list2) game2.scene.add(mesh);
+    return list2;
   }
-  function placeHistoric(list, camC, local, offset3 = 0, exclude = 0, reachLimit = 0) {
+  function placeHistoric(list2, camC, local, offset3 = 0, exclude = 0, reachLimit = 0) {
     let mask3 = 0;
-    for (let i = 0; i < list.length; i++) {
-      const { site: site2, mesh, p } = list[i];
+    for (let i = 0; i < list2.length; i++) {
+      const { site: site2, mesh, p } = list2[i];
       const x = p[0] - camC[0], y = p[1] - camC[1], z = p[2] - camC[2];
       const reach2 = reachLimit || (site2.id === 12 ? 2460 : 1540), flag3 = 1 << offset3 + i;
       mesh.visible = local && !(exclude & flag3) && x * x + y * y + z * z < reach2 * reach2;
@@ -51057,14 +52267,14 @@ void main(){
     const N3 = 2048;
     page2.width = page2.height = N3;
     const c2 = page2.getContext("2d", { alpha: false });
-    const board2 = "#23614e", tan = "#faedcb", white6 = "#fcfaf0", navy3 = "#122841", red5 = "#c12c39";
-    c2.fillStyle = board2;
+    const board3 = "#23614e", tan = "#faedcb", white7 = "#fcfaf0", navy4 = "#122841", red6 = "#c12c39";
+    c2.fillStyle = board3;
     c2.fillRect(0, 0, N3, N3);
     const box3 = (x, y, w, h, col) => {
       c2.fillStyle = col;
       c2.fillRect(x, y, w, h);
     };
-    const text2 = (s31, x, y, sz, w, col = white6, face4 = "Arial") => {
+    const text2 = (s31, x, y, sz, w, col = white7, face4 = "Arial") => {
       c2.fillStyle = col;
       c2.font = "bold " + sz + "px " + face4;
       c2.textAlign = "center";
@@ -51122,19 +52332,19 @@ void main(){
       }
     });
     print2(1, (w, h) => {
-      box3(0, 0, w, h, board2);
+      box3(0, 0, w, h, board3);
       text2("F E N W A Y   P A R K", w / 2, h * 0.53, 86, w * 0.96, tan, "Georgia");
     });
     print2(2, (w, h) => {
-      box3(0, 0, w, h, board2);
-      text2("B O S T O N", w / 2, h * 0.55, 113, w * 0.924, white6);
+      box3(0, 0, w, h, board3);
+      text2("B O S T O N", w / 2, h * 0.55, 113, w * 0.924, white7);
     });
     for (const [id2, n6] of [[3, "310"], [8, "420"]]) print2(id2, (w, h) => {
-      box3(0, 0, w, h, board2);
-      text2(n6, w / 2, h * 0.56, 134, w * 0.887, white6);
+      box3(0, 0, w, h, board3);
+      text2(n6, w / 2, h * 0.56, 134, w * 0.887, white7);
     });
     for (const id2 of [4, 5, 7]) print2(id2, (w, h) => {
-      box3(0, 0, w, h, navy3);
+      box3(0, 0, w, h, navy4);
       for (let x = -h; x < w; x += 14) {
         c2.beginPath();
         c2.moveTo(x, h);
@@ -51143,23 +52353,23 @@ void main(){
         c2.strokeStyle = "#153057";
         c2.stroke();
       }
-      box3(0, 6, w, 8, red5);
-      box3(0, h - 14, w, 8, red5);
+      box3(0, 6, w, 8, red6);
+      box3(0, h - 14, w, 8, red6);
       if (id2 === 4) {
         text2("B O S T O N", w / 2, 62, 54, w - 72, tan);
-        text2("RED SOX", w / 2, 185, 172, w - 62, white6, "Georgia");
+        text2("RED SOX", w / 2, 185, 172, w - 62, white7, "Georgia");
         text2("F E N W A Y   P A R K", w / 2, h - 45, 35, w - 84, tan);
       } else if (id2 === 5) {
-        text2("F E N W A Y   P A R K", w / 2, 110, 102, w - 74, white6, "Georgia");
+        text2("F E N W A Y   P A R K", w / 2, 110, 102, w - 74, white7, "Georgia");
         text2("B O S T O N    \u2022    M A S S A C H U S E T T S", w / 2, 196, 34, w - 114, tan);
       } else {
-        text2("B O S T O N", w / 2, h * 0.4, 88, w - 62, white6, "Georgia");
+        text2("B O S T O N", w / 2, h * 0.4, 88, w - 62, white7, "Georgia");
         text2("EST.   1 9 1 2", w / 2, h * 0.761, 44, w - 92, tan);
       }
     });
     print2(6, (w, h) => {
-      box3(0, 0, w, h, board2);
-      text2("BOSTON  RED  SOX", w / 2, h * 0.55, 86, w * 0.95, white6, "Georgia");
+      box3(0, 0, w, h, board3);
+      text2("BOSTON  RED  SOX", w / 2, h * 0.55, 86, w * 0.95, white7, "Georgia");
     });
     print2(9, (w, h) => {
       box3(0, 0, w, h, "#9d4c38");
@@ -51174,14 +52384,14 @@ void main(){
       text2("G A T E     " + label, w / 2, h * 0.55, h * 0.81, w * 0.911, tan);
     });
     print2(14, (w, h) => {
-      box3(0, 0, w, h, board2);
+      box3(0, 0, w, h, board3);
       text2("B O S T O N     R E D     S O X", w / 2, h * 0.55, 97, w * 0.909, tan);
     });
     for (const i of [15, 16]) print2(i, (w, h) => {
-      box3(0, 0, w, h, i === 15 ? red5 : navy3);
-      text2("BOSTON", w / 2, 77, 37, w * 0.9, white6);
-      text2("19", w / 2, h * 0.41, 135, w * 0.85, white6, "Georgia");
-      text2("12", w / 2, h * 0.61, 135, w * 0.85, white6, "Georgia");
+      box3(0, 0, w, h, i === 15 ? red6 : navy4);
+      text2("BOSTON", w / 2, 77, 37, w * 0.9, white7);
+      text2("19", w / 2, h * 0.41, 135, w * 0.85, white7, "Georgia");
+      text2("12", w / 2, h * 0.61, 135, w * 0.85, white7, "Georgia");
       text2("FENWAY", w / 2, h - 82, 39, w * 0.91, tan);
     });
     print2(18, (w, h) => {
@@ -51396,9 +52606,9 @@ void main(){
   // src/boston_blocks.js
   function openBlocks(buffer, url = vurl) {
     const d = new DataView(buffer);
-    let at4 = 4 + d.getUint32(0, true);
-    if (at4 < 6 || at4 > buffer.byteLength || at4 % 2) throw Error("Boston header length");
-    const { version, maps, sections, points: points2 } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, at4 - 4)));
+    let at5 = 4 + d.getUint32(0, true);
+    if (at5 < 6 || at5 > buffer.byteLength || at5 % 2) throw Error("Boston header length");
+    const { version, maps, sections, points: points2 } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, at5 - 4)));
     if (version !== 1 || !points2.length || !sections.length) throw Error("Boston packet header");
     for (const file of ["r2/18_10.png", "b3/18_10.png", "landmarks.json", "skyline.png"]) {
       if (!maps[file] || !url("data/" + file).endsWith("?h=" + maps[file])) throw Error("Boston map mismatch");
@@ -51407,10 +52617,10 @@ void main(){
     for (const [slot2, record] of sections.entries()) {
       record.slot = slot2 & 7;
       const { x, y, vertices, faces } = record;
-      const v2 = new Int16Array(buffer, at4, vertices * 3);
-      at4 += vertices * 6;
-      const index3 = new Uint16Array(buffer, at4, faces * 3);
-      at4 += faces * 6;
+      const v2 = new Int16Array(buffer, at5, vertices * 3);
+      at5 += vertices * 6;
+      const index3 = new Uint16Array(buffer, at5, faces * 3);
+      at5 += faces * 6;
       if (record.agreement < 0.78 || !index3.every((k) => k < vertices)) throw Error("Boston triangle mismatch");
       const i = Math.floor((x - 215500) / 1024), j = Math.floor((y - 126e3) / 1024);
       const key5 = i + "_" + j;
@@ -51422,7 +52632,7 @@ void main(){
       group.list.push({ record, v: v2, index: index3 });
       group.n += faces * 3;
     }
-    if (at4 !== buffer.byteLength) throw Error("Boston packet length");
+    if (at5 !== buffer.byteLength) throw Error("Boston packet length");
     const { bytes: bytes2, n: n6, dropped } = packOrigins(points2);
     if (dropped) throw Error("Overcrowded city cell");
     return { groups: [...groups.values()], points: points2, bytes: bytes2, n: n6 };
@@ -51660,7 +52870,7 @@ void main(){
   // src/downtown.js
   var granite = "#ccc7bc";
   var shadow = "#948f83";
-  var cream = "#e0dacf";
+  var cream2 = "#e0dacf";
   var warm = "#b9b3a8";
   var copper = "#527674";
   var iron3 = "#3c4847";
@@ -51678,7 +52888,7 @@ void main(){
       const [u, v2] = ring[p % ring.length];
       return (a, b2) => w.p(x + u * a, z + v2 * a, b2);
     }
-    const profile2 = [[r * 1.206, 0.177, shadow], [r * 1.195, 0.639, warm], [r * 1.12, 0.79, cream], [r * 1.085, 0.75, shadow], [r, 0.553, iron3]];
+    const profile2 = [[r * 1.206, 0.177, shadow], [r * 1.195, 0.639, warm], [r * 1.12, 0.79, cream2], [r * 1.085, 0.75, shadow], [r, 0.553, iron3]];
     for (let i = 0; i < ring.length; i++) {
       const a = arc(i), b2 = arc(i + 1);
       for (let k = 1; k < profile2.length; k++) {
@@ -51686,7 +52896,7 @@ void main(){
         m.face([a(r02, d02), b2(r02, d02), b2(r1, d1), a(r1, d1)], SURF.masonry, color);
       }
     }
-    m.face(ring.map(([u, v2]) => w.p(x + r * u, z + r * v2, 0.573)), SURF.clock, cream, ring);
+    m.face(ring.map(([u, v2]) => w.p(x + r * u, z + r * v2, 0.573)), SURF.clock, cream2, ring);
   }
   function eagles(m, plan) {
     const c2 = centered(plan);
@@ -51700,10 +52910,10 @@ void main(){
         p(-width3, d + depth2).slice(0, 2)
       ];
       m.volume(section4(0.395, 1.14, 0.32), 96.9, 98.35, granite, SURF.masonry, section4(0.75, 1.16, 0.58));
-      m.volume(section4(0.83, 1.17, 0.69), 98.4, 98.78, cream);
+      m.volume(section4(0.83, 1.17, 0.69), 98.4, 98.78, cream2);
       m.beam(p(0, 1.25, 98.7), p(0, 1.44, 100.4), 0.51, warm, SURF.masonry, 8, 0.64);
       m.beam(p(0, 1.44, 100.3), p(0, 1.85, 101.31), 0.62, granite, SURF.masonry, 8, 0.33);
-      m.beam(p(0, 1.85, 101.1), p(0.08, 2.41, 100.99), 0.284, cream, SURF.masonry, 5, 0.083);
+      m.beam(p(0, 1.85, 101.1), p(0.08, 2.41, 100.99), 0.284, cream2, SURF.masonry, 5, 0.083);
       for (const k of [-1, 1]) {
         m.face([p(0, 1.69, 99.1), p(k * 1.58, 0.21, 99.94), p(k * 1.81, -0.15, 101.56), p(0, 1.66, 100.53)], SURF.masonry, granite);
         for (let i = 0; i < 5; i++)
@@ -51718,35 +52928,35 @@ void main(){
     m.skirt(foot2, -1, 19.3, granite);
     m.volume(scale(foot2, 1.03), 19.3, 21.77, warm);
     m.skirt(foot2, 21.77, 27.5, granite, SURF.custom, foot2, 1);
-    m.volume(scale(foot2, 1.017), 27.48, 28.51, cream);
+    m.volume(scale(foot2, 1.017), 27.48, 28.51, cream2);
     m.skirt(shaft2, 28.5, 91.6, granite, SURF.custom);
     for (const w of walls(shaft2)) {
       const n6 = w.w > 22 ? 7 : 5, bay = (w.w - 3.35) / n6;
       for (let i = 0; i <= n6; i++) {
         const x = 1.675 + i * bay, hw = i === 0 || i === n6 ? 0.36 : 0.258;
         m.block(w, x - hw, x + hw, 28.49, 91.66, -0.07, 0.385, granite);
-        m.block(w, x - hw - 0.14, x + hw + 0.14, 90.91, 91.64, 0.08, 0.526, cream);
+        m.block(w, x - hw - 0.14, x + hw + 0.14, 90.91, 91.64, 0.08, 0.526, cream2);
       }
       for (const x of [0.494, w.w - 0.494]) m.block(w, x - 0.5, x + 0.5, 28.47, 91.68, -0.15, 0.52, granite);
     }
     m.course(shaft2, 91.6, [
       [1.08, 0.42, warm],
-      [1.112, 0.24, cream],
+      [1.112, 0.24, cream2],
       [1.108, 0.56, granite],
       [1.06, 0.16, shadow],
       [1.058, 1.61, granite],
       [1.119, 0.21, warm],
-      [1.144, 0.41, cream],
+      [1.144, 0.41, cream2],
       [1.092, 0.22, shadow],
       [1.092, 1.31, warm],
-      [1.144, 0.32, cream],
+      [1.144, 0.32, cream2],
       [1.144, 0.46, granite]
     ]);
     m.cap(scale(shaft2, 1.145), 97.52, warm);
     eagles(m, shaft2);
     const drum = ring(19.03, 17.72), stage = ring(18.45, 17.41);
     m.skirt(drum, 97.48, 100.74, warm);
-    m.volume(scale(drum, 1.059), 100.73, 101.43, cream);
+    m.volume(scale(drum, 1.059), 100.73, 101.43, cream2);
     m.skirt(stage, 101.42, 115.53, granite);
     for (const w of walls(stage)) {
       const x = w.w * 0.5;
@@ -51755,12 +52965,12 @@ void main(){
       for (const side2 of [-1, 1]) {
         const u = x + side2 * 6.23;
         m.block(w, u - 1.02, u + 1.02, 102.17, 114.59, 0.165, 0.223, copper, SURF.grille);
-        m.block(w, u - 1.21, u + 1.21, 105.29, 105.64, 0.21, 0.67, cream);
-        m.block(w, u - 1.21, u + 1.21, 111.74, 112.09, 0.21, 0.67, cream);
+        m.block(w, u - 1.21, u + 1.21, 105.29, 105.64, 0.21, 0.67, cream2);
+        m.block(w, u - 1.21, u + 1.21, 111.74, 112.09, 0.21, 0.67, cream2);
       }
       for (const u of [0.845, w.w - 0.845, x - 4.94, x + 4.94]) {
         m.block(w, u - 0.58, u + 0.58, 101.41, 115.22, -0.057, 0.461, granite);
-        m.beam(w.p(u, 101.97, 0.49), w.p(u, 114.41, 0.49), 0.598, cream, SURF.masonry, 10, 0.479);
+        m.beam(w.p(u, 101.97, 0.49), w.p(u, 114.41, 0.49), 0.598, cream2, SURF.masonry, 10, 0.479);
         for (const z of [101.64, 114.35]) m.block(w, u - 0.72, u + 0.72, z, z + 0.65, -0.03, 1.17, granite);
       }
       dial(m, w, x, 109.48, 3.63);
@@ -51768,11 +52978,11 @@ void main(){
     m.course(stage, 115.51, [
       [1.12, 0.17, shadow],
       [1.159, 0.23, granite],
-      [1.167, 0.51, cream],
+      [1.167, 0.51, cream2],
       [1.115, 0.12, shadow],
       [1.11, 1.05, granite],
       [1.17, 0.28, warm],
-      [1.17, 0.226, cream]
+      [1.17, 0.226, cream2]
     ]);
     m.cap(scale(stage, 1.17), 118.096, granite);
     const loggia = ring(16.04, 15.8);
@@ -51782,28 +52992,28 @@ void main(){
       for (let i = 0; i < 8; i++) {
         const u = w.w * (i + 0.5) / 8;
         m.beam(w.p(u, 119.09), w.p(u, 125.61), 0.409, granite, SURF.masonry, 8, 0.331);
-        m.block(w, u - 0.486, u + 0.486, 124.71, 125.48, -0.46, 0.5, cream);
+        m.block(w, u - 0.486, u + 0.486, 124.71, 125.48, -0.46, 0.5, cream2);
       }
-      m.block(w, -0.38, w.w + 0.38, 119.16, 119.31, -0.45, 0.45, cream);
+      m.block(w, -0.38, w.w + 0.38, 119.16, 119.31, -0.45, 0.45, cream2);
     }
     m.volume(scale(loggia, 1.121), 125.46, 126.28, warm);
-    m.volume(scale(loggia, 1.204), 126.26, 127.1, cream);
+    m.volume(scale(loggia, 1.204), 126.26, 127.1, cream2);
     const roof2 = scale(loggia, 1.112), cap3 = ring(3.86);
     m.skirt(roof2, 127.08, 145.77, "#b7afa0", SURF.copper, cap3);
     for (const [i, w] of walls(roof2).entries()) {
-      m.beam([...roof2[i], 127.18], [...cap3[i], 145.85], 0.188, cream, SURF.masonry, 6, 0.133);
+      m.beam([...roof2[i], 127.18], [...cap3[i], 145.85], 0.188, cream2, SURF.masonry, 6, 0.133);
       const u = w.w * 0.5;
-      m.block(w, u - 1.05, u + 1.05, 127.11, 130.14, -1.45, -0.029, cream);
+      m.block(w, u - 1.05, u + 1.05, 127.11, 130.14, -1.45, -0.029, cream2);
       m.panel(w, u - 0.64, u + 0.64, 127.29, 129.78, 0.018, SURF.grille, iron3);
-      m.face([w.p(u - 1.25, 130.11, 0.089), w.p(u + 1.25, 130.11, 0.089), w.p(u, 131.09, 0.089)], SURF.masonry, cream);
+      m.face([w.p(u - 1.25, 130.11, 0.089), w.p(u + 1.25, 130.11, 0.089), w.p(u, 131.09, 0.089)], SURF.masonry, cream2);
       for (const j of [-1, 1])
         m.beam(w.p(u + j * 1.29, 130.11, 0.061), w.p(u, 131.08, 0.061), 0.143, warm, SURF.masonry, 5);
     }
     m.volume(scale(cap3, 1.18), 145.69, 146.25, granite);
     const base3 = circle(12, 1.574, cx2, cy2);
     m.volume(base3, 146.21, 148.38, iron3, SURF.grille);
-    for (const p of base3) m.beam([...p, 146.22], [...p, 148.44], 0.143, cream, SURF.masonry, 6);
-    m.course(base3, 148.38, [[1.15, 0.27, cream], [0.96, 0.35, copper, SURF.metal], [0.77, 0.68, copper, SURF.metal], [0.34, 0.5, copper, SURF.metal]]);
+    for (const p of base3) m.beam([...p, 146.22], [...p, 148.44], 0.143, cream2, SURF.masonry, 6);
+    m.course(base3, 148.38, [[1.15, 0.27, cream2], [0.96, 0.35, copper, SURF.metal], [0.77, 0.68, copper, SURF.metal], [0.34, 0.5, copper, SURF.metal]]);
     m.beam([cx2, cy2, 149.74], [cx2, cy2, 152.79], 0.189, iron3, SURF.metal, 6, 0.044);
   }
   function bostonPlace(m, plan) {
@@ -52070,8 +53280,8 @@ void main(){
       if (U.uFenway) U.uFenway.value = field2 ? 1 : 0;
       this.place(camC, field2, this.park);
     }
-    place(camC, enabled, list) {
-      for (const { mesh, p, reach: reach2 } of list) {
+    place(camC, enabled, list2) {
+      for (const { mesh, p, reach: reach2 } of list2) {
         mesh.visible = enabled && (!reach2 || (p[0] - camC[0]) ** 2 + (p[1] - camC[1]) ** 2 + (p[2] - camC[2]) ** 2 < reach2 * reach2);
         if (mesh.visible) {
           mesh.matrix.setPosition(p[0] - camC[0], p[1] - camC[1], p[2] - camC[2]);
@@ -52080,184 +53290,6 @@ void main(){
       }
     }
   };
-
-  // src/footprint.js
-  function footprintPolygon(reg, l, k) {
-    const real = reg.real, id2 = l[k + 14];
-    let pts = null, rings = null;
-    if (real && id2 < real.n && real.off[id2 + 1] > real.off[id2]) {
-      const dv2 = real.dv, o = real.base + real.off[id2], nv2 = dv2.getUint8(o);
-      if (nv2 >= 3) {
-        const mx2 = reg.x0 + dv2.getInt32(o + 4, true) * 0.01, my2 = reg.y0 + dv2.getInt32(o + 8, true) * 0.01, a = dv2.getInt16(o + 12, true) / 1e4;
-        const ca2 = Math.cos(a), sa2 = Math.sin(a), nh2 = dv2.getUint8(o + 3);
-        const all2 = [], at4 = [0];
-        for (let i = 0; i < nv2; i++) all2.push(dv2.getInt16(o + 16 + i * 4, true) * 0.025, dv2.getInt16(o + 18 + i * 4, true) * 0.025);
-        if (nh2) {
-          let p = o + 16 + nv2 * 4;
-          for (let s31 = 0, ns2 = dv2.getUint8(o + 1); s31 < ns2; s31++) p += 10 + dv2.getUint8(p + 9) * 6 + (dv2.getUint8(p + 8) & 64 ? 2 : 0);
-          for (let h = 0; h < nh2; h++) {
-            const m = dv2.getUint8(p);
-            p += 1;
-            if (m >= 3) {
-              at4.push(all2.length / 2);
-              for (let i = 0; i < m; i++) all2.push(dv2.getInt16(p + i * 4, true) * 0.025, dv2.getInt16(p + 2 + i * 4, true) * 0.025);
-            }
-            p += m * 4;
-          }
-        }
-        pts = new Float64Array(all2.length);
-        for (let i = 0; i < all2.length; i += 2) {
-          pts[i] = mx2 + ca2 * all2[i] - sa2 * all2[i + 1];
-          pts[i + 1] = my2 + sa2 * all2[i] + ca2 * all2[i + 1];
-        }
-        if (at4.length > 1) {
-          at4.push(all2.length / 2);
-          rings = at4;
-        }
-      }
-    }
-    if (!pts) {
-      const mx2 = l[k], my2 = l[k + 1], hu = l[k + 2] / 2, hv2 = l[k + 3] / 2, ca2 = Math.cos(l[k + 4]), sa2 = Math.sin(l[k + 4]);
-      pts = new Float64Array(8);
-      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([su, sv2], i) => {
-        pts[i * 2] = mx2 + ca2 * su * hu - sa2 * sv2 * hv2;
-        pts[i * 2 + 1] = my2 + sa2 * su * hu + ca2 * sv2 * hv2;
-      });
-    }
-    const n6 = pts.length / 2, no2 = rings ? rings[1] : n6;
-    let area2 = 0, cx2 = 0, cy2 = 0;
-    for (let i = 0; i < no2; i++) {
-      const j = (i + 1) % no2;
-      area2 += pts[i * 2] * pts[j * 2 + 1] - pts[j * 2] * pts[i * 2 + 1];
-      cx2 += pts[i * 2];
-      cy2 += pts[i * 2 + 1];
-    }
-    if (Math.abs(area2) < 0.5) return null;
-    if (area2 < 0) {
-      for (let i = 0, j = no2 - 1; i < j; i++, j--) {
-        const tx2 = pts[i * 2], ty2 = pts[i * 2 + 1];
-        pts[i * 2] = pts[j * 2];
-        pts[i * 2 + 1] = pts[j * 2 + 1];
-        pts[j * 2] = tx2;
-        pts[j * 2 + 1] = ty2;
-      }
-    }
-    cx2 /= no2;
-    cy2 /= no2;
-    let rad = 0;
-    for (let i = 0; i < no2; i++) rad = Math.max(rad, Math.hypot(pts[i * 2] - cx2, pts[i * 2 + 1] - cy2));
-    return { pts, n: n6, cx: cx2, cy: cy2, rad, rings };
-  }
-
-  // src/quincy_market.js
-  var ft = 0.3048;
-  var center = 74.5 * ft / 2;
-  var half = 535 * ft / 2;
-  var wall2 = 50 * ft / 2;
-  var depth = 55 * ft / 2;
-  var ax2 = 35 * ft;
-  var az = 25 * ft;
-  var peak = 77 * ft;
-  var portico = half - 4.4;
-  var { PI, sin, cos } = Math;
-
-  // src/houses.js
-  var CLS = { HOUSE: 0, CAPE: 1, RANCH: 2, TRIPLE: 3, GARAGE: 4, BARN: 5, APART: 6, COMM: 7, INDUS: 8, CHURCH: 9, CIVIC: 10, TOWER: 11, CANOPY: 12, RETAIL: 13, ROW: 14, MULTI: 15 };
-  var MAT = {
-    WALL: 0,
-    ROOF: 1,
-    TRIM: 2,
-    FLATROOF: 3,
-    BRICK: 4,
-    CONCRETE: 5,
-    DECK: 6,
-    RAIL: 7,
-    METAL: 8,
-    GLASSBOX: 9,
-    ASPHALT: 10,
-    CAR: 11,
-    CARDARK: 12,
-    CARGLASS: 13,
-    CARPALE: 14,
-    CARTAIL: 15,
-    ROADWAY: 16,
-    TRACK: 17,
-    TUNROAD: 18,
-    TUNWALL: 19,
-    // the engineered coast (coast.js): seawalls of poured concrete, of granite blocks, of timber, of steel sheet piling;
-    // armour stone (revetments, groins, jetties, breakwaters); a pier's deck planks; piles
-    SEACONC: 20,
-    SEASTONE: 21,
-    TIMBER: 22,
-    SHEETPILE: 23,
-    ARMOR: 24,
-    PLANKS: 25,
-    PILE: 26,
-    // water falling over a dam's spillway (dams.js); a solar panel (solar.js); a church's steeple (steeples.js)
-    FALLS: 27,
-    SOLAR: 28,
-    STEEPLE: 29,
-    // a shop's sign (shopSigns, HOUSE_FS); a shrub planted along a home's front (site, HOUSE_FS)
-    SIGN: 30,
-    SHRUB: 31,
-    MULCH: 32,
-    // a front fence's panel and its posts (site, fence; HOUSE_FS)
-    FENCE: 33,
-    FENCEPOST: 34,
-    // a window air conditioner, a satellite dish, a trash or recycling cart (windowACs, dishes, carts; HOUSE_FS)
-    AC: 35,
-    DISH: 36,
-    CART: 37,
-    // a shop's awning (awnings; HOUSE_FS)
-    AWNING: 38,
-    CIVIC_DETAIL: 39
-  };
-  var BREC = 12;
-  function cellBuildings(reg, cx2, cy2) {
-    if (!reg || !reg.nBld || cx2 < 0 || cy2 < 0 || cx2 >= reg.cells || cy2 >= reg.cells) return null;
-    const c2 = cy2 * reg.cells + cx2, a = reg.bCell[c2], n6 = reg.bCell[c2 + 1] - a;
-    if (n6 <= 0) return null;
-    const out = new Float32Array(n6 * 16), b2 = reg.b;
-    for (let i = 0; i < n6; i++) {
-      const o = (a + i) * BREC, k = i * 16;
-      out[k] = reg.x0 + (b2[o] | b2[o + 1] << 8) * 0.2;
-      out[k + 1] = reg.y0 + (b2[o + 2] | b2[o + 3] << 8) * 0.2;
-      const wq = b2[o + 4] / 16, dq = b2[o + 5] / 16, hq = b2[o + 7] / 16;
-      out[k + 2] = wq * wq;
-      out[k + 3] = dq * dq;
-      out[k + 4] = b2[o + 6] / 256 * Math.PI;
-      out[k + 5] = hq * hq;
-      const cb = b2[o + 8], lb = b2[o + 9];
-      out[k + 6] = cb & 15;
-      out[k + 7] = cb >> 4 & 3;
-      out[k + 8] = cb >> 6 & 3;
-      out[k + 9] = lb & 63;
-      out[k + 10] = lb >> 6 & 1;
-      out[k + 11] = lb >> 7 & 1;
-      out[k + 12] = b2[o + 10] & 7;
-      out[k + 13] = b2[o + 11];
-      out[k + 14] = a + i;
-      out[k + 15] = reg.roof ? reg.roof[a + i] : 0;
-    }
-    return out;
-  }
-  var CAR_MAT = [MAT.CAR, MAT.CARGLASS, MAT.CARDARK, MAT.CARDARK, MAT.CARPALE, MAT.CARPALE, MAT.CARTAIL, MAT.CARPALE, MAT.CARDARK];
-  var SIGNED = new Uint8Array(16);
-  for (const c2 of [CLS.APART, CLS.COMM, CLS.CIVIC, CLS.TOWER, CLS.RETAIL]) SIGNED[c2] = 1;
-  var RULE_PORCH = { [CLS.HOUSE]: [0.65, 0.015, 0.46], [CLS.MULTI]: [0.72, 0.08, 0.36], [CLS.TRIPLE]: [0.74, 0.36, 0.42] };
-  var AC_SHARE = { [CLS.TRIPLE]: 0.18, [CLS.MULTI]: 0.13, [CLS.APART]: 0.1, [CLS.ROW]: 0.06, [CLS.HOUSE]: 0.04, [CLS.CAPE]: 0.03, [CLS.RANCH]: 0.03 };
-  var DISH_SHARE = { [CLS.TRIPLE]: 0.14, [CLS.MULTI]: 0.09, [CLS.APART]: 0.06, [CLS.HOUSE]: 0.05, [CLS.CAPE]: 0.04, [CLS.RANCH]: 0.04, [CLS.ROW]: 0.03 };
-  var DISH_AZ = 220 * Math.PI / 180;
-  var DISH_EL = 36 * Math.PI / 180;
-  var PLANT = { [CLS.HOUSE]: 0.85, [CLS.CAPE]: 0.85, [CLS.RANCH]: 0.9, [CLS.TRIPLE]: 0.4, [CLS.ROW]: 0.3, [CLS.MULTI]: 0.6 };
-  function parseReal(buf) {
-    const dv2 = new DataView(buf);
-    if (dv2.getUint32(0, true) !== 860113986) throw new Error("bad building file");
-    const n6 = dv2.getUint32(4, true);
-    return { n: n6, off: new Uint32Array(buf.slice(8, 8 + (n6 + 1) * 4)), dv: dv2, base: 8 + (n6 + 1) * 4 };
-  }
-  var _p3a = new Float64Array(3);
-  var _p3b = new Float64Array(3);
 
   // src/coast.js
   function seaPieces(world, W3, i) {
@@ -52337,8 +53369,8 @@ void main(){
   }
 
   // src/delineators.js
-  var STEP = 1.905;
-  var EVERY = STEP * 12;
+  var STEP2 = 1.905;
+  var EVERY = STEP2 * 12;
 
   // src/kerbs.js
   var LAY = 121.6;
@@ -52835,6 +53867,20 @@ void main(){
     }
   ];
   var MEDIAN_HALF = [0.36, 0.2];
+  var MEDIAN_FOOT = [0.36, 0.305];
+  var _ml = {};
+  var _gw = { x: 0, y: 0 };
+  function intoLanes(world, hb, ox2, oy2) {
+    const nr2 = world._nr, R2 = nr2.reg, ri2 = nr2.road;
+    if (R2.rCls[ri2] > 13 || R2.rFlags[ri2] & 6) return -9;
+    const lat = nr2.side * nr2.d + ox2 * nr2.ty - oy2 * nr2.tx, L2 = lanesAt(R2, ri2, nr2.s - R2.cum[R2.rStart[ri2]], _ml);
+    const lo3 = L2.style === 1 ? L2.cL - L2.nB * L2.w : L2.style === 2 ? L2.le : 0.25 - L2.hw;
+    const hi3 = L2.style === 1 ? L2.cR + L2.nF * L2.w : L2.style === 2 ? L2.le + L2.nF * L2.w : L2.hw - 0.25;
+    const a = hi3 - (lat - hb), b2 = lat + hb - lo3, k = a < b2 ? 1 : -1;
+    _gw.x = k * nr2.ty;
+    _gw.y = -k * nr2.tx;
+    return Math.min(a, b2);
+  }
   function railPoint(world, mx2, my2, layer2, kind, o) {
     o.look = -1;
     o.rdx = 0;
@@ -52848,10 +53894,21 @@ void main(){
       let lo3 = z, hi3 = z;
       if (world.nearestRoad(mx2, my2) < 12) {
         const nr2 = world._nr, zA = nr2.z, rA = nr2.road, gA = nr2.reg, ux2 = nr2.side * nr2.ty, uy2 = -nr2.side * nr2.tx;
+        const hb = MEDIAN_FOOT[kind - 2], inA = intoLanes(world, hb, 0, 0), ax3 = _gw.x, ay2 = _gw.y;
+        let inB = -9;
         if (world.nearestRoad(mx2 + ux2 * 0.7, my2 + uy2 * 0.7) < 6 && (world._nr.road !== rA || world._nr.reg !== gA)) {
           const zB = world._nr.z;
           lo3 = Math.min(lo3, zB);
           hi3 = Math.max(hi3, zB);
+          inB = intoLanes(world, hb, -ux2 * 0.7, -uy2 * 0.7);
+        }
+        if (inA > 0 || inB > 0) {
+          if (inA + inB > -0.05) return o;
+          const by2 = Math.max(inA, inB) + 0.02, bx2 = inA > inB ? ax3 : _gw.x, cy2 = inA > inB ? ay2 : _gw.y;
+          if (by2 > 1.5) return o;
+          o.x = mx2 += bx2 * by2;
+          o.y = my2 += cy2 * by2;
+          if (world.nearestRoad(mx2, my2) < 6 && intoLanes(world, hb, 0, 0) > 0.03) return o;
         }
         const hA = world.groundH(mx2 - ux2 * 0.7, my2 - uy2 * 0.7, true), hB = world.groundH(mx2 + ux2 * 0.7, my2 + uy2 * 0.7, true);
         lo3 = Math.min(lo3, zA, hA, hB);
@@ -52984,11 +54041,13 @@ void main(){
           v2++;
           sl2 = Math.hypot(f3.gx[v2 + 1] - f3.gx[v2], f3.gy[v2 + 1] - f3.gy[v2]);
         }
-        const t = sl2 > 1e-9 ? Math.min(1, (sk - sA) / sl2) : 0, ox2 = f3.gx[v2] + (f3.gx[v2 + 1] - f3.gx[v2]) * t, oy2 = f3.gy[v2] + (f3.gy[v2 + 1] - f3.gy[v2]) * t;
-        let ok = false;
+        const t = sl2 > 1e-9 ? Math.min(1, (sk - sA) / sl2) : 0;
+        let ok = false, ox2 = f3.gx[v2] + (f3.gx[v2 + 1] - f3.gx[v2]) * t, oy2 = f3.gy[v2] + (f3.gy[v2 + 1] - f3.gy[v2]) * t;
         if (ox2 > lx0 - 4 && ox2 < lx1 + 4 && oy2 > ly0 - 4 && oy2 < ly1 + 4) {
           railPoint(world, reg.x0 + ox2, reg.y0 + oy2, 0, kind, tmp2);
           ok = tmp2.look >= 0;
+          ox2 = tmp2.x - reg.x0;
+          oy2 = tmp2.y - reg.y0;
         }
         if (ok && prev) {
           const mx2 = (px2 + ox2) / 2, my2 = (py2 + oy2) / 2;
@@ -53037,7 +54096,7 @@ void main(){
   // src/square.js
   function squareModel(lm2) {
     const p = [], n6 = [], c2 = [];
-    const stone = [0.34, 0.318, 0.281], white6 = [0.53, 0.499, 0.46], edge7 = [0.205, 0.199, 0.183], bronze3 = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron5 = [0.013, 0.017, 0.018], slate = [0.032, 0.036, 0.041];
+    const stone = [0.34, 0.318, 0.281], white7 = [0.53, 0.499, 0.46], edge7 = [0.205, 0.199, 0.183], bronze3 = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron5 = [0.013, 0.017, 0.018], slate = [0.032, 0.036, 0.041];
     function add4(g2, x, y, z, col, ry2 = 0, rz = 0) {
       g2.rotateZ(rz);
       g2.rotateY(ry2);
@@ -53091,16 +54150,16 @@ void main(){
       for (const [y, w, h, col] of [
         [-0.19, 4.98, 0.92, edge7],
         [0.39, 4.56, 0.25, stone],
-        [0.625, 4.09, 0.22, white6],
+        [0.625, 4.09, 0.22, white7],
         [1.42, 3.39, 1.38, stone],
-        [2.19, 3.56, 0.18, white6],
+        [2.19, 3.56, 0.18, white7],
         [2.38, 2.95, 0.21, edge7],
         [2.92, 2.32, 0.94, stone],
-        [3.48, 2.48, 0.19, white6],
+        [3.48, 2.48, 0.19, white7],
         [3.68, 2.11, 0.21, edge7],
-        [3.9, 1.94, 0.24, white6],
+        [3.9, 1.94, 0.24, white7],
         [9.57, 1.62, 0.16, stone],
-        [9.725, 1.84, 0.15, white6],
+        [9.725, 1.84, 0.15, white7],
         [9.86, 1.58, 0.12, edge7],
         [9.96, 1.46, 0.09, stone]
       ]) box3(0, y, 0, w, h, w, col, front2);
@@ -53108,7 +54167,7 @@ void main(){
       for (let j = 0; j < 4; j++) {
         const a = front2 + j * Math.PI / 2, b2 = a + Math.PI / 4, x = 2.15 * Math.sin(b2), z = 2.15 * Math.cos(b2);
         box3(x, 1.52, z, 0.99, 1.84, 0.99, stone, front2);
-        box3(x, 2.425, z, 1.13, 0.19, 1.13, white6, front2);
+        box3(x, 2.425, z, 1.13, 0.19, 1.13, white7, front2);
         statue(x, 2.52, z, b2, j + 1);
         box3(1.7 * Math.sin(a), 1.41, 1.7 * Math.cos(a), 1.65, 1.06, 0.064, bronze3, a);
         box3(1.74 * Math.sin(a), 1.82, 1.74 * Math.cos(a), 1.3, 0.035, 0.017, patina, a);
@@ -53119,7 +54178,7 @@ void main(){
           0.136,
           0.39,
           0.2,
-          white6,
+          white7,
           a
         );
       }
@@ -53135,7 +54194,7 @@ void main(){
       for (let i = 0; i < 32; i++) {
         const a = a02 + Math.PI * ((i + 0.5) / 32 - 0.5), x = 6.78 * Math.sin(a), z = 6.78 * Math.cos(a);
         box3(x, 0.24, z, 0.675, 1.21, 0.4, edge7, a);
-        box3(x, 0.89, z, 0.69, 0.13, 0.48, white6, a);
+        box3(x, 0.89, z, 0.69, 0.13, 0.48, white7, a);
       }
       for (let j = -3; j <= 3; j++) {
         const a = a02 + j * 0.423, x = 5.11 * Math.sin(a), z = 5.11 * Math.cos(a);
@@ -53143,7 +54202,7 @@ void main(){
         box3(x, 0.76, z, 1.18, 1.08, 0.35, j === 2 ? slate : stone, a);
         box3(x, 0.91, z, 1.01, 0.56, 0.377, bronze3, a);
         if (!j) {
-          box3(x, 1.42, z, 1.29, 0.28, 0.76, white6, a);
+          box3(x, 1.42, z, 1.29, 0.28, 0.76, white7, a);
           statue(x, 1.56, z, a + Math.PI, 2);
         }
       }
@@ -53317,9 +54376,9 @@ void main(){
         rubber3
       );
       for (let j = 0; j < 134; j++) {
-        const at4 = -0.738 + j * 0.011;
+        const at5 = -0.738 + j * 0.011;
         sheet(3, 2, (u, v2) => {
-          const x = at4 + 77e-4 * u;
+          const x = at5 + 77e-4 * u;
           return seat3(
             x,
             arc(x) + offset3 + 18e-4 * (v2 - 0.5) + 7e-4 * u,
@@ -53361,11 +54420,11 @@ void main(){
         );
       }
       for (let j = 0; j <= 16; j++) {
-        const at4 = 3e-3 + j * 0.062;
+        const at5 = 3e-3 + j * 0.062;
         rail(
           6,
           [[-3e-3, 4e-3], [0, 0.012], [3e-3, 4e-3]],
-          (u, b2, z) => jet(at4 + b2, u * 0.081 - 0.0405, z),
+          (u, b2, z) => jet(at5 + b2, u * 0.081 - 0.0405, z),
           (i) => i === 1 ? trim3 : rubber3
         );
       }
@@ -53888,7 +54947,7 @@ void main(){
       const rail = reg.rCls[ri2] >= 14, hw = reg.rHw[ri2], PW = rail ? 0.34 : 0.42, DT = rail ? 1.5 : DECK_T - 0.05;
       for (let k = 0; k < PL.length; k += 3) {
         const g = wayPoint(reg, ri2, PL[k] / 10, _pg), X2 = g[0], Y3 = g[1], kind = PL[k + 2];
-        if (X2 < reg.x0 || X2 >= reg.x0 + RS4 || Y3 < reg.y0 || Y3 >= reg.y0 + RS4) continue;
+        if (X2 < reg.x0 || X2 >= reg.x0 + RS5 || Y3 < reg.y0 || Y3 >= reg.y0 + RS5) continue;
         const o = _po;
         if (!pierAt(w, X2, Y3, g[2], g[3], g[4], hw, PW, DT, PL[k + 1], kind, o)) continue;
         const pt = (u, v2) => [X2 + o.ux * u + o.vx * v2, Y3 + o.uy * u + o.vy * v2];
@@ -53901,7 +54960,7 @@ void main(){
         if (!(en2 & 1 << e2)) continue;
         const a = _ab;
         if (!abutmentAt(w, reg, ri2, e2, hw, deckReach(reg, ri2, e2, PW), DT, ang, a)) continue;
-        if (a.X < reg.x0 || a.X >= reg.x0 + RS4 || a.Y < reg.y0 || a.Y >= reg.y0 + RS4) continue;
+        if (a.X < reg.x0 || a.X >= reg.x0 + RS5 || a.Y < reg.y0 || a.Y >= reg.y0 + RS5) continue;
         const pt = (u, v2) => [a.X + a.ux * u + a.vx * v2, a.Y + a.uy * u + a.vy * v2];
         add2(out, [pt(-a.th, -a.len), pt(-a.th, a.len), pt(0, a.len), pt(0, -a.len)], "seat", a.top + DT);
         for (const [x02, y02, x1, y1, t02] of a.wings) {
@@ -54145,17 +55204,17 @@ void main(){
       if (c2.water) return "afloat";
       const fx2 = Math.sin(c2.hdg), fy2 = Math.cos(c2.hdg);
       const tries = [[-fy2 * 1.7, fx2 * 1.7], [fy2 * 1.7, -fx2 * 1.7], [-fx2 * 3.6, -fy2 * 3.6], [fx2 * 3.6, fy2 * 3.6]];
-      let at4 = null;
+      let at5 = null;
       for (const [dx3, dy3] of tries) {
         const x = clamp2(c2.mx + dx3, 250, L - 250), y = wrapY(c2.my + dy3);
         if (this.footClear(x, y, c2.h, c2.deck ? "deck" : c2.tun ? "tunnel" : "ground")) {
-          at4 = [x, y];
+          at5 = [x, y];
           break;
         }
       }
-      if (!at4) at4 = [clamp2(c2.mx + tries[0][0], 250, L - 250), wrapY(c2.my + tries[0][1])];
-      k.mx = at4[0];
-      k.my = at4[1];
+      if (!at5) at5 = [clamp2(c2.mx + tries[0][0], 250, L - 250), wrapY(c2.my + tries[0][1])];
+      k.mx = at5[0];
+      k.my = at5[1];
       k.h = c2.h;
       k.ve = k.vn = 0;
       k.step = 0;
@@ -54256,7 +55315,7 @@ void main(){
       k.ve += (ve2 * spd - k.ve) * a;
       k.vn += (vn2 * spd - k.vn) * a;
       if (!l && Math.hypot(k.ve, k.vn) < 0.05) k.ve = k.vn = 0;
-      const sp = Math.hypot(k.ve, k.vn), n6 = Math.max(1, Math.min(24, Math.ceil(sp * dt / 0.2))), dts = dt / n6;
+      const sp = Math.hypot(k.ve, k.vn), n6 = Math.max(1, Math.min(24, Math.ceil(sp * dt / (this.game.northVisit?.floor ? 0.076 : 0.2)))), dts = dt / n6;
       for (let i = 0; i < n6; i++) {
         const from = k.deck ? "deck" : k.tun ? "tunnel" : "ground";
         const ox2 = k.mx, oy2 = k.my, dx3 = k.ve * dts, dy3 = k.vn * dts * R / (R - k.h);
@@ -54306,6 +55365,8 @@ void main(){
     // or false (the water, a wall up or down, over a parapet or through a tunnel's wall), with the walker left as it was
     footStep(mx2, my2, from, settle) {
       const w = this.game.world, k = this.walk;
+      const floor2 = this.game.northVisit?.floor;
+      if (floor2) return floor2.step(k, mx2, my2);
       mx2 = clamp2(mx2, 250, L - 250);
       my2 = wrapY(my2);
       const keep = (from === "deck" || from === "tunnel") && k.wayReg ? this._wkeep || (this._wkeep = { reg: null, road: -1 }) : void 0;
@@ -54414,7 +55475,7 @@ void main(){
     // estimated one's rectangle.  Kept for the nine 368 m cells around the car (a big building's centre can be in the next
     // cell) and refreshed when the car moves to another cell.
     buildingsNear(mx2 = this.car.mx, my2 = this.car.my) {
-      const w = this.game.world, c2 = { mx: mx2, my: my2 }, cs4 = RS4 / 32;
+      const w = this.game.world, c2 = { mx: mx2, my: my2 }, cs4 = RS5 / 32;
       const reg = w.regionAt(c2.mx, c2.my);
       if (!reg || !reg.nBld) return null;
       const cx2 = Math.floor((c2.mx - reg.x0) / cs4), cy2 = Math.floor((c2.my - reg.y0) / cs4);
@@ -54438,7 +55499,7 @@ void main(){
           }
         }
       }
-      for (const [x, y, r] of digestersNear(mx2, my2, 2 * cs4)) add2(polys, Array.from({ length: 24 }, (_, i) => [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12)]), "building", 0);
+      for (const [x, y, r] of [...digestersNear(mx2, my2, 2 * cs4), ...placesNear(mx2, my2, 2 * cs4)]) add2(polys, Array.from({ length: 24 }, (_, i) => [x + r * Math.cos(i * Math.PI / 12), y + r * Math.sin(i * Math.PI / 12)]), "building", 0);
       for (const site2 of squareSites) {
         if (Math.abs(site2.x - mx2) > 2 * cs4 || Math.abs(site2.y - my2) > 2 * cs4) continue;
         if (site2.k === "column") {
@@ -54496,7 +55557,7 @@ void main(){
         const reg = w.regionAt(clamp2(qx2, 300, L - 300), wrapY(qy2));
         if (!reg || seen.has(reg)) continue;
         seen.add(reg);
-        const rx0 = Math.max(x02, reg.x0), ry0 = Math.max(y02, reg.y0), rx1 = Math.min(x1, reg.x0 + RS4), ry1 = Math.min(y1, reg.y0 + RS4);
+        const rx0 = Math.max(x02, reg.x0), ry0 = Math.max(y02, reg.y0), rx1 = Math.min(x1, reg.x0 + RS5), ry1 = Math.min(y1, reg.y0 + RS5);
         if (rx1 <= rx0 || ry1 <= ry0) continue;
         for (const P4 of pierPolys(w, reg)) if (P4.cx > x02 - 20 && P4.cx < x1 + 20 && P4.cy > y02 - 20 && P4.cy < y1 + 20) polys.push(P4);
         const stretch = (ax3, ay2, bx2, by2, hw) => {
@@ -54905,9 +55966,129 @@ void main(){
     return { ...manual, steer, fwd: clamp2(0.5 * error, 0, 0.43), brake: error < -0.35 || speed < 0.15 };
   }
 
+  // src/pier_walk.js
+  var starts = {
+    constitution: [216534.64652, 128154.04531, 212.88184, 6.8],
+    cassinyoung: [216691.83124, 128083.5087, 51.69524, 6.4],
+    pier1: [216636.35886, 128149.88897, 138.78498, 9.43]
+  };
+  function pierSurface(buf) {
+    if (buf.byteLength < 32) throw Error("Short pier plan");
+    const v2 = new DataView(buf);
+    const x02 = v2.getUint32(4, true), y02 = v2.getUint32(8, true), width3 = v2.getUint32(12, true);
+    const height2 = v2.getUint32(16, true), scale2 = v2.getUint32(20, true);
+    const lo3 = v2.getFloat32(24, true), tick = v2.getFloat32(28, true);
+    const grid2 = new Uint8Array(buf, 32);
+    if (v2.getUint32(0) !== 1129208151 || !width3 || !height2 || width3 * height2 !== grid2.length || scale2 < 4 || scale2 > 32 || !(tick > 0 && tick < 0.1) || !(lo3 >= 1 && lo3 < 4)) throw Error("Pier plan");
+    function surface(mx2, my2) {
+      const x = (mx2 - x02) * scale2, y = (my2 - y02) * scale2;
+      if (!(x > 0 && y > 0 && x < width3 - 1 && y < height2 - 1)) return 0;
+      const i = Math.floor(x), j = Math.floor(y), k = i + width3 * j;
+      const p = x - i, q = y - j;
+      const h = grid2[k + (p >= 0.5 ? 1 : 0) + (q >= 0.5 ? width3 : 0)];
+      if (!h) return 0;
+      const a = (grid2[k] || h) * (1 - p) + (grid2[k + 1] || h) * p;
+      const b2 = (grid2[k + width3] || h) * (1 - p) + (grid2[k + width3 + 1] || h) * p;
+      return lo3 + tick * (a + (b2 - a) * q);
+    }
+    for (const [x, y] of Object.values(starts)) {
+      if (Math.abs(surface(x, y) - 2.831) > 0.048) throw Error("Pier entrance");
+    }
+    return {
+      surface,
+      step(walker, x, y) {
+        const h = surface(x, y);
+        if (!h || Math.abs(h - walker.h) > 0.335) return false;
+        walker.mx = x;
+        walker.my = y;
+        walker.h = h;
+        return true;
+      }
+    };
+  }
+  async function loadSurface() {
+    const path = vurl("data/pier-walk.bin");
+    if (!path.includes("?h=")) throw Error("Map needs the pier plan");
+    const r = await fetchRetry(path, { priority: "high" });
+    if (!r.ok || !r.body) throw Error("Pier plan is unavailable");
+    const stream = r.body.pipeThrough(new DecompressionStream("deflate"));
+    return pierSurface(await new Response(stream).arrayBuffer());
+  }
+  var deg = Math.PI / 180;
+  function viewFromPier(g) {
+    const t = g.northVisit;
+    t.boarding = null;
+    t.floor = null;
+    g.player.mode = "fly";
+    const [mx2, my2, alt, yaw, pitch] = t.angles[t.index].eye;
+    Object.assign(g.player.fly, { mx: mx2, my: my2, alt, yaw: yaw * deg, pitch: pitch * deg, vx: 0, vy: 0, vz: 0 });
+    g.arriving = 1;
+    g.ui.modeButtons();
+  }
+  function board2(g) {
+    const t = g.northVisit, yard = g.boston?.yard;
+    if (!t?.berth || !starts[t.id]) return false;
+    if (t.floor) {
+      viewFromPier(g);
+      g.ui.toast(t.angles[t.index].name);
+      return true;
+    }
+    if (t.boarding) {
+      t.boarding = null;
+      g.ui.toast("Staying in this view");
+      return true;
+    }
+    if (!yard || typeof DecompressionStream === "undefined") {
+      g.ui.toast("The ship models are unavailable in this browser.");
+      return true;
+    }
+    if (!(g.U.uSunCol.value.x > 0.083)) {
+      g.ui.toast("The decks are open in daylight.");
+      return true;
+    }
+    const token = t.boarding = {};
+    g.ui.toast("Opening the gangway\u2026");
+    yard.request(2);
+    const ready = yard.slots.has(2) || yard.loading.get(2);
+    const map2 = yard.footing || loadSurface();
+    Promise.all([map2, ready]).then(([floor2, loaded]) => {
+      if (g.northVisit !== t || t.boarding !== token || g.player.mode !== "fly") return;
+      if (!loaded || !yard.slots.has(2) || !(g.U.uSunCol.value.x > 0.083)) throw Error("Berth unavailable");
+      const [mx2, my2, yaw, pitch] = starts[t.id];
+      t.boarding = null;
+      t.floor = yard.footing = floor2;
+      g.cruise = 0;
+      const p = g.player;
+      Object.assign(p.walk, {
+        mx: mx2,
+        my: my2,
+        h: floor2.surface(mx2, my2),
+        yaw: yaw * deg,
+        pitch: pitch * deg,
+        ve: 0,
+        vn: 0,
+        deck: true,
+        tun: false,
+        wayReg: null,
+        wayRoad: -1,
+        step: 0
+      });
+      p.mode = "walk";
+      g.arriving = 1;
+      g.ui.modeButtons();
+      g.ui.toast(g.touch ? "Use the stick to walk. Drag to look around." : "W A S D to walk. Drag to look. X for views, J to drive.");
+    }).catch(() => {
+      if (g.northVisit !== t || t.boarding !== token) return;
+      t.boarding = null;
+      if (!yard.slots.has(2)) yard.loading.delete(2);
+      g.ui.toast("The pier did not load. Try Walk again.");
+    });
+    return true;
+  }
+
   // src/bus_visit.js
   var service = "78181048";
-  var deg = Math.PI / 180;
+  var deg2 = Math.PI / 180;
   var road = [213860.5, 125634.5, 339.5];
   var stop = [
     { name: "Massachusetts Avenue at Beacon Street", eye: [213836.22, 125711.42, 1.645, 185.2, 1.4] },
@@ -54952,9 +56133,9 @@ void main(){
     f3.my = c2.my - c2.fx * r + c2.fy * ahead;
     f3.alt = c2.h + (height2 + z * c2.grade) * k;
     const turn = c2.hdg - spot.heading;
-    f3.yaw = reset ? c2.hdg + yaw * deg : f3.yaw + Math.atan2(Math.sin(turn), Math.cos(turn));
+    f3.yaw = reset ? c2.hdg + yaw * deg2 : f3.yaw + Math.atan2(Math.sin(turn), Math.cos(turn));
     const tilt = Math.atan(c2.grade) * Math.cos(f3.yaw - c2.hdg);
-    f3.pitch = reset ? pitch * deg + tilt : Math.max(-1.55, Math.min(1.55, f3.pitch + tilt - spot.tilt));
+    f3.pitch = reset ? pitch * deg2 + tilt : Math.max(-1.55, Math.min(1.55, f3.pitch + tilt - spot.tilt));
     f3.vx = f3.vy = f3.vz = 0;
     spot.tilt = tilt;
     spot.heading = c2.hdg;
@@ -54992,15 +56173,15 @@ void main(){
       f3.mx,
       f3.my,
       f3.alt - g.world.groundH(f3.mx, f3.my, false),
-      f3.yaw / deg,
-      f3.pitch / deg
+      f3.yaw / deg2,
+      f3.pitch / deg2
     ] }];
     spot.index = 0;
     g.ui.toast("End of ride");
   }
 
   // src/north_visit.js
-  var deg2 = Math.PI / 180;
+  var deg3 = Math.PI / 180;
   var mall2 = [
     { name: "The Prado fountain", eye: [216763.781, 127400.739, 1.7, 308.816, 8.44] },
     { name: "Under the lindens", eye: [216789.354, 127379.515, 1.67, 309.471, 8.66] },
@@ -55019,7 +56200,7 @@ void main(){
     mall2[0]
   ];
   var hill = ["Downtown Boston", "Cambridge", "Charlestown", "Boston Harbor"].map((name, i) => {
-    const yaw = (196.93 + i * 90) % 360, a = yaw * deg2;
+    const yaw = (196.93 + i * 90) % 360, a = yaw * deg3;
     return { name, window: true, eye: [216174.3 + 1.881 * Math.sin(a), 128565.1 + 1.881 * Math.cos(a), 61.71, yaw, -5.5] };
   });
   hill.push(
@@ -55035,7 +56216,9 @@ void main(){
   ];
   function nextNorth(g) {
     const spot = g.northVisit;
+    if (spot?.floor) viewFromPier(g);
     if (!spot || g.player.mode !== "fly") return false;
+    spot.boarding = null;
     for (let i = 0; i < spot.angles.length; i++) {
       spot.index = (spot.index + 1) % spot.angles.length;
       const a = spot.angles[spot.index];
@@ -55053,8 +56236,8 @@ void main(){
       mx: mx2,
       my: my2,
       alt: spot.berth ? agl : g.world.groundH(mx2, my2, false) + agl,
-      yaw: yaw * deg2,
-      pitch: pitch * deg2,
+      yaw: yaw * deg3,
+      pitch: pitch * deg3,
       vx: 0,
       vy: 0,
       vz: 0
@@ -55065,6 +56248,13 @@ void main(){
   function updateNorthVisit(g) {
     const { northVisit: spot, inp, player } = g;
     if (!spot) return;
+    if (spot.floor && player.mode === "walk" && !g.story?.cine) {
+      if (g.U.uSunCol.value.x > 0.083 && g.boston?.yard?.slots.has(2)) return;
+      leaveNorth(g);
+      g.ui.modeButtons();
+      g.ui.toast("The decks are closed. Back on First Avenue.");
+      return;
+    }
     if (player.mode !== "fly" || g.story?.cine || !g.paused && !g.title && (Math.abs(inp.fwd) + Math.abs(inp.strafe) > 0.09 || inp.rise)) {
       g.northVisit = null;
       g.ui.modeButtons();
@@ -55147,7 +56337,7 @@ void main(){
     if (!points) chart();
     return length;
   }
-  function at3(d, out) {
+  function at4(d, out) {
     const a = (d % length + length) % length * ticks / length;
     const i = Math.min(ticks - 1, Math.floor(a));
     const r = a - i, A2 = points[i], B2 = points[i + 1];
@@ -55159,9 +56349,9 @@ void main(){
   var b = {};
   function swanPose(d, out = {}) {
     if (!points) chart();
-    at3(d, out);
-    at3(d - 3.72, b);
-    at3(d + 3.72, f2);
+    at4(d, out);
+    at4(d - 3.72, b);
+    at4(d + 3.72, f2);
     const dx3 = f2.x - b.x, dy3 = f2.y - b.y, r = 1 / Math.hypot(dx3, dy3);
     out.fx = dx3 * r;
     out.fy = dy3 * r;
@@ -55177,17 +56367,17 @@ void main(){
   }
 
   // src/harbor_model.js
-  var white2 = [0.685, 0.698, 0.693];
+  var white3 = [0.685, 0.698, 0.693];
   var edge4 = [0.823, 0.815, 0.772];
   var grey2 = [0.211, 0.236, 0.253];
   var metal2 = [0.318, 0.341, 0.357];
   var dark2 = [0.015, 0.019, 0.022];
   var black4 = [5e-3, 6e-3, 7e-3];
-  var navy2 = [9e-3, 0.046, 0.131];
-  var blue = [8e-3, 0.098, 0.341];
-  var red3 = [0.527, 0.018, 0.012];
+  var navy3 = [9e-3, 0.046, 0.131];
+  var blue2 = [8e-3, 0.098, 0.341];
+  var red4 = [0.527, 0.018, 0.012];
   var orange = [0.873, 0.109, 6e-3];
-  var brass2 = [0.353, 0.204, 0.066];
+  var brass3 = [0.353, 0.204, 0.066];
   var gold = [0.818, 0.418, 0.014];
   var glass2 = [0.011, 0.033, 0.058];
   var wood2 = [0.138, 0.065, 0.028];
@@ -55268,21 +56458,21 @@ void main(){
     }
     span(a, b2, h, steps, sub2 = true) {
       if (!this.fine) {
-        this.rod(add3(a, Y2, h), add3(b2, Y2, h), 0.05, white2, paint, 3);
+        this.rod(add3(a, Y2, h), add3(b2, Y2, h), 0.05, white3, paint, 3);
         return;
       }
       for (let j = 0; j <= steps; j++) {
         const p = mid(a, b2, j / steps);
-        this.rod(p, add3(p, Y2, h), 0.026, white2, paint, 4);
+        this.rod(p, add3(p, Y2, h), 0.026, white3, paint, 4);
       }
       const runs = sub2 ? [0.259, 0.512, 0.756, 1] : [0.52, 1];
-      for (const m of runs) this.rod(add3(a, Y2, h * m), add3(b2, Y2, h * m), m < 1 ? 0.013 : 0.035, m < 1 ? metal2 : white2, m < 1 ? alloy : paint, 4);
+      for (const m of runs) this.rod(add3(a, Y2, h * m), add3(b2, Y2, h * m), m < 1 ? 0.013 : 0.035, m < 1 ? metal2 : white3, m < 1 ? alloy : paint, 4);
     }
     ring(x, y, z, s31, r = 0.289) {
       if (!this.fine) return;
       for (let i = 0; i < 24; i++) {
         const p = (t) => [x, y + r * Math.cos(t), z + r * Math.sin(t)];
-        this.rod(p(i * TAU5 / 24), p((i + 1) * TAU5 / 24), 0.059, i % 6 < 1 ? white2 : orange, paint, 6);
+        this.rod(p(i * TAU5 / 24), p((i + 1) * TAU5 / 24), 0.059, i % 6 < 1 ? white3 : orange, paint, 6);
       }
       this.box(x - s31 * 0.045, y - 0.037, z, 0.051, 0.069, r * 1.95, metal2, alloy);
     }
@@ -55302,28 +56492,28 @@ void main(){
       const t = Math.min(1, (z + 13.5) / 8), u = smooth6(t), a = s31 * 3.137;
       const blade2 = 0.021 + 0.64 * (1 - (1 - t) ** 2) * (0.986 - 0.121 * smooth6((z - 8) / 5));
       const sheer = 0.158 * (1 - u);
-      const at4 = (w, y, shift = 0) => [a + s31 * blade2 * w, y + sheer, Math.min(12.8, z + (1 - u) * shift)];
+      const at5 = (w, y, shift = 0) => [a + s31 * blade2 * w, y + sheer, Math.min(12.8, z + (1 - u) * shift)];
       return [
-        at4(-1.1, 1.757),
-        at4(-1.16, 0.913, 0.19),
-        at4(-0.94, 0.262, 0.33),
-        at4(-0.885, -0.55, 0.96),
-        at4(0, -1.06, 1.64),
-        at4(0.88, -0.58, 0.94),
-        at4(0.988, 0.104, 0.46),
-        at4(1.045, 0.227, 0.316),
-        at4(1.237, 1.24, 0.056),
-        at4(1.271, 1.37, 0.037),
-        at4(1.281, 1.431, 0.028),
-        at4(1.361, 1.472),
-        at4(1.38, 1.643),
-        at4(1.291, 1.715),
-        at4(1.276, 1.789),
-        at4(1.27, 1.929),
-        at4(-1.1, 1.929)
+        at5(-1.1, 1.757),
+        at5(-1.16, 0.913, 0.19),
+        at5(-0.94, 0.262, 0.33),
+        at5(-0.885, -0.55, 0.96),
+        at5(0, -1.06, 1.64),
+        at5(0.88, -0.58, 0.94),
+        at5(0.988, 0.104, 0.46),
+        at5(1.045, 0.227, 0.316),
+        at5(1.237, 1.24, 0.056),
+        at5(1.271, 1.37, 0.037),
+        at5(1.281, 1.431, 0.028),
+        at5(1.361, 1.472),
+        at5(1.38, 1.643),
+        at5(1.291, 1.715),
+        at5(1.276, 1.789),
+        at5(1.27, 1.929),
+        at5(-1.1, 1.929)
       ];
     };
-    const colours2 = [navy2, navy2, dark2, dark2, dark2, navy2, blue, white2, blue, red3, dark2, black4, dark2, blue, white2, grey2];
+    const colours2 = [navy3, navy3, dark2, dark2, dark2, navy3, blue2, white3, blue2, red4, dark2, black4, dark2, blue2, white3, grey2];
     for (const s31 of [-1, 1]) {
       let last;
       for (const z of stations) {
@@ -55334,14 +56524,14 @@ void main(){
         }
         if (z === stations[0] || z === stations.at(-1)) {
           const centre2 = [3.137 * s31, 0.682, z];
-          for (let i = 0; i < ring.length; i++) m.tri(centre2, ring[i], ring[(i + 1) % ring.length], navy2, hull);
+          for (let i = 0; i < ring.length; i++) m.tri(centre2, ring[i], ring[(i + 1) % ring.length], navy3, hull);
         }
         last = ring;
       }
-      m.box(4.076 * s31, 1.66, 0.79, 0.18, 0.398, 24.16, white2);
+      m.box(4.076 * s31, 1.66, 0.79, 0.18, 0.398, 24.16, white3);
       m.box(4.143 * s31, 1.775, 0.79, 0.203, 0.183, 24.18, dark2, rubber2);
-      m.box(4.101 * s31, 1.686, 0.79, 0.172, 0.071, 24.19, blue);
-      m.box(4.101 * s31, 1.958, 0.79, 0.162, 0.066, 24.19, red3);
+      m.box(4.101 * s31, 1.686, 0.79, 0.172, 0.071, 24.19, blue2);
+      m.box(4.101 * s31, 1.958, 0.79, 0.162, 0.066, 24.19, red4);
       m.span([s31 * 3.907, 2.07, -10.97], [s31 * 3.907, 2.07, 12.67], 0.937, m.fine ? 18 : 5, false);
       if (m.fine) for (const z of [-10.63, -8.1, -2.01, 4.05, 9.34, 12.16]) {
         const a = [s31 * 4.137, 1.143, z], b2 = [s31 * 4.157, 2.126, z - 0.18];
@@ -55349,10 +56539,10 @@ void main(){
         m.rod(add3(a, Y2, 0.44), [s31 * 3.92, 2.8, z + 0.27], 0.025, grey2, cloth, 4);
       }
     }
-    m.box(0, 1.46, 0.84, 7.986, 0.596, 24.04, white2, hull);
+    m.box(0, 1.46, 0.84, 7.986, 0.596, 24.04, white3, hull);
     m.box(0, 2.049, 0.84, 8.17, 0.049, 24.07, grey2, deck);
     m.box(0, 1.613, -11.223, 8.26, 0.35, 0.163, black4, rubber2);
-    m.box(0, 1.943, -11.224, 8.26, 0.134, 0.17, white2);
+    m.box(0, 1.943, -11.224, 8.26, 0.134, 0.17, white3);
     m.span([-3.929, 2.08, -11.069], [3.929, 2.08, -11.069], 0.94, 7);
     m.span([3.931, 2.069, 12.67], [-3.931, 2.069, 12.67], 0.94, 7);
   }
@@ -55360,7 +56550,7 @@ void main(){
     const base3 = bridge2 ? 5.024 : 2.084, h = bridge2 ? 2.41 : 2.718;
     const w = bridge2 ? 2.271 : 3.512, a = bridge2 ? -8.009 : -8.866, b2 = bridge2 ? -3.205 : 9.661;
     const bottom = bridge2 ? 0.997 : 1.023, top2 = bridge2 ? 2.228 : 2.426;
-    const sill = bridge2 ? gold : white2;
+    const sill = bridge2 ? gold : white3;
     const wall3 = bridge2 ? enameled : paint;
     const outline3 = (y) => {
       const x = w - (bridge2 ? 0.061 : 0.172) * y / h;
@@ -55394,16 +56584,16 @@ void main(){
       band4(i, bottom, top2, n6 ? dark2 : sill, n6 ? rubber2 : wall3);
       band4(i, top2, h, sill, wall3);
       if (!bridge2) {
-        band4(i, 0.204, 0.536, blue, paint, 0.012);
-        band4(i, 0.61, 0.698, red3, paint, 0.016);
-        band4(i, 2.556, 2.673, navy2, paint, 0.024);
+        band4(i, 0.204, 0.536, blue2, paint, 0.012);
+        band4(i, 0.61, 0.698, red4, paint, 0.016);
+        band4(i, 2.556, 2.673, navy3, paint, 0.024);
       }
       if (!n6) continue;
       const row = (y) => {
         const p = outline3(y), u = p[i], v2 = p[(i + 1) % 8], d = unit4(cross4(Y2, diff2(v2, u)));
         return [u, v2, d];
       };
-      const at4 = (t, y, r) => {
+      const at5 = (t, y, r) => {
         const [u, v2, d] = row(y);
         return add3(mid(u, v2, t), d, r);
       };
@@ -55412,39 +56602,39 @@ void main(){
         const gap3 = Math.min(0.135 / n6, (bridge2 ? 0.064 : 0.088) / W3);
         const u = j / n6 + gap3, v2 = (j + 1) / n6 - gap3;
         const y02 = bottom + 0.094, y1 = top2 - 0.087;
-        const p = at4(u, y02, 0.023), q = at4(v2, y02, 0.023), r = at4(v2, y1, 0.023), s31 = at4(u, y1, 0.023);
+        const p = at5(u, y02, 0.023), q = at5(v2, y02, 0.023), r = at5(v2, y1, 0.023), s31 = at5(u, y1, 0.023);
         m.quad(p, q, r, s31, glass2, pane2);
         if (!m.fine) continue;
         if (j > 0) {
           const tw = (bridge2 ? 0.05 : 0.034) / W3;
           const t = j / n6;
-          m.quad(at4(t - tw, bottom, 0.048), at4(t + tw, bottom, 0.048), at4(t + tw, top2, 0.048), at4(t - tw, top2, 0.048), bridge2 ? gold : metal2, bridge2 ? enameled : alloy);
+          m.quad(at5(t - tw, bottom, 0.048), at5(t + tw, bottom, 0.048), at5(t + tw, top2, 0.048), at5(t - tw, top2, 0.048), bridge2 ? gold : metal2, bridge2 ? enameled : alloy);
         }
         if (bridge2 && i < 3) {
           const dx3 = v2 - u;
-          m.rod(at4(u + 0.21 * dx3, y02, 0.097), at4(u + 0.42 * dx3, y1 - 0.43, 0.105), 0.011, black4, rubber2, 4);
-          m.rod(at4(u + 0.41 * dx3, y02 + 0.162, 0.106), at4(u + 0.47 * dx3, y1 - 0.09, 0.115), 0.022, dark2, rubber2, 4);
+          m.rod(at5(u + 0.21 * dx3, y02, 0.097), at5(u + 0.42 * dx3, y1 - 0.43, 0.105), 0.011, black4, rubber2, 4);
+          m.rod(at5(u + 0.41 * dx3, y02 + 0.162, 0.106), at5(u + 0.47 * dx3, y1 - 0.09, 0.115), 0.022, dark2, rubber2, 4);
         }
       }
       if (m.fine) {
-        m.rod(at4(0, bottom, 0.031), at4(1, bottom, 0.031), 0.035, grey2, alloy, 5);
-        m.rod(at4(0, top2, 0.043), at4(1, top2, 0.043), 0.047, white2, paint, 5);
+        m.rod(at5(0, bottom, 0.031), at5(1, bottom, 0.031), 0.035, grey2, alloy, 5);
+        m.rod(at5(0, top2, 0.043), at5(1, top2, 0.043), 0.047, white3, paint, 5);
       }
     }
     const f3 = outline3(h);
     for (let i = 2; i < f3.length; i++) m.tri(f3[0], f3[i - 1], f3[i], grey2, deck);
     if (bridge2) {
       m.box(0, 7.446, -5.756, 4.97, 0.137, 5.783, gold, enameled);
-      m.box(0, 7.584, -5.739, 4.874, 0.041, 5.662, white2);
+      m.box(0, 7.584, -5.739, 4.874, 0.041, 5.662, white3);
     } else {
-      m.box(0, 4.786, 0.536, 7.764, 0.196, 18.885, white2);
+      m.box(0, 4.786, 0.536, 7.764, 0.196, 18.885, white3);
       m.box(0, 4.959, 0.536, 7.59, 0.07, 18.767, [0.228, 0.262, 0.298], deck);
-      m.box(0, 4.872, -8.958, 7.645, 0.049, 0.114, blue);
+      m.box(0, 4.872, -8.958, 7.645, 0.049, 0.114, blue2);
     }
   }
   function capsule(m, x, z) {
     const a = [x, 5.483, z - 0.78], b2 = [x, 5.483, z + 0.78];
-    m.rod(a, b2, 0.343, white2, paint, m.fine ? 12 : 6, 1, true);
+    m.rod(a, b2, 0.343, white3, paint, m.fine ? 12 : 6, 1, true);
     if (!m.fine) return;
     for (const q of [-0.57, 0.57]) {
       m.box(x, 5.029, z + q, 0.73, 0.178, 0.109, grey2, alloy);
@@ -55456,15 +56646,15 @@ void main(){
     }
   }
   function mast(m) {
-    m.rod([0, 7.57, -4.8], [0, 10.876, -4.094], 0.119, white2, paint, 7, 0.554);
-    m.rod([0, 7.596, -3.577], [0, 9.581, -4.34], 0.086, white2, paint);
+    m.rod([0, 7.57, -4.8], [0, 10.876, -4.094], 0.119, white3, paint, 7, 0.554);
+    m.rod([0, 7.596, -3.577], [0, 9.581, -4.34], 0.086, white3, paint);
     m.box(0, 9.438, -4.376, 2.61, 0.105, 0.177, metal2, alloy);
     m.rod([0, 10.834, -4.11], [0, 11.627, -4.11], 0.028, metal2, alloy, 5);
     for (const s31 of [-1, 1]) {
       m.rod([1.18 * s31, 9.49, -4.375], [1.18 * s31, 11.353, -4.375], 0.029, grey2, alloy, 4, 0.62);
-      m.rod([s31 * 1.19, 7.605, -3.68], [s31 * 1.19, 7.982, -3.68], 0.216, white2, paint, 10, 1, true);
+      m.rod([s31 * 1.19, 7.605, -3.68], [s31 * 1.19, 7.982, -3.68], 0.216, white3, paint, 10, 1, true);
       m.rod([s31 * 1.19, 7.972, -3.68], [s31 * 1.19, 8.165, -3.68], 0.212, edge4, paint, 10, 0.4, true);
-      m.box(s31 * 2.255, 7.676, -7.277, 0.24, 0.18, 0.298, s31 > 0 ? [0.016, 0.236, 0.081] : red3);
+      m.box(s31 * 2.255, 7.676, -7.277, 0.24, 0.18, 0.298, s31 > 0 ? [0.016, 0.236, 0.081] : red4);
       if (m.fine) for (let j = 0; j < 3; j++) m.rod(
         [s31 * (1.73 + j * 0.155), 7.605, -4.3 - j * 0.17],
         [s31 * (1.74 + j * 0.169), 8.738 + j * 0.513, -4.1 - j * 0.17],
@@ -55475,16 +56665,16 @@ void main(){
         0.38
       );
     }
-    m.rod([0, 7.561, -6.53], [0, 8.094, -6.53], 0.183, white2, paint, 9, 1, true);
+    m.rod([0, 7.561, -6.53], [0, 8.094, -6.53], 0.183, white3, paint, 9, 1, true);
     m.box(0, 8.075, -6.53, 1.992, 0.143, 0.179, edge4, radar);
     m.box(0, 10.675, -4.12, 0.164, 0.275, 0.19, dark2);
-    m.box(0, 10.747, -4.12, 0.172, 0.133, 0.21, white2);
+    m.box(0, 10.747, -4.12, 0.172, 0.133, 0.21, white3);
     if (m.fine) {
       m.rod([0, 5, 9.741], [0, 7.95, 10.214], 0.037, metal2, alloy);
       const point2 = (s31, t) => [0.272 * s31, 7.84 - 0.878 * t - 0.083 * s31, 10.193 - 0.184 * t + 1.534 * s31];
       for (let i = 0; i < 13; i++) for (let j = 0; j < 14; j++) {
         const u = j / 14, v2 = (j + 1) / 14, b2 = i / 13, t = (i + 1) / 13;
-        m.quad(point2(u, b2), point2(v2, b2), point2(v2, t), point2(u, t), i < 7 && j < 6 ? navy2 : i % 2 ? edge4 : red3, flag2);
+        m.quad(point2(u, b2), point2(v2, b2), point2(v2, t), point2(u, t), i < 7 && j < 6 ? navy3 : i % 2 ? edge4 : red4, flag2);
       }
     }
   }
@@ -55504,7 +56694,7 @@ void main(){
       const z = -1.546 + 1.17 * row;
       const x = s31 * 1.87;
       m.box(x, 5.383, z, 2.49, 0.097, 0.506, [0.032, 0.146, 0.204], seat2);
-      m.box(x, 5.431, z + 0.23, 2.49, 0.46, 0.086, navy2, seat2);
+      m.box(x, 5.431, z + 0.23, 2.49, 0.46, 0.086, navy3, seat2);
       if (!m.fine) continue;
       for (const a of [-1, 1]) {
         m.box(x + 0.85 * a, 5.027, z, 0.068, 0.358, 0.103, grey2, alloy);
@@ -55516,7 +56706,7 @@ void main(){
         if (seed2 > 21) continue;
         const cx2 = x + 0.591 * (j - 1.5);
         const shirt = jackets[k * 3 % jackets.length], skin2 = tones[k * 17 % 5];
-        const hair3 = [wood2, dark2, brass2, grey2][seed2 % 4];
+        const hair3 = [wood2, dark2, brass3, grey2][seed2 % 4];
         const h = 0.019 * (seed2 % 7), dx3 = 0.045 * Math.sin(k * 4);
         const hip = [cx2, 5.533, z + 0.068], neck2 = [cx2 + dx3, 6.014 + h, z - 0.056];
         const p = (a, b2, d) => [neck2[0] + a, neck2[1] + b2, neck2[2] + d];
@@ -55531,8 +56721,8 @@ void main(){
           m.rod(p(side2 * 0.157, -0.049, 0), elbow, 0.078, shirt, cloth, 6, 0.83);
           m.rod(elbow, [foot2, 5.631, z - 0.376], 0.065, k % 3 ? skin2 : shirt, cloth, 6, 0.72, true);
           m.rod([foot2, 5.542, z], [foot2, 5.552, z - 0.432], 0.096, dark2, cloth, 6, 0.828, true);
-          m.rod([foot2, 5.537, z - 0.416], [foot2, 5.111, z - 0.441], 0.076, navy2, cloth, 6, 0.751);
-          m.box(foot2, 5.039, z - 0.488, 0.115, 0.108, 0.232, k % 2 ? white2 : dark2, rubber2);
+          m.rod([foot2, 5.537, z - 0.416], [foot2, 5.111, z - 0.441], 0.076, navy3, cloth, 6, 0.751);
+          m.box(foot2, 5.039, z - 0.488, 0.115, 0.108, 0.232, k % 2 ? white3 : dark2, rubber2);
         }
       }
     }
@@ -55541,17 +56731,17 @@ void main(){
     for (const s31 of [-1, 1]) {
       m.span([s31 * 3.635, 4.97, -8.72], [s31 * 3.635, 4.97, 9.715], 1.09, 16);
       m.span([s31 * 3.635, 5.012, 9.715], [s31 * 1.63, 5.012, 9.715], 1.04, 2);
-      m.box(s31 * 3.65, 4.965, 0.487, 0.109, 0.226, 18.634, white2);
-      m.box(s31 * 3.602, 5.013, -6.041, 0.133, 0.851, 5.35, white2);
-      m.box(s31 * 3.677, 5.68, -6.041, 0.032, 0.164, 5.312, blue);
-      m.box(s31 * 3.673, 5.463, -6.041, 0.031, 0.099, 5.312, red3);
+      m.box(s31 * 3.65, 4.965, 0.487, 0.109, 0.226, 18.634, white3);
+      m.box(s31 * 3.602, 5.013, -6.041, 0.133, 0.851, 5.35, white3);
+      m.box(s31 * 3.677, 5.68, -6.041, 0.032, 0.164, 5.312, blue2);
+      m.box(s31 * 3.673, 5.463, -6.041, 0.031, 0.099, 5.312, red4);
       capsule(m, s31 * 3.074, -4.008);
       capsule(m, s31 * 3.074, 8.56);
       m.ring(s31 * 3.718, 5.598, 7.532, s31);
       m.ring(s31 * 3.986, 2.77, -9.451, s31);
       m.ring(s31 * 3.98, 2.775, 10.526, s31);
-      m.box(s31 * 3.763, 2.077, -8.441, 0.166, 2.77, 0.177, white2);
-      m.box(s31 * 3.756, 2.077, 9.501, 0.161, 2.77, 0.163, white2);
+      m.box(s31 * 3.763, 2.077, -8.441, 0.166, 2.77, 0.177, white3);
+      m.box(s31 * 3.756, 2.077, 9.501, 0.161, 2.77, 0.163, white3);
       if (!m.fine) continue;
       for (const z of [-10.16, 11.54]) {
         m.rod([s31 * 3.22, 2.083, z], [s31 * 3.22, 2.378, z], 0.092, metal2, alloy, 8);
@@ -55559,15 +56749,15 @@ void main(){
       }
       for (const z of [-6.43, 7.809]) {
         const x = 3.578 * s31;
-        m.box(x, 2.116, z, 0.074, 2.601, 1.142, white2);
+        m.box(x, 2.116, z, 0.074, 2.601, 1.142, white3);
         m.box(x + 0.04 * s31, 3.163, z, 0.064, 1.305, 0.913, glass2, pane2);
         m.box(x + 0.066 * s31, 2.833, z - 0.295, 0.07, 0.056, 0.32, metal2, alloy);
       }
-      m.rod([s31 * 1.168, 2.052, 12.502], [s31 * 1.168, 5.09, 9.78], 0.071, white2, paint);
+      m.rod([s31 * 1.168, 2.052, 12.502], [s31 * 1.168, 5.09, 9.78], 0.071, white3, paint);
       m.rod([s31 * 1.168, 3.066, 12.502], [s31 * 1.168, 6.085, 9.78], 0.04, metal2);
       for (let i = 0; i < 5; i++) {
         const a = [s31 * 1.17, 2.074 + 0.745 * i, 12.493 - 0.677 * i];
-        m.rod(a, add3(a, Y2, 1), 0.04, white2, paint);
+        m.rod(a, add3(a, Y2, 1), 0.04, white3, paint);
       }
     }
     m.span([-3.626, 5.014, -8.724], [3.626, 5.014, -8.724], 1.072, 7);
@@ -55577,7 +56767,7 @@ void main(){
     }
     m.box(0, 2.117, -9.247, 1.57, 0.334, 0.932, grey2);
     if (m.fine) {
-      m.box(0, 2.423, -9.35, 0.532, 0.27, 0.53, white2);
+      m.box(0, 2.423, -9.35, 0.532, 0.27, 0.53, white3);
       m.rod([-0.303, 2.732, -9.34], [0.302, 2.732, -9.34], 0.178, metal2, alloy, 9, 1, true);
     }
   }
@@ -58431,7 +59621,7 @@ void main(){
     );
   }
   function crossing() {
-    const m = new Yard(false), ground = [0.128, 0.115, 0.109], stone = [0.28, 0.29, 0.31], blue3 = [0.31, 0.478, 0.577];
+    const m = new Yard(false), ground = [0.128, 0.115, 0.109], stone = [0.28, 0.29, 0.31], blue4 = [0.31, 0.478, 0.577];
     const top2 = (x) => bridgeHeight(x) - poolLevel;
     for (let j = 0; j < 22; j++) {
       const x = (j - 11) * apron / 11, u = (j - 10) * apron / 11, w = 2.57, y = top2(x), v2 = top2(u);
@@ -58439,8 +59629,8 @@ void main(){
       for (const s31 of [-1, 1]) {
         const z = s31 * railZ;
         m.quad([x, y, z], [u, v2, z], [u, v2 - 0.463, z], [x, y - 0.463, z], stone, 14);
-        m.rod([x, y + 1.07, z], [u, v2 + 1.07, z], 0.03, blue3, 15, 4);
-        m.rod([x, y, z], [x, y + 1.07, z], 0.041, blue3, 15, 4);
+        m.rod([x, y + 1.07, z], [u, v2 + 1.07, z], 0.03, blue4, 15, 4);
+        m.rod([x, y, z], [x, y + 1.07, z], 0.041, blue4, 15, 4);
       }
     }
     for (const s31 of [-1, 1]) for (const d of [-1, 1]) {
@@ -58773,9 +59963,9 @@ void main(){
   // src/lean.js
   var SAMPLERS = /* @__PURE__ */ new Set([35678, 35679, 35680, 35682, 36198, 36289, 36292, 36293, 36298, 36299, 36300, 36303, 36306, 36307, 36308, 36311]);
   var always = (u) => u.seq !== void 0 || SAMPLERS.has(u.type);
-  function upload(gl2, list, values, textures, pass) {
-    for (let i = 0, n6 = list.length; i !== n6; ++i) {
-      const u = list[i], v2 = values[u.id];
+  function upload(gl2, list2, values, textures, pass) {
+    for (let i = 0, n6 = list2.length; i !== n6; ++i) {
+      const u = list2[i], v2 = values[u.id];
       if (v2.needsUpdate === false || u.sentAt === pass && u.sent === v2) continue;
       u.setValue(gl2, v2.value, textures);
       if (u.each === void 0) u.each = always(u);
@@ -58798,9 +59988,9 @@ void main(){
       this.renderer = renderer;
       this.on = false;
       const add4 = scene.add;
-      scene.add = function(...list) {
-        list.forEach(quiet);
-        return add4.apply(this, list);
+      scene.add = function(...list2) {
+        list2.forEach(quiet);
+        return add4.apply(this, list2);
       };
       scene.children.forEach(quiet);
     }
@@ -58815,7 +60005,7 @@ void main(){
         this.on = true;
         return;
       }
-      sender.upload = (gl2, list, values, textures) => upload(gl2, list, values, textures, info.render.frame);
+      sender.upload = (gl2, list2, values, textures) => upload(gl2, list2, values, textures, info.render.frame);
       this.on = true;
     }
   };
@@ -60106,6 +61296,24 @@ void main() {
     { name: "The quarterdeck", eye: [216728.745, 128073.024, 4.644, 307.186, 7.918] },
     { name: "The Boston skyline", eye: [216755.019, 128124.025, 13.38, 246.642, -5.136] }
   ];
+  var wharf = [
+    { name: "Portal Crane 62", eye: [216631.526, 128146.03, 4.57, 117.546, 20.688] },
+    { name: "The crane rails", eye: [216646.744, 128138.125, 4.62, 139.574, 3.901] },
+    { name: "The machinery house", eye: [216644.96, 128120.566, 11, 4.165, 3.798] },
+    { name: "The long pier", eye: [216684.758, 128100.234, 4.436, 315.808, 5.145] },
+    { name: "Cassin Young\u2019s gangway", eye: [216689.999, 128088.931, 4.463, 94.217, 4.75] },
+    { name: "Constitution\u2019s gangway", eye: [216523.793, 128161.972, 4.52, 172.63, 6.496] },
+    { name: "The two warships", eye: [216683.183, 128163.427, 12, 228.728, 7.765] }
+  ];
+  var pierView = {
+    id: "pier1",
+    name: "Pier 1 at Charlestown Navy Yard",
+    road: road3,
+    eye: wharf[0].eye,
+    hours: 14.6,
+    angles: wharf,
+    berth: true
+  };
   var navyViews = [
     { id: "constitution", name: "USS Constitution", road: road3, eye: frigate[0].eye, hours: 14.365, angles: frigate, berth: true },
     { id: "cassinyoung", name: "USS Cassin Young", road: road3, eye: destroyer[0].eye, hours: 8.958, angles: destroyer, berth: true }
@@ -60124,6 +61332,7 @@ void main() {
     ...busViews,
     ...gardenViews,
     ...navyViews,
+    pierView,
     ...northViews,
     { id: "northstation", name: "North Station and TD Garden", road: [216098.28, 127327.11, 53.9], eye: [216219, 127236, 80, 325, -1], hours: 11.7 },
     { id: "fenway", name: "Fenway Park", road: [213202, 125307.34, 259], eye: [213140, 125202, 2.2, 37.22, 2.77], hours: 14 },
@@ -60174,7 +61383,7 @@ void main() {
     const targets2 = [scene.road, ...scene.eye ? [scene.eye] : []];
     const areas = /* @__PURE__ */ new Map();
     for (const [x, y] of targets2) {
-      const a = Math.floor(x / RS4), b2 = Math.floor(y / RS4);
+      const a = Math.floor(x / RS5), b2 = Math.floor(y / RS5);
       areas.set(a + "_" + b2, [a, b2]);
     }
     const loads = [...areas.values()].map(([a, b2]) => g.loadRegion(a, b2));
@@ -60200,7 +61409,7 @@ void main() {
     g.debugView({ ...view, paused: g.paused }, behindCover);
     if (scene.spin !== void 0) g.sky.spin = scene.spin;
     g.sailingTime = scene.sailing;
-    g.northVisit = scene.angles ? { angles: scene.angles, index: 0, berth: scene.berth } : null;
+    g.northVisit = scene.angles ? { angles: scene.angles, index: 0, berth: scene.berth, id: scene.id } : null;
     g.gardenTrip = scene.garden ? { ride: !!scene.ride, start: scene.sailing } : null;
     if (scene.id === "greenline" && g.trains) g.trains.tau = null;
     if (scene.service) startBusVisit(g, scene);
@@ -60352,8 +61561,8 @@ void main() {
       }
     }
     // more names once their data is in (the lighthouses): { n, x, y, top }
-    addMarks(list) {
-      for (const t of list) {
+    addMarks(list2) {
+      for (const t of list2) {
         cyl(t.x, t.y, t.top + 10, p32);
         this.items.push({ n: t.n, x: t.x, y: t.y, h: 0, cls: "mark", pr: 2.2, min: 150, max: 16e3, p: [p32[0], p32[1], p32[2]], fine: true });
       }
@@ -60499,7 +61708,7 @@ void main() {
       G.walls.fill(0);
       G.pitch.fill(0);
       G.bottom.fill(-1e9);
-      const top2 = G.top, w = g.world, cs4 = RS4 / 32;
+      const top2 = G.top, w = g.world, cs4 = RS5 / 32;
       G.tree.fill(0);
       G.version++;
       const probe = g.carProbe;
@@ -60640,7 +61849,11 @@ void main() {
       $("h-town").textContent = t ? t.n : this.seaName(mx2, my2, glass3);
       $("h-county").textContent = t ? t.c + " County" : glass3 ? "Hull glass" : "Open water";
       let road4 = "";
-      if (walk) {
+      if (walk && g.northVisit?.floor) {
+        $("h-town").textContent = "Boston";
+        $("h-county").textContent = "Charlestown Navy Yard";
+        road4 = "On foot at Pier 1";
+      } else if (walk) {
         const k = p.walk, d = w.nearestRoad(k.mx, k.my), nr2 = w._nr;
         const nm2 = d < nr2.hw + 4 && nr2.road >= 0 && nr2.reg.rCls[nr2.road] < 14 && g.names ? g.names[nr2.reg.rName[nr2.road]] : "";
         road4 = "On foot" + (k.deck ? ", on a bridge" : k.tun ? ", in a tunnel" : "") + (nm2 ? "  \xB7  " + nm2 : "");
@@ -60878,8 +62091,8 @@ void main() {
     // Keep the same viewpoint, weather and hour when switching detail.
     viewLink(quality) {
       const g = this.g, p = g.player, c2 = p.car, f3 = p.fly, fly = p.mode === "fly";
-      const deg3 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1), d1 = (v2) => r1(v2 * deg3);
-      const hdg = (c2.hdg * deg3 % 360 + 360) % 360;
+      const deg4 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1), d1 = (v2) => r1(v2 * deg4);
+      const hdg = (c2.hdg * deg4 % 360 + 360) % 360;
       let q = "?at=" + r1(c2.mx) + "," + r1(c2.my) + "," + Math.round(hdg) + "&h=" + c2.h.toFixed(2);
       if (fly) q += "&fly=" + [r1(f3.mx), r1(f3.my), r1(f3.alt), d1(f3.yaw), d1(f3.pitch)].join(",");
       else q += "&cam=" + [p.cam.kind, d1(p.cam.yaw), d1(p.cam.pitch)].join(",");
@@ -60891,8 +62104,8 @@ void main() {
     // text, and a picture of the frame saved beside it, so "that bridge looks broken" comes with all it takes to see it
     report() {
       const g = this.g, p = g.player, c2 = p.car, f3 = p.fly, m = g.meta, fly = p.mode === "fly", walk = p.mode === "walk", w = g.world;
-      const here = p.here(), mx2 = here.mx, my2 = here.my, deg3 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1);
-      const hdg = (c2.hdg * deg3 % 360 + 360) % 360;
+      const here = p.here(), mx2 = here.mx, my2 = here.my, deg4 = 180 / Math.PI, r1 = (v2) => v2.toFixed(1);
+      const hdg = (c2.hdg * deg4 % 360 + 360) % 360;
       const url = this.viewLink(g.qualityName);
       const ti2 = w.townAt(mx2, my2), t = ti2 ? m.towns[ti2 - 1] : null;
       const [lon, lat] = lonLat(mx2 + m.E0, my2 + m.N0);
@@ -60916,7 +62129,7 @@ void main() {
         url,
         "Place: map " + r1(mx2) + ", " + r1(my2) + " (" + lat.toFixed(5) + " N, " + (-lon).toFixed(5) + " W), " + (fly ? "flying at " : walk ? "on foot at " : "at ") + el.toFixed(1) + " m" + (walk ? " (the car is at map " + r1(c2.mx) + ", " + r1(c2.my) + ")" : ""),
         (fly ? "Flying over " : "Driving on ") + way2 + (fly ? "" : ", heading " + Math.round(hdg) + "\xB0"),
-        "View: " + (fly ? "jetpack, turned " + Math.round((f3.yaw * deg3 % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f3.pitch * deg3) + "\xB0" : ["chase", "driver", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg3) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg3) + "\xB0"),
+        "View: " + (fly ? "jetpack, turned " + Math.round((f3.yaw * deg4 % 360 + 360) % 360) + "\xB0 and tilted " + Math.round(f3.pitch * deg4) + "\xB0" : ["chase", "driver", "wide"][p.cam.kind] + " camera, turned " + Math.round(p.cam.yaw * deg4) + "\xB0 and tilted " + Math.round(p.cam.pitch * deg4) + "\xB0"),
         "Time: " + ((hh + 11) % 12 + 1) + ":" + String(mm).padStart(2, "0") + (hh < 12 ? " AM" : " PM") + (g.sky.running ? "" : ", the sun held still") + "; detail " + g.qualityName + "; " + Math.round(1e3 / g.rawMs) + " fps; build " + (build ? build[1].slice(0, 10) : "local"),
         "Picture: " + file
       ].join("\n");
@@ -60945,6 +62158,7 @@ void main() {
     // Out of the car and back in (X, or the touch pad's Walk button)
     toggleWalk() {
       const g = this.g, p = g.player;
+      if (g.northVisit?.berth && board2(g)) return;
       if (p.mode === "fly") {
         this.toast("Land first (J), then X gets you out.");
         return;
@@ -60984,12 +62198,18 @@ void main() {
     modeButtons() {
       if (this.g.touch) this.updateVisitPanel();
       const mode = this.g.player.mode, flying = mode === "fly";
+      const ship = this.g.northVisit?.berth;
+      const walking = !!this.g.northVisit?.floor;
+      $("hud").classList.toggle("pierwalk", walking);
+      $("b-board").classList.toggle("hidden", !ship);
+      $("b-board").textContent = walking ? "Views" : "Walk";
+      $("b-board").title = walking ? "Return to the ship views (X)" : "Walk on Pier 1 and the ships (X)";
       const trip = this.g.gardenTrip;
       $("b-cam").textContent = this.g.northVisit ? "Next view" : trip ? trip.ride ? "Lagoon" : "Ride" : "Camera";
       $("b-cam").title = this.g.northVisit ? "Next view (C)" : trip ? trip.ride ? "Watch from the lagoon (C)" : "Ride a Swan Boat (C)" : "Camera (C)";
       $("t-up").textContent = flying ? "Up" : "Cruise";
       $("b-fly").setAttribute("aria-pressed", String(flying));
-      $("b-fly").textContent = flying ? "Drive" : "Fly";
+      $("b-fly").textContent = flying || walking ? "Drive" : "Fly";
       $("t-walk").textContent = mode === "walk" ? "Car" : "Walk";
     }
     toggleFly() {
@@ -61121,6 +62341,7 @@ void main() {
       $("b-map").onclick = () => this.toggleMap();
       $("b-fly").onclick = () => this.toggleFly();
       $("b-cam").onclick = () => this.nextCam();
+      $("b-board").onclick = () => this.toggleWalk();
       $("b-garden").onclick = () => {
         const trip = g.gardenTrip || g.northVisit;
         if (!trip) return;
@@ -61427,10 +62648,10 @@ void main() {
   };
 
   // src/guide_print.js
-  var white3 = "#fcfcf1";
+  var white4 = "#fcfcf1";
   var black5 = "#111922";
-  var blue2 = "#124596";
-  var red4 = "#c31830";
+  var blue3 = "#124596";
+  var red5 = "#c31830";
   var green = "#006444";
   function signRectangles(row) {
     const [, , , type2, w, h, , legs, info] = row;
@@ -61462,7 +62683,7 @@ void main() {
     c2.roundRect(t, t, w - 2 * t, h - 2 * t, Math.max(0.4, r * Math.min(w, h) - t));
     c2.stroke();
   }
-  function type(c2, title, x, y, pixels, max, color = white3, bold = 620) {
+  function type(c2, title, x, y, pixels, max, color = white4, bold = 620) {
     if (!title) return;
     c2.save();
     c2.textAlign = "center";
@@ -61507,10 +62728,10 @@ void main() {
     c2.translate(x, y);
     c2.scale(w / 128, h / 128);
     if (name.startsWith("SR")) {
-      box2(c2, 128, 128, white3, black5, 0.067, 0.03);
+      box2(c2, 128, 128, white4, black5, 0.067, 0.03);
       type(c2, num, 64, 65, num.length > 2 ? 100 : 108, 104, black5, 650);
     } else if (name.startsWith("I")) {
-      if (road4) box2(c2, 128, 128, white3, black5, 0.024, 0.01);
+      if (road4) box2(c2, 128, 128, white4, black5, 0.024, 0.01);
       c2.save();
       c2.beginPath();
       c2.moveTo(7, 20);
@@ -61521,24 +62742,24 @@ void main() {
       c2.bezierCurveTo(137, 78, 107, 111, 64, 125);
       c2.bezierCurveTo(20, 111, -8, 78, 7, 20);
       c2.closePath();
-      c2.fillStyle = blue2;
+      c2.fillStyle = blue3;
       c2.fill();
       c2.lineWidth = 5;
-      c2.strokeStyle = white3;
+      c2.strokeStyle = white4;
       c2.stroke();
       c2.clip();
-      c2.fillStyle = red4;
+      c2.fillStyle = red5;
       c2.fillRect(0, 0, 128, 39);
-      c2.fillStyle = white3;
+      c2.fillStyle = white4;
       c2.fillRect(0, 38, 128, 3.3);
       type(c2, "INTERSTATE", 64, 24, 19, 99);
-      type(c2, num, 64, 74, 72, 103, white3, 630);
+      type(c2, num, 64, 74, 72, 103, white4, 630);
       c2.restore();
     } else {
       if (road4) box2(c2, 128, 128, black5, null, 0.048);
       c2.strokeStyle = black5;
       c2.lineWidth = 2.7;
-      c2.fillStyle = white3;
+      c2.fillStyle = white4;
       c2.beginPath();
       c2.moveTo(9, 17);
       c2.lineTo(24, 6);
@@ -61561,8 +62782,8 @@ void main() {
       shield(c2, key5, 0, 0, w, h, true);
       return;
     }
-    const ink5 = onInterstate ? white3 : black5;
-    box2(c2, w, h, onInterstate ? blue2 : white3, ink5, 0.082, 0.041);
+    const ink5 = onInterstate ? white4 : black5;
+    box2(c2, w, h, onInterstate ? blue3 : white4, ink5, 0.082, 0.041);
     if (/^[A-Z]/.test(key5)) {
       type(c2, key5, w * 0.5, h * 0.5, h * 0.869, w * 0.848, ink5, 690);
       return;
@@ -61582,7 +62803,7 @@ void main() {
   }
   function freeway(c2, w, h, info) {
     const [, turn, distance, refs, names] = info;
-    box2(c2, w, h, green, white3, 0.057, 0.018);
+    box2(c2, w, h, green, white4, 0.057, 0.018);
     const column = turn ? w * 0.813 : w, mid3 = column * 0.5;
     if (turn < 0) c2.translate(w - column, 0);
     const header = refs.length > 0, unit6 = Math.min(column / Math.max(1, refs.length), h * 0.785);
@@ -61602,9 +62823,9 @@ void main() {
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
     const step3 = (y1 - y02) / names.length;
     for (const [i, name] of names.entries())
-      type(c2, name, mid3, y02 + step3 * (i + 0.5), Math.min(h * 0.342, step3 * 0.983), column * 0.882, white3, 590);
+      type(c2, name, mid3, y02 + step3 * (i + 0.5), Math.min(h * 0.342, step3 * 0.983), column * 0.882, white4, 590);
     if (distance) type(c2, distance, mid3, 0.84 * h, 0.146 * h, 0.806 * column);
-    if (turn) arrow(c2, turn < 0 ? -0.074 * w : 0.077 * w + column, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn * Math.PI / 4, white3);
+    if (turn) arrow(c2, turn < 0 ? -0.074 * w : 0.077 * w + column, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn * Math.PI / 4, white4);
   }
   function face3(c2, boxData, onInterstate) {
     const { pw: w, ph: h, kind, label } = boxData;
@@ -61613,7 +62834,7 @@ void main() {
         route(c2, w, h, label, onInterstate);
         break;
       case "mile": {
-        box2(c2, w, h, green, white3, 0.092, 0.038);
+        box2(c2, w, h, green, white4, 0.092, 0.038);
         type(c2, "MILE", w * 0.5, h * 0.184, Math.min(0.224 * h, 0.346 * w), 0.814 * w);
         const [whole, part] = label.split(".");
         if (whole.length === 2 && h / w > 2.79) {
@@ -61623,13 +62844,13 @@ void main() {
         break;
       }
       case "tab":
-        box2(c2, w, h, green, white3, 0.089, 0.043);
+        box2(c2, w, h, green, white4, 0.089, 0.043);
         type(c2, (label.includes("-") ? "EXITS " : "EXIT ") + label, w * 0.5, h * 0.505, Math.min(h * 0.837, w * 0.202), w * 0.882);
         break;
       case "exit":
-        box2(c2, w, h, green, white3, 0.081, 0.028);
+        box2(c2, w, h, green, white4, 0.081, 0.028);
         type(c2, "EXIT " + label[0], w * 0.5, h * 0.278, h * 0.424, w * 0.865);
-        arrow(c2, w * 0.5, h * 0.693, Math.min(w * 0.42, 0.412 * h), label[1] * Math.PI / 4, white3);
+        arrow(c2, w * 0.5, h * 0.693, Math.min(w * 0.42, 0.412 * h), label[1] * Math.PI / 4, white4);
         break;
       default:
         freeway(c2, w, h, label);
@@ -61717,7 +62938,7 @@ void main() {
     const [x, y, a, type2, w, h, base3, legs, , tube] = row;
     const c2 = Math.cos(a), s31 = Math.sin(a);
     const p = (u, z, d = 0) => [c2 * u - s31 * d, -s31 * u - c2 * d, z];
-    const m = new CityModel({ x, y, base: base3 }, 0), f3 = wall(p(0, 0), p(1, 0));
+    const m = new CityModel({ x, y, base: base3 }, 0), f3 = wall2(p(0, 0), p(1, 0));
     const bar = (x02, x1, z02, z1, d02, d1, tint = zinc2, k = 1) => m.block(f3, x02, x1, z02, z1, d02, d1, tint, k);
     const beam = (u, z, d, v2, b2, e2, r, tint = zinc2, n6 = 6) => m.beam(p(u, z, d), p(v2, b2, e2), r, tint, 1, n6);
     const span7 = type2 === "span", big = span7 || type2 === "guide", wide = big || type2 === "exit";
@@ -61937,9 +63158,9 @@ void main(){
     }
     return false;
   }
-  function mask(mesh, list, shown) {
+  function mask(mesh, list2, shown) {
     const attribute = mesh.instanceMatrix;
-    for (const g of list) {
+    for (const g of list2) {
       const hit = shown && coveredGuide(g, shown);
       const first = g.i * 16;
       if (hit && !g.basis) {
@@ -62171,7 +63392,7 @@ void main(){
   function previewContact(game2, build = pierPolys) {
     const world = game2.world, c2 = game2.player.car;
     if (c2.deck || c2.tun || game2.resume?.fly || game2.reportFly || game2.openView?.eye || game2.story?.active) return;
-    const rx2 = Math.floor(c2.mx / RS4), ry2 = Math.floor(c2.my / RS4);
+    const rx2 = Math.floor(c2.mx / RS5), ry2 = Math.floor(c2.my / RS5);
     const reg = world.regions.get(regionKey(rx2, ry2));
     if (!reg?.nDeck || reg.pierPolys || reg.partial) return;
     const before = [];
@@ -62540,7 +63761,7 @@ void main(){
     return a;
   }
   function sources(g, cam, picks) {
-    const [x, y] = g.player.camMap, trees = g.terrain.scatter, list = [];
+    const [x, y] = g.player.camMap, trees = g.terrain.scatter, list2 = [];
     const reach2 = FLY + 18, rows6 = NY * 256;
     const inRange = (mx2, my2, r) => {
       let dy3 = Math.abs(my2 - y);
@@ -62578,7 +63799,7 @@ void main(){
             const drift = Math.min(height2 * 0.316, 6.2);
             const mx2 = source.x + L / 2 + drift * (0.55 + seed(q, 7 * u + 1));
             const my2 = wrapY(Math.atan2(-source.z, -source.y) * R + drift * (seed(q, 7 * u + 2) - 0.09));
-            if (inRange(mx2, my2, FLY + 6)) list.push({ mx: mx2, my: my2, sp, source, q: seed(q, 7 * u + 3), r });
+            if (inRange(mx2, my2, FLY + 6)) list2.push({ mx: mx2, my: my2, sp, source, q: seed(q, 7 * u + 3), r });
           }
           if (ds2 > (REST + 14) ** 2) continue;
           const clusters = Math.min(10, Math.floor(2 + age * (3.8 + scale2 * 2)));
@@ -62590,12 +63811,12 @@ void main(){
             for (let d = 0; d < count2; d++) {
               const rad = seed(q, slot2 + d + 77), a2 = TAU6 * seed(q, slot2 + d + 214);
               const mx2 = px3 + rad * Math.cos(a2), my2 = wrapY(py3 + rad * Math.sin(a2) * 0.53);
-              if (inRange(mx2, my2, REST + 5)) list.push({ mx: mx2, my: my2, sp, source: null, q: seed(q, slot2 + d + 409), r });
+              if (inRange(mx2, my2, REST + 5)) list2.push({ mx: mx2, my: my2, sp, source: null, q: seed(q, slot2 + d + 409), r });
             }
           }
         }
       }
-    return list;
+    return list2;
   }
   function project2(g, points2, bins, walks2 = []) {
     const leaves = [];
@@ -63767,7 +64988,7 @@ void main(){
       speed[i] = d[i + 8 * n6] / 8;
       level[i] = word2 >>> 14;
       if (p.changed.size) {
-        const key5 = Math.floor((origin5[0] + a) / (100 * RS4)) + "_" + Math.floor((origin5[1] + b2) / (100 * RS4));
+        const key5 = Math.floor((origin5[0] + a) / (100 * RS5)) + "_" + Math.floor((origin5[1] + b2) / (100 * RS5));
         if (p.changed.has(key5)) level[i] = 0;
       }
       if (j < p.stops.length && p.stops[j][0] === u) {
@@ -64098,11 +65319,11 @@ void main(){
         this.step.sign = 1;
       } else if (route2.ride) boardStep(track, this.step);
       else travel(track, time, this.step);
-      const { at: at4, yaw } = this.step;
+      const { at: at5, yaw } = this.step;
       const { co: co3, sn: sn4, c: c2 } = way2;
-      const q = line.curve ? curveFrame(line, begin + at4, this.step) : line;
-      const d = line.curve ? 0 : begin + at4;
-      const x = q.x + q.dx * d, y = q.y + q.dy * d, z = altitude(route2, at4);
+      const q = line.curve ? curveFrame(line, begin + at5, this.step) : line;
+      const d = line.curve ? 0 : begin + at5;
+      const x = q.x + q.dx * d, y = q.y + q.dy * d, z = altitude(route2, at5);
       const tx2 = c2[0] - cam[0] + x, ty2 = c2[1] - cam[1] + sn4 * y + co3 * z, tz = c2[2] - cam[2] - co3 * y + sn4 * z;
       const u = q.dx * Math.cos(yaw) - q.dy * Math.sin(yaw);
       const v2 = q.dy * Math.cos(yaw) + q.dx * Math.sin(yaw);
@@ -64197,22 +65418,22 @@ void main(){
       if (track.route.chair) return this.sit(track, time);
       const { hip, spine, neck: neck2, head } = JOINT;
       const { route: route2, height: height2, width: width3, variant, seed: seed2 } = track;
-      const { strength: k, phase, at: at4, sign } = this.step;
+      const { strength: k, phase, at: at5, sign } = this.step;
       const p = phase * tau8;
       const left2 = Math.sin(p - 0.18) * k, swing = Math.cos(p - 0.217) * k;
       const sway = 0.029 * left2 + (7e-3 + 9e-3 * (1 - k)) * Math.sin(time * 1.39 + seed2 * 35);
       const swingHip = -0.135 * swing;
-      const ground = altitude(route2, at4);
+      const ground = altitude(route2, at5);
       const bounce = 0.012 - 0.014 * Math.cos(2 * p);
       let h = 0.928 + k * (bounce - 0.023);
       for (let j = 0; j < 2; j++) {
         const f3 = shoe2(phase + j * 0.5, track.stride / height2, k, this.feet[j]);
-        const sy3 = altitude(route2, at4 + height2 * f3.anchor * sign);
+        const sy3 = altitude(route2, at5 + height2 * f3.anchor * sign);
         f3.y += (sy3 - ground) / height2;
         f3.across = 0;
         f3.yaw = 0;
         if (route2.line.curve && k > 0) {
-          const q = this.step, b2 = curveFrame(route2.line, route2.begin + at4 + height2 * f3.anchor * sign, this.pivot);
+          const q = this.step, b2 = curveFrame(route2.line, route2.begin + at5 + height2 * f3.anchor * sign, this.pivot);
           const dx3 = (b2.x - q.x) * sign / height2, dy3 = (b2.y - q.y) * sign / height2;
           const c2 = q.dx * b2.dx + q.dy * b2.dy, s31 = q.dx * b2.dy - q.dy * b2.dx;
           const x = (j === 0 ? -1 : 1) * 0.093 * width3;
@@ -64799,8 +66020,8 @@ void main(){
     const { seed: seed2 } = route2;
     let i = 77;
     const rand = () => hash2(Math.floor(seed2 * 1e8), i++);
-    const list = season === 4 ? [4, 1, 4, 0, 4, 4, 1] : wet || season === 3 ? [0, 1, 4, 3, 0, 4, 1] : season === 2 ? [3, 0, 4, 1, 1, 0, 2] : [0, 1, 2, 3, 1, 0, 2, 3];
-    const variant = forced ?? list[Math.floor(rand() * list.length)];
+    const list2 = season === 4 ? [4, 1, 4, 0, 4, 4, 1] : wet || season === 3 ? [0, 1, 4, 3, 0, 4, 1] : season === 2 ? [3, 0, 4, 1, 1, 0, 2] : [0, 1, 2, 3, 1, 0, 2, 3];
+    const variant = forced ?? list2[Math.floor(rand() * list2.length)];
     const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width3 = 0.88 + 0.276 * rand();
     const speed = (1.04 + 0.46 * rand()) * (variant === 2 ? 1.154 : 1);
     const wait = 1.884 + rand() * 2.958;
@@ -64935,23 +66156,23 @@ void main(){
     }
     paths() {
       const g = this.game, tiles = g.terrain.visScatter;
-      const list = this.strips;
-      list.length = 0;
+      const list2 = this.strips;
+      list2.length = 0;
       const x = g.camMap[0], y = g.camMap[1];
       if (g.U.uHistoric.value & 1 && Math.abs(x - 216557) < 207 && Math.abs(y - 126754) < 184) {
         if (!this.square) this.square = squarePaths(g.world);
-        list.push(this.square);
+        list2.push(this.square);
       }
       if (g.U.uHistoric.value & 8 && Math.abs(x - 214904) < 196 && Math.abs(y - 125634) < 174) {
         if (!this.park) this.park = copleyPaths(g.world);
-        list.push(this.park);
+        list2.push(this.park);
         const deck2 = g.boston?.copleyFine?.[0]?.site.deck;
         if (Number.isFinite(deck2) && g.season !== 4 && g.U.uWet.value < 0.21) {
           if (!this.cafe || this.cafe.season !== g.season || this.cafe.deck !== deck2) {
             const walkers = seatedRoutes(deck2).map((route2) => atTable(route2, g.season));
             this.cafe = { season: g.season, deck: deck2, walkers };
           }
-          list.push(this.cafe);
+          list2.push(this.cafe);
         }
       }
       if (g.U.uHistoric.value & pradoFlag && Math.abs(x - 216774) < 180 && Math.abs(y - 127390) < 164) {
@@ -64963,8 +66184,8 @@ void main(){
             this.mall = { season: g.season, wet: wet2, seats, walkers };
             this.bench = { walkers: benchRoutes(seats).map((route2) => atTable(route2, g.season)) };
           }
-          list.push(this.mall);
-          if (g.season !== 4 && g.U.uWet.value < 0.21) list.push(this.bench);
+          list2.push(this.mall);
+          if (g.season !== 4 && g.U.uWet.value < 0.21) list2.push(this.bench);
         }
       }
       for (const t of tiles) {
@@ -64975,12 +66196,12 @@ void main(){
           way3 = new Footway(t.center, t.paths);
           this.cache.set(t.paths, way3);
         }
-        list.push(way3);
+        list2.push(way3);
       }
-      const n6 = list.length;
+      const n6 = list2.length;
       if (!n6) return;
       this.cursor = (this.cursor + 1) % n6;
-      const way2 = list[this.cursor];
+      const way2 = list2[this.cursor];
       if (way2 === this.cafe || way2 === this.mall || way2 === this.bench) return;
       way2.check(tiles);
       const wet = g.U.uWet.value > 0.31;
@@ -65021,8 +66242,8 @@ void main(){
         p++;
       }
       const { x, y, z } = this.pose.anchor, e2 = this.pose.body.elements;
-      const { at: at4, sign } = this.pose.step;
-      const slope = (altitude(actor.route, at4 + 0.35) - altitude(actor.route, at4 - 0.35)) / 0.7 * sign;
+      const { at: at5, sign } = this.pose.step;
+      const slope = (altitude(actor.route, at5 + 0.35) - altitude(actor.route, at5 - 0.35)) / 0.7 * sign;
       v2[p++] = x;
       v2[p++] = y + 0.026 * e2[5];
       v2[p++] = z + 0.026 * e2[6];
@@ -65049,8 +66270,8 @@ void main(){
       const car2 = game2.player?.car;
       const sn4 = car2 ? Math.sin(car2.hdg) : 0, co3 = car2 ? Math.cos(car2.hdg) : 0;
       const cy2 = game2.camMap[1] / R, ny2 = Math.sin(cy2), nz = -Math.cos(cy2);
-      const list = this.neighbours;
-      list.length = 0;
+      const list2 = this.neighbours;
+      list2.length = 0;
       for (const way2 of this.strips) {
         if (!way2.walkers) continue;
         const older = game2.U.uHistoric.value & 8 && way2 !== this.park && way2 !== this.cafe;
@@ -65061,13 +66282,13 @@ void main(){
           if (d2 > this.range * this.range || forward < -8) continue;
           if (a.arrival === null) a.arrival = clock;
           a.distance = Math.sqrt(d2);
-          list.push(a);
+          list2.push(a);
         }
       }
-      if (!list.length) return;
+      if (!list2.length) return;
       if (!this.uniform) this.allocate();
-      list.sort((a, b2) => a.distance - b2.distance || a.seed - b2.seed);
-      for (const a of list) {
+      list2.sort((a, b2) => a.distance - b2.distance || a.seed - b2.seed);
+      for (const a of list2) {
         const p = this.pose.position(a, clock, cam), d = a.distance;
         let opacity = day * smoothstep(0.37, 1.15, d) * smoothstep(0, 0.535, game2.paused ? 1 : clock - a.arrival) * (1 - smoothstep(0.77 * this.range, this.range, d));
         if (car2) {
@@ -65245,7 +66466,7 @@ void main(){
   var along2 = [-nose, -axle, 0, axle, nose];
 
   // src/streets.js
-  var TS2 = RS4 / 64;
+  var TS2 = RS5 / 64;
   var COL = {
     1: [0.27, 0.262, 0.248],
     2: [0.105, 0.052, 0.04],
@@ -65266,7 +66487,7 @@ void main(){
   var UV = new Float64Array(3);
 
   // src/curb_fit.js
-  var span6 = RS4 / 64;
+  var span6 = RS5 / 64;
   var step2 = span6 / 65535;
   var rays = Array.from({ length: 32 }, (_, i) => {
     const a = Math.ceil(i / 2) * Math.PI / 16 * (i % 2 ? 1 : -1);
@@ -65275,7 +66496,7 @@ void main(){
 
   // src/service_lines.js
   var limit2 = 56;
-  var cell4 = RS4 / 64;
+  var cell4 = RS5 / 64;
   var POLE_WINDOW = 2 * limit2 + 16;
 
   // src/street.js
@@ -65328,7 +66549,7 @@ void main(){
     for (let i = 0; i < f3.nP; i++) {
       if (f3.kind[i] > STOP || !f3.napp[i]) continue;
       const x = f3.px[i], y = f3.py[i];
-      if (x < 0 || y < 0 || x >= RS4 || y >= RS4) continue;
+      if (x < 0 || y < 0 || x >= RS5 || y >= RS5) continue;
       const k = key4(Math.floor(x / CELL), Math.floor(y / CELL));
       if (!grid2.has(k)) grid2.set(k, []);
       grid2.get(k).push(i);
@@ -65365,8 +66586,8 @@ void main(){
       }
       if (!line) continue;
       if (!roads.has(line.ri)) roads.set(line.ri, []);
-      const list = roads.get(line.ri);
-      if (!list.some((o) => o.dir === line.dir && Math.abs(o.bar - line.bar) < 2.6)) list.push(line);
+      const list2 = roads.get(line.ri);
+      if (!list2.some((o) => o.dir === line.dir && Math.abs(o.bar - line.bar) < 2.6)) list2.push(line);
     }
   }
   function linesNear(w, r, ri2, x, y) {
@@ -65691,7 +66912,7 @@ void main(){
       let cy2 = y - r.y0;
       if (cy2 > C2 / 2) cy2 -= C2;
       if (cy2 < -C2 / 2) cy2 += C2;
-      if (cx2 < -radius2 || cx2 > RS4 + radius2 || cy2 < -radius2 || cy2 > RS4 + radius2) continue;
+      if (cx2 < -radius2 || cx2 > RS5 + radius2 || cy2 < -radius2 || cy2 > RS5 + radius2) continue;
       const cell5 = (t) => clamp2(Math.floor((t + RM) / RCELL), 0, r.gw - 1);
       const x02 = cell5(cx2 - radius2), y02 = cell5(cy2 - radius2), x1 = cell5(cx2 + radius2), y1 = cell5(cy2 + radius2);
       const considered = /* @__PURE__ */ new Set(), gaps = /* @__PURE__ */ new Map();
@@ -65721,7 +66942,7 @@ void main(){
             const u = (s31 - r.cum[k]) / length3, dx3 = ax3 + (bx2 - ax3) * u, dy3 = ay2 + (by2 - ay2) * u;
             const d = Math.hypot(dx3, dy3);
             if (d < 31 || d > radius2) continue;
-            if (dx3 + cx2 < 0 || dy3 + cy2 < 0 || dx3 + cx2 >= RS4 || dy3 + cy2 >= RS4) continue;
+            if (dx3 + cx2 < 0 || dy3 + cy2 < 0 || dx3 + cx2 >= RS5 || dy3 + cy2 >= RS5) continue;
             const front2 = (dx3 * fx2 + dy3 * fy2) / d;
             const order = d * (1 - 0.44 * front2) + hash2(seed2, q * 5) * 24;
             candidates.push({
@@ -65747,7 +66968,7 @@ void main(){
   var p33 = new Float64Array(3);
   var near = [];
   var MPH = 0.44704;
-  var FAR = 460;
+  var FAR2 = 460;
   var HOURS = [
     0.01,
     6e-3,
@@ -66080,7 +67301,7 @@ void main(){
       let sum = 0, mx2 = 0;
       by2.fill(0);
       for (let k = 0; k < K; k++) {
-        const r = FAR * Math.sqrt(Math.random()), a = Math.random() * 6.2832;
+        const r = FAR2 * Math.sqrt(Math.random()), a = Math.random() * 6.2832;
         const x = camMap[0] + Math.sin(a) * r, y = wrapY(camMap[1] + Math.cos(a) * r);
         if (x < 400 || x > L - 400 || w.nearestRoad(x, y) > 0) continue;
         const nr2 = w._nr;
@@ -66090,7 +67311,7 @@ void main(){
         by2[band(ph2)] += d;
         mx2 = Math.max(mx2, ph2);
       }
-      const f3 = Math.PI * FAR * FAR / K, first = this.want === void 0;
+      const f3 = Math.PI * FAR2 * FAR2 / K, first = this.want === void 0;
       this.want = first ? sum * f3 : this.want * 0.6 + sum * f3 * 0.4;
       for (let b2 = 0; b2 < BANDS; b2++) this.wantBy[b2] = first ? by2[b2] * f3 : this.wantBy[b2] * 0.6 + by2[b2] * f3 * 0.4;
       this.fMax = Math.max(mx2, 1e-7);
@@ -66203,7 +67424,7 @@ void main(){
       const initial = !this.focus;
       const covered = initial && day && g.title && g.autoPlay && !g.ready && agl < 155 && g.terrain?.settled?.();
       if (dt > 0 || covered) {
-        const jump2 = !initial && Math.hypot(camMap[0] - this.focus[0], wrapD(camMap[1] - this.focus[1])) > 2 * FAR;
+        const jump2 = !initial && Math.hypot(camMap[0] - this.focus[0], wrapD(camMap[1] - this.focus[1])) > 2 * FAR2;
         if (initial) this.focus = [0, 0];
         this.focus[0] = camMap[0];
         this.focus[1] = camMap[1];
@@ -66211,8 +67432,8 @@ void main(){
           const c2 = cars[i];
           this.step(c2, dt, pc2);
           const far = Math.hypot(c2.mx - camMap[0], wrapD(c2.my - camMap[1]));
-          if (far > FAR || c2.stuck > 9) c2.dying = true;
-          if (c2.dying && c2.fade <= 0 || far > FAR + 80 || c2.mx < 320 || c2.mx > L - 320) cars.splice(i, 1);
+          if (far > FAR2 || c2.stuck > 9) c2.dying = true;
+          if (c2.dying && c2.fade <= 0 || far > FAR2 + 80 || c2.mx < 320 || c2.mx > L - 320) cars.splice(i, 1);
         }
         const enter = day && (initial || jump2) && agl < 155 && !cars.length && w.regions?.size;
         if (enter) {
@@ -66558,7 +67779,7 @@ void main(){
   var snow = [0.86, 0.867, 0.839];
   var mantle = [0.254, 0.301, 0.368];
   var silver = [0.435, 0.465, 0.521];
-  var white4 = [0.763, 0.787, 0.778];
+  var white5 = [0.763, 0.787, 0.778];
   var shadow2 = [0.621, 0.654, 0.661];
   var lead = [0.218, 0.26, 0.307];
   var black6 = [0.019, 0.023, 0.027];
@@ -66610,7 +67831,7 @@ void main(){
     loft(
       near2 ? body2 : body2.filter((_, i) => ![1, 4, 8].includes(i)),
       near2 ? 12 : 6,
-      (z, u) => z > -0.095 && u > 0.17 ? mantle : u < -0.65 ? white4 : snow
+      (z, u) => z > -0.095 && u > 0.17 ? mantle : u < -0.65 ? white5 : snow
     );
     loft([
       [-0.313, 0.049, 2e-3, 2e-3],
@@ -66646,7 +67867,7 @@ void main(){
           v2(a, 0, -0.39, w ? shadow2 : lead),
           v2(a + d * 0.29, w ? -7e-3 : 0.015, -0.074, c2),
           v2(a + d * 0.786, w ? -5e-3 : 5e-3, 0.122, c2),
-          v2(b2, 0, 0.21, w ? white4 : snow)
+          v2(b2, 0, 0.21, w ? white5 : snow)
         ];
       };
       const stations = [
@@ -66662,7 +67883,7 @@ void main(){
       for (const lower2 of near2 ? [0, 1] : [0]) {
         let prev = null;
         for (let i = 0; i < stations.length; i++) {
-          const p = panel(...stations[i], i >= 6 ? lower2 ? soot : black6 : lower2 ? white4 : i > 3 ? silver : mantle, lower2);
+          const p = panel(...stations[i], i >= 6 ? lower2 ? soot : black6 : lower2 ? white5 : i > 3 ? silver : mantle, lower2);
           if (prev) for (let k = 0; k < 3; k++) quad(prev[k], prev[k + 1], p[k + 1], p[k]);
           prev = p;
         }
@@ -66693,7 +67914,7 @@ void main(){
         quad(
           p(-0.016, -0.068, 5e-3, lead),
           p(0.026, -0.068, 5e-3, mantle),
-          p(0.047, -3e-3, -1e-3, white4),
+          p(0.047, -3e-3, -1e-3, white5),
           p(0.019, 0, 0, snow)
         );
       }
@@ -66705,9 +67926,9 @@ void main(){
       const z = 0.306 - 0.019 * u * u, y = -2e-3 - 8e-3 * u * u;
       quad(
         p(0.038 * u - a * 0.46, 8e-3, 0.126, shadow2),
-        p(0.038 * u + a * 0.46, 8e-3, 0.126, white4),
+        p(0.038 * u + a * 0.46, 8e-3, 0.126, white5),
         p(0.078 * u + a * 0.65, y, z - 3e-3, snow),
-        p(0.078 * u - a * 0.55, y, z, white4)
+        p(0.078 * u - a * 0.55, y, z, white5)
       );
     }
     return {
@@ -67308,12 +68529,12 @@ void main(){
   var u33 = [0, 0, 0];
   var p34 = new Float64Array(3);
   var wrapD2 = (d) => d > C2 / 2 ? d - C2 : d < -C2 / 2 ? d + C2 : d;
-  var PAINT3 = [-1, 0, 0];
+  var PAINT4 = [-1, 0, 0];
   var LAMP = [-2, 0, 0];
   var RED = [-3, 0, 0];
   var WIN = [-4, 0, 0];
   var WHITE = [0.72, 0.72, 0.7];
-  var DECK2 = [0.34, 0.31, 0.27];
+  var DECK3 = [0.34, 0.31, 0.27];
   var GREY = [0.3, 0.31, 0.32];
   var DARK3 = [0.03, 0.03, 0.035];
   var SAIL = [0.8, 0.79, 0.74];
@@ -67393,7 +68614,7 @@ void main(){
   function models() {
     const out = {};
     {
-      const b2 = new Build2(), d = b2.hull(9.2, 3, 0.95, 0.5, WHITE, DECK2);
+      const b2 = new Build2(), d = b2.hull(9.2, 3, 0.95, 0.5, WHITE, DECK3);
       b2.box(-0.85, 0.85, d, d + 0.42, -1.6, 1.3, WHITE);
       b2.box(-0.06, 0.06, d, 12.4, -1.06, -0.94, GREY);
       const cx2 = 1.3, cz = -0.94 + 4.25;
@@ -67404,7 +68625,7 @@ void main(){
       out.sail = [b2.geometry(), 9.2, 2.8];
     }
     {
-      const b2 = new Build2(), d = b2.hull(8.4, 2.9, 0.9, 0.45, PAINT3, WHITE);
+      const b2 = new Build2(), d = b2.hull(8.4, 2.9, 0.9, 0.45, PAINT4, WHITE);
       b2.box(-1.05, 1.05, d, d + 1.05, -2, 0.9, WHITE);
       b2.windows(-1.05, 1.05, d + 0.5, d + 0.95, -1.9, 0.8, true);
       b2.box(-1, 1, d + 1.05, d + 1.12, -2.1, 1.6, WHITE);
@@ -67413,7 +68634,7 @@ void main(){
       out.motor = [b2.geometry(), 8.4, 7.5];
     }
     {
-      const b2 = new Build2(), d = b2.hull(15.5, 5, 1.5, 1, PAINT3, DECK2, 1, 0.35);
+      const b2 = new Build2(), d = b2.hull(15.5, 5, 1.5, 1, PAINT4, DECK3, 1, 0.35);
       b2.box(-1.7, 1.7, d, d + 2.3, -4.6, -1.2, WHITE);
       b2.windows(-1.7, 1.7, d + 1.25, d + 1.95, -4.5, -1.3, true);
       b2.box(-1.9, 1.9, d + 2.3, d + 2.42, -4.9, -0.9, GREY);
@@ -67426,7 +68647,7 @@ void main(){
       out.fish = [b2.geometry(), 15.5, 4.6];
     }
     {
-      const b2 = new Build2(), d = b2.hull(72, 15.5, 4.2, 3.2, PAINT3, GREY, 1, 0.12);
+      const b2 = new Build2(), d = b2.hull(72, 15.5, 4.2, 3.2, PAINT4, GREY, 1, 0.12);
       b2.box(-7.4, 7.4, d, d + 3, -27, 29, WHITE);
       b2.box(-5.6, 5.6, d + 0.2, d + 2.6, 29, 29.2, DARK3);
       b2.windows(-7.4, 7.4, d + 1.5, d + 2.4, -26, 28, false);
@@ -67442,7 +68663,7 @@ void main(){
       out.ferry = [b2.geometry(), 72, 8.2];
     }
     {
-      const b2 = new Build2(), d = b2.hull(27, 8.2, 2.2, 1.6, PAINT3, GREY, 1, 0.15);
+      const b2 = new Build2(), d = b2.hull(27, 8.2, 2.2, 1.6, PAINT4, GREY, 1, 0.15);
       b2.box(-3.7, 3.7, d, d + 2.6, -9, 9.5, WHITE);
       b2.windows(-3.7, 3.7, d + 1.2, d + 2.1, -8.6, 9.1, true);
       b2.box(-3.3, 3.3, d + 2.6, d + 2.75, -9.5, 11, GREY);
@@ -67453,7 +68674,7 @@ void main(){
       out.launch = [b2.geometry(), 27, 6.5];
     }
     {
-      const b2 = new Build2(), d = b2.hull(190, 30, 8.5, 9, PAINT3, RUST, 1, 0.1);
+      const b2 = new Build2(), d = b2.hull(190, 30, 8.5, 9, PAINT4, RUST, 1, 0.1);
       b2.box(-13, 13, d, d + 16, 58, 72, WHITE);
       for (let k = 0; k < 4; k++) b2.windows(-13, 13, d + 3.4 + k * 3.2, d + 4.6 + k * 3.2, 58.4, 71.6, true);
       b2.box(-15.5, 15.5, d + 16, d + 18.6, 59, 66, WHITE);
@@ -67687,7 +68908,7 @@ void main(){
       }
     }
     update(dt, camMap, camC, agl, time) {
-      const g = this.game, list = this.list;
+      const g = this.game, list2 = this.list;
       this.harbor.begin();
       if (this.off) this.harbor.garden.update(time, camMap, camC, true);
       if (this.off) {
@@ -67718,16 +68939,16 @@ void main(){
       this.harbor.garden.update(sailing, camMap, camC, false, this);
       const reach2 = 3400 + Math.min(agl, 4e3);
       if (dt > 0) {
-        for (let i = list.length - 1; i >= 0; i--) {
-          const b2 = list[i];
+        for (let i = list2.length - 1; i >= 0; i--) {
+          const b2 = list2[i];
           this.step(b2, dt);
           const far = Math.hypot(b2.mx - camMap[0], wrapD2(b2.my - camMap[1]));
           if (far > reach2 + 400) b2.dying = true;
-          if (b2.dying && b2.fade <= 0 || far > reach2 + 1500) list.splice(i, 1);
+          if (b2.dying && b2.fade <= 0 || far > reach2 + 1500) list2.splice(i, 1);
         }
-        if (agl < 6e3) for (let k = 0; k < 4 && list.length < this.max; k++) this.spawn(camMap[0], camMap[1]);
+        if (agl < 6e3) for (let k = 0; k < 4 && list2.length < this.max; k++) this.spawn(camMap[0], camMap[1]);
       }
-      for (const b2 of list) this.place(b2.kind, b2.mx, b2.my, b2.hdg, b2.sc, b2.fade, b2.hash, b2.v, time, b2.kind === "sail" ? 0.1 + 0.08 * b2.hash : 0, false, b2);
+      for (const b2 of list2) this.place(b2.kind, b2.mx, b2.my, b2.hdg, b2.sc, b2.fade, b2.hash, b2.v, time, b2.kind === "sail" ? 0.1 + 0.08 * b2.hash : 0, false, b2);
       const o = this.tmp || (this.tmp = { x: 0, y: 0, h: 0, v: 0 });
       for (const f3 of this.ferries) {
         const p02 = f3.p[0], p1 = f3.p[f3.p.length - 1];
@@ -67848,7 +69069,7 @@ void main(){
 
   // src/train_heads.js
   var TRAINS_VERSION = "0f3579e6c2";
-  var HEADS = ["Alewife", "Ashmont", "B Boston College", "B Government Center", "B Medford/Tufts", "Beverly", "Bowdoin", "Braintree", "C Cleveland Circle", "C Government Center", "C Medford/Tufts", "D Reservoir", "D Riverside", "D Union Square", "E Heath Street", "E Medford/Tufts", "East Taunton", "Fairmount", "Fall River", "Forest Hills", "Forge Park/495", "Foxboro", "Framingham", "Greenbush", "Haverhill", "Kingston", "Littleton/Route 495", "Lowell", "Mattapan", "Needham Heights", "New Bedford", "Newburyport", "North Station", "Norwood Central", "Oak Grove", "Orient Heights", "Providence", "Reading", "Readville", "Rockport", "South Station", "Stoughton", "Wachusett", "Wickford Junction", "Wonderland", "Worcester"];
+  var HEADS2 = ["Alewife", "Ashmont", "B Boston College", "B Government Center", "B Medford/Tufts", "Beverly", "Bowdoin", "Braintree", "C Cleveland Circle", "C Government Center", "C Medford/Tufts", "D Reservoir", "D Riverside", "D Union Square", "E Heath Street", "E Medford/Tufts", "East Taunton", "Fairmount", "Fall River", "Forest Hills", "Forge Park/495", "Foxboro", "Framingham", "Greenbush", "Haverhill", "Kingston", "Littleton/Route 495", "Lowell", "Mattapan", "Needham Heights", "New Bedford", "Newburyport", "North Station", "Norwood Central", "Oak Grove", "Orient Heights", "Providence", "Reading", "Readville", "Rockport", "South Station", "Stoughton", "Wachusett", "Wickford Junction", "Wonderland", "Worcester"];
   var PATTERN_HEAD = new Uint8Array([
     6,
     6,
@@ -68376,8 +69597,8 @@ void main(){
     g.font = "bold 28px Arial, Helvetica, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
-    for (let i = 0; i < HEADS.length; i++) {
-      const line = HEADS[i].toUpperCase();
+    for (let i = 0; i < HEADS2.length; i++) {
+      const line = HEADS2[i].toUpperCase();
       g.save();
       g.translate(256, i * 32 + 17);
       g.scale(Math.min(1.81, 465 / g.measureText(line).width), 1);
@@ -68690,12 +69911,12 @@ void main(){
       this.total = p.cars.length;
     }
     place(K, j, M2, lo3, hi3, x, y, h, dx3, dy3, grade) {
-      const a = M2.elements, at4 = 8 * this.trip + j;
-      const range = this.limit + (this.last[at4] ? 16 : 0);
+      const a = M2.elements, at5 = 8 * this.trip + j;
+      const range = this.limit + (this.last[at5] ? 16 : 0);
       if (a[12] * a[12] + a[13] * a[13] + a[14] * a[14] > range * range) return;
       const d = K.detail || this.group(K);
       if (d.n >= d.cap) return;
-      this.used[at4] = 1;
+      this.used[at5] = 1;
       const sp = STOCK[K.key];
       const mask3 = this.open > 0 && lo3 < -1e3 && hi3 > 1e3 ? openMask(this.edges, sp.doors, x, y, h, dx3, dy3, grade, sp.w) : 0;
       d.body.setMatrixAt(d.n, M2);
@@ -68721,13 +69942,13 @@ void main(){
   var p35 = new Float64Array(3);
   var wrapD3 = (d) => d > C2 / 2 ? d - C2 : d < -C2 / 2 ? d + C2 : d;
   var DAY3 = 86400;
-  var REACH2 = 3500;
+  var REACH3 = 3500;
   var RIM = 12;
   var motion = (line, type2) => type2 === 2 ? [36, 0.45] : line === "Mattapan" ? [15.6, 0.9] : type2 === 0 ? [22.4, 1] : [24.6, 1];
   var STEEL = [0.4, 0.41, 0.42];
   var DOORS = [0.33, 0.34, 0.35];
   var GLASS3 = [0.022, 0.03, 0.04];
-  var ROOF = [0.27, 0.27, 0.27];
+  var ROOF2 = [0.27, 0.27, 0.27];
   var UNDER2 = [0.045, 0.045, 0.045];
   var TRUCK = [0.025, 0.025, 0.025];
   var BLACK2 = [0.018, 0.018, 0.02];
@@ -68854,7 +70075,7 @@ void main(){
   function models2() {
     const out = {};
     const rapid2 = (name, len2, w, h, floor2, doors, col) => {
-      const b2 = new Build3(), o = { len: len2, w, h, y0: floor2 - 0.3, body: STEEL, roof: ROOF };
+      const b2 = new Build3(), o = { len: len2, w, h, y0: floor2 - 0.3, body: STEEL, roof: ROOF2 };
       const bz = 0.355 * len2;
       running(b2, o, [-bz, bz]);
       body(b2, o);
@@ -68908,7 +70129,7 @@ void main(){
       out.pcc = [b2.geometry(), len2, 4.3, o.w];
     }
     const coach = (cab2) => {
-      const len2 = 25.9, b2 = new Build3(), o = { len: len2, w: 3.2, h: 4.75, y0: 0.62, body: STEEL, roof: ROOF };
+      const len2 = 25.9, b2 = new Build3(), o = { len: len2, w: 3.2, h: 4.75, y0: 0.62, body: STEEL, roof: ROOF2 };
       const bz = 0.355 * len2;
       running(b2, o, [-bz, bz]);
       body(b2, o);
@@ -69148,7 +70369,7 @@ void main(){
       this.solid.length = 0;
       this.pts.length = 0;
       this.cam = camMap;
-      const reach2 = REACH2 + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
+      const reach2 = REACH3 + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
       let near2 = 1e9;
       const tau9 = this.tau, nT = this.t0.length;
       for (let i = 0; i < nT; i++) {
@@ -69291,9 +70512,9 @@ void main(){
   var MODEL_LEN = { red: 21.2, orange: 19.8, blue: 14.8, lrvCab: 22.6 / 3, lrvMid: 22.6 / 3, pcc: 14.2, coach: 25.9, cab: 25.9, loco: 21.6 };
 
   // src/bus_print.js
-  var white5 = "#fdfdf8";
+  var white6 = "#fdfdf8";
   var black7 = "#111717";
-  function caption(g, str, x, y, w, size2, ink5 = white5, weight = 800) {
+  function caption(g, str, x, y, w, size2, ink5 = white6, weight = 800) {
     g.fillStyle = ink5;
     g.font = weight + " " + size2 + "px Helvetica, Arial, sans-serif";
     g.fillText(str, x, y, w);
@@ -69324,7 +70545,7 @@ void main(){
       g.save();
       g.translate(i ? 165 : 877, 99);
       if (i) g.scale(-0.69, 0.69);
-      g.fillStyle = white5;
+      g.fillStyle = white6;
       g.beginPath();
       g.moveTo(26, -17);
       g.bezierCurveTo(32, -37, 15, -47, 17, -60);
@@ -69351,7 +70572,7 @@ void main(){
   function trail(g) {
     g.save();
     g.translate(0, 1120);
-    const teal = "#203f51", paper2 = "#ffecc5", red5 = "#b64132";
+    const teal = "#203f51", paper2 = "#ffecc5", red6 = "#b64132";
     field(g, 0, 0, 1024, 144, paper2);
     disc(g, 867, 79, 66, "#dd7546");
     for (const x of [13, 49, 77, 142, 181, 865, 900, 939, 971, 1002]) {
@@ -69361,7 +70582,7 @@ void main(){
     }
     for (const x of [111, 835]) {
       field(g, x - 18, 72, 36, 58, teal);
-      field(g, x - 12, 53, 24, 21, red5);
+      field(g, x - 12, 53, 24, 21, red6);
       field(g, x - 15, 49, 30, 5, teal);
       g.beginPath();
       g.moveTo(x - 12, 49);
@@ -69373,56 +70594,56 @@ void main(){
       for (let j = -1; j <= 1; j++) field(g, x + 8 * j - 2, 57, 4, 13, paper2);
     }
     field(g, 0, 127, 1024, 5, teal);
-    field(g, 0, 136, 1024, 7, red5);
-    caption(g, "WALK THE", 518, 31, 253, 32, red5);
+    field(g, 0, 136, 1024, 7, red6);
+    caption(g, "WALK THE", 518, 31, 253, 32, red6);
     caption(g, "FREEDOM TRAIL", 518, 88, 556, 68, teal, 900);
     g.restore();
   }
   function cards(g) {
-    const jade = "#114835", cream2 = "#fff1ce", navy3 = "#0e3452", blue3 = "#5fb3c2";
+    const jade = "#114835", cream3 = "#fff1ce", navy4 = "#0e3452", blue4 = "#5fb3c2";
     g.save();
     g.translate(0, 1416);
     field(g, 0, 0, 504, 112, jade);
     field(g, 0, 95, 504, 7, "#3b7455");
-    field(g, 0, 106, 504, 3, cream2);
+    field(g, 0, 106, 504, 3, cream3);
     for (const x of [24, 454]) {
-      field(g, x + 8, 21, 5, 73, cream2);
-      field(g, x + 19, 21, 5, 73, cream2);
-      for (let j = 0; j < 7; j++) field(g, x + 10, 29 + 9 * j, 11, 2, cream2);
+      field(g, x + 8, 21, 5, 73, cream3);
+      field(g, x + 19, 21, 5, 73, cream3);
+      for (let j = 0; j < 7; j++) field(g, x + 10, 29 + 9 * j, 11, 2, cream3);
       field(g, x - 4, 7, 41, 19, "#08291d");
-      for (let i = 0; i < 5; i++) for (const y of [13, 21]) disc(g, x + 1 + 8 * i, y, 2.5, cream2);
+      for (let i = 0; i < 5; i++) for (const y of [13, 21]) disc(g, x + 1 + 8 * i, y, 2.5, cream3);
     }
-    disc(g, 106, 55, 34, cream2);
+    disc(g, 106, 55, 34, cream3);
     for (const x of [61, 151]) for (let i = -4; i <= 4; i++) {
       const a = i * 0.186;
       const sign = x < 100 ? 1 : -1;
       const u = x + sign * 33 * Math.cos(a), v2 = 55 + 33 * Math.sin(a);
       field(g, u - 2, v2 - 1, 5, 3, "#cf3929");
     }
-    caption(g, "FENWAY PARK", 294, 42, 265, 55, cream2);
-    caption(g, "B O S T O N    B A S E B A L L", 295, 79, 233, 15, cream2);
+    caption(g, "FENWAY PARK", 294, 42, 265, 55, cream3);
+    caption(g, "B O S T O N    B A S E B A L L", 295, 79, 233, 15, cream3);
     g.translate(520, 0);
-    field(g, 0, 0, 504, 112, navy3);
+    field(g, 0, 0, 504, 112, navy4);
     disc(g, 429, 61, 46, "#f9aa4d");
     field(g, 0, 85, 504, 27, "#09667e");
-    field(g, 0, 89, 504, 4, blue3);
-    for (let j = 0; j < 7; j++) field(g, 337 + 21 * j, 98 + 4 * (j % 2), 22, 2, cream2);
+    field(g, 0, 89, 504, 4, blue4);
+    for (let j = 0; j < 7; j++) field(g, 337 + 21 * j, 98 + 4 * (j % 2), 22, 2, cream3);
     g.beginPath();
     g.moveTo(332, 70);
     g.lineTo(479, 70);
     g.lineTo(458, 88);
     g.lineTo(341, 88);
     g.closePath();
-    g.fillStyle = cream2;
+    g.fillStyle = cream3;
     g.fill();
-    field(g, 352, 44, 101, 32, cream2);
-    field(g, 382, 31, 46, 16, cream2);
-    field(g, 404, 19, 3, 14, navy3);
-    field(g, 379, 29, 52, 4, navy3);
-    for (let j = 0; j < 7; j++) field(g, 356 + j * 14, 51, 10, 12, navy3);
-    for (let j = 0; j < 3; j++) field(g, 386 + j * 14, 36, 10, 6, navy3);
-    caption(g, "BOSTON HARBOR", 166, 37, 300, 49, cream2);
-    caption(g, "F E R R Y   S E R V I C E", 166, 68, 246, 20, blue3);
+    field(g, 352, 44, 101, 32, cream3);
+    field(g, 382, 31, 46, 16, cream3);
+    field(g, 404, 19, 3, 14, navy4);
+    field(g, 379, 29, 52, 4, navy4);
+    for (let j = 0; j < 7; j++) field(g, 356 + j * 14, 51, 10, 12, navy4);
+    for (let j = 0; j < 3; j++) field(g, 386 + j * 14, 36, 10, 6, navy4);
+    caption(g, "BOSTON HARBOR", 166, 37, 300, 49, cream3);
+    caption(g, "F E R R Y   S E R V I C E", 166, 68, 246, 20, blue4);
     g.restore();
   }
   function decals(g) {
@@ -69433,10 +70654,10 @@ void main(){
     caption(g, "CAUTION", 128, 1318, 221, 42, black7);
     caption(g, "FREQUENT STOPS", 128, 1370, 230, 28, black7);
     field(g, 272, 1280, 128, 128, "#164c95");
-    disc(g, 327, 1304, 12, white5);
+    disc(g, 327, 1304, 12, white6);
     g.beginPath();
     g.lineWidth = 9;
-    g.strokeStyle = white5;
+    g.strokeStyle = white6;
     g.arc(324, 1357, 30, 0.23, 5.61);
     g.moveTo(328, 1322);
     g.lineTo(333, 1345);
@@ -69453,7 +70674,7 @@ void main(){
     field(g, 912, 1280, 112, 128, "#123664");
     for (let j = 0; j < 4; j++) {
       g.beginPath();
-      g.strokeStyle = white5;
+      g.strokeStyle = white6;
       g.lineWidth = 4;
       g.arc(949, 1328, 11 + 10 * j, -0.79, 0.79);
       g.stroke();
@@ -69465,7 +70686,7 @@ void main(){
       disc(g, x, 928, 27, black7);
       for (let k = 0; k <= 20; k++) {
         const a = -2.3 + k * 0.23;
-        disc(g, x + 21 * Math.sin(a), 928 - 21 * Math.cos(a), k % 5 === 0 ? 2 : 1, k > 17 ? "#e16b51" : white5);
+        disc(g, x + 21 * Math.sin(a), 928 - 21 * Math.cos(a), k % 5 === 0 ? 2 : 1, k > 17 ? "#e16b51" : white6);
       }
       g.beginPath();
       g.strokeStyle = "#e35848";
@@ -69551,10 +70772,10 @@ void main(){
       }
       if (seat3) {
         const call = seat3.clock <= seat3.at.depart || !seat3.next ? seat3.at : seat3.next;
-        const at4 = call === seat3.at;
-        if (call !== this.call || at4 !== this.at) {
+        const at5 = call === seat3.at;
+        if (call !== this.call || at5 !== this.at) {
           this.call = call;
-          this.at = at4;
+          this.at = at5;
           writeCall(this.g, callCaption(seat3));
           this.atlas.needsUpdate = true;
         }
@@ -69996,8 +71217,8 @@ void main(){
     for (const [p, b2] of [[level(h + 0.048), outer], [level(-0.351), across2(0.773, h + 0.045)]]) {
       const f3 = 0.182 / Math.max(0.01, Math.hypot(b2[0] - p[0], b2[1] - p[1]));
       for (let j = 0; j < (heavy ? 6 : 4); j++) {
-        const at4 = (1.46 + j * 0.31) * f3;
-        rod(interp(p, b2, at4), interp(p, b2, at4 + 0.152 * f3), 0.08, ceramic, 0.053);
+        const at5 = (1.46 + j * 0.31) * f3;
+        rod(interp(p, b2, at5), interp(p, b2, at5 + 0.152 * f3), 0.08, ceramic, 0.053);
       }
     }
   }
@@ -70143,7 +71364,7 @@ void main(){
   }
   var regions = [[17, 10], [18, 10], [17, 11], [18, 11], [18, 9], [6, 13], [16, 6], [16, 7], [17, 7], [17, 8], [17, 9]];
   function nearContactRegion(x, y) {
-    return regions.some(([a, b2]) => Math.abs(x - (a + 0.5) * RS4) < 0.5 * RS4 + 2100 && Math.abs(y - (b2 + 0.5) * RS4) < 0.5 * RS4 + 2100);
+    return regions.some(([a, b2]) => Math.abs(x - (a + 0.5) * RS5) < 0.5 * RS5 + 2100 && Math.abs(y - (b2 + 0.5) * RS5) < 0.5 * RS5 + 2100);
   }
   var Catenary = class {
     constructor(game2) {
@@ -70456,7 +71677,7 @@ void main() {
     }
     // the field (dBuV/m) the bake gives station s at (mx, my): bilinear between cell middles; -99 where it has none
     baked(s31, mx2, my2, night) {
-      const rx2 = Math.floor(mx2 / RS4), ry2 = Math.floor(my2 / RS4), T = this.tile(regionKey(rx2, ry2));
+      const rx2 = Math.floor(mx2 / RS5), ry2 = Math.floor(my2 / RS5), T = this.tile(regionKey(rx2, ry2));
       if (!T) return -99;
       const am2 = s31.b === "A";
       let o = (am2 ? T.am : T.fm).get(s31.i), n6 = NA;
@@ -70465,8 +71686,8 @@ void main() {
         n6 = o & 1 ? 20 : NC;
         o >>= 1;
       }
-      const cell5 = RS4 / n6;
-      const u = clamp2((mx2 - rx2 * RS4) / cell5 - 0.5, 0, n6 - 1.001), v2 = clamp2((my2 - ry2 * RS4) / cell5 - 0.5, 0, n6 - 1.001);
+      const cell5 = RS5 / n6;
+      const u = clamp2((mx2 - rx2 * RS5) / cell5 - 0.5, 0, n6 - 1.001), v2 = clamp2((my2 - ry2 * RS5) / cell5 - 0.5, 0, n6 - 1.001);
       const i = Math.floor(u), j = Math.floor(v2), fu = u - i, fv2 = v2 - j, base3 = o + (am2 && night ? NA : 0), b2 = T.u8;
       const q = b2[base3 + j * NC + i] * (1 - fu) * (1 - fv2) + b2[base3 + j * NC + i + 1] * fu * (1 - fv2) + b2[base3 + (j + 1) * NC + i] * (1 - fu) * fv2 + b2[base3 + (j + 1) * NC + i + 1] * fu * fv2;
       return q <= 0.5 ? -99 : q - 10;
@@ -70481,7 +71702,7 @@ void main() {
     sense(mx2, my2) {
       const g = this.g, w = g.world, p = g.player, c2 = p.car, e2 = this.env;
       if (this.data) {
-        const rx2 = Math.floor(mx2 / RS4), ry2 = Math.floor(my2 / RS4), fx2 = mx2 / RS4 - rx2, fy2 = my2 / RS4 - ry2, m = 2e3 / RS4;
+        const rx2 = Math.floor(mx2 / RS5), ry2 = Math.floor(my2 / RS5), fx2 = mx2 / RS5 - rx2, fy2 = my2 / RS5 - ry2, m = 2e3 / RS5;
         for (let dy3 = -1; dy3 <= 1; dy3++) for (let dx3 = -1; dx3 <= 1; dx3++) {
           if (dx3 < 0 && fx2 > m || dx3 > 0 && fx2 < 1 - m || dy3 < 0 && fy2 > m || dy3 > 0 && fy2 < 1 - m) continue;
           this.tile(regionKey(rx2 + dx3, ry2 + dy3));
@@ -70585,7 +71806,7 @@ void main() {
           this.tunedOnce = true;
           const [mx2, my2] = this.where();
           this.sense(mx2, my2);
-          for (let k = 0; k < 40 && !this.tile(regionKey(Math.floor(mx2 / RS4), Math.floor(my2 / RS4))); k++) await new Promise((r) => setTimeout(r, 100));
+          for (let k = 0; k < 40 && !this.tile(regionKey(Math.floor(mx2 / RS5), Math.floor(my2 / RS5))); k++) await new Promise((r) => setTimeout(r, 100));
           if (this.quality(this.band, this.freq[this.band], mx2, my2) < 0.5) {
             let best = null, bq = 0.4;
             for (let f3 = FM.lo; f3 <= FM.hi + 1e-6; f3 += FM.step) {
@@ -70902,10 +72123,10 @@ void main() {
 
   // src/nightlights.js
   function regionDist2(rx2, ry2, mx2, my2) {
-    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS4 - mx2) - RS4 / 2);
-    let dy3 = Math.abs((ry2 + 0.5) * RS4 - my2) % C2;
+    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS5 - mx2) - RS5 / 2);
+    let dy3 = Math.abs((ry2 + 0.5) * RS5 - my2) % C2;
     dy3 = Math.min(dy3, C2 - dy3);
-    return Math.hypot(ex2, Math.max(0, dy3 - RS4 / 2));
+    return Math.hypot(ex2, Math.max(0, dy3 - RS5 / 2));
   }
   var PT_VS = (
     /* glsl */
@@ -71034,7 +72255,7 @@ void main() {
       this.U.uSkyFar.value = g.skyline && g.skyline.ready ? g.quality.skyFar : 0;
       const cm2 = g.camMap;
       if ((this.tick = (this.tick || 0) + 1) % 30 === 1) {
-        const my2 = wrapY(cm2[1]), rx0 = Math.floor(cm2[0] / RS4), ry0 = Math.floor(my2 / RS4), n6 = Math.ceil(this.R / RS4) + 1, want = [];
+        const my2 = wrapY(cm2[1]), rx0 = Math.floor(cm2[0] / RS5), ry0 = Math.floor(my2 / RS5), n6 = Math.ceil(this.R / RS5) + 1, want = [];
         for (let dy3 = -n6; dy3 <= n6; dy3++) for (let dx3 = -n6; dx3 <= n6; dx3++) {
           const rx2 = rx0 + dx3, ryw = ((ry0 + dy3) % RNY + RNY) % RNY;
           if (rx2 < 0 || rx2 >= RNX) continue;
@@ -71081,8 +72302,8 @@ void main() {
       const g = this.game, w = g.world;
       if (u8[0] !== 76 || u8[1] !== 71 || u8[2] !== 84 || u8[3] !== 49) return;
       const dv2 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), n6 = dv2.getUint32(4, true);
-      const x02 = r.rx * RS4, y02 = r.ry * RS4, C3 = new Float64Array(3), P4 = new Float64Array(3);
-      cyl(x02 + RS4 / 2, y02 + RS4 / 2, w.baseH(x02 + RS4 / 2, y02 + RS4 / 2), C3);
+      const x02 = r.rx * RS5, y02 = r.ry * RS5, C3 = new Float64Array(3), P4 = new Float64Array(3);
+      cyl(x02 + RS5 / 2, y02 + RS5 / 2, w.baseH(x02 + RS5 / 2, y02 + RS5 / 2), C3);
       const pos = new Float32Array(n6 * 3), dat = new Uint8Array(n6 * 4), far = 8 + n6 * 8;
       for (let i = 0; i < n6; i++) {
         const o = 8 + i * 8;
@@ -71099,7 +72320,7 @@ void main() {
       const geo = new Yt();
       geo.setAttribute("position", new me(pos, 3));
       geo.setAttribute("aDat", new me(dat, 4));
-      geo.boundingSphere = new Ie(new C(0, 0, 0), RS4 * 0.75 + 400);
+      geo.boundingSphere = new Ie(new C(0, 0, 0), RS5 * 0.75 + 400);
       const pts = new Ro(geo, this.mat);
       pts.matrixAutoUpdate = false;
       pts.frustumCulled = true;
@@ -71535,7 +72756,7 @@ void main() {
       const hid = lmf ? fetchRetry(vurl("data/" + lmf.file)).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
       this.loading = Promise.all([fetchRetry(vurl("data/skyline.png")).then((r) => r.ok ? r.arrayBuffer() : null), hid]).then(([b2, j]) => {
         this.hide = /* @__PURE__ */ new Map();
-        for (const e2 of j && j.hide || []) {
+        for (const e2 of [...j && j.hide || [], ...placeRecords()]) {
           if (e2.length < 5) continue;
           if (!this.hide.has(e2[0])) this.hide.set(e2[0], []);
           this.hide.get(e2[0]).push([e2[3], e2[4]]);
@@ -71593,8 +72814,8 @@ void main() {
         let G = groups.get(key5);
         if (!G) {
           const n6 = band4 === 1 ? 4 : 1, sx3 = band4 === 1 ? sub2 % 4 : 0, sy3 = band4 === 1 ? sub2 >> 2 : 0;
-          const cx2 = rx2 * RS4 + (sx3 + 0.5) * RS4 / n6, cy2 = ry2 * RS4 + (sy3 + 0.5) * RS4 / n6;
-          G = { band: band4, cx: cx2, cy: cy2, edge: RS4 / n6, region: RS4, idx: [], far: 0, hid: !!hid };
+          const cx2 = rx2 * RS5 + (sx3 + 0.5) * RS5 / n6, cy2 = ry2 * RS5 + (sy3 + 0.5) * RS5 / n6;
+          G = { band: band4, cx: cx2, cy: cy2, edge: RS5 / n6, region: RS5, idx: [], far: 0, hid: !!hid };
           groups.set(key5, G);
         }
         return G;
@@ -71607,10 +72828,10 @@ void main() {
         const hid = this.hide && this.hide.get(ry2 * 28 + rx2);
         for (let i = 0; i < nb; i++) {
           const ob = oB + (b02 + i) * BS2;
-          const bx2 = (rx2 + 0.5) * RS4 + dv2.getInt16(ob, true) / 4, by2 = (ry2 + 0.5) * RS4 + dv2.getInt16(ob + 2, true) / 4;
+          const bx2 = (rx2 + 0.5) * RS5 + dv2.getInt16(ob, true) / 4, by2 = (ry2 + 0.5) * RS5 + dv2.getInt16(ob + 2, true) / 4;
           const nbx = dv2.getUint8(ob + 14), nfar = dv2.getUint8(ob + 15), far = dv2.getUint16(ob + 12, true) * 4;
           const h = !!(hid && hid.some((e2) => Math.abs(e2[0] - bx2) < 1 && Math.abs(e2[1] - by2) < 1));
-          const sx3 = Math.min(3, Math.max(0, Math.floor((bx2 - rx2 * RS4) / (RS4 / 4)))), sy3 = Math.min(3, Math.max(0, Math.floor((by2 - ry2 * RS4) / (RS4 / 4))));
+          const sx3 = Math.min(3, Math.max(0, Math.floor((bx2 - rx2 * RS5) / (RS5 / 4)))), sy3 = Math.min(3, Math.max(0, Math.floor((by2 - ry2 * RS5) / (RS5 / 4))));
           if (this.mat1) group(1, rx2, ry2, sy3 * 4 + sx3, h).idx.push([ob, xi2, nbx, rx2, ry2]);
           const G2 = group(2, rx2, ry2, far * q.skyFar > 25e3 ? 1 : 0, h);
           G2.idx.push([ob, xi2, nfar, rx2, ry2]);
@@ -71631,7 +72852,7 @@ void main() {
         const inst = new Float32Array(n6 * 4), roofA = new Float32Array(n6 * 4), cenA = new Float32Array(n6 * 4), farA = new Float32Array(n6), wallA = new Float32Array(n6 * 4);
         let k = 0;
         for (const [ob, x02, use, rx2, ry2] of G.idx) {
-          const rcx = (rx2 + 0.5) * RS4, rcy = (ry2 + 0.5) * RS4;
+          const rcx = (rx2 + 0.5) * RS5, rcy = (ry2 + 0.5) * RS5;
           const bx2 = rcx + dv2.getInt16(ob, true) / 4, by2 = rcy + dv2.getInt16(ob + 2, true) / 4, bz = dv2.getInt16(ob + 4, true) / 10;
           const seed2 = dv2.getUint8(ob + 6), cls = dv2.getUint8(ob + 7), clad = dv2.getUint8(ob + 8), reach2 = dv2.getUint8(ob + 9) / 255;
           const rc2 = dv2.getUint16(ob + 10, true), far = dv2.getUint16(ob + 12, true) * 4, wc2 = BS2 === 18 ? dv2.getUint16(ob + 16, true) : 0;
@@ -71774,7 +72995,7 @@ void main() {
   var Z3 = [0, 0, 0];
   var ASPHALT = [0.075, 0.075, 0.08];
   var BALLAST = [0.16, 0.15, 0.13];
-  var CONCRETE = [0.4, 0.39, 0.36];
+  var CONCRETE2 = [0.4, 0.39, 0.36];
   var STEEL2 = [0.4, 0.42, 0.43];
   var RAIL_STEEL = [0.085, 0.075, 0.068];
   var MEMBER = { 8: STEEL2, 5: [0.46, 0.45, 0.42], 1: [0.2, 0.2, 0.21] };
@@ -71783,10 +73004,10 @@ void main() {
     return new Uint8Array(await new Response(stream).arrayBuffer());
   }
   function regionDist3(rx2, ry2, mx2, my2) {
-    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS4 - mx2) - RS4 / 2);
-    let dy3 = Math.abs((ry2 + 0.5) * RS4 - my2) % C2;
+    const ex2 = Math.max(0, Math.abs((rx2 + 0.5) * RS5 - mx2) - RS5 / 2);
+    let dy3 = Math.abs((ry2 + 0.5) * RS5 - my2) % C2;
     dy3 = Math.min(dy3, C2 - dy3);
-    return Math.hypot(ex2, Math.max(0, dy3 - RS4 / 2));
+    return Math.hypot(ex2, Math.max(0, dy3 - RS5 / 2));
   }
   var FarDecks = class {
     constructor(game2) {
@@ -71830,7 +73051,7 @@ void main() {
     // a region's pieces onto the graphics card, in one mesh about the region's middle
     build(B2) {
       const dv2 = new DataView(B2.bytes.buffer, B2.bytes.byteOffset, B2.bytes.byteLength);
-      const x02 = B2.rx * RS4, y02 = B2.ry * RS4, cmx = x02 + RS4 / 2, cmy = y02 + RS4 / 2, th = cmy / R, c2 = Math.cos(th), sn4 = Math.sin(th);
+      const x02 = B2.rx * RS5, y02 = B2.ry * RS5, cmx = x02 + RS5 / 2, cmy = y02 + RS5 / 2, th = cmy / R, c2 = Math.cos(th), sn4 = Math.sin(th);
       const cc2 = cyl(cmx, cmy, 0, new Float64Array(3)), q3 = new Float64Array(3);
       const pos = [], nor = [], col = [], cen = [], kk = [], off = [], idx = [];
       const P4 = (x, y, h) => {
@@ -71895,11 +73116,11 @@ void main() {
           tx2 /= tl;
           ty2 /= tl;
           quad(e2(a, lA, 0.15), e2(a, rA, 0.15), e2(b2, rA, 0.15), e2(b2, lA, 0.15), D(ym, 0, 0, 1), topC);
-          quad(e2(a, rA, -depth2), e2(b2, rA, -depth2), e2(b2, rA, PH + 0.15), e2(a, rA, PH + 0.15), D(ym, ty2, -tx2, 0), CONCRETE);
-          quad(e2(b2, lA, -depth2), e2(a, lA, -depth2), e2(a, lA, PH + 0.15), e2(b2, lA, PH + 0.15), D(ym, -ty2, tx2, 0), CONCRETE);
-          quad(e2(a, lA, -depth2), e2(b2, lA, -depth2), e2(b2, rA, -depth2), e2(a, rA, -depth2), D(ym, 0, 0, -1), CONCRETE);
-          if (j === 0) quad(e2(a, lA, -depth2), e2(a, rA, -depth2), e2(a, rA, 0.15), e2(a, lA, 0.15), D(ym, -tx2, -ty2, 0), CONCRETE);
-          if (j === n6 - 2) quad(e2(b2, rA, -depth2), e2(b2, lA, -depth2), e2(b2, lA, 0.15), e2(b2, rA, 0.15), D(ym, tx2, ty2, 0), CONCRETE);
+          quad(e2(a, rA, -depth2), e2(b2, rA, -depth2), e2(b2, rA, PH + 0.15), e2(a, rA, PH + 0.15), D(ym, ty2, -tx2, 0), CONCRETE2);
+          quad(e2(b2, lA, -depth2), e2(a, lA, -depth2), e2(a, lA, PH + 0.15), e2(b2, lA, PH + 0.15), D(ym, -ty2, tx2, 0), CONCRETE2);
+          quad(e2(a, lA, -depth2), e2(b2, lA, -depth2), e2(b2, rA, -depth2), e2(a, rA, -depth2), D(ym, 0, 0, -1), CONCRETE2);
+          if (j === 0) quad(e2(a, lA, -depth2), e2(a, rA, -depth2), e2(a, rA, 0.15), e2(a, lA, 0.15), D(ym, -tx2, -ty2, 0), CONCRETE2);
+          if (j === n6 - 2) quad(e2(b2, rA, -depth2), e2(b2, lA, -depth2), e2(b2, lA, 0.15), e2(b2, rA, 0.15), D(ym, tx2, ty2, 0), CONCRETE2);
         }
       }
       for (let k = 0; k < B2.nQ; k++, p += 60) {
@@ -71907,8 +73128,8 @@ void main() {
         const X2 = f3(0), Y3 = f3(1), ux2 = f3(2), uy2 = f3(3), vx2 = f3(4), vy2 = f3(5), bot = f3(6), capFoot = f3(7), top2 = f3(8), tt = f3(9), ln2 = f3(10), capT = f3(11), capL = f3(12);
         C02 = segCen(r, j);
         K02 = [runs[r][2] / 255, 0, runs[r][4] + runs[r][5]];
-        if (capFoot > bot + 0.1) box3(X2, Y3, ux2, uy2, vx2, vy2, bot, capFoot, tt, ln2, CONCRETE, false);
-        box3(X2, Y3, ux2, uy2, vx2, vy2, capFoot, top2, capT, capL, CONCRETE, false);
+        if (capFoot > bot + 0.1) box3(X2, Y3, ux2, uy2, vx2, vy2, bot, capFoot, tt, ln2, CONCRETE2, false);
+        box3(X2, Y3, ux2, uy2, vx2, vy2, capFoot, top2, capT, capL, CONCRETE2, false);
       }
       const tr2 = [];
       for (let k = 0; k < B2.nT; k++, p += 32) tr2.push([dv2.getUint32(p, true), dv2.getUint16(p + 4, true), dv2.getUint8(p + 6), dv2.getUint8(p + 7), dv2.getFloat32(p + 8, true), dv2.getFloat32(p + 12, true), dv2.getFloat32(p + 16, true), dv2.getFloat32(p + 20, true), dv2.getFloat32(p + 24, true), dv2.getFloat32(p + 28, true)]);
@@ -71987,7 +73208,7 @@ void main() {
       const g = this.game, cm2 = g.camMap, my2 = wrapY(cm2[1]), U = this.U.uFDk.value;
       U.x = (g.scenePixels?.height || g.renderer.domElement.height) / (2 * Math.tan(g.camera.fov * Math.PI / 360));
       if (this.tick++ % 30 === 0) {
-        const rx0 = Math.floor(cm2[0] / RS4), ry0 = Math.floor(my2 / RS4), n6 = Math.ceil(this.R / RS4) + 1, want = [];
+        const rx0 = Math.floor(cm2[0] / RS5), ry0 = Math.floor(my2 / RS5), n6 = Math.ceil(this.R / RS5) + 1, want = [];
         for (let dy3 = -n6; dy3 <= n6; dy3++) for (let dx3 = -n6; dx3 <= n6; dx3++) {
           const rx2 = rx0 + dx3, ry2 = ((ry0 + dy3) % RNY + RNY) % RNY, key5 = ry2 * RNX + rx2;
           if (rx2 < 0 || rx2 >= RNX || !this.blocks.has(key5) || want.some((w) => w[1] === key5)) continue;
@@ -72044,7 +73265,7 @@ void main() {
   var K_TURBINE = 5;
   var BUILT = [150, 60, 30, 50, 40, 80, 30, 1, 1];
   var WIND = 225 * Math.PI / 180;
-  var NEAR = 2200;
+  var NEAR2 = 2200;
   var BEACON_VS = (
     /* glsl */
     `
@@ -72198,7 +73419,7 @@ void main() {
         const d = Math.hypot(r.x - cm2[0], r.y - cm2[1], alt);
         if (d > r.reach) continue;
         const turbine = r.kind === K_TURBINE;
-        const part = r.kind * 2 + (r.kind <= K_LATTICE && d > NEAR ? 1 : 0);
+        const part = r.kind * 2 + (r.kind <= K_LATTICE && d > NEAR2 ? 1 : 0);
         const m = this.meshes[part];
         if (!m) continue;
         cyl(r.x, r.y, r.z, P4);
@@ -72286,10 +73507,10 @@ void main() {
   // src/aerial.js
   var S = 4096;
   var FADE_IN = 1.2;
-  var LEVELS = [
-    { n: 2, size: RS4, per: 16, dir: "aer" },
+  var LEVELS2 = [
+    { n: 2, size: RS5, per: 16, dir: "aer" },
     // 5.75 m: 2 x 2 regions of 2,048 pixels
-    { n: 4, size: RS4 / 4, per: 64, dir: "aer2", pack: "aer2len" }
+    { n: 4, size: RS5 / 4, per: 64, dir: "aer2", pack: "aer2len" }
     // 2.88 m: 4 x 4 tiles of 1,024 pixels
   ];
   var Aerial = class {
@@ -72298,7 +73519,7 @@ void main() {
       this.U = game2.U;
       const t = game2.meta.tiles || {};
       this.pieces = /* @__PURE__ */ new Map();
-      for (const L2 of LEVELS) {
+      for (const L2 of LEVELS2) {
         const P4 = L2.pack && t[L2.pack];
         for (const rk in P4 || {}) {
           const [rx2, ry2] = rk.split("_").map(Number);
@@ -72309,7 +73530,7 @@ void main() {
           });
         }
       }
-      this.levels = LEVELS.map((L2, i) => ({
+      this.levels = LEVELS2.map((L2, i) => ({
         ...L2,
         i,
         block: null,
@@ -72671,9 +73892,9 @@ void main() {
   gl_FragColor = vec4(vCol * (exp(-r2 * 16.0) * 1.6 + exp(-r2 * 3.0) * (1.0 - r2) * 0.5), 1.0);
 }`
   );
-  function boxGeo(list) {
+  function boxGeo(list2) {
     const pos = [], nor = [], col = [], idx = [];
-    for (const [x, y, z, sx3, sy3, sz, r, g2, b2] of list) {
+    for (const [x, y, z, sx3, sy3, sz, r, g2, b2] of list2) {
       const bg2 = new qi(sx3, sy3, sz);
       bg2.translate(x, y, z);
       const p = bg2.attributes.position.array, n6 = bg2.attributes.normal.array, base3 = pos.length / 3;
@@ -72695,7 +73916,7 @@ void main() {
   var TRAILER_L = 4.2;
   function trailerGeo(look2) {
     const steel4 = [0.05, 0.05, 0.055], deck2 = [0.09, 0.085, 0.08], tyre = [0.02, 0.02, 0.02];
-    const list = [
+    const list2 = [
       [0, 0.72, -0.9, 2, 0.16, 4.4, ...deck2],
       [-1.02, 0.55, -0.9, 0.08, 0.32, 4.4, ...steel4],
       [1.02, 0.55, -0.9, 0.08, 0.32, 4.4, ...steel4],
@@ -72706,10 +73927,10 @@ void main() {
       [1.12, 0.38, 1, 0.26, 0.76, 0.76, ...tyre],
       [0, 0.82, 1.32, 1.9, 0.12, 0.06, 0.25, 0.01, 8e-3]
     ];
-    if (look2 === "lox") list.push([0, 1.45, -1, 0.95, 1.3, 0.95, 0.62, 0.66, 0.7], [0, 2.18, -1, 0.36, 0.18, 0.36, 0.08, 0.08, 0.09], [0, 1.2, -1, 1, 0.08, 1, 0.75, 0.8, 0.85]);
-    else if (look2 === "cod") list.push([0, 1.15, -0.9, 0.9, 0.7, 1.8, 0.23, 0.14, 0.07], [0, 1.52, -0.9, 0.95, 0.04, 1.85, 0.28, 0.18, 0.09]);
-    else list.push([0, 1.45, -0.9, 1.8, 1.3, 2.5, 0.2, 0.2, 0.205], [0.3, 2.11, -1.2, 0.6, 0.02, 0.5, 0.15, 0.15, 0.155]);
-    return boxGeo(list);
+    if (look2 === "lox") list2.push([0, 1.45, -1, 0.95, 1.3, 0.95, 0.62, 0.66, 0.7], [0, 2.18, -1, 0.36, 0.18, 0.36, 0.08, 0.08, 0.09], [0, 1.2, -1, 1, 0.08, 1, 0.75, 0.8, 0.85]);
+    else if (look2 === "cod") list2.push([0, 1.15, -0.9, 0.9, 0.7, 1.8, 0.23, 0.14, 0.07], [0, 1.52, -0.9, 0.95, 0.04, 1.85, 0.28, 0.18, 0.09]);
+    else list2.push([0, 1.45, -0.9, 1.8, 1.3, 2.5, 0.2, 0.2, 0.205], [0.3, 2.11, -1.2, 0.6, 0.02, 0.5, 0.15, 0.15, 0.155]);
+    return boxGeo(list2);
   }
   var Snd = class {
     constructor(story) {
@@ -72990,8 +74211,8 @@ void main() {
       if (s31.car) this.teleport(s31.car.x, s31.car.y, s31.car.hdg, false, s31.car.h);
       else {
         const st = CHAPTERS[Math.min(s31.ch, CHAPTERS.length - 1)].start || CHAPTERS[0].start;
-        const at4 = opts.ch ? this.firstAt(CHAPTERS[opts.ch]) || st.at : st.at;
-        this.teleport(at4[0], at4[1], st.hdg || 0, true);
+        const at5 = opts.ch ? this.firstAt(CHAPTERS[opts.ch]) || st.at : st.at;
+        this.teleport(at5[0], at5[1], st.hdg || 0, true);
       }
       this.fade(1, 0);
       setTimeout(() => this.fade(0), 1200);
@@ -73139,13 +74360,13 @@ void main() {
     updateObj() {
       const el = $2("s-obj");
       if (el.classList.contains("hidden")) return;
-      const p = this.g.player, c2 = p.here(), at4 = this.navAt;
+      const p = this.g.player, c2 = p.here(), at5 = this.navAt;
       const nav = el.querySelector(".s-nav");
       let line = "";
       if (this.step && this.step.k === "timed") line = Math.floor(this.timer / 60) + ":" + String(Math.floor(this.timer % 60)).padStart(2, "0") + " left";
       if (this.step && this.step.k === "order") line = this.s.opened.length + " of 4 valves open";
-      if (at4) {
-        const dx3 = at4[0] - c2.mx, dy3 = dyw(c2.my, at4[1]), d = Math.hypot(dx3, dy3), b2 = Math.atan2(dx3, dy3);
+      if (at5) {
+        const dx3 = at5[0] - c2.mx, dy3 = dyw(c2.my, at5[1]), d = Math.hypot(dx3, dy3), b2 = Math.atan2(dx3, dy3);
         const mi2 = d / MILE, ds2 = mi2 < 0.1 ? "here" : (mi2 < 10 ? mi2.toFixed(1) : Math.round(mi2)) + " mi " + COMPASS[Math.round((b2 / DEG % 360 + 360) % 360 / 45) % 8];
         el.querySelector(".s-arrow").style.transform = "rotate(" + (b2 - c2.hdg).toFixed(3) + "rad)";
         el.querySelector(".s-arrow").style.visibility = mi2 < 0.1 ? "hidden" : "visible";
@@ -73154,13 +74375,13 @@ void main() {
       nav.querySelector(".s-dist").textContent = line;
       nav.style.display = line ? "" : "none";
     }
-    near(at4, r) {
+    near(at5, r) {
       const c2 = this.g.player.here();
-      return Math.hypot(at4[0] - c2.mx, dyw(c2.my, at4[1])) < r;
+      return Math.hypot(at5[0] - c2.mx, dyw(c2.my, at5[1])) < r;
     }
-    nearCar(at4, r) {
+    nearCar(at5, r) {
       const c2 = this.g.player.car;
-      return Math.hypot(at4[0] - c2.mx, dyw(c2.my, at4[1])) < r;
+      return Math.hypot(at5[0] - c2.mx, dyw(c2.my, at5[1])) < r;
     }
     // ---- each frame
     update(dt, paused) {
@@ -73573,17 +74794,17 @@ void main() {
       else if (!this.dialog && !this.cine) this.openBook();
     }
     openBook(page2) {
-      const el = $2("s-book"), list = el.querySelector(".s-bl"), pg2 = el.querySelector(".s-bp");
+      const el = $2("s-book"), list2 = el.querySelector(".s-bl"), pg2 = el.querySelector(".s-bp");
       const upto = this.s.landed ? CHAPTERS.length - 1 : Math.min(this.s.ch, CHAPTERS.length - 1);
       if (page2 === void 0) page2 = upto;
-      list.innerHTML = "";
+      list2.innerHTML = "";
       CHAPTERS.forEach((ch2, i) => {
         const b2 = document.createElement("button");
         b2.textContent = i + 1 + ". " + ch2.title;
         b2.disabled = i > upto;
         if (i === page2) b2.setAttribute("aria-current", "true");
         b2.onclick = () => this.openBook(i);
-        list.appendChild(b2);
+        list2.appendChild(b2);
       });
       const ch = CHAPTERS[page2];
       pg2.innerHTML = '<div class="s-sub">' + ch.place + "</div><h2>" + ch.title + "</h2>" + ch.page + (page2 === 0 ? "<hr>" + CHAPTERS[0].steps[0].text : "");
@@ -73635,22 +74856,22 @@ void main() {
       const done = Object.keys(STATION).slice(0, this.s.landed ? 99 : this.s.ch);
       c2.fillStyle = "#1f5a7a";
       for (const id2 of done) {
-        const at5 = STATION[id2];
+        const at6 = STATION[id2];
         c2.beginPath();
-        c2.arc(X2(at5[0]), Y3(at5[1]), 3.5 * dpr, 0, 6.3);
+        c2.arc(X2(at6[0]), Y3(at6[1]), 3.5 * dpr, 0, 6.3);
         c2.fill();
       }
-      const at4 = this.navAt;
-      if (at4 && !this.s.landed) {
+      const at5 = this.navAt;
+      if (at5 && !this.s.landed) {
         c2.strokeStyle = "#b3261e";
         c2.lineWidth = 2.5 * dpr;
         c2.beginPath();
-        c2.arc(X2(at4[0]), Y3(at4[1]), 9 * dpr, 0, 6.3);
+        c2.arc(X2(at5[0]), Y3(at5[1]), 9 * dpr, 0, 6.3);
         c2.stroke();
         c2.fillStyle = "#7a1610";
         c2.font = "italic " + 13 * dpr + "px Georgia, serif";
         c2.textAlign = "left";
-        c2.fillText(this.step && this.step.name ? this.step.name : "the next station", X2(at4[0]) + 13 * dpr, Y3(at4[1]) + 4 * dpr);
+        c2.fillText(this.step && this.step.name ? this.step.name : "the next station", X2(at5[0]) + 13 * dpr, Y3(at5[1]) + 4 * dpr);
       }
     }
     mapClick() {
@@ -73787,9 +75008,9 @@ void main() {
         this.marks.matrixAutoUpdate = false;
         g.scene.add(this.marks);
       }
-      const at4 = P.oldNorth, gh = g.world.groundH(at4[0], at4[1], false), cc2 = g.player.camC, a = new Float64Array(3), b2 = new Float64Array(3);
-      cyl(at4[0] - 0.8, at4[1], gh + 50, a);
-      cyl(at4[0] + 0.8, at4[1], gh + 50, b2);
+      const at5 = P.oldNorth, gh = g.world.groundH(at5[0], at5[1], false), cc2 = g.player.camC, a = new Float64Array(3), b2 = new Float64Array(3);
+      cyl(at5[0] - 0.8, at5[1], gh + 50, a);
+      cyl(at5[0] + 0.8, at5[1], gh + 50, b2);
       const pos = this.marks.geometry.attributes.position;
       pos.array.set([a[0] - cc2[0], a[1] - cc2[1], a[2] - cc2[2], b2[0] - cc2[0], b2[1] - cc2[1], b2[2] - cc2[2]]);
       pos.needsUpdate = true;
@@ -73798,12 +75019,12 @@ void main() {
     }
     // ---------------------------------------------------------------- landfall
     startFinale() {
-      const g = this.g, p = g.player, at4 = P.monument;
+      const g = this.g, p = g.player, at5 = P.monument;
       this.hideAct();
       $2("s-obj").classList.add("hidden");
       this.cine = true;
-      const gh = g.world.groundH(at4[0], at4[1], false);
-      this.fin = { t: 0, line: -1, gh, x0: at4[0], y0: at4[1], alt0: gh + 92, allow: /* @__PURE__ */ new Set(), lit: 1, woke: false, beamK: 0, flashes: [] };
+      const gh = g.world.groundH(at5[0], at5[1], false);
+      this.fin = { t: 0, line: -1, gh, x0: at5[0], y0: at5[1], alt0: gh + 92, allow: /* @__PURE__ */ new Set(), lit: 1, woke: false, beamK: 0, flashes: [] };
       for (const t of [80, 86, 87.6, 89.2, 90.8, 96, 97.6, 99.2]) this.fin.flashes.push(t);
       g.sky.running = false;
       g.sky.hours = 4.6;
@@ -74485,14 +75706,14 @@ void main() {
       });
       if (F.xs) fetchRetry(vurl("data/" + F.xs.file)).then((r) => r.json()).then((j) => {
         const X2 = /* @__PURE__ */ new Map(), K = /* @__PURE__ */ new Map();
-        for (const [k, v2] of Object.entries(j.r || {})) X2.set(+k, new Map(Object.entries(v2).map(([ri2, rec]) => [+ri2, rec])));
-        for (const [k, v2] of Object.entries(j.k || {})) K.set(+k, new Map(Object.entries(v2).map(([ri2, rec]) => [+ri2, rec])));
+        for (const [k, v2] of Object.entries(j.r || {})) X2.set(+k, new Map(Object.entries(v2).map(([ri2, rec2]) => [+ri2, rec2])));
+        for (const [k, v2] of Object.entries(j.k || {})) K.set(+k, new Map(Object.entries(v2).map(([ri2, rec2]) => [+ri2, rec2])));
         setXS(X2, K);
       }).catch(() => {
       });
       this.lanesReady = F.lanes ? fetchRetry(vurl("data/" + F.lanes.file)).then((r) => r.json()).then((j) => {
         const M2 = /* @__PURE__ */ new Map();
-        for (const [k, v2] of Object.entries(j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, rec]) => [+ri2, rec])));
+        for (const [k, v2] of Object.entries(j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, rec2]) => [+ri2, rec2])));
         setLanes(M2);
       }).catch(() => {
       }) : null;
@@ -74532,10 +75753,10 @@ void main() {
       if (saved) start = { n: "", x: saved.cx, y: saved.cy, hdg: saved.hdg, h: saved.ch };
       this.startName = start.n.split(",")[0];
       const firstPacks = /* @__PURE__ */ new Map();
-      const streetReady = this.loadRegion(Math.floor(start.x / RS4), Math.floor(wrapY(start.y) / RS4), firstPacks);
+      const streetReady = this.loadRegion(Math.floor(start.x / RS5), Math.floor(wrapY(start.y) / RS5), firstPacks);
       if (F.shoulders) fetchRetry(vurl("data/" + F.shoulders.file)).then((r) => r.json()).then((j) => {
         const M2 = /* @__PURE__ */ new Map();
-        for (const [k, v2] of Object.entries(j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, rec]) => [+ri2, rec])));
+        for (const [k, v2] of Object.entries(j.r || {})) M2.set(+k, new Map(Object.entries(v2).map(([ri2, rec2]) => [+ri2, rec2])));
         setShoulders(M2);
       }).catch(() => {
       });
@@ -75030,7 +76251,7 @@ void main() {
       this.terrain.lanterns?.cast(k, sw);
       this.terrain.busStops?.cast(k, sw);
       this.terrain.porches?.cast(k, sw);
-      if (this.boston) for (const list of [
+      if (this.boston) for (const list2 of [
         this.boston.towers,
         this.boston.blocks,
         this.boston.historic,
@@ -75038,7 +76259,7 @@ void main() {
         this.boston.copley,
         this.boston.copleyFine,
         this.boston.north
-      ]) for (const { mesh } of list) {
+      ]) for (const { mesh } of list2) {
         if (mesh.visible) {
           mesh.layers.enable(1);
           sw.push(mesh, mesh.material);
@@ -75309,7 +76530,7 @@ void main() {
           this.regionLoads.delete(k);
           w.trimRegions(9);
           const sp = this.snapPending;
-          if (sp && Math.floor(sp.x / RS4) === rx2 && Math.floor(wrapY(sp.y) / RS4) === ry2 && w.regions.has(k)) {
+          if (sp && Math.floor(sp.x / RS5) === rx2 && Math.floor(wrapY(sp.y) / RS5) === ry2 && w.regions.has(k)) {
             this.snapPending = null;
             const pl = this.player, pc2 = pl.car;
             if (pl.mode === "drive" && Math.hypot(pc2.mx - sp.x, pc2.my - sp.y) < 60 && Math.abs(pc2.v) < 3) pl.place(sp.x, sp.y, sp.hdg, !!sp.snap, sp.level);
@@ -75520,6 +76741,7 @@ void main() {
         this.preparedView = this.openView = null;
         this.ui.modeButtons();
         this.ui.toast(name);
+        if (this.northVisit?.berth && params.get("walk") === "1") this.ui.toggleWalk();
         return;
       }
       this.player.mode = "drive";
@@ -75557,6 +76779,7 @@ void main() {
           if (arrived && current()) {
             this.ui.modeButtons();
             this.ui.toast(spot.name);
+            if (this.northVisit?.berth && params.get("walk") === "1") this.ui.toggleWalk();
           }
         }).catch(() => {
           if (current()) this.ui.toast("Open Map to try this view again.");
@@ -75653,6 +76876,13 @@ void main() {
       const e2 = [0, 0, 0], n6 = [0, 0, 0], u = [0, 0, 0], p = new Float64Array(3);
       for (const lm2 of [...this.meta.landmarks, ...squareSites]) {
         if (lm2.k === "light") continue;
+        const place2 = placeFor(lm2.x, lm2.y);
+        if (place2) {
+          lm2.model = 1;
+          lm2.far = place2.far || 0;
+          lm2.x = place2.x;
+          lm2.y = place2.y;
+        } else if (placeDone(lm2.x, lm2.y)) continue;
         if (lm2.model && !lm2.far) continue;
         const gh = this.world.groundH(lm2.x, lm2.y, false);
         let geo, kind = 0, beacon2 = null;
@@ -75690,8 +76920,9 @@ void main() {
         const basis = new Ht().set(e2[0], u[0], -n6[0], 0, e2[1], u[1], -n6[1], 0, e2[2], u[2], -n6[2], 0, 0, 0, 0, 1);
         const item = { lm: lm2, mesh, basis, pos: [p[0], p[1], p[2]], top: gh + H2, beacon: null, gh, fine: this.world.g.fine };
         if (beacon2) {
-          const bg2 = colored(new zr(lm2.k === "light" ? 1.6 : 2.2, 10, 8), beacon2);
-          bg2.translate(0, H2 + 1.2, 0);
+          item.lampY = place2 && place2.lamp ? place2.lamp[0] : H2 + 1.2;
+          const bg2 = colored(new zr(place2 && place2.lamp ? place2.lamp[1] : lm2.k === "light" ? 1.6 : 2.2, 10, 8), beacon2);
+          bg2.translate(0, item.lampY, 0);
           item.beacon = mk(bg2, 4);
           item.phase = (lm2.x * 0.013 + lm2.y * 7e-3) % 6.28;
         }
@@ -75713,7 +76944,7 @@ void main() {
           }
         }
         const dx3 = it.pos[0] - camC[0], dy3 = it.pos[1] - camC[1], dz = it.pos[2] - camC[2];
-        const d = Math.hypot(dx3, dy3, dz), vis = d < (it.lm.square ? 1800 : 9e4) && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
+        const d = Math.hypot(dx3, dy3, dz), near2 = d < (it.lm.square ? 1800 : 9e4), vis = near2 && (!it.lm.model || d > (this.terrain.deckReach || this.quality.deckR || 0) + 60);
         it.mesh.visible = vis;
         if (vis) {
           it.mesh.matrix.copy(it.basis);
@@ -75727,11 +76958,11 @@ void main() {
           const st = this.story, asleep = st && st.active && st.s && !st.s.landed && !(st.s.flags && st.s.flags.axis);
           const on2 = !asleep && (this.sky.isNight || this.sky.dayness < 0.5 || this.sky.lampFrom(it.lm.x, 0).elev < 9);
           const flash = it.lm.k === "light" ? Math.max(0, Math.sin(this.time * 1.3 + it.phase)) ** 6 : 0.6 + 0.4 * Math.sin(this.time * 2);
-          it.beacon.visible = vis && on2 && flash > 0.02;
+          it.beacon.visible = near2 && on2 && flash > 0.02;
           if (it.beacon.visible) {
             const sc2 = (1 + 0.25 * flash) * Math.max(1, d / 900);
             it.beacon.matrix.copy(it.basis).scale(new C(sc2, sc2, sc2));
-            const el = it.beacon.matrix.elements, H2 = it.lm.h + 1.2, b2 = it.basis.elements;
+            const el = it.beacon.matrix.elements, H2 = it.lampY, b2 = it.basis.elements;
             el[12] = dx3 + b2[4] * H2 * (1 - sc2);
             el[13] = dy3 + b2[5] * H2 * (1 - sc2);
             el[14] = dz + b2[6] * H2 * (1 - sc2);
@@ -75867,8 +77098,8 @@ void main() {
       this.aheadT = 0.5;
       const w = this.world, cm2 = this.camMap, m = 2e3, look2 = this.terrain && this.terrain.look;
       for (const [x, y] of look2 ? [[cm2[0], cm2[1]], [look2[0] + look2[2], look2[1] + look2[3]]] : [[cm2[0], cm2[1]]]) {
-        const rx0 = Math.max(0, Math.floor((x - m) / RS4)), rx1 = Math.min(RNX - 1, Math.floor((x + m) / RS4));
-        const ya2 = Math.floor(wrapY(y - m) / RS4), yb = Math.floor(wrapY(y + m) / RS4);
+        const rx0 = Math.max(0, Math.floor((x - m) / RS5)), rx1 = Math.min(RNX - 1, Math.floor((x + m) / RS5));
+        const ya2 = Math.floor(wrapY(y - m) / RS5), yb = Math.floor(wrapY(y + m) / RS5);
         for (let rx2 = rx0; rx2 <= rx1; rx2++) for (const ry2 of ya2 === yb ? [ya2] : [ya2, yb]) {
           const r = w.regions.get(regionKey(rx2, ry2));
           if (r) r.used = w.tick;
@@ -76052,13 +77283,13 @@ void main() {
         b2.disabled = false;
         b2.textContent = "Play";
         this.story.ready();
-        const rs2 = this.resume, at4 = rs2 ? this.world.townAt(rs2.fly ? rs2.fx : rs2.cx, rs2.fly ? rs2.fy : rs2.cy) : 0;
+        const rs2 = this.resume, at5 = rs2 ? this.world.townAt(rs2.fly ? rs2.fx : rs2.cx, rs2.fly ? rs2.fy : rs2.cy) : 0;
         let below = this.startName;
         if (!rs2 && !below) {
           const ti2 = this.world.townAt(this.player.car.mx, this.player.car.my);
           below = ti2 ? this.meta.towns[ti2 - 1].n : "";
         }
-        $3("loadline").textContent = rs2 ? "Ready. You left off " + (at4 ? "in " + this.meta.towns[at4 - 1].n : "over open water") + "." : below ? "Ready. " + below + " is below you." : "Ready.";
+        $3("loadline").textContent = rs2 ? "Ready. You left off " + (at5 ? "in " + this.meta.towns[at5 - 1].n : "over open water") + "." : below ? "Ready. " + below + " is below you." : "Ready.";
         $3("bar").firstElementChild.style.width = "100%";
         if (params.get("story")) this.story.start({ fresh: params.get("story") === "new", ch: params.get("sch") ? +params.get("sch") : void 0, st: params.get("sst") ? +params.get("sst") : 0 });
         else if (this.autoPlay) this.play();
@@ -76138,9 +77369,9 @@ void main() {
   function slug(s31) {
     return s31.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
-  function mergeSimple(list) {
+  function mergeSimple(list2) {
     let n6 = 0;
-    const nonIdx = list.map((g) => g.index ? g.toNonIndexed() : g);
+    const nonIdx = list2.map((g) => g.index ? g.toNonIndexed() : g);
     for (const g of nonIdx) n6 += g.attributes.position.count;
     const pos = new Float32Array(n6 * 3), nor = new Float32Array(n6 * 3), col = new Float32Array(n6 * 3);
     let o = 0;
