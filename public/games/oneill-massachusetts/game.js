@@ -15020,7 +15020,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var BRIDGE_XS = [2, 0, 0, 0, 0, 0, 0, 15, 29];
   function restoreGreatBridge(r) {
     if (r.rx !== 12 || r.ry !== 7 || r.nRoads !== 1759 || r.nPts !== 23810) return;
-    const { px: px2, py: py2, pz, cum, rStart, rCount, rName, rFlags } = r;
+    const { px: px3, py: py2, pz, cum, rStart, rCount, rName, rFlags } = r;
     for (const [i, a, n6, name, flag3] of [
       [253, 6354, 13, 4092, 32],
       [1449, 19744, 2, 1428, 0],
@@ -15039,10 +15039,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [19750, 6605.67, 9752.33, 130.2],
       [19535, 6605.67, 9752.33, 130.2]
     ])
-      if (!(Math.hypot(px2[i] - x, py2[i] - y, pz[i] - z) < 3e-3)) return;
+      if (!(Math.hypot(px3[i] - x, py2[i] - y, pz[i] - z) < 3e-3)) return;
     const dx3 = 0.9857050285, dy3 = 0.1684802563, v2 = 0.887;
     for (const [i, u] of [[6366, -8.85], [19744, -8.85], [19745, 8.85], [19746, 8.85]]) {
-      px2[i] = 147926.141901 - r.x0 + dx3 * u - dy3 * v2;
+      px3[i] = 147926.141901 - r.x0 + dx3 * u - dy3 * v2;
       py2[i] = 92213.986056 - r.y0 + dy3 * u + dx3 * v2;
       pz[i] = 129.868168434 - 4202132e-9 * u - 0.012481847 * v2;
     }
@@ -15051,7 +15051,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (const i of [253, 1449, 1450]) {
       const a = rStart[i];
       let s32 = cum[a];
-      for (let j = a + 1; j < a + rCount[i]; j++) cum[j] = s32 += Math.hypot(px2[j] - px2[j - 1], py2[j] - py2[j - 1]);
+      for (let j = a + 1; j < a + rCount[i]; j++) cum[j] = s32 += Math.hypot(px3[j] - px3[j - 1], py2[j] - py2[j - 1]);
     }
     r.rHw[1449] = 6.2;
     rFlags[1449] |= 2;
@@ -15059,13 +15059,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const river = 1631, start2 = rStart[river];
     if (start2 !== 21647 || rCount[river] !== 25 || r.rCls[river] !== 18 || r.rHw[river] !== 6.25) return;
     for (const [i, x, y] of [[21651, 147926.6, 92221.8], [21652, 147928.4, 92200.65]])
-      if (!(Math.hypot(r.x0 + px2[i] - x, r.y0 + py2[i] - y, pz[i] - 125.05) < 0.01)) return;
+      if (!(Math.hypot(r.x0 + px3[i] - x, r.y0 + py2[i] - y, pz[i] - 125.05) < 0.01)) return;
     for (const [i, cross6] of [[21651, 10], [21652, -10]]) {
-      px2[i] = (px2[19744] + px2[19745]) / 2 - dy3 * cross6;
+      px3[i] = (px3[19744] + px3[19745]) / 2 - dy3 * cross6;
       py2[i] = (py2[19744] + py2[19745]) / 2 + dx3 * cross6;
     }
     let s31 = cum[start2];
-    for (let j = start2 + 1; j < start2 + rCount[river]; j++) cum[j] = s31 += Math.hypot(px2[j] - px2[j - 1], py2[j] - py2[j - 1]);
+    for (let j = start2 + 1; j < start2 + rCount[river]; j++) cum[j] = s31 += Math.hypot(px3[j] - px3[j - 1], py2[j] - py2[j - 1]);
     r.frenchRiver = river;
   }
   function inGreatOpening(mx2, my2) {
@@ -16445,9 +16445,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const s31 = atob(code);
     let i = -1;
     for (let k = 0; k < s31.length; ) {
-      let b2 = s31.charCodeAt(k++), step4 = b2;
-      while (b2 === 255) step4 += b2 = s31.charCodeAt(k++);
-      i += step4 + 1;
+      let b2 = s31.charCodeAt(k++), step5 = b2;
+      while (b2 === 255) step5 += b2 = s31.charCodeAt(k++);
+      i += step5 + 1;
       const d = s31.charCodeAt(k++);
       each2(i, (d > 127 ? d - 256 : d) / 2);
     }
@@ -16719,11 +16719,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     return null;
   }
-  function fittedWall(target2, foot2, wall3, rise, step4) {
-    let h = Math.round((target2.eave - foot2) * 20), pitch = Math.round(target2.rise * 20 / step4);
+  function fittedWall(target2, foot2, wall3, rise, step5) {
+    let h = Math.round((target2.eave - foot2) * 20), pitch = Math.round(target2.rise * 20 / step5);
     if (h < 6) {
       h = Math.max(6, Math.min(wall3, Math.round(target2.eave * 20)));
-      pitch = Math.max(0, Math.min(pitch, rise + Math.floor((wall3 - h) / step4)));
+      pitch = Math.max(0, Math.min(pitch, rise + Math.floor((wall3 - h) / step5)));
     }
     return [h, pitch];
   }
@@ -16831,11 +16831,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           rise *= 0.1;
         }
       }
-      const px2 = B2.ox[b2] * 0.2 - 400, py2 = B2.oy[b2] * 0.2 - 400;
-      if (!find.worth(px2, py2, cls, top4)) continue;
+      const px3 = B2.ox[b2] * 0.2 - 400, py2 = B2.oy[b2] * 0.2 - 400;
+      if (!find.worth(px3, py2, cls, top4)) continue;
       let area2 = 0;
       for (let j = first; j < x; j++) area2 += X4.W[j] * X4.D[j] * 25e-4;
-      const f3 = farRule(find, px2, py2, cls, top4, area2, core2, rise);
+      const f3 = farRule(find, px3, py2, cls, top4, area2, core2, rise);
       if (!f3) continue;
       done++;
       if (f3.cls >= 0) B2.cc[b2] = f3.cls | (f3.clad === void 0 ? cc2 >> 4 : f3.clad) << 4;
@@ -16939,24 +16939,24 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function blockTrim(add4, q) {
     const look2 = blockLook(q.seed), nb = blockBays(q.len, q.seed, q.spacing, q.rear), bw = q.len / nb, stone = STONE565[look2.stone];
     const metal3 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span8 = q.hi - q.lo;
-    const { half: half2, sill: sill3, head } = blockPane(bw, q.fh), k = corniceSize(q.top);
+    const { half: half3, sill: sill3, head } = blockPane(bw, q.fh), k = corniceSize(q.top);
     for (let fl = first; fl < Math.min(q.floors, 6); fl++) {
       const base3 = q.found + fl * q.fh, low = base3 + sill3, top4 = base3 + head;
       if (top4 + 0.3 > q.top) break;
       for (let i = 0; i < nb; i++) {
         const x = (i + 0.5) * bw;
-        if (x - half2 - 0.12 < q.lo || x + half2 + 0.12 > q.hi || fl === 0 && q.blocked(x, half2)) continue;
+        if (x - half3 - 0.12 < q.lo || x + half3 + 0.12 > q.hi || fl === 0 && q.blocked(x, half3)) continue;
         if (q.wood) {
-          for (const d of [-1, 1]) add4(x + d * (half2 + 0.05), 0.1, low - 0.03, top4 + 0.03, 0.05, 0, metal3);
-          add4(x, 2 * half2 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal3);
-          add4(x, 2 * half2 + 0.34, top4 + 0.02, top4 + 0.17, 0.09, 2, metal3);
+          for (const d of [-1, 1]) add4(x + d * (half3 + 0.05), 0.1, low - 0.03, top4 + 0.03, 0.05, 0, metal3);
+          add4(x, 2 * half3 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal3);
+          add4(x, 2 * half3 + 0.34, top4 + 0.02, top4 + 0.17, 0.09, 2, metal3);
           continue;
         }
-        if (look2.belt !== 1 || q.rear) add4(x, 2 * half2 + 0.22, low - 0.15, low - 0.02, 0.105, 9, stone);
-        if (look2.head === 0 || look2.head === 3) add4(x, 2 * half2 + 0.32, top4 + 0.02, top4 + 0.27, 0.035, 9, stone);
+        if (look2.belt !== 1 || q.rear) add4(x, 2 * half3 + 0.22, low - 0.15, low - 0.02, 0.105, 9, stone);
+        if (look2.head === 0 || look2.head === 3) add4(x, 2 * half3 + 0.32, top4 + 0.02, top4 + 0.27, 0.035, 9, stone);
         if (look2.head === 3 && !q.rear) {
-          add4(x, 2 * half2 + 0.5, top4 + 0.27, top4 + 0.37, 0.19, 9, stone);
-          for (const d of [-1, 1]) add4(x + d * (half2 + 0.12), 0.09, top4 + 0.05, top4 + 0.27, 0.13, 9, stone);
+          add4(x, 2 * half3 + 0.5, top4 + 0.27, top4 + 0.37, 0.19, 9, stone);
+          for (const d of [-1, 1]) add4(x + d * (half3 + 0.12), 0.09, top4 + 0.05, top4 + 0.27, 0.13, 9, stone);
         }
       }
       if (q.wood || q.rear) continue;
@@ -16964,9 +16964,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add4(mid3, span8, base3 - 0.13, base3 + 0.09, 0.07, 9, stone);
     }
     if (!q.cornice || look2.top !== 0 && !q.wood) return;
-    const step4 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step4);
+    const step5 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step5);
     for (let i = 0; i <= n6; i++) {
-      const x = Math.min(Math.max(i * step4, 0.12), q.len - 0.12);
+      const x = Math.min(Math.max(i * step5, 0.12), q.len - 0.12);
       if (x - 0.08 < q.lo || x + 0.08 > q.hi) continue;
       add4(x, 0.13, q.top - 0.56 * k, q.top - 0.35 * k, 0.4 * k, 10, metal3);
       add4(x, 0.13, q.top - 0.8 * k, q.top - 0.56 * k, 0.17 * k, 10, metal3);
@@ -17034,7 +17034,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var DROP = 2.5;
   var LEAVE = 1;
   function clearRims(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, rHw, cum, segR, gstart, gitems, gw } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, rHw, cum, segR, gstart, gitems, gw } = reg;
     let moved = 0;
     const lead2 = [], under = [];
     for (let i = 0; i < reg.nRoads; i++) {
@@ -17044,7 +17044,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (reg.rimPair && reg.rimPair.roads.includes(i) || reg.apronDecks && reg.apronDecks.includes(a)) continue;
       for (let bit = 1; bit < 3; bit++) {
         if (!(en2 & bit)) continue;
-        const q = bit === 1 ? a : b2, q2 = bit === 1 ? a + 1 : b2 - 1, x = px2[q], y = py2[q], z = pz[q];
+        const q = bit === 1 ? a : b2, q2 = bit === 1 ? a + 1 : b2 - 1, x = px3[q], y = py2[q], z = pz[q];
         const cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) continue;
         const c2 = cy2 * gw + cx2, e2 = gstart[c2 + 1];
@@ -17053,11 +17053,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let k = gstart[c2]; k < e2; k++) {
           const s31 = gitems[k], j = segR[s31], wet = rCls[j] === 18 || rCls[j] === 19;
           if (j === i || rCls[j] > 15 && !wet || rEnd[j] || rTun[j]) continue;
-          const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3;
+          const dx3 = px3[s31 + 1] - px3[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3;
           if (l2 < 1e-6) continue;
-          let t = ((x - px2[s31]) * dx3 + (y - py2[s31]) * dy3) / l2;
+          let t = ((x - px3[s31]) * dx3 + (y - py2[s31]) * dy3) / l2;
           t = t < 0 ? 0 : t > 1 ? 1 : t;
-          const d = Math.hypot(x - px2[s31] - dx3 * t, y - py2[s31] - dy3 * t), zs = pz[s31] + (pz[s31 + 1] - pz[s31]) * t;
+          const d = Math.hypot(x - px3[s31] - dx3 * t, y - py2[s31] - dy3 * t), zs = pz[s31] + (pz[s31 + 1] - pz[s31]) * t;
           if (zs < z - DROP) {
             if (d < rHw[j] + 20 + FAR) under.push(s31);
             continue;
@@ -17070,10 +17070,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         if (!under.length || !lead2.length || through) continue;
         let g = -1, ge = 0, best = -2;
-        const ox2 = px2[q] - px2[q2], oy2 = py2[q] - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+        const ox2 = px3[q] - px3[q2], oy2 = py2[q] - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
         for (let k = 0; k < lead2.length; k += 2) {
           const j = lead2[k], s0 = lead2[k + 1] ? rStart[j] + rCount[j] - 1 : rStart[j], s1 = lead2[k + 1] ? s0 - 1 : s0 + 1;
-          const ux2 = px2[s1] - px2[s0], uy2 = py2[s1] - py2[s0], dot5 = (ux2 * ox2 + uy2 * oy2) / ((Math.hypot(ux2, uy2) || 1) * ol2);
+          const ux2 = px3[s1] - px3[s0], uy2 = py2[s1] - py2[s0], dot5 = (ux2 * ox2 + uy2 * oy2) / ((Math.hypot(ux2, uy2) || 1) * ol2);
           if (dot5 > best) {
             best = dot5;
             g = j;
@@ -17088,16 +17088,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           let k = 1;
           while (k < n6 - 1 && Math.abs(cum[g02 + dir * k] - cum[g02]) <= D2) k++;
           const p02 = g02 + dir * (k - 1), p1 = g02 + dir * k, d02 = Math.abs(cum[p02] - cum[g02]), L2 = Math.abs(cum[p1] - cum[p02]) || 1e-6, f3 = (D2 - d02) / L2;
-          X4 = px2[p02] + (px2[p1] - px2[p02]) * f3;
+          X4 = px3[p02] + (px3[p1] - px3[p02]) * f3;
           Y5 = py2[p02] + (py2[p1] - py2[p02]) * f3;
           Z2 = pz[p02] + (pz[p1] - pz[p02]) * f3;
-          const tx2 = (px2[p1] - px2[p02]) / L2, ty2 = (py2[p1] - py2[p02]) / L2;
+          const tx2 = (px3[p1] - px3[p02]) / L2, ty2 = (py2[p1] - py2[p02]) / L2;
           let m2 = 1e9;
           dry = 1e9;
           for (const s31 of under) {
-            const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3, hw = rCls[segR[s31]] === 18 ? 4 : rHw[segR[s31]];
+            const dx3 = px3[s31 + 1] - px3[s31], dy3 = py2[s31 + 1] - py2[s31], l2 = dx3 * dx3 + dy3 * dy3, hw = rCls[segR[s31]] === 18 ? 4 : rHw[segR[s31]];
             for (let v2 = -1; v2 <= 1; v2 += 0.5) {
-              const ux2 = X4 - ty2 * v2 * w - px2[s31], uy2 = Y5 + tx2 * v2 * w - py2[s31];
+              const ux2 = X4 - ty2 * v2 * w - px3[s31], uy2 = Y5 + tx2 * v2 * w - py2[s31];
               let t = (ux2 * dx3 + uy2 * dy3) / l2;
               t = t < 0 ? 0 : t > 1 ? 1 : t;
               const d = Math.hypot(ux2 - dx3 * t, uy2 - dy3 * t) - hw;
@@ -17123,10 +17123,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         clear(D);
         let m = 1;
         while (m < n6 - 1 && Math.abs(cum[g02 + dir * m] - cum[g02]) <= D + 0.5) m++;
-        const pm = g02 + dir * m, rest = Math.hypot(px2[pm] - X4, py2[pm] - Y5);
+        const pm = g02 + dir * m, rest = Math.hypot(px3[pm] - X4, py2[pm] - Y5);
         for (let k = 0; k < m; k++) {
           const p = g02 + dir * k, f3 = k / m;
-          px2[p] = X4 + (px2[pm] - X4) * f3;
+          px3[p] = X4 + (px3[pm] - X4) * f3;
           py2[p] = Y5 + (py2[pm] - Y5) * f3;
           pz[p] = Z2 + (pz[pm] - Z2) * f3;
           cum[p] = cum[pm] - dir * rest * (1 - f3);
@@ -17135,16 +17135,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const j = lead2[k];
           if (j === g) continue;
           const p = lead2[k + 1] ? rStart[j] + rCount[j] - 1 : rStart[j], p2 = lead2[k + 1] ? p - 1 : p + 1;
-          px2[p] = X4;
+          px3[p] = X4;
           py2[p] = Y5;
           pz[p] = Z2;
-          cum[p] = cum[p2] + (lead2[k + 1] ? 1 : -1) * Math.hypot(X4 - px2[p2], Y5 - py2[p2]);
+          cum[p] = cum[p2] + (lead2[k + 1] ? 1 : -1) * Math.hypot(X4 - px3[p2], Y5 - py2[p2]);
         }
         const was = cum[q];
-        px2[q] = X4;
+        px3[q] = X4;
         py2[q] = Y5;
         pz[q] = Z2;
-        cum[q] = cum[q2] + (bit === 1 ? -1 : 1) * Math.hypot(X4 - px2[q2], Y5 - py2[q2]);
+        cum[q] = cum[q2] + (bit === 1 ? -1 : 1) * Math.hypot(X4 - px3[q2], Y5 - py2[q2]);
         if (bit === 1) (reg.rimBack || (reg.rimBack = /* @__PURE__ */ new Map())).set(i, was - cum[q]);
         (reg.rimsMoved || (reg.rimsMoved = [])).push([i, bit, D, +m02.toFixed(2), +md.toFixed(2)]);
         moved++;
@@ -17153,25 +17153,25 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return moved;
   }
   function squareEnds(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, segR, gstart, gitems, gw } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, segR, gstart, gitems, gw } = reg;
     let S2 = null;
     for (let i = 0; i < reg.nRoads; i++) {
       const en2 = rEnd[i];
       if (!(en2 & 3) || rCls[i] > 15) continue;
       for (let bit = 1; bit < 3; bit++) {
         if (!(en2 & bit)) continue;
-        const q = bit === 1 ? rStart[i] : rStart[i] + rCount[i] - 1, q2 = bit === 1 ? q + 1 : q - 1, x = px2[q], y = py2[q], z = pz[q];
+        const q = bit === 1 ? rStart[i] : rStart[i] + rCount[i] - 1, q2 = bit === 1 ? q + 1 : q - 1, x = px3[q], y = py2[q], z = pz[q];
         const cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) continue;
-        const c2 = cy2 * gw + cx2, e2 = gstart[c2 + 1], ox2 = x - px2[q2], oy2 = y - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+        const c2 = cy2 * gw + cx2, e2 = gstart[c2 + 1], ox2 = x - px3[q2], oy2 = y - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
         for (let k = gstart[c2]; k < e2; k++) {
           const s31 = gitems[k], j = segR[s31];
           if (rEnd[j] || rTun[j] || rCls[j] > 15 || rCls[j] >= 14 !== rCls[i] >= 14) continue;
-          const dx3 = px2[s31 + 1] - px2[s31], dy3 = py2[s31 + 1] - py2[s31], l = Math.hypot(dx3, dy3);
+          const dx3 = px3[s31 + 1] - px3[s31], dy3 = py2[s31 + 1] - py2[s31], l = Math.hypot(dx3, dy3);
           if (l < 1e-3) continue;
           const dot5 = (dx3 * ox2 + dy3 * oy2) / (l * ol2);
-          if (s31 === rStart[j] && dot5 > 0.6 && Math.hypot(px2[s31] - x, py2[s31] - y) < 0.5 && Math.abs(pz[s31] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 1;
-          if (s31 + 2 === rStart[j] + rCount[j] && dot5 < -0.6 && Math.hypot(px2[s31 + 1] - x, py2[s31 + 1] - y) < 0.5 && Math.abs(pz[s31 + 1] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 2;
+          if (s31 === rStart[j] && dot5 > 0.6 && Math.hypot(px3[s31] - x, py2[s31] - y) < 0.5 && Math.abs(pz[s31] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 1;
+          if (s31 + 2 === rStart[j] + rCount[j] && dot5 < -0.6 && Math.hypot(px3[s31 + 1] - x, py2[s31 + 1] - y) < 0.5 && Math.abs(pz[s31 + 1] - z) < 2) (S2 || (S2 = new Uint8Array(reg.nPts)))[s31] |= 2;
         }
       }
     }
@@ -17255,7 +17255,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   };
   var pieces = (d, off, turn2, most) => Math.min(most, Math.floor(d / 1.6), Math.ceil(Math.max(Math.sqrt(off / BOW), turn2 / STEP2)));
   function curveRoads(reg) {
-    const { px: px2, py: py2, pz, cum, segR, rStart, rCount, rCls, rEnd, rTun, nRoads } = reg;
+    const { px: px3, py: py2, pz, cum, segR, rStart, rCount, rCls, rEnd, rTun, nRoads } = reg;
     if (!ON || !nRoads) return;
     const can = new Uint8Array(nRoads);
     for (let i = 0; i < nRoads; i++) can[i] = rCls[i] <= LAST && rCount[i] >= 2 && !rEnd[i] && !rTun[i] ? 1 : 0;
@@ -17268,11 +17268,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let w = 0; w < nE; w++) {
       const i = w >> 1;
       if (rCls[i] > 13 || rCount[i] < 2) continue;
-      const q = w & 1 ? rStart[i] + rCount[i] - 1 : rStart[i], n6 = w & 1 ? q - 1 : q + 1, dx3 = px2[n6] - px2[q], dy3 = py2[n6] - py2[q], l = Math.sqrt(dx3 * dx3 + dy3 * dy3) || 1;
+      const q = w & 1 ? rStart[i] + rCount[i] - 1 : rStart[i], n6 = w & 1 ? q - 1 : q + 1, dx3 = px3[n6] - px3[q], dy3 = py2[n6] - py2[q], l = Math.sqrt(dx3 * dx3 + dy3 * dy3) || 1;
       ux2[w] = dx3 / l;
       uy2[w] = dy3 / l;
       ul[w] = l;
-      xi2[w] = Math.round(px2[q] * 100);
+      xi2[w] = Math.round(px3[q] * 100);
       yi2[w] = Math.round(py2[q] * 100);
       const h = slot2(xi2[w], yi2[w]);
       next[w] = head[h];
@@ -17295,7 +17295,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return r >= 0 && least(r) === w ? r : -1;
     };
     const start2 = new Int32Array(nRoads), count = new Int32Array(nRoads);
-    let cap3 = Math.ceil(px2.length * 1.8) + 64, N3 = 0, added = 0;
+    let cap3 = Math.ceil(px3.length * 1.8) + 64, N3 = 0, added = 0;
     let X4 = new Float32Array(cap3), Y5 = new Float32Array(cap3), Z2 = new Float32Array(cap3), C3 = new Float32Array(cap3), D = new Float32Array(cap3), S2 = new Int32Array(cap3), A2 = new Float32Array(cap3), B2 = new Float32Array(cap3);
     for (let i = 0; i < nRoads; i++) {
       const a = rStart[i], n6 = rCount[i], z = a + n6 - 1;
@@ -17315,7 +17315,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       if (!can[i]) {
         for (let q = a; q <= z; q++) {
-          X4[N3] = px2[q];
+          X4[N3] = px3[q];
           Y5[N3] = py2[q];
           Z2[N3] = pz[q];
           C3[N3] = cum[q];
@@ -17324,7 +17324,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         count[i] = n6;
         continue;
       }
-      let vx2 = px2[a + 1] - px2[a], vy2 = py2[a + 1] - py2[a], V7 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
+      let vx2 = px3[a + 1] - px3[a], vy2 = py2[a + 1] - py2[a], V7 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
       if (V7 >= 0.05) {
         vx2 /= V7;
         vy2 /= V7;
@@ -17341,14 +17341,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           A2 = longer(A2, cap3);
           B2 = longer(B2, cap3);
         }
-        const x02 = px2[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V7;
+        const x02 = px3[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V7;
         X4[N3] = x02;
         Y5[N3] = y02;
         Z2[N3] = z02;
         C3[N3] = c02;
         S2[N3++] = i;
         if (q + 1 < z) {
-          vx2 = px2[q + 2] - px2[q + 1];
+          vx2 = px3[q + 2] - px3[q + 1];
           vy2 = py2[q + 2] - py2[q + 1];
           V7 = Math.sqrt(vx2 * vx2 + vy2 * vy2);
           if (V7 >= 0.05) {
@@ -17388,8 +17388,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           B2[N3 - 1] = t1;
           continue;
         }
-        const D02 = s0 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, was)) : 0, D1 = s1 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, after)) : 0, half2 = L2 / 2, whole = D02 + D1 > L2;
-        let share2 = 0, h02 = whole ? Math.min(D02, half2) : D02, h1 = whole ? Math.min(D1, half2) : D1;
+        const D02 = s0 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, was)) : 0, D1 = s1 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, after)) : 0, half3 = L2 / 2, whole = D02 + D1 > L2;
+        let share2 = 0, h02 = whole ? Math.min(D02, half3) : D02, h1 = whole ? Math.min(D1, half3) : D1;
         const p02 = h02 * s0 * 4 / 27, p1 = h1 * s1 * 4 / 27;
         h02 /= 1 + 0.75 * p02;
         h1 /= 1 + 0.75 * p1;
@@ -17403,10 +17403,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           p *= L2;
           share2 = 1 / (1 + 0.75 * p);
           const km = Math.abs(share2 * (t02 - t1) / L2), k02 = Math.max(km, Math.abs(share2 * (4 * t02 + 2 * t1) / L2 + (h02 ? (1 - share2) * 4 * t02 / h02 : 0))), k1 = Math.max(km, Math.abs(share2 * (2 * t02 + 4 * t1) / L2 + (h1 ? (1 - share2) * 4 * t1 / h1 : 0)));
-          const w02 = (k02 + km) * half2 / 2, w1 = (k1 + km) * half2 / 2, f02 = w02 / (w02 + w1), m = pieces(L2, p, w02 + w1, 12);
+          const w02 = (k02 + km) * half3 / 2, w1 = (k1 + km) * half3 / 2, f02 = w02 / (w02 + w1), m = pieces(L2, p, w02 + w1, 12);
           for (let j = 1; j < m; j++) {
             const f3 = j / m;
-            xs[nx2++] = f3 < f02 ? way(f3 / f02, half2, km / k02) : L2 - way((1 - f3) / (1 - f02), half2, km / k1);
+            xs[nx2++] = f3 < f02 ? way(f3 / f02, half3, km / k02) : L2 - way((1 - f3) / (1 - f02), half3, km / k1);
           }
         } else {
           const m02 = h02 ? Math.max(1, pieces(h02, p02, 1.3 * s0, 6)) : 0, m1 = h1 ? Math.max(1, pieces(h1, p1, 1.3 * s1, 6)) : 0;
@@ -17443,7 +17443,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           os2 = _s2;
         }
       }
-      X4[N3] = px2[z];
+      X4[N3] = px3[z];
       Y5[N3] = py2[z];
       Z2[N3] = pz[z];
       C3[N3] = cum[z];
@@ -17901,7 +17901,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const zs = new Int16Array(buf.slice(p, p + nP * 2));
     p += nP * 2;
     p = p + 3 & ~3;
-    let px2 = reg.px = new Float32Array(nP), py2 = reg.py = new Float32Array(nP), pz = reg.pz = new Float32Array(nP);
+    let px3 = reg.px = new Float32Array(nP), py2 = reg.py = new Float32Array(nP), pz = reg.pz = new Float32Array(nP);
     const cum = reg.cum = new Float32Array(nP), segR = reg.segR = new Int32Array(nP);
     let nSeg = 0;
     for (let i = 0; i < nR; i++) {
@@ -17912,11 +17912,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         x += xs2[q];
         y += ys2[q];
         z += zs[q];
-        px2[q] = x * 0.01;
+        px3[q] = x * 0.01;
         py2[q] = y * 0.01;
         pz[q] = z * 0.05;
         segR[q] = i;
-        if (k > 0) acc += Math.hypot(px2[q] - px2[q - 1], py2[q] - py2[q - 1]);
+        if (k > 0) acc += Math.hypot(px3[q] - px3[q - 1], py2[q] - py2[q - 1]);
         cum[q] = acc;
       }
       nSeg += Math.max(0, n6 - 1);
@@ -17969,13 +17969,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     clearLawrenceRamp(reg);
     joinHighwayGrades(reg);
     curveRoads(reg);
-    ({ px: px2, py: py2, pz } = reg);
+    ({ px: px3, py: py2, pz } = reg);
     const gw = reg.gw = Math.ceil((RS5 + 2 * RM) / RCELL);
     const counts = new Int32Array(gw * gw + 1), at5 = (v2) => Math.min(gw - 1, Math.max(0, Math.floor((v2 + RM) / RCELL)));
-    const nS2 = px2.length, bx0 = new Uint8Array(nS2), bx1 = new Uint8Array(nS2), by0 = new Uint8Array(nS2), by1 = new Uint8Array(nS2);
+    const nS2 = px3.length, bx0 = new Uint8Array(nS2), bx1 = new Uint8Array(nS2), by0 = new Uint8Array(nS2), by1 = new Uint8Array(nS2);
     for (let i = 0; i < nR; i++) {
       for (let q = rStart[i], z = q + rCount[i] - 1; q < z; q++) {
-        const ax3 = px2[q], ay2 = py2[q], bx2 = px2[q + 1], by2 = py2[q + 1];
+        const ax3 = px3[q], ay2 = py2[q], bx2 = px3[q + 1], by2 = py2[q + 1];
         const x02 = bx0[q] = at5((ax3 < bx2 ? ax3 : bx2) - RREG), x1 = bx1[q] = at5((ax3 > bx2 ? ax3 : bx2) + RREG), y02 = by0[q] = at5((ay2 < by2 ? ay2 : by2) - RREG), y1 = by1[q] = at5((ay2 > by2 ? ay2 : by2) + RREG);
         for (let y = y02; y <= y1; y++) for (let c2 = y * gw + x02 + 1, e2 = y * gw + x1 + 1; c2 <= e2; c2++) counts[c2]++;
       }
@@ -17997,14 +17997,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (!rTun[i]) continue;
       const a = rStart[i], b2 = a + rCount[i] - 1;
       for (const [q, bit] of [[a, 1], [b2, 2]]) {
-        const x = px2[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
+        const x = px3[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= reg.gw || cy2 >= reg.gw) continue;
         const c2 = cy2 * reg.gw + cx2;
         for (let k = reg.gstart[c2]; k < reg.gstart[c2 + 1] && !(rTunJ[i] & bit); k++) {
           const pi3 = reg.gitems[k], rj = reg.segR[pi3];
           if (rj === i || !rTun[rj]) continue;
           const a2 = rStart[rj], b22 = a2 + rCount[rj] - 1;
-          for (const e2 of [pi3, pi3 + 1]) if ((e2 === a2 || e2 === b22) && Math.hypot(px2[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - pz[q]) < 1.2) {
+          for (const e2 of [pi3, pi3 + 1]) if ((e2 === a2 || e2 === b22) && Math.hypot(px3[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - pz[q]) < 1.2) {
             rTunJ[i] |= bit;
             break;
           }
@@ -18031,7 +18031,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var PORTAL_OUT = 64;
   var PORTAL_IN = 80;
   function easePortals(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rTun, rCls, rHw, cum, segR, gw } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rTun, rCls, rHw, cum, segR, gw } = reg;
     const endsAt = (x, y, z) => {
       const out = [], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return out;
@@ -18041,7 +18041,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (rCls[rj] >= 14) continue;
         const a = rStart[rj], b2 = a + rCount[rj] - 1;
         for (const [q, e2] of [[a, 0], [b2, 1]]) {
-          if (q !== pi3 && q !== pi3 + 1 || Math.hypot(px2[q] - x, py2[q] - y) >= 0.6 || Math.abs(pz[q] - z) >= 1) continue;
+          if (q !== pi3 && q !== pi3 + 1 || Math.hypot(px3[q] - x, py2[q] - y) >= 0.6 || Math.abs(pz[q] - z) >= 1) continue;
           if (!out.some((o) => o[0] === rj && o[1] === e2)) out.push([rj, e2]);
         }
       }
@@ -18068,7 +18068,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let k = 1; k < n7; k++) {
         const q = w[2 * k], d = w[2 * k + 1];
         if (d > maxD) return open ? [maxD, zAt(w, maxD), k - 1] : null;
-        if (k === last || endsAt(px2[q], py2[q], pz[q]).some((o) => o[0] !== ri2)) return [d, pz[q], k - 1];
+        if (k === last || endsAt(px3[q], py2[q], pz[q]).some((o) => o[0] !== ri2)) return [d, pz[q], k - 1];
         if (d < PORTAL_REF) continue;
         if (sg * (pz[q] - pz[w[2 * k + 2]]) < PORTAL_G * (w[2 * k + 3] - d)) return [d, pz[q], k - 1];
       }
@@ -18078,7 +18078,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let i = 0; i < reg.nRoads; i++) {
       if (!rTun[i] || rCls[i] >= 14 || rCount[i] < 2) continue;
       for (const e2 of [0, 1]) {
-        const q = e2 ? rStart[i] + rCount[i] - 1 : rStart[i], x = px2[q], y = py2[q];
+        const q = e2 ? rStart[i] + rCount[i] - 1 : rStart[i], x = px3[q], y = py2[q];
         if (x < -RM / 2 || y < -RM / 2 || x > RS5 + RM / 2 || y > RS5 + RM / 2) continue;
         const ends = endsAt(x, y, pz[q]), outs = ends.filter((o) => !rTun[o[0]]), ins = ends.filter((o) => rTun[o[0]]);
         if (outs.length !== 1 || outs[0][0] === i) continue;
@@ -18115,7 +18115,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var TUN_MERGE_DZ = 2.5;
   var TUN_MERGE_EASE = 80;
   function snapTunnelMerges(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rTun, rTunJ, rCls, rHw, cum, segR } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rTun, rTunJ, rCls, rHw, cum, segR } = reg;
     const order = [];
     for (let i = 0; i < reg.nRoads; i++) if (rTun[i]) order.push(i);
     if (order.length < 2) return;
@@ -18126,19 +18126,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const dz = new Float32Array(n6), snap = new Uint8Array(n6);
       let any = false;
       for (let k = 0; k < n6; k++) {
-        const q = a + k, x = px2[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
+        const q = a + k, x = px3[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= reg.gw || cy2 >= reg.gw) continue;
         const c2 = cy2 * reg.gw + cx2;
         let best = 1e9, bz = 0;
         for (let g = reg.gstart[c2]; g < reg.gstart[c2 + 1]; g++) {
           const pi3 = reg.gitems[g], rj = segR[pi3];
           if (rj === i || !rTun[rj] || rCls[rj] >= rCls[i]) continue;
-          const ax3 = px2[pi3], ay2 = py2[pi3], ddx = px2[pi3 + 1] - ax3, ddy = py2[pi3 + 1] - ay2, l2 = ddx * ddx + ddy * ddy;
+          const ax3 = px3[pi3], ay2 = py2[pi3], ddx = px3[pi3 + 1] - ax3, ddy = py2[pi3 + 1] - ay2, l2 = ddx * ddx + ddy * ddy;
           if (l2 < 1e-6) continue;
           const t = clamp2(((x - ax3) * ddx + (y - ay2) * ddy) / l2, 0, 1), d = Math.hypot(x - ax3 - ddx * t, y - ay2 - ddy * t);
           const z = pz[pi3] + (pz[pi3 + 1] - pz[pi3]) * t;
           if (d > rHw[i] + rHw[rj] - 0.3 || Math.abs(z - pz[q]) >= TUN_MERGE_DZ || d >= best) continue;
-          const qa2 = k + 1 < n6 ? q : q - 1, ux2 = px2[qa2 + 1] - px2[qa2], uy2 = py2[qa2 + 1] - py2[qa2];
+          const qa2 = k + 1 < n6 ? q : q - 1, ux2 = px3[qa2 + 1] - px3[qa2], uy2 = py2[qa2 + 1] - py2[qa2];
           if (Math.abs(ux2 * ddx + uy2 * ddy) < 0.9 * Math.sqrt((ux2 * ux2 + uy2 * uy2) * l2)) continue;
           best = d;
           bz = z;
@@ -18173,27 +18173,27 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         pz[a + k] += dz[k];
         moved++;
       }
-      (reg.tunMerged || (reg.tunMerged = [])).push(Math.round(reg.x0 + px2[a]), Math.round(reg.y0 + py2[a]), Math.max(...dz.map(Math.abs)));
+      (reg.tunMerged || (reg.tunMerged = [])).push(Math.round(reg.x0 + px3[a]), Math.round(reg.y0 + py2[a]), Math.max(...dz.map(Math.abs)));
     }
     reg.nTunMerged = moved;
   }
   var TUN_EASE = 15;
   function snapTunnelJoints(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rTun, rTunJ, cum, segR } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rTun, rTunJ, cum, segR } = reg;
     const done = /* @__PURE__ */ new Set();
     for (let i = 0; i < reg.nRoads; i++) {
       if (!rTun[i] || !rTunJ[i]) continue;
       const a = rStart[i], b2 = a + rCount[i] - 1;
       for (const [q, bit] of [[a, 1], [b2, 2]]) {
         if (!(rTunJ[i] & bit) || done.has(q)) continue;
-        const x = px2[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
+        const x = px3[q], y = py2[q], cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= reg.gw || cy2 >= reg.gw) continue;
         const c2 = cy2 * reg.gw + cx2, ends = [q];
         for (let k = reg.gstart[c2]; k < reg.gstart[c2 + 1]; k++) {
           const pi3 = reg.gitems[k], rj = segR[pi3];
           if (rj === i || !rTun[rj]) continue;
           const a2 = rStart[rj], b22 = a2 + rCount[rj] - 1;
-          for (const e2 of [pi3, pi3 + 1]) if ((e2 === a2 || e2 === b22) && !ends.includes(e2) && Math.hypot(px2[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - pz[q]) < 1.2) ends.push(e2);
+          for (const e2 of [pi3, pi3 + 1]) if ((e2 === a2 || e2 === b22) && !ends.includes(e2) && Math.hypot(px3[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - pz[q]) < 1.2) ends.push(e2);
         }
         if (ends.length < 2) continue;
         let zt = 0;
@@ -18216,8 +18216,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   var DECK_ON = 3;
   function deckRunsOn(reg, i, q, q2) {
-    const { px: px2, py: py2, pz, rStart, rCount, rEnd, rTun, segR } = reg;
-    const x = px2[q], y = py2[q], z = pz[q];
+    const { px: px3, py: py2, pz, rStart, rCount, rEnd, rTun, segR } = reg;
+    const x = px3[q], y = py2[q], z = pz[q];
     const gw = reg.gw, cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
     if (cx2 >= 0 && cy2 >= 0 && cx2 < gw && cy2 < gw) {
       const c2 = cy2 * gw + cx2;
@@ -18225,16 +18225,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const pi3 = reg.gitems[k], rj = segR[pi3];
         if (rj === i || !(rEnd[rj] || rTun[rj]) || reg.rCls[rj] > 15) continue;
         const a = rStart[rj], b2 = a + rCount[rj] - 1;
-        for (const e2 of [pi3, pi3 + 1]) if ((e2 === a || e2 === b2) && Math.hypot(px2[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - z) < 1) return true;
+        for (const e2 of [pi3, pi3 + 1]) if ((e2 === a || e2 === b2) && Math.hypot(px3[e2] - x, py2[e2] - y) < 0.5 && Math.abs(pz[e2] - z) < 1) return true;
       }
     }
     if (!onOtherWay(reg, x, y, z, i, true)) return false;
-    const ox2 = x - px2[q2], oy2 = y - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+    const ox2 = x - px3[q2], oy2 = y - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
     return onOtherWay(reg, x + ox2 / ol2 * DECK_ON, y + oy2 / ol2 * DECK_ON, z + (z - pz[q2]) / ol2 * DECK_ON, i, true);
   }
   var RIM_EASE = 15;
   function easeRims(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rEnd, rCls, rTun, cum, segR } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rEnd, rCls, rTun, cum, segR } = reg;
     const gw = reg.gw;
     let eased = 0;
     for (let i = 0; i < reg.nRoads; i++) {
@@ -18243,7 +18243,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const a = rStart[i], n6 = rCount[i], b2 = a + n6 - 1;
       for (const [bit, q, q2] of [[1, a, a + 1], [2, b2, b2 - 1]]) {
         if (!(en2 & bit)) continue;
-        const x = px2[q], y = py2[q], ox2 = px2[q] - px2[q2], oy2 = py2[q] - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
+        const x = px3[q], y = py2[q], ox2 = px3[q] - px3[q2], oy2 = py2[q] - py2[q2], ol2 = Math.hypot(ox2, oy2) || 1;
         const cx2 = Math.floor((x + RM) / RCELL), cy2 = Math.floor((y + RM) / RCELL);
         if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) continue;
         const c2 = cy2 * gw + cx2;
@@ -18251,17 +18251,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let k = reg.gstart[c2]; k < reg.gstart[c2 + 1]; k++) {
           const pi3 = reg.gitems[k], rj = segR[pi3];
           if (rj === i || rEnd[rj] || rTun[rj] || rCls[rj] > 15 || rCls[rj] >= 14 !== rCls[i] >= 14) continue;
-          const sx3 = px2[pi3 + 1] - px2[pi3], sy3 = py2[pi3 + 1] - py2[pi3], l2 = sx3 * sx3 + sy3 * sy3;
+          const sx3 = px3[pi3 + 1] - px3[pi3], sy3 = py2[pi3 + 1] - py2[pi3], l2 = sx3 * sx3 + sy3 * sy3;
           if (l2 < 1e-6) continue;
           const l = Math.sqrt(l2);
           if (Math.abs(sx3 * ox2 + sy3 * oy2) / (l * ol2) < 0.8) continue;
-          const t = Math.max(0, Math.min(1, ((x - px2[pi3]) * sx3 + (y - py2[pi3]) * sy3) / l2));
-          const d = Math.hypot(x - px2[pi3] - sx3 * t, y - py2[pi3] - sy3 * t);
+          const t = Math.max(0, Math.min(1, ((x - px3[pi3]) * sx3 + (y - py2[pi3]) * sy3) / l2));
+          const d = Math.hypot(x - px3[pi3] - sx3 * t, y - py2[pi3] - sy3 * t);
           if (d >= bd2) continue;
-          const step4 = pz[pi3] + (pz[pi3 + 1] - pz[pi3]) * t - pz[q];
-          if (Math.abs(step4) < 0.1 || Math.abs(step4) >= 2) continue;
+          const step5 = pz[pi3] + (pz[pi3 + 1] - pz[pi3]) * t - pz[q];
+          if (Math.abs(step5) < 0.1 || Math.abs(step5) >= 2) continue;
           bd2 = d;
-          dz = step4;
+          dz = step5;
         }
         if (!dz) continue;
         for (let k = a; k <= b2; k++) {
@@ -18422,8 +18422,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   var pierHalf = (clear) => 0.55 + Math.max(0, clear - 8) * 0.04;
   function pierShape(kind, hw, pw, clear, angle3, o) {
-    const k = 1 / Math.cos(angle3 * Math.PI / 180), half2 = clamp2(hw * 0.62, 0.6, 5);
-    const wide = clear < 12 ? half2 : Math.max(half2, hw * 0.8);
+    const k = 1 / Math.cos(angle3 * Math.PI / 180), half3 = clamp2(hw * 0.62, 0.6, 5);
+    const wide = clear < 12 ? half3 : Math.max(half3, hw * 0.8);
     o.th = pierHalf(clear);
     o.len = wide * k;
     o.nose = kind === 2 ? o.th * 1.4 : 0;
@@ -18518,7 +18518,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o.th = Math.min(1.2 + (st - st0), st - 0.2);
     o.len = (ew + 0.3) / ca4;
     for (let i = 0; i <= 6; i++) {
-      const d = -o.len + 2 * o.len * i / 6, px2 = X4 + o.vx * d, py2 = Y5 + o.vy * d, gh = world.groundH(px2, py2, true), G = world.g;
+      const d = -o.len + 2 * o.len * i / 6, px3 = X4 + o.vx * d, py2 = Y5 + o.vy * d, gh = world.groundH(px3, py2, true), G = world.g;
       if (G.road >= 0 && G.edge < 0.6 && world._nr.z < Z2 - 2) return false;
       if (gh < low) low = gh;
     }
@@ -18724,8 +18724,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return o;
   }
   function joinEnd(reg, ri2, e2, rj) {
-    const st = reg.rStart, cnt = reg.rCount, px2 = reg.px, py2 = reg.py, q = e2 ? st[ri2] + cnt[ri2] - 1 : st[ri2], a = st[rj], b2 = a + cnt[rj] - 1;
-    return Math.hypot(px2[b2] - px2[q], py2[b2] - py2[q]) < Math.hypot(px2[a] - px2[q], py2[a] - py2[q]) ? 1 : 0;
+    const st = reg.rStart, cnt = reg.rCount, px3 = reg.px, py2 = reg.py, q = e2 ? st[ri2] + cnt[ri2] - 1 : st[ri2], a = st[rj], b2 = a + cnt[rj] - 1;
+    return Math.hypot(px3[b2] - px3[q], py2[b2] - py2[q]) < Math.hypot(px3[a] - px3[q], py2[a] - py2[q]) ? 1 : 0;
   }
   function paintLanesDir(reg, ri2, s31, o) {
     const N3 = laneCounts(reg), f02 = N3[ri2 * 4 + 1], b02 = N3[ri2 * 4 + 2], c02 = N3[ri2 * 4 + 3], w = laneEase(reg, ri2, s31, _le)[3];
@@ -18809,13 +18809,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function deckOwnerAt(reg, lx2, ly2, z, ri2, thi, oi2, dz, inset2) {
     const gw = reg.gw, cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
     if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return -1;
-    const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rCls = reg.rCls;
+    const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rCls = reg.rCls;
     const rail = rCls[ri2] >= 14;
     let best = -1, bth = 0, bo2 = 0, bz = 0;
     for (let q = reg.gstart[c2]; q < e2; q++) {
       const pi3 = items[q], rj = segR[pi3];
       if (rj === ri2 || !rEnd[rj] || rCls[rj] > 15 || rCls[rj] >= 14 !== rail) continue;
-      const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+      const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
       if (l2 < 1e-6) continue;
       const t = ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2;
       if (t < 0 || t > 1) continue;
@@ -18837,7 +18837,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var MERGE_DZ = 0.8;
   var MERGE_EASE = 20;
   function snapMerges(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rEnd, rCls, rHw, cum } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rEnd, rCls, rHw, cum } = reg;
     const order = [];
     for (let i = 0; i < reg.nRoads; i++) if (rEnd[i]) order.push(i);
     order.sort((a, b2) => rCls[a] - rCls[b2] || rHw[b2] - rHw[a]);
@@ -18848,8 +18848,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const dz = new Float32Array(n6), snap = new Uint8Array(n6);
       for (let k = 0; k < n6; k++) {
         const q = a + k, q02 = k < n6 - 1 ? q : q - 1;
-        const th = deckSegDir(px2[q02 + 1] - px2[q02], py2[q02 + 1] - py2[q02]), o = -(reg.x0 + px2[q02]) * Math.sin(th) + (reg.y0 + py2[q02]) * Math.cos(th);
-        if (deckOwnerAt(reg, px2[q], py2[q], pz[q], i, th, o, MERGE_DZ, 0.05) >= 0) {
+        const th = deckSegDir(px3[q02 + 1] - px3[q02], py2[q02 + 1] - py2[q02]), o = -(reg.x0 + px3[q02]) * Math.sin(th) + (reg.y0 + py2[q02]) * Math.cos(th);
+        if (deckOwnerAt(reg, px3[q], py2[q], pz[q], i, th, o, MERGE_DZ, 0.05) >= 0) {
           dz[k] = _own.z - pz[q];
           snap[k] = 1;
           any = true;
@@ -18883,14 +18883,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   function endHw(reg) {
     if (reg.endHw) return reg.endHw;
-    const n6 = reg.nRoads, E2 = new Float32Array(n6 * 2).fill(NaN), px2 = reg.px, py2 = reg.py, rStart = reg.rStart, rCount = reg.rCount;
+    const n6 = reg.nRoads, E2 = new Float32Array(n6 * 2).fill(NaN), px3 = reg.px, py2 = reg.py, rStart = reg.rStart, rCount = reg.rCount;
     const W3 = reg.endWay = new Int32Array(n6 * 2).fill(-1), past = reg.endPast = new Uint8Array(n6 * 2);
     const G = /* @__PURE__ */ new Map(), key5 = (x, y) => Math.floor(x) * 1e5 + Math.floor(y);
     const ok = (ri2) => reg.rCls[ri2] <= 13 && rCount[ri2] >= 2 && !reg.rTun[ri2], link = (ri2) => reg.rCls[ri2] < 10 && !!(reg.rCls[ri2] & 1);
     for (let ri2 = 0; ri2 < n6; ri2++) {
       if (!ok(ri2)) continue;
       for (let e2 = 0; e2 < 2; e2++) {
-        const q = e2 ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], k = key5(px2[q], py2[q]);
+        const q = e2 ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], k = key5(px3[q], py2[q]);
         let l = G.get(k);
         if (!l) G.set(k, l = []);
         l.push(ri2 * 2 + e2);
@@ -18898,21 +18898,21 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const dir = (ri2, e2, out) => {
       const a = rStart[ri2], b2 = a + rCount[ri2] - 1, q = e2 ? b2 : a, r = e2 ? b2 - 1 : a + 1;
-      let dx3 = px2[q] - px2[r], dy3 = py2[q] - py2[r];
+      let dx3 = px3[q] - px3[r], dy3 = py2[q] - py2[r];
       const l = Math.hypot(dx3, dy3) || 1;
       return out ? [dx3 / l, dy3 / l] : [-dx3 / l, -dy3 / l];
     };
     for (let ri2 = 0; ri2 < n6; ri2++) {
       if (!ok(ri2)) continue;
       for (let e2 = 0; e2 < 2; e2++) {
-        const q = e2 ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], x = px2[q], y = py2[q];
+        const q = e2 ? rStart[ri2] + rCount[ri2] - 1 : rStart[ri2], x = px3[q], y = py2[q];
         let other = -1, many = false, on2 = -1, blocked = link(ri2);
         for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
           for (const v2 of G.get(key5(x + i, y + j)) || []) {
             const rj2 = v2 >> 1, ej = v2 & 1;
             if (rj2 === ri2) continue;
             const qj = ej ? rStart[rj2] + rCount[rj2] - 1 : rStart[rj2];
-            if (Math.hypot(px2[qj] - x, py2[qj] - y) > 0.6) continue;
+            if (Math.hypot(px3[qj] - x, py2[qj] - y) > 0.6) continue;
             if (other >= 0) many = true;
             other = v2;
             if (link(rj2)) continue;
@@ -18964,11 +18964,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function onOtherWay(reg, lx2, ly2, z, ri2, deckOnly) {
     const gw = reg.gw, cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
     if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return false;
-    const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rCls = reg.rCls;
+    const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rCls = reg.rCls;
     for (let q = reg.gstart[c2]; q < e2; q++) {
       const pi3 = items[q], rj = segR[pi3];
       if (rj === ri2 || rCls[rj] > 15 || deckOnly && !rEnd[rj]) continue;
-      const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+      const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
       if (l2 < 1e-6) continue;
       const ux2 = lx2 - ax3, uy2 = ly2 - ay2, t = (ux2 * dx3 + uy2 * dy3) / l2, tol = 0.3 / Math.sqrt(l2);
       if (t < -tol || t > 1 + tol) continue;
@@ -18979,16 +18979,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return false;
   }
   function pastDeckEnd(reg, ri2, lx2, ly2, joint = DECK_JOINT, strict = reg.rEnd[ri2]) {
-    const a = reg.rStart[ri2], b2 = a + reg.rCount[ri2] - 1, px2 = reg.px, py2 = reg.py, en2 = strict, r = reg.rHw[ri2] + 3;
-    let ux2 = lx2 - px2[a], uy2 = ly2 - py2[a];
+    const a = reg.rStart[ri2], b2 = a + reg.rCount[ri2] - 1, px3 = reg.px, py2 = reg.py, en2 = strict, r = reg.rHw[ri2] + 3;
+    let ux2 = lx2 - px3[a], uy2 = ly2 - py2[a];
     if (ux2 * ux2 + uy2 * uy2 < r * r) {
-      const dx3 = px2[a + 1] - px2[a], dy3 = py2[a + 1] - py2[a], l = Math.hypot(dx3, dy3);
+      const dx3 = px3[a + 1] - px3[a], dy3 = py2[a + 1] - py2[a], l = Math.hypot(dx3, dy3);
       if (l > 1e-6 && (ux2 * dx3 + uy2 * dy3) / l < (en2 & 1 ? 0 : -joint)) return true;
     }
-    ux2 = lx2 - px2[b2];
+    ux2 = lx2 - px3[b2];
     uy2 = ly2 - py2[b2];
     if (ux2 * ux2 + uy2 * uy2 < r * r) {
-      const dx3 = px2[b2] - px2[b2 - 1], dy3 = py2[b2] - py2[b2 - 1], l = Math.hypot(dx3, dy3);
+      const dx3 = px3[b2] - px3[b2 - 1], dy3 = py2[b2] - py2[b2 - 1], l = Math.hypot(dx3, dy3);
       if (l > 1e-6 && (ux2 * dx3 + uy2 * dy3) / l > (en2 & 2 ? 0 : joint)) return true;
     }
     return false;
@@ -18997,12 +18997,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const q = e2 ? reg.rStart[ri2] + reg.rCount[ri2] - 1 : reg.rStart[ri2], lx2 = reg.px[q], ly2 = reg.py[q], gw = reg.gw;
     const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
     if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return 0;
-    const c2 = cy2 * gw + cx2, end2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
+    const c2 = cy2 * gw + cx2, end2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
     const seen = /* @__PURE__ */ new Set();
     for (let k = reg.gstart[c2]; k < end2; k++) {
       const pi3 = items[k], rj = segR[pi3];
       if (rj === ri2 || seen.has(rj) || reg.rCls[rj] > 12 || reg.rTun[rj]) continue;
-      const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+      const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
       let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       if (Math.hypot(lx2 - ax3 - dx3 * t, ly2 - ay2 - dy3 * t) <= 1) seen.add(rj);
@@ -19067,28 +19067,28 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return { n: n6, m, d, inv: 1 / steps2, off };
   }
   function clearLawrenceRamp(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
     const x = 209646.8 - reg.x0, y = 165371.4 - reg.y0;
     if (x < -RM || y < -RM || x > RS5 + RM || y > RS5 + RM) return false;
     let deck2 = -1, approach2 = -1;
     for (let i = 0; i < reg.nRoads; i++) {
       if (rCls[i] !== 0 || rCount[i] < 2 || rTun[i]) continue;
       const a2 = rStart[i], b3 = a2 + rCount[i] - 1, q = rEnd[i] ? b3 : a2;
-      if (Math.hypot(px2[q] - x, py2[q] - y) > 0.25 || Math.abs(pz[q] - 24.4) > 0.3) continue;
+      if (Math.hypot(px3[q] - x, py2[q] - y) > 0.25 || Math.abs(pz[q] - 24.4) > 0.3) continue;
       if (rEnd[i]) deck2 = b3;
       else approach2 = a2;
     }
     if (deck2 < 0 || approach2 < 0) return false;
-    const a = approach2, b2 = a + 1, dx3 = px2[b2] - px2[a], dy3 = py2[b2] - py2[a], d = Math.hypot(dx3, dy3);
-    const u = px2[deck2] - px2[deck2 - 1], v2 = py2[deck2] - py2[deck2 - 1];
+    const a = approach2, b2 = a + 1, dx3 = px3[b2] - px3[a], dy3 = py2[b2] - py2[a], d = Math.hypot(dx3, dy3);
+    const u = px3[deck2] - px3[deck2 - 1], v2 = py2[deck2] - py2[deck2 - 1];
     if (d < 30 || dy3 < 28 || Math.abs(dx3 / d - 0.244) > 0.03 || u * dx3 + v2 * dy3 < 0.998 * Math.hypot(u, v2) * d || Math.abs(pz[b2] - pz[a]) > 0.8) return false;
     const t = 26 / d;
-    const X4 = px2[a] + t * dx3, Y5 = py2[a] + t * dy3, Z2 = pz[a] + t * (pz[b2] - pz[a]);
-    px2[deck2] = px2[a] = X4;
+    const X4 = px3[a] + t * dx3, Y5 = py2[a] + t * dy3, Z2 = pz[a] + t * (pz[b2] - pz[a]);
+    px3[deck2] = px3[a] = X4;
     py2[deck2] = py2[a] = Y5;
     pz[deck2] = pz[a] = Z2;
-    cum[deck2] = cum[deck2 - 1] + Math.hypot(X4 - px2[deck2 - 1], Y5 - py2[deck2 - 1]);
-    cum[a] = cum[b2] - Math.hypot(X4 - px2[b2], Y5 - py2[b2]);
+    cum[deck2] = cum[deck2 - 1] + Math.hypot(X4 - px3[deck2 - 1], Y5 - py2[deck2 - 1]);
+    cum[a] = cum[b2] - Math.hypot(X4 - px3[b2], Y5 - py2[b2]);
     return true;
   }
   function pairedGrade(reg, road5, mx2, my2, z) {
@@ -19103,8 +19103,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return mix(z, target2, 1 - smoothstep(4, 16, Math.abs(s31)));
   }
   function joinHighwayGrades(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
-    const matches = (q, x, y, z) => Math.hypot(px2[q] + reg.x0 - x, py2[q] + reg.y0 - y, pz[q] - z) < 0.075;
+    const { px: px3, py: py2, pz, rStart, rCount, rCls, rEnd, rTun, cum } = reg;
+    const matches = (q, x, y, z) => Math.hypot(px3[q] + reg.x0 - x, py2[q] + reg.y0 - y, pz[q] - z) < 0.075;
     function find(cls, n6, x, y, z, u, v2, h, deck2 = false, tunnel2 = false) {
       if (x - reg.x0 < -RM || y - reg.y0 < -RM || x - reg.x0 > RS5 + RM || y - reg.y0 > RS5 + RM) return -1;
       for (let i = 0; i < reg.nRoads; i++) {
@@ -19115,8 +19115,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return -1;
     }
     function project4(q, a) {
-      const dx3 = px2[a + 1] - px2[a], dy3 = py2[a + 1] - py2[a];
-      const t = clamp2(((px2[q] - px2[a]) * dx3 + (py2[q] - py2[a]) * dy3) / (dx3 * dx3 + dy3 * dy3), 0, 1);
+      const dx3 = px3[a + 1] - px3[a], dy3 = py2[a + 1] - py2[a];
+      const t = clamp2(((px3[q] - px3[a]) * dx3 + (py2[q] - py2[a]) * dy3) / (dx3 * dx3 + dy3 * dy3), 0, 1);
       return mix(pz[a], pz[a + 1], t);
     }
     const d02 = find(0, 13, 199830.4, 124650.35, 27.6, 199577.5, 124458.2, 27.1, true);
@@ -19126,10 +19126,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const a1 = find(1, 8, 199994.85, 124730.655, 26.45, 199827.15, 124655.305, 27.75);
       if (d1 >= 0 && a02 >= 0 && a1 >= 0 && matches(d02 + 1, 199815.2, 124641.85, 28.05) && matches(d1 + 1, 199808.12, 124644.12, 28.25) && matches(a02 + 5, 199851.5, 124661.6, 27) && matches(a1 + 6, 199854.25, 124669.5, 27.1)) {
         let side3 = function(q, i) {
-          const X4 = px2[i] - px2[q], Y5 = py2[i] - py2[q], s31 = -ny2 * X4 + nx3 * Y5;
+          const X4 = px3[i] - px3[q], Y5 = py2[i] - py2[q], s31 = -ny2 * X4 + nx3 * Y5;
           return { z: pz[q], grade: (pz[i] - pz[q]) / s31, cross: (nx3 * X4 + ny2 * Y5) / s31 };
         };
-        const x = px2[d02], y = py2[d02], dx3 = px2[d1] - x, dy3 = py2[d1] - y, width4 = Math.hypot(dx3, dy3), nx3 = dx3 / width4, ny2 = dy3 / width4;
+        const x = px3[d02], y = py2[d02], dx3 = px3[d1] - x, dy3 = py2[d1] - y, width4 = Math.hypot(dx3, dy3), nx3 = dx3 / width4, ny2 = dy3 / width4;
         reg.rimPair = {
           roads: [d02, d1, a02, a1].map((q) => reg.segR[q]),
           x: x + reg.x0,
@@ -19144,7 +19144,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     function fan(joint, ...starts2) {
       const roads = starts2.map((a) => reg.segR[a]);
-      const group = { roads, x: px2[joint] + reg.x0, y: py2[joint] + reg.y0 };
+      const group = { roads, x: px3[joint] + reg.x0, y: py2[joint] + reg.y0 };
       reg.junctionFans ?? (reg.junctionFans = /* @__PURE__ */ new Map());
       for (const road5 of roads) reg.junctionFans.set(road5, group);
     }
@@ -19167,12 +19167,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const over = find(1, 19, 87684.9, 99248.5, 22.4, 87512.7, 99557.1, 18.3);
       if (road5 >= 0 && over >= 0 && matches(tube + 11, 87668.1, 99294.16, 20.9) && matches(road5 + 1, 87653.92, 99316.26, 18.1) && matches(road5 + 2, 87650.3, 99322.44, 17.55) && matches(over + 6, 87664.3, 99302.65, 22.4) && matches(over + 7, 87660.3, 99317.5, 22.05)) {
         const b2 = tube + 12;
-        for (const plane of [px2, py2, pz]) {
+        for (const plane of [px3, py2, pz]) {
           const left2 = plane[road5 + 1], right2 = plane[road5 + 2];
           plane[b2] = plane[road5] = mix(left2, right2, 0.5);
           plane[road5 + 1] = mix(left2, right2, 0.75);
         }
-        cum[b2] = cum[b2 - 1] + Math.hypot(px2[b2] - px2[b2 - 1], py2[b2] - py2[b2 - 1]);
+        cum[b2] = cum[b2 - 1] + Math.hypot(px3[b2] - px3[b2 - 1], py2[b2] - py2[b2 - 1]);
         cum[road5] = mix(cum[road5 + 1], cum[road5 + 2], 0.5);
         cum[road5 + 1] = mix(cum[road5], cum[road5 + 2], 0.5);
       }
@@ -19198,12 +19198,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         const a = entry + 10, b2 = entry + 13, L2 = cum[b2] - cum[a], grade = 0.0995;
         const crest = cum[a] + (pz[b2] - pz[a]) / grade;
-        const straight = (j) => Math.abs((px2[j] - px2[a]) * (py2[b2] - py2[a]) - (py2[j] - py2[a]) * (px2[b2] - px2[a])) < 0.02 * L2;
+        const straight = (j) => Math.abs((px3[j] - px3[a]) * (py2[b2] - py2[a]) - (py2[j] - py2[a]) * (px3[b2] - px3[a])) < 0.02 * L2;
         if (crest - 1 > cum[b2 - 1] && crest + 1 < cum[b2] && matches(a + 1, 154843.01, 120055.64, 161.6) && straight(a + 1) && straight(a + 2)) {
           for (let q = a + 1; q < b2; q++) {
             cum[q] = crest + (q === a + 1 ? -1 : 1);
             const t = (cum[q] - cum[a]) / L2;
-            px2[q] = mix(px2[a], px2[b2], t);
+            px3[q] = mix(px3[a], px3[b2], t);
             py2[q] = mix(py2[a], py2[b2], t);
           }
           pz[a + 1] = pz[a] + grade * (cum[a + 1] - cum[a]);
@@ -19237,7 +19237,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
         const turn2 = [0];
         for (let q = a; q < b2; q++) {
-          const ux2 = px2[q] - px2[q - 1], uy2 = py2[q] - py2[q - 1], vx2 = px2[q + 1] - px2[q], vy2 = py2[q + 1] - py2[q];
+          const ux2 = px3[q] - px3[q - 1], uy2 = py2[q] - py2[q - 1], vx2 = px3[q + 1] - px3[q], vy2 = py2[q + 1] - py2[q];
           const d = Math.hypot(ux2, uy2) * Math.hypot(vx2, vy2) + ux2 * vx2 + uy2 * vy2;
           turn2.push(d > 0.01 ? (ux2 * vy2 - uy2 * vx2) / d : 0);
         }
@@ -19303,14 +19303,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // Route 3 beneath Route 28
   ];
   function separateCrossings(reg) {
-    const { px: px2, py: py2, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
+    const { px: px3, py: py2, pz, rStart, rCount, rCls, rFlags, rEnd, rTun } = reg;
     for (const [cls, n6, x, y, z, u, v2, h, kind] of crossings) {
       const X4 = x - reg.x0, Y5 = y - reg.y0;
       if (X4 < -RM || Y5 < -RM || X4 > RS5 + RM || Y5 > RS5 + RM) continue;
       for (let i = 0; i < reg.nRoads; i++) {
         if (rEnd[i] || rTun[i] || rCount[i] !== n6 || rCls[i] !== cls) continue;
         const a = rStart[i], b2 = a + n6 - 1;
-        if (Math.hypot(px2[a] - X4, py2[a] - Y5, pz[a] - z) > 0.09 || Math.hypot(px2[b2] + reg.x0 - u, py2[b2] + reg.y0 - v2, pz[b2] - h) > 0.09) continue;
+        if (Math.hypot(px3[a] - X4, py2[a] - Y5, pz[a] - z) > 0.09 || Math.hypot(px3[b2] + reg.x0 - u, py2[b2] + reg.y0 - v2, pz[b2] - h) > 0.09) continue;
         rFlags[i] |= kind;
         if (kind === 2) {
           rEnd[i] = 4;
@@ -19323,7 +19323,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
   }
   function joinTunnelForks(reg) {
-    const { rTun, rCls, rStart, rCount, px: px2, py: py2, pz, cum } = reg;
+    const { rTun, rCls, rStart, rCount, px: px3, py: py2, pz, cum } = reg;
     for (const [x, y, counts] of [[216583.85, 127009.1, [9, 12, 13]], [216484.8, 125939.1, [11, 14, 21]]]) {
       const X4 = x - reg.x0, Y5 = y - reg.y0;
       if (X4 < -RM || Y5 < -RM || X4 > RS5 + RM || Y5 > RS5 + RM) continue;
@@ -19331,7 +19331,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let i = 0; i < reg.nRoads; i++) {
         if (!rTun[i] || rCls[i] !== 1 || !counts.includes(rCount[i])) continue;
         const a = rStart[i], b2 = a + rCount[i] - 1;
-        for (const q of [a, b2]) if (Math.hypot(px2[q] - X4, py2[q] - Y5) < 0.06)
+        for (const q of [a, b2]) if (Math.hypot(px3[q] - X4, py2[q] - Y5) < 0.06)
           branches.push({ a, b: b2, q, i, n: rCount[i], z: pz[q], len: Math.min(65, cum[b2] - cum[a]) });
       }
       if (branches.length !== 3 || counts.some((n6) => !branches.some((r) => r.n === n6))) continue;
@@ -19365,7 +19365,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return mix(z, H2 / W3, (1 - smoothstep(15, 20, range3)) * (1 - smoothstep(0.6, 2, nr2.d - nr2.hw)));
   }
   function highwayBed(reg, lx2, ly2, main, scratch2) {
-    const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
+    const { px: px3, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
     const cell5 = Math.floor((ly2 + RM) / RCELL) * gw + Math.floor((lx2 + RM) / RCELL);
     const end2 = gstart[cell5 + 1], ids2 = scratch2.ids, ds2 = scratch2.ds, zs = scratch2.zs;
     const caps = scratch2.caps;
@@ -19373,8 +19373,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let k = gstart[cell5]; k < end2; k++) {
       const j = gitems[k], i = segR[j];
       if (rCls[i] > 9 || rEnd[i] || rTun[i]) continue;
-      const hw = rHw[i], dx3 = px2[j + 1] - px2[j], dy3 = py2[j + 1] - py2[j];
-      const x = lx2 - px2[j], y = ly2 - py2[j];
+      const hw = rHw[i], dx3 = px3[j + 1] - px3[j], dy3 = py2[j + 1] - py2[j];
+      const x = lx2 - px3[j], y = ly2 - py2[j];
       if (x < Math.min(0, dx3) - hw || x > Math.max(0, dx3) + hw || y < Math.min(0, dy3) - hw || y > Math.max(0, dy3) + hw) continue;
       const dd = dx3 * dx3 + dy3 * dy3;
       if (dd < 1e-4) continue;
@@ -19424,7 +19424,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return weight2 > 1e-8 ? height2 / weight2 : main.z;
   }
   function medianGrade(reg, lx2, ly2, main, z) {
-    const { px: px2, py: py2, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
+    const { px: px3, py: py2, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
     const i0 = main.road, edge8 = main.d - main.hw;
     if (main.side !== -1 || !(rFlags[i0] & 1) || main.hw < 3.4 || edge8 < -1.2 || edge8 > 1.6 || Math.abs(z - main.z) > 5e-3) return z;
     const cell5 = Math.floor((ly2 + RM) / RCELL) * gw + Math.floor((lx2 + RM) / RCELL);
@@ -19432,8 +19432,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     for (let k = gstart[cell5]; k < gstart[cell5 + 1]; k++) {
       const j = gitems[k], i = segR[j];
       if (i === i0 || rCls[i] !== rCls[i0] || rEnd[i] || rTun[i] || !(rFlags[i] & 1) || rHw[i] < 3.4) continue;
-      const dx3 = px2[j + 1] - px2[j], dy3 = py2[j + 1] - py2[j];
-      const x = lx2 - px2[j], y = ly2 - py2[j], l2 = dx3 * dx3 + dy3 * dy3;
+      const dx3 = px3[j + 1] - px3[j], dy3 = py2[j + 1] - py2[j];
+      const x = lx2 - px3[j], y = ly2 - py2[j], l2 = dx3 * dx3 + dy3 * dy3;
       const dot5 = dx3 * main.tx + dy3 * main.ty;
       if (l2 < 0.01 || dot5 >= 0 || dot5 * dot5 < 0.94 * l2 || x * dy3 >= y * dx3) continue;
       const t = clamp2((x * dx3 + y * dy3) / l2, 0, 1);
@@ -20082,7 +20082,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // nearest edge there, can have a point on its paving only if that is under r, and is within 12 m (crossingAt) only under
     // 12 + r; and the streets' own nearest edge (_nr.u) is sought among the streets alone
     _setOut(reg, items, a, e2, lx2, ly2, r, K) {
-      const px2 = reg.px, py2 = reg.py, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun, rCls = reg.rCls;
+      const px3 = reg.px, py2 = reg.py, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun, rCls = reg.rCls;
       if (!K || K.room < e2 - a) {
         const room = Math.max(32, e2 - a);
         K = { room, n: 0, reg: null, li: new Int32Array(room), k: new Int32Array(room * 2), f: new Float64Array(room * 7), ed: new Float64Array(room) };
@@ -20092,7 +20092,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let q = a; q < e2; q++) {
         const pi3 = items[q], ri2 = segR[pi3];
         if (rTun[ri2] || rEnd[ri2] !== 0) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3, ux2 = lx2 - ax3, uy2 = ly2 - ay2;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3, ux2 = lx2 - ax3, uy2 = ly2 - ay2;
         let t = l2 > 0 ? (ux2 * dx3 + uy2 * dy3) / l2 : 0;
         const over = sqEnd && sqEnd[pi3] && (t < 0 ? sqEnd[pi3] & 1 : t > 1 && sqEnd[pi3] & 2) ? (t < 0 ? -t : t - 1) * Math.sqrt(l2) : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
@@ -20108,8 +20108,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let i = 0; i < n6; i++) {
         const pi3 = li[i], ri2 = segR[pi3], cl = rCls[ri2];
         if (!(ed2[i] < near2 || cl < 14 && ed2[i] < street)) continue;
-        const p = m * 7, dx3 = px2[pi3 + 1] - px2[pi3], dy3 = py2[pi3 + 1] - py2[pi3];
-        f3[p] = px2[pi3];
+        const p = m * 7, dx3 = px3[pi3 + 1] - px3[pi3], dy3 = py2[pi3 + 1] - py2[pi3];
+        f3[p] = px3[pi3];
         f3[p + 1] = py2[pi3];
         f3[p + 2] = dx3;
         f3[p + 3] = dy3;
@@ -20207,7 +20207,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // list, count ways within 12 m).  So nearestRoadIn's answer at such a point is nearestRoad's wherever that is under
     // lim, and with it the edge of all the streets' paving (_nr.u) wherever that is under near
     nearCands(reg, c2, qx2, qy2, lim, near2, r, out) {
-      const lx2 = qx2 - reg.x0, ly2 = qy2 - reg.y0, e2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
+      const lx2 = qx2 - reg.x0, ly2 = qy2 - reg.y0, e2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
       const L2 = lim + r + 1;
       if (!this._ncE || this._ncE.length < out.length) this._ncE = new Float32Array(out.length);
       const ed2 = this._ncE;
@@ -20215,7 +20215,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let q = reg.gstart[c2]; q < e2; q++) {
         const pi3 = items[q], ri2 = segR[pi3];
         if (rTun[ri2] || rEnd[ri2] !== 0) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         const ux2 = lx2 - ax3, uy2 = ly2 - ay2;
         let t = l2 > 0 ? (ux2 * dx3 + uy2 * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
@@ -20247,11 +20247,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     tunnelWithin(mx2, my2, r, lim) {
       const reg = this.regionAt(mx2, my2), c2 = reg && reg.nTun ? this.cellOf(reg, mx2, my2) : -1;
       if (c2 < 0) return !!(reg && reg.nTun);
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, px2 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, px3 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
       for (let q = reg.gstart[c2]; q < reg.gstart[c2 + 1]; q++) {
         const pi3 = items[q], ri2 = segR[pi3];
         if (!reg.rTun[ri2]) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3, ux2 = lx2 - ax3, uy2 = ly2 - ay2, w = lim + r + reg.rHw[ri2] + 1 + WALL_GAP;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3, ux2 = lx2 - ax3, uy2 = ly2 - ay2, w = lim + r + reg.rHw[ri2] + 1 + WALL_GAP;
         let t = l2 > 0 ? (ux2 * dx3 + uy2 * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ux2 - dx3 * t, ey2 = uy2 - dy3 * t;
@@ -20275,7 +20275,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, gw = reg.gw;
       const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return 1e9;
-      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
+      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, rTun = reg.rTun;
       let best = 1e9, bi2 = -1, bt2 = 0, bd2 = 0, bside = 1, bon = false, bz = -1e9, bpr = 99, umin = 1e9, bcls = 99, firstRoad = -1, shared = false, highway = false;
       const rCls = reg.rCls, sqEnd = deck2 || tun ? null : reg.sqEnd;
       for (let q = li ? 0 : reg.gstart[c2]; q < e2; q++) {
@@ -20283,7 +20283,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (rTun[ri3] ? !tun : tun || en2 !== 0 !== deck2) continue;
         if (rCls[ri3] > maxCls) continue;
         if (reg.frenchRiver && (ri3 === 253 || ri3 === 1450) && inGreatOpening(mx2, my2)) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx4 = px2[pi3 + 1] - ax3, dy4 = py2[pi3 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx4 = px3[pi3 + 1] - ax3, dy4 = py2[pi3 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
         const ux2 = lx2 - ax3, uy2 = ly2 - ay2;
         let t = l2 > 0 ? (ux2 * dx4 + uy2 * dy4) / l2 : 0;
         if (deck2 && !tun && (t < 0 && en2 & 1 && pi3 === reg.rStart[ri3] || t > 1 && en2 & 2 && pi3 + 2 === reg.rStart[ri3] + reg.rCount[ri3])) continue;
@@ -20322,7 +20322,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       o.hwOverlap = shared && highway;
       o.u = umin;
       if (bi2 < 0) return 1e9;
-      const dx3 = px2[bi2 + 1] - px2[bi2], dy3 = py2[bi2 + 1] - py2[bi2], len2 = Math.hypot(dx3, dy3), il = len2 > 0 ? 1 / len2 : 0, ri2 = segR[bi2];
+      const dx3 = px3[bi2 + 1] - px3[bi2], dy3 = py2[bi2 + 1] - py2[bi2], len2 = Math.hypot(dx3, dy3), il = len2 > 0 ? 1 / len2 : 0, ri2 = segR[bi2];
       o.d = bd2;
       o.road = ri2;
       o.reg = reg;
@@ -20644,12 +20644,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, gw = reg.gw;
       const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return o;
-      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, pz = reg.pz, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls;
+      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, pz = reg.pz, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls;
       const mine = ROAD_RANK[rCls[nr2.road]];
       for (let q = li ? 0 : reg.gstart[c2]; q < e2; q++) {
         const pi3 = items[q], rj = segR[pi3];
         if (rj === nr2.road || rCls[rj] > 12 || reg.rEnd[rj] || reg.rTun[rj]) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         if (l2 < 1e-4) continue;
         const t = ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2;
         if (t < 0 || t > 1) continue;
@@ -20679,13 +20679,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, gw = reg.gw;
       const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return 1e9;
-      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls;
+      const c2 = cy2 * gw + cx2, e2 = li ? ln2 : reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls;
       const mine = ROAD_RANK[rCls[nr2.road]];
       let best = 1e9;
       for (let q = li ? 0 : reg.gstart[c2]; q < e2; q++) {
         const pi3 = items[q], ri2 = segR[pi3];
         if (ri2 === nr2.road || reg.rEnd[ri2] || reg.rTun[ri2] || ROAD_RANK[rCls[ri2]] >= mine) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const edge8 = Math.hypot(lx2 - ax3 - dx3 * t, ly2 - ay2 - dy3 * t) - rHw[ri2];
@@ -20703,13 +20703,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (!reg || nr2.road < 0) return o;
       const K = this._blk && this._blk.size && reg === this.pinned ? this._blockAt(mx2, my2) : null, lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, c2 = K ? 0 : this.cellOf(reg, mx2, my2);
       if (c2 < 0) return o;
-      const li = K ? K.li : reg.gitems, a = K ? 0 : reg.gstart[c2], e2 = K ? K.n : reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, pz = reg.pz, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls, mine = ROAD_RANK[rCls[nr2.road]];
+      const li = K ? K.li : reg.gitems, a = K ? 0 : reg.gstart[c2], e2 = K ? K.n : reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, pz = reg.pz, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls, mine = ROAD_RANK[rCls[nr2.road]];
       for (let q = a; q < e2; q++) {
         const pi3 = li[q], ri2 = segR[pi3], cl = rCls[ri2];
         if (ri2 === nr2.road || cl > 13 || reg.rEnd[ri2] || reg.rTun[ri2]) continue;
         const over = ROAD_RANK[cl] < mine;
         if (!over && (!(cl & 1) || cl > 9 || ROAD_RANK[cl] === mine)) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ax3 + dx3 * t - lx2, ey2 = ay2 + dy3 * t - ly2, d = Math.sqrt(ex2 * ex2 + ey2 * ey2), edge8 = d - rHw[ri2];
@@ -20731,9 +20731,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, gw = reg.gw;
       const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return reg;
-      const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
+      const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, items = reg.gitems, segR = reg.segR;
       for (let q = reg.gstart[c2]; q < e2; q++) {
-        const pi3 = items[q], ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const pi3 = items[q], ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const d = Math.hypot(lx2 - ax3 - dx3 * t, ly2 - ay2 - dy3 * t);
@@ -20885,7 +20885,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // zA, weight wgt there) leaves it; h0: as it was before.  What lies past a retaining wall from the point is held off by it.
     _between(mx2, my2, h, h02, wgt, edge8, nr2, zA, wl2) {
       const reg = nr2.reg, K = this._blk && this._blk.size && reg === this.pinned ? this._blockAt(mx2, my2) : null;
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px2, py: py2, pz, segR, rHw, rCls, rEnd, rTun } = reg;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px3, py: py2, pz, segR, rHw, rCls, rEnd, rTun } = reg;
       let li, a = 0, e2 = 0;
       if (K) {
         li = K.li;
@@ -20901,7 +20901,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let q = a; q < e2; q++) {
         const pi3 = li[q], ri2 = segR[pi3], cl = rCls[ri2], wet = cl === 18 || cl === 19;
         if (ri2 === mine || cl > 15 && !wet || rEnd[ri2] || rTun[ri2]) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, hw = rHw[ri2], far = LEVELS + hw, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, hw = rHw[ri2], far = LEVELS + hw, l2 = dx3 * dx3 + dy3 * dy3;
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         const over = sqEnd && (t < 0 || t > 1) && sqEnd[pi3] & (t < 0 ? 1 : 2) ? (t < 0 ? -t : t - 1) * Math.sqrt(l2) : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
@@ -20924,13 +20924,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     // In front of a wall of banks.js: a slope from the edge of the nearest way on this side of it up to its foot
     _atFoot(mx2, my2, h, reg, wl2) {
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px2, py: py2, pz, segR, rHw, rCls, rEnd, rTun, gitems } = reg, W3 = this.walls;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px3, py: py2, pz, segR, rHw, rCls, rEnd, rTun, gitems } = reg, W3 = this.walls;
       const c2 = Math.floor((ly2 + RM) / RCELL) * reg.gw + Math.floor((lx2 + RM) / RCELL), e2 = reg.gstart[c2 + 1];
       let best = LEVELS, zB = 0;
       for (let q = reg.gstart[c2]; q < e2; q++) {
         const pi3 = gitems[q], ri2 = segR[pi3], cl = rCls[ri2];
         if (cl > 15 && cl !== 18 && cl !== 19 || rEnd[ri2] || rTun[ri2]) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, hw = rHw[ri2], l2 = dx3 * dx3 + dy3 * dy3, far = best + hw;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, hw = rHw[ri2], l2 = dx3 * dx3 + dy3 * dy3, far = best + hw;
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const qx2 = ax3 + dx3 * t, qy2 = ay2 + dy3 * t, d2 = (lx2 - qx2) * (lx2 - qx2) + (ly2 - qy2) * (ly2 - qy2);
@@ -20949,7 +20949,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, gw = reg.gw;
       const cx2 = Math.floor((lx2 + RM) / RCELL), cy2 = Math.floor((ly2 + RM) / RCELL);
       if (cx2 < 0 || cy2 < 0 || cx2 >= gw || cy2 >= gw) return h;
-      const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px2 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, cum = reg.cum;
+      const c2 = cy2 * gw + cx2, e2 = reg.gstart[c2 + 1], px3 = reg.px, py2 = reg.py, pz = reg.pz, items = reg.gitems, segR = reg.segR, rHw = reg.rHw, rEnd = reg.rEnd, cum = reg.cum;
       const seen = reg.deckCells || (reg.deckCells = new Uint8Array(gw * gw));
       if (!seen[c2]) {
         let any = 1;
@@ -20964,7 +20964,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let q = reg.gstart[c2]; q < e2; q++) {
         const pi3 = items[q], ri2 = segR[pi3], en2 = rEnd[ri2];
         if (!en2) continue;
-        const ax3 = px2[pi3], ay2 = py2[pi3], dx3 = px2[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
+        const ax3 = px3[pi3], ay2 = py2[pi3], dx3 = px3[pi3 + 1] - ax3, dy3 = py2[pi3 + 1] - ay2, l2 = dx3 * dx3 + dy3 * dy3;
         const ux2 = lx2 - ax3, uy2 = ly2 - ay2;
         let t = l2 > 0 ? (ux2 * dx3 + uy2 * dy3) / l2 : 0;
         const a02 = reg.rStart[ri2], b02 = a02 + reg.rCount[ri2] - 1;
@@ -21071,12 +21071,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       o.d = 1e9;
       o.reg = null;
       if (!reg || !(ri2 >= 0) || ri2 >= reg.nRoads) return 1e9;
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px2 = reg.px, py2 = reg.py;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px3 = reg.px, py2 = reg.py;
       let best = 1e18, bi2 = -1, bt2 = 0, bside = 1;
       for (let q = a; q < a + n6 - 1; q++) {
-        const dx4 = px2[q + 1] - px2[q], dy4 = py2[q + 1] - py2[q], l2 = dx4 * dx4 + dy4 * dy4;
+        const dx4 = px3[q + 1] - px3[q], dy4 = py2[q + 1] - py2[q], l2 = dx4 * dx4 + dy4 * dy4;
         if (l2 < 1e-6) continue;
-        const ux2 = lx2 - px2[q], uy2 = ly2 - py2[q];
+        const ux2 = lx2 - px3[q], uy2 = ly2 - py2[q];
         let t = (ux2 * dx4 + uy2 * dy4) / l2;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = ux2 - dx4 * t, ey2 = uy2 - dy4 * t, d2 = ex2 * ex2 + ey2 * ey2;
@@ -21088,7 +21088,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
       if (bi2 < 0) return 1e9;
-      const dx3 = px2[bi2 + 1] - px2[bi2], dy3 = py2[bi2 + 1] - py2[bi2], len2 = Math.hypot(dx3, dy3), il = len2 > 0 ? 1 / len2 : 0;
+      const dx3 = px3[bi2 + 1] - px3[bi2], dy3 = py2[bi2 + 1] - py2[bi2], len2 = Math.hypot(dx3, dy3), il = len2 > 0 ? 1 / len2 : 0;
       o.d = Math.sqrt(best);
       o.road = ri2;
       o.reg = reg;
@@ -21105,17 +21105,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // The height of deck way ri of region reg under (mx, my), or null where the point is off its roadway (more than
     // 0.35 m past its edge) or past one of its rims.
     onWayZ(reg, ri2, mx2, my2) {
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px2 = reg.px, py2 = reg.py, pz = reg.pz, en2 = reg.rEnd[ri2];
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px3 = reg.px, py2 = reg.py, pz = reg.pz, en2 = reg.rEnd[ri2];
       if (pastDeckEnd(reg, ri2, lx2, ly2, 0.3)) return null;
       let best = 1e18, z = null, station = 0;
       for (let q = a; q < a + n6 - 1; q++) {
-        const dx3 = px2[q + 1] - px2[q], dy3 = py2[q + 1] - py2[q], l2 = dx3 * dx3 + dy3 * dy3;
+        const dx3 = px3[q + 1] - px3[q], dy3 = py2[q + 1] - py2[q], l2 = dx3 * dx3 + dy3 * dy3;
         if (l2 < 1e-6) continue;
-        let t = ((lx2 - px2[q]) * dx3 + (ly2 - py2[q]) * dy3) / l2;
+        let t = ((lx2 - px3[q]) * dx3 + (ly2 - py2[q]) * dy3) / l2;
         const tol = en2 & 1 && q === a || en2 & 2 && q === a + n6 - 2 ? 0 : 0.3 / Math.sqrt(l2);
         if (t < -tol && q === a || t > 1 + tol && q === a + n6 - 2) continue;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex2 = lx2 - px2[q] - dx3 * t, ey2 = ly2 - py2[q] - dy3 * t, d2 = ex2 * ex2 + ey2 * ey2;
+        const ex2 = lx2 - px3[q] - dx3 * t, ey2 = ly2 - py2[q] - dy3 * t, d2 = ex2 * ex2 + ey2 * ey2;
         if (d2 < best) {
           best = d2;
           station = reg.cum[q] + Math.sqrt(l2) * t;
@@ -21129,15 +21129,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // 0.35 m past its edge) or past one of its ends (a portal, or a joint's width past where the next tunnel way runs
     // on).  this._tz.edge: the point's distance out from the roadway's edge.
     onTunZ(reg, ri2, mx2, my2) {
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px2 = reg.px, py2 = reg.py, pz = reg.pz;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, a = reg.rStart[ri2], n6 = reg.rCount[ri2], px3 = reg.px, py2 = reg.py, pz = reg.pz;
       if (pastDeckEnd(reg, ri2, lx2, ly2, DECK_JOINT, ~reg.rTunJ[ri2] & 3)) return null;
       let best = 1e18, z = null;
       for (let q = a; q < a + n6 - 1; q++) {
-        const dx3 = px2[q + 1] - px2[q], dy3 = py2[q + 1] - py2[q], l2 = dx3 * dx3 + dy3 * dy3;
+        const dx3 = px3[q + 1] - px3[q], dy3 = py2[q + 1] - py2[q], l2 = dx3 * dx3 + dy3 * dy3;
         if (l2 < 1e-6) continue;
-        let t = ((lx2 - px2[q]) * dx3 + (ly2 - py2[q]) * dy3) / l2;
+        let t = ((lx2 - px3[q]) * dx3 + (ly2 - py2[q]) * dy3) / l2;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        const ex2 = lx2 - px2[q] - dx3 * t, ey2 = ly2 - py2[q] - dy3 * t, d2 = ex2 * ex2 + ey2 * ey2;
+        const ex2 = lx2 - px3[q] - dx3 * t, ey2 = ly2 - py2[q] - dy3 * t, d2 = ex2 * ex2 + ey2 * ey2;
         if (d2 < best) {
           best = d2;
           z = pz[q] + (pz[q + 1] - pz[q]) * t;
@@ -21727,8 +21727,8 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
   // src/masonry.js
   var wallLayers = ["clay", "old_clay", "render", "stone"];
   var side = 1024;
-  function wallArray(px2, n6) {
-    const a = new Rs(px2, n6, n6, wallLayers.length);
+  function wallArray(px3, n6) {
+    const a = new Rs(px3, n6, n6, wallLayers.length);
     a.wrapS = a.wrapT = dr;
     a.minFilter = n6 === 1 ? ye : In;
     a.magFilter = ye;
@@ -21933,15 +21933,15 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         u.uSurveyB.value.set((bx2 - b2) / 50, (by2 - b2) / 50, b2 - top4);
         u.uRoofRing.value.set(a / 4 - far.left, b2 / 4 - far.top, far.left % 4, far.top % 4);
       }
-      const step4 = Math.min(0.12, (now2 - this.last) / 1100);
+      const step5 = Math.min(0.12, (now2 - this.last) / 1100);
       this.last = now2;
       for (const s31 of this.slots) if (s31.ready) {
         const f3 = u.uSurveyOk.value;
-        f3[s31.k] = Math.min(1, f3[s31.k] + step4);
+        f3[s31.k] = Math.min(1, f3[s31.k] + step5);
       }
       for (const s31 of this.roofs) if (s31.ready) {
         const f3 = u.uRoofOk.value;
-        f3[s31.k] = Math.min(1, f3[s31.k] + step4);
+        f3[s31.k] = Math.min(1, f3[s31.k] + step5);
       }
       if (now2 < this.next || now2 < this.retry || this.busy >= 3 || g.paused) return;
       const available = (s31) => !s31.ready && !s31.busy && (!s31.retry || s31.retry < now2);
@@ -22109,10 +22109,10 @@ vec3 octoberFloor(vec4 tissue){
       for (let i = 0; i < 2; i++) {
         ctx.clearRect(0, 0, S2, S2);
         ctx.drawImage(bmp, i * S2, 0, S2, S2, 0, 0, S2, S2);
-        const px2 = ctx.getImageData(0, 0, S2, S2).data;
-        uploadLayer(game2.renderer, tex, px2, first + i);
+        const px3 = ctx.getImageData(0, 0, S2, S2).data;
+        uploadLayer(game2.renderer, tex, px3, first + i);
         await rest();
-        for (let k = 0; k < n6; k++) h[k] = px2[k * 4 + 3];
+        for (let k = 0; k < n6; k++) h[k] = px3[k * 4 + 3];
         slopes(h, S2, i ? 0.32 : 0.4, tilt, i * 2);
         await rest();
       }
@@ -23517,8 +23517,8 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
   var inside = ({ edges }, x, y) => Math.min(...edges.map(([a, b2, c2]) => a * x + b2 * y + c2));
   function walkDistance(x, y) {
     let value = 1e3;
-    for (const [px2, py2, u, v2, d, r] of walks) {
-      const a = x - px2, b2 = y - py2, t = Math.min(d, Math.max(0, a * u + b2 * v2));
+    for (const [px3, py2, u, v2, d, r] of walks) {
+      const a = x - px3, b2 = y - py2, t = Math.min(d, Math.max(0, a * u + b2 * v2));
       value = Math.min(value, Math.hypot(a - t * u, b2 - t * v2) - r);
     }
     return value;
@@ -23614,7 +23614,7 @@ ${ribbons}
   function besideDrive(rows6, mx2, my2) {
     let lawn3 = 0;
     for (const [ax3, ay2, sx3, sy3, h, d, left2, right2] of rows6) {
-      const px2 = mx2 - ax3, py2 = my2 - ay2, x = px2 * sx3 + py2 * sy3, y = Math.abs(px2 * sy3 - py2 * sx3), e2 = Math.abs(x) - h;
+      const px3 = mx2 - ax3, py2 = my2 - ay2, x = px3 * sx3 + py2 * sy3, y = Math.abs(px3 * sy3 - py2 * sx3), e2 = Math.abs(x) - h;
       if (e2 < -0.19 || e2 > 2.28 || y > d + 0.02) continue;
       lawn3 = Math.max(lawn3, (x < 0 ? left2 : right2) * (1 - ease2(d - 0.83, d + 0.02, y)) * ease2(-0.19, -0.011, e2) * (1 - ease2(1.38, 2.28, e2)));
     }
@@ -25574,12 +25574,12 @@ float roadTraffic(vec3 pos) {
     const { pos, nor, mat, surface, poly } = panelKit(lenses2);
     const wheel = { zf: -1.4, zr: 1.36, r: 0.33, x: 0.775, w: 0.23, arch: 0.397 };
     const z02 = -2.31, z1 = 2.31;
-    const samples = [z02, -2.294, -2.27, -2.235, -2.175, -2.113, -2.04, -1.94, -0.94, -0.88, -0.78, -0.62, -0.49, -0.355, -0.278, -0.208, -0.167, -0.147, -0.07, 0.04, 0.19, 0.327, 0.353, 0.445, 0.471, 0.59, 0.679, 0.751, 0.791, 0.812, 0.861, 0.927, 1.68, 1.79, 1.91, 2.08, 2.188, 2.224, 2.254, 2.29, z1];
-    for (const centre2 of [wheel.zf, wheel.zr]) {
-      for (let i = 0; i <= 24; i++) samples.push(centre2 - 0.397 * Math.cos(i * Math.PI / 24));
-      samples.push(centre2 - 0.398, centre2 + 0.398, centre2 - 0.416, centre2 + 0.416);
+    const samples2 = [z02, -2.294, -2.27, -2.235, -2.175, -2.113, -2.04, -1.94, -0.94, -0.88, -0.78, -0.62, -0.49, -0.355, -0.278, -0.208, -0.167, -0.147, -0.07, 0.04, 0.19, 0.327, 0.353, 0.445, 0.471, 0.59, 0.679, 0.751, 0.791, 0.812, 0.861, 0.927, 1.68, 1.79, 1.91, 2.08, 2.188, 2.224, 2.254, 2.29, z1];
+    for (const centre3 of [wheel.zf, wheel.zr]) {
+      for (let i = 0; i <= 24; i++) samples2.push(centre3 - 0.397 * Math.cos(i * Math.PI / 24));
+      samples2.push(centre3 - 0.398, centre3 + 0.398, centre3 - 0.416, centre3 + 0.416);
     }
-    const Z2 = [...new Set(samples)].sort((a, b2) => a - b2), last = Z2.length - 1;
+    const Z2 = [...new Set(samples2)].sort((a, b2) => a - b2), last = Z2.length - 1;
     const U = [-1, -0.975, -0.94, -0.883, -0.813, -0.68, -0.54, -0.32, 0, 0.32, 0.54, 0.68, 0.813, 0.883, 0.94, 0.975, 1];
     const topPoint = (u, z) => {
       const x = u * inset(z), y = crown(x, z);
@@ -26077,13 +26077,13 @@ float roadTraffic(vec3 pos) {
     function billows(n6) {
       const field2 = new Float32Array(count), width4 = size2 / n6, radius4 = width4 * 1.04;
       for (let z = 0; z < n6; z++) for (let y = 0; y < n6; y++) for (let x = 0; x < n6; x++) {
-        const px2 = (x + random()) * width4, py2 = (y + random()) * width4, pz = (z + random()) * width4;
+        const px3 = (x + random()) * width4, py2 = (y + random()) * width4, pz = (z + random()) * width4;
         for (let k = Math.ceil(pz - radius4); k <= pz + radius4; k++) for (let j = Math.ceil(py2 - radius4); j <= py2 + radius4; j++) {
           const rr2 = 1 - ((k - pz) ** 2 + (j - py2) ** 2) / (radius4 * radius4);
           if (rr2 <= 0) continue;
           const base3 = ((k + size2) % size2 * size2 + (j + size2) % size2) * size2, dx3 = radius4 * Math.sqrt(rr2);
-          for (let i = Math.ceil(px2 - dx3); i <= px2 + dx3; i++) {
-            const ix2 = base3 + (i + size2) % size2, d2 = rr2 - ((i - px2) / radius4) ** 2;
+          for (let i = Math.ceil(px3 - dx3); i <= px3 + dx3; i++) {
+            const ix2 = base3 + (i + size2) % size2, d2 = rr2 - ((i - px3) / radius4) ** 2;
             if (d2 > field2[ix2]) field2[ix2] = d2;
           }
         }
@@ -27246,9 +27246,9 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         for (let i = 0; i < sides3; i++) {
           const angle3 = i * TAU / sides3 + 0.17 + 0.15 * Math.sin(k * 1.2);
           const r = radius4 * (0.89 + 0.11 * Math.sin(i * 2.1 + k * 0.8));
-          const px2 = Math.cos(angle3) * r + 0.045 * Math.sin(k * 0.7), pz = Math.sin(angle3) * r + 0.045 * Math.cos(k * 1.1);
+          const px3 = Math.cos(angle3) * r + 0.045 * Math.sin(k * 0.7), pz = Math.sin(angle3) * r + 0.045 * Math.cos(k * 1.1);
           const shade = 0.74 + 0.23 * (y - 3.25) / 11.15;
-          row.push(this.vertex(V2(px2, y + radius4 * 0.092 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
+          row.push(this.vertex(V2(px3, y + radius4 * 0.092 * Math.sin(i * 2.4 + k), pz), V2(0, 0, 0), [0.022 * shade, 0.052 * shade, 0.026 * shade], 1));
         }
         rings.push(row);
       }
@@ -28165,10 +28165,10 @@ vec3 farBough(vec3 p, float d, float pine) {
       const side3 = axis.clone().cross(V4(0, 1, 0)).normalize();
       side3.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
       const normal4 = V4(end2.x, 0.8, end2.z).normalize();
-      const half2 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
+      const half3 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
       for (let k = 0; k < 4; k++) {
         const j = i * 4 + k;
-        const p = (k >= 2 ? end2 : start2).clone().addScaledVector(side3, (k % 2 ? 1 : -1) * half2);
+        const p = (k >= 2 ? end2 : start2).clone().addScaledVector(side3, (k % 2 ? 1 : -1) * half3);
         if (k >= 2) {
           const shrink = Math.min(1, 3.9 / Math.max(1e-4, Math.hypot(p.x, p.z)));
           p.x *= shrink;
@@ -28302,9 +28302,9 @@ vec3 farBough(vec3 p, float d, float pine) {
     t.rootSerial = ++serial;
     return t.rootPoints = points2;
   }
-  function stamp(dst, n6, step4, ox2, oy2, pts) {
+  function stamp(dst, n6, step5, ox2, oy2, pts) {
     for (let j = 0; j < pts.length; j += 3) {
-      const x = (pts[j] + ox2) / step4 - 0.5, y = (pts[j + 1] + oy2) / step4 - 0.5;
+      const x = (pts[j] + ox2) / step5 - 0.5, y = (pts[j + 1] + oy2) / step5 - 0.5;
       if (x < -2 || y < -2 || x > n6 + 1 || y > n6 + 1) continue;
       const sx3 = Math.round(x * 32), sy3 = Math.round(y * 32);
       const band4 = pts[j + 2];
@@ -38221,7 +38221,7 @@ void main() {
 }`
   );
   var Turf = class {
-    constructor(terrain, half2) {
+    constructor(terrain, half3) {
       this.scene = terrain.scene;
       this.ready = false;
       this.strips = stripGeometry();
@@ -38231,7 +38231,7 @@ void main() {
         side: Bn,
         alphaToCoverage: true,
         vertexShader: VS2,
-        fragmentShader: FS2.replace("${HALF}", half2.toFixed(3))
+        fragmentShader: FS2.replace("${HALF}", half3.toFixed(3))
       });
     }
     picture(t) {
@@ -39104,13 +39104,13 @@ void main(){
     t.bolt(0, y, face4);
   }
   function post(t, p) {
-    const half2 = p === 0 || p === 1 || p === 6 ? 0.03 : 0.025;
+    const half3 = p === 0 || p === 1 || p === 6 ? 0.03 : 0.025;
     if (p !== 31) {
-      t.block(zinc, 0, 0.048, 0, half2 * 2 + 0.015, 0.371, half2 * 2 + 0.015);
-      t.block(steel, 0, 0.224, 0, half2 * 2 + 0.019, 0.025, half2 * 2 + 0.019, 0.589);
-      t.bolt(0, 0.171, half2 + 8e-3);
-      t.bolt(0, 0.171, -half2 - 8e-3, -1);
-      t.link(black, [half2, 0.119, 0], [-half2 - 0.021, 0.119, 0], 9e-3, 0.26, 6);
+      t.block(zinc, 0, 0.048, 0, half3 * 2 + 0.015, 0.371, half3 * 2 + 0.015);
+      t.block(steel, 0, 0.224, 0, half3 * 2 + 0.019, 0.025, half3 * 2 + 0.019, 0.589);
+      t.bolt(0, 0.171, half3 + 8e-3);
+      t.bolt(0, 0.171, -half3 - 8e-3, -1);
+      t.link(black, [half3, 0.119, 0], [-half3 - 0.021, 0.119, 0], 9e-3, 0.26, 6);
     }
     if (p === 30) {
       t.block(zinc, 0, 2.529, 0, 0.127, 0.039, 0.058, 0.5);
@@ -39126,8 +39126,8 @@ void main(){
       t.bolt(0, 2.883, 0.018);
       t.bolt(0, 2.883, -0.018, -1);
     } else if (p === 0 || p === 1) {
-      clamp4(t, p === 0 ? 1.889 : 1.876, 0.025, 0.057, half2);
-      clamp4(t, p === 0 ? 2.401 : 2.265, 0.024, 0.057, half2);
+      clamp4(t, p === 0 ? 1.889 : 1.876, 0.025, 0.057, half3);
+      clamp4(t, p === 0 ? 2.401 : 2.265, 0.024, 0.057, half3);
       t.block(zinc, 0, 2.137, -5e-3, 0.062, 0.605, 0.051, 0.36);
       for (const u of [-1, 1]) t.block(steel, u * 0.028, 2.139, -0.037, 9e-3, 0.596, 0.02, 0.48);
     } else if (p === 36) {
@@ -39137,7 +39137,7 @@ void main(){
     } else if (p === 4) {
       t.bolt(0, 2.95, 0.084);
     } else if (p === 6) {
-      for (const y of [2.219, 2.663]) clamp4(t, y, 0.029, 0.054, half2);
+      for (const y of [2.219, 2.663]) clamp4(t, y, 0.029, 0.054, half3);
       t.block(ink, 0, 2.546, 0.053, 0.116, 0.117, 7e-3, 0.24);
       for (const s31 of [-1, 1]) {
         t.block(white, s31 * 0.027, 2.553, 0.057, 0.049, 0.044, 5e-3);
@@ -39676,7 +39676,7 @@ void main(){
       south5 = Math.min(south5, y);
       north10 = Math.max(north10, y);
     }
-    function nearby(x, y, r, callback) {
+    function nearby2(x, y, r, callback) {
       if (x + r < west4 || x - r > east10 || y + r < south5 || y - r > north10) return;
       const x02 = Math.floor((x - r) / cell2), x1 = Math.floor((x + r) / cell2);
       const y02 = Math.floor((y - r) / cell2), y1 = Math.floor((y + r) / cell2);
@@ -39690,7 +39690,7 @@ void main(){
     }
     function match(x, y, h, limit4 = 1.52) {
       let closest, dist = 4.2 ** 2;
-      nearby(x, y, 4.2, (post3, d) => {
+      nearby2(x, y, 4.2, (post3, d) => {
         if (d <= dist && Math.abs(h - post3.h) < limit4) {
           closest = post3;
           dist = d;
@@ -39698,7 +39698,7 @@ void main(){
       });
       return closest;
     }
-    return { models: geo.models, sites: sites2, count, nearby, match, west: west4, east: east10, north: north10, south: south5 };
+    return { models: geo.models, sites: sites2, count, nearby: nearby2, match, west: west4, east: east10, north: north10, south: south5 };
   }
   async function loadPosts() {
     if (typeof DecompressionStream === "undefined") return;
@@ -40124,9 +40124,9 @@ void main(){
     g.fillStyle = c2;
     g.fill();
   }
-  function text(g, t, c2, x, y, px2, width4, weight2 = 700, pad = 0) {
+  function text(g, t, c2, x, y, px3, width4, weight2 = 700, pad = 0) {
     g.fillStyle = c2;
-    g.font = weight2 + " " + px2 + "px Arial, sans-serif";
+    g.font = weight2 + " " + px3 + "px Arial, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";
     if (pad && "letterSpacing" in g) g.letterSpacing = pad + "px";
@@ -40174,8 +40174,8 @@ void main(){
       const w = Math.min(132, Math.max(ry2 * 2.06, number.length * ry2 * 1.26));
       box(g, ink2, 80 - w * 0.5, cy2 - ry2, w, ry2 * 2, ry2);
       text(g, number, paper, 80, cy2 + 1, ry2 * 1.71, w * 0.788, 800);
-      const pieces3 = lines(head), step4 = Math.min(n6 === 1 ? 32 : pieces3.length === 1 ? 24 : 20, h * 0.427 / pieces3.length);
-      pieces3.forEach((v2, j) => text(g, v2, ink2, 80, y + h * (n6 === 1 ? 0.701 : 0.755) + (j - (pieces3.length - 1) * 0.5) * step4, step4, 149));
+      const pieces3 = lines(head), step5 = Math.min(n6 === 1 ? 32 : pieces3.length === 1 ? 24 : 20, h * 0.427 / pieces3.length);
+      pieces3.forEach((v2, j) => text(g, v2, ink2, 80, y + h * (n6 === 1 ? 0.701 : 0.755) + (j - (pieces3.length - 1) * 0.5) * step5, step5, 149));
     }
     if (total > 4) {
       box(g, ink2, 1, 308, 158, 53);
@@ -41298,11 +41298,11 @@ void main(){
       const a = j * m + i, b2 = a + 1, c2 = a + m;
       for (let t = 0; t < 2; t++) {
         const p = t ? b2 + m : a;
-        const px2 = loc[2 * p], py2 = loc[2 * p + 1];
-        const bx2 = loc[2 * b2] - px2, by2 = loc[2 * b2 + 1] - py2, cx2 = loc[2 * c2] - px2, cy2 = loc[2 * c2 + 1] - py2;
+        const px3 = loc[2 * p], py2 = loc[2 * p + 1];
+        const bx2 = loc[2 * b2] - px3, by2 = loc[2 * b2 + 1] - py2, cx2 = loc[2 * c2] - px3, cy2 = loc[2 * c2 + 1] - py2;
         const det = bx2 * cy2 - by2 * cx2;
         if (Math.abs(det) < 1e-4) continue;
-        const u = ((x - px2) * cy2 - (y - py2) * cx2) / det, v2 = (bx2 * (y - py2) - by2 * (x - px2)) / det;
+        const u = ((x - px3) * cy2 - (y - py2) * cx2) / det, v2 = (bx2 * (y - py2) - by2 * (x - px3)) / det;
         if (u < -1e-4 || v2 < -1e-4 || u + v2 > 1.0001) continue;
         for (let d = 0; d < 3; d++) out[d] = (1 - u - v2) * pos[p * 3 + d] + u * pos[b2 * 3 + d] + v2 * pos[c2 * 3 + d];
         if (out.length > 3) {
@@ -41371,7 +41371,7 @@ void main(){
   var fbm32 = (x, y) => vnoise(x, y) * 0.57 + vnoise(x * 2.13 + 17.3, y * 2.13 + 17.3) * 0.29 + vnoise(x * 4.31 + 5.1, y * 4.31 + 5.1) * 0.14;
   var worn = (s31, a) => s31 > -9e3 && fbm32(s31 * 0.9 + 11, a * 0.9 + 11) + 0.26 * Math.max(0, 1 - a / 0.22) > 0.72;
   function plantStrips(c2, walks2, ix2, iy2, level2, avoid, sod) {
-    const x02 = ix2 * edge2, y02 = iy2 * edge2, step4 = edge2 / cols, taken = new Uint8Array(cols * cols), P5 = new Float64Array(9), U = new Float64Array(6);
+    const x02 = ix2 * edge2, y02 = iy2 * edge2, step5 = edge2 / cols, taken = new Uint8Array(cols * cols), P5 = new Float64Array(9), U = new Float64Array(6);
     for (const t of walks2) {
       const list2 = strips(t).get(iy2 * 32768 + ix2);
       if (!list2) continue;
@@ -41388,12 +41388,12 @@ void main(){
         }
         const bx2 = U[2] - U[0], by2 = U[3] - U[1], dx3 = U[4] - U[0], dy3 = U[5] - U[1], det = bx2 * dy3 - by2 * dx3;
         if (Math.abs(det) < 1e-4) continue;
-        const i0 = Math.max(0, Math.floor(Math.min(U[0], U[2], U[4]) / step4)), i1 = Math.min(cols - 1, Math.floor(Math.max(U[0], U[2], U[4]) / step4));
-        const j02 = Math.max(0, Math.floor(Math.min(U[1], U[3], U[5]) / step4)), j1 = Math.min(cols - 1, Math.floor(Math.max(U[1], U[3], U[5]) / step4));
+        const i0 = Math.max(0, Math.floor(Math.min(U[0], U[2], U[4]) / step5)), i1 = Math.min(cols - 1, Math.floor(Math.max(U[0], U[2], U[4]) / step5));
+        const j02 = Math.max(0, Math.floor(Math.min(U[1], U[3], U[5]) / step5)), j1 = Math.min(cols - 1, Math.floor(Math.max(U[1], U[3], U[5]) / step5));
         for (let j = j02; j <= j1; j++) for (let i = i0; i <= i1; i++) {
           const a = ix2 * cols + i, b2 = iy2 * cols + j;
           if (taken[j * cols + i] || avoid[j * cols + i]) continue;
-          const x = (i + 0.07 + 0.86 * hash2(a + 4, b2 - 8)) * step4 - U[0], y = (j + 0.07 + 0.86 * hash2(a + 32, b2 + 64)) * step4 - U[1];
+          const x = (i + 0.07 + 0.86 * hash2(a + 4, b2 - 8)) * step5 - U[0], y = (j + 0.07 + 0.86 * hash2(a + 32, b2 + 64)) * step5 - U[1];
           const u = (x * dy3 - y * dx3) / det, v2 = (bx2 * y - by2 * x) / det, w = 1 - u - v2;
           if (u < 0 || v2 < 0 || w < 0) continue;
           taken[j * cols + i] = 1;
@@ -41402,12 +41402,12 @@ void main(){
           if (across2 < 0.17 || t.kind === "kerbs" && wide - across2 < 0.13 || worn(put(9), across2)) continue;
           const e1 = [P5[3] - P5[0], P5[4] - P5[1], P5[5] - P5[2]], e2 = [P5[6] - P5[0], P5[7] - P5[1], P5[8] - P5[2]];
           let nx3 = e1[1] * e2[2] - e1[2] * e2[1], ny2 = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
-          const px2 = w * P5[0] + u * P5[3] + v2 * P5[6], py2 = w * P5[1] + u * P5[4] + v2 * P5[7], pz = w * P5[2] + u * P5[5] + v2 * P5[8];
+          const px3 = w * P5[0] + u * P5[3] + v2 * P5[6], py2 = w * P5[1] + u * P5[4] + v2 * P5[7], pz = w * P5[2] + u * P5[5] + v2 * P5[8];
           const q = Math.hypot(c2.center[1] + py2, c2.center[2] + pz), uy2 = -(c2.center[1] + py2) / q, uz = -(c2.center[2] + pz) / q, rise = ny2 * uy2 + nz * uz;
           if (Math.abs(rise) < 0.5 * Math.hypot(nx3, ny2, nz)) continue;
           const mx2 = x02 + U[0] + x, my2 = y02 + U[1] + y, seed2 = hash2(a + 732, b2 - 37), cluster2 = vnoise(mx2 * 0.284 + 1.34, my2 * 0.284 + 4.89);
           const strip = swardOf(mx2, my2, hash2(a * 3 + 11, b2 * 7 - 5), false), th = hash2(a + 785, b2 - 43) * 6.2831853;
-          sod.root.push(px2, py2, pz, 0.066 * (0.84 + 0.34 * seed2) * (0.86 + 0.28 * cluster2));
+          sod.root.push(px3, py2, pz, 0.066 * (0.84 + 0.34 * seed2) * (0.86 + 0.28 * cluster2));
           sod.plant.push(Math.sin(th), Math.cos(th), strip + 0.999 * hash2(a * 17, b2 + 101), 0);
           sod.slope.push(-nx3 / rise, -(nz * uy2 - ny2 * uz) / rise);
           lawnTone(mx2, my2, 1, sod.tone, sod.tone.length);
@@ -41429,14 +41429,14 @@ void main(){
       for (const a of t.aprons) if (Math.hypot(a[0] - x02 - edge2 / 2, a[1] - y02 - edge2 / 2) < Math.hypot(a[4] + 2.3, a[5]) + edge2 * 0.71) aprons.push(a);
     }
     const root = [], plant2 = [], grade = [], tone = [];
-    const step4 = edge2 / cols;
+    const step5 = edge2 / cols;
     for (let j = 0; j < cols; j++) for (let i = 0; i < cols; i++) {
       if (avoid[j * cols + i]) continue;
       const a = ix2 * cols + i, b2 = iy2 * cols + j;
       const seed2 = hash2(a + 732, b2 - 37), pick = hash2(71 - a, b2 * 23 + 87);
-      const mid3 = at5(Math.floor((ox2 + (i + 0.5) * step4) * w / span3), Math.floor((oy2 + (j + 0.5) * step4) * w / span3)), play = lawn2(mid3) || grazed(mid3) || mid3 === 1 ? 0.52 : 0.86;
-      const x = ox2 + (i + 0.5 + play * (hash2(a + 4, b2 - 8) - 0.5)) * step4;
-      const y = oy2 + (j + 0.5 + play * (hash2(a + 32, b2 + 64) - 0.5)) * step4;
+      const mid3 = at5(Math.floor((ox2 + (i + 0.5) * step5) * w / span3), Math.floor((oy2 + (j + 0.5) * step5) * w / span3)), play = lawn2(mid3) || grazed(mid3) || mid3 === 1 ? 0.52 : 0.86;
+      const x = ox2 + (i + 0.5 + play * (hash2(a + 4, b2 - 8) - 0.5)) * step5;
+      const y = oy2 + (j + 0.5 + play * (hash2(a + 32, b2 + 64) - 0.5)) * step5;
       const l = Math.floor(x * w / span3), h = Math.floor(y * w / span3);
       const mx2 = x02 + x - ox2, my2 = y02 + y - oy2;
       const green3 = paths && hillGreen(mx2, my2);
@@ -41685,7 +41685,7 @@ void main(){
     }
     return lids;
   }
-  function fitCover(data, centre2, lid, bins) {
+  function fitCover(data, centre3, lid, bins) {
     const { o, x, y } = lid;
     const z = [], pt = [0, 0, 0], last = lid.cells || [], cells = [];
     let changed = !last.length;
@@ -41705,7 +41705,7 @@ void main(){
       const p = v2.position.array, n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
       if (!rootAt(p, v2.aLoc.array, n6, mx2 - a * edge3, my2 - b2 * edge3, edge3, pt)) return false;
       const k = i === 8 ? o : o + 27 * i + 9;
-      const dz = Math.hypot(centre2[1] + data[k + 1], centre2[2] + data[k + 2]) - Math.hypot(t.center[1] + pt[1], t.center[2] + pt[2]);
+      const dz = Math.hypot(centre3[1] + data[k + 1], centre3[2] + data[k + 2]) - Math.hypot(t.center[1] + pt[1], t.center[2] + pt[2]);
       if (!Number.isFinite(dz) || Math.abs(dz) > 0.167) return false;
       z.push(dz + 9e-3);
     }
@@ -41843,12 +41843,12 @@ void main(){
     }
     function blade2(o, angle3, sz, tilt, fat, part = leaf) {
       const away = polar(angle3, sz, tilt * sz);
-      const half2 = polar(angle3 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
+      const half3 = polar(angle3 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
       const mid3 = add(o, away, 0.46);
       mid3[1] += sz * 0.148;
       const tip = add(o, away);
       tip[1] -= sz * 0.12;
-      const l = add(mid3, half2, -1), r = add(mid3, half2);
+      const l = add(mid3, half3, -1), r = add(mid3, half3);
       const bend2 = add(mid3, [0, sz * 0.103, 0]);
       const a = normal(o, l, tip), b2 = normal(o, tip, r), both = unit2(add(a, b2));
       const tint = 0.47 + 0.53 * next();
@@ -42403,7 +42403,7 @@ void main() {
   }
   function stonesOf(look2, variant) {
     const r = rng3(9137 + look2 * 977 + variant * 131), old = look2 === TUMBLED, out = [];
-    const half2 = (y) => old ? y < 0.5 ? 1 - 0.14 * y : 0.93 - 0.52 * (y - 0.5) : 1 - 0.12 * y;
+    const half3 = (y) => old ? y < 0.5 ? 1 - 0.14 * y : 0.93 - 0.52 * (y - 0.5) : 1 - 0.12 * y;
     const add4 = (row, x, y, z, a, b2, c2, spin2, show, kind = 0, inset2 = 0) => out.push({ row, x: x / LONG, y, z, a, b: b2, c: c2, show, kind, inset: inset2, M: turned(spin2 * (r() - 0.5), spin2 * (r() - 0.5), spin2 * 0.8 * (r() - 0.5)), key: Math.floor(r() * 1e6), seed: r() });
     const rows6 = old ? [[-0.04, 0.3], [0.28, 0.6], [0.57, 0.88]] : [[-0.03, 0.25], [0.25, 0.49], [0.49, 0.71], [0.71, 0.9]];
     const course2 = (from, short, long2) => {
@@ -42424,7 +42424,7 @@ void main() {
     for (const side3 of [-1, 1]) rows6.forEach(([y02, y1], q) => {
       for (const [mid3, L2] of course2(0.36 * ((q * 0.618 + (side3 > 0 ? 0.31 : 0)) % 1) - 0.18, old ? 0.24 : 0.27, old ? 0.64 : 0.8)) {
         const b2 = (y1 - y02) * TALL2 / 2 * (old ? 1.06 + 0.22 * r() : 1.02 + 0.08 * r()), c2 = old ? 0.13 + 0.1 * r() : 0.12 + 0.07 * r(), y = (y02 + y1) / 2 + (old ? 0.05 : 0.012) * (r() - 0.5), jut = 0.05 * (r() - 0.5);
-        add4(q * 2 + (side3 > 0 ? 1 : 0), mid3, y, side3 * half2(y), L2 / 2 * (old ? 1.09 : 1.04), b2, c2, old ? 0.62 : 0.14, [0, 0, side3], 0, side3 * (jut - 0.6 * c2));
+        add4(q * 2 + (side3 > 0 ? 1 : 0), mid3, y, side3 * half3(y), L2 / 2 * (old ? 1.09 : 1.04), b2, c2, old ? 0.62 : 0.14, [0, 0, side3], 0, side3 * (jut - 0.6 * c2));
       }
     });
     for (const [mid3, L2] of course2(0.09, old ? 0.28 : 0.42, old ? 0.7 : 0.95)) {
@@ -42434,7 +42434,7 @@ void main() {
     }
     for (let i = 0; i < 9; i++) {
       const side3 = i % 2 ? 1 : -1, y = rows6[1 + i % (rows6.length - 1)][0] + 0.03 * (r() - 0.5), s31 = 0.035 + 0.03 * r();
-      add4(-1, LONG * r(), y, side3 * half2(y), s31 * (1 + r()), s31, s31, 1.2, [0, 0, side3], 1, side3 * -0.015);
+      add4(-1, LONG * r(), y, side3 * half3(y), s31 * (1 + r()), s31, s31, 1.2, [0, 0, side3], 1, side3 * -0.015);
     }
     if (old) for (let i = Math.floor(r() * 2.6); i > 0; i--) {
       const side3 = r() < 0.5 ? -1 : 1, s31 = 0.08 + 0.09 * r();
@@ -44432,8 +44432,8 @@ void main(){
     // leaves so the crown averages its species' colour.  Offsets stay as they are: they are fitted by the instance.  The
     // far level of detail takes the near one's scale (fit), so the two share their limbs.
     finish(cell5, fine2) {
-      const fit = fine2 && fine2.fit;
-      if (!fit) {
+      const fit2 = fine2 && fine2.fit;
+      if (!fit2) {
         this.skylight();
         for (const fan of this.fans) this.drawFan(fan);
       } else {
@@ -44444,14 +44444,14 @@ void main(){
       }
       const { H: H2, R: R2, leaf: leaf2 } = this.S, k = [1, 1];
       let n6 = this.p.length / 3;
-      for (let it = 0; it < (fit ? 1 : 11); it++) {
+      for (let it = 0; it < (fit2 ? 1 : 11); it++) {
         let top4 = 0, reach2 = 0;
         for (let i = 0; i < n6; i++) {
           const j = i * 3;
           top4 = Math.max(top4, this.p[j + 1] + this.o[j + 1]);
           reach2 = Math.max(reach2, Math.hypot(this.p[j] + this.o[j], this.p[j + 2] + this.o[j + 2]));
         }
-        const sy3 = fit ? fit[1] : H2 / top4, sx3 = fit ? fit[0] : R2 / reach2;
+        const sy3 = fit2 ? fit2[1] : H2 / top4, sx3 = fit2 ? fit2[0] : R2 / reach2;
         k[0] *= sx3;
         k[1] *= sy3;
         for (let i = 0; i < n6; i++) {
@@ -44805,10 +44805,10 @@ void main(){
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], idx = [];
     for (let k = 0; k < 4; k++) {
       const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side3 = V5(-out.z, 0, out.x);
-      const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half2 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
+      const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half3 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
       const slip = [0.06, -0.08, -0.05, 0.09][k], up8 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half2 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half3 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
         p.push(out.x * r + side3.x * u, t * up8, out.z * r + side3.z * u);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
@@ -44978,7 +44978,7 @@ void main(){
         }
       }
       const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured ? 0.92 : home ? 0.59 : 0.97;
-      const blocks = (x, half2) => doors2.some((d) => Math.abs(x - d) < half2 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half2 + r + 0.12);
+      const blocks2 = (x, half3) => doors2.some((d) => Math.abs(x - d) < half3 + doorGap) || garages.some(([g, r]) => Math.abs(x - g) < half3 + r + 0.12);
       if (mapped && door2 - 0.965 >= lo3 && door2 + 0.965 <= hi3 && found + 2.158 <= eave) {
         for (const dir of [-1, 1]) {
           put(door2 + dir * 0.904, 0.105, found, found + 2.05, 0.117, PILASTER);
@@ -44996,7 +44996,7 @@ void main(){
           const x = (i + 0.5) * bw, r = bw * 0.5 - 0.22;
           if (x - r - 0.115 < lo3 || x + r + 0.115 > hi3) continue;
           const entry = !mapped && door2 >= 0 && Math.abs(x - door2) < 0.025;
-          if (!entry && blocks(x, r + 0.09)) continue;
+          if (!entry && blocks2(x, r + 0.09)) continue;
           const rail = entry ? found + 2.05 : cap3;
           for (const dir of [-1, 1]) {
             put(x + dir * (r + 0.043), 0.085, sill4 - 0.092, head2, 0.064, CASING2);
@@ -45034,7 +45034,7 @@ void main(){
           cornice: !!(own & CORNICE),
           rear: !!(own & REAR),
           trim: tb & 1 ? t[a] : -1,
-          blocked: (x, half2) => doors2.some((d) => Math.abs(x - d) < half2 + 1.12)
+          blocked: (x, half3) => doors2.some((d) => Math.abs(x - d) < half3 + 1.12)
         });
         continue;
       }
@@ -45048,7 +45048,7 @@ void main(){
       const broad2 = cls === 6 || cls === 7 || cls === 14;
       const low = cls === 1 || cls === 2;
       const sill3 = low ? 0.9 : broad2 ? 0.85 : 0.82, head = low ? 2.1 : broad2 ? 2.45 : 2.22;
-      let leftClear = !blocks(0, 0.16), rightClear = !blocks(len2, 0.16);
+      let leftClear = !blocks2(0, 0.16), rightClear = !blocks2(len2, 0.16);
       for (let fl = 0; fl < Math.min(floors + (split ? 1 : 0), 4); fl++) {
         if (fl === 0 && flags & 8) continue;
         const lower2 = split && fl === 0, entry = fl === 0 || split && fl === 1;
@@ -45069,9 +45069,9 @@ void main(){
         if (measured) for (let i = 0; i < n6; i++) {
           const x = row[i];
           const gap3 = Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n6 ? row[i + 1] - x : 1e3);
-          const half2 = Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
-          const r = half2 + Math.min(0.084, gap3 * 0.5 - half2 - 2e-3);
-          widths2[i] = gap3 >= 0.37 && x - r >= lo3 && x + r <= hi3 && (!entry || !blocks(x, r)) ? half2 : 0;
+          const half3 = Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
+          const r = half3 + Math.min(0.084, gap3 * 0.5 - half3 - 2e-3);
+          widths2[i] = gap3 >= 0.37 && x - r >= lo3 && x + r <= hi3 && (!entry || !blocks2(x, r)) ? half3 : 0;
         }
         let joinedLeft = false;
         for (let i = 0; i < n6; i++) {
@@ -45081,25 +45081,25 @@ void main(){
           if (!measured && home && !front4 && bayHash(i + seed2 * 7 + flags * 31, fl + Math.floor(Math.fround(len2 * 13))) > 0.86) continue;
           if (measured && !widths2[i]) continue;
           const gap3 = measured ? Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n6 ? row[i + 1] - x : 1e3) : bw;
-          const half2 = measured ? widths2[i] : Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
-          const trim3 = Math.min(0.084, gap3 * 0.5 - half2 - 2e-3);
-          if (!measured && (x - half2 - trim3 < lo3 || x + half2 + trim3 > hi3 || entry && blocks(x, half2 + trim3))) continue;
-          const between = measured && i + 1 < n6 && widths2[i + 1] ? row[i + 1] - widths2[i + 1] - x - half2 : 0;
+          const half3 = measured ? widths2[i] : Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
+          const trim3 = Math.min(0.084, gap3 * 0.5 - half3 - 2e-3);
+          if (!measured && (x - half3 - trim3 < lo3 || x + half3 + trim3 > hi3 || entry && blocks2(x, half3 + trim3))) continue;
+          const between = measured && i + 1 < n6 && widths2[i + 1] ? row[i + 1] - widths2[i + 1] - x - half3 : 0;
           const joinedRight = between > 0.078 && between <= 0.172;
-          const panels4 = shutter && gap3 > 2 * half2 + (measured ? 0.9 : 1) && x - half2 - 0.44 > lo3 && x + half2 + 0.44 < hi3 && (!entry || !blocks(x, half2 + 0.44));
+          const panels4 = shutter && gap3 > 2 * half3 + (measured ? 0.9 : 1) && x - half3 - 0.44 > lo3 && x + half3 + 0.44 < hi3 && (!entry || !blocks2(x, half3 + 0.44));
           for (let side3 = -1; side3 <= 1; side3 += 2) {
             if (side3 < 0 && joinedLeft) continue;
             if (side3 > 0 && joinedRight) {
-              put(x + half2 + between * 0.5, between, bottom - 0.019, top4 + 0.021, 0.065, JOIN);
+              put(x + half3 + between * 0.5, between, bottom - 0.019, top4 + 0.021, 0.065, JOIN);
               continue;
             }
-            put(x + side3 * (half2 + trim3 * 0.5), trim3, bottom - 0.023, top4 + 0.023, 0.048, CASING2);
-            if (panels4) put(x + side3 * (half2 + 0.27), 0.34, bottom - 0.02, top4 + 0.02, 0.068, SHUTTER);
+            put(x + side3 * (half3 + trim3 * 0.5), trim3, bottom - 0.023, top4 + 0.023, 0.048, CASING2);
+            if (panels4) put(x + side3 * (half3 + 0.27), 0.34, bottom - 0.02, top4 + 0.02, 0.068, SHUTTER);
           }
           joinedLeft = joinedRight;
-          if (!front4 && !measured || split && gap3 > 2 * half2 + 0.23 && (!entry || !blocks(x, half2 + 0.112))) {
-            put(x, 2 * half2 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
-            put(x, 2 * half2 + 0.184, top4 + 0.018, top4 + 0.098, 0.071, LEDGE);
+          if (!front4 && !measured || split && gap3 > 2 * half3 + 0.23 && (!entry || !blocks2(x, half3 + 0.112))) {
+            put(x, 2 * half3 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
+            put(x, 2 * half3 + 0.184, top4 + 0.018, top4 + 0.098, 0.071, LEDGE);
           }
         }
       }
@@ -45375,9 +45375,9 @@ void main() {
       const n6 = count < 4e3 ? 2 : count < 9e3 ? 3 : 4;
       const list2 = new Array(n6 * n6);
       const width4 = 4 * g.edge;
-      const index3 = (coord, centre2, region) => Math.max(0, Math.min(
+      const index3 = (coord, centre3, region) => Math.max(0, Math.min(
         n6 - 1,
-        Math.floor(n6 * (0.5 + (coord + 4 * (region - centre2)) / width4))
+        Math.floor(n6 * (0.5 + (coord + 4 * (region - centre3)) / width4))
       ));
       for (const row of g.idx) {
         const [ob, , , rx2, ry2] = row;
@@ -45790,8 +45790,8 @@ void main() {
     build(r, c2, split) {
       this.serial++;
       const B2 = r.B, X4 = r.X, x02 = r.rx * RS5 - PAD, y02 = r.ry * RS5 - PAD, nC = CLASS_UP.length, sz = CH / split;
-      const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step4 = CH / sectors;
-      const cell5 = (x) => Math.min(sectors - 1, Math.max(0, Math.floor(x / step4)));
+      const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step5 = CH / sectors;
+      const cell5 = (x) => Math.min(sectors - 1, Math.max(0, Math.floor(x / step5)));
       const q = new Uint8Array(c2.n), k = new Uint8Array(c2.n), cnt = new Uint32Array(sectors * sectors * nC);
       const cx0 = r.rx * RS5 + (c2.ci & 3) * CH, cy0 = r.ry * RS5 + (c2.ci >> 2) * CH;
       let j = 0;
@@ -45886,8 +45886,8 @@ void main() {
         add4("aC", Cc2, 2);
         g.instanceCount = n6;
         bounds.finish();
-        const half2 = bounds.radius;
-        g.boundingSphere = new Ie(new C(bounds.x, bounds.y, bounds.z), half2);
+        const half3 = bounds.radius;
+        g.boundingSphere = new Ie(new C(bounds.x, bounds.y, bounds.z), half3);
         const mesh = new Ce(g, this.mat);
         mesh.matrixAutoUpdate = false;
         mesh.frustumCulled = true;
@@ -45900,7 +45900,7 @@ void main() {
           mesh,
           ends,
           n: n6,
-          half: half2,
+          half: half3,
           C: C3,
           M: M2,
           basis: new Ht().set(1, 0, 0, 0, 0, cs4, -sn4, 0, 0, sn4, cs4, 0, 0, 0, 0, 1),
@@ -46085,7 +46085,7 @@ void main() {
     cv2.width = 1024;
     cv2.height = 1024;
     const g = cv2.getContext("2d");
-    const font = (px2) => "bold " + px2 + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
+    const font = (px3) => "bold " + px3 + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
     const rrect = (x, y, w, h, r) => {
       g.beginPath();
       if (g.roundRect) g.roundRect(x, y, w, h, r);
@@ -46792,11 +46792,11 @@ void main() {
     cv2.width = W3 * 2;
     cv2.height = H2 * n6;
     const g = cv2.getContext("2d");
-    const font = (px2) => "bold " + px2 + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
-    const fit = (txt, px2, maxW) => {
-      g.font = font(px2);
+    const font = (px3) => "bold " + px3 + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
+    const fit2 = (txt, px3, maxW) => {
+      g.font = font(px3);
       const w = g.measureText(txt).width;
-      return w > maxW ? px2 * maxW / w : px2;
+      return w > maxW ? px3 * maxW / w : px3;
     };
     const mark = (art, x, y, r) => {
       g.lineWidth = r * 0.14;
@@ -46891,9 +46891,9 @@ void main() {
       g.fillStyle = fg2;
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.font = font(fit(head, 64, aw));
+      g.font = font(fit2(head, 64, aw));
       g.fillText(head, cx2, y02 + 60);
-      g.font = font(fit(sub2, 30, aw));
+      g.font = font(fit2(sub2, 30, aw));
       g.fillText(sub2, cx2, y02 + 113);
       g.restore();
     }
@@ -47234,10 +47234,10 @@ void main() {
         ay2 *= 6e3 / l;
       }
       for (const t of [0, 0.06, 0.15, 0.35, 0.6, 1]) {
-        const px2 = clamp2(x + ax3 * t, 0, L - 1), py2 = wrapY(y + ay2 * t);
-        pts.push([px2, py2]);
+        const px3 = clamp2(x + ax3 * t, 0, L - 1), py2 = wrapY(y + ay2 * t);
+        pts.push([px3, py2]);
         for (const [ox2, oy2] of [[0, 0], [-700, 0], [700, 0], [0, -700], [0, 700]]) {
-          const rx2 = Math.floor(clamp2(px2 + ox2, 0, L - 1) / RS5), ry2 = Math.floor(wrapY(py2 + oy2) / RS5);
+          const rx2 = Math.floor(clamp2(px3 + ox2, 0, L - 1) / RS5), ry2 = Math.floor(wrapY(py2 + oy2) / RS5);
           regs.set(rx2 + "_" + ry2, [rx2, ry2]);
         }
       }
@@ -47300,8 +47300,8 @@ void main() {
         while (this.inflight[wi2] < JOBS) {
           this.turn = (this.turn || 0) + 1;
           const cq = this.queue.length ? this.queue[this.queue.length - 1].prio : -Infinity;
-          const sq2 = this.scatterQueue.length ? this.scatterQueue[this.scatterQueue.length - 1].prio : -Infinity;
-          const scatterFirst = this.game.title && !this.game.ready && (this.high || sq2 < -300) ? false : sq2 > cq + 150 ? true : cq > sq2 + 150 ? false : (this.turn & 1) === 0;
+          const sq3 = this.scatterQueue.length ? this.scatterQueue[this.scatterQueue.length - 1].prio : -Infinity;
+          const scatterFirst = this.game.title && !this.game.ready && (this.high || sq3 < -300) ? false : sq3 > cq + 150 ? true : cq > sq3 + 150 ? false : (this.turn & 1) === 0;
           let job = scatterFirst ? nextScatter() || nextChunk() : nextChunk() || nextScatter();
           if (!job) break;
           job.id = this.nextId++;
@@ -48483,13 +48483,13 @@ void main() {
       const [mx2, my2] = this.game.camMap;
       for (const { eye: eye2 } of spot.angles) {
         if (!eye2) continue;
-        const [px2, py2] = eye2;
-        const d = (px2 - mx2) ** 2 + (py2 - my2) ** 2;
+        const [px3, py2] = eye2;
+        const d = (px3 - mx2) ** 2 + (py2 - my2) ** 2;
         if (d < 100 ** 2 || d > 1750 ** 2) continue;
-        const x02 = Math.max(0, Math.floor((px2 - reach2) / s31)), x1 = Math.min((NX2 << level2) - 1, Math.floor((px2 + reach2) / s31));
+        const x02 = Math.max(0, Math.floor((px3 - reach2) / s31)), x1 = Math.min((NX2 << level2) - 1, Math.floor((px3 + reach2) / s31));
         const y02 = Math.floor((py2 - reach2) / s31), y1 = Math.floor((py2 + reach2) / s31);
         for (let y = y02; y <= y1; y++) for (let x = x02; x <= x1; x++) {
-          const off = ((x + 0.5) * s31 - px2) ** 2 + ((y + 0.5) * s31 - py2) ** 2;
+          const off = ((x + 0.5) * s31 - px3) ** 2 + ((y + 0.5) * s31 - py2) ** 2;
           if (off <= reach2 * reach2) this.askScatter("buildings", level2, x, y & (NY << level2) - 1, 3e3);
         }
       }
@@ -50744,8 +50744,8 @@ vec3 clockFace(vec2 p,float footprint){
     const c2 = points2.reduce(([x, y], [a, b2]) => [x + a, y + b2], [0, 0]);
     return c2.map((x) => x / points2.length);
   }
-  function scale(points2, f3, centre2 = centered(points2)) {
-    return points2.map((p) => [centre2[0] + (p[0] - centre2[0]) * f3, centre2[1] + (p[1] - centre2[1]) * f3]);
+  function scale(points2, f3, centre3 = centered(points2)) {
+    return points2.map((p) => [centre3[0] + (p[0] - centre3[0]) * f3, centre3[1] + (p[1] - centre3[1]) * f3]);
   }
   function wall2(a, b2) {
     const w = Math.hypot(b2[0] - a[0], b2[1] - a[1]);
@@ -50867,10 +50867,10 @@ vec3 clockFace(vec2 p,float footprint){
     }
     // Projecting, stepped cornice. Leave the undersides exposed.
     course(plan, base3, layers) {
-      const centre2 = centered(plan);
+      const centre3 = centered(plan);
       let last = plan, z = base3;
       for (const [f3, h, tint, kind] of layers) {
-        const ring = scale(plan, f3, centre2);
+        const ring = scale(plan, f3, centre3);
         this.skirt(last, z, z + h, tint, kind, ring);
         last = ring;
         z += h;
@@ -50901,9 +50901,9 @@ vec3 clockFace(vec2 p,float footprint){
       c2.textAlign = "left";
       c2.textBaseline = "alphabetic";
       const m = c2.measureText("H"), w = [...text3].map((ch) => c2.measureText(ch).width);
-      const step4 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing3;
+      const step5 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing3;
       c2.translate(x, 140 * row + 69 + height2 * 0.5);
-      c2.scale(width4 / step4, height2 / m.actualBoundingBoxAscent);
+      c2.scale(width4 / step5, height2 / m.actualBoundingBoxAscent);
       for (const [i, ch] of [...text3].entries()) {
         c2.fillText(ch, 0, 0);
         c2.translate(w[i] + spacing3, 0);
@@ -51251,18 +51251,18 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       const scale3 = pixels / width / span8;
       uniforms.uGlassWall.value[slot2].set(w.tx, w.ty, scale3, (x + pixels * 0.5) / width - scale3 * origin5.dot(tangent));
       x += pixels;
-      const half2 = vec2().copy(tangent).multiplyScalar(span8 / 2);
+      const half3 = vec2().copy(tangent).multiplyScalar(span8 / 2);
       const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
       const box4 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
-        box4.expandByPoint(origin5.clone().addScaledVector(half2, a).addScaledVector(size2, b2));
+        box4.expandByPoint(origin5.clone().addScaledVector(half3, a).addScaledVector(size2, b2));
       return { tangent, normal: normal4, up: up8, origin: origin5, span: span8, offset: offset4, pixels, box: box4, slot: slot2, eye: vec2(), last: -1 };
     });
   }
-  function glassProjection(matrix3, face4, centre2, d) {
+  function glassProjection(matrix3, face4, centre3, d) {
     const { normal: n6, tangent: t, up: up8, span: span8, origin: o } = face4;
     const a = 2 / span8, b2 = 2 / spanZ;
-    const x = a * (o.dot(t) + centre2.dot(t)), y = b2 * (o.dot(up8) + centre2.dot(up8));
+    const x = a * (o.dot(t) + centre3.dot(t)), y = b2 * (o.dot(up8) + centre3.dot(up8));
     const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
     return matrix3.set(
       a * d * t.x - x * n6.x,
@@ -51313,8 +51313,8 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       this.triangles = 0;
       const U = this.U, weight2 = U.uGlassMix.value.set(0, 0, 0, 0);
       if (!tower.mesh.visible || square2.length !== 4 || !this.facets.length) return;
-      const centre2 = U.uGlassCentre.value.fromArray(tower.p).sub(g.U.uCam.value);
-      const r = g.renderer, dist = centre2.length();
+      const centre3 = U.uGlassCentre.value.fromArray(tower.p).sub(g.U.uCam.value);
+      const r = g.renderer, dist = centre3.length();
       if (dist > 435) return;
       const strength = 1 - smoothstep(326, 435, dist);
       const view = g.camera;
@@ -51326,10 +51326,10 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       try {
         for (const face4 of this.facets) {
           const { normal: normal4, origin: origin5, slot: slot2 } = face4;
-          const d = -normal4.dot(centre2) - normal4.dot(origin5);
-          if (d < 1.2 || !this.frustum.intersectsBox(this.bounds.copy(face4.box).translate(centre2))) continue;
+          const d = -normal4.dot(centre3) - normal4.dot(origin5);
+          if (d < 1.2 || !this.frustum.intersectsBox(this.bounds.copy(face4.box).translate(centre3))) continue;
           weight2.setComponent(slot2, smoothstep(1.2, 4, d) * strength);
-          if (face4.last >= 0 && t >= face4.last && t - face4.last < 0.38 && Math.abs(hr2 - face4.hour) < 0.011 && face4.season === season && face4.eye.distanceToSquared(centre2) < (0.024 + d * 52e-5) ** 2) continue;
+          if (face4.last >= 0 && t >= face4.last && t - face4.last < 0.38 && Math.abs(hr2 - face4.hour) < 0.011 && face4.season === season && face4.eye.distanceToSquared(centre3) < (0.024 + d * 52e-5) ** 2) continue;
           if (!changed) {
             if (!this.target) this.start(square2);
             r.getClearColor(this.oldColour);
@@ -51342,7 +51342,7 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
             }
           }
           const cam = this.camera, rt = this.target;
-          glassProjection(cam.projectionMatrix, face4, centre2, d);
+          glassProjection(cam.projectionMatrix, face4, centre3, d);
           cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
           this.virtual.copy(normal4).multiplyScalar(-2 * d);
           rt.viewport.set(face4.offset * this.scale, 0, face4.pixels * this.scale, rt.height);
@@ -51355,7 +51355,7 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
           face4.last = t;
           face4.season = season;
           face4.hour = hr2;
-          face4.eye.copy(centre2);
+          face4.eye.copy(centre3);
         }
       } finally {
         if (changed) {
@@ -55242,18 +55242,18 @@ void main(){
         c2.arc(x, y, 2.64, 0, Math.PI * 2);
         c2.fill();
       }
-      const centre2 = w / 2;
-      carve(title, centre2, 54, Math.min(w - 51, title.length * (wide ? 18 : 13.8)), wide ? 29 : 23);
+      const centre3 = w / 2;
+      carve(title, centre3, 54, Math.min(w - 51, title.length * (wide ? 18 : 13.8)), wide ? 29 : 23);
       for (const side3 of [-1, 1]) {
         c2.beginPath();
-        c2.moveTo(centre2 + side3 * 12, 81);
-        c2.lineTo(centre2 + side3 * (w * 0.347), 81);
+        c2.moveTo(centre3 + side3 * 12, 81);
+        c2.lineTo(centre3 + side3 * (w * 0.347), 81);
         c2.stroke();
       }
       c2.beginPath();
       for (let j = 0; j < 10; j++) {
         const t = 0.62831853 * j, r = j % 2 ? 3.2 : 8.5;
-        c2.lineTo(centre2 + r * Math.sin(t), 81 - r * Math.cos(t));
+        c2.lineTo(centre3 + r * Math.sin(t), 81 - r * Math.cos(t));
       }
       c2.closePath();
       c2.fill();
@@ -55274,10 +55274,10 @@ void main(){
         c2.arc(211, 136, 15, 0, Math.PI * 2);
         c2.stroke();
         c2.fillRect(340, 129, 22, 13);
-        carve(rows6[0], centre2, 208, 137, 21);
+        carve(rows6[0], centre3, 208, 137, 21);
       } else for (const [j, words] of rows6.entries()) {
         const y = 100 + 114 * (j + 0.5) / rows6.length;
-        carve(words, centre2, y, Math.min(w - 58, words.length * 9.57), rows6.length > 3 ? 15 : 17);
+        carve(words, centre3, y, Math.min(w - 58, words.length * 9.57), rows6.length > 3 ? 15 : 17);
       }
       c2.restore();
     }
@@ -56555,13 +56555,13 @@ void main(){
       return i;
     }
     // [height, radius across, radius fore/aft, forward offset, left offset, skinning]
-    loft(bone, material, rows6, n6 = 10, soft2 = 1) {
+    loft(bone, material, rows6, n6 = 10, soft3 = 1) {
       const start2 = this.xyz.length / 3;
       n6 = this.near ? n6 : Math.min(n6, 6);
       for (const [y, rx2, rz, z = 0, x = 0, mix8] of rows6) {
         for (let j = 0; j < n6; j++) {
           const a = j * 2 * Math.PI / n6, s31 = Math.sin(a), c2 = Math.cos(a);
-          const ease7 = (v2) => soft2 === 1 ? v2 : Math.sign(v2) * Math.pow(Math.abs(v2), soft2);
+          const ease7 = (v2) => soft3 === 1 ? v2 : Math.sign(v2) * Math.pow(Math.abs(v2), soft3);
           this.vertex(x + rx2 * ease7(s31), y, z + rz * ease7(c2), bone, material, mix8);
         }
       }
@@ -56804,9 +56804,9 @@ void main(){
       const c2 = Math.cos(a), s31 = Math.sin(a);
       for (let k = 0; k < 8; k++) {
         const u = Math.sin(Math.PI * k / 4), v2 = Math.cos(Math.PI * k / 4);
-        const px2 = w * Math.sign(u) * Math.pow(Math.abs(u), 0.65);
+        const px3 = w * Math.sign(u) * Math.pow(Math.abs(u), 0.65);
         const d = v2 * thick;
-        t.vertex((x + px2) * side3, y - d * s31, z + d * c2 + r * px2, J.spine, m);
+        t.vertex((x + px3) * side3, y - d * s31, z + d * c2 + r * px3, J.spine, m);
       }
       if (j === 0) continue;
       for (let k = 0; k < 8; k++) {
@@ -57032,16 +57032,16 @@ void main(){
         const count = t.parking ? t.mesh.count : t.n, src = t.mesh.instanceMatrix.array;
         const info = t.mesh.geometry.attributes.aInst?.array;
         for (let i = 0; i < count; i++) {
-          const o = 16 * i + 12, px2 = x + src[o], py2 = y + src[o + 1] * a + src[o + 2] * b2;
-          if (Math.abs(px2) > 96 || Math.abs(py2) > 96) continue;
+          const o = 16 * i + 12, px3 = x + src[o], py2 = y + src[o + 1] * a + src[o + 2] * b2;
+          if (Math.abs(px3) > 96 || Math.abs(py2) > 96) continue;
           const pz = z + src[o + 1] * f3 + src[o + 2] * g;
           if (t.kind === "cars") {
             const vx2 = src[o - 4], vy2 = src[o - 3] * a + src[o - 2] * b2;
-            for (const j of [-1.58, 0, 1.58]) this.obstacle(px2 + vx2 * j, py2 + vy2 * j, pz, 1.705);
+            for (const j of [-1.58, 0, 1.58]) this.obstacle(px3 + vx2 * j, py2 + vy2 * j, pz, 1.705);
           } else {
             const id3 = t.kind === "signs" && info ? info[i * 4 + 1] : -1;
             const r = id3 === 7 ? 2.64 : id3 === 25 ? 4 : id3 >= 16 && id3 <= 20 ? 1.61 : id3 === 23 || id3 === 26 ? 1.014 : t.kind === "trees" ? 0.88 : 0.69;
-            this.obstacle(px2, py2, pz, r);
+            this.obstacle(px3, py2, pz, r);
           }
         }
       }
@@ -57411,7 +57411,7 @@ void main(){
     const s31 = t / spacing, i = Math.floor(s31), a = band4[2 * i + j], b2 = band4[2 * i + j + 2] || 0;
     return a + (b2 - a) * (s31 - i);
   }
-  function passOnWharf(track, time, step4, game2) {
+  function passOnWharf(track, time, step5, game2) {
     const a = track.passing, { route: route2 } = track;
     const walk2 = game2?.player?.mode === "walk" && game2.northVisit?.wharf && game2.player.walk;
     const floor2 = walk2 && game2.northVisit.floor;
@@ -57429,7 +57429,7 @@ void main(){
     }
     const { baseX, baseY, dx: dx3, dy: dy3 } = route2.line;
     const x = walk2.mx - wharfX - baseX, y = walk2.my - wharfY - baseY;
-    const t = step4.at, along4 = dx3 * x + dy3 * y - t, cross6 = dx3 * y - dy3 * x;
+    const t = step5.at, along4 = dx3 * x + dy3 * y - t, cross6 = dx3 * y - dy3 * x;
     const gap3 = Math.abs(along4);
     if (gap3 > 6.6 || Math.abs(cross6) > 3) {
       if (!a.offset && !a.turn) {
@@ -57442,15 +57442,15 @@ void main(){
       const meet = clamp2(t + 0.5 * along4, 0, route2.length);
       const r = width2(band4, meet, 0) + cross6;
       const l = width2(band4, meet, 1) - cross6;
-      a.side = r + 0.144 * step4.sign >= l ? -1 : 1;
+      a.side = r + 0.144 * step5.sign >= l ? -1 : 1;
     }
     const available = width2(band4, t, a.side > 0 ? 1 : 0);
-    const reach2 = 1 - smoothstep(1.273, step4.sign * along4 > 0 ? 5.8 : 4.41, gap3);
+    const reach2 = 1 - smoothstep(1.273, step5.sign * along4 > 0 ? 5.8 : 4.41, gap3);
     const aim2 = a.side * Math.min(available, reach2 * clamp2(0.923 + cross6 * a.side, 0, 0.89));
-    const velocity = Math.min(0.97, track.speed * 0.61) * step4.pace;
+    const velocity = Math.min(0.97, track.speed * 0.61) * step5.pace;
     const shift = clamp2((aim2 - a.offset) * (1 - Math.exp(-dt2 * 5.75)), -dt2 * velocity, dt2 * velocity);
     const offset4 = clamp2(a.offset + shift, -available, available);
-    const angle3 = dt2 > 0 ? Math.atan((offset4 - a.offset) * step4.sign / (dt2 * track.speed)) : 0;
+    const angle3 = dt2 > 0 ? Math.atan((offset4 - a.offset) * step5.sign / (dt2 * track.speed)) : 0;
     a.turn += (clamp2(angle3, -0.537, 0.537) - a.turn) * (1 - Math.exp(-dt2 * 6.1));
     a.offset = Math.abs(offset4) < 1e-4 ? 0 : offset4;
     if (gap3 > 4.41 && !a.offset && Math.abs(a.turn) < 5e-3) {
@@ -57537,15 +57537,15 @@ void main(){
     let ds2 = 0, dx3 = 0, dy3 = 0, a = 0, b2 = 0, c2 = 0, u = 0, j = 0;
     const ix2 = [];
     for (let i = 0; i < n6; i++) {
-      const word2 = d[i] | d[i + n6] << 8, step4 = word2 & 16383;
-      dx3 = ((d[i + 2 * n6] | d[i + 3 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dx3 * step4 / ds2) : 0);
-      dy3 = ((d[i + 4 * n6] | d[i + 5 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dy3 * step4 / ds2) : 0);
+      const word2 = d[i] | d[i + n6] << 8, step5 = word2 & 16383;
+      dx3 = ((d[i + 2 * n6] | d[i + 3 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dx3 * step5 / ds2) : 0);
+      dy3 = ((d[i + 4 * n6] | d[i + 5 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dy3 * step5 / ds2) : 0);
       c2 += (d[i + 6 * n6] | d[i + 7 * n6] << 8) << 16 >> 16;
-      u += step4;
+      u += step5;
       a += dx3;
       b2 += dy3;
-      ds2 = step4;
-      if (i && !step4) throw Error("Stationary bus sample");
+      ds2 = step5;
+      if (i && !step5) throw Error("Stationary bus sample");
       s31[i] = u / 100;
       x[i] = a / 100;
       y[i] = b2 / 100;
@@ -57560,7 +57560,7 @@ void main(){
         ix2.push(i);
         j++;
       }
-      clear[i] = level2[i] && i && level2[i - 1] ? Math.min(50, clear[i - 1] + step4 / 100) : 0;
+      clear[i] = level2[i] && i && level2[i - 1] ? Math.min(50, clear[i - 1] + step5 / 100) : 0;
     }
     if (j !== p.stops.length) throw Error("Missing bus timing mark");
     for (let i = n6 - 1; i >= 0; i--) {
@@ -57680,12 +57680,12 @@ void main(){
     if (length4 < 2.3 || length4 > 5.39) return;
     const n6 = Math.ceil(length4 / 0.4);
     const a = (fx3 - x) / length4, b2 = (fy2 - y) / length4;
-    const step4 = p.h + DOOR * p.grade;
+    const step5 = p.h + DOOR * p.grade;
     const row = [x - p.mx, y - p.my, 0.4 * a, 0.4 * b2, n6, 7];
     for (let i = 0; i <= n6; i++) {
       const s31 = i * 0.4, tx2 = x + s31 * a, ty2 = y + s31 * b2;
       const h = world.groundH(tx2, ty2);
-      if (world.g.water || Math.abs(h - step4) > 0.38) return;
+      if (world.g.water || Math.abs(h - step5) > 0.38) return;
       const r = world.regionAt(tx2, ty2);
       if (!r?.nRoads || r.partial) return;
       const st = r.streets;
@@ -57695,7 +57695,7 @@ void main(){
       const curb = survey4 ? 0.122 : 0.13;
       const rise = h + curb * smoothstep(-0.02, 0.13, edge8);
       const boarding = smoothstep(length4 - 1.08, length4 - 0.428, s31);
-      row.push(rise + boarding * (step4 + lowered - rise));
+      row.push(rise + boarding * (step5 + lowered - rise));
     }
     return { row, length: length4, end: end2 };
   }
@@ -57847,10 +57847,10 @@ void main(){
   function legAngles(down, forward, out = {}) {
     const a = LENGTH.leg, b2 = LENGTH.calf;
     const d = Math.max(1e-3, Math.hypot(down, forward));
-    const centre2 = Math.atan2(-forward, down);
+    const centre3 = Math.atan2(-forward, down);
     const flex = Math.acos(clamp2((a * a + d * d - b2 * b2) / (2 * a * d), -1, 1));
-    out.upper = centre2 - flex;
-    out.lower = centre2 + Math.acos(clamp2((b2 * b2 + d * d - a * a) / (2 * b2 * d), -1, 1));
+    out.upper = centre3 - flex;
+    out.lower = centre3 + Math.acos(clamp2((b2 * b2 + d * d - a * a) / (2 * b2 * d), -1, 1));
     return out;
   }
   var WalkerPose = class {
@@ -59252,18 +59252,18 @@ void main(){
   var range = Math.hypot(gx2 - hit[0], gz - hit[2]);
   var fx2 = (gx2 - hit[0]) / range;
   var fz = (gz - hit[2]) / range;
-  function flight(speed, samples) {
+  function flight(speed, samples2) {
     let dx3 = speed * Math.cos(batAngle), dy3 = speed * Math.sin(batAngle);
     let x = 0, y = hit[1];
     for (let i = 0; i < 1800; i++) {
-      if (samples) samples.push(hit[0] + x * fx2, y, hit[2] + x * fz);
+      if (samples2) samples2.push(hit[0] + x * fx2, y, hit[2] + x * fz);
       const v2 = Math.hypot(dx3, dy3);
       const ax3 = -v2 * (drag * dx3 + spin * dy3);
       const ay2 = v2 * (spin * dx3 - drag * dy3) - 9.81;
       const next = x + dt * (dx3 + 0.5 * dt * ax3);
       const up8 = y + dt * (dy3 + 0.5 * dt * ay2);
       if (next >= range || up8 < 0) {
-        if (samples) samples.push(hit[0] + next * fx2, up8, hit[2] + next * fz);
+        if (samples2) samples2.push(hit[0] + next * fx2, up8, hit[2] + next * fz);
         return next < range ? -1 : y + (up8 - y) * (range - x) / (next - x);
       }
       x = next;
@@ -59278,17 +59278,17 @@ void main(){
   var walk;
   function drive() {
     if (path) return path;
-    const samples = [];
+    const samples2 = [];
     let a = 31, b2 = 60;
     for (let j = 0; j < 26; j++) {
       const m = (a + b2) * 0.5;
       if (flight(m) < catchHeight) a = m;
       else b2 = m;
     }
-    const height2 = flight(b2, samples);
-    const n6 = samples.length - 3;
-    const ratio = (gx2 - samples[n6 - 3]) / (samples[n6] - samples[n6 - 3]);
-    path = { samples: new Float32Array(samples), speed: b2, height: height2, end: (n6 / 3 - 1 + ratio) * dt };
+    const height2 = flight(b2, samples2);
+    const n6 = samples2.length - 3;
+    const ratio = (gx2 - samples2[n6 - 3]) / (samples2[n6] - samples2[n6 - 3]);
+    path = { samples: new Float32Array(samples2), speed: b2, height: height2, end: (n6 / 3 - 1 + ratio) * dt };
     return path;
   }
   function ballAt(t, v2) {
@@ -60357,7 +60357,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     pitcher(t) {
       const wind2 = clock(t, -2.057, -1.13, -1.084, -0.596);
       const push = clock(t, -1.036, -0.44, 0.829, 1.897);
-      const step4 = clock(t, -1.131, -0.44, 0.74, 1.89);
+      const step5 = clock(t, -1.131, -0.44, 0.74, 1.89);
       const follow = clock(t, -pitchTime - 0.071, -0.108, 0.048, 1.082);
       const rest = ease4(1.12, 2.947, t) * (1 - ease4(23, 25, t));
       const twist = clock(t, -1.636, -0.863, -0.578, -0.353);
@@ -60366,7 +60366,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const z = 18.43 - 0.846 * push - 0.27 * follow;
       const a = 0.084 * this.scale + 0.294;
       this.hip.set(x, 1.265 - 0.168 * push - 0.108 * follow, z);
-      this.feet[1].set(-0.221 + 0.158 * wind2, a + 0.737 * wind2 - 0.091 * step4, 18.21 - 1.053 * step4);
+      this.feet[1].set(-0.221 + 0.158 * wind2, a + 0.737 * wind2 - 0.091 * step5, 18.21 - 1.053 * step5);
       this.feet[0].set(
         0.163 + 0.294 * follow,
         a + 0.142 * push + 0.646 * follow,
@@ -62174,9 +62174,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         left2 = kb.left;
         right2 = kb.right;
       }
-      const mid3 = (left2 + right2) / 2, half2 = (right2 - left2) / 2, out = RAIL[look2].out;
+      const mid3 = (left2 + right2) / 2, half3 = (right2 - left2) / 2, out = RAIL[look2].out;
       let nl = lat;
-      if (Math.abs(lat - mid3) >= half2 - 1.5) {
+      if (Math.abs(lat - mid3) >= half3 - 1.5) {
         if (lat >= mid3 && lat < right2 + out) nl = right2 + out;
         else if (lat < mid3 && lat > left2 - out) nl = left2 - out;
       }
@@ -62217,12 +62217,12 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     for (let v2 = 1; v2 < n6; v2++) cum[v2] = cum[v2 - 1] + Math.hypot(f3.bx[a02 + v2] - f3.bx[a02 + v2 - 1], f3.by[a02 + v2] - f3.by[a02 + v2 - 1]);
     const L2 = cum[n6 - 1];
     if (L2 < 0.5) return null;
-    const step4 = B_STEP[kind], S2 = [], SV = [];
+    const step5 = B_STEP[kind], S2 = [], SV = [];
     for (let v2 = 0; v2 < n6; v2++) {
       S2.push(cum[v2]);
       SV.push(v2);
-      if (v2 < n6 - 1) for (let k = Math.ceil((cum[v2] + 0.3 * step4) / step4); k * step4 < cum[v2 + 1] - 0.3 * step4; k++) {
-        S2.push(k * step4);
+      if (v2 < n6 - 1) for (let k = Math.ceil((cum[v2] + 0.3 * step5) / step5); k * step5 < cum[v2 + 1] - 0.3 * step5; k++) {
+        S2.push(k * step5);
         SV.push(v2);
       }
     }
@@ -62252,8 +62252,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         if (v4 > a02) L2 += Math.hypot(x - f3.gx[v4 - 1], y - f3.gy[v4 - 1]);
       }
       if (bx1 < lx0 - 4 || bx0 > lx1 + 4 || by1 < ly0 - 4 || by0 > ly1 + 4 || L2 < 1) continue;
-      const half2 = MEDIAN_HALF[kind - 2], K = Math.ceil(L2 / RAIL_STEP - 1e-6);
-      let v2 = a02, sA = 0, sl2 = Math.hypot(f3.gx[v2 + 1] - f3.gx[v2], f3.gy[v2 + 1] - f3.gy[v2]), px2 = 0, py2 = 0, prev = false;
+      const half3 = MEDIAN_HALF[kind - 2], K = Math.ceil(L2 / RAIL_STEP - 1e-6);
+      let v2 = a02, sA = 0, sl2 = Math.hypot(f3.gx[v2 + 1] - f3.gx[v2], f3.gy[v2 + 1] - f3.gy[v2]), px3 = 0, py2 = 0, prev = false;
       for (let k = 0; k <= K; k++) {
         const sk = Math.min(k * RAIL_STEP, L2);
         while (v2 < a02 + n6 - 2 && sk > sA + sl2 + 1e-9) {
@@ -62270,11 +62270,11 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           oy2 = tmp2.y - reg.y0;
         }
         if (ok && prev) {
-          const mx2 = (px2 + ox2) / 2, my2 = (py2 + oy2) / 2;
-          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + px2, reg.y0 + py2, reg.x0 + ox2, reg.y0 + oy2, half2);
+          const mx2 = (px3 + ox2) / 2, my2 = (py2 + oy2) / 2;
+          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + px3, reg.y0 + py2, reg.x0 + ox2, reg.y0 + oy2, half3);
         }
         prev = ok;
-        px2 = ox2;
+        px3 = ox2;
         py2 = oy2;
       }
     }
@@ -62299,14 +62299,14 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const sm2 = barSamples(f3, g);
       if (!sm2) continue;
       const { PX, PY } = sm2, ns2 = PX.length, kind = f3.bKind[g];
-      const half2 = kind === 0 ? WALL_HALF[f3.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
+      const half3 = kind === 0 ? WALL_HALF[f3.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
       let prev = false;
       for (let i = 0; i < ns2; i++) {
         const near2 = PX[i] > lx0 - 4 && PX[i] < lx1 + 4 && PY[i] > ly0 - 4 && PY[i] < ly1 + 4;
         const ok = near2 && barPoint(world, reg.x0 + PX[i], reg.y0 + PY[i], tmp2).ok;
         if (ok && prev) {
           const mx2 = (PX[i - 1] + PX[i]) / 2, my2 = (PY[i - 1] + PY[i]) / 2;
-          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + PX[i - 1], reg.y0 + PY[i - 1], reg.x0 + PX[i], reg.y0 + PY[i], half2);
+          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + PX[i - 1], reg.y0 + PY[i - 1], reg.x0 + PX[i], reg.y0 + PY[i], half3);
         }
         prev = ok;
       }
@@ -62433,6 +62433,642 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     return g;
   }
 
+  // src/cabin_finish.js
+  var INTERIOR_VS = (
+    /* glsl */
+    `
+attribute vec4 aStock;
+attribute vec3 aMark;
+attribute float aPocket;
+varying float vAccess;
+varying vec3 vCar,vSurface,vRay,vAlbedo;
+varying vec2 vInk;
+flat varying int finish,part;
+uniform vec4 uDials;
+uniform vec4 uPedals;
+uniform vec2 uRolling;
+uniform mat4 uDriverRig[14];
+mat2 twist(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+void main(){
+  vec3 p=position,n=normal;
+  part=int(aMark.z+.5);
+  finish=int(aStock.a+.5);
+  vInk=aMark.xy;
+  vAccess=aPocket;
+  vAlbedo=aStock.rgb/255.;
+  if(part==1){
+    mat2 spin=twist(-12.*uRolling.y),tilt=twist(-.31);
+    p.xy=spin*p.xy;n.xy=spin*n.xy;
+    p.yz=tilt*p.yz;n.yz=tilt*n.yz;
+    p+=vec3(-.31,.865,-.522);
+  }else if(part==2||part==3){
+    vec3 hub=vec3(-.31+(part==2?-.108:.108)*.824,.879-.008*.931,-.636+.008*.365);
+    vec3 d=p-hub;
+    mat2 lean=twist(-.37394);
+    d.yz=transpose(lean)*d.yz;
+    d.xy=twist(part==2?uDials.x:uDials.y)*d.xy;
+    d.yz=lean*d.yz;
+    p=hub+d;
+  }else if(part==4){
+    p.z-=.047*uPedals.z;
+  }else if(part==14){
+    p.z-=.047*uPedals.z*smoothstep(.543,.666,p.y);
+  }else if(part==5||part==6){
+    float pressure=part==5?uPedals.x:uPedals.y;
+    mat2 tilt=twist(.227*pressure);
+    vec2 hinge=vec2(.561,-.835);
+    p.yz=tilt*(p.yz-hinge)+hinge;
+    n.yz=tilt*n.yz;
+  }else if(part>=7&&part<=10){
+    if(part!=(uDials.z>.5?8:10))vAlbedo*=.045;
+  }else if(part>=16&&part<28){
+    mat4 limb=uDriverRig[part-16];
+    p=(limb*vec4(p,1.)).xyz;
+    n=mat3(limb)*n;
+  }else if(part==28){
+    p+=uDriverRig[12][3].xyz*smoothstep(.62,1.047,p.y)*(1.-smoothstep(.124,.31,p.z));
+  }else if(part==29){
+    vec3 shoulder=uDriverRig[12][3].xyz*(1.-smoothstep(.124,.31,p.z));
+    p+=mix(shoulder,uDriverRig[13][3].xyz,smoothstep(1.047,1.163,p.y));
+  }
+  vCar=p;
+  vSurface=n;
+  vRay=(modelMatrix*vec4(p,1.)).xyz;
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRay,1.);
+}
+`
+  );
+  var common = (
+    /* glsl */
+    `
+varying vec3 vCar,vSurface,vRay,vAlbedo;
+varying vec2 vInk;
+flat varying int finish,part;
+uniform vec3 uSunCol,uSkyRefl,uAmbIrr,uBounce;
+uniform vec3 uCabEye,uCabBeam;
+uniform vec4 uDials,uPedals,uCabMotion;
+uniform vec4 uShower;
+float random2(vec2 p){
+  vec3 a=fract(p.xyx*vec3(.1531,.1373,.1671));
+  a+=dot(a,a.yzx+21.61);
+  return fract((a.x+a.y)*a.z);
+}
+float cabNoise(vec2 p){
+  vec2 i=floor(p),x=fract(p);
+  x=x*x*(3.-2.*x);
+  return mix(mix(random2(i),random2(i+vec2(1,0)),x.x),
+    mix(random2(i+vec2(0,1)),random2(i+1.),x.x),x.y);
+}
+float windowEdge(float l,float r,float x,float w){
+  return smoothstep(l-w,l+w,x)*(1.-smoothstep(r-w,r+w,x));
+}
+float power2(float t){return t*t;}
+`
+  );
+  var INTERIOR_FS = (
+    /* glsl */
+    `
+${common}
+${SHADOW}
+varying float vAccess;
+uniform sampler2D uPrint,uLCD,uBehind,uBumper;
+uniform mat3 uCabBasis;
+#ifdef CAB_SUN
+uniform highp sampler2DShadow uCabDepth;
+uniform mat4 uCabClip;
+uniform vec3 uCabPixel;
+float cabShadow(vec3 p,vec3 n,vec3 l){
+  if(uCabPixel.z<.5)return 1.;
+  float front=clamp(dot(n,l),0.,1.);
+  vec3 offset=(n*(1.08-.62*front)+l*.27)*uCabPixel.x;
+  vec3 q=(uCabClip*vec4(p+offset,1.)).xyz;
+  // Four bilinear comparisons soften the edges of the pillars and
+  // keep the slender shafts under the headrests visible.
+  vec3 a=vec3(.91,.317,0.)*uCabPixel.y;
+  vec3 b=vec3(-a.y,a.x,0.);
+  return .25*(texture(uCabDepth,q+a)+texture(uCabDepth,q-a)
+             +texture(uCabDepth,q+b)+texture(uCabDepth,q-b));
+}
+#endif
+float aperture(vec3 p,vec3 l){
+  // Intersect the sun ray with all four panes. Test the daylight
+  // opening, including the narrow divider at the rear quarter light.
+  float d=(p.z+.965-1.105*(p.y-.95)-.091*p.x*p.x)/max(.0001,1.105*l.y-l.z+.182*p.x*l.x);
+  vec3 h=p+l*d;
+  float w=.012+.026*max(0.,d);
+  float a=step(0.,d)*windowEdge(.956,1.5,h.y,w)*
+    (1.-smoothstep(.766-w,.766+w,abs(h.x)+.186*(h.y-.95)));
+  d=(3.03-p.z-1.38*p.y-.35*p.x*p.x)/max(.0001,l.z+1.38*l.y+.7*p.x*l.x);
+  h=p+l*d;w=.018+.035*max(0.,d);
+  a=max(a,.67*step(0.,d)*windowEdge(.999,1.478,h.y,w)*windowEdge(-.665,.665,h.x,w));
+  for(int i=0;i<2;i++){
+    float side=i==0?-1.:1.;
+    d=(1.014-.19*p.y-side*p.x)/max(.0001,side*l.x+.19*l.y);
+    h=p+l*d;w=.013+.031*max(0.,d);
+    float frame=windowEdge(.94+.04*h.z,1.44,h.y,w)*
+      windowEdge(-.79+1.05*(h.y-.945),1.191-1.13*(h.y-.98),h.z,w);
+    frame*=1.-windowEdge(.214,.397,h.z-.094*(h.y-.93),w);
+    frame*=1.-.65*windowEdge(.998,1.026,h.z+.26*(h.y-.921),w);
+    a=max(a,.81*step(0.,d)*frame);
+  }
+  return a;
+}
+vec3 reflected(vec3 eye,vec3 n,float day){
+  vec3 r=reflect(-eye,n);
+  vec2 range=vec2(1.21866667,.457);
+  vec2 proj=vec2(-r.x,r.y)/max(r.z,.1);
+  vec2 st=.5+.5*proj/range;
+  float edge=min(min(st.x,st.y),min(1.-st.x,1.-st.y));
+  vec3 mirror=texture2D(uBehind,clamp(st,.002,.998)).rgb;
+  mirror=mix(uSkyRefl*.61,mirror,smoothstep(-.018,.014,edge));
+  if(part==11){
+    // Match the three padded head restraints in cabin_seats, down to
+    // the headrest posts and the short seam inside the rolled edge.
+    vec3 h=vCar+(1.182-vCar.z)*r/max(.13,r.z);
+    float x=abs(h.x);
+    float outside=step(.222,x);
+    vec2 span=mix(vec2(.206,.123),vec2(.255,.17),outside)*.5;
+    vec2 q=vec2(x-.445*outside,h.y-mix(1.095,1.149,outside));
+    vec2 d=abs(q)-span+.035;
+    float border=length(max(vec2(0.),d))+min(0.,max(d.x,d.y))-.035;
+    float edge=max(.002,min(.019,fwidth(border)));
+    float pad=1.-smoothstep(-edge,edge,border);
+    float inset=1.-smoothstep(.001,.003+edge,abs(border+.012));
+    float glint=smoothstep(-.029,-.004,border)*smoothstep(.005,.069,q.y);
+    float post=windowEdge(-.009,.009,abs(q.x)-span.x*.5,edge)
+              *windowEdge(1.026,1.104,h.y,.004);
+    float level=1.038-.047*x*x;
+    float gap=windowEdge(level,1.488-.135*x*x,h.y,.009)*windowEdge(-.704,.704,h.x,.014);
+    float light=.62+.36*smoothstep(-.08,.078,q.y)+.26*glint-.23*inset;
+    vec3 leather=(.042+day)*vec3(.054,.017,.009);
+    vec3 trim=h.y<level?leather*.57:uAmbIrr*.16;
+    mirror=mix(trim,mirror,gap);
+    mirror=mix(mirror,uSkyRefl*.391,post);
+    mirror=mix(mirror,leather*light,pad);
+  }else{
+    float edge=part==12?vInk.x:1.-vInk.x;
+    float body=smoothstep(.936,.973,edge+.114*power2(1.-vInk.y));
+    mirror=mix(mirror,mix(vec3(.065,.01,.007),uSkyRefl*.43,
+      smoothstep(.274,.345,vInk.y))*day,body);
+  }
+  return mirror*vec3(.635,.721,.742)+uSkyRefl*.021;
+}
+// Light cast by the recessed dials and LCD on fingers and trim. Keep
+// it on the occupants' side of the fascia. A broader lobe is visible
+// in the satin aluminium and hard clear coat around the switches.
+vec3 wash(vec3 v,vec3 n,vec3 r,float spread,vec3 paint,float gloss){
+  float radius2=dot(v,v);
+  float power=spread/(radius2+spread);
+  vec3 l=v*inversesqrt(.00001+radius2);
+  float diffuse=.19+.81*max(0.,dot(l,n));
+  float spec=power2(power2(max(0.,dot(r,l))));
+  return power*(paint*diffuse+vec3((.14+spec*2.7)*gloss));
+}
+vec3 instrumentLight(vec3 p,vec3 n,vec3 r,vec3 paint,float gloss){
+  vec3 amber=vec3(1.,.47,.18);
+  vec3 white=vec3(.69,.831,1.);
+  vec3 color=vec3(0.);
+  if(p.z<.42&&p.y<1.24){
+    vec3 dash=vec3(-.31,.879,-.607)-p;
+    dash.x=sign(dash.x)*max(0.,abs(dash.x)-.111);
+    color+=vec3(.041,.034,.029)*smoothstep(-.671,-.57,p.z)*
+      wash(dash,n,r,.057,paint,gloss);
+    vec3 map=vec3(.033,.851,-.528)-p;
+    map.x=sign(map.x)*max(0.,abs(map.x)-.072);
+    color+=white*.034*smoothstep(-.619,-.491,p.z-.128*p.x)*
+      wash(map,n,r,.038,paint,gloss);
+    vec3 switches=vec3(.035,.636,-.494)-p;
+    color+=amber*.023*wash(switches,n,r,.033,paint,gloss);
+    // Low, concealed lamps under each glove box / knee pad.
+    vec3 foot=vec3(.363-abs(p.x),.491-p.y,-.566-p.z);
+    color+=amber*.033*(1.-smoothstep(.36,.584,p.y))*
+      wash(foot,n*vec3(sign(p.x),1.,1.),r*vec3(sign(p.x),1.,1.),.058,paint,gloss);
+  }
+  return color;
+}
+void main(){
+  vec3 p=vCar;
+  vec3 E=normalize(uCabEye-p);
+  vec3 N=vSurface;
+  if(dot(N,N)<.0001)N=cross(dFdx(p),dFdy(p));
+  N=normalize(N+vec3(.0000001));if(dot(N,E)<0.)N=-N;
+  float day=smoothstep(.06,.22,uSunCol.r);
+  vec3 L=uCabBeam;
+  vec3 D=reflect(-E,N);
+  float facing=clamp(dot(N,E),.0,1.);
+  float edge=pow(1.-facing,3.);
+  float light=clamp(dot(N,L),.0,1.);
+  vec2 uv=vec2(p.x+.63*p.z,p.y-.814*p.z);
+  float footprint=max(length(dFdx(p)),length(dFdy(p)));
+  float fine=1.-smoothstep(.001,.006,footprint);
+  float open=aperture(p,L);
+  float shadow=1.;
+  if(open>.003&&day>.001){
+    shadow=sunShadowFast(vRay,uCabBasis*N,uCabBasis*L);
+    #ifdef CAB_SUN
+      if(shadow>.001)shadow*=cabShadow(p,N,L);
+    #endif
+  }
+  vec3 sun=day*open*shadow*uSunCol*(1.-.46*uShower.x);
+  float foot=.285+.715*smoothstep(.205,.908,p.y);
+  float mid=mix(1.,.66,(1.-smoothstep(.117,.201,abs(p.x)))*(1.-smoothstep(.42,.707,p.y)));
+  float side=smoothstep(.469,.861,abs(p.x));
+  float cabin=.474+.526*uDials.w;
+  float indirect=(1.17+.27*N.y+.27*side)*foot*mid*cabin;
+  vec3 bounce=uBounce*vec3(.95,.63,.46);
+  vec3 ambient=(uAmbIrr*vec3(1.17,1.02,.95)+bounce*.615)*indirect;
+  ambient+=vec3(.0019,.0013,.00085)*(1.-day)*(.27+foot);
+  vec3 paint=pow(max(vAlbedo,vec3(.001)),vec3(2.16));
+  float cavity=mix(1.,vAccess,day);
+  ambient*=cavity;
+  float brdf=.022,sharp=54.,rim=.032;
+  float grain=(cabNoise(uv*414.)-.5)*fine;
+  float bright=0.;
+  if(finish==0||finish==1||finish==5||finish==17){
+    float leather=finish==1?.63:1.;
+    // Blend across the grain as a bolster rolls round the corner.
+    // A single projection pulls dark streaks along the current axis.
+    vec3 blend=N*N;
+    vec3 q3=p*408.;
+    grain=(dot(blend,vec3(cabNoise(q3.yz),cabNoise(q3.zx),cabNoise(q3.xy)))-.5)*fine;
+    vec2 weaveUV=finish==17?vInk:uv;
+    float fleck=cabNoise(weaveUV*213.+vec2(grain,.17))-.5;
+    paint*=1.+(.24*grain+.104*fleck)*leather;
+    brdf=.029+grain*.012;
+    sharp=36.;
+    rim=.061;
+    if(finish==17){
+      // The upholstery follows the cut of the leather rather than
+      // projecting through the seat. Keep the little perforations
+      // round, fade to their average area before they can shimmer.
+      vec2 plane=vInk;
+      float panel=1.-smoothstep(.121,.149,abs(plane.x));
+      vec2 q=plane*218.;
+      float span=clamp(max(length(dFdx(q)),length(dFdy(q))),.015,.7);
+      vec2 uvp=fract(q)-.5;
+      float hole=1.-smoothstep(.131-.51*span,.131+.51*span,length(uvp));
+      float mark=mix(hole,.054,smoothstep(.33,.73,span));
+      float fold=cabNoise(plane*vec2(19.,49.))-.5;
+      float vein=cabNoise(plane*vec2(28.,218.)+vec2(0.,1.51*fold))-.5;
+      float crease=abs(plane.x)+.007*fold;
+      float pinch=(1.-smoothstep(.008,.047,abs(crease-.152)));
+      paint*=1.+(.15+.27*pinch)*vein*fine+.112*fold-.14*pinch;
+      paint*=1.-.83*mark*panel;
+      brdf=.034+.012*grain-.012*panel+.008*vein*fine;
+      rim=.083-.036*panel;
+    }else if(finish==5){
+      vec2 q=uv*196.;
+      q.x+=.5*mod(floor(q.y),2.);
+      float hole=1.-smoothstep(.084,.208+.021*grain,length(fract(q)-.5));
+      paint*=1.-.69*hole*fine;
+    }
+  }else if(finish==18){
+    float fade=1.-smoothstep(.00017,.00105,footprint);
+    float twill=sin((vInk.x*1.63+vInk.y)*4980.);
+    float yarn=cabNoise(vInk*vec2(417.,79.))-.5;
+    paint*=1.+.21*grain+.12*fade*twill+.113*yarn;
+    brdf=.006;rim=.029;
+  }else if(finish==11){
+    // Heat-sealed selvage and longitudinal ribs on the webbing.
+    float stripe=abs(cos(vInk.y*6.2831853));
+    float seam=smoothstep(.826,.966,stripe);
+    float line=cos(stripe*123.);
+    float weave=1.-smoothstep(.00038,.00134,footprint);
+    paint*=(1.-.26*seam+.102*grain+.22*line*weave);
+    brdf=.016+.017*seam;rim=.053;
+  }else if(finish==2||finish==13){
+    float warp=sin(uv.x*3730.)*sin(uv.y*2910.);
+    float pile=finish==13?.57:.33;
+    paint*=1.+grain*pile+.114*warp*fine;
+    brdf=.006;rim=.046;
+  }else if(finish==3||finish==15){
+    float brush=cabNoise(uv*vec2(79.,2035.));
+    paint*=1.+.122*(brush-.5)*fine;
+    if(finish==15)paint*=.856+.132*cos(uv.x*1630.)*fine;
+    brdf=.24+.13*brush;
+    sharp=119.;
+    rim=.26;
+  }else if(finish==6){
+    paint=vec3(0.);
+  }else if(finish==9){
+    brdf=.135;sharp=182.;rim=.186;
+  }else if(finish==10){
+    float span=max(.035,fwidth(vInk.x)*94.);
+    float knot=abs(fract(vInk.x*94.)-.5);
+    float strand=1.-smoothstep(.304-span*.5,.304+span*.5,knot);
+    paint*=.115+.86*strand;
+    paint*=1.+.18*sin(36.*vInk.x);
+    brdf=.031*strand;
+  }else if(finish==12){
+    vec2 cut=vec2(p.x+p.z,p.y);
+    float broad=cabNoise(cut*vec2(4.,41.));
+    float vein=cabNoise(cut*vec2(13.,375.)+broad*1.7);
+    paint*=.69+.48*broad+.22*vein;
+    brdf=.133;sharp=134.;rim=.184;
+  }else if(finish==14||finish==16){
+    bright=finish==14?.45:.23;
+  }
+  // Long softbox-like highlights are the windows on the opposite
+  // side of the car, with the brighter line over the dashboard.
+  float strip=windowEdge(-.151,.327,D.y,.119);
+  float reflectedSky=.07+.41*strip+.45*aperture(p,D);
+  float spec=pow(clamp(dot(D,L),0.,1.),sharp);
+  vec3 color=paint*(ambient+.81*sun*light);
+  color+=(uSkyRefl*reflectedSky*foot*mid*cabin*cavity+sun*spec)*(brdf+rim*edge);
+  color+=paint*bright*mix(.319,1.,day);
+  float dusk=1.-day*uDials.w;
+  if(dusk>.002&&finish!=6&&finish!=7&&finish!=8)
+    color+=dusk*instrumentLight(p,N,D,paint,brdf+rim*edge);
+  if(finish==7||finish==8){
+    vec3 rgb=finish==7?texture2D(uPrint,vInk).rgb:texture2D(uLCD,vInk).rgb;
+
+    // In reverse the navigation display switches to the number plate
+    // camera. Flip horizontally to put the driver's left on the left.
+    float lcd=finish==8?1.:.784;
+    float power=mix(.083,.453,day)*lcd;
+    color=pow(max(rgb,vec3(0.)),vec3(2.15))*power;
+    if(finish==8&&uDials.z>.5&&vInk.x<.746){
+      vec2 at=1.-vInk*vec2(640./476.,256./248.);
+      vec3 street=texture2D(uBumper,clamp(at,.001,.999)).rgb;
+      street*=mix(5.8,1.03,day);
+      float alpha=smoothstep(.017,.711,max(rgb.r,max(rgb.g,rgb.b)));
+      float shade=1.-.38*dot(at-.5,at-.5);
+      vec3 camera=power*(vec3(.024,.027,.031)+street*3.6/(street*3.6+.58))*shade;
+      color+=camera*(1.-alpha);
+    }
+    color+=uSkyRefl*(.007+.039*edge)*reflectedSky+.003*sun*light;
+  }else if(finish==6)color=reflected(E,N,day);
+  // Reuse the moving-surface tag read by the daytime temporal pass.
+  // A sleeve crossing the display must lose its history immediately.
+  float moving=0.;
+  if(part==1||(part>=16&&part<=21))moving=uCabMotion.x;
+  else if(part==5||part==6||(part>=22&&part<=27))moving=uCabMotion.y;
+  else if(part==2||part==3||part==4||part==14)moving=uCabMotion.z;
+  else if(finish==8)moving=uCabMotion.w;
+  gl_FragColor=vec4(color,day>.001&&moving>.5?1.75:1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+  var SIDE_GLASS_FS = (
+    /* glsl */
+    `
+${common}
+// The reflection moves across each side window as the driver turns.
+// Work with the actual waistline on the far door and trace the padded
+// shoulders and restraints in front of it. They interrupt the bright
+// strip of sky visible through the opposite windows.
+float cushionHit(vec3 p,vec3 ray,vec3 centre,vec3 radius){
+  vec3 v=(centre-p)/radius;
+  vec3 d=ray/radius;
+  float t=max(0.,dot(d,v)/dot(d,d));
+  vec3 a=abs(v-t*d);
+  vec3 b=a*a;
+  return 1.-smoothstep(.49,1.51,dot(b,b));
+}
+vec3 doorReflection(vec3 p,vec3 ray){
+  float s=sign(p.x);
+  vec3 sky=uSkyRefl;
+  float side=max(.11,-s*ray.x);
+  vec3 q=p+ray*((abs(p.x)+.778)/side);
+  float t=(q.z+.215)/.502;
+  float y=q.y-(.933+.038*q.z-.021*exp(-t*t));
+  float wall=windowEdge(-.844,1.245,q.z,.083);
+  float post=windowEdge(.214,.397,q.z-.094*(q.y-.93),.043);
+  float open=wall*(1.-post)*windowEdge(.014,.537,y,.048);
+  vec3 light=sky*(.078+.48*open)+uAmbIrr*.087;
+  float line=windowEdge(-.137,-.114,y,.013);
+  float wood=windowEdge(-.112,-.074,y,.021);
+  light+=wall*(sky*(.46*line+.19*windowEdge(-.013,.014,y,.01))+
+    uAmbIrr*vec3(.49,.18,.062)*wood);
+  if(ray.z<-.07)light+=sky*.26*windowEdge(1.011,1.421,p.y-ray.y*(p.z+.654)/ray.z,.051);
+  float seat=0.;
+  for(int i=0;i<2;i++){
+    float x=i==0?-.369:.385;
+    float z=i==0?.249:.286;
+    seat=max(seat,cushionHit(p,ray,vec3(x,1.211,z),vec3(.136,.105,.073)));
+    seat=max(seat,cushionHit(p,ray,vec3(x,.798,z-.067),vec3(.239,.277,.094)));
+  }
+  vec3 leather=uAmbIrr*vec3(.343,.091,.042)+sky*vec3(.058,.017,.009);
+  return mix(light,leather,seat);
+}
+vec3 shelfReflection(vec3 p,vec3 ray){
+  // Carpet and loudspeakers below the heated glass.
+  vec2 q=p.xz+ray.xz*(p.y-.982+.074*p.x*p.x)/max(.32,-ray.y);
+  float speaker=length(vec2(abs(q.x)-.452,q.y-1.324));
+  float rim=windowEdge(.089,.105,speaker,.009);
+  float grille=1.-smoothstep(.076,.103,speaker);
+  float cover=windowEdge(-.169,.169,q.x,.02)*windowEdge(1.38,1.55,q.y,.02);
+  float shelf=windowEdge(1.204,1.766,q.y,.047);
+  vec3 trim=uSkyRefl*(.054-.029*grille+.18*rim+.087*cover)+uAmbIrr*.082;
+  return mix(uAmbIrr*vec3(.193,.061,.029),trim,shelf);
+}
+void main(){
+  vec3 p=vCar;
+  vec3 E=normalize(uCabEye-p);
+  vec3 N=normalize(vSurface+vec3(.00001));
+  float f=pow(1.-clamp(abs(dot(E,N)),0.,1.),4.);
+  float day=smoothstep(.06,.22,uSunCol.x);
+  float film=.055+.138*f;
+  vec3 dir=reflect(-E,N);
+  vec3 light=finish==8?shelfReflection(p,dir):doorReflection(p,dir);
+  if(finish==8){
+    // Copper heater traces laminated into the backlight. Fade the
+    // line weight at a distance and retain both vertical bus bars.
+    float k=p.y+.12*p.x*p.x;
+    float px=max(fwidth(k),.00018);
+    float trace=abs(fract(k/.0341)-.5)*.0341;
+    float grid=.33*(1.-smoothstep(.0,.00085+px,trace))*min(1.,.0012/px);
+    grid+=.54*windowEdge(.594,.602,abs(p.x),.001);
+    grid*=windowEdge(1.01,1.454,k,.005);
+    light=mix(light,uAmbIrr*vec3(.33,.131,.064),min(1.,grid*5.));
+    film+=grid;
+  }
+  if(uShower.x>.001){
+    vec2 q=vInk*41.;
+    q.x+=fract(floor(q.y)*.33);
+    vec2 cell=floor(q);
+    float id=random2(cell);
+    float age=fract(uShower.y*(.21+.41*id)+id*23.);
+    vec2 d=fract(q)-.236-.51*vec2(random2(cell+19.),random2(cell-9.));
+    float run=smoothstep(.56,.95,id)*smoothstep(.12,.86,age);
+    d.y+=run*.195;
+    if(finish!=8)d.x-=.17*uShower.w*run;
+    float radius=.047+.142*id*id;
+    float px=max(.01,length(fwidth(vInk))*21.);
+    float bead=(1.-smoothstep(radius-px,radius+px,length(d)))*smoothstep(.13,.21,id);
+    float top=bead*(1.-smoothstep(.19,.89,length(d/radius-vec2(.29,.39))));
+    light=mix(light,uSkyRefl*(.06+1.34*top),bead);
+    film+=uShower.x*(.235*bead+.32*top);
+  }
+  gl_FragColor=vec4(light,clamp(film*mix(.61,1.,day),.018,.82));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+
+  // src/cabin_sun.js
+  var RIM_DEPTH = (
+    /* glsl */
+    `
+attribute float aWheel;
+uniform vec2 uRolling;
+mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+void main(){
+  vec3 p=position;
+  if(aWheel>.5){
+    p.xy=rot(-12.*uRolling.y)*p.xy;
+    p.yz=rot(-.31)*p.yz;
+    p+=vec3(-.31,.865,-.522);
+  }
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}
+`
+  );
+  var centre = new C(0, 0.91, 0.297);
+  var fit = (e2, i) => 0.057 + 1.106 * Math.abs(e2[i]) + 0.736 * Math.abs(e2[i + 1]) + 1.45 * Math.abs(e2[i + 2]);
+  var clipToUV = new Ht().set(
+    0.5,
+    0,
+    0,
+    0.5,
+    0,
+    0.5,
+    0,
+    0.5,
+    0,
+    0,
+    0.5,
+    0.5,
+    0,
+    0,
+    0,
+    1
+  );
+  var tolerance = [0.016, 0.028, 0.028, 0.017, 4e-3, 3e-3, 4e-3, 9e-3, 0.014];
+  function daylightInCar(game2) {
+    return !!game2.shadowOn && !game2.touch && !game2.software && (game2.qualityName === "med" || game2.qualityName === "high");
+  }
+  var CabinSun = class {
+    constructor(g, inside2, body2) {
+      this.cockpit = inside2;
+      this.size = g.qualityName === "high" ? 1024 : 640;
+      this.scene = new xo();
+      this.scene.matrixWorldAutoUpdate = false;
+      this.camera = new Gs(-2, 2, 2, -2, 0.1, 7.9);
+      this.direction = new C();
+      this.pose = new Float64Array(9);
+      this.last = -1;
+      this.views = this.calls = this.tris = 0;
+      const n6 = this.size, shadow3 = new ei(n6, n6, xn);
+      shadow3.compareFunction = ku;
+      shadow3.minFilter = shadow3.magFilter = ye;
+      this.target = new je(n6, n6, {
+        depthBuffer: true,
+        stencilBuffer: false,
+        depthTexture: shadow3,
+        format: Rl,
+        generateMipmaps: false
+      });
+      const u = inside2.uniforms;
+      if (!u.uShadowMap?.value) g.renderer?.initRenderTarget?.(this.target);
+      u.uCabDepth = { value: u.uShadowMap?.value || shadow3 };
+      u.uCabClip = { value: new Ht() };
+      u.uCabPixel = { value: new C(0, 1 / n6, 0) };
+      const uniforms = { uDials: u.uDials, uPedals: u.uPedals, uRolling: u.uRolling, uDriverRig: u.uDriverRig };
+      for (const [src, vs3] of [[inside2.parts[0], INTERIOR_VS], [body2, RIM_DEPTH]]) {
+        const mat = new Rn({
+          uniforms,
+          vertexShader: vs3,
+          fragmentShader: "void main(){ gl_FragColor=vec4(0.); }",
+          side: Bn,
+          colorWrite: false,
+          polygonOffset: true,
+          polygonOffsetFactor: 1.12,
+          polygonOffsetUnits: 1
+        });
+        const m = new Ce(src.geometry, mat);
+        m.frustumCulled = false;
+        m.matrixAutoUpdate = false;
+        this.scene.add(m);
+      }
+    }
+    fit(l) {
+      const c2 = this.camera;
+      c2.position.copy(centre).addScaledVector(l, 4);
+      if (Math.abs(l.z) < 0.94) c2.up.set(0, 0, 1);
+      else c2.up.set(0, 1, 0);
+      c2.lookAt(centre);
+      c2.updateMatrixWorld(true);
+      const e2 = c2.matrixWorld.elements;
+      c2.right = fit(e2, 0);
+      c2.top = fit(e2, 4);
+      c2.left = -c2.right;
+      c2.bottom = -c2.top;
+      c2.updateProjectionMatrix();
+      const u = this.cockpit.uniforms;
+      u.uCabClip.value.copy(clipToUV).multiply(c2.projectionMatrix).multiply(c2.matrixWorldInverse);
+      u.uCabPixel.value.x = 2 * Math.max(c2.right, c2.top) / this.size;
+    }
+    changed(t, l) {
+      if (this.last < 0 || t < this.last) return true;
+      const s31 = this.cockpit, p = s31.posture;
+      const drift = this.direction.distanceToSquared(l);
+      if (drift > 4e-4) return true;
+      let move = Math.abs(s31.wheel - this.pose[0]) / tolerance[0];
+      if (s31.driver) {
+        for (let i = 1; i < tolerance.length; i++) {
+          move = Math.max(move, Math.abs(p[i] - this.pose[i]) / tolerance[i]);
+        }
+      } else move = Math.max(move, Math.abs(s31.uniforms.uPedals.value.z - this.pose[8]) / tolerance[8]);
+      return move > 9 || (drift > 3e-6 || move > 1) && t - this.last > 0.045;
+    }
+    draw(g) {
+      const s31 = this.cockpit, u = s31.uniforms, pixel = u.uCabPixel.value;
+      this.calls = this.tris = 0;
+      pixel.z = 0;
+      if (this.failed || !s31.parts[0].visible || u.uSunCol.value.x <= 0.06 || u.uDials.value.w === 0) {
+        this.last = -1;
+        return;
+      }
+      const l = u.uCabBeam.value, t = u.uTime.value;
+      if (this.changed(t, l)) {
+        this.fit(l);
+        const r = g.renderer, old = r.getRenderTarget();
+        try {
+          r.setRenderTarget(this.target);
+          if (!this.checked && r.getContext) {
+            const gl2 = r.getContext();
+            if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
+              this.failed = true;
+              u.uCabDepth.value = u.uShadowMap.value;
+              r.setRenderTarget(old);
+              this.target.dispose();
+              return;
+            }
+            this.checked = true;
+          }
+          r.clear(false, true, false);
+          r.render(this.scene, this.camera);
+          this.calls = r.info.render.calls;
+          this.tris = r.info.render.triangles;
+          u.uCabDepth.value = this.target.depthTexture;
+          this.views++;
+          this.direction.copy(l);
+          if (s31.driver) this.pose.set(s31.posture);
+          else this.pose[8] = u.uPedals.value.z;
+          this.pose[0] = s31.wheel;
+          this.last = t;
+        } finally {
+          r.setRenderTarget(old);
+        }
+      }
+      pixel.z = 1;
+    }
+  };
+
   // src/cabin_stock.js
   var F = {
     hide: 0,
@@ -62451,7 +63087,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     carpet: 13,
     lamp: 14,
     knurl: 15,
-    red: 16
+    red: 16,
+    seat: 17,
+    denim: 18
   };
   var P2 = {
     ebony: 1053205,
@@ -62642,6 +63280,72 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     }
   };
 
+  // src/cabin_shade.js
+  var sq2 = (x) => x * x;
+  function soft(d2) {
+    const k = Math.max(0, 1 - d2);
+    return k * k;
+  }
+  function blocks(x, y, z, centre3, width4, bottom, posts) {
+    const u = Math.abs(x - centre3);
+    const low = y - bottom;
+    const d = z - posts;
+    const pad = soft(sq2(u / (width4 * 0.86)) + sq2((low - 0.022) / 0.102) + sq2(d / 0.118));
+    const ring = soft(sq2((u - width4 * 0.25) / 0.044) + sq2((low + 2e-3) / 0.024) + sq2(d / 0.048));
+    return (1 - 0.415 * pad) * (1 - 0.651 * ring);
+  }
+  function visibility(x, y, z) {
+    const w = Math.abs(x), front4 = z - (x > 0 ? 0.037 : 0);
+    let v2 = 1;
+    if (y > 1.355) {
+      const roof2 = 1.556 - 0.033 * sq2(z - 0.16) - 0.031 * sq2(sq2(z - 0.16)) - 0.066 * sq2(sq2(x / 0.782)) - y;
+      const gap3 = Math.max(0, roof2 - 2e-3);
+      const visor = soft(sq2(Math.max(0, Math.abs(w - 0.375) - 0.207) / 0.082) + sq2(Math.max(0, Math.abs(z + 0.195) - 0.077) / 0.071) + sq2(gap3 / 0.046));
+      const lamp2 = soft(sq2(Math.max(0, w - 0.076) / 0.074) + sq2(Math.max(0, Math.abs(z + 0.099) - 0.104) / 0.081) + sq2(gap3 / 0.042));
+      const dome = soft(sq2(Math.max(0, w - 0.069) / 0.066) + sq2(Math.max(0, Math.abs(z - 0.652) - 0.029) / 0.064) + sq2(gap3 / 0.038));
+      const rail = soft(sq2((w - 0.622) / 0.089) + sq2(Math.max(0, Math.min(Math.abs(z + 0.017), Math.abs(z - 0.61)) - 0.086) / 0.074) + sq2(gap3 / 0.057));
+      v2 *= (1 - visor * 0.45) * (1 - (lamp2 + dome) * 0.42) * (1 - rail * 0.49);
+      v2 *= 1 - 0.33 * soft(sq2((w - 0.712) / 0.137) + sq2((y - 1.49) / 0.118));
+    }
+    if (y > 0.9 && y < 1.3) {
+      if (front4 > 0.09 && front4 < 0.41) {
+        v2 *= blocks(x, y, front4, x < 0 ? -0.369 : 0.385, 0.273, 1.074, 0.253);
+      }
+      if (z > 1.01) {
+        const outer2 = w > 0.2;
+        v2 *= blocks(w, y, z, outer2 ? 0.445 : 0, outer2 ? 0.255 : 0.206, 1.052, 1.168);
+      }
+    }
+    if (y < 1.055) {
+      const tunnel2 = Math.max(0, front4 - 0.152);
+      const joint = soft(sq2((y - 0.521) / 0.137) + sq2((front4 - 0.019) / 0.132));
+      const rear3 = soft(sq2((y - 0.547) / 0.133) + sq2((z - 0.883) / 0.163));
+      const corner3 = soft(sq2((w - 0.687) / 0.151) + sq2((y - 0.525) / 0.328));
+      const side3 = soft(sq2((w - 0.132) / 0.107) + sq2((y - 0.513) / 0.132) + sq2(tunnel2 / 0.149));
+      const rearEdge = soft(sq2((w - 0.162) / 0.071) + sq2(Math.max(0, 0.842 - z) / 0.22));
+      v2 *= (1 - 0.6 * joint) * (1 - 0.59 * rear3) * (1 - 0.423 * corner3) * (1 - 0.447 * side3) * (1 - 0.476 * rearEdge);
+      if (z < -0.29) {
+        const fascia3 = soft(sq2((z + 0.575) / 0.174) + sq2((y - 0.555) / 0.159));
+        const glove2 = soft(sq2((y - 0.887) / 0.074) + sq2((z + 0.574) / 0.054));
+        v2 *= (1 - 0.378 * fascia3) * (1 - 0.296 * glove2);
+      }
+      const sill3 = soft(sq2((w - 0.803) / 0.093) + sq2((y - 0.921 - 0.028 * z) / 0.059));
+      v2 *= 1 - 0.493 * sill3;
+    }
+    return Math.max(0.23, v2);
+  }
+  function cabinShade(geometry) {
+    const { position: p, aMark: m, aStock: s31 } = geometry.attributes;
+    const values = new Uint8Array(p.count);
+    for (let i = 0; i < p.count; i++) {
+      const f3 = s31.getW(i);
+      const lit3 = f3 === F.label || f3 === F.screen || f3 === F.mirror || f3 === F.lamp || f3 === F.red;
+      values[i] = lit3 || m.getZ(i) !== 0 ? 255 : Math.round(255 * visibility(p.getX(i), p.getY(i), p.getZ(i)));
+    }
+    geometry.setAttribute("aPocket", new lh(values, 1, true));
+    return geometry;
+  }
+
   // src/cabin_driver.js
   var jacket = 3819590;
   var edge4 = 2503733;
@@ -62652,7 +63356,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var seam = 8481366;
   var stitch = 10187337;
   var line = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
-  function soft(b2, p, d, c2, finish2 = F.hide, n6 = 16) {
+  function soft2(b2, p, d, c2, finish2 = F.hide, n6 = 16) {
     b2.patch(n6, 8, (u, v2) => {
       const a = TAU5 * u, t = (v2 - 0.5) * PI2;
       return [p[0] + d[0] * Math.cos(a) * Math.cos(t), p[1] + d[1] * Math.sin(a) * Math.cos(t), p[2] + d[2] * Math.sin(t)];
@@ -62667,8 +63371,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       return [x + l * Math.cos(a) + z * Math.cos(a), 0.033 * v2 + (w + z) * Math.sin(a), 0.011 + 0.09 * v2];
     };
     b2.patch(24, 11, palm2, (u, v2) => dye2(glove, 0.926 + 0.079 * Math.sin(v2 * 4)), F.hide);
-    soft(b2, [0.023, 6e-3, 0.015], [0.025, 0.042, 0.023], leather3);
-    soft(b2, [0.019, 5e-3, 0.037], [0.034, 0.042, 0.027], glove);
+    soft2(b2, [0.023, 6e-3, 0.015], [0.025, 0.042, 0.023], leather3);
+    soft2(b2, [0.019, 5e-3, 0.037], [0.034, 0.042, 0.027], glove);
     for (let i = 0; i < 4; i++) {
       const t = i / 3, at5 = -0.031 + 0.021 * t * 3, r = 0.0113 - 14e-4 * t;
       const ring = (u, v2, d = 0) => {
@@ -62681,7 +63385,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       };
       b2.patch(10, 15, ring, (u, v2) => dye2(i === 0 ? leather3 : glove, 1 + 0.112 * Math.cos(TAU5 * u)), F.hide);
       b2.cord(line(11, (k) => ring(0.162, k * 0.87, 7e-4)), 76e-5, seam, F.hide, 4);
-      soft(b2, [0.036, at5 + 5e-3, 0.027], [0.014, 0.011, 0.015], leather3, F.hide, 10);
+      soft2(b2, [0.036, at5 + 5e-3, 0.027], [0.014, 0.011, 0.015], leather3, F.hide, 10);
       for (const v2 of [0.269, 0.517]) b2.cord(line(6, (u) => ring((u - 0.5) * 0.43, v2, 8e-4)), 78e-5, 1645083, F.hide, 4);
     }
     b2.cord([
@@ -62691,7 +63395,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       [-0.032, -0.049, 0.016],
       [-0.035, -0.056, 2e-3]
     ], [0.019, 0.02, 0.016, 0.014, 0.01], leather3, F.hide, 13, Y2);
-    soft(b2, [-0.034, -0.055, 2e-3], [0.011, 0.014, 0.012], leather3, F.hide, 12);
+    soft2(b2, [-0.034, -0.055, 2e-3], [0.011, 0.014, 0.012], leather3, F.hide, 12);
     b2.cord([[9e-3, -0.043, 0.039], [-9e-3, -0.045, 0.031], [-0.021, -0.051, 0.025], [-0.029, -0.061, 0.015]], 96e-5, seam, F.hide, 5);
     for (const a of [0.07, 0.925]) b2.seam(11, (v2) => palm2(a, 0.17 + 0.687 * v2, 12e-4), seam, 82e-5);
     b2.patch(22, 5, (u, v2) => palm2(u, 0.756 + 0.21 * v2, 3e-3 + 2e-3 * Math.sin(PI2 * v2)), leather3, F.hide);
@@ -62731,7 +63435,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       b2.cord(line(28, (f3) => path2(f3, 0)), 23e-4, edge4, F.weave, 5);
       b2.seam(28, (f3) => path2(f3, 0.012), 6451047, 76e-5);
     }
-    soft(b2, [0, 0, 0.305], [0.061, 0.063, 0.063], jacket, F.weave);
+    soft2(b2, [0, 0, 0.305], [0.061, 0.063, 0.063], jacket, F.weave);
   }
   function forearm(b2, s31) {
     const len2 = 0.264;
@@ -62768,26 +63472,34 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         4
       );
     }
-    soft(b2, [0, 0, 0.271], [0.031, 0.032, 0.021], glove);
+    soft2(b2, [0, 0, 0.271], [0.031, 0.032, 0.021], glove);
   }
   function leg2(b2, shin) {
     const len2 = shin ? 0.354 : 0.41;
-    const path2 = (u, v2, t = 0) => {
-      const a = TAU5 * u, fold2 = 37e-4 * Math.sin(38 * v2 + 0.7 * Math.sin(3 * a)) * bell2((v2 - (shin ? 0.179 : 0.852)) / 0.215);
-      const r = (shin ? 0.068 - 0.022 * v2 + 0.012 * bell2((v2 - 0.31) / 0.22) : 0.103 - 0.031 * v2 + 8e-3 * bell2((v2 - 0.77) / 0.18)) + fold2 + t;
-      return [r * Math.cos(a), (0.98 + 0.059 * Math.cos(2 * a)) * r * Math.sin(a), v2 * len2];
+    const path2 = (u, v2, t = 0, cap3 = 0) => {
+      const a = TAU5 * u, c2 = Math.cos(a), s31 = Math.sin(a);
+      const crease = shin ? 0.179 : 0.852;
+      const fold2 = 3e-3 * bell2((v2 - crease) / 0.202) * Math.sin(38 * v2 + 0.7 * Math.sin(3 * a));
+      const stack = 43e-4 * c2 * c2 * bell2((v2 - crease) / 0.138) * Math.cos(48 * v2 - 2 * s31 - 1.9 * c2);
+      const z = cap3 * PI2 * 0.5;
+      const r = shin ? 0.068 - 0.022 * v2 + 0.012 * bell2((v2 - 0.31) / 0.22) : 0.103 - 0.031 * v2 + 6e-3 * bell2((v2 - 0.77) / 0.18);
+      const radius4 = (r + (fold2 + stack) * (1 - cap3) + t) * Math.cos(z);
+      return [radius4 * c2, (0.98 + 0.039 * Math.cos(2 * a)) * radius4 * s31, v2 * len2 + 0.074 * Math.sin(z)];
     };
-    b2.patch(18, 21, path2, (u, v2) => dye2(denim, 0.815 + 0.217 * Math.sin(PI2 * v2)), F.weave);
+    const n6 = shin ? 22 : 32, d = shin ? 22 : 24;
+    const arc3 = (v2) => Math.max(0, (n6 * v2 - d) / 8);
+    const long2 = (v2) => Math.min(1, n6 * v2 / d);
+    b2.patch(24, n6, (u, v2) => path2(u, long2(v2), 0, arc3(v2)), (u, v2) => {
+      const k = long2(v2);
+      const wear = shin ? 0 : 0.105 * bell2((k - 0.946) / 0.195) * step2(-0.45, 1, Math.sin(TAU5 * u));
+      return dye2(denim, 0.858 + 0.116 * Math.sin(PI2 * k) + wear - 0.033 * arc3(v2));
+    }, F.denim, (u, v2) => [u * (shin ? 0.413 : 0.532), long2(v2) * len2 + 0.112 * arc3(v2)]);
     for (const a of [0, 0.5]) {
-      b2.cord(line(23, (v2) => path2(a, v2, 1e-3)), 2e-3, indigo, F.weave, 5);
-      b2.seam(23, (v2) => path2(a + 0.012, v2, 13e-4), stitch, 67e-5);
+      b2.cord(line(d, (v2) => path2(a, v2, 1e-3)), 2e-3, indigo, F.weave, 5);
+      b2.seam(d, (v2) => path2(a + 0.012, v2, 16e-4), stitch, 7e-4);
+      b2.seam(d, (v2) => path2(a - 0.012, v2, 12e-4), indigo, 81e-5);
     }
-    if (!shin) {
-      soft(b2, [0, 0, len2], [0.072, 0.072, 0.073], denim, F.weave);
-      b2.cord(line(17, (v2) => path2(v2 * 0.42 + 0.044, 0.878 + 0.039 * Math.cos(v2 * 6.28), 8e-4)), 16e-4, indigo, F.weave, 5);
-    } else {
-      b2.turn(0, 0, [[0.043, 0.298], [0.054, 0.311], [0.049, 0.332], [0.045, 0.355], [0.029, 0.354]], denim, F.weave, 18);
-    }
+    if (shin) b2.turn(0, 0, [[0.043, 0.298], [0.054, 0.311], [0.049, 0.332], [0.045, 0.355], [0.029, 0.354]], denim, F.weave, 18);
   }
   function shoe3(b2) {
     const toe = (u, v2, t = 0) => {
@@ -62800,7 +63512,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       ];
     };
     b2.patch(20, 12, toe, 5652532, F.hide);
-    soft(b2, [0, 0.01, 0.053], [0.045, 0.042, 0.09], 5849911);
+    soft2(b2, [0, 0.01, 0.053], [0.045, 0.042, 0.09], 5849911);
     b2.cord(
       line(26, (u) => [0.044 * Math.sin(TAU5 * u), -0.049, 0.053 + 0.113 * Math.cos(TAU5 * u)]),
       0.011,
@@ -62815,8 +63527,20 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       b2.cord([[-0.026, 0.037, z], [0, 0.052, z + 7e-3], [0.026, 0.036, z + 0.014]], 21e-4, stitch, F.weave, 5);
     }
   }
+  function webbing(b2, points2, up8) {
+    const path2 = [points2[0]], n6 = points2.length - 1;
+    for (let i = 1; i < n6; i++) {
+      const p = points2[i], a = mix6(p, points2[i - 1], 0.34), z = mix6(p, points2[i + 1], 0.34);
+      for (let j = 0; j <= 6; j++) {
+        const u = j / 6;
+        path2.push(mix6(mix6(a, p, u), mix6(p, z, u), u));
+      }
+    }
+    path2.push(points2[n6]);
+    b2.cord(path2, 0.0232, P2.belt, F.belt, 12, up8, 0.063);
+  }
   function coat(b2) {
-    soft(b2, [-0.353, 0.613, -0.054], [0.188, 0.089, 0.141], denim, F.weave, 22);
+    soft2(b2, [-0.353, 0.613, -0.054], [0.188, 0.089, 0.141], denim, F.weave, 22);
     const body2 = (u, v2, d = 0) => {
       const a = TAU5 * u;
       const w = 0.189 + 0.031 * v2 - 0.031 * step2(0.86, 1, v2);
@@ -62863,23 +63587,17 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         Z,
         0.29
       );
-      b2.cord(
-        [
-          [-0.654, 1.224, 0.334],
-          [-0.6, 1.076, 0.02],
-          [-0.556, 1.028, -0.063],
-          [-0.403, 0.893, -0.105],
-          [-0.24, 0.727, -0.177],
-          [-0.121, 0.644, -0.147],
-          [-0.115, 0.578, 0.031]
-        ],
-        0.023,
-        P2.belt,
-        F.belt,
-        8,
-        Z,
-        0.084
-      );
+      webbing(b2, [
+        [-0.654, 1.224, 0.334],
+        [-0.586, 1.074, 0.021],
+        [-0.564, 1.041, -0.054],
+        [-0.514, 0.997, -0.086],
+        [-0.403, 0.893, -0.117],
+        [-0.303, 0.787, -0.151],
+        [-0.226, 0.726, -0.176],
+        [-0.13, 0.642, -0.128],
+        [-0.115, 0.578, 0.031]
+      ], Z);
     });
     const neck2 = (u, v2, d = 0) => {
       const a = TAU5 * u, bottom = body2(u, 1), h = 0.148 * v2;
@@ -62892,22 +63610,26 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       ];
     };
     b2.move(29, () => {
-      b2.patch(32, 14, neck2, (u, v2) => dye2(v2 < 0.33 ? jacket : edge4, 1 + 0.061 * Math.cos(u * TAU5 * 48)), F.weave);
+      b2.patch(48, 14, neck2, (u, v2) => dye2(v2 < 0.33 ? jacket : edge4, 1 + 0.061 * Math.cos(u * TAU5 * 48)), F.weave);
       b2.cord(line(32, (u) => neck2(u, 0.336, 6e-4)), 5e-3, edge4, F.weave, 6);
       b2.cord(line(32, (u) => neck2(u, 0.402, 6e-4)), 21e-4, jacket, F.weave, 5);
-      b2.patch(32, 2, (u, v2) => [-0.36 + 0.08 * Math.cos(TAU5 * u) * v2, 1.195, 0.031 + 0.08 * Math.sin(TAU5 * u) * v2], edge4, F.weave);
+      b2.patch(48, 2, (u, v2) => mix6([-0.36, 1.195, 0.031], neck2(u, 1), v2), edge4, F.weave);
     });
     b2.block([-0.115, 0.606, 0.03], [0.039, 0.047, 0.015], P2.tyre, F.black, 6e-3);
     b2.block([-0.115, 0.584, 0.03], [0.029, 0.018, 4e-3], P2.brushed, F.alloy, 2e-3);
-    b2.cord(
-      [[-0.621, 0.446, 9e-3], [-0.562, 0.631, -0.113], [-0.478, 0.703, -0.173], [-0.385, 0.697, -0.17], [-0.288, 0.711, -0.17], [-0.221, 0.709, -0.169], [-0.129, 0.642, -0.132], [-0.11, 0.572, 0.031]],
-      0.023,
-      P2.belt,
-      F.belt,
-      8,
-      Y2,
-      0.081
-    );
+    webbing(b2, [
+      [-0.621, 0.446, 9e-3],
+      [-0.571, 0.618, -0.105],
+      [-0.529, 0.687, -0.151],
+      [-0.478, 0.711, -0.173],
+      [-0.411, 0.709, -0.174],
+      [-0.358, 0.701, -0.173],
+      [-0.305, 0.71, -0.171],
+      [-0.24, 0.712, -0.17],
+      [-0.176, 0.679, -0.154],
+      [-0.127, 0.634, -0.12],
+      [-0.113, 0.583, 0.031]
+    ], Y2);
   }
   function clothed(b2) {
     coat(b2);
@@ -62952,9 +63674,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     const radial2 = [sa4, ca4 * c2, -ca4 * s31];
     const along4 = [side3 * ca4, -side3 * sa4 * c2, side3 * sa4 * s31];
     const into = [0, s31, c2];
-    const centre2 = plus(plus([-0.31, 0.865, -0.522], radial2, r), into, leap);
-    const palm2 = make(centre2, radial2, along4, into);
-    const wrist = plus(plus(plus(centre2, radial2, 0.039), along4, 0.036), into, 0.092);
+    const centre3 = plus(plus([-0.31, 0.865, -0.522], radial2, r), into, leap);
+    const palm2 = make(centre3, radial2, along4, into);
+    const wrist = plus(plus(plus(centre3, radial2, 0.039), along4, 0.036), into, 0.092);
     return { a, release: release2, palm: palm2, wrist };
   }
   function soleContact(index3, pressure) {
@@ -63062,42 +63784,44 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var line2 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   var arch2 = (u) => Math.sin(PI2 * u);
   function headrest(b2, x, y, z, w, h, depth2, lower2) {
+    const socket = z + (w > 0.26 ? 4e-3 : -0.014);
     for (const s31 of [-1, 1]) {
       const dx3 = x + s31 * w * 0.25;
-      b2.cord([[dx3, lower2 - 0.02, z - 0.014], [dx3, y, z]], 8e-3, P2.chrome, F.alloy, 12);
-      b2.in((u, v2, h2) => [dx3 + u, lower2 + h2, z - 0.014 + v2], () => {
+      b2.cord([[dx3, lower2 - 0.024, socket], [dx3, y, z]], 78e-4, P2.chrome, F.alloy, 12);
+      b2.in((u, v2, h2) => [dx3 + u, lower2 + h2, socket + v2], () => {
         b2.turn(0, 0, [
-          [0.017, -0.032],
-          [0.021, 4e-3],
-          [0.021, 8e-3],
-          [0.018, 0.012],
-          [0.012, 0.012],
-          [0.01, 0.011],
-          [7e-3, 0.01]
+          [0.014, -0.038],
+          [0.019, -0.012],
+          [0.021, 2e-3],
+          [0.019, 7e-3],
+          [0.016, 9e-3],
+          [0.01, 9e-3],
+          [7e-3, 6e-3]
         ], P2.vinyl, F.grain, 20);
-        b2.turn(0, 0, [[0.013, 0.012], [0.012, 0.013], [7e-3, 0.013], [6e-3, 9e-3]], P2.nick, F.alloy, 20);
+        b2.turn(0, 0, [[0.013, 9e-3], [0.011, 0.01], [7e-3, 0.01], [6e-3, 7e-3]], P2.nick, F.alloy, 20);
       });
     }
-    const sides3 = 28;
+    const sides3 = 48, seam2 = 0.291;
+    const radius4 = (x2, y2, n6) => (Math.abs(x2) ** n6 + Math.abs(y2) ** n6) ** (-1 / n6);
     const ring = (u, v2, push = 0) => {
-      const [dx3, dy3] = rounded(
-        u,
-        w * (0.75 + 0.25 * Math.sin(PI2 * v2) ** 0.31) + 2 * push,
-        h * (0.71 + 0.29 * Math.sin(PI2 * v2) ** 0.31) + 2 * push,
-        0.047,
-        6
-      );
-      return [x + dx3, y + dy3, z + depth2 * (v2 - 0.5) - dy3 * 0.16 - 0.012 * (1 - (dx3 / w) ** 2 * 4)];
+      const az2 = 2 * PI2 * u, el = PI2 * (v2 - 0.5);
+      const a = Math.cos(az2), b3 = Math.sin(az2), c2 = Math.cos(el), d = Math.sin(el);
+      const R2 = radius4(a, b3, 3.63), D = radius4(c2, d, 3.11);
+      const fold2 = bell2((Math.abs(v2 - 0.5) - seam2) / 0.026);
+      const q = c2 * D * R2 * (1 - fold2 * 0.019), m = d * D;
+      const dy3 = b3 * (q * h * 0.5 + push);
+      const dx3 = a * (q * w * 0.5 + push) * (1 - 0.094 * (dy3 / h) ** 2 + 0.11 * dy3 / h);
+      return [x + dx3, y + dy3, z + m * (depth2 * 0.5 + push) - dy3 * 0.155 - 0.015 * (1 - 3.27 * (dx3 / w) ** 2) - 3e-3 * bell2((dy3 / h - 0.19) / 0.253)];
     };
-    b2.patch(sides3, 12, ring, (u, v2) => dye2(P2.saddle, 0.89 + 0.14 * arch2(v2)), F.hide);
-    for (const v2 of [0, 1]) {
-      b2.patch(sides3, 6, (u, t) => {
-        const [dx3, dy3, dz] = ring(u, v2);
-        return [lerp2(x, dx3, t), lerp2(y, dy3, t), lerp2(z + depth2 * (v2 - 0.5) + (v2 ? 0 : -0.028), dz, t)];
-      }, P2.saddle, F.hide);
-      const at5 = v2 ? 0.73 : 0.22;
-      b2.cord(line2(sides3, (u) => ring(u, at5, 2e-3)), 27e-4, P2.piping, F.hide, 5);
-      b2.seam(sides3, (u) => ring(u, at5 + (v2 ? -0.048 : 0.048), 15e-4), P2.stitch);
+    b2.patch(sides3, 28, ring, (u, v2) => {
+      const edge8 = Math.abs(v2 - 0.5);
+      const tone = 0.92 + 0.059 * Math.sin(2 * PI2 * u) * arch2(v2) - 0.251 * bell2((edge8 - seam2) / 0.032);
+      return dye2(P2.saddle, tone);
+    }, F.hide);
+    for (const s31 of [-1, 1]) {
+      const at5 = 0.5 + s31 * seam2;
+      b2.cord(line2(sides3, (u) => ring(u, at5, 18e-4)), 23e-4, P2.piping, F.hide, 6);
+      b2.seam(sides3, (u) => ring(u, at5 - 0.034 * s31, 18e-4), P2.stitch, 87e-5);
     }
   }
   function front3(b2, s31) {
@@ -63117,58 +63841,67 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         const y = 0.527 + 0.025 * Math.cos(PI2 * v2) - 0.056 * front4 + 0.018 * a * a + 0.046 * bell2((q - 0.78) / 0.16) - 0.035 * q ** 12 - 9e-3 * bell2((q - 0.56) / 0.044) - 9e-3 * bell2((v2 - 0.215) / 0.023) - 4e-3 * bell2((v2 - 0.637) / 0.026) + t;
         return [a * w, y, -0.405 + 0.538 * v2 + 0.021 * a * a];
       };
-      b2.patch(42, 24, cushion, (u, v2) => dye2(
-        Math.abs(u - 0.5) < 0.28 ? P2.hide : P2.saddle,
-        0.82 + 0.18 * arch2(v2)
-      ), F.perforated);
+      b2.patch(
+        44,
+        28,
+        cushion,
+        (u, v2) => dye2(
+          Math.abs(u - 0.5) < 0.28 ? P2.hide : P2.saddle,
+          0.74 + 0.22 * arch2(v2) + 0.052 * step2(0.37, 0.17, v2)
+        ),
+        F.seat,
+        (u, v2) => [(u - 0.5) * 0.521, 0.538 * v2]
+      );
       for (const a of [0, 1]) {
-        b2.patch(24, 5, (u, v2) => {
+        b2.patch(28, 6, (u, v2) => {
           const [x2, y, z] = cushion(a, u);
           return [x2 + 0.013 * (a ? 1 : -1) * arch2(v2), lerp2(y, 0.379, v2), z];
         }, P2.bolster, F.hide);
-        b2.patch(36, 5, (u, v2) => {
+        b2.patch(44, 6, (u, v2) => {
           const [x2, y, z] = cushion(u, a);
           return [x2, lerp2(y, 0.392, v2), z + 0.018 * (a ? 1 : -1) * arch2(v2)];
         }, P2.saddle, F.hide);
-        for (const r of [0.556, 0.904]) {
+        for (const r of [12 / 22, 20 / 22]) {
           const at5 = 0.5 + (a - 0.5) * r;
-          b2.cord(line2(22, (v2) => cushion(at5, v2, 8e-4)), 27e-4, P2.piping, F.hide, 5);
-          b2.seam(22, (v2) => cushion(at5 + (a - 0.5) * 0.025, v2, 16e-4));
+          b2.cord(line2(28, (v2) => cushion(at5, v2, 8e-4)), 27e-4, P2.piping, F.hide, 5);
+          b2.seam(28, (v2) => cushion(at5 + (a - 0.5) * 0.025, v2, 16e-4));
         }
       }
       const back2 = (u, v2, t = 0) => {
-        const a = 2 * u - 1, q = Math.abs(a), top4 = step2(0.86, 1, v2);
-        const w = 0.247 + 0.016 * arch2(v2) - 0.021 * v2 - 0.033 * top4;
-        const z = 0.054 + 0.137 * v2 - 0.054 * bell2((v2 - 0.26) / 0.26) + 0.037 * top4 - 0.081 * bell2((q - 0.79) / 0.174) + 0.024 * q ** 14 + 0.014 * bell2((q - 0.56) / 0.044) + 9e-3 * bell2((v2 - 0.754) / 0.021) + 4e-3 * bell2((v2 - 0.39) / 0.018) + t;
-        return [a * w, 0.448 + 0.621 * v2 - 0.035 * top4 * a * a, z];
+        const a = 2 * u - 1, q = Math.abs(a), top4 = step2(0.757, 1, v2);
+        const w = 0.245 + 0.017 * arch2(v2) - 0.016 * v2 - 0.037 * step2(0.835, 1, v2);
+        const roll = bell2((q - 0.808) / 0.181);
+        const z = 0.051 + 0.137 * v2 - 0.052 * bell2((v2 - 0.26) / 0.26) + 0.043 * top4 + (-0.081 * roll + 0.021 * q ** 11 + 0.012 * bell2((q - 0.548) / 0.053)) * (1 - 0.926 * top4) + 7e-3 * bell2((v2 - 0.746) / 0.022) + 4e-3 * bell2((v2 - 0.389) / 0.023) - 0.012 * arch2(u) * arch2(v2) + t;
+        return [a * w, 0.448 + 0.621 * v2 - 0.041 * top4 * q ** 2.47, z];
       };
-      b2.patch(44, 34, back2, (u, v2) => dye2(
-        Math.abs(u - 0.5) < 0.271 ? P2.hide : P2.bolster,
-        0.66 + 0.36 * step2(0, 0.22, v2) - 0.04 * bell2((v2 - 0.75) / 0.06)
-      ), F.perforated);
+      b2.patch(48, 38, back2, (u, v2) => {
+        const q = Math.abs(u - 0.5) * 2;
+        const shade = 0.624 + 0.356 * step2(0, 0.224, v2) - 0.07 * bell2((v2 - 0.75) / 0.051) + 0.057 * bell2((q - 0.8) / 0.132) - 0.08 * bell2((q - 0.55) / 0.058);
+        return dye2(q <= 0.548 ? P2.hide : P2.saddle, shade);
+      }, F.seat, (u, v2) => [(u - 0.5) * 0.524, 0.635 * v2]);
       const turn2 = (u, v2, t) => {
         const [x2, y, z] = back2(u, v2);
-        const a = 2 * u - 1;
-        const roll = 0.018 * arch2(t);
+        const a = 2 * u - 1, q = Math.abs(a);
+        const roll = 0.021 * arch2(t);
         return [
-          x2 + a * (roll - 0.025 * t * t),
-          y + (2 * v2 - 1) * roll,
-          lerp2(z, 0.194 + 0.119 * v2 + 0.023 * arch2(u) * arch2(v2), t)
+          x2 + a * (roll * (1 - 0.38 * step2(0.82, 1, v2)) - 0.017 * t * t),
+          y + (2 * v2 - 1) * roll * (1 - 0.49 * q ** 4),
+          lerp2(z, 0.194 + 0.119 * v2 + 0.023 * arch2(u) * arch2(v2) - 0.022 * q ** 5, t)
         ];
       };
       for (const a of [0, 1]) {
         const dir = 2 * a - 1;
-        b2.patch(34, 9, (u, v2) => turn2(a, u, v2), P2.saddle, F.hide);
-        b2.patch(44, 9, (u, v2) => turn2(u, a, v2), P2.saddle, F.hide);
-        b2.cord(line2(34, (u) => turn2(a, u, 0.48)), 25e-4, P2.piping, F.hide, 5);
-        for (const r of [0.555, 0.915]) {
+        b2.patch(38, 10, (u, v2) => turn2(a, u, v2), P2.saddle, F.hide);
+        b2.patch(48, 10, (u, v2) => turn2(u, a, v2), P2.saddle, F.hide);
+        b2.cord(line2(38, (u) => turn2(a, u, 0.48)), 25e-4, P2.piping, F.hide, 5);
+        for (const r of [13 / 24, 22 / 24]) {
           const at5 = 0.5 + (a - 0.5) * r;
-          b2.cord(line2(27, (v2) => back2(at5, v2, -15e-4)), 31e-4, P2.piping, F.hide, 5);
-          b2.seam(29, (v2) => back2(at5 + 0.017 * dir, v2, -17e-4));
+          b2.cord(line2(38, (v2) => back2(at5, v2, -15e-4)), 26e-4, P2.piping, F.hide, 5);
+          b2.seam(38, (v2) => back2(at5 + 0.017 * dir, v2, -17e-4));
         }
       }
-      b2.patch(44, 34, (u, v2) => turn2(u, v2, 1), P2.bolster, F.hide);
-      b2.cord(line2(44, (u) => turn2(u, 1, 0.48)), 25e-4, P2.piping, F.hide, 5);
+      b2.patch(48, 38, (u, v2) => turn2(u, v2, 1), P2.bolster, F.hide);
+      b2.cord(line2(48, (u) => turn2(u, 1, 0.48)), 25e-4, P2.piping, F.hide, 5);
       b2.block([0, 0.724, 0.257], [0.372, 0.25, 0.073], P2.piping, F.hide, 0.036, 0.017);
       b2.seam(24, (u) => [0.33 * (u - 0.5), 0.834, 0.294]);
       headrest(b2, 0, 1.211, 0.249, 0.273, 0.209, 0.145, 1.074);
@@ -63194,8 +63927,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         s31 && Math.abs(u - 0.5) < 0.27 ? P2.hide : P2.saddle,
         0.74 + 0.23 * arch2(v2) + 0.06 * step2(0.22, 0.04, Math.abs(u - 0.5))
       );
-      b2.patch(30, 16, base3, color, F.perforated);
-      b2.patch(30, 25, back2, color, F.perforated);
+      b2.patch(30, 16, base3, color, F.seat, (u, v2) => [w * (u - 0.5), 0.566 * v2]);
+      b2.patch(30, 25, back2, color, F.seat, (u, v2) => [w * (u - 0.5), 0.579 * v2]);
       b2.patch(30, 5, (u, v2) => {
         const [x2, y, z] = base3(u, 0);
         return [x2, lerp2(y, 0.378, v2), z - 0.032 * arch2(v2)];
@@ -63205,7 +63938,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         return [x2, y + 0.014 * arch2(v2), lerp2(z, 1.257, v2)];
       }, P2.saddle, F.hide);
       for (const a of [0, 1]) {
-        b2.patch(22, 3, (u, v2) => {
+        b2.patch(25, 3, (u, v2) => {
           const [x2, y, z] = back2(a, u);
           return [x2, y, lerp2(z, 1.264, v2)];
         }, P2.piping, F.hide);
@@ -64074,8 +64807,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   function parkingPixel(x, z) {
     const d = (z * cos2 + BACK.lensHeight * sin2) * BACK.slope;
     const y = z * sin2 - BACK.lensHeight * cos2;
-    const half2 = BACK.height * 0.5;
-    return [BACK.width * 0.5 + half2 * x / d, half2 - half2 * y / d];
+    const half3 = BACK.height * 0.5;
+    return [BACK.width * 0.5 + half3 * x / d, half3 - half3 * y / d];
   }
   function parkingGuides(c2, steer) {
     c2.save();
@@ -64099,6 +64832,171 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       c2.strokeStyle = colour;
       c2.stroke();
     }
+    c2.restore();
+  }
+
+  // src/cabin_chart.js
+  var half2 = 204;
+  var samples = 68;
+  var step3 = 6;
+  var px2 = 2;
+  var create = (n6) => {
+    const sheet2 = document.createElement("canvas");
+    sheet2.width = sheet2.height = n6;
+    return sheet2;
+  };
+  function chartSurface(data, world, mx2, my2) {
+    const w = Object.create(world);
+    w.onMissingRegion = null;
+    w._swHit = null;
+    w._sw = { ...world._sw };
+    for (let row = 0, j = 0; row < samples; row++) {
+      const y = my2 + half2 - step3 * (row + 0.5);
+      for (let col = 0; col < samples; col++, j += 4) {
+        const x = mx2 - half2 + step3 * (col + 0.5);
+        const coarse2 = w.sdfCoarseAt(x, y);
+        const d = Math.abs(coarse2) < 38 ? w.sdfAt(x, y) : coarse2;
+        if (d <= 0) {
+          data[j] = 30;
+          data[j + 1] = 85;
+          data[j + 2] = 128;
+        } else {
+          const canopy = w.coverBilinear(x, y, 1, false);
+          const marsh = w.coverBilinear(x, y, 3, false);
+          const open = 1 - w.coverBilinear(x, y, 0, false);
+          const green3 = Math.max(0, Math.min(1, canopy * 0.91 + marsh + 0.48 * open));
+          data[j] = 34 + 5 * green3;
+          data[j + 1] = 46 + 41 * green3;
+          data[j + 2] = 57 + 5 * green3;
+        }
+        data[j + 3] = 255;
+      }
+    }
+  }
+  function nearby(g, x, y, main) {
+    const out = [];
+    const at5 = g.world.regions;
+    if (main?.nBld) out.push(main);
+    if (!at5) return out;
+    const d = half2 + 110;
+    for (let j = Math.floor((y - d) / RS5); j <= Math.floor((y + d) / RS5); j++)
+      for (let i = Math.floor((x - d) / RS5); i <= Math.floor((x + d) / RS5); i++) {
+        if (i < 0 || j < 0 || i >= RNX || j >= RNY) continue;
+        const r = at5.get(regionKey(i, j));
+        if (r?.nBld && r !== main && !r.partial) out.push(r);
+      }
+    return out;
+  }
+  function chartBuildings(c2, list2, x, y) {
+    let count = 0;
+    c2.save();
+    c2.setTransform(px2, 0, 0, -px2, (half2 - x) * px2, (half2 + y) * px2);
+    c2.lineWidth = 1.09;
+    c2.strokeStyle = "#1c2b36";
+    c2.lineJoin = "round";
+    for (const r of list2) {
+      const inc = RS5 / r.cells, R2 = half2 + 110;
+      const x02 = Math.max(0, Math.floor((x - r.x0 - R2) / inc)), x1 = Math.min(r.cells - 1, Math.floor((x - r.x0 + R2) / inc));
+      const y02 = Math.max(0, Math.floor((y - r.y0 - R2) / inc)), y1 = Math.min(r.cells - 1, Math.floor((y - r.y0 + R2) / inc));
+      for (let i = x02; i <= x1; i++) for (let j = y02; j <= y1; j++) {
+        const b2 = cellBuildings(r, i, j);
+        if (!b2) continue;
+        for (let k = 0; k < b2.length; k += 16) {
+          const reach2 = half2 + (b2[k + 2] + b2[k + 3]) * 0.52;
+          if (Math.abs(b2[k] - x) > reach2 || Math.abs(b2[k + 1] - y) > reach2 || b2[k + 2] * b2[k + 3] < 10) continue;
+          const foot2 = footprintPolygon(r, b2, k);
+          if (!foot2) continue;
+          const { pts, rings, n: n6 } = foot2;
+          c2.beginPath();
+          for (let m = 0; m < (rings ? rings.length - 1 : 1); m++) {
+            const a = rings ? rings[m] : 0, end2 = rings ? rings[m + 1] : n6;
+            c2.moveTo(pts[a * 2], pts[a * 2 + 1]);
+            for (let l = a + 1; l < end2; l++) c2.lineTo(pts[2 * l], pts[2 * l + 1]);
+            c2.closePath();
+          }
+          c2.fillStyle = b2[k + 5] > 23 ? "#667a8b" : b2[k + 5] > 8 ? "#566a79" : "#475c6b";
+          c2.fill("evenodd");
+          c2.stroke();
+          count++;
+        }
+      }
+    }
+    c2.restore();
+    return count;
+  }
+  var Chart = class {
+    constructor() {
+      this.pages = 0;
+    }
+    update(g, car2, reg) {
+      if (!g.world.coverBilinear || !g.world.sdfCoarseAt || !reg || reg.partial) return false;
+      const { mx: mx2, my: my2 } = car2;
+      const loc = this.sheet && Math.abs(mx2 - this.x) < 56 && Math.abs(my2 - this.y) < 56;
+      const x = loc ? this.x : Math.round(mx2 / 12) * 12, y = loc ? this.y : Math.round(my2 / 12) * 12;
+      const list2 = nearby(g, x, y, reg);
+      if (loc && this.parts.length === list2.length && list2.every((p, i) => p === this.parts[i] && this.real[i] === p.real)) return true;
+      if (!this.sheet) {
+        this.sheet = create(half2 * px2 * 2);
+        this.small = create(samples);
+      }
+      const d = this.small.getContext("2d", { alpha: false });
+      const image = d.createImageData(samples, samples);
+      chartSurface(image.data, g.world, x, y);
+      d.putImageData(image, 0, 0);
+      const c2 = this.sheet.getContext("2d", { alpha: false });
+      c2.drawImage(this.small, 0, 0, this.sheet.width, this.sheet.height);
+      this.blocks = chartBuildings(c2, list2, x, y);
+      this.x = x;
+      this.y = y;
+      this.parts = list2;
+      this.real = list2.map((p) => p.real);
+      this.pages++;
+      return true;
+    }
+    draw(c2, g, reg, car2, scale3, cx2, cy2) {
+      if (!this.update(g, car2, reg)) return;
+      c2.save();
+      c2.translate(cx2, cy2);
+      c2.rotate(-car2.hdg);
+      c2.scale(scale3, scale3);
+      c2.drawImage(this.sheet, this.x - car2.mx - half2, car2.my - this.y - half2, 2 * half2, 2 * half2);
+      c2.restore();
+    }
+  };
+  function labelRoom(x, y) {
+    const left2 = y < 108 || y > 126 ? 60 : 10;
+    let radius4 = Math.min(62, x - left2, 286 - x);
+    if (y > 94 && y < 164) radius4 = Math.min(radius4, Math.abs(x - 149) - 24);
+    return radius4 < 37 ? 0 : 2 * radius4;
+  }
+  function chartName(c2, candidate) {
+    if (!candidate) return;
+    const { x, y, label: label2 } = candidate;
+    const name = label2.replace(
+      /\b(Street|Place|Avenue|Boulevard|Highway|Road|Square|Parkway|Drive)\b/g,
+      (s31) => ({
+        Street: "St",
+        Place: "Pl",
+        Avenue: "Ave",
+        Boulevard: "Blvd",
+        Highway: "Hwy",
+        Road: "Rd",
+        Square: "Sq",
+        Parkway: "Pkwy",
+        Drive: "Dr"
+      })[s31]
+    );
+    c2.save();
+    c2.font = "600 19px Arial, sans-serif";
+    c2.lineWidth = 4;
+    c2.lineJoin = "round";
+    c2.textAlign = "center";
+    c2.textBaseline = "middle";
+    const room = labelRoom(x, y);
+    c2.strokeStyle = "#182532";
+    c2.strokeText(name, x, y, room);
+    c2.fillStyle = "#d2e1e2";
+    c2.fillText(name, x, y, room);
     c2.restore();
   }
 
@@ -64191,7 +65089,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       text2(c2, 308 + i * 70, 365, label2, 28, white3, 61);
     return texture;
   }
-  function roadPicture(c2, reg, car2) {
+  function roadPicture(c2, reg, car2, chart2, g) {
     const cx2 = 149, cy2 = 134, scale3 = 1.315;
     const { hdg, mx: mx2, my: my2 } = car2, s31 = Math.sin(hdg), k = Math.cos(hdg);
     c2.save();
@@ -64199,8 +65097,10 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     c2.rect(2, 38, 292, 163);
     c2.clip();
     box2(c2, 0, 37, 296, 166, "#222e37");
+    if (chart2) chart2.draw(c2, g, reg, car2, scale3, cx2, cy2);
+    let label2;
     if (reg?.gitems) {
-      const { gw, gstart, gitems, segR, rCls, px: px2, py: py2, rName } = reg;
+      const { gw, gstart, gitems, segR, rCls, px: px3, py: py2, rName } = reg;
       const x = mx2 - reg.x0, y = my2 - reg.y0;
       const tx2 = Math.floor((x + RM) / RCELL), ty2 = Math.floor((y + RM) / RCELL);
       const seen = /* @__PURE__ */ new Set(), ways2 = [[], [], [], []];
@@ -64212,15 +65112,20 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
             const a = gitems[o], r = segR[a], kind = rCls[r];
             if (kind >= 14 || seen.has(a)) continue;
             seen.add(a);
-            const x1 = px2[a] - x, y1 = py2[a] - y, x2 = px2[a + 1] - x, y2 = py2[a + 1] - y;
+            const x1 = px3[a] - x, y1 = py2[a] - y, x2 = px3[a + 1] - x, y2 = py2[a + 1] - y;
             if (Math.min(x1, x2) > 146 || Math.max(x1, x2) < -146 || Math.min(y1, y2) > 146 || Math.max(y1, y2) < -146) continue;
             const road5 = r === car2.road && reg === car2.reg || name && name === rName[r];
-            ways2[road5 ? 3 : kind < 5 ? 2 : kind < 10 ? 1 : 0].push(
-              cx2 + (x1 * k - y1 * s31) * scale3,
-              cy2 - (y1 * k + x1 * s31) * scale3,
-              cx2 + (x2 * k - y2 * s31) * scale3,
-              cy2 - (y2 * k + x2 * s31) * scale3
-            );
+            const ax3 = cx2 + (x1 * k - y1 * s31) * scale3, ay2 = cy2 - (y1 * k + x1 * s31) * scale3;
+            const bx2 = cx2 + (x2 * k - y2 * s31) * scale3, by2 = cy2 - (y2 * k + x2 * s31) * scale3;
+            ways2[road5 ? 3 : kind < 5 ? 2 : kind < 10 ? 1 : 0].push(ax3, ay2, bx2, by2);
+            if (!road5 && kind < 12 && rName[r] && g?.names?.[rName[r]]) {
+              const dx3 = bx2 - ax3, dy3 = by2 - ay2;
+              const t = Math.min(1, Math.max(0, ((cx2 - ax3) * dx3 + (80 - ay2) * dy3) / Math.max(1, dx3 * dx3 + dy3 * dy3)));
+              const x3 = ax3 + t * dx3, y3 = ay2 + t * dy3;
+              if (y3 < 56 || y3 > 184 || !labelRoom(x3, y3)) continue;
+              const score = (x3 - cx2) ** 2 * 0.37 + (y3 - 79) ** 2 + kind * 132;
+              if (!label2 || score < label2.score) label2 = { score, x: x3, y: y3, label: g.names[rName[r]] };
+            }
           }
         }
       c2.lineCap = "round";
@@ -64237,16 +65142,28 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         c2.stroke();
       }
     }
-    line5(c2, [149, 107, 166, 148, 149, 143, 132, 148], 5, ink5, true);
+    chartName(c2, label2);
+    const limit4 = car2.reg?.rMph?.[car2.road];
+    if (limit4 >= 5 && limit4 <= 85 && car2.reg.rCls[car2.road] < 14) {
+      box2(c2, 10, 142, 43, 51, ink5);
+      box2(c2, 12, 144, 39, 47, white3);
+      text2(c2, 31.5, 154, "LIMIT", 11, ink5, 35, 700);
+      text2(c2, 31.5, 176, limit4, 29, ink5, 33, 700);
+    }
+    line5(c2, [149, 110, 165, 148, 149, 143, 133, 148], 5, ink5, true);
     c2.fillStyle = white3;
     c2.fill();
-    c2.translate(30, 68);
+    c2.translate(30, 69);
+    c2.beginPath();
+    c2.arc(0, 0, 12, 0, Math.PI * 2);
+    c2.fillStyle = ink5;
+    c2.fill();
     c2.rotate(-hdg);
-    line5(c2, [0, -18, -6, -3, 6, -3], 2, ink5, true);
+    line5(c2, [0, -25, -6, -12, 6, -12], 2, ink5, true);
     c2.fillStyle = "#ff7248";
     c2.fill();
     c2.rotate(hdg);
-    text2(c2, 0, 8, "N", 18);
+    text2(c2, 0, 1, "N", 16);
     c2.restore();
   }
   function carReadings(c2) {
@@ -64261,6 +65178,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       [this.texture, this.context] = canvas(640, 256);
       this.last = -1;
       this.paints = 0;
+      this.chart = new Chart();
     }
     paint(g, car2, speed, reverse, t) {
       if (this.last >= 0 && t >= this.last && t - this.last < 0.095 && this.reverse === reverse) return;
@@ -64271,7 +65189,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const radio = g.radio, band4 = radio?.on ? radio.band : "";
       const station = band4 ? band4 + " " + (band4 === "FM" ? radio.freq.FM.toFixed(1) : radio.freq.AM) : "";
       const rack = reverse ? Math.round(car2.steer * 80) : 0;
-      const key5 = [hh, mm, trip, mph, reverse, rack, station, car2.braking, g.cruise, name].join("|");
+      const key5 = [hh, mm, trip, mph, reverse, rack, station, car2.braking, g.cruise, name, car2.road, !!reg?.partial, !!reg?.real].join("|");
       this.last = t;
       if (key5 === this.key && reg === this.region && Math.hypot(car2.mx - this.x, car2.my - this.y) < 1.13 && Math.abs(car2.hdg - this.yaw) < 0.017) return;
       this.reverse = reverse;
@@ -64288,7 +65206,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         parkingGuides(c2, car2.steer);
         text2(c2, 27, 24, "R", 34, white3);
       } else {
-        roadPicture(c2, reg, car2);
+        roadPicture(c2, reg, car2, this.chart, g);
         text2(c2, 12, 20, "MAP", 22, orange, 76, 700, "left");
         text2(c2, 240, 19, station || "MASSACHUSETTS", 19, grey2, 196, 500);
         text2(c2, 464, 20, time + (hh < 12 ? " AM" : " PM"), 22, white3, 119, 600, "right");
@@ -64566,366 +65484,6 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     }
   };
 
-  // src/cabin_finish.js
-  var INTERIOR_VS = (
-    /* glsl */
-    `
-attribute vec4 aStock;
-attribute vec3 aMark;
-varying vec3 vCar,vSurface,vRay,vAlbedo;
-varying vec2 vInk;
-flat varying int finish,part;
-uniform vec4 uDials;
-uniform vec4 uPedals;
-uniform vec2 uRolling;
-uniform mat4 uDriverRig[14];
-mat2 twist(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
-void main(){
-  vec3 p=position,n=normal;
-  part=int(aMark.z+.5);
-  finish=int(aStock.a+.5);
-  vInk=aMark.xy;
-  vAlbedo=aStock.rgb/255.;
-  if(part==1){
-    mat2 spin=twist(-12.*uRolling.y),tilt=twist(-.31);
-    p.xy=spin*p.xy;n.xy=spin*n.xy;
-    p.yz=tilt*p.yz;n.yz=tilt*n.yz;
-    p+=vec3(-.31,.865,-.522);
-  }else if(part==2||part==3){
-    vec3 hub=vec3(-.31+(part==2?-.108:.108)*.824,.879-.008*.931,-.636+.008*.365);
-    vec3 d=p-hub;
-    mat2 lean=twist(-.37394);
-    d.yz=transpose(lean)*d.yz;
-    d.xy=twist(part==2?uDials.x:uDials.y)*d.xy;
-    d.yz=lean*d.yz;
-    p=hub+d;
-  }else if(part==4){
-    p.z-=.047*uPedals.z;
-  }else if(part==14){
-    p.z-=.047*uPedals.z*smoothstep(.543,.666,p.y);
-  }else if(part==5||part==6){
-    float pressure=part==5?uPedals.x:uPedals.y;
-    mat2 tilt=twist(.227*pressure);
-    vec2 hinge=vec2(.561,-.835);
-    p.yz=tilt*(p.yz-hinge)+hinge;
-    n.yz=tilt*n.yz;
-  }else if(part>=7&&part<=10){
-    if(part!=(uDials.z>.5?8:10))vAlbedo*=.045;
-  }else if(part>=16&&part<28){
-    mat4 limb=uDriverRig[part-16];
-    p=(limb*vec4(p,1.)).xyz;
-    n=mat3(limb)*n;
-  }else if(part==28){
-    p+=uDriverRig[12][3].xyz*smoothstep(.62,1.047,p.y)*(1.-smoothstep(.124,.31,p.z));
-  }else if(part==29){
-    p+=mix(uDriverRig[12][3].xyz,uDriverRig[13][3].xyz,smoothstep(1.047,1.163,p.y));
-  }
-  vCar=p;
-  vSurface=n;
-  vRay=(modelMatrix*vec4(p,1.)).xyz;
-  gl_Position=projectionMatrix*viewMatrix*vec4(vRay,1.);
-}
-`
-  );
-  var common = (
-    /* glsl */
-    `
-varying vec3 vCar,vSurface,vRay,vAlbedo;
-varying vec2 vInk;
-flat varying int finish,part;
-uniform vec3 uSunCol,uSkyRefl,uAmbIrr,uBounce;
-uniform vec3 uCabEye,uCabBeam;
-uniform vec4 uDials,uPedals,uCabMotion;
-uniform vec4 uShower;
-float random2(vec2 p){
-  vec3 a=fract(p.xyx*vec3(.1531,.1373,.1671));
-  a+=dot(a,a.yzx+21.61);
-  return fract((a.x+a.y)*a.z);
-}
-float cabNoise(vec2 p){
-  vec2 i=floor(p),x=fract(p);
-  x=x*x*(3.-2.*x);
-  return mix(mix(random2(i),random2(i+vec2(1,0)),x.x),
-    mix(random2(i+vec2(0,1)),random2(i+1.),x.x),x.y);
-}
-float windowEdge(float l,float r,float x,float w){
-  return smoothstep(l-w,l+w,x)*(1.-smoothstep(r-w,r+w,x));
-}
-float power2(float t){return t*t;}
-`
-  );
-  var INTERIOR_FS = (
-    /* glsl */
-    `
-${common}
-${SHADOW}
-uniform sampler2D uPrint,uLCD,uBehind,uBumper;
-uniform mat3 uCabBasis;
-float aperture(vec3 p,vec3 l){
-  // Intersect the sun ray with all four panes. Test the daylight
-  // opening, including the narrow divider at the rear quarter light.
-  float d=(p.z+.965-1.105*(p.y-.95)-.091*p.x*p.x)/max(.0001,1.105*l.y-l.z+.182*p.x*l.x);
-  vec3 h=p+l*d;
-  float w=.012+.026*max(0.,d);
-  float a=step(0.,d)*windowEdge(.956,1.5,h.y,w)*
-    (1.-smoothstep(.766-w,.766+w,abs(h.x)+.186*(h.y-.95)));
-  d=(3.03-p.z-1.38*p.y-.35*p.x*p.x)/max(.0001,l.z+1.38*l.y+.7*p.x*l.x);
-  h=p+l*d;w=.018+.035*max(0.,d);
-  a=max(a,.67*step(0.,d)*windowEdge(.999,1.478,h.y,w)*windowEdge(-.665,.665,h.x,w));
-  for(int i=0;i<2;i++){
-    float side=i==0?-1.:1.;
-    d=(1.014-.19*p.y-side*p.x)/max(.0001,side*l.x+.19*l.y);
-    h=p+l*d;w=.013+.031*max(0.,d);
-    float frame=windowEdge(.94+.04*h.z,1.44,h.y,w)*
-      windowEdge(-.79+1.05*(h.y-.945),1.191-1.13*(h.y-.98),h.z,w);
-    frame*=1.-windowEdge(.214,.397,h.z-.094*(h.y-.93),w);
-    frame*=1.-.65*windowEdge(.998,1.026,h.z+.26*(h.y-.921),w);
-    a=max(a,.81*step(0.,d)*frame);
-  }
-  return a;
-}
-vec3 reflected(vec3 eye,vec3 n,float day){
-  vec3 r=reflect(-eye,n);
-  vec2 range=vec2(1.21866667,.457);
-  vec2 proj=vec2(-r.x,r.y)/max(r.z,.1);
-  vec2 st=.5+.5*proj/range;
-  float edge=min(min(st.x,st.y),min(1.-st.x,1.-st.y));
-  vec3 mirror=texture2D(uBehind,clamp(st,.002,.998)).rgb;
-  mirror=mix(uSkyRefl*.61,mirror,smoothstep(-.018,.014,edge));
-  if(part==11){
-    // Match the three padded head restraints in cabin_seats, down to
-    // the headrest posts and the short seam inside the rolled edge.
-    vec3 h=vCar+(1.182-vCar.z)*r/max(.13,r.z);
-    float x=abs(h.x);
-    float outside=step(.222,x);
-    vec2 span=mix(vec2(.206,.123),vec2(.255,.17),outside)*.5;
-    vec2 q=vec2(x-.445*outside,h.y-mix(1.095,1.149,outside));
-    vec2 d=abs(q)-span+.035;
-    float border=length(max(vec2(0.),d))+min(0.,max(d.x,d.y))-.035;
-    float edge=max(.002,min(.019,fwidth(border)));
-    float pad=1.-smoothstep(-edge,edge,border);
-    float inset=1.-smoothstep(.001,.003+edge,abs(border+.012));
-    float glint=smoothstep(-.029,-.004,border)*smoothstep(.005,.069,q.y);
-    float post=windowEdge(-.009,.009,abs(q.x)-span.x*.5,edge)
-              *windowEdge(1.026,1.104,h.y,.004);
-    float level=1.038-.047*x*x;
-    float gap=windowEdge(level,1.488-.135*x*x,h.y,.009)*windowEdge(-.704,.704,h.x,.014);
-    float light=.62+.36*smoothstep(-.08,.078,q.y)+.26*glint-.23*inset;
-    vec3 leather=(.042+day)*vec3(.054,.017,.009);
-    vec3 trim=h.y<level?leather*.57:uAmbIrr*.16;
-    mirror=mix(trim,mirror,gap);
-    mirror=mix(mirror,uSkyRefl*.391,post);
-    mirror=mix(mirror,leather*light,pad);
-  }else{
-    float edge=part==12?vInk.x:1.-vInk.x;
-    float body=smoothstep(.936,.973,edge+.114*power2(1.-vInk.y));
-    mirror=mix(mirror,mix(vec3(.065,.01,.007),uSkyRefl*.43,
-      smoothstep(.274,.345,vInk.y))*day,body);
-  }
-  return mirror*vec3(.635,.721,.742)+uSkyRefl*.021;
-}
-// Light cast by the recessed dials and LCD on fingers and trim. Keep
-// it on the occupants' side of the fascia. A broader lobe is visible
-// in the satin aluminium and hard clear coat around the switches.
-vec3 wash(vec3 v,vec3 n,vec3 r,float spread,vec3 paint,float gloss){
-  float radius2=dot(v,v);
-  float power=spread/(radius2+spread);
-  vec3 l=v*inversesqrt(.00001+radius2);
-  float diffuse=.19+.81*max(0.,dot(l,n));
-  float spec=power2(power2(max(0.,dot(r,l))));
-  return power*(paint*diffuse+vec3((.14+spec*2.7)*gloss));
-}
-vec3 instrumentLight(vec3 p,vec3 n,vec3 r,vec3 paint,float gloss){
-  vec3 amber=vec3(1.,.47,.18);
-  vec3 white=vec3(.69,.831,1.);
-  vec3 color=vec3(0.);
-  if(p.z<.42&&p.y<1.24){
-    vec3 dash=vec3(-.31,.879,-.607)-p;
-    dash.x=sign(dash.x)*max(0.,abs(dash.x)-.111);
-    color+=vec3(.041,.034,.029)*smoothstep(-.671,-.57,p.z)*
-      wash(dash,n,r,.057,paint,gloss);
-    vec3 map=vec3(.033,.851,-.528)-p;
-    map.x=sign(map.x)*max(0.,abs(map.x)-.072);
-    color+=white*.034*smoothstep(-.619,-.491,p.z-.128*p.x)*
-      wash(map,n,r,.038,paint,gloss);
-    vec3 switches=vec3(.035,.636,-.494)-p;
-    color+=amber*.023*wash(switches,n,r,.033,paint,gloss);
-    // Low, concealed lamps under each glove box / knee pad.
-    vec3 foot=vec3(.363-abs(p.x),.491-p.y,-.566-p.z);
-    color+=amber*.033*(1.-smoothstep(.36,.584,p.y))*
-      wash(foot,n*vec3(sign(p.x),1.,1.),r*vec3(sign(p.x),1.,1.),.058,paint,gloss);
-  }
-  return color;
-}
-void main(){
-  vec3 p=vCar;
-  vec3 E=normalize(uCabEye-p);
-  vec3 N=vSurface;
-  if(dot(N,N)<.0001)N=cross(dFdx(p),dFdy(p));
-  N=normalize(N+vec3(.0000001));if(dot(N,E)<0.)N=-N;
-  float day=smoothstep(.06,.22,uSunCol.r);
-  vec3 L=uCabBeam;
-  vec3 D=reflect(-E,N);
-  float facing=clamp(dot(N,E),.0,1.);
-  float edge=pow(1.-facing,3.);
-  float light=clamp(dot(N,L),.0,1.);
-  vec2 uv=vec2(p.x+.63*p.z,p.y-.814*p.z);
-  float footprint=max(length(dFdx(p)),length(dFdy(p)));
-  float fine=1.-smoothstep(.001,.006,footprint);
-  float open=aperture(p,L);
-  float shadow=1.;
-  if(open>.003&&day>.001)shadow=sunShadowFast(vRay,uCabBasis*N,uCabBasis*L);
-  vec3 sun=day*open*shadow*uSunCol*(1.-.46*uShower.x);
-  float foot=.285+.715*smoothstep(.205,.908,p.y);
-  float mid=mix(1.,.66,(1.-smoothstep(.117,.201,abs(p.x)))*(1.-smoothstep(.42,.707,p.y)));
-  float side=smoothstep(.469,.861,abs(p.x));
-  float cabin=.474+.526*uDials.w;
-  float indirect=(1.17+.27*N.y+.27*side)*foot*mid*cabin;
-  vec3 bounce=uBounce*vec3(.95,.63,.46);
-  vec3 ambient=(uAmbIrr*vec3(1.17,1.02,.95)+bounce*.615)*indirect;
-  ambient+=vec3(.0019,.0013,.00085)*(1.-day)*(.27+foot);
-  vec3 paint=pow(max(vAlbedo,vec3(.001)),vec3(2.16));
-  float brdf=.022,sharp=54.,rim=.032;
-  float grain=(cabNoise(uv*414.)-.5)*fine;
-  float bright=0.;
-  if(finish==0||finish==1||finish==5){
-    float leather=finish==1?.63:1.;
-    float fleck=cabNoise(uv*213.+vec2(grain,.17))-.5;
-    paint*=1.+(.24*grain+.104*fleck)*leather;
-    brdf=.029+grain*.012;
-    sharp=36.;
-    rim=.061;
-    if(finish==5){
-      vec2 q=uv*196.;
-      q.x+=.5*mod(floor(q.y),2.);
-      float hole=1.-smoothstep(.084,.208+.021*grain,length(fract(q)-.5));
-      paint*=1.-.69*hole*fine;
-    }
-  }else if(finish==2||finish==11||finish==13){
-    float warp=sin(uv.x*3730.)*sin(uv.y*2910.);
-    float pile=finish==13?.57:.33;
-    paint*=1.+grain*pile+.114*warp*fine;
-    brdf=.006;rim=.046;
-  }else if(finish==3||finish==15){
-    float brush=cabNoise(uv*vec2(79.,2035.));
-    paint*=1.+.122*(brush-.5)*fine;
-    if(finish==15)paint*=.856+.132*cos(uv.x*1630.)*fine;
-    brdf=.24+.13*brush;
-    sharp=119.;
-    rim=.26;
-  }else if(finish==6){
-    paint=vec3(0.);
-  }else if(finish==9){
-    brdf=.135;sharp=182.;rim=.186;
-  }else if(finish==10){
-    float span=max(.035,fwidth(vInk.x)*94.);
-    float knot=abs(fract(vInk.x*94.)-.5);
-    float strand=1.-smoothstep(.304-span*.5,.304+span*.5,knot);
-    paint*=.115+.86*strand;
-    paint*=1.+.18*sin(36.*vInk.x);
-    brdf=.031*strand;
-  }else if(finish==12){
-    vec2 cut=vec2(p.x+p.z,p.y);
-    float broad=cabNoise(cut*vec2(4.,41.));
-    float vein=cabNoise(cut*vec2(13.,375.)+broad*1.7);
-    paint*=.69+.48*broad+.22*vein;
-    brdf=.133;sharp=134.;rim=.184;
-  }else if(finish==14||finish==16){
-    bright=finish==14?.45:.23;
-  }
-  // Long softbox-like highlights are the windows on the opposite
-  // side of the car, with the brighter line over the dashboard.
-  float strip=windowEdge(-.151,.327,D.y,.119);
-  float reflectedSky=.07+.41*strip+.45*aperture(p,D);
-  float spec=pow(clamp(dot(D,L),0.,1.),sharp);
-  vec3 color=paint*(ambient+.81*sun*light);
-  color+=(uSkyRefl*reflectedSky*foot*mid*cabin+sun*spec)*(brdf+rim*edge);
-  color+=paint*bright*mix(.319,1.,day);
-  float dusk=1.-day*uDials.w;
-  if(dusk>.002&&finish!=6&&finish!=7&&finish!=8)
-    color+=dusk*instrumentLight(p,N,D,paint,brdf+rim*edge);
-  if(finish==7||finish==8){
-    vec3 rgb=finish==7?texture2D(uPrint,vInk).rgb:texture2D(uLCD,vInk).rgb;
-
-    // In reverse the navigation display switches to the number plate
-    // camera. Flip horizontally to put the driver's left on the left.
-    float lcd=finish==8?1.:.784;
-    float power=mix(.083,.453,day)*lcd;
-    color=pow(max(rgb,vec3(0.)),vec3(2.15))*power;
-    if(finish==8&&uDials.z>.5&&vInk.x<.746){
-      vec2 at=1.-vInk*vec2(640./476.,256./248.);
-      vec3 street=texture2D(uBumper,clamp(at,.001,.999)).rgb;
-      street*=mix(5.8,1.03,day);
-      float alpha=smoothstep(.017,.711,max(rgb.r,max(rgb.g,rgb.b)));
-      float shade=1.-.38*dot(at-.5,at-.5);
-      vec3 camera=power*(vec3(.024,.027,.031)+street*3.6/(street*3.6+.58))*shade;
-      color+=camera*(1.-alpha);
-    }
-    color+=uSkyRefl*(.007+.039*edge)*reflectedSky+.003*sun*light;
-  }else if(finish==6)color=reflected(E,N,day);
-  // Reuse the moving-surface tag read by the daytime temporal pass.
-  // A sleeve crossing the display must lose its history immediately.
-  float moving=0.;
-  if(part==1||(part>=16&&part<=21))moving=uCabMotion.x;
-  else if(part==5||part==6||(part>=22&&part<=27))moving=uCabMotion.y;
-  else if(part==2||part==3||part==4||part==14)moving=uCabMotion.z;
-  else if(finish==8)moving=uCabMotion.w;
-  gl_FragColor=vec4(color,day>.001&&moving>.5?1.75:1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`
-  );
-  var SIDE_GLASS_FS = (
-    /* glsl */
-    `
-${common}
-void main(){
-  vec3 p=vCar;
-  vec3 E=normalize(uCabEye-p);
-  vec3 N=normalize(vSurface+vec3(.00001));
-  float f=pow(1.-clamp(abs(dot(E,N)),0.,1.),4.);
-  float day=smoothstep(.06,.22,uSunCol.x);
-  float film=.041+.128*f;
-  vec3 dir=reflect(-E,N);
-  float dash=windowEdge(-.64,-.29,dir.y,.054);
-  vec3 light=uSkyRefl*(.28+.25*dash)+uAmbIrr*.16;
-  if(finish==8){
-    // Copper heater traces laminated into the backlight. Fade the
-    // line weight at a distance and retain both vertical bus bars.
-    float k=p.y+.12*p.x*p.x;
-    float px=max(fwidth(k),.00018);
-    float trace=abs(fract(k/.0341)-.5)*.0341;
-    float grid=.33*(1.-smoothstep(.0,.00085+px,trace))*min(1.,.0012/px);
-    grid+=.54*windowEdge(.594,.602,abs(p.x),.001);
-    grid*=windowEdge(1.01,1.454,k,.005);
-    light=mix(light,uAmbIrr*vec3(.33,.131,.064),min(1.,grid*5.));
-    film+=grid;
-  }
-  if(uShower.x>.001){
-    vec2 q=vInk*41.;
-    q.x+=fract(floor(q.y)*.33);
-    vec2 cell=floor(q);
-    float id=random2(cell);
-    float age=fract(uShower.y*(.21+.41*id)+id*23.);
-    vec2 d=fract(q)-.236-.51*vec2(random2(cell+19.),random2(cell-9.));
-    float run=smoothstep(.56,.95,id)*smoothstep(.12,.86,age);
-    d.y+=run*.195;
-    if(finish!=8)d.x-=.17*uShower.w*run;
-    float radius=.047+.142*id*id;
-    float px=max(.01,length(fwidth(vInk))*21.);
-    float bead=(1.-smoothstep(radius-px,radius+px,length(d)))*smoothstep(.13,.21,id);
-    float top=bead*(1.-smoothstep(.19,.89,length(d/radius-vec2(.29,.39))));
-    light=mix(light,uSkyRefl*(.06+1.34*top),bead);
-    film+=uShower.x*(.235*bead+.32*top);
-  }
-  gl_FragColor=vec4(light,clamp(film*mix(.61,1.,day),.018,.82));
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}
-`
-  );
-
   // src/interior.js
   function trimGeometry(parts) {
     const b2 = new Trim();
@@ -64958,9 +65516,11 @@ void main(){
       this.inverse = new Wt();
       this.engine = 815;
       this.parts = [];
+      const sunlight = daylightInCar(g);
+      const defines = g.defs(2, 2);
       const add4 = (name, geometry, fragmentShader, transparent) => {
         const mat = new Rn({
-          defines: transparent ? {} : g.defs(2, 2),
+          defines: transparent ? {} : sunlight ? { ...defines, CAB_SUN: 1 } : defines,
           uniforms,
           vertexShader: INTERIOR_VS,
           fragmentShader,
@@ -64980,8 +65540,9 @@ void main(){
         this.parts.push(m);
       };
       const parts = this.driver ? [(b2) => shell(b2, true), ...INSIDE2.slice(1), clothed] : INSIDE2;
-      add4("Inside the sedan", trimGeometry(parts), INTERIOR_FS, false);
+      add4("Inside the sedan", cabinShade(trimGeometry(parts)), INTERIOR_FS, false);
       add4("Door glass and rear window", trimGeometry([glass2]), SIDE_GLASS_FS, true);
+      if (sunlight) this.sun = new CabinSun(g, this, body2);
     }
     animate(yaw) {
       const U = this.uniforms, eye2 = U.uCabEye.value, pedals2 = U.uPedals.value;
@@ -65462,16 +66023,16 @@ void main(){
       const x = r.px[j] + tx2 * (s31 - r.cum[j]), y = r.py[j] + ty2 * (s31 - r.cum[j]);
       if (!streetsPainted(st, x, y) || streetsPaving(st, x, y) > -1.43) continue;
       for (const side3 of [-1, 1]) {
-        let half2 = 1.4;
-        while (half2 <= 14) {
-          const u = x + half2 * ty2 * side3, v2 = y - half2 * tx2 * side3;
+        let half3 = 1.4;
+        while (half3 <= 14) {
+          const u = x + half3 * ty2 * side3, v2 = y - half3 * tx2 * side3;
           if (!streetsCovered(st, u, v2)) break;
           const edge8 = streetsPaving(st, u, v2);
           if (edge8 > -0.07) {
-            (side3 < 0 ? left2 : right2).push(half2 - edge8);
+            (side3 < 0 ? left2 : right2).push(half3 - edge8);
             break;
           }
-          half2 += Math.max(0.17, -edge8);
+          half3 += Math.max(0.17, -edge8);
         }
       }
     }
@@ -67508,8 +68069,8 @@ void main(){
           m.quad(last[j - 1], last[j], ring[j], ring[j - 1], col, kind);
         }
         if (z === stations[0] || z === stations.at(-1)) {
-          const centre2 = [3.137 * s31, 0.682, z];
-          for (let i = 0; i < ring.length; i++) m.tri(centre2, ring[i], ring[(i + 1) % ring.length], navy3, hull);
+          const centre3 = [3.137 * s31, 0.682, z];
+          for (let i = 0; i < ring.length; i++) m.tri(centre3, ring[i], ring[(i + 1) % ring.length], navy3, hull);
         }
         last = ring;
       }
@@ -71290,8 +71851,8 @@ vec2 districtShade(vec3 p,vec3 n){
     }
     survey(items, c2, g) {
       for (const t of items) {
-        const [px2, py2, pz] = t.p;
-        const x = px2 - c2.x, y = py2 - c2.y, z = pz - c2.z;
+        const [px3, py2, pz] = t.p;
+        const x = px3 - c2.x, y = py2 - c2.y, z = pz - c2.z;
         const limit4 = span5 + (t.mesh.geometry.boundingSphere?.radius || 1350);
         if (x * x + y * y + z * z > limit4 * limit4) continue;
         if (!this.target) this.prepare(g);
@@ -71636,10 +72197,10 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
             const k = 3 * (i - this.first), a = 3 * i;
             const x = this.rest[k], y = this.rest[k + 1], z = this.rest[k + 2];
             const radius4 = pivot - x, v2 = this.section[k], above = this.section[k + 1], load = this.section[k + 2];
-            const px2 = pivot - radius4 * c2 + v2 * s31, py2 = SILL + radius4 * s31 + v2 * c2;
-            const height2 = (py2 - 0.07 * px2 * px2) / 1.49;
-            const glassZ = -0.965 + 0.091 * px2 * px2 + 1.105 * height2;
-            xyz2[a] = x + load * (px2 + 0.122 * px2 * above - x);
+            const px3 = pivot - radius4 * c2 + v2 * s31, py2 = SILL + radius4 * s31 + v2 * c2;
+            const height2 = (py2 - 0.07 * px3 * px3) / 1.49;
+            const glassZ = -0.965 + 0.091 * px3 * px3 + 1.105 * height2;
+            xyz2[a] = x + load * (px3 + 0.122 * px3 * above - x);
             xyz2[a + 1] = y + load * (0.95 + height2 + sin3 * above - y);
             xyz2[a + 2] = z + load * (glassZ - cos3 * above - z);
             const nx3 = this.up[k], ny2 = this.up[k + 1], nz = this.up[k + 2];
@@ -71664,7 +72225,7 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
     /* glsl */
     `
 uniform mat3 glassRay;
-uniform vec3 glassEye;
+uniform vec3 glassEye,sunTint,viewLight;
 uniform float inCab, wet;
 uniform vec2 extent;
 uniform vec4 uShower;
@@ -71785,6 +72346,65 @@ vec3 outsideGlass(vec2 uv){
   return texture2D(resolved,uv).rgb;
 }
 
+// Reflection of the demister slots, the seam over the gauges and
+// the light sensor. Units are metres in the same frame as cabin.js.
+// Project to the padded surface twice, refining its height above the
+// brow. The defocused reflection should be faint on the road.
+float padRise(float x){
+  float v=(x+.31)/.243;
+  return exp(-v*v);
+}
+vec3 cowlReflection(vec3 color,vec3 hit,vec3 ray,float pixel){
+  vec3 n=normalize(vec3(-.182*hit.x,-1.105,1.));
+  vec3 unit=normalize(ray);
+  vec3 d=reflect(unit,n);
+  if(d.y>-.22||hit.y>1.395)return color;
+  vec2 offset=d.xz/max(-d.y,.22);
+  vec2 q=hit.xz+offset*(hit.y-.947);
+  vec2 h=(q.y+vec2(.628,.841))/vec2(.195,.061);
+  float top=.947-.041*q.x*q.x+.059*padRise(q.x)*exp(-h.x*h.x)-.013*exp(-h.y*h.y);
+  q=hit.xz+offset*(hit.y-top);
+  float x=abs(q.x),f=-q.y,brow=padRise(q.x);
+  float base=.957-.091*x*x,edge=.559+.056*brow-.035*x*x;
+  float mask=smoothstep(-.004,.019,hit.y-top)*smoothstep(-.006,.018,base-f)
+             *smoothstep(-.019,.018,f-edge)*(1.-smoothstep(.762,.799,x));
+  mask*=1.-smoothstep(1.32,1.395,hit.y);
+  if(mask<.001)return color;
+  float blur=.004+min(.016,pixel*1.8);
+  float u=clamp((x-.051)/.669,0.,1.);
+  float taper=abs(2.*u-1.);
+  taper*=taper;taper*=taper;
+  float gap=(f-.797-.027*brow+.039*u*u)/max(.67,1.-.33*taper*taper);
+  float end=smoothstep(-blur,blur,min(x-.051,.720-x));
+  float grille=end*(1.-smoothstep(.037-blur,.037+blur,abs(gap)));
+  float lip=end*(1.-smoothstep(.001,.005+blur,abs(abs(gap)-.043)));
+  float ridge=1.-smoothstep(.0,.003+blur,abs(f-.681-.037*brow+.034*x*x));
+  float vane=1.-smoothstep(.0,.002+blur,abs(fract((gap+.001)/.015+.5)-.5)*.015);
+  float sensor=1.-smoothstep(.021,.031+blur,length(q-vec2(0.,-.835)));
+  vec3 sun=glassRay*viewLight;
+  float sunlit=smoothstep(.03,.63,sun.y)*smoothstep(-.09,.62,-sun.z+sun.y*.38);
+  float fresnel=.041+.047*pow(1.-clamp(dot(n,-unit),0.,1.),4.);
+  vec3 light=vec3(.034,.041,.054)*smoothstep(.02,.28,sunTint.x)+
+    min(sunTint,vec3(1.65))*(.042*sunlit+.016);
+  float value=.78-.67*grille+.32*grille*vane+.73*lip+1.15*ridge-.54*sensor;
+  return mix(color,light*value,mask*fresnel);
+}
+
+// Black ceramic frit tapers into a stipple around the mirror mounting
+// pad and along the rim. Fade to the area average at small resolution.
+float glassFrit(vec2 at,float edge,float pixel){
+  vec2 shoulder=vec2(at.x*.79,(at.y-.574)*1.31);
+  float rim=min(edge,length(shoulder)-.069);
+  if(rim>.035)return 0.;
+  vec2 grid=at*vec2(168.,249.);
+  grid.x+=.5*mod(floor(grid.y),2.);
+  float radius=.49*(1.-smoothstep(.003,.035,rim));
+  float blur=clamp(pixel*156.,.06,.36);
+  float dotMask=1.-smoothstep(radius-blur,radius+blur,length(fract(grid)-.5));
+  dotMask=mix(dotMask,3.14159*radius*radius,smoothstep(.0017,.0036,pixel));
+  return mix(1.,dotMask*smoothstep(0.,.12,radius),smoothstep(.001,.008,rim));
+}
+
 vec3 throughGlass(vec3 color,float depth) {
   if(inCab<.001) return color;
   vec3 r=glassRay*vec3((st*2.-1.)*extent,-1.);
@@ -71802,14 +72422,13 @@ vec3 throughGlass(vec3 color,float depth) {
   if(edge<-.008 || t<.05) return color;
   float pane=smoothstep(-.008,.009,edge)*inCab;
   if(depth>0.) pane*=smoothstep(t-.012,t+.025,depth);
-  // Slight tint at the upper edge and a dark reflection of the dash.
+  if(pane<.0001)return color;
+  float pixel=max(.00035,2.*t*extent.y*texel.y);
   float shade=smoothstep(.41,.595,height);
-  float dash=(1.-smoothstep(.025,.22,height))*(1.-smoothstep(.32,.76,abs(hit.x)));
   vec3 outLight=color*vec3(.976,.993,.99)*mix(vec3(1.),vec3(.72,.86,.90),shade);
-  outLight=outLight*(1.-.043*dash)+vec3(.002,.0025,.003)*dash;
+  outLight=cowlReflection(outLight,hit,r,pixel);
   if(wet>.001 && pane>.001) {
     vec2 point=vec2(hit.x,height*1.49+.070*hit.x*hit.x);
-    float pixel=max(.00035,2.*t*extent.y*texel.y);
     // The pins and blade lengths are from cabin.js. The resting blades
     // clear two overlapping arcs with a bead of water at each outer tip.
     vec2 a=point-vec2(-.055,.032), b2=point-vec2(.644,.031);
@@ -71862,6 +72481,8 @@ vec3 throughGlass(vec3 color,float depth) {
     float blade=water*(.009+.023*residue)+veil*.004;
     outLight+=wet*(.007*pool+blade)*vec3(.86,.93,1.)*(.44+light);
   }
+  float ceramic=glassFrit(vec2(hit.x,height),edge,pixel);
+  outLight=mix(outLight,vec3(.003,.0035,.005),ceramic*.96);
   return mix(color,outLight,pane);
 }
 `
@@ -72692,8 +73313,8 @@ void main() {
   function daylightPass(renderer, high, temporal = false, indirect = true, detail = false) {
     const gl2 = renderer.getContext();
     if (!gl2.getExtension("EXT_color_buffer_float") || !gl2.getExtension("OES_texture_float_linear")) return null;
-    const samples = (fmt) => Array.from(gl2.getInternalformatParameter(gl2.RENDERBUFFER, fmt, gl2.SAMPLES) || []);
-    const depths = samples(gl2.DEPTH_COMPONENT24), colors = samples(gl2.RGBA16F);
+    const samples2 = (fmt) => Array.from(gl2.getInternalformatParameter(gl2.RENDERBUFFER, fmt, gl2.SAMPLES) || []);
+    const depths = samples2(gl2.DEPTH_COMPONENT24), colors = samples2(gl2.RGBA16F);
     const counts = temporal && !high ? [2, 4] : [4, 2];
     const count = counts.find((n6) => depths.includes(n6) && colors.includes(n6));
     if (!count) return null;
@@ -73969,7 +74590,7 @@ void main(){
           const pitch = clamp2(Math.round(32 * l[k + 5] / Math.max(1, l[k + 9])), 75, 240);
           probe?.add(bx2, by2, tp2 - l[k + 5] - 0.48, hw, hd, l[k + 5] + 0.48, ca4, sa4, tint, pitch / 32);
           for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx3 = gx0; gx3 <= gx1; gx3++) {
-            const px2 = G.x0 + gx3 * 3 + 1.5 - bx2, py2 = G.y0 + gy2 * 3 + 1.5 - by2, u = px2 * ca4 + py2 * sa4, v2 = -px2 * sa4 + py2 * ca4;
+            const px3 = G.x0 + gx3 * 3 + 1.5 - bx2, py2 = G.y0 + gy2 * 3 + 1.5 - by2, u = px3 * ca4 + py2 * sa4, v2 = -px3 * sa4 + py2 * ca4;
             if (Math.abs(u) <= hw && Math.abs(v2) <= hd && tp2 > top4[gy2 * 128 + gx3]) {
               const j2 = gy2 * 128 + gx3;
               top4[j2] = tp2;
@@ -74007,8 +74628,8 @@ void main(){
             const gx0 = Math.max(0, Math.floor((cx2 - r) / 3)), gx1 = Math.min(127, Math.floor((cx2 + r) / 3));
             const gy0 = Math.max(0, Math.floor((cy2 - r) / 3)), gy1 = Math.min(127, Math.floor((cy2 + r) / 3));
             for (let gy2 = gy0; gy2 <= gy1; gy2++) for (let gx3 = gx0; gx3 <= gx1; gx3++) {
-              const px2 = gx3 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
-              if (px2 * px2 + py2 * py2 <= r * r && tp2 > top4[gy2 * 128 + gx3]) {
+              const px3 = gx3 * 3 + 1.5 - cx2, py2 = gy2 * 3 + 1.5 - cy2;
+              if (px3 * px3 + py2 * py2 <= r * r && tp2 > top4[gy2 * 128 + gx3]) {
                 const j = gy2 * 128 + gx3;
                 top4[j] = tp2;
                 G.tree[j] = 255;
@@ -75101,16 +75722,16 @@ void main(){
         const [name, d] = refs[i];
         const wide = name.replace(/^\D+/, "").length > 2 ? 1.13 : 1;
         const x = mid3 + span8 * (i - (refs.length - 1) * 0.5);
-        const centre2 = x - (d ? span8 * 0.231 : 0);
-        shield(c2, name, centre2 - size2 * wide * 0.5, h * 0.062, size2 * wide, size2, false);
+        const centre3 = x - (d ? span8 * 0.231 : 0);
+        shield(c2, name, centre3 - size2 * wide * 0.5, h * 0.062, size2 * wide, size2, false);
         const direction = { N: "NORTH", S: "SOUTH", W: "WEST", E: "EAST" }[d];
         if (d) type(c2, direction, x + span8 * 0.244, h * 0.072 + size2 * 0.485, Math.min(span8 * 0.206, size2 * 0.499), span8 * 0.477);
       }
     }
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
-    const step4 = (y1 - y02) / names.length;
+    const step5 = (y1 - y02) / names.length;
     for (const [i, name] of names.entries())
-      type(c2, name, mid3, y02 + step4 * (i + 0.5), Math.min(h * 0.342, step4 * 0.983), column2 * 0.882, white5, 590);
+      type(c2, name, mid3, y02 + step5 * (i + 0.5), Math.min(h * 0.342, step5 * 0.983), column2 * 0.882, white5, 590);
     if (distance) type(c2, distance, mid3, 0.84 * h, 0.146 * h, 0.806 * column2);
     if (turn2) arrow(c2, turn2 < 0 ? -0.074 * w : 0.077 * w + column2, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn2 * Math.PI / 4, white5);
   }
@@ -75240,11 +75861,11 @@ void main(){
       const rear3 = ring.map(([u, v2]) => p(mid4 + (u - 0.5) * rw, z + v2 * rh));
       const st = ring.map(([u, v2]) => [uv2[0][0] + (uv2[1][0] - uv2[0][0]) * u, uv2[0][1] + (uv2[3][1] - uv2[0][1]) * v2]);
       if (shield2) {
-        const centre2 = p(mid4, z + rh * 0.5, depth2), other = p(mid4, z + rh * 0.5);
+        const centre3 = p(mid4, z + rh * 0.5, depth2), other = p(mid4, z + rh * 0.5);
         const uv0 = [(uv2[0][0] + uv2[1][0]) * 0.5, (uv2[0][1] + uv2[2][1]) * 0.5];
         for (let i = 0; i < ring.length; i++) {
           const j = (i + 1) % ring.length;
-          m.face([centre2, points2[i], points2[j]], paint2, 16777215, [uv0, st[i], st[j]]);
+          m.face([centre3, points2[i], points2[j]], paint2, 16777215, [uv0, st[i], st[j]]);
           m.face([other, rear3[j], rear3[i]], 1, zinc2);
         }
       } else {
@@ -75280,7 +75901,7 @@ void main(){
       return m.geometry();
     }
     const left2 = Math.min(-w * 0.481, ...legs2.map((l) => l[0])), right2 = Math.max(w * 0.481, ...legs2.map((l) => l[0]));
-    const mid3 = h * 0.534, half2 = Math.min(0.629, h * 0.306);
+    const mid3 = h * 0.534, half3 = Math.min(0.629, h * 0.306);
     const A2 = -0.219, B2 = -0.827, D = tube ? -0.442 : (A2 + B2) * 0.5;
     for (const [u, ground] of legs2) {
       const lo3 = ground - base3;
@@ -75292,11 +75913,11 @@ void main(){
         beam(u, lo3 + 0.299, D, u, mid3 + 0.323, D, 0.238, zinc2, 14);
         beam(u, mid3 - 0.425, D, u, mid3 + 0.365, D, 0.269, iron4, 14);
       } else {
-        for (const d of [A2, B2]) beam(u, lo3 + 0.274, d, u, mid3 + half2 + 0.145, d, 0.098, zinc2, 10);
-        const n6 = Math.ceil((mid3 + half2 - lo3 - 0.312) / 1.255);
+        for (const d of [A2, B2]) beam(u, lo3 + 0.274, d, u, mid3 + half3 + 0.145, d, 0.098, zinc2, 10);
+        const n6 = Math.ceil((mid3 + half3 - lo3 - 0.312) / 1.255);
         for (let i = 0; i < n6; i++) {
-          const y2 = lo3 + 0.312 + (mid3 + half2 - lo3 - 0.312) * i / n6;
-          const z = lo3 + 0.312 + (mid3 + half2 - lo3 - 0.312) * (i + 1) / n6;
+          const y2 = lo3 + 0.312 + (mid3 + half3 - lo3 - 0.312) * i / n6;
+          const z = lo3 + 0.312 + (mid3 + half3 - lo3 - 0.312) * (i + 1) / n6;
           beam(u, y2, i % 2 ? B2 : A2, u, z, i % 2 ? A2 : B2, 0.038, channel);
           beam(u, z, A2, u, z, B2, 0.05, zinc2);
         }
@@ -75308,23 +75929,23 @@ void main(){
     } else {
       const n6 = Math.ceil((right2 - left2) / 1.57);
       for (const d of [A2, B2]) {
-        for (const z of [mid3 - half2, mid3 + half2]) beam(left2 - 0.157, z, d, right2 + 0.157, z, d, 0.069, zinc2, 8);
+        for (const z of [mid3 - half3, mid3 + half3]) beam(left2 - 0.157, z, d, right2 + 0.157, z, d, 0.069, zinc2, 8);
         for (let i = 0; i < n6; i++) {
           const x2 = left2 + (right2 - left2) * i / n6, y2 = left2 + (right2 - left2) * (i + 1) / n6;
-          const step4 = (i % 2 ? 1 : -1) * half2;
-          beam(x2, mid3 - step4, d, y2, mid3 + step4, d, 0.04, channel);
+          const step5 = (i % 2 ? 1 : -1) * half3;
+          beam(x2, mid3 - step5, d, y2, mid3 + step5, d, 0.04, channel);
         }
       }
       for (let i = 0; i <= n6; i++) {
         const u = left2 + (right2 - left2) * i / n6;
-        for (const z of [mid3 - half2, mid3 + half2]) beam(u, z, A2, u, z, B2, 0.04, zinc2);
+        for (const z of [mid3 - half3, mid3 + half3]) beam(u, z, A2, u, z, B2, 0.04, zinc2);
       }
     }
     const count = Math.max(2, Math.ceil(w / 1.39));
     for (let j = 0; j < count; j++) {
       const u = w * (j / (count - 1) - 0.5) * 0.821;
       bar(u - 0.053, u + 0.053, 0.064, h - 0.086, tube ? -0.28 : -0.203, -0.074, iron4);
-      for (const z of [mid3 - half2, mid3 + half2])
+      for (const z of [mid3 - half3, mid3 + half3])
         bar(u - 0.132, u + 0.132, z - 0.048, z + 0.048, -0.212, -0.1, edge6);
     }
     return m.geometry();
@@ -76067,14 +76688,14 @@ void main(){
           t.mesh.getMatrixAt(i, m);
           world.multiplyMatrices(t.basis, m);
           const e2 = world.elements;
-          const px2 = e2[12] + origin5.x, py2 = e2[13] + origin5.y, pz = e2[14] + origin5.z;
-          const ds2 = (px2 - cam[0]) ** 2 + (py2 - cam[1]) ** 2 + (pz - cam[2]) ** 2;
+          const px3 = e2[12] + origin5.x, py2 = e2[13] + origin5.y, pz = e2[14] + origin5.z;
+          const ds2 = (px3 - cam[0]) ** 2 + (py2 - cam[1]) ** 2 + (pz - cam[2]) ** 2;
           if (ds2 > reach2 * reach2) continue;
           const age = shed(sp, g.U.uAutumn.value, R - Math.hypot(py2, pz), r);
           if (age < 0.015) continue;
           const crown3 = picks[sp];
           if (!crown3.length) continue;
-          const cy2 = wrapY(Math.atan2(-pz, -py2) * R), cx2 = px2 + L / 2;
+          const cy2 = wrapY(Math.atan2(-pz, -py2) * R), cx2 = px3 + L / 2;
           const scale3 = Math.hypot(e2[0], e2[1], e2[2]);
           const pick = (k) => crown3[Math.floor(k * crown3.length)].clone().applyMatrix4(world).add(origin5);
           const q = hash2(Math.floor(cx2 * 4), Math.floor(cy2 * 4));
@@ -76093,11 +76714,11 @@ void main(){
           for (let k = 0; k < clusters; k++) {
             const slot2 = 1200 + 37 * k, az2 = TAU7 * seed(q, slot2);
             const spread = 0.91 + Math.min(7, 4.9 * scale3) * seed(q, slot2 + 1);
-            const px3 = cx2 + Math.cos(az2) * spread + 1.9 * seed(q, slot2 + 2), py3 = cy2 + Math.sin(az2) * spread + 0.98;
+            const px4 = cx2 + Math.cos(az2) * spread + 1.9 * seed(q, slot2 + 2), py3 = cy2 + Math.sin(az2) * spread + 0.98;
             const count2 = 1 + Math.floor(age * 17 * seed(q, slot2 + 4));
             for (let d = 0; d < count2; d++) {
               const rad = seed(q, slot2 + d + 77), a2 = TAU7 * seed(q, slot2 + d + 214);
-              const mx2 = px3 + rad * Math.cos(a2), my2 = wrapY(py3 + rad * Math.sin(a2) * 0.53);
+              const mx2 = px4 + rad * Math.cos(a2), my2 = wrapY(py3 + rad * Math.sin(a2) * 0.53);
               if (inRange(mx2, my2, REST + 5)) list2.push({ mx: mx2, my: my2, sp, source: null, q: seed(q, slot2 + d + 409), r });
             }
           }
@@ -76198,7 +76819,7 @@ void main(){
       const dot5 = b2.fx * fx3 + b2.fy * fy2, along4 = x * fx3 + y * fy2;
       const side3 = x * fy2 - y * fx3, offset4 = x * b2.fy - y * b2.fx;
       const cosine = Math.abs(dot5), sine = Math.abs(b2.fx * fy2 - b2.fy * fx3);
-      const half2 = width3 * sine + length2 * cosine;
+      const half3 = width3 * sine + length2 * cosine;
       if (cosine > 0.74) {
         const lateral = -(side3 + Math.sign(dot5) * offset4) * 0.5;
         const distance = Math.abs(lateral);
@@ -76214,7 +76835,7 @@ void main(){
       }
       if (along4 <= 0.1 || along4 > 18 + c2.v * 1.82) continue;
       if (Math.abs(side3) > width3 * cosine + length2 * sine + 1.18 + 0.022 * along4) continue;
-      const gap3 = along4 - half2 - 4.22;
+      const gap3 = along4 - half3 - 4.22;
       vt = Math.min(vt, Math.max(0, gap3 / 1.65));
       if (dot5 > 0.65 && along4 > 6.5 && along4 < 16) {
         c2.waiting = true;
@@ -76245,11 +76866,11 @@ void main(){
         ny2 = ay2 * sign;
       }
     }
-    const step4 = min + 0.012;
-    c2.mx += nx3 * step4;
-    c2.my += ny2 * step4;
-    c2.ox += nx3 * step4;
-    c2.oy += ny2 * step4;
+    const step5 = min + 0.012;
+    c2.mx += nx3 * step5;
+    c2.my += ny2 * step5;
+    c2.ox += nx3 * step5;
+    c2.oy += ny2 * step5;
     const into = -(fx3 * nx3 + fy2 * ny2);
     if (into > 0.26) {
       c2.v *= 1 - Math.min(1, into * 1.15);
@@ -76339,7 +76960,7 @@ void main(){
 
   // src/curb_fit.js
   var span7 = RS5 / 64;
-  var step3 = span7 / 65535;
+  var step4 = span7 / 65535;
   var rays = Array.from({ length: 32 }, (_, i) => {
     const a = Math.ceil(i / 2) * Math.PI / 16 * (i % 2 ? 1 : -1);
     return [Math.cos(a), Math.sin(a)];
@@ -76354,7 +76975,7 @@ void main(){
   var DROP_CLS = /* @__PURE__ */ new Set([CLS.HOUSE, CLS.CAPE, CLS.RANCH, CLS.TRIPLE, CLS.ROW, CLS.MULTI]);
   var P4 = { x: 0, y: 0, z: 0, tx: 1, ty: 0 };
   function pointAt(reg, ri2, s31) {
-    const cum = reg.cum, px2 = reg.px, py2 = reg.py;
+    const cum = reg.cum, px3 = reg.px, py2 = reg.py;
     let lo3 = reg.rStart[ri2], hi3 = lo3 + reg.rCount[ri2] - 1;
     while (hi3 - lo3 > 1) {
       const mid3 = lo3 + hi3 >> 1;
@@ -76362,8 +76983,8 @@ void main(){
       else hi3 = mid3;
     }
     const len2 = cum[hi3] - cum[lo3], t = len2 > 0 ? clamp2((s31 - cum[lo3]) / len2, 0, 1) : 0;
-    const dx3 = px2[hi3] - px2[lo3], dy3 = py2[hi3] - py2[lo3], l2 = Math.hypot(dx3, dy3) || 1;
-    P4.x = px2[lo3] + dx3 * t;
+    const dx3 = px3[hi3] - px3[lo3], dy3 = py2[hi3] - py2[lo3], l2 = Math.hypot(dx3, dy3) || 1;
+    P4.x = px3[lo3] + dx3 * t;
     P4.y = py2[lo3] + dy3 * t;
     P4.z = reg.pz[lo3] + (reg.pz[hi3] - reg.pz[lo3]) * t;
     P4.tx = dx3 / l2;
@@ -76547,12 +77168,12 @@ void main(){
   function obstacleLimit(c2, g, runs) {
     const look2 = 19 + c2.v * (1.7 + c2.v / 4.2);
     let limit4 = Infinity;
-    const ahead = (x, y, z, half2, width4, v2 = 0) => {
+    const ahead = (x, y, z, half3, width4, v2 = 0) => {
       const dx3 = x - c2.mx, dy3 = y - c2.my;
       if (Math.abs(dx3) > look2 || Math.abs(dy3) > look2 || Math.abs(z - c2.h) > 2.7) return;
       const along4 = dx3 * c2.fx + dy3 * c2.fy;
       if (along4 < 0.8 || along4 > look2 || Math.abs(dx3 * c2.fy - dy3 * c2.fx) > 1.3 + width4) return;
-      const gap3 = Math.max(0, along4 - HALF2 - half2 - 1.5);
+      const gap3 = Math.max(0, along4 - HALF2 - half3 - 1.5);
       limit4 = Math.min(limit4, Math.sqrt(v2 * v2 + 4.5 * gap3), gap3 / 1.3);
     };
     const pc2 = g.player?.car;
@@ -77387,7 +78008,7 @@ void main(){
       const buses = this.game.buses?.runs;
       if (buses?.length) this.resolve(pc2, buses, 6.25, 1.3, 10);
     }
-    resolve(pc2, vehicles, half2, width4, reach2) {
+    resolve(pc2, vehicles, half3, width4, reach2) {
       const HL = 2.3, HW2 = 0.95;
       for (const c2 of vehicles) {
         const dx3 = pc2.mx - c2.mx, dy3 = wrapD(pc2.my - c2.my);
@@ -77397,7 +78018,7 @@ void main(){
         let best = 1e9, bx2 = 0, by2 = 0;
         for (const [ax3, ay2] of axes2) {
           const ra2 = HL * Math.abs(af2[0] * ax3 + af2[1] * ay2) + HW2 * Math.abs(af2[1] * ax3 - af2[0] * ay2);
-          const rb = half2 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width4 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
+          const rb = half3 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width4 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
           const sep = dx3 * ax3 + dy3 * ay2, ov2 = ra2 + rb - Math.abs(sep);
           if (ov2 <= 0) {
             best = -1;
@@ -78839,10 +79460,10 @@ void main(){
     // over the last 140 m into each dock (to an eighth of its speed) and up again out of it, so its position follows the
     // speed it reports: distance run is the integral of that speed over time.
     ferryAt(f3, t, out) {
-      const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half2 = len2 / 2, E2 = 140, vmin = 0.12;
+      const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half3 = len2 / 2, E2 = 140, vmin = 0.12;
       const x02 = vmin * E2;
       const up8 = (x) => x <= x02 ? x / (vmin * v2) : x <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x - E2) / v2;
-      const Th = up8(half2), trip = 2 * Th, lapT = 2 * (trip + 45);
+      const Th = up8(half3), trip = 2 * Th, lapT = 2 * (trip + 45);
       let tt = ((t + f3.phase * lapT) % lapT + lapT) % lapT, back2 = false;
       if (tt > lapT / 2) {
         tt = lapT - tt;
@@ -78851,7 +79472,7 @@ void main(){
       const clock2 = f3.berth && portClock(f3.berth, t, f3.phase, trip);
       if (clock2) back2 = clock2.back;
       const tm2 = clock2 ? clock2.tm : tt - 22.5, moving = tm2 > 0 && tm2 < trip;
-      const T = (s32) => s32 <= half2 ? up8(s32) : trip - up8(len2 - s32);
+      const T = (s32) => s32 <= half3 ? up8(s32) : trip - up8(len2 - s32);
       let lo0 = 0, hi0 = len2;
       const want = clamp2(tm2, 0, trip);
       for (let i = 0; i < 26; i++) {
@@ -81108,7 +81729,7 @@ void main(){
   var east9 = [];
   var north9 = [];
   var up7 = [];
-  var centre = [];
+  var centre2 = [];
   function busModels(buffer) {
     const { parts, unpack, complete } = meshReader(buffer, "BUS-1");
     const [body2, glass4, far] = parts.map(unpack);
@@ -81125,7 +81746,7 @@ void main(){
     return new BusFleet(g, cap3, models3);
   }
   function place(bus, M2, eye2) {
-    cyl(bus.mx, bus.my, bus.h, centre);
+    cyl(bus.mx, bus.my, bus.h, centre2);
     frame(bus.my, east9, north9, up7);
     const { fx: x, fy: y, grade } = bus;
     const inv = 1 / Math.sqrt(1 + grade * grade);
@@ -81135,7 +81756,7 @@ void main(){
       m[j] = y * east9[j] - x * north9[j];
       m[4 + j] = (up7[j] - grade * horizontal) * inv;
       m[8 + j] = -(horizontal + grade * up7[j]) * inv;
-      m[12 + j] = centre[j] - eye2[j];
+      m[12 + j] = centre2[j] - eye2[j];
     }
   }
   var BusFleet = class {
@@ -83190,9 +83811,9 @@ void main() {
         g2.setAttribute("aWall", new vi(wallA, 4));
         mesh.geometry = g2;
         bounds.finish();
-        const centre2 = new C(bounds.x, bounds.y, bounds.z);
-        mesh.boundingSphere = new Ie(centre2, bounds.radius);
-        const offset4 = centre2.clone().applyMatrix4(basis);
+        const centre3 = new C(bounds.x, bounds.y, bounds.z);
+        mesh.boundingSphere = new Ie(centre3, bounds.radius);
+        const offset4 = centre3.clone().applyMatrix4(basis);
         g2.boundingSphere = new Ie(new C(0, 8, 0), 60);
         mesh.frustumCulled = true;
         mesh.matrixAutoUpdate = false;
@@ -83206,8 +83827,8 @@ void main() {
     update(camC) {
       if (!this.ready) return;
       const g = this.game;
-      const soft2 = this.U.uSky.value.x * 0.9;
-      const stacked = !this.mat1?.defines.SKYIN || g.terrain.bldMat.uniforms.uFade.value.y <= soft2;
+      const soft3 = this.U.uSky.value.x * 0.9;
+      const stacked = !this.mat1?.defines.SKYIN || g.terrain.bldMat.uniforms.uFade.value.y <= soft3;
       const use = stacked && g.U.uSunCol?.value.x > 0.06 && g.terrain.bldGeo.attributes.aPart && !g.software && !g.rawSky;
       if (use) {
         this.groups ?? (this.groups = new SkyGroups(this));
@@ -86678,8 +87299,8 @@ void main() {
           ctx.clearRect(0, 0, S2, S2);
           ctx.drawImage(bmp, 0, 0, S2, S2);
           if (bmp.close) bmp.close();
-          const px2 = ctx.getImageData(0, 0, S2, S2).data;
-          for (let y = 0; y < S2; y++) data.set(px2.subarray((S2 - 1 - y) * S2 * 4, (S2 - y) * S2 * 4), (i * S2 + y) * S2 * 4);
+          const px3 = ctx.getImageData(0, 0, S2, S2).data;
+          for (let y = 0; y < S2; y++) data.set(px3.subarray((S2 - 1 - y) * S2 * 4, (S2 - y) * S2 * 4), (i * S2 + y) * S2 * 4);
         });
         const old = this.U.uMatTex.value;
         this.U.uMatTex.value = mk(data, S2);
@@ -87576,15 +88197,16 @@ void main() {
           berth.draw(wharf2?.active >= 0 && wharf2.distance(x, y, h) < yard.distance(x, y, h) ? wharf2 : yard, camC);
         }
         this.carProbe?.draw();
-        const rear3 = p.inside?.rear;
+        const rear3 = p.inside?.rear, interiorSun = p.inside?.sun;
+        interiorSun?.draw(this);
         if (rear3) rear3.draw(this);
         const post3 = this.dayPass && this.dayPass.begin(day * (1 - smoothstep(820, 2350, agl)), this.scenePixels);
         r.clear();
         const close = this.northVisit?.berth || this.northVisit?.wharf ? 0.132 : this.northVisit?.ride ? 0.09 : this.gardenTrip?.heading !== void 0 ? 0.14 : p.cabin.visible ? DRIVER_NEAR : clamp2(agl * 0.02, 0.5 - 0.26 * (this.walkers?.close || 0), 40);
         const near2 = parkedNearPlane(p, cam, monumentClip(p.camMap, U.uHistoric.value, close));
         const saved = drawRanges(this, near2, nearFar, split, post3, this.sharedDepth);
-        this.drawCalls += this.districtSun?.calls || 0;
-        this.drawTris += this.districtSun?.tris || 0;
+        this.drawCalls += (this.districtSun?.calls || 0) + (interiorSun?.calls || 0);
+        this.drawTris += (this.districtSun?.tris || 0) + (interiorSun?.tris || 0);
         this.drawCalls += weatherDraw + (berth?.calls || 0) + (mirror2?.calls || 0) + (this.carProbe?.calls || 0) + (rear3?.calls || 0);
         this.drawTris += weatherDraw + (berth?.triangles || 0) + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0) + (rear3?.tris || 0);
         if (post3) {
