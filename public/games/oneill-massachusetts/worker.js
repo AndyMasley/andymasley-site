@@ -116,9 +116,9 @@
     if (start !== 21647 || rCount[river] !== 25 || r.rCls[river] !== 18 || r.rHw[river] !== 6.25) return;
     for (const [i, x, y] of [[21651, 147926.6, 92221.8], [21652, 147928.4, 92200.65]])
       if (!(Math.hypot(r.x0 + px[i] - x, r.y0 + py[i] - y, pz[i] - 125.05) < 0.01)) return;
-    for (const [i, cross] of [[21651, 10], [21652, -10]]) {
-      px[i] = (px[19744] + px[19745]) / 2 - dy * cross;
-      py[i] = (py[19744] + py[19745]) / 2 + dx * cross;
+    for (const [i, cross2] of [[21651, 10], [21652, -10]]) {
+      px[i] = (px[19744] + px[19745]) / 2 - dy * cross2;
+      py[i] = (py[19744] + py[19745]) / 2 + dx * cross2;
     }
     let s2 = cum[start];
     for (let j = start + 1; j < start + rCount[river]; j++) cum[j] = s2 += Math.hypot(px[j] - px[j - 1], py[j] - py[j - 1]);
@@ -904,9 +904,9 @@
     };
     each((c2) => cnt[c2 + 1]++);
     for (let c2 = 0; c2 < NX3 * NY2; c2++) cnt[c2 + 1] += cnt[c2];
-    const items = new Uint32Array(cnt[NX3 * NY2]), fill = cnt.slice(0, NX3 * NY2);
+    const items = new Uint32Array(cnt[NX3 * NY2]), fill2 = cnt.slice(0, NX3 * NY2);
     each((c2, i) => {
-      items[fill[c2]++] = i;
+      items[fill2[c2]++] = i;
     });
     const MX = Math.max(1, Math.ceil((bx1 - bx0) / IC) + 1), MY = Math.max(1, Math.ceil((by1 - by0) / IC) + 1), rowB = MX + 7 >> 3;
     const all2 = new Uint8Array(MY * rowB), sub = new Uint8Array(MY * rowB);
@@ -1385,28 +1385,28 @@
   function table() {
     if (byRegion) return byRegion;
     byRegion = /* @__PURE__ */ new Map();
-    const s2 = bytes(MILLS), n = s2.length >> 3, u16 = (o) => s2[o] | s2[o + 1] << 8;
+    const s2 = bytes(MILLS), n = s2.length >> 3, u16 = (o2) => s2[o2] | s2[o2 + 1] << 8;
     for (let i = 0; i < n; i++) {
-      const o = i * 8, key3 = u16(o);
-      if (!byRegion.has(key3)) byRegion.set(key3, /* @__PURE__ */ new Map());
-      byRegion.get(key3).set(u16(o + 4) * 65536 + u16(o + 2), u16(o + 6));
+      const o2 = i * 8, key4 = u16(o2);
+      if (!byRegion.has(key4)) byRegion.set(key4, /* @__PURE__ */ new Map());
+      byRegion.get(key4).set(u16(o2 + 4) * 65536 + u16(o2 + 2), u16(o2 + 6));
     }
     return byRegion;
   }
   var c565 = (h) => (h >> 19 & 31) << 11 | (h >> 10 & 63) << 5 | h >> 3 & 31;
   var BRICKS = [8603705, 8603705, 8603705, 8599601, 9717817, 8599593, 9719865, 6436913].map(c565);
   var SASHES = [14605005, 14605005, 14605005, 14605013, 14605013, 13486781, 13485748, 15132390, 9736587, 3817528].map(c565);
-  function dressMills(reg, key3) {
-    const want = table().get(key3), b = reg && reg.b;
+  function dressMills(reg, key4) {
+    const want = table().get(key4), b = reg && reg.b;
     if (!want || !b) return 0;
     const n = reg.nBld || b.length / 12 | 0;
     let done = 0;
     for (let i = 0; i < n; i++) {
-      const o = i * 12, e = want.get((b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
-      if (e === void 0 || (b[o + 8] & 15) !== 8) continue;
-      b[o + 9] = b[o + 9] & 192 | e & 63;
+      const o2 = i * 12, e = want.get((b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8));
+      if (e === void 0 || (b[o2 + 8] & 15) !== 8) continue;
+      b[o2 + 9] = b[o2 + 9] & 192 | e & 63;
       if (!reg.fac) reg.fac = new Uint16Array(n * 4);
-      const f2 = i * 4, seed = b[o + 11], brick = (b[o + 10] & 7) === 1;
+      const f2 = i * 4, seed = b[o2 + 11], brick = (b[o2 + 10] & 7) === 1;
       reg.fac[f2 + 3] = reg.fac[f2 + 3] & ~4080 | (e >> 6 & 255) << 4;
       if (!(reg.fac[f2 + 3] & 1)) {
         reg.fac[f2] = SASHES[(seed * 7 + 3) % SASHES.length];
@@ -1496,43 +1496,43 @@
   var made = null;
   function tables() {
     if (made) return made;
-    const byRegion2 = (m, key3, v) => {
-      let l = m.get(key3);
-      if (!l) m.set(key3, l = v());
+    const byRegion2 = (m, key4, v) => {
+      let l = m.get(key4);
+      if (!l) m.set(key4, l = v());
       return l;
     };
-    const s2 = bytes(SETTLED), u16 = (b, o) => b[o] | b[o + 1] << 8;
+    const s2 = bytes(SETTLED), u16 = (b, o2) => b[o2] | b[o2 + 1] << 8;
     const recs = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map(), under2 = /* @__PURE__ */ new Map(), tanks = /* @__PURE__ */ new Map(), list2 = [];
-    for (let o = 0; o + 8 <= s2.length; o += 8) byRegion2(recs, u16(s2, o), () => /* @__PURE__ */ new Map()).set(u16(s2, o + 4) * 65536 + u16(s2, o + 2), u16(s2, o + 6));
-    for (const [k, m] of [[bytes(KEPT), kept], [bytes(UNDER), under2]]) for (let o = 0; o + 4 <= k.length; ) {
-      const at2 = byRegion2(m, u16(k, o), () => /* @__PURE__ */ new Set()), n = u16(k, o + 2);
-      o += 4;
-      for (let i = 0; i < n; i++, o += 4) at2.add(u16(k, o + 2) * 65536 + u16(k, o));
+    for (let o2 = 0; o2 + 8 <= s2.length; o2 += 8) byRegion2(recs, u16(s2, o2), () => /* @__PURE__ */ new Map()).set(u16(s2, o2 + 4) * 65536 + u16(s2, o2 + 2), u16(s2, o2 + 6));
+    for (const [k, m] of [[bytes(KEPT), kept], [bytes(UNDER), under2]]) for (let o2 = 0; o2 + 4 <= k.length; ) {
+      const at2 = byRegion2(m, u16(k, o2), () => /* @__PURE__ */ new Set()), n = u16(k, o2 + 2);
+      o2 += 4;
+      for (let i = 0; i < n; i++, o2 += 4) at2.add(u16(k, o2 + 2) * 65536 + u16(k, o2));
     }
     const t = bytes(TANKS), i8 = (v) => v << 24 >> 24;
-    for (let o = 0; o + 16 <= t.length; o += 16) {
-      const kk = u16(t, o), key3 = kk & 1023, xu = u16(t, o + 2), yu = u16(t, o + 4), c2 = u16(t, o + 14);
+    for (let o2 = 0; o2 + 16 <= t.length; o2 += 16) {
+      const kk = u16(t, o2), key4 = kk & 1023, xu = u16(t, o2 + 2), yu = u16(t, o2 + 4), c2 = u16(t, o2 + 14);
       const e = {
-        key: key3,
+        key: key4,
         kind: kk >> 10,
         xu,
         yu,
-        x: key3 % 28 * RS3 + xu * 0.2 + i8(t[o + 6]) / 10,
-        y: Math.floor(key3 / 28) * RS3 + yu * 0.2 + i8(t[o + 7]) / 10,
-        r: u16(t, o + 8) * 0.02,
-        eave: u16(t, o + 10) * 0.05,
-        rise: u16(t, o + 12) * 0.05,
+        x: key4 % 28 * RS3 + xu * 0.2 + i8(t[o2 + 6]) / 10,
+        y: Math.floor(key4 / 28) * RS3 + yu * 0.2 + i8(t[o2 + 7]) / 10,
+        r: u16(t, o2 + 8) * 0.02,
+        eave: u16(t, o2 + 10) * 0.05,
+        rise: u16(t, o2 + 12) * 0.05,
         rgb: c2 ? [(c2 >> 11 & 31) * 255 / 31, (c2 >> 5 & 63) * 255 / 63, (c2 & 31) * 255 / 31] : null,
         seed: xu * 7 + yu * 13 & 255
       };
       list2.push(e);
-      byRegion2(tanks, key3, () => /* @__PURE__ */ new Map()).set(yu * 65536 + xu, e);
+      byRegion2(tanks, key4, () => /* @__PURE__ */ new Map()).set(yu * 65536 + xu, e);
     }
     return made = { recs, kept, under: under2, tanks, list: list2 };
   }
   var tankList = () => tables().list;
   var twice = null;
-  function isDoubled(key3, xu, yu) {
+  function isDoubled(key4, xu, yu) {
     if (!twice) {
       twice = /* @__PURE__ */ new Map();
       for (const k in DOUBLED) {
@@ -1541,38 +1541,38 @@
         twice.set(+k, s3);
       }
     }
-    const s2 = twice.get(key3);
+    const s2 = twice.get(key4);
     return !!s2 && s2.has(yu * 65536 + xu);
   }
   function hiddenRecords() {
     const T = tables(), out = T.list.map((e) => [e.key, e.xu, e.yu]);
-    for (const [key3, m] of T.recs) for (const [at2, code] of m) if (code >> 13 === GONE) out.push([key3, at2 % 65536, Math.floor(at2 / 65536)]);
+    for (const [key4, m] of T.recs) for (const [at2, code] of m) if (code >> 13 === GONE) out.push([key4, at2 % 65536, Math.floor(at2 / 65536)]);
     for (const k in DOUBLED) for (let i = 0; i < DOUBLED[k].length; i += 2) out.push([+k, DOUBLED[k][i], DOUBLED[k][i + 1]]);
     out.push(...placeRecords());
     return out;
   }
-  function settleRecords(reg, key3) {
-    const T = tables(), want = T.recs.get(key3), tk = T.tanks.get(key3), low = T.under.get(key3), b = reg && reg.b, twin = b && SAME[key3];
+  function settleRecords(reg, key4) {
+    const T = tables(), want = T.recs.get(key4), tk = T.tanks.get(key4), low = T.under.get(key4), b = reg && reg.b, twin = b && SAME[key4];
     if (twin) for (let i = 0; i < twin.length; i += 3) {
-      const o = twin[i] * 12;
-      if ((b[o] | b[o + 1] << 8) !== twin[i + 1] || (b[o + 2] | b[o + 3] << 8) !== twin[i + 2]) continue;
-      (reg.twins || (reg.twins = [])).push([twin[i], b[o + 4], b[o + 5], b[o + 7]]);
-      b[o + 4] = b[o + 5] = b[o + 7] = 0;
+      const o2 = twin[i] * 12;
+      if ((b[o2] | b[o2 + 1] << 8) !== twin[i + 1] || (b[o2 + 2] | b[o2 + 3] << 8) !== twin[i + 2]) continue;
+      (reg.twins || (reg.twins = [])).push([twin[i], b[o2 + 4], b[o2 + 5], b[o2 + 7]]);
+      b[o2 + 4] = b[o2 + 5] = b[o2 + 7] = 0;
       (reg.gone || (reg.gone = [])).push(twin[i]);
     }
     if (!b || !want && !tk && !low) return 0;
     const n = reg.nBld || b.length / 12 | 0;
     let done = 0;
     for (let i = 0; i < n; i++) {
-      const o = i * 12, at2 = (b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8);
+      const o2 = i * 12, at2 = (b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8);
       if (tk && tk.has(at2)) {
-        b[o + 8] = b[o + 8] & 192 | INDUS;
-        b[o + 9] = 1;
+        b[o2 + 8] = b[o2 + 8] & 192 | INDUS;
+        b[o2 + 9] = 1;
         done++;
         continue;
       }
       if (low && low.has(at2)) {
-        (reg.lower || (reg.lower = /* @__PURE__ */ new Map())).set(i, wallHeight(b[o + 8] & 15, b[o + 9] & 63) * 1.25 + 1.5);
+        (reg.lower || (reg.lower = /* @__PURE__ */ new Map())).set(i, wallHeight(b[o2 + 8] & 15, b[o2 + 9] & 63) * 1.25 + 1.5);
         done++;
         continue;
       }
@@ -1580,17 +1580,17 @@
       if (code === void 0) continue;
       done++;
       if (code >> 13 === GONE) {
-        b[o + 4] = b[o + 5] = b[o + 7] = 0;
+        b[o2 + 4] = b[o2 + 5] = b[o2 + 7] = 0;
         (reg.gone || (reg.gone = [])).push(i);
         continue;
       }
       const cls = code & 15, lev = code >> 7 & 63;
-      b[o + 8] = b[o + 8] & 240 | cls;
-      b[o + 9] = b[o + 9] & 192 | lev;
-      b[o + 10] = b[o + 10] & 248 | code >> 4 & 7;
+      b[o2 + 8] = b[o2 + 8] & 240 | cls;
+      b[o2 + 9] = b[o2 + 9] & 192 | lev;
+      b[o2 + 10] = b[o2 + 10] & 248 | code >> 4 & 7;
       if (code >> 13 === RESET) {
-        b[o + 7] = Math.round(Math.sqrt(wallHeight(cls, lev)) * 16);
-        b[o + 8] = b[o + 8] & 207 | (cls <= RANCH || cls === GARAGE || cls === BARN || cls === MULTI ? 16 : 0);
+        b[o2 + 7] = Math.round(Math.sqrt(wallHeight(cls, lev)) * 16);
+        b[o2 + 8] = b[o2 + 8] & 207 | (cls <= RANCH || cls === GARAGE || cls === BARN || cls === MULTI ? 16 : 0);
       }
     }
     return done;
@@ -1614,8 +1614,8 @@
     C[0] = rect[r + 4] * qu - rect[r + 5] * qv;
     C[1] = rect[r + 5] * qu + rect[r + 4] * qv;
   }
-  function sections(dv, o, ns) {
-    let p = o + 16 + dv.getUint8(o) * 4;
+  function sections(dv, o2, ns) {
+    let p = o2 + 16 + dv.getUint8(o2) * 4;
     for (let i = 0; i < ns; i++) {
       const m = mod[i] = dv.getUint8(p + 8), n = npl[i] = dv.getUint8(p + 9), r = i * 6;
       at[i] = p;
@@ -1656,15 +1656,15 @@
     }
     return n;
   }
-  function cleared(dv, o, end, ns, holes, cls, lev, cap2, eaveBy) {
-    const nv = dv.getUint8(o), nh = dv.getUint8(o + 3), nch = dv.getUint16(o + 14, true);
+  function cleared(dv, o2, end, ns, holes, cls, lev, cap2, eaveBy) {
+    const nv = dv.getUint8(o2), nh = dv.getUint8(o2 + 3), nch = dv.getUint16(o2 + 14, true);
     let own = -1;
     for (let i = 0; i < ns; i++) if (!bad[i] && npl[i] && !(mod[i] & 128) && lo[i] > 1.8 && (own < 0 || area[i] > area[own])) own = i;
     let p = holes;
     for (let h = 0; h < nh; h++) p += 1 + dv.getUint8(p) * 4;
     const chimneys = p, eave2 = Math.min(own < 0 ? eaveBy : Math.max(lo[own], 2.2), eaveBy + 0.8, cap2 - 0.5);
-    const head = 16 + nv * 4, out = new Uint8Array(end - o + ns * 80), dw = new DataView(out.buffer), src = new Uint8Array(dv.buffer, dv.byteOffset);
-    out.set(src.subarray(o, o + head), 0);
+    const head = 16 + nv * 4, out = new Uint8Array(end - o2 + ns * 80), dw = new DataView(out.buffer), src = new Uint8Array(dv.buffer, dv.byteOffset);
+    out.set(src.subarray(o2, o2 + head), 0);
     let w = head, kept = 0;
     const over = (u, v) => {
       for (let i = 0; i < ns; i++) {
@@ -1759,24 +1759,24 @@
     }
     return out.slice(0, w);
   }
-  var middleKey = (dv, o) => (Math.round(dv.getInt32(o + 8, true) / 20) + 250) * 65536 + Math.round(dv.getInt32(o + 4, true) / 20) + 250;
-  function settleRoofs(buf, reg, key3) {
+  var middleKey = (dv, o2) => (Math.round(dv.getInt32(o2 + 8, true) / 20) + 250) * 65536 + Math.round(dv.getInt32(o2 + 4, true) / 20) + 250;
+  function settleRoofs(buf, reg, key4) {
     const b = reg && reg.b, dv = new DataView(buf);
     if (!b || buf.byteLength < 12 || dv.getUint32(0, true) !== 860113986) return buf;
     const n = dv.getUint32(4, true), base = 8 + (n + 1) * 4;
     if (n * 12 !== b.length) return buf;
     outlinesGone(dv, base, reg);
-    const keep = tables().kept.get(key3);
+    const keep = tables().kept.get(key4);
     let fixed2 = null, more = 0, from = dv.getUint32(8, true);
     for (let i = 0; i < n; i++) {
       const a = from;
       from = dv.getUint32(12 + i * 4, true);
       if (from <= a) continue;
-      const cls = b[i * 12 + 8] & 15, own = reg.lower && reg.lower.get(i), cap2 = own || TALLEST[cls], o = base + a, ns = dv.getUint8(o + 1);
+      const cls = b[i * 12 + 8] & 15, own = reg.lower && reg.lower.get(i), cap2 = own || TALLEST[cls], o2 = base + a, ns = dv.getUint8(o2 + 1);
       if (!cap2 || !ns) continue;
-      const holes = sections(dv, o, ns), lev = b[i * 12 + 9] & 63, wall3 = wallHeight(cls, MOST[cls] ? Math.min(lev, MOST[cls]) : lev);
-      if (!judge(ns, cap2, !own && keep && keep.has(middleKey(dv, o)), !own, wall3 + 2.5)) continue;
-      const r = cleared(dv, o, base + from, ns, holes, cls, lev, cap2, wall3);
+      const holes = sections(dv, o2, ns), lev = b[i * 12 + 9] & 63, wall3 = wallHeight(cls, MOST[cls] ? Math.min(lev, MOST[cls]) : lev);
+      if (!judge(ns, cap2, !own && keep && keep.has(middleKey(dv, o2)), !own, wall3 + 2.5)) continue;
+      const r = cleared(dv, o2, base + from, ns, holes, cls, lev, cap2, wall3);
       if (!fixed2) fixed2 = /* @__PURE__ */ new Map();
       fixed2.set(i, r);
       more += r.length - (from - a);
@@ -1891,7 +1891,7 @@
       if (top + 0.3 > q.top) break;
       for (let i = 0; i < nb; i++) {
         const x = (i + 0.5) * bw;
-        if (x - half4 - 0.12 < q.lo || x + half4 + 0.12 > q.hi || fl === 0 && q.blocked(x, half4)) continue;
+        if (x - half4 - 0.12 < q.lo || x + half4 + 0.12 > q.hi || fl === 0 && q.blocked(x, half4) || q.out?.(i, fl)) continue;
         if (q.wood) {
           for (const d of [-1, 1]) add(x + d * (half4 + 0.05), 0.1, low - 0.03, top + 0.03, 0.05, 0, metal);
           add(x, 2 * half4 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal);
@@ -1920,16 +1920,16 @@
   }
   var RANK = [1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5];
   function streetSide(world2, mx, my, a, w, d, side, occupied) {
-    const o = world2._nr;
+    const o2 = world2._nr;
     let best = side, least = 1e9;
     for (let e = 0; e < 4; e++) {
       const f2 = a + e * Math.PI / 2, nx2 = Math.cos(f2), ny = Math.sin(f2), ex = (e & 1 ? d : w) / 2, half4 = (e & 1 ? w : d) / 2;
       let against = 0;
       for (const t of [-0.6, 0, 0.6]) if (occupied(mx + nx2 * (ex + 1.2) - ny * half4 * t, my + ny * (ex + 1.2) + nx2 * half4 * t)) against++;
-      if (against > 1 || !(world2._near(mx + nx2 * (ex + 0.5), my + ny * (ex + 0.5), false, o, 1e9, false, 12) < 1e8)) continue;
-      const gap2 = o.d - o.hw;
-      if (o.side * (o.tx * ny - o.ty * nx2) < 0.5 || gap2 > 25) continue;
-      const v = RANK[o.reg.rCls[o.road]] + gap2 / 20 - (e === side ? 0.4 : 0);
+      if (against > 1 || !(world2._near(mx + nx2 * (ex + 0.5), my + ny * (ex + 0.5), false, o2, 1e9, false, 12) < 1e8)) continue;
+      const gap2 = o2.d - o2.hw;
+      if (o2.side * (o2.tx * ny - o2.ty * nx2) < 0.5 || gap2 > 25) continue;
+      const v = RANK[o2.reg.rCls[o2.road]] + gap2 / 20 - (e === side ? 0.4 : 0);
       if (v < least) {
         least = v;
         best = e;
@@ -1940,25 +1940,25 @@
   function dressBlocks(reg, world2) {
     const n = reg.nBld || 0, b = reg.b, out = reg.blockRec = new Uint8Array(n);
     if (!n || !reg.bCell) return out;
-    const cells = reg.cells, off2 = reg.bCell, fac = reg.fac, wall3 = reg.wall, key3 = reg.ry * 28 + reg.rx;
-    const twice2 = (o) => isDoubled(key3, b[o] | b[o + 1] << 8, b[o + 2] | b[o + 3] << 8);
+    const cells = reg.cells, off2 = reg.bCell, fac = reg.fac, wall3 = reg.wall, key4 = reg.ry * 28 + reg.rx;
+    const twice2 = (o2) => isDoubled(key4, b[o2] | b[o2 + 1] << 8, b[o2 + 2] | b[o2 + 3] << 8);
     const W = new Float32Array(n), D2 = new Float32Array(n);
-    for (let i = 0, o = 0; i < n; i++, o += 12) {
-      const p = b[o + 4] / 16, q = b[o + 5] / 16;
+    for (let i = 0, o2 = 0; i < n; i++, o2 += 12) {
+      const p = b[o2 + 4] / 16, q = b[o2 + 5] / 16;
       W[i] = p * p;
       D2[i] = q * q;
     }
     for (let cy = 0; cy < cells; cy++) for (let cx = 0; cx < cells; cx++) {
       const c2 = cy * cells + cx;
       for (let i = off2[c2]; i < off2[c2 + 1]; i++) {
-        const o = i * 12, cls = b[o + 8] & 15, lev = b[o + 9] & 63, clad = b[o + 10] & 7, w = W[i], d = D2[i];
+        const o2 = i * 12, cls = b[o2 + 8] & 15, lev = b[o2 + 9] & 63, clad = b[o2 + 10] & 7, w = W[i], d = D2[i];
         if (cls !== COMM && cls !== APART && cls !== RETAIL || lev < 2 || lev > 7) continue;
         if (cls === APART ? clad !== BRICK && clad !== CONCRETE && clad !== STUCCO || lev < 3 || w * d < 110 || w * d > 1700 : clad === 3 || clad === 4 || clad === 7 || w * d < 45 || w * d > (cls === COMM ? 2600 : 1500)) continue;
-        const hq = b[o + 7] / 16;
-        if (hq * hq > 6.5 * lev || twice2(o)) continue;
+        const hq = b[o2 + 7] / 16;
+        if (hq * hq > 6.5 * lev || twice2(o2)) continue;
         const wood = clad === CLAP || clad === CEDAR;
-        if (wood && (b[o + 8] >> 4 & 3) !== 0) continue;
-        const x = (b[o] | b[o + 1] << 8) * 0.2, y = (b[o + 2] | b[o + 3] << 8) * 0.2, a = b[o + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a), r = Math.hypot(w, d) / 2;
+        if (wood && (b[o2 + 8] >> 4 & 3) !== 0) continue;
+        const x = (b[o2] | b[o2 + 1] << 8) * 0.2, y = (b[o2 + 2] | b[o2 + 3] << 8) * 0.2, a = b[o2 + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a), r = Math.hypot(w, d) / 2;
         let touch = 0, near = 0, shops = 0;
         for (let j = Math.max(0, cy - 1); j <= Math.min(cells - 1, cy + 1); j++) {
           const row = j * cells;
@@ -1975,10 +1975,10 @@
             } else if (gap2 < 6) near++;
           }
         }
-        const mx = reg.x0 + x, my = reg.y0 + y, core2 = world2.coreAt ? world2.coreAt(mx, my) : 0, seed = b[o + 11];
+        const mx = reg.x0 + x, my = reg.y0 + y, core2 = world2.coreAt ? world2.coreAt(mx, my) : 0, seed = b[o2 + 11];
         if (cls === APART ? touch + 0.35 * Math.min(near, 3) + 0.9 * core2 < 1.1 : touch + 0.45 * Math.min(near, 3) + (lev >= 3 ? 0.5 : 0) + 0.6 * core2 < (cls === COMM ? 0.9 : 1.2) || seed % 13 === 5) continue;
         const guessed = (clad === CONCRETE || clad === STUCCO) && !(fac && fac[i * 4 + 3] & 15) && !(wall3 && wall3[i]) && !cityRecord(world2, mx, my);
-        if (guessed && (seed * 5 + 3) % 8 !== 0) b[o + 10] = b[o + 10] & 248 | BRICK;
+        if (guessed && (seed * 5 + 3) % 8 !== 0) b[o2 + 10] = b[o2 + 10] & 248 | BRICK;
         else if (cls === APART && clad !== BRICK) continue;
         out[i] = cls === APART ? shops && core2 >= 0.25 ? 4 : 3 : wood ? 2 : 1;
       }
@@ -2186,10 +2186,10 @@
     const open = [];
     for (let i = 0; i < n; i++) if (!out.has(i) && can(i)) open.push(i);
     if (!open.length) return out;
-    const ends = /* @__PURE__ */ new Map(), key3 = (x, y) => Math.round(x * 2) * 65536 + Math.round(y * 2);
+    const ends = /* @__PURE__ */ new Map(), key4 = (x, y) => Math.round(x * 2) * 65536 + Math.round(y * 2);
     const at2 = (i, e) => e ? rStart[i] + rCount[i] - 1 : rStart[i];
     for (let i = 0; i < n; i++) if (rCount[i] >= 2 && rName[i]) for (let e = 0; e < 2; e++) {
-      const q = at2(i, e), k = key3(px[q], py[q]);
+      const q = at2(i, e), k = key4(px[q], py[q]);
       let l = ends.get(k);
       if (!l) ends.set(k, l = []);
       l.push(i * 2 + e);
@@ -2205,7 +2205,7 @@
         let best = null, bd = 0.6;
         if (rName[i]) for (let e = 0; e < 2; e++) {
           const q = at2(i, e), a = dir(i, e);
-          for (const v of ends.get(key3(px[q], py[q])) || []) {
+          for (const v of ends.get(key4(px[q], py[q])) || []) {
             const j = v >> 1, ej = v & 1, r = j !== i && rName[j] === rName[i] ? out.get(j) : void 0;
             if (!r) continue;
             const b = dir(j, ej), d = -(a[0] * b[0] + a[1] * b[1]);
@@ -2296,8 +2296,8 @@
       const D2 = l.map(out), best = l.map((v, i) => {
         let b = -1, c2 = 0.9;
         for (let j = 0; j < l.length; j++) {
-          const a = v >> 1, o = l[j] >> 1;
-          if (j === i || a === o || rCls[a] !== rCls[o] || Math.abs(rHw[a] - rHw[o]) > 2) continue;
+          const a = v >> 1, o2 = l[j] >> 1;
+          if (j === i || a === o2 || rCls[a] !== rCls[o2] || Math.abs(rHw[a] - rHw[o2]) > 2) continue;
           const d = -(D2[i][0] * D2[j][0] + D2[i][1] * D2[j][1]);
           if (d > c2) {
             c2 = d;
@@ -2317,18 +2317,18 @@
     const v = new Float32Array(start[n]), P2 = runsOn(reg, endWay), queue = [];
     const end = (u) => u & 1 ? start[(u >> 1) + 1] - 1 : start[u >> 1];
     for (let ri = 0; ri < n; ri++) {
-      const a = T.start[ri], k = T.start[ri + 1] - a, o = start[ri] + 1;
+      const a = T.start[ri], k = T.start[ri + 1] - a, o2 = start[ri] + 1;
       let p = -1;
       for (let i = 0; i < k; i++) {
         const b = T.b[a + i];
         if (!b) continue;
-        v[o + i] = b;
-        if (p < 0) for (let j = -1; j < i; j++) v[o + j] = b;
-        else for (let j = p + 1; j < i; j++) v[o + j] = v[o + p] + (b - v[o + p]) * (j - p) / (i - p);
+        v[o2 + i] = b;
+        if (p < 0) for (let j = -1; j < i; j++) v[o2 + j] = b;
+        else for (let j = p + 1; j < i; j++) v[o2 + j] = v[o2 + p] + (b - v[o2 + p]) * (j - p) / (i - p);
         p = i;
       }
       if (p < 0) continue;
-      for (let j = p + 1; j <= k; j++) v[o + j] = v[o + p];
+      for (let j = p + 1; j <= k; j++) v[o2 + j] = v[o2 + p];
       queue.push(ri);
     }
     const done = new Uint8Array(n);
@@ -3141,7 +3141,7 @@
         const a = rStart[rj], b = a + rCount[rj] - 1;
         for (const [q, e] of [[a, 0], [b, 1]]) {
           if (q !== pi && q !== pi + 1 || Math.hypot(px[q] - x, py[q] - y) >= 0.6 || Math.abs(pz[q] - z) >= 1) continue;
-          if (!out.some((o) => o[0] === rj && o[1] === e)) out.push([rj, e]);
+          if (!out.some((o2) => o2[0] === rj && o2[1] === e)) out.push([rj, e]);
         }
       }
       return out;
@@ -3167,7 +3167,7 @@
       for (let k = 1; k < n2; k++) {
         const q = w[2 * k], d = w[2 * k + 1];
         if (d > maxD) return open ? [maxD, zAt2(w, maxD), k - 1] : null;
-        if (k === last || endsAt(px[q], py[q], pz[q]).some((o) => o[0] !== ri)) return [d, pz[q], k - 1];
+        if (k === last || endsAt(px[q], py[q], pz[q]).some((o2) => o2[0] !== ri)) return [d, pz[q], k - 1];
         if (d < PORTAL_REF) continue;
         if (sg * (pz[q] - pz[w[2 * k + 2]]) < PORTAL_G * (w[2 * k + 3] - d)) return [d, pz[q], k - 1];
       }
@@ -3179,9 +3179,9 @@
       for (const e of [0, 1]) {
         const q = e ? rStart[i] + rCount[i] - 1 : rStart[i], x = px[q], y = py[q];
         if (x < -RM / 2 || y < -RM / 2 || x > RS4 + RM / 2 || y > RS4 + RM / 2) continue;
-        const ends = endsAt(x, y, pz[q]), outs = ends.filter((o) => !rTun[o[0]]), ins = ends.filter((o) => rTun[o[0]]);
+        const ends = endsAt(x, y, pz[q]), outs = ends.filter((o2) => !rTun[o2[0]]), ins = ends.filter((o2) => rTun[o2[0]]);
         if (outs.length !== 1 || outs[0][0] === i) continue;
-        const main = ins.reduce((m, o) => (rCls[o[0]] - rCls[m[0]] || rHw[m[0]] - rHw[o[0]] || o[0] - m[0]) < 0 ? o : m, ins[0]);
+        const main = ins.reduce((m, o2) => (rCls[o2[0]] - rCls[m[0]] || rHw[m[0]] - rHw[o2[0]] || o2[0] - m[0]) < 0 ? o2 : m, ins[0]);
         if (main[0] !== i || main[1] !== e) continue;
         const [g, ge] = outs[0], wT = walk(i, e, PORTAL_IN), wG = walk(g, ge, PORTAL_OUT);
         if (wT.length < 4 || wG.length < 4) continue;
@@ -3423,22 +3423,22 @@
   function setShoulders(m) {
     SHOULDERS = m;
   }
-  function shoulderOf(reg, ri, hw, o) {
-    o.r = 0;
-    o.l = 0;
-    o.b = 0;
+  function shoulderOf(reg, ri, hw, o2) {
+    o2.r = 0;
+    o2.l = 0;
+    o2.b = 0;
     const m = SHOULDERS && reg ? SHOULDERS.get(reg.ry * RNX + reg.rx) : null, S = m ? m.get(ri) : void 0;
-    if (!S || reg.rFlags[ri] & 8) return o;
+    if (!S || reg.rFlags[ri] & 8) return o2;
     const N3 = laneCounts(reg), st2 = N3[ri * 4];
     const n = st2 === 1 ? N3[ri * 4 + 1] + N3[ri * 4 + 2] + N3[ri * 4 + 3] : st2 === 2 ? N3[ri * 4 + 1] : reg.rFlags[ri] & 1 ? 1 : 2;
     const tw = S[0] / 10;
-    if (!(n > 0) || tw > 4.6 * n) return o;
+    if (!(n > 0) || tw > 4.6 * n) return o2;
     const sum = 2 * hw - Math.max(tw, st2 === 1 || st2 === 2 ? n * (reg.rCls[ri] <= 3 ? 3.35 : 2.75) : 0);
-    if (!(sum > 0.12)) return o;
-    o.r = Math.min(3.75, sum * S[3] / 100);
-    o.l = Math.min(3.75, sum * (100 - S[3]) / 100);
-    o.b = Math.round(o.r * 16) | Math.round(o.l * 8) << 6;
-    return o;
+    if (!(sum > 0.12)) return o2;
+    o2.r = Math.min(3.75, sum * S[3] / 100);
+    o2.l = Math.min(3.75, sum * (100 - S[3]) / 100);
+    o2.b = Math.round(o2.r * 16) | Math.round(o2.l * 8) << 6;
+    return o2;
   }
   var _shJ = { r: 0, l: 0, b: 0 };
   function plainShoulder(N3, ri, hw) {
@@ -3450,13 +3450,13 @@
     const p = ri * 4, xs2 = xsOf(reg, ri);
     return !(xs2 && (xs2[1] || xs2[4])) && 2 * reg.rHw[ri] >= 0.5 + 2.4 * (N3[p + 1] + N3[p + 2] + N3[p + 3]);
   }
-  function shouldersAt(reg, ri, s2, hw, o) {
-    shoulderOf(reg, ri, hw, o);
+  function shouldersAt(reg, ri, s2, hw, o2) {
+    shoulderOf(reg, ri, hw, o2);
     const N3 = laneCounts(reg), st2 = N3[ri * 4];
-    if (st2 !== 1 && st2 !== 2) return o;
+    if (st2 !== 1 && st2 !== 2) return o2;
     if (!reg.endWay) endHw(reg);
     const W = reg.endWay, a = reg.rStart[ri], L2 = reg.cum[a + reg.rCount[ri] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
-    let known = o.b > 0, r0 = o.r, l0 = o.l;
+    let known = o2.b > 0, r0 = o2.r, l0 = o2.l;
     for (let e = 0; e < 2; e++) {
       const rj = W[ri * 2 + e], d = e ? L2 - s2 : s2;
       if (rj < 0 || d >= T || N3[rj * 4] !== st2) continue;
@@ -3466,23 +3466,23 @@
       const taper = st2 === 1 && cl === reg.rCls[rj] && !(cl < 10 && cl & 1) && !((reg.rFlags[ri] | reg.rFlags[rj]) & 14) && !reg.endPast?.[ri * 2 + e] && Math.abs(reg.rHw[ri] - reg.rHw[rj]) > 0.15 && freeShoulder(reg, ri, N3) && freeShoulder(reg, rj, N3);
       const hw0 = taper ? reg.rHw[ri] : hw, hw1 = taper ? reg.rHw[rj] : hw;
       if (taper) {
-        shoulderOf(reg, ri, hw0, o);
-        known = o.b > 0;
-        r0 = o.r;
-        l0 = o.l;
+        shoulderOf(reg, ri, hw0, o2);
+        known = o2.b > 0;
+        r0 = o2.r;
+        l0 = o2.l;
       }
       shoulderOf(reg, rj, hw1, _shJ);
       if (!known && !_shJ.b) continue;
       const pj = _shJ.b ? 0 : plainShoulder(N3, rj, hw1), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
       if (!known) {
         known = true;
-        r0 = l0 = o.r = o.l = plainShoulder(N3, ri, hw0);
+        r0 = l0 = o2.r = o2.l = plainShoulder(N3, ri, hw0);
       }
       const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri, rj, e);
-      o.r += (r1 - r0) * w;
-      o.l += (l1 - l0) * w;
+      o2.r += (r1 - r0) * w;
+      o2.l += (l1 - l0) * w;
     }
-    return o;
+    return o2;
   }
   function shoulderUnpaved(reg, ri, side) {
     const m = SHOULDERS && reg ? SHOULDERS.get(reg.ry * RNX + reg.rx) : null, S = m ? m.get(ri) : void 0;
@@ -3494,16 +3494,16 @@
   }
   var WIDE = WIDTHS;
   var wideOf = /* @__PURE__ */ new Map();
-  function widthsOf(key3, nR) {
-    let m = wideOf.get(key3);
+  function widthsOf(key4, nR) {
+    let m = wideOf.get(key4);
     if (m === void 0) {
-      const l = WIDE && WIDE[key3];
+      const l = WIDE && WIDE[key4];
       m = null;
       if (l && l[0] === nR) {
         m = /* @__PURE__ */ new Map();
         for (let i = 1, u = 0; i < l.length; i += 5) m.set(u += l[i], [l[i + 2], l[i + 3], l[i + 4], l[i + 1]]);
       }
-      wideOf.set(key3, m);
+      wideOf.set(key4, m);
     }
     return m;
   }
@@ -3538,27 +3538,27 @@
     return [M3, E];
   }
   var pierHalf = (clear) => 0.55 + Math.max(0, clear - 8) * 0.04;
-  function pierShape(kind, hw, pw, clear, angle2, o) {
+  function pierShape(kind, hw, pw, clear, angle2, o2) {
     const k = 1 / Math.cos(angle2 * Math.PI / 180), half4 = clamp2(hw * 0.62, 0.6, 5);
     const wide = clear < 12 ? half4 : Math.max(half4, hw * 0.8);
-    o.th = pierHalf(clear);
-    o.len = wide * k;
-    o.nose = kind === 2 ? o.th * 1.4 : 0;
-    o.cols = null;
-    o.cr = 0;
-    o.capT = o.th + 0.25;
-    o.capL = (hw + pw * 0.5) * k;
-    o.capD = 0.9 + Math.max(0, clear - 8) * 0.03;
+    o2.th = pierHalf(clear);
+    o2.len = wide * k;
+    o2.nose = kind === 2 ? o2.th * 1.4 : 0;
+    o2.cols = null;
+    o2.cr = 0;
+    o2.capT = o2.th + 0.25;
+    o2.capL = (hw + pw * 0.5) * k;
+    o2.capD = 0.9 + Math.max(0, clear - 8) * 0.03;
     if (kind === 1) {
       const nc = clamp2(Math.round((2 * hw - 2) / 6.5) + 1, 2, 5), e = Math.max(0.6, hw - 1.3);
-      o.cols = [];
-      for (let i = 0; i < nc; i++) o.cols.push((-e + 2 * e * i / (nc - 1)) * k);
-      o.cr = Math.min(o.th, 0.45 + Math.max(0, clear - 8) * 0.03);
-      o.capT = 0.8;
-      o.capL = (hw + pw * 0.5 - 0.2) * k;
-      o.capD = 1.2;
+      o2.cols = [];
+      for (let i = 0; i < nc; i++) o2.cols.push((-e + 2 * e * i / (nc - 1)) * k);
+      o2.cr = Math.min(o2.th, 0.45 + Math.max(0, clear - 8) * 0.03);
+      o2.capT = 0.8;
+      o2.capL = (hw + pw * 0.5 - 0.2) * k;
+      o2.capD = 1.2;
     }
-    return o;
+    return o2;
   }
   function wayPoint(reg, ri, s2, out) {
     const a = reg.rStart[ri], n = reg.rCount[ri], cum = reg.cum, t = cum[a] + s2;
@@ -3588,7 +3588,7 @@
     const wR = prR ? prR[qi] / 10 : xs2[7] >= 10 ? xs2[7] / 10 : 0, wL = prL ? prL[qi] / 10 : xs2[8] >= 10 ? xs2[8] / 10 : 0;
     return hw + Math.max(wR, wL) + pw;
   }
-  function abutmentAt(world2, reg, ri, e, hw, ew, dt, angle2, o) {
+  function abutmentAt(world2, reg, ri, e, hw, ew, dt, angle2, o2) {
     const a0 = reg.rStart[ri], len2 = reg.cum[a0 + reg.rCount[ri] - 1] - reg.cum[a0];
     if (len2 < 8) return false;
     const lim = Math.min(15, len2 / 2 - 1), sg = e ? -1 : 1, base = e ? len2 : 0;
@@ -3625,30 +3625,30 @@
     if (steep) st2 = sb;
     const g = wayPoint(reg, ri, base + sg * st2, _ab5), X = g[0], Y = g[1], Z = g[2], tx = g[3] * sg, ty = g[4] * sg;
     const a = angle2 * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), nx2 = ty, ny = -tx;
-    o.ux = tx * ca - nx2 * sa;
-    o.uy = ty * ca - ny * sa;
-    o.vx = nx2 * ca + tx * sa;
-    o.vy = ny * ca + ty * sa;
-    o.X = X;
-    o.Y = Y;
-    o.top = Z - dt;
-    o.th = Math.min(1.2 + (st2 - st0), st2 - 0.2);
-    o.len = (ew + 0.3) / ca;
+    o2.ux = tx * ca - nx2 * sa;
+    o2.uy = ty * ca - ny * sa;
+    o2.vx = nx2 * ca + tx * sa;
+    o2.vy = ny * ca + ty * sa;
+    o2.X = X;
+    o2.Y = Y;
+    o2.top = Z - dt;
+    o2.th = Math.min(1.2 + (st2 - st0), st2 - 0.2);
+    o2.len = (ew + 0.3) / ca;
     for (let i = 0; i <= 6; i++) {
-      const d = -o.len + 2 * o.len * i / 6, px = X + o.vx * d, py = Y + o.vy * d, gh = world2.groundH(px, py, true), G = world2.g;
+      const d = -o2.len + 2 * o2.len * i / 6, px = X + o2.vx * d, py = Y + o2.vy * d, gh = world2.groundH(px, py, true), G = world2.g;
       if (G.road >= 0 && G.edge < 0.6 && world2._nr.z < Z - 2) return false;
       if (gh < low) low = gh;
     }
-    for (const sd of [-1, 1]) for (let k = 1; k <= Math.ceil(o.th / 1.5); k++) {
-      const b = o.th * k / Math.ceil(o.th / 1.5);
-      world2.groundH(X - o.ux * b + o.vx * o.len * sd, Y - o.uy * b + o.vy * o.len * sd, true);
+    for (const sd of [-1, 1]) for (let k = 1; k <= Math.ceil(o2.th / 1.5); k++) {
+      const b = o2.th * k / Math.ceil(o2.th / 1.5);
+      world2.groundH(X - o2.ux * b + o2.vx * o2.len * sd, Y - o2.uy * b + o2.vy * o2.len * sd, true);
       if (world2.g.road >= 0 && world2.g.edge < 0.6 && world2._nr.z < Z - 2) return false;
     }
-    o.low = low - 0.8;
-    const wl = clamp2(o.top - low, 2, 8), back = st2 + wl;
-    o.wings = [];
+    o2.low = low - 0.8;
+    const wl = clamp2(o2.top - low, 2, 8), back = st2 + wl;
+    o2.wings = [];
     for (const side of [-1, 1]) {
-      const sx2 = X + o.vx * o.len * side, sy2 = Y + o.vy * o.len * side;
+      const sx2 = X + o2.vx * o2.len * side, sy2 = Y + o2.vy * o2.len * side;
       if (world2.walls && world2.walls.bank) {
         const wl2 = world2._wallNear(sx2, sy2, true);
         if (wl2 && wl2.d < 0.8 && world2.walls.bank[wl2.w]) continue;
@@ -3661,14 +3661,14 @@
         const tp = wayPoint(reg, ri, base + sg * Math.max(0, st2 - back * f2), _ab5)[2] + 0.3;
         world2.groundH(x, y, true);
         if (world2.g.road >= 0 && world2.g.edge < 0.2) road = true;
-        const gh = world2.groundH(x + side * o.vx * 0.6, y + side * o.vy * 0.6, true);
+        const gh = world2.groundH(x + side * o2.vx * 0.6, y + side * o2.vy * 0.6, true);
         if (world2.g.road >= 0 && world2.g.edge < 0.3 && world2._nr.z < tp - 2.3) road = true;
         foot = Math.min(foot, gh);
         shows = Math.max(shows, tp - gh);
         ps.push([x, y, tp]);
       }
       if (road || shows < 0.6) continue;
-      for (let k = 0; k < n; k++) o.wings.push([ps[k][0], ps[k][1], ps[k + 1][0], ps[k + 1][1], ps[k][2], ps[k + 1][2], foot - 0.5, foot - 0.5, side]);
+      for (let k = 0; k < n; k++) o2.wings.push([ps[k][0], ps[k][1], ps[k + 1][0], ps[k + 1][1], ps[k][2], ps[k + 1][2], foot - 0.5, foot - 0.5, side]);
     }
     return true;
   }
@@ -3678,32 +3678,32 @@
     const lo2 = L2.style === 1 ? L2.cL - L2.nB * L2.w : L2.style === 2 ? L2.le : 1e9, hi2 = L2.style === 1 ? L2.cR + L2.nF * L2.w : L2.style === 2 ? L2.le + L2.nF * L2.w : -1e9;
     return lat > lo2 + by && lat < hi2 - by;
   }
-  function pierAt(world2, X, Y, Z, tx, ty, hw, pw, dt, angle2, kind, o) {
+  function pierAt(world2, X, Y, Z, tx, ty, hw, pw, dt, angle2, kind, o2) {
     const a = angle2 * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), nx2 = ty, ny = -tx;
-    o.ux = tx * ca - nx2 * sa;
-    o.uy = ty * ca - ny * sa;
-    o.vx = nx2 * ca + tx * sa;
-    o.vy = ny * ca + ty * sa;
+    o2.ux = tx * ca - nx2 * sa;
+    o2.uy = ty * ca - ny * sa;
+    o2.vx = nx2 * ca + tx * sa;
+    o2.vy = ny * ca + ty * sa;
     const L2 = Math.max(clamp2(hw * 0.62, 0.6, 5), hw * 0.8, kind === 1 ? hw - 0.6 : 0) / ca;
     const m = Math.max(2, Math.ceil(2 * L2 / 1.5));
     let low = 1e9;
     for (let i = 0; i <= m; i++) {
-      const d = -L2 + 2 * L2 * i / m, g = world2.groundH(X + o.vx * d, Y + o.vy * d, true);
+      const d = -L2 + 2 * L2 * i / m, g = world2.groundH(X + o2.vx * d, Y + o2.vy * d, true);
       if (g < low) low = g;
     }
     const top = Z - dt, clear = top - low;
     if (!(clear >= 1)) return false;
-    pierShape(kind, hw, pw, clear, angle2, o);
+    pierShape(kind, hw, pw, clear, angle2, o2);
     const inWay = (u, v) => {
-      if (!(world2.nearestRoad(X + o.ux * u + o.vx * v, Y + o.uy * u + o.vy * v) < -0.2)) return false;
+      if (!(world2.nearestRoad(X + o2.ux * u + o2.vx * v, Y + o2.uy * u + o2.vy * v) < -0.2)) return false;
       const nr = world2._nr;
       return !!nr.reg && nr.reg.rCls[nr.road] < 4 && nr.z < Z - 2 && inLanes(nr, 0.2);
     };
-    const hu = o.cols ? o.cr : o.th, hv = o.cols ? o.cr : o.len;
-    for (const v of o.cols || [0]) if (inWay(0, v) || inWay(-hu, v - hv) || inWay(-hu, v + hv) || inWay(hu, v - hv) || inWay(hu, v + hv)) return false;
-    o.low = low;
-    o.top = top;
-    o.clear = clear;
+    const hu = o2.cols ? o2.cr : o2.th, hv = o2.cols ? o2.cr : o2.len;
+    for (const v of o2.cols || [0]) if (inWay(0, v) || inWay(-hu, v - hv) || inWay(-hu, v + hv) || inWay(hu, v - hv) || inWay(hu, v + hv)) return false;
+    o2.low = low;
+    o2.top = top;
+    o2.clear = clear;
     return true;
   }
   var SURF = null;
@@ -3837,36 +3837,36 @@
   }
   function laneCounts(reg) {
     if (reg.laneN && reg.laneV === LANE_V) return reg.laneN;
-    const n = reg.nRoads, o = reg.laneN = new Float32Array(n * 4);
+    const n = reg.nRoads, o2 = reg.laneN = new Float32Array(n * 4);
     reg.laneV = LANE_V;
     for (let ri = 0; ri < n; ri++) {
       const k = roadKindXS(reg, ri, xsOf(reg, ri)), st2 = k & 3, nl = k >> 2 & 7, L2 = lanesOf(reg, ri);
       if (st2 !== 1 && st2 !== 2) continue;
-      o[ri * 4] = st2;
-      o[ri * 4 + 1] = nl;
+      o2[ri * 4] = st2;
+      o2[ri * 4 + 1] = nl;
       if (st2 === 1) {
-        o[ri * 4 + 2] = L2 ? L2[1] : nl;
-        o[ri * 4 + 3] = L2 ? L2[2] : 0;
+        o2[ri * 4 + 2] = L2 ? L2[1] : nl;
+        o2[ri * 4 + 3] = L2 ? L2[2] : 0;
       }
     }
-    return o;
+    return o2;
   }
   function joinEnd(reg, ri, e, rj) {
     const st2 = reg.rStart, cnt = reg.rCount, px = reg.px, py = reg.py, q = e ? st2[ri] + cnt[ri] - 1 : st2[ri], a = st2[rj], b = a + cnt[rj] - 1;
     return Math.hypot(px[b] - px[q], py[b] - py[q]) < Math.hypot(px[a] - px[q], py[a] - py[q]) ? 1 : 0;
   }
-  function paintLanesDir(reg, ri, s2, o) {
+  function paintLanesDir(reg, ri, s2, o2) {
     const N3 = laneCounts(reg), f0 = N3[ri * 4 + 1], b0 = N3[ri * 4 + 2], c0 = N3[ri * 4 + 3], w = laneEase(reg, ri, s2, _le)[3];
-    o[0] = f0 + (_le[0] - f0) * w;
-    o[1] = b0 + (_le[1] - b0) * w;
-    o[2] = c0 + (_le[2] - c0) * w;
-    return o;
+    o2[0] = f0 + (_le[0] - f0) * w;
+    o2[1] = b0 + (_le[1] - b0) * w;
+    o2[2] = c0 + (_le[2] - c0) * w;
+    return o2;
   }
   var _le = [0, 0, 0, 0];
-  function laneEase(reg, ri, s2, o) {
-    const N3 = laneCounts(reg), st2 = N3[ri * 4], f0 = o[0] = N3[ri * 4 + 1], b0 = o[1] = N3[ri * 4 + 2], c0 = o[2] = N3[ri * 4 + 3];
-    o[3] = 0;
-    if (st2 !== 1 && st2 !== 2) return o;
+  function laneEase(reg, ri, s2, o2) {
+    const N3 = laneCounts(reg), st2 = N3[ri * 4], f0 = o2[0] = N3[ri * 4 + 1], b0 = o2[1] = N3[ri * 4 + 2], c0 = o2[2] = N3[ri * 4 + 3];
+    o2[3] = 0;
+    if (st2 !== 1 && st2 !== 2) return o2;
     if (!reg.endWay) endHw(reg);
     const W = reg.endWay, a = reg.rStart[ri], L2 = reg.cum[a + reg.rCount[ri] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
     for (let e = 0; e < 2; e++) {
@@ -3878,76 +3878,76 @@
       if (fj === f0 && bj === b0 && cj === c0) continue;
       const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri, rj, e);
       if (w > 0) {
-        o[0] = fj;
-        o[1] = bj;
-        o[2] = cj;
-        o[3] = w;
+        o2[0] = fj;
+        o2[1] = bj;
+        o2[2] = cj;
+        o2[3] = w;
       }
     }
-    return o;
+    return o2;
   }
-  function laneGeom(style, nF, nB2, c2, hw, rZ, lZ, o, rS = 0, lS = 0) {
+  function laneGeom(style, nF, nB2, c2, hw, rZ, lZ, o2, rS = 0, lS = 0) {
     const known = rS > 0 || lS > 0, cap2 = known ? 3.7 : 3.5;
     if (style === 1) {
       const eR = hw - (rZ > 0 ? rZ : Math.max(rS, 0.25)), eL = -(hw - (lZ > 0 ? lZ : Math.max(lS, 0.25)));
       const n = nF + nB2 + c2, w = Math.min(cap2, (eR - eL) / Math.max(n, 1e-3));
       const y = clamp2(0, eL + nB2 * w + c2 * w * 0.5, eR - nF * w - c2 * w * 0.5);
-      o.w = w;
-      o.y = y;
-      o.cR = y + c2 * w * 0.5;
-      o.cL = y - c2 * w * 0.5;
-      o.le = o.cR;
+      o2.w = w;
+      o2.y = y;
+      o2.cR = y + c2 * w * 0.5;
+      o2.cL = y - c2 * w * 0.5;
+      o2.le = o2.cR;
     } else {
       let re, le;
       if (known) {
         re = hw - (rZ > 0 ? rZ : Math.max(rS, 0.25));
         le = -(hw - (lZ > 0 ? lZ : Math.max(lS, 0.25)));
       } else {
-        const sh = clamp2(hw - nF * 1.75, 0.25, 3);
-        re = rZ > 0 ? hw - rZ : hw - sh;
-        le = lZ > 0 ? -(hw - lZ) : rZ > 0 ? -(hw - clamp2(2 * hw - rZ - nF * 3.5, 0.25, 3)) : -(hw - sh);
+        const sh2 = clamp2(hw - nF * 1.75, 0.25, 3);
+        re = rZ > 0 ? hw - rZ : hw - sh2;
+        le = lZ > 0 ? -(hw - lZ) : rZ > 0 ? -(hw - clamp2(2 * hw - rZ - nF * 3.5, 0.25, 3)) : -(hw - sh2);
       }
-      o.w = Math.min(cap2, (re - le) / Math.max(nF, 1e-3));
-      o.y = le;
-      o.cR = le;
-      o.cL = le;
-      o.le = le;
+      o2.w = Math.min(cap2, (re - le) / Math.max(nF, 1e-3));
+      o2.y = le;
+      o2.cR = le;
+      o2.cL = le;
+      o2.le = le;
     }
-    return o;
+    return o2;
   }
   function bikeZone(b) {
     return b & 3 ? 1 + (b >> 2 & 15) * 0.1 + (b >> 6 & 3) * 0.3 : 0;
   }
   var _lc = [0, 0, 0];
   var _shA = { r: 0, l: 0, b: 0 };
-  function lanesAt(reg, ri, s2, o) {
+  function lanesAt(reg, ri, s2, o2) {
     const N3 = laneCounts(reg), st2 = N3[ri * 4], xs2 = xsOf(reg, ri);
     paintLanesDir(reg, ri, s2, _lc);
     const hw = paintHw(reg, ri, s2);
     const rZ = xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, lZ = xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0;
     shouldersAt(reg, ri, s2, hw, _shA);
-    laneGeom(st2, _lc[0], _lc[1], _lc[2], hw, rZ, lZ, o, _shA.r, _shA.l);
-    o.style = st2;
-    o.nF = _lc[0];
-    o.nB = _lc[1];
-    o.c = _lc[2];
-    o.hw = hw;
-    return o;
+    laneGeom(st2, _lc[0], _lc[1], _lc[2], hw, rZ, lZ, o2, _shA.r, _shA.l);
+    o2.style = st2;
+    o2.nF = _lc[0];
+    o2.nB = _lc[1];
+    o2.c = _lc[2];
+    o2.hw = hw;
+    return o2;
   }
-  function paintedLanes(reg, ri, s2, o, lx, ly) {
-    lanesAt(reg, ri, s2, o);
-    o.mid = 0;
-    const st2 = reg.streets, kb = st2 && (o.style === 1 || o.style === 2) && streetsCovered(st2, lx, ly) && (redone(xsOf(reg, ri)) || !streetsPainted(st2, lx, ly)) ? kerbsAt(reg, ri, s2) : null;
-    if (!kb) return o;
+  function paintedLanes(reg, ri, s2, o2, lx, ly) {
+    lanesAt(reg, ri, s2, o2);
+    o2.mid = 0;
+    const st2 = reg.streets, kb = st2 && (o2.style === 1 || o2.style === 2) && streetsCovered(st2, lx, ly) && (redone(xsOf(reg, ri)) || !streetsPainted(st2, lx, ly)) ? kerbsAt(reg, ri, s2) : null;
+    if (!kb) return o2;
     const xs2 = xsOf(reg, ri), m = kb.mid;
-    laneGeom(o.style, o.nF, o.nB, o.c, kb.hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, o);
-    o.hw = kb.hw;
-    o.mid = m;
-    o.y += m;
-    o.cR += m;
-    o.cL += m;
-    o.le += m;
-    return o;
+    laneGeom(o2.style, o2.nF, o2.nB, o2.c, kb.hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, o2);
+    o2.hw = kb.hw;
+    o2.mid = m;
+    o2.y += m;
+    o2.cR += m;
+    o2.cL += m;
+    o2.le += m;
+    return o2;
   }
   function deckOwnerAt(reg, lx, ly, z, ri, thi, oi, dz, inset2) {
     const gw = reg.gw, cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
@@ -3991,8 +3991,8 @@
       const dz = new Float32Array(n), snap = new Uint8Array(n);
       for (let k = 0; k < n; k++) {
         const q = a + k, q0 = k < n - 1 ? q : q - 1;
-        const th = deckSegDir(px[q0 + 1] - px[q0], py[q0 + 1] - py[q0]), o = -(reg.x0 + px[q0]) * Math.sin(th) + (reg.y0 + py[q0]) * Math.cos(th);
-        if (deckOwnerAt(reg, px[q], py[q], pz[q], i, th, o, MERGE_DZ, 0.05) >= 0) {
+        const th = deckSegDir(px[q0 + 1] - px[q0], py[q0 + 1] - py[q0]), o2 = -(reg.x0 + px[q0]) * Math.sin(th) + (reg.y0 + py[q0]) * Math.cos(th);
+        if (deckOwnerAt(reg, px[q], py[q], pz[q], i, th, o2, MERGE_DZ, 0.05) >= 0) {
           dz[k] = _own.z - pz[q];
           snap[k] = 1;
           any = true;
@@ -4028,12 +4028,12 @@
     if (reg.endHw) return reg.endHw;
     const n = reg.nRoads, E = new Float32Array(n * 2).fill(NaN), px = reg.px, py = reg.py, rStart = reg.rStart, rCount = reg.rCount;
     const W = reg.endWay = new Int32Array(n * 2).fill(-1), past = reg.endPast = new Uint8Array(n * 2);
-    const G = /* @__PURE__ */ new Map(), key3 = (x, y) => Math.floor(x) * 1e5 + Math.floor(y);
+    const G = /* @__PURE__ */ new Map(), key4 = (x, y) => Math.floor(x) * 1e5 + Math.floor(y);
     const ok = (ri) => reg.rCls[ri] <= 13 && rCount[ri] >= 2 && !reg.rTun[ri], link = (ri) => reg.rCls[ri] < 10 && !!(reg.rCls[ri] & 1);
     for (let ri = 0; ri < n; ri++) {
       if (!ok(ri)) continue;
       for (let e = 0; e < 2; e++) {
-        const q = e ? rStart[ri] + rCount[ri] - 1 : rStart[ri], k = key3(px[q], py[q]);
+        const q = e ? rStart[ri] + rCount[ri] - 1 : rStart[ri], k = key4(px[q], py[q]);
         let l = G.get(k);
         if (!l) G.set(k, l = []);
         l.push(ri * 2 + e);
@@ -4051,7 +4051,7 @@
         const q = e ? rStart[ri] + rCount[ri] - 1 : rStart[ri], x = px[q], y = py[q];
         let other = -1, many = false, on = -1, blocked = link(ri);
         for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-          for (const v of G.get(key3(x + i, y + j)) || []) {
+          for (const v of G.get(key4(x + i, y + j)) || []) {
             const rj2 = v >> 1, ej = v & 1;
             if (rj2 === ri) continue;
             const qj = ej ? rStart[rj2] + rCount[rj2] - 1 : rStart[rj2];
@@ -4104,10 +4104,10 @@
           const ej = endOf(ri, e, rj);
           if (W[rj * 2 + ej] !== ri) continue;
           const ci = cum[e ? st2[ri] + cnt[ri] - 1 : st2[ri]], cj = cum[ej ? st2[rj] + cnt[rj] - 1 : st2[rj]];
-          const o = e !== ej ? ci + O[ri] - cj : 0.25 * D2 - O[ri] - ci - cj;
-          O[rj] = (o % D2 + D2) % D2;
+          const o2 = e !== ej ? ci + O[ri] - cj : 0.25 * D2 - O[ri] - ci - cj;
+          O[rj] = (o2 % D2 + D2) % D2;
           if (e !== ej) {
-            N3[rj] = N3[ri] + Math.round((o - O[rj]) / D2);
+            N3[rj] = N3[ri] + Math.round((o2 - O[rj]) / D2);
             run[rj] = run[ri];
           }
           done[rj] = 1;
@@ -4117,6 +4117,68 @@
     }
     return reg.dashOff = O;
   }
+  function pointOn(reg, r, S, o2) {
+    const { px, py, cum } = reg, a = reg.rStart[r], z = a + reg.rCount[r] - 1;
+    let k = a;
+    while (k < z - 1 && cum[k + 1] < S) k++;
+    const dx = px[k + 1] - px[k], dy = py[k + 1] - py[k], l = Math.hypot(dx, dy) || 1, t = clamp2((S - cum[k]) / (cum[k + 1] - cum[k] || 1), 0, 1);
+    o2[0] = px[k] + dx * t;
+    o2[1] = py[k] + dy * t;
+    o2[2] = dx / l;
+    o2[3] = dy / l;
+    return o2;
+  }
+  function junctions(reg) {
+    if (reg.junctions) return reg.junctions;
+    const { px, py, cum, rStart: st2, rCount: cnt, segR } = reg, at2 = /* @__PURE__ */ new Map(), q = [0, 0, 0, 0];
+    const street = (r) => reg.rCls[r] <= 13 && cnt[r] > 1 && !(reg.rFlags[r] & 6) && !reg.rEnd[r] && !reg.rTun[r];
+    const near = (x, y) => {
+      if (!reg.gstart) return Array.from({ length: segR.length }, (_, i) => i);
+      const cx = Math.floor((x + RM) / RCELL), cy = Math.floor((y + RM) / RCELL), c2 = cy * reg.gw + cx;
+      return cx < 0 || cy < 0 || cx >= reg.gw || cy >= reg.gw ? [] : reg.gitems.subarray(reg.gstart[c2], reg.gstart[c2 + 1]);
+    };
+    for (let r = 0; r < reg.nRoads; r++) if (street(r)) for (const i of [st2[r], st2[r] + cnt[r] - 1]) {
+      const x = px[i], y = py[i], key4 = Math.round(x * 2 + 4096) * 65536 + Math.round(y * 2 + 4096);
+      if (at2.has(key4)) continue;
+      const best = /* @__PURE__ */ new Map();
+      for (const p of near(x, y)) {
+        const w = segR[p], last = st2[w] + cnt[w] - 1;
+        if (p < st2[w] || p >= last || !street(w)) continue;
+        const dx = px[p + 1] - px[p], dy = py[p + 1] - py[p], l2 = dx * dx + dy * dy, t = l2 > 0 ? clamp2(((x - px[p]) * dx + (y - py[p]) * dy) / l2, 0, 1) : 0, d = Math.hypot(px[p] + dx * t - x, py[p] + dy * t - y);
+        if (d < 0.8 && !(best.get(w)?.[0] <= d)) best.set(w, [d, cum[p] + (cum[p + 1] - cum[p]) * t]);
+      }
+      const arms = [];
+      for (const [w, [, S]] of best) for (const to of [-1, 1]) {
+        const room = to > 0 ? cum[st2[w] + cnt[w] - 1] - S : S - cum[st2[w]];
+        if (room < 1.5) continue;
+        pointOn(reg, w, S + to * Math.min(8, room), q);
+        const l = Math.hypot(q[0] - x, q[1] - y);
+        if (l > 0.5) arms.push([w, S, to, (q[0] - x) / l, (q[1] - y) / l]);
+      }
+      if (arms.length > 1) at2.set(key4, { x, y, arms });
+    }
+    return reg.junctions = [...at2.values()];
+  }
+  var PART = 45;
+  var PAIR = 2 ** 24;
+  function partings(reg) {
+    if (reg.partings) return reg.partings;
+    const out = reg.partings = /* @__PURE__ */ new Map();
+    for (const { x, y, arms: H } of junctions(reg)) for (let a = 0; a < H.length; a++) for (let b = a + 1; b < H.length; b++) {
+      if (H[a][0] === H[b][0] || Math.max(reg.rCls[H[a][0]], reg.rCls[H[b][0]]) > 12 || (reg.rFlags[H[a][0]] | reg.rFlags[H[b][0]]) & 1 || H[a][3] * H[b][3] + H[a][4] * H[b][4] < 0.866) continue;
+      const k = Math.min(H[a][0], H[b][0]) * PAIR + Math.max(H[a][0], H[b][0]);
+      if (!out.has(k)) out.set(k, []);
+      out.get(k).push(x, y);
+    }
+    return out;
+  }
+  var partHere = (reg, a, b, x, y) => {
+    const P2 = partings(reg).get(Math.min(a, b) * PAIR + Math.max(a, b));
+    if (P2) {
+      for (let i = 0; i < P2.length; i += 2) if (Math.hypot(P2[i] - x, P2[i + 1] - y) < PART) return true;
+    }
+    return false;
+  };
   function joinShare(reg, ri, rj, e) {
     if (!reg.rEnd[ri] !== !reg.rEnd[rj]) return reg.rEnd[ri] ? 0 : 1;
     if (!reg.endPast || !reg.endPast[ri * 2 + e]) return 0.5;
@@ -4309,9 +4371,9 @@
           for (let j = j02; j <= j12; j++) for (let i = i0; i <= i1; i++) {
             const c2 = j * rg.cells + i, e = rg.bCell[c2 + 1];
             for (let q = rg.bCell[c2]; q < e; q++) {
-              const o = q * 12, b = rg.b;
-              if (!DWELL[b[o + 8] & 15]) continue;
-              const bx = ox + (b[o] | b[o + 1] << 8) * 0.2, by = oy + (b[o + 2] | b[o + 3] << 8) * 0.2;
+              const o2 = q * 12, b = rg.b;
+              if (!DWELL[b[o2 + 8] & 15]) continue;
+              const bx = ox + (b[o2] | b[o2 + 1] << 8) * 0.2, by = oy + (b[o2 + 2] | b[o2 + 3] << 8) * 0.2;
               if (bx < x0 - NB || bx > x1 + NB || by < y0 - NB || by > y1 + NB) continue;
               let best = NB, bs = -1;
               for (let k = 0; k < n - 1; k++) {
@@ -4342,7 +4404,7 @@
       }
       const D2 = (mph <= 0 ? 700 : mph < 45 ? 600 : mph < 50 ? 700 : mph < 55 ? 800 : 900) * 0.3048, END = 60;
       const j0 = endJoin(reg, ri, 0), j1 = endJoin(reg, ri, 1), E0 = j0 === 2 ? END : 0, E1 = j1 === 2 ? END : 0;
-      const at2 = (d, o) => {
+      const at2 = (d, o2) => {
         let lo2 = 0, hi2 = n - 1;
         while (hi2 - lo2 > 1) {
           const mid = lo2 + hi2 >> 1;
@@ -4350,11 +4412,11 @@
           else hi2 = mid;
         }
         const s0 = S(lo2), s1 = S(hi2), t = s1 > s0 ? clamp2((d - s0) / (s1 - s0), 0, 1) : 0;
-        o[0] = px[a + lo2] + (px[a + hi2] - px[a + lo2]) * t;
-        o[1] = py[a + lo2] + (py[a + hi2] - py[a + lo2]) * t;
-        o[2] = pz[a + lo2] + (pz[a + hi2] - pz[a + lo2]) * t;
-        o[3] = lo2;
-        return o;
+        o2[0] = px[a + lo2] + (px[a + hi2] - px[a + lo2]) * t;
+        o2[1] = py[a + lo2] + (py[a + hi2] - py[a + lo2]) * t;
+        o2[2] = pz[a + lo2] + (pz[a + hi2] - pz[a + lo2]) * t;
+        o2[3] = lo2;
+        return o2;
       };
       const A = [0, 0, 0, 0], B = [0, 0, 0, 0];
       const clear = (d0, d1) => {
@@ -4423,12 +4485,12 @@
     if (seg !== GSEG || u8.length < 32 + 2 * n * n) throw new Error("bad ground file");
     const d = new Uint16Array(n * n), hi2 = n * n;
     const b = u8.subarray(32);
-    for (let j = 0, o = 0; j < n; j++) {
+    for (let j = 0, o2 = 0; j < n; j++) {
       let acc = 0;
-      for (let i = 0; i < n; i++, o++) {
-        const zz = b[o] | b[hi2 + o] << 8;
+      for (let i = 0; i < n; i++, o2++) {
+        const zz = b[o2] | b[hi2 + o2] << 8;
         acc = acc + (zz >>> 1 ^ -(zz & 1)) & 65535;
-        d[o] = j ? acc + d[o - n] & 65535 : acc;
+        d[o2] = j ? acc + d[o2 - n] & 65535 : acc;
       }
     }
     return { n, m, d, inv: 1 / steps2, off: off2 };
@@ -4589,11 +4651,11 @@
         for (let q = branch; q < end; q++) pz[q] = mix(z, pz[end], (cum[q] - cum[branch]) / (cum[end] - cum[branch]));
       }
       const north3 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
-      const cross = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
-      if (north3 >= 0 && cross >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross + 8, 216672.7, 126973.95, 5.65) && matches(cross + 9, 216645.18, 126993.82, 6.4) && matches(north3 + 1, 216674, 126998.65, 5.3)) {
-        const a = ramp + 1, b = ramp + 7, z = project(b, cross + 8);
+      const cross2 = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
+      if (north3 >= 0 && cross2 >= 0 && matches(ramp + 2, 216674.45, 126951.05, 2.5) && matches(ramp + 6, 216661.55, 126972.95, 3.85) && matches(cross2 + 8, 216672.7, 126973.95, 5.65) && matches(cross2 + 9, 216645.18, 126993.82, 6.4) && matches(north3 + 1, 216674, 126998.65, 5.3)) {
+        const a = ramp + 1, b = ramp + 7, z = project(b, cross2 + 8);
         const run = cum[b] - cum[b - 1];
-        const grade = (pz[cross + 9] - pz[cross + 8]) / (cum[cross + 9] - cum[cross + 8]);
+        const grade = (pz[cross2 + 9] - pz[cross2 + 8]) / (cum[cross2 + 9] - cum[cross2 + 8]);
         const crest = z - 0.5 * (pz[b] - pz[b - 1] + grade * run);
         for (let q = a + 1; q < b; q++) pz[q] = mix(pz[a], crest, (cum[q] - cum[a]) / (cum[b - 1] - cum[a]));
         pz[b] = z;
@@ -4905,8 +4967,8 @@
   function huntsLevel(x, y, level, pool) {
     if (!(pool > 0) || level <= pool || x < 134900 || x > 135600 || y < 162e3 || y > 162700) return level;
     const u = x - 135245, v = y - 162350;
-    const along3 = 0.75 * u + 0.66144 * v, cross = 0.75 * v - 0.66144 * u;
-    const weight2 = (1 - smoothstep(215, 296, Math.abs(along3))) * (1 - smoothstep(121, 158, Math.abs(cross)));
+    const along3 = 0.75 * u + 0.66144 * v, cross2 = 0.75 * v - 0.66144 * u;
+    const weight2 = (1 - smoothstep(215, 296, Math.abs(along3))) * (1 - smoothstep(121, 158, Math.abs(cross2)));
     return level + (pool - level) * weight2;
   }
   function huntsApproach(x, y, z, grade, lev) {
@@ -4923,11 +4985,11 @@
     for (const e of L2) want.set(e[2] * 65536 + e[1], e);
     const b = reg.b, n = reg.nBld || b.length / 12 | 0;
     for (let i = 0; i < n; i++) {
-      const o = i * 12, e = want.get((b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
+      const o2 = i * 12, e = want.get((b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8));
       if (!e) continue;
-      const terrace = e[3] === 0 && (b[o + 8] & 15) === 14 && (e[4] === 1 || e[4] === 2);
-      if (e[3] >= 0 && !terrace) b[o + 8] = b[o + 8] & 240 | e[3] & 15;
-      if (e[4] >= 0) b[o + 10] = b[o + 10] & 248 | e[4] & 7;
+      const terrace = e[3] === 0 && (b[o2 + 8] & 15) === 14 && (e[4] === 1 || e[4] === 2);
+      if (e[3] >= 0 && !terrace) b[o2 + 8] = b[o2 + 8] & 240 | e[3] & 15;
+      if (e[4] >= 0) b[o2 + 10] = b[o2 + 10] & 248 | e[4] & 7;
       if (e[5] >= 0) {
         if (!reg.wall) reg.wall = new Uint16Array(n);
         reg.wall[i] = e[5];
@@ -4939,6 +5001,10 @@
     }
   }
   var _bend = [0, 0];
+  function cornerEdge(a0, cross2, hw) {
+    const b0 = -cross2.e, r = 1 + (clamp2(3 + 0.5 * Math.min(hw, cross2.hw), 4, 9) - 1) * smoothstep(0.5, 0.9, cross2.turn);
+    return Math.max(r, Math.min(a0, b0)) - Math.hypot(Math.max(r - a0, 0), Math.max(r - b0, 0));
+  }
   var World = class {
     // parts: decoded arrays (see loader).  Regions arrive later through addRegion().
     constructor(meta, parts) {
@@ -5005,8 +5071,8 @@
       for (let k = -1; k <= 2; k++) {
         let jj = (j + k) % H;
         if (jj < 0) jj += H;
-        const o = jj * W;
-        const row = b[o + i0] * wx0 + b[o + i] * wx1 + b[o + i2] * wx2 + b[o + i3] * wx3;
+        const o2 = jj * W;
+        const row = b[o2 + i0] * wx0 + b[o2 + i] * wx1 + b[o2 + i2] * wx2 + b[o2 + i3] * wx3;
         acc += row * (k === -1 ? wy0 : k === 0 ? wy1 : k === 1 ? wy2 : wy3);
       }
       return acc * this.bScale - this.hOff;
@@ -5049,9 +5115,9 @@
         const n = e.x.length, X = Float64Array.from(e.x), Y = Float64Array.from(e.y), S = new Float64Array(n);
         for (let k = 1; k < n; k++) S[k] = S[k - 1] + Math.hypot(X[k] - X[k - 1], Y[k] - Y[k - 1]);
         const [x0, y0, nx2, ny] = e.b, lab = new Uint8Array(nx2 * ny);
-        for (let q = 0, o = 0; q + 1 < e.lab.length; q += 2) {
-          lab.fill(e.lab[q], o, o + e.lab[q + 1]);
-          o += e.lab[q + 1];
+        for (let q = 0, o2 = 0; q + 1 < e.lab.length; q += 2) {
+          lab.fill(e.lab[q], o2, o2 + e.lab[q + 1]);
+          o2 += e.lab[q + 1];
         }
         const d = {
           X,
@@ -5098,7 +5164,7 @@
     // the nearest point of dam d's line to (mx, my), into this._dn: dist, side (+1 left of its direction), s along it,
     // the line's direction there
     _damNear(d, mx, my) {
-      const o = this._dn || (this._dn = { dist: 0, side: 1, s: 0, tx: 1, ty: 0 }), X = d.X, Y = d.Y;
+      const o2 = this._dn || (this._dn = { dist: 0, side: 1, s: 0, tx: 1, ty: 0 }), X = d.X, Y = d.Y;
       let best = 1e18;
       for (let k = 0; k + 1 < X.length; k++) {
         const ax2 = X[k], ay = Y[k], dx = X[k + 1] - ax2, dy = Y[k + 1] - ay, l2 = dx * dx + dy * dy;
@@ -5108,14 +5174,14 @@
         if (q < best) {
           best = q;
           const l = Math.sqrt(l2) || 1;
-          o.side = dx * (my - ay) - dy * (mx - ax2) >= 0 ? 1 : -1;
-          o.s = d.S[k] + l * t;
-          o.tx = dx / l;
-          o.ty = dy / l;
+          o2.side = dx * (my - ay) - dy * (mx - ax2) >= 0 ? 1 : -1;
+          o2.s = d.S[k] + l * t;
+          o2.tx = dx / l;
+          o2.ty = dy / l;
         }
       }
-      o.dist = Math.sqrt(best);
-      return o;
+      o2.dist = Math.sqrt(best);
+      return o2;
     }
     // is s (metres along dam d's line) within its spillway (and `pad` past its ends)?
     _damSpill(d, s2, pad2) {
@@ -5127,17 +5193,17 @@
       for (const i of l) {
         const d = this.dams.D[i];
         if (mx < d.box[0] || my < d.box[1] || mx >= d.box[2] || my >= d.box[3]) continue;
-        const o = this._damNear(d, mx, my);
-        if (o.dist > DREACH || o.dist >= bd) continue;
+        const o2 = this._damNear(d, mx, my);
+        if (o2.dist > DREACH || o2.dist >= bd) continue;
         let v;
-        if (o.dist < 12 && this._damSpill(d, o.s, 3)) v = o.side * d.sd * o.dist > -d.w / 2 + 0.1 ? d.dn : d.up;
+        if (o2.dist < 12 && this._damSpill(d, o2.s, 3)) v = o2.side * d.sd * o2.dist > -d.w / 2 + 0.1 ? d.dn : d.up;
         else {
           const lb = d.lab[Math.floor((my - d.y0) / DLAB) * d.nx + Math.floor((mx - d.x0) / DLAB)];
           if (!lb) continue;
           v = lb === 1 ? d.up : d.dn;
         }
         best = d;
-        bd = o.dist;
+        bd = o2.dist;
         lv = v;
       }
       if (!best) return L0;
@@ -5152,14 +5218,14 @@
       const out = this._ds || (this._ds = { sd: 0, nx: 0, ny: 0 });
       let bd = 1e9;
       for (const i of l) {
-        const d = this.dams.D[i], o = this._damNear(d, mx, wrapY(my));
-        if (!this._damSpill(d, o.s, 3)) continue;
-        const f2 = o.side * d.sd * o.dist - (-d.w / 2 + 0.1);
+        const d = this.dams.D[i], o2 = this._damNear(d, mx, wrapY(my));
+        if (!this._damSpill(d, o2.s, 3)) continue;
+        const f2 = o2.side * d.sd * o2.dist - (-d.w / 2 + 0.1);
         if (Math.abs(f2) > reach2 || Math.abs(f2) >= bd) continue;
         bd = Math.abs(f2);
         out.sd = f2;
-        out.nx = -o.ty * d.sd;
-        out.ny = o.tx * d.sd;
+        out.nx = -o2.ty * d.sd;
+        out.ny = o2.tx * d.sd;
       }
       return bd < 1e9 ? out : null;
     }
@@ -5169,8 +5235,8 @@
       if (!l) return 1e9;
       let bd = 1e9;
       for (const i of l) {
-        const d = this.dams.D[i], o = this._damNear(d, mx, wrapY(my));
-        if (o.dist < bd && this._damSpill(d, o.s, 3)) bd = o.dist;
+        const d = this.dams.D[i], o2 = this._damNear(d, mx, wrapY(my));
+        if (o2.dist < bd && this._damSpill(d, o2.s, 3)) bd = o2.dist;
       }
       return bd;
     }
@@ -5352,8 +5418,8 @@
       if (!g) return NaN;
       const n = g.n, fx = (mx - reg.x0) / GS + g.m, fy = (my - reg.y0) / GS + g.m;
       if (!(fx >= 0 && fy >= 0 && fx < n - 1 && fy < n - 1)) return NaN;
-      const i = fx | 0, j = fy | 0, tx = fx - i, ty = fy - j, o = j * n + i, d = g.d;
-      const a = d[o], b = d[o + 1], c2 = d[o + n], e = d[o + n + 1];
+      const i = fx | 0, j = fy | 0, tx = fx - i, ty = fy - j, o2 = j * n + i, d = g.d;
+      const a = d[o2], b = d[o2 + 1], c2 = d[o2 + n], e = d[o2 + n + 1];
       if (!a || !b || !c2 || !e) return NaN;
       return (a + (b - a) * tx + (c2 - a) * ty + (a - b - c2 + e) * tx * ty) * g.inv - g.off;
     }
@@ -5393,12 +5459,12 @@
     }
     // The same road as the smooth curve through its points (road_curves.js bend), for what is painted along it: o.ds how far to its right the
     // point is, o.cx, o.cy its direction there
-    onCurve(o) {
-      const [y, k] = bend(o.reg, o.q, o.t, o.len, _bend), l = 1 / Math.sqrt(1 + k * k);
-      o.ds = o.d * o.side + y;
-      o.cx = (o.tx - o.ty * k) * l;
-      o.cy = (o.ty + o.tx * k) * l;
-      return o;
+    onCurve(o2) {
+      const [y, k] = bend(o2.reg, o2.q, o2.t, o2.len, _bend), l = 1 / Math.sqrt(1 + k * k);
+      o2.ds = o2.d * o2.side + y;
+      o2.cx = (o2.tx - o2.ty * k) * l;
+      o2.cy = (o2.ty + o2.tx * k) * l;
+      return o2;
     }
     // ---- many questions close together.  A worker's job asks for the nearest road many thousands of times, most of them a
     // metre or two from the last.  With blocks on, the second question in a square of `size` metres sets out in a row the few
@@ -5492,7 +5558,7 @@
       return K;
     }
     // _near for the ground's roads, from a block's few
-    _nearIn(mx, my, K, o) {
+    _nearIn(mx, my, K, o2) {
       const reg = K.reg, lx = mx - reg.x0, ly = my - reg.y0, f2 = K.f, k = K.k, n = K.n;
       let best = 1e9, bq = -1, bt = 0, bd = 0, bx = 0, by = 0, bpr = 99, umin = 1e9, firstRoad = -1, shared = false, highway = false;
       let lim = 1e9;
@@ -5531,28 +5597,28 @@
         }
         lim = Math.max(best, umin, 0) + 1e-6;
       }
-      o.hwOverlap = shared && highway;
-      o.u = umin;
+      o2.hwOverlap = shared && highway;
+      o2.u = umin;
       if (bq < 0) {
-        o.road = -1;
-        o.d = 1e9;
-        o.reg = null;
+        o2.road = -1;
+        o2.d = 1e9;
+        o2.reg = null;
         return 1e9;
       }
       const p = bq * 7, dx = f2[p + 2], dy = f2[p + 3], len2 = f2[p + 6], il = len2 > 0 ? 1 / len2 : 0, ri = k[bq * 2], pi = K.li[bq], side = bx * dy - by * dx >= 0 ? 1 : -1;
-      o.d = bd;
-      o.road = ri;
-      o.reg = reg;
-      o.hw = f2[p + 5];
-      o.side = side;
+      o2.d = bd;
+      o2.road = ri;
+      o2.reg = reg;
+      o2.hw = f2[p + 5];
+      o2.side = side;
       const zt = reg.rampBend && reg.rStart[ri] === reg.rampBend.start ? rampStation(reg.rampBend, pi, bt, side, bd, len2) : bt;
-      o.z = reg.pz[pi] + (reg.pz[pi + 1] - reg.pz[pi]) * zt;
-      o.s = reg.cum[pi] + len2 * bt;
-      o.tx = dx * il;
-      o.ty = dy * il;
-      o.q = pi;
-      o.t = bt;
-      o.len = len2;
+      o2.z = reg.pz[pi] + (reg.pz[pi + 1] - reg.pz[pi]) * zt;
+      o2.s = reg.cum[pi] + len2 * bt;
+      o2.tx = dx * il;
+      o2.ty = dy * il;
+      o2.q = pi;
+      o2.t = bt;
+      o2.len = len2;
       return best;
     }
     // The same, from the short list nearCands made for a spot near (mx, my) in region reg: the same answer wherever it
@@ -5632,11 +5698,11 @@
     }
     // (li, ln: in place of the point's grid cell's segments, the first ln of list li, of that cell's in its order:
     // nearCands)
-    _near(mx, my, deck, o, zmax = 1e9, tun = false, maxCls = 99, rg = null, li = null, ln = 0) {
-      o.road = -1;
-      o.d = 1e9;
-      o.reg = null;
-      o.u = 1e9;
+    _near(mx, my, deck, o2, zmax = 1e9, tun = false, maxCls = 99, rg = null, li = null, ln = 0) {
+      o2.road = -1;
+      o2.d = 1e9;
+      o2.reg = null;
+      o2.u = 1e9;
       const reg = rg || this.regionAt(mx, my);
       if (!reg || !reg.nRoads || deck && !(tun ? reg.nTun : reg.nDeck)) return 1e9;
       const lx = mx - reg.x0, ly = my - reg.y0, gw = reg.gw;
@@ -5686,25 +5752,25 @@
         bd = d;
         bside = ux * dy2 - uy * dx2 >= 0 ? 1 : -1;
       }
-      o.hwOverlap = shared && highway;
-      o.u = umin;
+      o2.hwOverlap = shared && highway;
+      o2.u = umin;
       if (bi < 0) return 1e9;
       const dx = px[bi + 1] - px[bi], dy = py[bi + 1] - py[bi], len2 = Math.hypot(dx, dy), il = len2 > 0 ? 1 / len2 : 0, ri = segR[bi];
-      o.d = bd;
-      o.road = ri;
-      o.reg = reg;
-      o.hw = rHw[ri];
-      o.side = bside;
+      o2.d = bd;
+      o2.road = ri;
+      o2.reg = reg;
+      o2.hw = rHw[ri];
+      o2.side = bside;
       const zt = reg.rampBend && reg.rStart[ri] === reg.rampBend.start ? rampStation(reg.rampBend, bi, bt, bside, bd, len2) : bt;
-      o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * zt;
-      if (deck && reg.rimPair) o.z = pairedGrade(reg, ri, mx, my, o.z);
-      o.s = reg.cum[bi] + len2 * bt;
-      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
-      o.tx = dx * il;
-      o.ty = dy * il;
-      o.q = bi;
-      o.t = bt;
-      o.len = len2;
+      o2.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * zt;
+      if (deck && reg.rimPair) o2.z = pairedGrade(reg, ri, mx, my, o2.z);
+      o2.s = reg.cum[bi] + len2 * bt;
+      if (reg.rEnd[ri]) o2.hw = deckHalfWidth(reg, ri, o2.s);
+      o2.tx = dx * il;
+      o2.ty = dy * il;
+      o2.q = bi;
+      o2.t = bt;
+      o2.len = len2;
       return best;
     }
     // ---- buildings open beneath (bake/c27_lifted.py -> data/lifted.json).  Each entry names its building by its region
@@ -5761,21 +5827,21 @@
     isPlain(reg, id) {
       const H = this.plainRecs;
       if (!H || !H.size || !reg || !reg.b) return false;
-      const o = id * 12, b = reg.b;
-      return H.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
+      const o2 = id * 12, b = reg.b;
+      return H.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8));
     }
     isHidden(reg, id) {
       const H = this.hidden;
       if (!H || !H.size || !reg || !reg.b) return false;
-      const o = id * 12, b = reg.b;
-      return H.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8));
+      const o2 = id * 12, b = reg.b;
+      return H.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8));
     }
     // the entry for building record id of region reg, or null
     liftOf(reg, id) {
       const L2 = this.lifted;
       if (!L2 || !L2.size || !reg || !reg.b) return null;
-      const o = id * 12, b = reg.b;
-      const e = L2.get(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o + 2] | b[o + 3] << 8) * 65536 + (b[o] | b[o + 1] << 8)) || null;
+      const o2 = id * 12, b = reg.b;
+      const e = L2.get(regionKey(reg.rx, reg.ry) * 4294967296 + (b[o2 + 2] | b[o2 + 3] << 8) * 65536 + (b[o2] | b[o2 + 1] << 8)) || null;
       if (e && e.c && !e.mended) this._mendLift(e, reg);
       return e;
     }
@@ -5864,8 +5930,8 @@
       for (let wi = 0; wi < ws.length / 5; wi++) {
         const a = ws[wi * 5], b = a + ws[wi * 5 + 1] - 1;
         for (const p of [a, b]) {
-          const key3 = ekey(X[p], Y[p]);
-          ends.set(key3, (ends.get(key3) || 0) + 1);
+          const key4 = ekey(X[p], Y[p]);
+          ends.set(key4, (ends.get(key4) || 0) + 1);
         }
       }
       for (let wi = 0; wi < ws.length / 5; wi++) {
@@ -5879,9 +5945,9 @@
           const cx0 = Math.floor((Math.min(X[i], X[i + 1]) - WPAD) / WCELL), cx1 = Math.floor((Math.max(X[i], X[i + 1]) + WPAD) / WCELL);
           const cy0 = Math.floor((Math.min(Y[i], Y[i + 1]) - WPAD) / WCELL), cy1 = Math.floor((Math.max(Y[i], Y[i + 1]) + WPAD) / WCELL);
           for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
-            const key3 = cy * 65536 + cx;
-            let l = cells.get(key3);
-            if (!l) cells.set(key3, l = []);
+            const key4 = cy * 65536 + cx;
+            let l = cells.get(key4);
+            if (!l) cells.set(key4, l = []);
             l.push(i);
           }
         }
@@ -5899,9 +5965,9 @@
           const cx0 = Math.floor((Math.min(X[i], X[i + 1]) - SEA_PAD) / WCELL), cx1 = Math.floor((Math.max(X[i], X[i + 1]) + SEA_PAD) / WCELL);
           const cy0 = Math.floor((Math.min(Y[i], Y[i + 1]) - SEA_PAD) / WCELL), cy1 = Math.floor((Math.max(Y[i], Y[i + 1]) + SEA_PAD) / WCELL);
           for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
-            const key3 = cy * 65536 + cx;
-            let l = seaCells.get(key3);
-            if (!l) seaCells.set(key3, l = []);
+            const key4 = cy * 65536 + cx;
+            let l = seaCells.get(key4);
+            if (!l) seaCells.set(key4, l = []);
             l.push(i);
           }
         }
@@ -5933,16 +5999,16 @@
       }
       best = Math.sqrt(best);
       if (bi < 0 || best > SEA_PAD) return null;
-      const o = this._sw, i = bi, wi = W.Wi[i], a = W.ws[wi * 5], c2 = W.ws[wi * 5 + 1], jn = W.ws[wi * 5 + 4], sg = W.ws[wi * 5 + 2];
+      const o2 = this._sw, i = bi, wi = W.Wi[i], a = W.ws[wi * 5], c2 = W.ws[wi * 5 + 1], jn = W.ws[wi * 5 + 4], sg = W.ws[wi * 5 + 2];
       const dx = W.X[i + 1] - W.X[i], dy = W.Y[i + 1] - W.Y[i], len2 = Math.hypot(dx, dy) || 1, ux = dx / len2, uy = dy / len2;
-      o.d = best;
-      o.i = i;
-      o.w = wi;
-      o.sd = ((mx - W.X[i]) * -uy + (my - W.Y[i]) * ux) * sg;
+      o2.d = best;
+      o2.i = i;
+      o2.w = wi;
+      o2.sd = ((mx - W.X[i]) * -uy + (my - W.Y[i]) * ux) * sg;
       const along3 = (mx - W.X[i]) * ux + (my - W.Y[i]) * uy;
-      o.past = bt <= 0 && i === a && !(jn & 1) ? Math.max(0, -along3) : bt >= 1 && i + 1 === a + c2 - 1 && !(jn & 2) ? Math.max(0, along3 - len2) : 0;
-      o.land = o.sd > 0 ? (1 - smoothstep(0, 10, o.past)) * (1 - smoothstep(SEA_PAD - 10, SEA_PAD, o.sd)) : 0;
-      return o;
+      o2.past = bt <= 0 && i === a && !(jn & 1) ? Math.max(0, -along3) : bt >= 1 && i + 1 === a + c2 - 1 && !(jn & 2) ? Math.max(0, along3 - len2) : 0;
+      o2.land = o2.sd > 0 ? (1 - smoothstep(0, 10, o2.past)) * (1 - smoothstep(SEA_PAD - 10, SEA_PAD, o2.sd)) : 0;
+      return o2;
     }
     // The wall segment nearest (mx, my) within WPAD, in this._wl: d (the distance), sd (signed, from the segment's line:
     // + on the high side, or on the left of a freestanding wall), foot and top there, t along the segment, i its first
@@ -5968,39 +6034,44 @@
         }
       }
       if (bi < 0 || best > WPAD) return null;
-      const o = this._wl, i = bi, wi = W.Wi[i], s2 = W.ws[wi * 5 + 2], a = W.ws[wi * 5], c2 = W.ws[wi * 5 + 1], jn = W.ws[wi * 5 + 4];
+      const o2 = this._wl, i = bi, wi = W.Wi[i], s2 = W.ws[wi * 5 + 2], a = W.ws[wi * 5], c2 = W.ws[wi * 5 + 1], jn = W.ws[wi * 5 + 4];
       const dx = W.X[i + 1] - W.X[i], dy = W.Y[i + 1] - W.Y[i], len2 = Math.hypot(dx, dy) || 1;
-      o.ux = dx / len2;
-      o.uy = dy / len2;
+      o2.ux = dx / len2;
+      o2.uy = dy / len2;
       const sg = s2 || 1;
-      o.nx = -o.uy * sg;
-      o.ny = o.ux * sg;
-      o.sd = (mx - W.X[i]) * o.nx + (my - W.Y[i]) * o.ny;
-      o.d = best;
-      o.t = bt;
-      o.i = i;
-      o.w = wi;
-      o.s = s2;
-      o.m = W.ws[wi * 5 + 3];
-      o.foot = W.F[i] + (W.F[i + 1] - W.F[i]) * bt;
-      o.top = W.T[i] + (W.T[i + 1] - W.T[i]) * bt;
-      o.end = bt <= 0 && i === a && !(jn & 1) || bt >= 1 && i + 1 === a + c2 - 1 && !(jn & 2);
-      return o;
+      o2.nx = -o2.uy * sg;
+      o2.ny = o2.ux * sg;
+      o2.sd = (mx - W.X[i]) * o2.nx + (my - W.Y[i]) * o2.ny;
+      o2.d = best;
+      o2.t = bt;
+      o2.i = i;
+      o2.w = wi;
+      o2.s = s2;
+      o2.m = W.ws[wi * 5 + 3];
+      o2.foot = W.F[i] + (W.F[i + 1] - W.F[i]) * bt;
+      o2.top = W.T[i] + (W.T[i + 1] - W.T[i]) * bt;
+      o2.end = bt <= 0 && i === a && !(jn & 1) || bt >= 1 && i + 1 === a + c2 - 1 && !(jn & 2);
+      return o2;
     }
     // After nearestRoad(mx, my): the edge distance from (mx, my) of the nearest roadway on the ground that outranks the one
     // found there (the highway a ramp joins, the main road at the end of a side street); 1e9 where there is none.
     // ---- junctions (items 26, 40): where a point on a street's paving also lies on the paving of a street crossing it
-    // (classes 0-12 on the ground, at more than 30 degrees to it there, within 2 m of its height; a side street at a T as
+    // (classes 0-12 on the ground, at more than 30 degrees to it there or just parted from it (partings), within 2 m of its height; a side street at a T as
     // far as its line runs, not the round end of its paving), how far inside that street's paving the point is (metres, the
     // most of any such street, down to 12 m outside it; -1e9 where there is none) in o.e, that street's half width in
-    // o.hw, and in o.big whether one it is inside ranks with this street or above it.  Asked after nearestRoad, of its road.
+    // o.hw, the sine of the angle they meet at in o.turn, and in o.stop how far inside one that ranks with this street or above it (o.big: whether it
+    // is inside one).  o.over is the street whose paving runs on through the junction there, with this one's laid up to it (-1 where that is
+    // this one's own), and o.overS how far along itself.  Asked after nearestRoad, of its road.
     // (li, ln: the short list nearestRoadIn was given, which holds every way this can count, all within 12 m)
-    crossingAt(mx, my, o, li = null, ln = 0) {
+    crossingAt(mx, my, o2, li = null, ln = 0) {
       const nr = this._nr, reg = nr.reg;
-      o.e = -1e9;
-      o.big = false;
-      o.hw = 0;
-      if (!reg || nr.road < 0) return o;
+      o2.e = o2.stop = -1e9;
+      o2.big = false;
+      o2.hw = 0;
+      o2.turn = 1;
+      o2.over = -1;
+      o2.overS = 0;
+      if (!reg || nr.road < 0) return o2;
       if (!li && this._blk && this._blk.size && reg === this.pinned) {
         const K = this._blockAt(mx, my);
         if (K) {
@@ -6010,9 +6081,10 @@
       }
       const lx = mx - reg.x0, ly = my - reg.y0, gw = reg.gw;
       const cx = Math.floor((lx + RM) / RCELL), cy = Math.floor((ly + RM) / RCELL);
-      if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return o;
+      if (cx < 0 || cy < 0 || cx >= gw || cy >= gw) return o2;
       const c2 = cy * gw + cx, e = li ? ln : reg.gstart[c2 + 1], px = reg.px, py = reg.py, pz = reg.pz, items = li || reg.gitems, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls;
       const mine = ROAD_RANK[rCls[nr.road]];
+      let top = nr.road;
       for (let q = li ? 0 : reg.gstart[c2]; q < e; q++) {
         const pi = items[q], rj = segR[pi];
         if (rj === nr.road || rCls[rj] > 12 || reg.rEnd[rj] || reg.rTun[rj]) continue;
@@ -6022,15 +6094,25 @@
         if (t < 0 || t > 1) continue;
         const ex = lx - ax2 - dx * t, ey = ly - ay - dy * t, ins = rHw[rj] - Math.sqrt(ex * ex + ey * ey);
         if (ins < -12) continue;
-        if (Math.abs(dx * nr.tx + dy * nr.ty) > 0.866 * Math.sqrt(l2)) continue;
+        if (Math.abs(dx * nr.tx + dy * nr.ty) > 0.866 * Math.sqrt(l2) && !partHere(reg, nr.road, rj, lx, ly)) continue;
         if (Math.abs(pz[pi] + (pz[pi + 1] - pz[pi]) * t - nr.z) > 2) continue;
-        if (ins > o.e) {
-          o.e = ins;
-          o.hw = rHw[rj];
+        if (ins > o2.e) {
+          o2.e = ins;
+          o2.hw = rHw[rj];
+          o2.turn = Math.abs(dx * nr.ty - dy * nr.tx) / Math.sqrt(l2);
         }
-        if (ins > 0 && ROAD_RANK[rCls[rj]] <= mine) o.big = true;
+        if (ins > o2.stop && ROAD_RANK[rCls[rj]] <= mine) o2.stop = ins;
+        if (ins > 0) {
+          const d = ROAD_RANK[rCls[rj]] - ROAD_RANK[rCls[top]] || rHw[top] - rHw[rj] || rj - top;
+          if (d < 0 || rj === top && ins > o2.overE) {
+            top = o2.over = rj;
+            o2.overE = ins;
+            o2.overS = reg.cum[pi] - reg.cum[reg.rStart[rj]] + t * Math.sqrt(l2);
+          }
+        }
       }
-      return o;
+      o2.big = o2.stop > 0;
+      return o2;
     }
     // (li, ln: the short list nearestRoadIn was given, or a block's: then the answer is the same wherever it is under 12 m)
     outrankedBy(mx, my, li = null, ln = 0) {
@@ -6063,13 +6145,13 @@
     // Where a ramp leaves a road or joins it.  Asked after nearestRoad, of its road: o.e, how far (mx, my) is outside the paving of the nearest road
     // on the ground that outranks it, and o.side, on which side that road runs beside this one (1 right, -1 left, 0 across its end); o.m, how
     // far it is outside the paving of the nearest ramp that runs off this road or onto it.  1e9 where there is none within 12 m
-    gore(mx, my, o) {
+    gore(mx, my, o2) {
       const nr = this._nr, reg = nr.reg;
-      o.e = o.m = 1e9;
-      o.side = 0;
-      if (!reg || nr.road < 0) return o;
+      o2.e = o2.m = 1e9;
+      o2.side = 0;
+      if (!reg || nr.road < 0) return o2;
       const K = this._blk && this._blk.size && reg === this.pinned ? this._blockAt(mx, my) : null, lx = mx - reg.x0, ly = my - reg.y0, c2 = K ? 0 : this.cellOf(reg, mx, my);
-      if (c2 < 0) return o;
+      if (c2 < 0) return o2;
       const li = K ? K.li : reg.gitems, a = K ? 0 : reg.gstart[c2], e = K ? K.n : reg.gstart[c2 + 1], px = reg.px, py = reg.py, pz = reg.pz, segR = reg.segR, rHw = reg.rHw, rCls = reg.rCls, mine = ROAD_RANK[rCls[nr.road]];
       for (let q = a; q < e; q++) {
         const pi = li[q], ri = segR[pi], cl = rCls[ri];
@@ -6080,14 +6162,14 @@
         let t = l2 > 0 ? ((lx - ax2) * dx + (ly - ay) * dy) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex = ax2 + dx * t - lx, ey = ay + dy * t - ly, d = Math.sqrt(ex * ex + ey * ey), edge = d - rHw[ri];
-        if (edge >= (over ? o.e : o.m) || edge > 12) continue;
+        if (edge >= (over ? o2.e : o2.m) || edge > 12) continue;
         if (over) {
-          o.e = edge;
+          o2.e = edge;
           const beside = d > 0 ? (ex * nr.ty - ey * nr.tx) / d : 0;
-          o.side = beside > 0.6 ? 1 : beside < -0.6 ? -1 : 0;
-        } else if (l2 > 0 && Math.abs(dx * nr.tx + dy * nr.ty) > 0.8 * Math.sqrt(l2) && Math.abs(pz[pi] + (pz[pi + 1] - pz[pi]) * t - nr.z) < 1) o.m = edge;
+          o2.side = beside > 0.6 ? 1 : beside < -0.6 ? -1 : 0;
+        } else if (l2 > 0 && Math.abs(dx * nr.tx + dy * nr.ty) > 0.8 * Math.sqrt(l2) && Math.abs(pz[pi] + (pz[pi + 1] - pz[pi]) * t - nr.z) < 1) o2.m = edge;
       }
-      return o;
+      return o2;
     }
     // Every road passing within rad of (mx,my), from that point's region: out gets [road, distance along it, tx, ty, d]
     // for the nearest point of each.  Returns the region, or null if it is not loaded.
@@ -6433,10 +6515,10 @@
     // is held on: driveH finds the one a car keeps to without _near, so _nd and _nt may still hold another point's answer
     // (one with nothing near, d 1e9, threw the car to the end of the world: Andy's "my car randomly jumps out of it" in
     // the Big Dig, Nov 17).  Returns d, or 1e9 where there is no such way.
-    wayAt(reg, ri, mx, my, o) {
-      o.road = -1;
-      o.d = 1e9;
-      o.reg = null;
+    wayAt(reg, ri, mx, my, o2) {
+      o2.road = -1;
+      o2.d = 1e9;
+      o2.reg = null;
       if (!reg || !(ri >= 0) || ri >= reg.nRoads) return 1e9;
       const lx = mx - reg.x0, ly = my - reg.y0, a = reg.rStart[ri], n = reg.rCount[ri], px = reg.px, py = reg.py;
       let best = 1e18, bi = -1, bt = 0, bside = 1;
@@ -6456,18 +6538,18 @@
       }
       if (bi < 0) return 1e9;
       const dx = px[bi + 1] - px[bi], dy = py[bi + 1] - py[bi], len2 = Math.hypot(dx, dy), il = len2 > 0 ? 1 / len2 : 0;
-      o.d = Math.sqrt(best);
-      o.road = ri;
-      o.reg = reg;
-      o.hw = reg.rHw[ri];
-      o.side = bside;
-      const zt = reg.rampBend && reg.rStart[ri] === reg.rampBend.start ? rampStation(reg.rampBend, bi, bt, bside, o.d, len2) : bt;
-      o.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * zt;
-      o.s = reg.cum[bi] + len2 * bt;
-      if (reg.rEnd[ri]) o.hw = deckHalfWidth(reg, ri, o.s);
-      o.tx = dx * il;
-      o.ty = dy * il;
-      return o.d;
+      o2.d = Math.sqrt(best);
+      o2.road = ri;
+      o2.reg = reg;
+      o2.hw = reg.rHw[ri];
+      o2.side = bside;
+      const zt = reg.rampBend && reg.rStart[ri] === reg.rampBend.start ? rampStation(reg.rampBend, bi, bt, bside, o2.d, len2) : bt;
+      o2.z = reg.pz[bi] + (reg.pz[bi + 1] - reg.pz[bi]) * zt;
+      o2.s = reg.cum[bi] + len2 * bt;
+      if (reg.rEnd[ri]) o2.hw = deckHalfWidth(reg, ri, o2.s);
+      o2.tx = dx * il;
+      o2.ty = dy * il;
+      return o2.d;
     }
     // The height of deck way ri of region reg under (mx, my), or null where the point is off its roadway (more than
     // 0.35 m past its edge) or past one of its rims.
@@ -6561,6 +6643,52 @@
     return (sign | e - 112 << 10 | m >> 1) + (m & 1);
   }
 
+  // src/storeys.js
+  var LOW = 2.2;
+  var STEP3 = 0.02;
+  var storeyCode = (height) => Math.min(255, Math.max(1, Math.round((height - LOW) / STEP3) + 1));
+  var storeyHeight = (code) => LOW + STEP3 * (code - 1);
+  function paneOf(cls, clad, pitch, wide, high) {
+    if (clad === 7) return { half: wide / 2 - 0.03, sill: 0.08, head: high - 0.05, firm: true, band: true };
+    if (cls === 11 || clad === 3) return { half: wide / 2 - 0.07, sill: 0.95, head: high - 0.12, firm: true, band: true };
+    if (cls === 8 && clad === 1 && pitch > 2.2 && pitch < 3.7) {
+      const head = Math.min(high - 0.5, 4.2);
+      return { half: wide * (pitch < 2.95 ? 0.235 : 0.33), sill: Math.max(0.85, head - 3.1), head, firm: true };
+    }
+    if (cls === 8 && clad === 2 && pitch > 4.6 && pitch < 6.6) return { half: wide / 2 - 0.4, sill: 0.95, head: high - 0.45, firm: true };
+    if (cls === 8 || cls === 13) return { half: wide * 0.38, sill: high * 0.58, head: high * 0.74, firm: true };
+    if (cls === 10) return { half: wide * 0.36, sill: 0.9, head: 2.7, firm: true };
+    if (cls === 4) return { half: 0.36, sill: 1.15, head: 1.95 };
+    if (cls === 1 || cls === 2) return { half: 0.46, sill: 0.9, head: 2.1 };
+    return cls === 6 || cls === 7 || cls === 14 ? { half: 0.56, sill: 0.85, head: 2.45 } : { half: 0.46, sill: 0.82, head: 2.22 };
+  }
+  var storeysUnder = (pane, found, eave2, height) => Math.min(63, Math.max(1, 1 + Math.floor((eave2 - found - (pane.firm ? pane.head + (pane.band ? 0.2 : 0.3) : pane.sill + 1.16)) / height + 1e-6)));
+  function headUnder(pane, found, eave2, height, levels, r) {
+    if (r >= levels) return -1;
+    const h = pane.firm ? pane.head : Math.min(pane.head, eave2 - 0.16 - found - r * height);
+    return !pane.firm && h - pane.sill < 0.8 ? -1 : h;
+  }
+  function partRow(pane, found, height, a, b) {
+    for (let r = 0; r < Math.min(15, Math.max(a[1], b[1])); r++) if (Math.abs(headUnder(pane, found, a[0], height, a[1], r) - headUnder(pane, found, b[0], height, b[1], r)) > 0.04) return r;
+    return 15;
+  }
+  function bayAcross(x, len2, n, half4) {
+    const wide = len2 / n, i = Math.min(n - 1, Math.max(0, Math.floor(x / wide)));
+    return Math.abs(x - (i + 0.5) * wide) < half4 ? i : -1;
+  }
+  function storeyBytes(height, lo2 = null, hi2 = null, sunk = 0) {
+    const code = storeyCode(height);
+    if (sunk > 0) return [255, 0, Math.min(sunk, 15), code];
+    const has = (e) => e && e[0] >= 0 && e[0] < 254 && e[1] < 15;
+    return [has(lo2) ? lo2[0] + 1 : 0, has(hi2) ? hi2[0] + 1 : 0, (has(lo2) ? lo2[1] : 15) | (has(hi2) ? hi2[1] : 15) << 4, code];
+  }
+  var leftOut = (s2, bay, row) => s2[3] > 0 && (s2[0] === 255 ? row < (s2[2] & 15) : s2[0] === bay + 1 && row >= (s2[2] & 15) || s2[1] === bay + 1 && row >= s2[2] >> 4);
+  var STOREY_HIGH = (
+    /* glsl */
+    `    float storey = floor(vRoofHeight + 0.5);
+    if (storey > 0.5) fh = ${LOW.toFixed(1)} + ${STEP3} * (storey - 1.0);`
+  );
+
   // src/facade_instances.js
   var FOUND2 = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
   var STRIDE = 10;
@@ -6595,7 +6723,7 @@
     return h.trim;
   }
   function facadeInstances(h, owners) {
-    const { idx, pos, uv, w, m, nor, t, l, dd } = h;
+    const { idx, pos, uv, w, m, nor, t, l, dd, k: bytes2 } = h, own4 = [0, 0, 0, 0];
     const row = new Float32Array(24);
     const widths = new Float32Array(12);
     let data = new Float32Array(STRIDE * 256), used = 0;
@@ -6648,7 +6776,9 @@
       if (own & PARTY) continue;
       const found = split ? 0.1 : FOUND2[cls], knee = cls === 1 ? 0.7 : cls === 15 ? 0.6 : 0;
       const main = split ? 1.25 : found;
-      const fh = Math.max(2.2, (eave2 - main - knee) / floors);
+      const rows2 = bytes2 && bytes2[a + 3] ? own4 : null;
+      if (rows2) for (let i = 0; i < 4; i++) own4[i] = bytes2[a + i];
+      const fh = rows2 ? storeyHeight(own4[3]) : Math.max(2.2, (eave2 - main - knee) / floors);
       if (split && fh < (cls === 14 ? 2.56 : cls === 1 || cls === 2 ? 2.3 : 2.33) - 1e-4) continue;
       const pitch = (tb >> 4 & 255) * 0.1;
       const grid3 = cls === 3 || cls >= 14 ? 2.5 : cls >= 6 ? 3.4 : 2.9;
@@ -6683,7 +6813,7 @@
       }
       if (!panels || !bays) continue;
       if (shop && !measured2 && fh >= 2.97 && bw >= 2.55) {
-        const sill2 = found + 0.55, head2 = found + Math.min(fh - 0.75, 2.9);
+        const sill2 = found + 0.55, head2 = found + Math.min(fh - 0.75, 2.9, rows2 ? eave2 - found - 0.75 : 9);
         const cap2 = head2 - 0.397;
         for (let i = 0; i < nb; i++) {
           const x = (i + 0.5) * bw, r = bw * 0.5 - 0.22;
@@ -6727,6 +6857,7 @@
           cornice: !!(own & CORNICE),
           rear: !!(own & REAR),
           trim: tb & 1 ? t[a] : -1,
+          out: rows2 && ((i, fl) => leftOut(rows2, i, fl)),
           blocked: (x, half4) => doors.some((d) => Math.abs(x - d) < half4 + 1.12)
         });
         continue;
@@ -6771,7 +6902,8 @@
           const x = row[i];
           if (x < 0.74) leftClear = false;
           if (len2 - x < 0.74) rightClear = false;
-          if (!measured2 && home && !front && bayHash(i + seed * 7 + flags * 31, fl + Math.floor(Math.fround(len2 * 13))) > 0.86) continue;
+          if (!measured2 && home && !front && bayHash(i + seed * 7 + (rows2 ? flags & ~1 : flags) * 31, fl + Math.floor(Math.fround(len2 * 13))) > 0.86) continue;
+          if (rows2 && leftOut(rows2, i, fl)) continue;
           if (measured2 && !widths[i]) continue;
           const gap2 = measured2 ? Math.min(i ? x - row[i - 1] : 1e3, i + 1 < n ? row[i + 1] - x : 1e3) : bw;
           const half4 = measured2 ? widths[i] : Math.min(broad ? 0.56 : 0.46, gap2 * 0.5 - 0.045);
@@ -6839,9 +6971,9 @@
     let p = 12;
     for (let i = 0; i < n; i++) {
       if (p + 12 > bytes2.length) return null;
-      const key3 = treeRegions[v.getUint32(p, true)], fingerprint = v.getUint32(p + 4, true), count = v.getUint32(p + 8, true);
+      const key4 = treeRegions[v.getUint32(p, true)], fingerprint = v.getUint32(p + 4, true), count = v.getUint32(p + 8, true);
       p += 12;
-      if (!key3 || regions.has(key3) || count > 5e4 || p + count * 9 > bytes2.length) return null;
+      if (!key4 || regions.has(key4) || count > 5e4 || p + count * 9 > bytes2.length) return null;
       const roots = /* @__PURE__ */ new Map();
       let prev = -1;
       for (let j = 0; j < count; j++, p += 9) {
@@ -6850,12 +6982,12 @@
         roots.set(q, { dx, dy, species });
         prev = q;
       }
-      regions.set(key3, { fingerprint, roots, last: prev });
+      regions.set(key4, { fingerprint, roots, last: prev });
     }
     return p === bytes2.length ? regions : null;
   }
-  function attachRoots(regions, key3, bytes2, n) {
-    const r = regions?.get(key3);
+  function attachRoots(regions, key4, bytes2, n) {
+    const r = regions?.get(key4);
     return r && r.last < n && r.fingerprint === checksum(bytes2) ? r.roots : null;
   }
   function stemAxes(axes, permutation) {
@@ -6964,8 +7096,8 @@
     }
     function put2(p, h) {
       const { x, y } = p;
-      const key3 = Math.round(x * 1e4) + "," + Math.round(y * 1e4) + "," + Math.round(h * 1e3);
-      if (seen.has(key3)) return seen.get(key3);
+      const key4 = Math.round(x * 1e4) + "," + Math.round(y * 1e4) + "," + Math.round(h * 1e3);
+      if (seen.has(key4)) return seen.get(key4);
       const id = pos.length / 3;
       const q = cyl(wharfX + x, wharfY + y, h, []);
       pos.push(q[0] - center2[0], q[1] - center2[1], q[2] - center2[2]);
@@ -6975,7 +7107,7 @@
       nor.push(...n2);
       mor.push(0, 0, 0, 0, 0, 0);
       morN.push(...n2, ...n2);
-      seen.set(key3, id);
+      seen.set(key4, id);
       return id;
     }
     function index4(p, land) {
@@ -9809,11 +9941,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     if (!selected.size) return base;
     const extra = [], p = [], up = [];
-    function emit(x, y, cross, along3) {
+    function emit(x, y, cross2, along3) {
       const h = world2.groundH(x, y, true);
       cyl(x, y, h + 0.039, p);
       cyl(x, y, h + 1.039, up);
-      return [p[0] - center2[0], p[1] - center2[1], p[2] - center2[2], up[0] - p[0], up[1] - p[1], up[2] - p[2], -7, cross, along3];
+      return [p[0] - center2[0], p[1] - center2[1], p[2] - center2[2], up[0] - p[0], up[1] - p[1], up[2] - p[2], -7, cross2, along3];
     }
     const right = (q) => {
       const u = px[q + 1] - px[q], v = py[q + 1] - py[q], len2 = Math.hypot(u, v) || 1;
@@ -9874,15 +10006,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
 
   // src/through_paint.js
-  function throughPaint(o, x, y) {
-    if (o.t !== 0 && o.t !== 1) return false;
-    const r = o.reg, i = o.road;
+  function throughPaint(o2, x, y) {
+    if (o2.t !== 0 && o2.t !== 1) return false;
+    const r = o2.reg, i = o2.road;
     const cls = r.rCls[i];
-    if (cls > 13 || cls < 10 && cls & 1 || r.rFlags[i] & 14 || r.rEnd[i] || r.rTun[i] || o.d > o.hw + 6) return false;
-    const q = o.q + o.t;
-    if (q !== r.rStart[i] + o.t * (r.rCount[i] - 1)) return false;
+    if (cls > 13 || cls < 10 && cls & 1 || r.rFlags[i] & 14 || r.rEnd[i] || r.rTun[i] || o2.d > o2.hw + 6) return false;
+    const q = o2.q + o2.t;
+    if (q !== r.rStart[i] + o2.t * (r.rCount[i] - 1)) return false;
     if (!r.endWay) endHw(r);
-    const slot = 2 * i + o.t, j = r.endWay[slot];
+    const slot = 2 * i + o2.t, j = r.endWay[slot];
     if (j < 0 || r.endPast[slot] || cls !== r.rCls[j] || r.rFlags[j] & 14 || (r.rFlags[i] ^ r.rFlags[j]) & 1 || r.rEnd[j] || r.rTun[j] || r.rHw[i] - r.rHw[j] <= 0.15) return false;
     const a = r.rStart[j], b = a + r.rCount[j] - 1;
     const from = r.endWay[j * 2] === i, other = 2 * j + Number(!from);
@@ -9891,12 +10023,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { px, py, cum } = r;
     if (Math.abs(px[p] - px[q]) > 0.058 || Math.abs(py[p] - py[q]) > 0.058 || Math.abs(r.pz[p] - r.pz[q]) > 0.153) return false;
     const lx = x - r.x0, ly = y - r.y0;
-    const cap2 = (lx - px[q]) * o.tx + (ly - py[q]) * o.ty;
-    if ((o.t === 1 ? cap2 : -cap2) <= 0) return false;
+    const cap2 = (lx - px[q]) * o2.tx + (ly - py[q]) * o2.ty;
+    if ((o2.t === 1 ? cap2 : -cap2) <= 0) return false;
     const step3 = from ? 1 : -1;
-    let best = o.d * o.d, hit = -1, t = 0;
+    let best = o2.d * o2.d, hit = -1, t = 0;
     for (let k = from ? a : b - 1; k >= a && k < b; k += step3) {
-      if (Math.abs(cum[k + (from ? 0 : 1)] - cum[p]) > 2.4 * o.d + 0.25) break;
+      if (Math.abs(cum[k + (from ? 0 : 1)] - cum[p]) > 2.4 * o2.d + 0.25) break;
       const dx2 = px[k + 1] - px[k], dy2 = py[k + 1] - py[k];
       const uu = lx - px[k], vv = ly - py[k], l2 = dx2 * dx2 + dy2 * dy2;
       if (l2 < 1e-7) continue;
@@ -9910,19 +10042,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     if (hit < 0 || hit === a && t === 0 || hit === b - 1 && t === 1) return false;
     const dx = px[hit + 1] - px[hit], dy = py[hit + 1] - py[hit], len2 = Math.hypot(dx, dy);
-    const mine = Math.abs(o.u - (o.d - o.hw)) < 1e-4;
-    o.d = Math.sqrt(best);
-    o.hw = r.rHw[j];
-    o.road = j;
-    o.q = hit;
-    o.t = t;
-    o.tx = dx / len2;
-    o.ty = dy / len2;
-    o.len = len2;
-    o.s = cum[hit] + (cum[hit + 1] - cum[hit]) * t;
-    o.z = r.pz[hit] + (r.pz[hit + 1] - r.pz[hit]) * t;
-    o.side = (lx - px[hit]) * dy >= (ly - py[hit]) * dx ? 1 : -1;
-    if (mine) o.u = o.d - o.hw;
+    const mine = Math.abs(o2.u - (o2.d - o2.hw)) < 1e-4;
+    o2.d = Math.sqrt(best);
+    o2.hw = r.rHw[j];
+    o2.road = j;
+    o2.q = hit;
+    o2.t = t;
+    o2.tx = dx / len2;
+    o2.ty = dy / len2;
+    o2.len = len2;
+    o2.s = cum[hit] + (cum[hit + 1] - cum[hit]) * t;
+    o2.z = r.pz[hit] + (r.pz[hit + 1] - r.pz[hit]) * t;
+    o2.side = (lx - px[hit]) * dy >= (ly - py[hit]) * dx ? 1 : -1;
+    if (mine) o2.u = o2.d - o2.hw;
     return true;
   }
 
@@ -9931,7 +10063,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var HALF = 0.0825;
   var WALL = 0.105;
   var ARCH = 6;
-  function mailbox(M3, setM, box, at2, a, o, y, t, n, seed, { TRIM: TRIM3, CARDARK }) {
+  function mailbox(M3, setM, box, at2, a, o2, y, t, n, seed, { TRIM: TRIM3, CARDARK }) {
     const paint2 = (k) => {
       setM(CARDARK);
       M3.M[1] = k;
@@ -9941,9 +10073,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     setM(TRIM3);
     M3.W[0] = M3.W[1] = M3.W[2] = 0;
     M3.W[3] = -1;
-    box(a - 0.045, a + 0.045, o - 0.045, o + 0.045, y - 0.3, y + 0.99);
-    box(a - 0.045, a + 0.045, o - 0.12, o + 0.24, y + 0.93, y + 1);
-    const h = (seed * 7919 >>> 3) % 20, back = o - 0.17, front = o + 0.31, base = y + 1;
+    box(a - 0.045, a + 0.045, o2 - 0.045, o2 + 0.045, y - 0.3, y + 0.99);
+    box(a - 0.045, a + 0.045, o2 - 0.12, o2 + 0.24, y + 0.93, y + 1);
+    const h = (seed * 7919 >>> 3) % 20, back = o2 - 0.17, front = o2 + 0.31, base = y + 1;
     paint2(h < 14 ? ENAMEL.black : h < 17 ? ENAMEL.steel : ENAMEL.white);
     const P2 = [[-HALF, 0, -1, 0], [-HALF, WALL, -1, 0]];
     for (let k = 1; k < ARCH; k++) {
@@ -9979,6 +10111,126 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     } else {
       box(s2 - 4e-3, s2 + 4e-3, pivot - 0.19, pivot + 0.012, base + 0.045, base + 0.07);
       box(s2 - 4e-3, s2 + 4e-3, pivot - 0.19, pivot - 0.115, base + 0.045, base + 0.115);
+    }
+  }
+
+  // src/yard_things.js
+  var FLAG = 205;
+  var PAINTS = [ENAMEL.white, ENAMEL.white, 206, 206, 207, 208, 208, 209];
+  var cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var unit = (a) => {
+    const l = Math.hypot(...a) || 1;
+    return a.map((v) => v / l);
+  };
+  function painter(M3, CARDARK) {
+    return (k) => {
+      M3.M[0] = CARDARK;
+      M3.M[1] = k;
+      M3.W[0] = M3.W[1] = M3.W[2] = 0;
+      M3.W[3] = -1;
+    };
+  }
+  function bar(M3, A, B, w, h, side = [0, 1, 0]) {
+    const d = unit([B[0] - A[0], B[1] - A[1], B[2] - A[2]]), s2 = unit(cross(cross(d, side).every((v) => Math.abs(v) < 1e-6) ? [1, 0, 0] : side, d)), n = cross(d, s2);
+    const p = (E, a, b) => [0, 1, 2].map((k) => E[k] + s2[k] * a * w / 2 + n[k] * b * h / 2), neg = (v) => v.map((q) => -q);
+    M3.face(p(A, -1, 1), p(B, -1, 1), p(B, 1, 1), p(A, 1, 1), n, d, s2);
+    M3.face(p(A, -1, -1), p(B, -1, -1), p(B, 1, -1), p(A, 1, -1), neg(n), d, s2);
+    M3.face(p(A, 1, -1), p(B, 1, -1), p(B, 1, 1), p(A, 1, 1), s2, d, n);
+    M3.face(p(A, -1, -1), p(B, -1, -1), p(B, -1, 1), p(A, -1, 1), neg(s2), d, n);
+    M3.face(p(B, -1, -1), p(B, 1, -1), p(B, 1, 1), p(B, -1, 1), d, s2, n);
+    M3.face(p(A, -1, -1), p(A, 1, -1), p(A, 1, 1), p(A, -1, 1), neg(d), s2, n);
+  }
+  function houseFlag(M3, paint2, at2, t, n, a, y, seed) {
+    const STAFF = 1.83, H = 0.91, F = 1.52, c2 = Math.cos(0.7), s2 = Math.sin(0.7), P2 = at2(a, 0.04), dir = [n[0] * c2, s2, n[1] * c2], root = [P2[0], y, P2[1]];
+    const on = (q) => root.map((v, k) => v + dir[k] * q);
+    paint2(ENAMEL.white);
+    bar(M3, root, on(STAFF), 0.026, 0.026);
+    paint2(ENAMEL.steel);
+    bar(M3, on(-0.02), on(0.16), 0.045, 0.045);
+    {
+      const b = at2(a, 0.012);
+      bar(M3, [b[0], y - 0.09, b[1]], [b[0], y + 0.09, b[1]], 0.06, 0.02, [n[0], 0, n[1]]);
+    }
+    paint2(FLAG);
+    const NX3 = 10, NY2 = 6, f0 = seed % 17 / 17 * 6.28, Q = [], T = [t[0], 0, t[1]];
+    const point2 = (h, f2) => {
+      const k = on(STAFF - 0.03 - h * H), w = (0.012 + 0.058 * f2) * Math.sin(h * 10.2 + f0 + 0.9 * f2) + 0.022 * f2 * Math.sin(f2 * 5 + f0), back = 0.1 * f2 * f2;
+      return [k[0] + T[0] * w - n[0] * back, k[1] - f2 * F, k[2] + T[2] * w - n[1] * back];
+    };
+    for (let j = 0; j <= NY2; j++) for (let i = 0; i <= NX3; i++) {
+      const h = i / NX3, f2 = j / NY2, e = 0.01, g = (p, q) => q.map((v, k) => v - p[k]);
+      Q.push({ p: point2(h, f2), n: unit(cross(g(point2(h - e, f2), point2(h + e, f2)), g(point2(h, f2 - e), point2(h, f2 + e)))), h, f: f2 });
+    }
+    for (const sg of [1, -1]) {
+      const id = Q.map((q) => M3.v(q.p[0] + sg * q.n[0] * 2e-3, q.p[1], q.p[2] + sg * q.n[2] * 2e-3, sg * q.n[0], sg * q.n[1], sg * q.n[2], q.f, 1 - q.h));
+      for (let j = 0; j < NY2; j++) for (let i = 0; i < NX3; i++) {
+        const k = j * (NX3 + 1) + i;
+        M3.quad(id[k], id[k + 1], id[k + NX3 + 2], id[k + NX3 + 1]);
+      }
+    }
+  }
+  function hoop(M3, paint2, at2, a, o2, y, f2) {
+    const g = [-f2[1], f2[0]], P2 = (q, z, h) => {
+      const p = at2(a + f2[0] * q + g[0] * z, o2 + f2[1] * q + g[1] * z);
+      return [p[0], y + h, p[1]];
+    };
+    const f3 = unit(P2(1, 0, 0).map((v, k) => v - P2(0, 0, 0)[k])), g3 = unit(P2(0, 1, 0).map((v, k) => v - P2(0, 0, 0)[k]));
+    paint2(200);
+    bar(M3, P2(-0.75, 0, 0.09), P2(0.12, 0, 0.09), 0.72, 0.18);
+    bar(M3, P2(0, 0, 0.05), P2(0, 0, 3.25), 0.09, 0.09, g3);
+    for (const h of [2.75, 3.2]) bar(M3, P2(0, 0, h - 0.12), P2(0.66, 0, h + 0.18), 0.04, 0.05, g3);
+    paint2(ENAMEL.white);
+    bar(M3, P2(0.7, -0.56, 3.36), P2(0.7, 0.56, 3.36), 0.76, 0.03, f3);
+    paint2(210);
+    for (const [z0, z1, h0, h13] of [[-0.3, 0.3, 3.62, 3.62], [-0.3, 0.3, 3.16, 3.16], [-0.28, -0.28, 3.16, 3.62], [0.28, 0.28, 3.16, 3.62]]) bar(M3, P2(0.722, z0, h0), P2(0.722, z1, h13), 0.04, 8e-3, h0 === h13 ? f3 : f3);
+    bar(M3, P2(0.72, 0, 3.05), P2(0.8, 0, 3.05), 0.13, 0.05);
+    const R2 = 0.23, mid = 0.8 + R2, ring2 = (k, r, h) => {
+      const w = k / 10 * 2 * Math.PI;
+      return P2(mid - r * Math.cos(w), r * Math.sin(w), h);
+    };
+    for (let k = 0; k < 10; k++) bar(M3, ring2(k, R2, 3.05), ring2(k + 1, R2, 3.05), 0.02, 0.02);
+    paint2(ENAMEL.white);
+    for (let k = 0; k < 10; k += 1) {
+      bar(M3, ring2(k, R2, 3.04), ring2(k + 1, 0.17, 2.82), 8e-3, 8e-3);
+      bar(M3, ring2(k + 1, R2, 3.04), ring2(k, 0.17, 2.82), 8e-3, 8e-3);
+      if (k & 1) bar(M3, ring2(k, 0.17, 2.82), ring2(k + 1, 0.145, 2.64), 8e-3, 8e-3);
+    }
+  }
+  function chair(M3, paint2, at2, a, o2, y, f2, colour) {
+    const g = [-f2[1], f2[0]], P2 = (q, z, h) => {
+      const p = at2(a + f2[0] * q + g[0] * z, o2 + f2[1] * q + g[1] * z);
+      return [p[0], y + h, p[1]];
+    };
+    const g3 = unit(P2(0, 1, 0).map((v, k) => v - P2(0, 0, 0)[k])), T = 0.022;
+    paint2(colour);
+    for (let k = 0; k < 4; k++) {
+      const q = 0.4 - k * 0.135, h = 0.37 - k * 0.055;
+      bar(M3, P2(q, -0.27, h), P2(q, 0.27, h), 0.125, T, unit([0, 1, 0]));
+    }
+    for (const s2 of [-1, 1]) {
+      bar(M3, P2(0.42, s2 * 0.3, 0), P2(0.42, s2 * 0.3, 0.55), 0.1, T, g3);
+      bar(M3, P2(0.44, s2 * 0.27, 0.35), P2(-0.42, s2 * 0.27, 0.02), T, 0.12, g3.map((v) => v));
+      bar(M3, P2(0.52, s2 * 0.34, 0.565), P2(-0.26, s2 * 0.34, 0.565), 0.14, T);
+    }
+    for (let k = -2; k <= 2; k++) bar(M3, P2(-0.05, k * 0.095, 0.2), P2(-0.42 + 0.02 * Math.abs(k), k * 0.125, 0.98 - 0.045 * k * k), 0.088, T, unit(P2(1, 0, 0.45).map((v, q) => v - P2(0, 0, 0)[q])));
+  }
+  function yardThings(M3, CARDARK, x, r) {
+    const paint2 = painter(M3, CARDARK), { at: at2, t, n, len: len2, door } = x;
+    if (r(1) < 0.16 && door === door && !(x.porch && x.porch[0] < door + 1.5 && x.porch[1] > door - 1.5)) {
+      const s2 = r(2) < 0.5 ? -1 : 1, a = [door + s2 * 1.02, door - s2 * 1.02].find((q) => q > 0.35 && q < len2 - 0.35);
+      if (a !== void 0) houseFlag(M3, paint2, at2, t, n, a, x.floorY + 1.72, x.seed);
+    }
+    const d = x.drives[0];
+    if (d && r(3) < 0.09 && d.road - d.first > 8.5 && d.width < 7) {
+      const s2 = d.a < 0 ? -1 : d.a > len2 ? 1 : r(4) < 0.5 ? -1 : 1, a = d.a + s2 * (d.width / 2 + 0.55), o2 = d.first + Math.max(3, 0.38 * (d.road - d.first));
+      if (x.free(a, o2, 1.2)) hoop(M3, paint2, at2, a, o2, x.ground(a, o2), [-s2, 0]);
+    }
+    if (r(5) < 0.055 && x.yard > 8) {
+      const o2 = 0.42 * x.yard, w = x.walk === x.walk ? x.walk : door === door ? door : len2 / 2, s2 = w > len2 / 2 ? -1 : 1, a = w + s2 * (3 + 2 * r(6)), k = PAINTS[Math.floor(r(7) * PAINTS.length)];
+      if (x.free(a, o2, 2.2)) for (const e of [-0.62, 0.62]) {
+        const c2 = Math.cos(e * 0.42), q = -Math.sin(e * 0.42);
+        chair(M3, paint2, at2, a + e, o2, x.ground(a + e, o2), [q, c2], k);
+      }
     }
   }
 
@@ -10756,12 +11008,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var COPPER2 = [124, 153, 135, 4];
   var TRIM = [214, 211, 196];
   var { PI: PI3, sin, cos } = Math;
-  function isQuincyMarket(x, y, yaw, dv, o) {
+  function isQuincyMarket(x, y, yaw, dv, o2) {
     if (Math.abs(x - 216675.2) > 0.19 || Math.abs(y - 126775.46) > 0.19 || Math.abs(yaw - 0.1315) > 1e-3) return false;
-    if (dv.getUint8(o) !== 5 || dv.getUint8(o + 1) !== 1 || dv.getUint8(o + 3) !== 0) return false;
+    if (dv.getUint8(o2) !== 5 || dv.getUint8(o2 + 1) !== 1 || dv.getUint8(o2 + 3) !== 0) return false;
     const corners = [-3299, 330, -3299, -327, -2504, -321, 3294, -324, 3284, 317];
-    for (let i = 0; i < corners.length; i++) if (dv.getInt16(o + 16 + 2 * i, true) !== corners[i]) return false;
-    const p = o + 36;
+    for (let i = 0; i < corners.length; i++) if (dv.getInt16(o2 + 16 + 2 * i, true) !== corners[i]) return false;
+    const p = o2 + 36;
     return dv.getUint8(p + 9) === 2 && dv.getUint8(p + 8) === 3 && dv.getInt16(p + 10, true) === 0 && dv.getInt16(p + 12, true) === -3710 && dv.getInt16(p + 14, true) === 645 && dv.getInt16(p + 16, true) === 0 && dv.getInt16(p + 18, true) === 4064 && dv.getInt16(p + 20, true) === 701;
   }
   function marketDistrict(boxes, lift, yb) {
@@ -10961,11 +11213,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var OAK2 = [123, 100, 77];
   var OCHRE = [183, 146, 69];
   var ring = [-463, -782, 429, -781, 429, -539, 59, -540, 60, -173, -139, -173, -139, 103, 154, 103, 154, 548, 120, 548, 120, 1045, -220, 1044, -221, 73, -462, 73];
-  function isBlackTavern(x, y, a, dv, o) {
+  function isBlackTavern(x, y, a, dv, o2) {
     if (Math.abs(x - 144434.68) > 0.16 || Math.abs(y - 91857.17) > 0.16 || Math.abs(a + 0.3223) > 7e-4) return false;
-    if (dv.getUint8(o) !== 14 || dv.getUint8(o + 1) !== 9 || dv.getUint8(o + 3) !== 0) return false;
-    for (let i = 0; i < ring.length; i++) if (dv.getInt16(o + 16 + i * 2, true) !== ring[i]) return false;
-    const p = o + 16 + 2 * ring.length;
+    if (dv.getUint8(o2) !== 14 || dv.getUint8(o2 + 1) !== 9 || dv.getUint8(o2 + 3) !== 0) return false;
+    for (let i = 0; i < ring.length; i++) if (dv.getInt16(o2 + 16 + i * 2, true) !== ring[i]) return false;
+    const p = o2 + 16 + 2 * ring.length;
     const gable = (at2, a2, b, c2, d) => dv.getUint8(at2 + 8) === 3 && dv.getUint8(at2 + 9) === 2 && dv.getInt16(at2 + 10, true) === a2 && dv.getInt16(at2 + 12, true) === 0 && dv.getInt16(at2 + 14, true) === b && dv.getInt16(at2 + 16, true) === c2 && dv.getInt16(at2 + 18, true) === 0 && dv.getInt16(at2 + 20, true) === d;
     return gable(p, -2426, 411, 4752, 448) && gable(p + 22, -5258, 496, 5258, 464) && gable(p + 44, -4939, 564, 4912, 654);
   }
@@ -11593,15 +11845,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     let st2 = [];
     for (const z of zs) if (!st2.length || z - st2[st2.length - 1] > 0.025) st2.push(z);
     if (detail) {
-      const o = [];
+      const o2 = [];
       for (let i = 0; i < st2.length; i++) {
         if (i) {
           const d = st2[i] - st2[i - 1], k = Math.ceil(d / 0.36);
-          for (let j = 1; j < k; j++) o.push(st2[i - 1] + d * j / k);
+          for (let j = 1; j < k; j++) o2.push(st2[i - 1] + d * j / k);
         }
-        o.push(st2[i]);
+        o2.push(st2[i]);
       }
-      st2 = o;
+      st2 = o2;
     }
     for (const zc of [S.a0, S.c1]) {
       let b = 0;
@@ -11724,11 +11976,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         rear(s2, [[0.22, 0.42], [0.25, 0.365], [0.52, 0.365], [0.55, 0.42]], CM.CLAD, 4e-3);
         rear(s2, [[0.33, 0.375], [0.47, 0.375], [0.483, 0.415], [0.32, 0.415]], CM.HUB, 9e-3);
         rear(s2, [[0.345, 0.382], [0.46, 0.382], [0.47, 0.409], [0.332, 0.409]], CM.DARK, 0.012);
-        const bar = (x0, x1, y0, y1, z0, z1, m) => box(s2 > 0 ? x0 : -x1, s2 > 0 ? x1 : -x0, y0, y1, z0, z1, m);
-        bar(0.874, 1.009, 0.97, 1.044, -0.572, -0.566, CM.DARK);
-        bar(0.885, 1.002, 0.978, 1.036, -0.565, -0.562, CM.HUB);
-        bar(0.907, 0.925, 0.27, 0.304, -0.96, 0.92, CM.CLAD);
-        for (const z of [0.18, 1.04]) bar(0.91, 0.939, 0.814, 0.845, z, z + 0.157, CM.HUB);
+        const bar2 = (x0, x1, y0, y1, z0, z1, m) => box(s2 > 0 ? x0 : -x1, s2 > 0 ? x1 : -x0, y0, y1, z0, z1, m);
+        bar2(0.874, 1.009, 0.97, 1.044, -0.572, -0.566, CM.DARK);
+        bar2(0.885, 1.002, 0.978, 1.036, -0.565, -0.562, CM.HUB);
+        bar2(0.907, 0.925, 0.27, 0.304, -0.96, 0.92, CM.CLAD);
+        for (const z of [0.18, 1.04]) bar2(0.91, 0.939, 0.814, 0.845, z, z + 0.157, CM.HUB);
         for (const [a, b] of [[-0.92, 0.29], [0.29, 1.47]]) {
           const edge = (z, y) => [s2 * (key(S.hw, z) - 0.036), key(S.belt, z) + y, z];
           flat3([edge(a, -0.014), edge(a, 0.012), edge(b, 0.012), edge(b, -0.014)], [s2, 0, 0], CM.HUB);
@@ -11764,7 +12016,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
 
   // src/district_roofs.js
-  function districtPlan(dv, o, nv, ns) {
+  function districtPlan(dv, o2, nv, ns) {
     const rings = [];
     function ring2(p, n) {
       const xy = [];
@@ -11773,11 +12025,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let i = 0, j = xy.length - 2; i < xy.length; j = i, i += 2) twice2 += xy[j] * xy[i + 1] - xy[i] * xy[j + 1];
       if (Math.abs(twice2) >= 2) rings.push(xy);
     }
-    ring2(o + 16, nv);
+    ring2(o2 + 16, nv);
     if (!rings.length) return null;
-    const nh = dv.getUint8(o + 3);
+    const nh = dv.getUint8(o2 + 3);
     if (nh) {
-      let p = o + 16 + 4 * nv;
+      let p = o2 + 16 + 4 * nv;
       for (let i = 0; i < ns; i++) p += 10 + 6 * dv.getUint8(p + 9) + (dv.getUint8(p + 8) & 64 ? 2 : 0);
       for (let i = 0; i < nh; i++) {
         const n = dv.getUint8(p++);
@@ -12030,8 +12282,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const half4 = double ? 2.6 : 1.35;
         if (Math.min(offset, length2 - offset) < half4 - 0.28) continue;
         const a = (y - v) * nu - (x - u) * nv + offset * cos2;
-        const o = (x - u) * nu + (y - v) * nv - offset * sin2;
-        aprons.push({ a, width: 2 * half4 * cos2, start: o + 0.04, skew: -sin2 * half4 });
+        const o2 = (x - u) * nu + (y - v) * nv - offset * sin2;
+        aprons.push({ a, width: 2 * half4 * cos2, start: o2 + 0.04, skew: -sin2 * half4 });
       }
     }
     if (front) add(wall3, front);
@@ -12056,9 +12308,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       for (let j = f2.bStart[g] + 1; j < end; j++) {
         const x = cell(f2.bx[j - 1]), X = cell(f2.bx[j]), y = cell(f2.by[j - 1]), Y = cell(f2.by[j]);
         for (let i = Math.min(x, X); i <= Math.max(x, X); i++) for (let k = Math.min(y, Y); k <= Math.max(y, Y); k++) {
-          const key3 = i * 65536 + k;
-          let bin = grid3.get(key3);
-          if (!bin) grid3.set(key3, bin = []);
+          const key4 = i * 65536 + k;
+          let bin = grid3.get(key4);
+          if (!bin) grid3.set(key4, bin = []);
           bin.push(j, radius2);
         }
       }
@@ -12093,7 +12345,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     return false;
   }
-  function yardPath(env, wall3, at2, outline, a, width, start, road, skew = 0) {
+  function yardPath(env, wall3, at2, outline, a, width, start, road, skew = 0, toWalk = false) {
     const half4 = width / 2, nu = wall3[4], nv = wall3[5];
     const edge = (sign) => {
       const origin2 = start + sign * skew + 0.1;
@@ -12104,7 +12356,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const l = edge(-1), r = edge(1);
     if (!Number.isFinite(l + r) || Math.abs(l - r) > width * 1.25 || Math.abs((l + r) * 0.5 - road) > 0.65) return null;
     const back = env.back(...at2(a, road - 0.25));
-    const raised3 = back > 0.25, setback = raised3 ? back * Math.hypot(1, (l - r) / width) - 0.15 : 0.025;
+    const raised3 = back > 0.25, level = toWalk && !raised3 && env.level ? env.level(...at2(a, road - 0.25)) : 0;
+    const setback = raised3 ? back * Math.hypot(1, (l - r) / width) - 0.15 : level > 0 ? level * Math.hypot(1, (l - r) / width) - 0.05 : 0.025;
     const left = l - setback, right = r - setback, first = start + Math.abs(skew);
     const last = Math.min(left, right), far = Math.max(left, right);
     if (last - first < 0.18) return null;
@@ -12113,12 +12366,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const count = Math.ceil((last - first) / 1.8);
     const rows2 = [];
     for (let i = 0; i <= count; i++) {
-      const o = first + (last - first) * i / count;
-      const lo2 = !i ? start - skew : i === count ? left : o;
-      const ro = !i ? start + skew : i === count ? right : o;
+      const o2 = first + (last - first) * i / count;
+      const lo2 = !i ? start - skew : i === count ? left : o2;
+      const ro = !i ? start + skew : i === count ? right : o2;
       const L2 = at2(a - half4, lo2), R2 = at2(a + half4, ro);
       if (env.occupied(...L2) || env.occupied(...R2) || env.occupied(...at2(a, (lo2 + ro) * 0.5))) return null;
-      const lift = i === count ? raised3 ? 0.12 : 0.012 : 0.06;
+      const lift = i === count ? raised3 ? 0.12 : 0.04 : 0.06;
       const yl = env.groundAt(...L2) + lift, yr = env.groundAt(...R2) + lift;
       if (!Number.isFinite(yl + yr) || Math.abs(yl - yr) > 0.18 + 0.32 * Math.hypot(width, ro - lo2)) return null;
       if (i) {
@@ -12127,38 +12380,80 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       rows2.push({ lo: lo2, ro, yl, yr });
     }
-    return { a, width, rows: rows2, first, last, road };
+    let mouth = null;
+    if (!raised3 && !(level > 0)) {
+      const run = toWalk ? 0.07 : 0.2, lo2 = left + run, ro = right + run, yl = env.groundAt(...at2(a - half4, lo2)) - 0.02, yr = env.groundAt(...at2(a + half4, ro)) - 0.02;
+      if (Math.abs(yl - rows2.at(-1).yl) < 0.15 && Math.abs(yr - rows2.at(-1).yr) < 0.15) mouth = { lo: lo2, ro, yl, yr };
+    }
+    return { a, width, rows: rows2, first, last, road, mouth };
   }
-  function deckAt(path, x, o) {
+  function walkToDrive(env, wall3, at2, outline, al, from, drives, bed = 1.8, width = 1.1) {
+    const tu = wall3[2] - wall3[0], tv = wall3[3] - wall3[1], tl = Math.hypot(tu, tv) || 1, nu = wall3[4], nv = wall3[5], h = width / 2;
+    let best = null;
+    for (const d2 of drives) {
+      const s3 = d2.a > al ? 1 : -1, gap3 = Math.abs(d2.a - al) - d2.width / 2;
+      if (gap3 > h + 0.5 && gap3 < 17 && (!best || gap3 < best.gap)) best = { d: d2, s: s3, gap: gap3 };
+    }
+    if (!best) return null;
+    const { d, s: s2, gap: gap2 } = best, t = [nu, nv], n = [s2 * tu / tl, s2 * tv / tl];
+    for (const more of [0, 1.1]) {
+      const mid = Math.max(bed + 0.12, from + 0.4) + h + more;
+      if (mid + h > d.last - 0.4 || mid - h < d.first + 0.1) continue;
+      const lay = (P2, lo2, hi2) => {
+        const rows2 = [], count = Math.max(1, Math.ceil((hi2 - lo2) / 1.6));
+        for (let i = 0; i <= count; i++) {
+          const o2 = lo2 + (hi2 - lo2) * i / count, L2 = P2(-h, o2), R2 = P2(h, o2), q = rows2.at(-1);
+          if (env.occupied(...L2) || env.occupied(...R2)) return null;
+          const yl = env.groundAt(...L2) + 0.06, yr = env.groundAt(...R2) + 0.06;
+          if (!Number.isFinite(yl + yr) || Math.abs(yl - yr) > 0.18 + 0.32 * width) return null;
+          if (q && (Math.abs(yl - q.yl) > 0.18 + 0.32 * (o2 - q.lo) || Math.abs(yr - q.yr) > 0.18 + 0.32 * (o2 - q.ro))) return null;
+          rows2.push({ lo: o2, ro: o2, yl, yr });
+        }
+        return rows2;
+      };
+      const out = (a, o2) => at2(al + a, o2), along3 = (a, o2) => at2(al + s2 * o2, mid + a);
+      const [u, v] = at2(al, 0), [x, y] = at2(al, mid);
+      if (obstructed(env, wall3, outline, u, v, h, from, mid + h) || obstructed(env, [0, 0, 0, 0, n[0], n[1]], outline, x, y, h, h, gap2)) continue;
+      if (env.trunk?.(x, y, t[0], t[1], n[0], n[1], 0, h + 0.1, gap2)) continue;
+      const A = lay(out, from, mid + h), B = A && lay(along3, h, gap2 + 0.03);
+      if (!B) continue;
+      return [
+        { at: at2, t: [tu / tl, tv / tl], n: [nu, nv], path: { a: al, width, rows: A, first: from, last: mid + h } },
+        { at: along3, t, n, path: { a: 0, width, rows: B, first: h, last: gap2 + 0.03 } }
+      ];
+    }
+    return null;
+  }
+  function deckAt(path, x, o2) {
     const t = x / path.width + 0.5, rows2 = path.rows;
     for (let i = 1; i < rows2.length; i++) {
       const p = rows2[i - 1], q = rows2[i];
-      if (o > q.lo * (1 - t) + q.ro * t) continue;
+      if (o2 > q.lo * (1 - t) + q.ro * t) continue;
       const diag = p.lo * (1 - t) + q.ro * t;
       const y = p.yl * (1 - t) + q.yr * t;
-      return y + (o - diag) * (o < diag ? (q.yr - p.yr) / (q.ro - p.ro) : (q.yl - p.yl) / (q.lo - p.lo));
+      return y + (o2 - diag) * (o2 < diag ? (q.yr - p.yr) / (q.ro - p.ro) : (q.yl - p.yl) / (q.lo - p.lo));
     }
     return NaN;
   }
   function parkingPose(path, seed) {
     const room = path.last - path.first - 5.3;
     if (room < 0) return null;
-    const o = path.first + 2.65 + seed * Math.min(6, room);
-    const l = deckAt(path, -0.79, o - 1.38), r = deckAt(path, 0.79, o - 1.38);
-    const L2 = deckAt(path, -0.79, o + 1.38), R2 = deckAt(path, 0.79, o + 1.38);
-    const cross = (r - l + R2 - L2) / 3.16, rise = (L2 - l + R2 - r) / 5.52;
-    if (!Number.isFinite(cross + rise) || Math.abs(cross) > 0.14 || Math.abs(rise) > 0.24 || Math.abs(l + R2 - r - L2) > 0.125) return null;
+    const o2 = path.first + 2.65 + seed * Math.min(6, room);
+    const l = deckAt(path, -0.79, o2 - 1.38), r = deckAt(path, 0.79, o2 - 1.38);
+    const L2 = deckAt(path, -0.79, o2 + 1.38), R2 = deckAt(path, 0.79, o2 + 1.38);
+    const cross2 = (r - l + R2 - L2) / 3.16, rise = (L2 - l + R2 - r) / 5.52;
+    if (!Number.isFinite(cross2 + rise) || Math.abs(cross2) > 0.14 || Math.abs(rise) > 0.24 || Math.abs(l + R2 - r - L2) > 0.125) return null;
     const y = (l + r + L2 + R2) / 4;
     for (const x of [-0.8, 0.8]) for (const z of [-2.31, 0, 2.31]) {
-      if (deckAt(path, x, o + z) > y + x * cross + z * rise + 0.105) return null;
+      if (deckAt(path, x, o2 + z) > y + x * cross2 + z * rise + 0.105) return null;
     }
-    return { o, y: y - 0.016, cross, rise };
+    return { o: o2, y: y - 0.016, cross: cross2, rise };
   }
   function entryLanding(env, wall3, outline, door, floor) {
     const [u, v, , , nx2, ny, len2] = wall3;
     const x = u - ny * door, y = v + nx2 * door, half4 = Math.min(1.17, door - 0.035, len2 - door - 0.035);
     if (!(half4 >= 0.99)) return null;
-    const ground = (a, o) => env.groundAt(x - ny * a + nx2 * o, y + nx2 * a + ny * o);
+    const ground = (a, o2) => env.groundAt(x - ny * a + nx2 * o2, y + nx2 * a + ny * o2);
     const base = ground(0, 0.12);
     if (!(floor - base > 0.13 && floor - base < 1.6)) return null;
     let limit2 = 4.5;
@@ -12185,11 +12480,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     let bottom = foot;
     const n = Math.ceil(end / 0.28);
     for (let j = 0; j <= n; j++) {
-      const o = j ? j * end / n : 0.035;
-      const step3 = Math.max(0, Math.ceil((o - 1.1) / 0.3 - 1e-6));
+      const o2 = j ? j * end / n : 0.035;
+      const step3 = Math.max(0, Math.ceil((o2 - 1.1) / 0.3 - 1e-6));
       for (const a of [-half4, -half4 * 0.5, 0, half4 * 0.5, half4]) {
-        const g = ground(a, o);
-        if (!Number.isFinite(g) || env.occupied(x - ny * a + nx2 * o, y + nx2 * a + ny * o) || floor - step3 * rise - g < 0.026 || j === n && Math.abs(g - foot) > 0.125) return null;
+        const g = ground(a, o2);
+        if (!Number.isFinite(g) || env.occupied(x - ny * a + nx2 * o2, y + nx2 * a + ny * o2) || floor - step3 * rise - g < 0.026 || j === n && Math.abs(g - foot) > 0.125) return null;
         bottom = Math.min(bottom, g);
       }
     }
@@ -12206,9 +12501,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     function side(sign) {
       let grass = 0, other = 0;
       for (let i = 0; i < 7; i++) {
-        const o = first + (i + 0.5) * (last - first) / 7;
+        const o2 = first + (i + 0.5) * (last - first) / 7;
         for (const reach2 of [1.36, 2.17]) {
-          const k = env.lc(...at2(a + sign * (h + reach2), o));
+          const k = env.lc(...at2(a + sign * (h + reach2), o2));
           if (k === 2 || k === 16 || k === 17) grass++;
           else if (k !== 1) other++;
         }
@@ -12221,16 +12516,74 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { mx, my, ca, sa } = env;
     return [mx + ca * u - sa * v, my + sa * u + ca * v, ca * tu - sa * tv, sa * tu + ca * tv, h, d, left, right];
   }
+  function apronRows(env, path, at2, tu, tv) {
+    const { a, width, first, last } = path, h = width * 0.5, n = Math.max(4, Math.round((last - first) / 1.2)), step3 = (last - first) / n;
+    if (width < 1.7 || last - first < 2 || !env.lc) return [];
+    const runs = (sign) => {
+      const on = [];
+      for (let i = 0; i < n; i++) on.push([1.36, 2.17].every((r) => env.lc(...at2(a + sign * (h + r), first + (i + 0.5) * step3)) === 1) ? 0 : 1);
+      const flip2 = (what, to, least, end) => {
+        for (let i = 0, j; i < n; i = j) {
+          for (j = i; j < n && on[j] === on[i]; ) j++;
+          if (on[i] === what && ((j - i) * step3 < least && (i > 0 || j < n) || end && j === n && i > 0 && (j - i) * step3 < end)) on.fill(to, i, j);
+        }
+      };
+      flip2(0, 1, 2.5, 4.5);
+      flip2(1, 0, 2.3, 0);
+      const out = [];
+      for (let i = 0, j; i < n; i = j) {
+        for (j = i; j < n && on[j] === on[i]; ) j++;
+        if (on[i]) out.push([first + i * step3, first + j * step3]);
+      }
+      return out;
+    };
+    const L2 = runs(-1), R2 = runs(1), all2 = (q) => q.length === 1 && q[0][0] === first && Math.abs(q[0][1] - last) < 1e-6, rows2 = [];
+    if ((all2(L2) || !L2.length) && (all2(R2) || !R2.length)) {
+      const row = apronEdge2(env, path, at2, tu, tv);
+      if (row && !L2.length) row[6] = 0;
+      if (row && !R2.length) row[7] = 0;
+      return row && (row[6] || row[7]) ? [{ row, first, last }] : [];
+    }
+    for (const [q, k] of [[L2, 6], [R2, 7]]) for (const [from, to] of q) {
+      const row = to - from >= 2 && apronEdge2(env, { ...path, first: from, last: to }, at2, tu, tv);
+      if (row && row[k]) {
+        row[13 - k] = 0;
+        rows2.push({ row, first: from, last: to });
+      }
+    }
+    return rows2;
+  }
   function onPaving(env, path, at2) {
     const { a, width, first, last } = path, h = width * 0.5;
     if (last - first < 2 || !env.lc) return false;
     let under2 = 0, beside = 0;
     for (let i = 0; i < 7; i++) {
-      const o = first + (i + 0.5) * (last - first) / 7;
-      for (const x of [-h * 0.5, 0, h * 0.5]) if (env.lc(...at2(a + x, o)) === 1) under2++;
-      for (const x of [-h - 2.1, -h - 1.1, h + 1.1, h + 2.1]) if (env.lc(...at2(a + x, o)) === 1) beside++;
+      const o2 = first + (i + 0.5) * (last - first) / 7;
+      for (const x of [-h * 0.5, 0, h * 0.5]) if (env.lc(...at2(a + x, o2)) === 1) under2++;
+      for (const x of [-h - 2.1, -h - 1.1, h + 1.1, h + 2.1]) if (env.lc(...at2(a + x, o2)) === 1) beside++;
     }
     return under2 >= 19 && beside >= 17;
+  }
+  function walkToPaving(env, path, at2) {
+    if (!env.lc) return path;
+    const { a, width, first, last, rows: rows2 } = path, h = width * 0.5, n = Math.floor((last - first) / 0.5), on = [];
+    const paved = (o2) => [-h - 1.3, -h * 0.5, h * 0.5, h + 1.3].every((x) => env.lc(...at2(a + x, o2)) === 1);
+    for (let i = 0; i <= n; i++) on.push(paved(first + i * 0.5) ? 1 : 0);
+    let cut = NaN;
+    for (let i = 0, all2 = on.reduce((s2, v) => s2 + v, 0); i <= n && last - first - i * 0.5 >= 4.5; all2 -= on[i++])
+      if (on[i] && all2 >= 0.75 * (n + 1 - i)) {
+        cut = first + i * 0.5;
+        break;
+      }
+    if (!(cut === cut)) return path;
+    const kept = rows2.filter((r) => Math.max(r.lo, r.ro) < cut - 0.3);
+    if (!kept.length || cut - first < 1.3) return null;
+    const y = (x) => env.groundAt(...at2(x, cut + 0.1)) + 0.04;
+    return { ...path, mouth: null, last: cut + 0.1, rows: [...kept, { lo: cut + 0.1, ro: cut + 0.1, yl: y(a - h), yr: y(a + h) }] };
+  }
+  function pathBank(env, path, at2, tu, tv, left = 1, right = 1) {
+    const { a, width, rows: rows2 } = path, first = Math.min(rows2[0].lo, rows2[0].ro), last = Math.max(rows2.at(-1).lo, rows2.at(-1).ro), [u, v] = at2(a, (first + last) / 2), { mx, my, ca, sa } = env;
+    return [mx + ca * u - sa * v, my + sa * u + ca * v, ca * tu - sa * tv, sa * tu + ca * tv, width / 2, (last - first) / 2, left ? 1 : 0, right ? 1 : 0, width > 1.7 ? 0.43 : 0.3];
   }
   var APRON_HEAD = (
     /* glsl */
@@ -12245,15 +12598,15 @@ uniform vec4 uApron[${capacity * 2}];
     const real = reg.real, id = l[k + 14];
     let pts = null, rings = null;
     if (real && id < real.n && real.off[id + 1] > real.off[id]) {
-      const dv = real.dv, o = real.base + real.off[id], nv = dv.getUint8(o);
+      const dv = real.dv, o2 = real.base + real.off[id], nv = dv.getUint8(o2);
       if (nv >= 3) {
-        const mx = reg.x0 + dv.getInt32(o + 4, true) * 0.01, my = reg.y0 + dv.getInt32(o + 8, true) * 0.01, a = dv.getInt16(o + 12, true) / 1e4;
-        const ca = Math.cos(a), sa = Math.sin(a), nh = dv.getUint8(o + 3);
+        const mx = reg.x0 + dv.getInt32(o2 + 4, true) * 0.01, my = reg.y0 + dv.getInt32(o2 + 8, true) * 0.01, a = dv.getInt16(o2 + 12, true) / 1e4;
+        const ca = Math.cos(a), sa = Math.sin(a), nh = dv.getUint8(o2 + 3);
         const all2 = [], at2 = [0];
-        for (let i = 0; i < nv; i++) all2.push(dv.getInt16(o + 16 + i * 4, true) * 0.025, dv.getInt16(o + 18 + i * 4, true) * 0.025);
+        for (let i = 0; i < nv; i++) all2.push(dv.getInt16(o2 + 16 + i * 4, true) * 0.025, dv.getInt16(o2 + 18 + i * 4, true) * 0.025);
         if (nh) {
-          let p = o + 16 + nv * 4;
-          for (let s2 = 0, ns = dv.getUint8(o + 1); s2 < ns; s2++) p += 10 + dv.getUint8(p + 9) * 6 + (dv.getUint8(p + 8) & 64 ? 2 : 0);
+          let p = o2 + 16 + nv * 4;
+          for (let s2 = 0, ns = dv.getUint8(o2 + 1); s2 < ns; s2++) p += 10 + dv.getUint8(p + 9) * 6 + (dv.getUint8(p + 8) & 64 ? 2 : 0);
           for (let h = 0; h < nh; h++) {
             const m = dv.getUint8(p);
             p += 1;
@@ -12451,10 +12804,10 @@ uniform vec4 uApron[${capacity * 2}];
         if (r && p.flat && r.flat && Math.abs(r.top - p.top) < 0.12 && p.a0 - r.a1 < 0.02) {
           r.a1 = p.a1;
           r.top = Math.max(r.top, p.top);
-        } else f2.runs.push({ a0: p.a0, a1: p.a1, top: p.top, flat: p.flat, eave: p.eave, lev: p.lev });
+        } else f2.runs.push({ a0: p.a0, a1: p.a1, top: p.top, flat: p.flat, eave: p.eave, lev: p.lev, fh: p.fh });
       }
       const main = f2.runs.reduce((m, r) => !m || r.a1 - r.a0 > m.a1 - m.a0 ? r : m, null);
-      f2.fh = main ? Math.max((main.eave - found) / main.lev, 2.2) : 0;
+      f2.fh = main ? main.fh || Math.max((main.eave - found) / main.lev, 2.2) : 0;
       at2.set(f2.i, f2);
     }
     const mitre = (f2, g) => {
@@ -12488,14 +12841,14 @@ uniform vec4 uApron[${capacity * 2}];
       M3.W[3] = -1;
     };
     const sweep = (f2, r, base, prof, ma, mb, wallUV) => {
-      const S = (o, y) => ma ? [f2.u0 + ma[0] * o, y, f2.v0 + ma[1] * o] : [f2.u0 + f2.tu * r.a0 + f2.nu * o, y, f2.v0 + f2.tv * r.a0 + f2.nw * o];
-      const E = (o, y) => mb ? [f2.u1 + mb[0] * o, y, f2.v1 + mb[1] * o] : [f2.u0 + f2.tu * r.a1 + f2.nu * o, y, f2.v0 + f2.tv * r.a1 + f2.nw * o];
+      const S = (o2, y) => ma ? [f2.u0 + ma[0] * o2, y, f2.v0 + ma[1] * o2] : [f2.u0 + f2.tu * r.a0 + f2.nu * o2, y, f2.v0 + f2.tv * r.a0 + f2.nw * o2];
+      const E = (o2, y) => mb ? [f2.u1 + mb[0] * o2, y, f2.v1 + mb[1] * o2] : [f2.u0 + f2.tu * r.a1 + f2.nu * o2, y, f2.v0 + f2.tv * r.a1 + f2.nw * o2];
       const v = (p, n, a, s3) => M3.v(p[0], p[1], p[2], n[0], n[1], n[2], a, s3);
       let s2 = 0;
       for (let k = 0; k + 1 < prof.length; k++) {
-        const [o, y] = prof[k], [O, Y] = prof[k + 1], l = Math.hypot(O - o, Y - y), n = [f2.nu * (Y - y) / l, (o - O) / l, f2.nw * (Y - y) / l];
+        const [o2, y] = prof[k], [O, Y] = prof[k + 1], l = Math.hypot(O - o2, Y - y), n = [f2.nu * (Y - y) / l, (o2 - O) / l, f2.nw * (Y - y) / l];
         const t0 = wallUV ? base + y - y0 : s2, t1 = wallUV ? base + Y - y0 : s2 + l;
-        M3.quad(v(S(o, base + y), n, r.a0, t0), v(E(o, base + y), n, r.a1, t0), v(E(O, base + Y), n, r.a1, t1), v(S(O, base + Y), n, r.a0, t1));
+        M3.quad(v(S(o2, base + y), n, r.a0, t0), v(E(o2, base + y), n, r.a1, t0), v(E(O, base + Y), n, r.a1, t1), v(S(O, base + Y), n, r.a0, t1));
         s2 += l;
       }
       const out = prof.filter((p) => p[0] >= 0), inn = prof.filter((p) => p[0] < 0);
@@ -12515,7 +12868,7 @@ uniform vec4 uApron[${capacity * 2}];
       }
     };
     const strip = (f2, x0, x1, b, t, d, under2) => {
-      const q = (x, o, h, n2, uu) => M3.v(f2.u0 + f2.tu * x + f2.nu * o, y0 + h, f2.v0 + f2.tv * x + f2.nw * o, n2[0], n2[1], n2[2], uu, h);
+      const q = (x, o2, h, n2, uu) => M3.v(f2.u0 + f2.tu * x + f2.nu * o2, y0 + h, f2.v0 + f2.tv * x + f2.nw * o2, n2[0], n2[1], n2[2], uu, h);
       const n = [f2.nu, 0, f2.nw];
       M3.quad(q(x0, d, b, n, x0), q(x1, d, b, n, x1), q(x1, d, t, n, x1), q(x0, d, t, n, x0));
       if (under2) {
@@ -12591,7 +12944,7 @@ uniform vec4 uApron[${capacity * 2}];
           swept(Y, [[0, -0.34 * k], [0.1, -0.34 * k], [0.1, -0.2 * k], [0, -0.15 * k]]);
           foot -= 0.34 * k;
         }
-        const fh = Math.max((r.eave - found) / r.lev, 2.2);
+        const fh = r.fh || Math.max((r.eave - found) / r.lev, 2.2);
         if (f2.shop && r.lev > 1 && fh > 2.9 && (L2 > 0.45 * f2.len || Math.abs(fh - f2.fh) < 0.15)) {
           paint2(metal);
           swept(y0 + found + fh, [[0, -0.27], [0.045, -0.27], [0.045, -0.16], [0.2, -0.07], [0.24, 0], [0.24, 0.045], [0, 0.1]]);
@@ -12686,12 +13039,26 @@ uniform vec4 uApron[${capacity * 2}];
   // src/section_fit.js
   var REACH = 0.56;
   var LONG = 1.1;
+  var FAR2 = 3.5;
+  var WIDE2 = 250;
   var PARALLEL = 0.9962;
   var PAST = 0.06;
   var roof = (pl, u, v) => {
     let h = Infinity;
     for (const q of pl) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
     return h;
+  };
+  var covers = (sc, u, v, e = 0) => {
+    const x = sc[5] * u + sc[6] * v, y = sc[5] * v - sc[6] * u;
+    return x > sc[0] - e && x < sc[2] + e && y > sc[1] - e && y < sc[3] + e;
+  };
+  var areaOf = (R2) => {
+    let a = 0;
+    for (let i = 0, n = R2.length; i < n; i += 3) {
+      const j = (i + 3) % n;
+      a += R2[i] * R2[j + 1] - R2[j] * R2[i + 1];
+    }
+    return Math.abs(a) / 2;
   };
   function toWalls(sc, rings) {
     const [x0, y0, x1, y1, , c2, s2] = sc, out = [0, 0, 0, 0];
@@ -12747,7 +13114,95 @@ uniform vec4 uApron[${capacity * 2}];
         else H[k] = L2[k + 2] - 0.02;
       }
     }
+    if (rings.length && areaOf(rings[0]) >= WIDE2) fill(secs, rings[0], low);
     return low;
+  }
+  function fill(secs, R2, low) {
+    const n = R2.length / 3, had = secs.length, base = Math.max(low - 0.15, 2.2);
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, au = R2[i * 3], av = R2[i * 3 + 1], l = Math.hypot(R2[j * 3] - au, R2[j * 3 + 1] - av);
+      if (l < 0.8) continue;
+      const tu = (R2[j * 3] - au) / l, tv = (R2[j * 3 + 1] - av) / l, K = Math.ceil(l / 0.5);
+      const bare = (x) => {
+        const u = au + tu * x - tv * PAST, v = av + tv * x + tu * PAST;
+        for (let q = 0; q < had; q++) if (covers(secs[q], u, v, 0.03)) return false;
+        return true;
+      };
+      const behind = (x) => {
+        for (let d = 0.1; d <= FAR2; d += 0.1) {
+          const u = au + tu * x - tv * d, v = av + tv * x + tu * d;
+          let best = null, h = -Infinity;
+          for (let q = 0; q < had; q++) if (covers(secs[q], u, v)) {
+            const g = roof(secs[q][4], u, v);
+            if (g > h) {
+              h = g;
+              best = secs[q];
+            }
+          }
+          if (best) return h > base + 0.3 && roof(best[4], au + tu * x, av + tv * x) > base + 0.3 ? [best, d] : null;
+        }
+        return null;
+      };
+      const edge = (x, y) => {
+        const at2 = bare(x);
+        let a = x, b = y;
+        for (let q = 0; q < 7; q++) {
+          const m = (a + b) / 2;
+          if (bare(m) === at2) a = m;
+          else b = m;
+        }
+        return (a + b) / 2;
+      };
+      let run = null;
+      const put2 = (to) => {
+        const { sc, from, deep } = run, x = tu * au + tv * av, y = tu * av - tv * au;
+        if (to - from > 0.3) secs.push([x + from, y - PAST, x + to, y + deep + 0.2, sc[4].slice(), tu, tv, sc[7]]);
+        run = null;
+      };
+      for (let k = 0; k < K; k++) {
+        const x = (k + 0.5) * l / K, open = bare(x), was = k ? bare(x - l / K) : false, b = open ? behind(x) : null;
+        if (run && (!b || b[0] !== run.sc)) put2(open ? x - 0.5 * l / K : edge(x - l / K, x));
+        if (!b) continue;
+        if (!run) run = { sc: b[0], from: k === 0 ? 0 : was ? x - 0.5 * l / K : edge(x - l / K, x), deep: 0 };
+        run.deep = Math.max(run.deep, b[1]);
+      }
+      if (run) put2(l);
+    }
+  }
+  function shownAlong(secs, pl, u0, v0, u1, v1, inPlan = null) {
+    if (secs.length < 2 && !inPlan) return [[0, 1]];
+    const du = u1 - u0, dv = v1 - v0, len2 = Math.hypot(du, dv), iu = -dv / len2 * 0.06, iv = du / len2 * 0.06, own = secs.findIndex((sc) => sc[4] === pl);
+    const shown = (t) => {
+      const u = u0 + du * t, v = v0 + dv * t, h = roof(pl, u, v), hi2 = roof(pl, u + iu, v + iv);
+      if (inPlan && !inPlan(u - iu, v - iv)) return false;
+      for (let i = 0; i < secs.length; i++) {
+        if (i === own) continue;
+        const pq = secs[i][4];
+        if (covers(secs[i], u + iu, v + iv)) {
+          const g = roof(pq, u + iu, v + iv);
+          if (g > hi2 + 5e-3 || g > hi2 - 5e-3 && i < own) return false;
+        }
+        if (covers(secs[i], u - iu, v - iv) && covers(secs[i], u, v, 0.01) && roof(pq, u, v) > h - 5e-3) return false;
+      }
+      return true;
+    };
+    const n = Math.max(2, Math.ceil(len2 / 0.4)), out = [];
+    let was = shown(0.5 / n), from = was ? 0 : -1;
+    for (let k = 1; k < n; k++) {
+      const now = shown((k + 0.5) / n);
+      if (now === was) continue;
+      let a = (k - 0.5) / n, b = (k + 0.5) / n;
+      for (let q = 0; q < 7; q++) {
+        const m = (a + b) / 2;
+        if (shown(m) === was) a = m;
+        else b = m;
+      }
+      if (was) out.push([from, (a + b) / 2]);
+      else from = (a + b) / 2;
+      was = now;
+    }
+    if (was) out.push([from, 1]);
+    return out;
   }
 
   // src/porch_plan.js
@@ -12821,7 +13276,7 @@ uniform vec4 uApron[${capacity * 2}];
     for (const c2 of occupied) candidates.push(c2 - 0.798, c2 + 0.798);
     return candidates.filter(fits).sort((u, v) => Math.abs(u - x) - Math.abs(v - x))[0];
   }
-  function chair(M3, first, A, B, y, kind, enabled) {
+  function chair2(M3, first, A, B, y, kind, enabled) {
     const x = M3.ox + M3.ux * A[0] + M3.vx * A[1], z = M3.oz + M3.uz * A[0] + M3.vz * A[1];
     for (let i = first; i < M3.n; i++) {
       const j = 4 * i;
@@ -12901,23 +13356,23 @@ uniform vec4 uApron[${capacity * 2}];
     if (n <= 0) return null;
     const out = new Float32Array(n * 16), b = reg.b;
     for (let i = 0; i < n; i++) {
-      const o = (a + i) * BREC, k = i * 16;
-      out[k] = reg.x0 + (b[o] | b[o + 1] << 8) * 0.2;
-      out[k + 1] = reg.y0 + (b[o + 2] | b[o + 3] << 8) * 0.2;
-      const wq = b[o + 4] / 16, dq = b[o + 5] / 16, hq = b[o + 7] / 16;
+      const o2 = (a + i) * BREC, k = i * 16;
+      out[k] = reg.x0 + (b[o2] | b[o2 + 1] << 8) * 0.2;
+      out[k + 1] = reg.y0 + (b[o2 + 2] | b[o2 + 3] << 8) * 0.2;
+      const wq = b[o2 + 4] / 16, dq = b[o2 + 5] / 16, hq = b[o2 + 7] / 16;
       out[k + 2] = wq * wq;
       out[k + 3] = dq * dq;
-      out[k + 4] = b[o + 6] / 256 * Math.PI;
+      out[k + 4] = b[o2 + 6] / 256 * Math.PI;
       out[k + 5] = hq * hq;
-      const cb = b[o + 8], lb = b[o + 9];
+      const cb = b[o2 + 8], lb = b[o2 + 9];
       out[k + 6] = cb & 15;
       out[k + 7] = cb >> 4 & 3;
       out[k + 8] = cb >> 6 & 3;
       out[k + 9] = lb & 63;
       out[k + 10] = lb >> 6 & 1;
       out[k + 11] = lb >> 7 & 1;
-      out[k + 12] = b[o + 10] & 7;
-      out[k + 13] = b[o + 11];
+      out[k + 12] = b[o2 + 10] & 7;
+      out[k + 13] = b[o2 + 11];
       out[k + 14] = a + i;
       out[k + 15] = reg.roof ? reg.roof[a + i] : 0;
     }
@@ -12952,6 +13407,7 @@ uniform vec4 uApron[${capacity * 2}];
       this.M = [0, 0, 0, 0];
       this.C = [0, 0, 0];
       this.K = [0, 0, 0, 0];
+      this.S = [0, 0, 0, 0];
       this.J = [0, 0, 0, 0];
       this.T = [0, 0, 0, 0];
       this.anyLay = false;
@@ -12998,28 +13454,28 @@ uniform vec4 uApron[${capacity * 2}];
     // by mistake) would wrap past 127 and point somewhere else, and tri() winds the triangles by it
     v(pu, py, pv, nu, ny, nv, tu, tv) {
       if (this.n === this.cap) this.grow();
-      const i = this.n++, p = this.pos, q = this.nor, o = i * 4, o3 = i * 3, ux = this.ux, uz = this.uz, vx = this.vx, vz = this.vz, uv = this.uv, c2 = this.c, C3 = this.C;
+      const i = this.n++, p = this.pos, q = this.nor, o2 = i * 4, o3 = i * 3, ux = this.ux, uz = this.uz, vx = this.vx, vz = this.vz, uv = this.uv, c2 = this.c, C3 = this.C;
       p[o3] = this.ox + ux * pu + vx * pv;
       p[o3 + 1] = this.oy + py;
       p[o3 + 2] = this.oz + uz * pu + vz * pv;
       const wx = ux * nu + vx * nv, wz = uz * nu + vz * nv, nl = 127 / (Math.hypot(wx, ny, wz) || 1);
-      q[o] = Math.round(wx * nl);
-      q[o + 1] = Math.round(ny * nl);
-      q[o + 2] = Math.round(wz * nl);
+      q[o2] = Math.round(wx * nl);
+      q[o2 + 1] = Math.round(ny * nl);
+      q[o2 + 2] = Math.round(wz * nl);
       uv[i * 2] = tu;
       uv[i * 2 + 1] = tv;
       c2[o3] = C3[0];
       c2[o3 + 1] = C3[1];
       c2[o3 + 2] = C3[2];
-      put4(this.w, o, this.W);
-      put4(this.m, o, this.M);
-      put4(this.k, o, this.K);
-      put4(this.j, o, this.J);
-      put4(this.t, o, this.T);
-      put4(this.dd, o, this.D);
+      put4(this.w, o2, this.W);
+      put4(this.m, o2, this.M);
+      put4(this.k, o2, this.M[0] === 0 ? this.S : this.K);
+      put4(this.j, o2, this.J);
+      put4(this.t, o2, this.T);
+      put4(this.dd, o2, this.D);
       for (let k = 0; k < this.packs; k++) {
         const to = this.rows[k], L2 = this.L;
-        for (let j = 0; j < 4; j++) to[o + j] = L2[4 * k + j];
+        for (let j = 0; j < 4; j++) to[o2 + j] = L2[4 * k + j];
       }
       return i;
     }
@@ -13069,8 +13525,8 @@ uniform vec4 uApron[${capacity * 2}];
   function putCar(M3, setM, variant, cu, cv, nu, nv, sign, pose) {
     if (!CARS) CARS = [carMesh(0, 0), carMesh(1, 0)];
     const m = CARS[variant], P2 = m.pos, N3 = m.nor, ix = [0, 0, 0];
-    const { y: cy, cross, rise } = pose, il = 1 / Math.hypot(1, cross, rise), fo = sign / Math.hypot(1, rise);
-    const uu = (nv * cross - nu * rise) * il, uy = il, uv = (-nu * cross - nv * rise) * il;
+    const { y: cy, cross: cross2, rise } = pose, il = 1 / Math.hypot(1, cross2, rise), fo = sign / Math.hypot(1, rise);
+    const uu = (nv * cross2 - nu * rise) * il, uy = il, uv = (-nu * cross2 - nv * rise) * il;
     const fu = nu * fo, fy = rise * fo, fv = nv * fo;
     const ru = uy * fv - uv * fy, ry = uv * fu - uu * fv, rv = uu * fy - uy * fu;
     const start = M3.ni;
@@ -13182,9 +13638,9 @@ uniform vec4 uApron[${capacity * 2}];
     for (const pc of pieces2) {
       if (pc.a1 <= a || pc.a0 >= b) continue;
       if (pc.a0 > end + 1e-3 || pc.open) return null;
-      const fh = Math.max((pc.eave - found) / pc.lev, 2.2);
+      const fh = pc.fh || Math.max((pc.eave - found) / pc.lev, 2.2);
       const glass = cls === CLS.TOWER || mat === 3 || mat === 7;
-      const pane = shop || glass ? Math.min(fh - 0.75, 2.9) : cls === CLS.CIVIC ? 2.7 : cls === CLS.RETAIL ? fh * 0.74 : 2.45;
+      const pane = shop || glass ? Math.min(fh - 0.75, 2.9, pc.fh ? pc.eave - found - 0.75 : 9) : cls === CLS.CIVIC ? 2.7 : cls === CLS.RETAIL ? fh * 0.74 : 2.45;
       head = Math.max(head, pane);
       top = Math.min(top, pc.eave);
       if (glass && !shop) top = Math.min(top, found + fh);
@@ -13252,9 +13708,9 @@ uniform vec4 uApron[${capacity * 2}];
       for (let wi = 0; wi < walls.length; wi++) {
         const [u02, v02, u12, v12, nu2, nv2, len3] = walls[wi];
         if (len3 < 2.8 || cls === CLS.RETAIL && wi !== front) continue;
-        const du2 = (u12 - u02) / len3, dv2 = (v12 - v02) / len3, t = (pu - u02) * du2 + (pv - v02) * dv2, o = (pu - u02) * nu2 + (pv - v02) * nv2;
-        if (t < 0.3 || t > len3 - 0.3 || o < -2.5 || o > 8) continue;
-        const sc = Math.abs(o - 2);
+        const du2 = (u12 - u02) / len3, dv2 = (v12 - v02) / len3, t = (pu - u02) * du2 + (pv - v02) * dv2, o2 = (pu - u02) * nu2 + (pv - v02) * nv2;
+        if (t < 0.3 || t > len3 - 0.3 || o2 < -2.5 || o2 > 8) continue;
+        const sc = Math.abs(o2 - 2);
         if (sc < bs) {
           bs = sc;
           best = wi;
@@ -13357,7 +13813,7 @@ uniform vec4 uApron[${capacity * 2}];
       if (!band2 || band2.head < 2.2 || band2.top < found + band2.head + 1) continue;
       const yt = pieces2[0].y0 + found + band2.head + 0.5, yf = yt - 0.75, yv = yf - 0.22;
       {
-        const P2 = (a, o, y) => [p0u + tu * a + nu * o, y, p0v + tv * a + nv * o];
+        const P2 = (a, o2, y) => [p0u + tu * a + nu * o2, y, p0v + tv * a + nv * o2];
         const w0 = P2(a0, 0.02, yt), w1 = P2(a1, 0.02, yt), f0 = P2(a0, 1.1, yf), f1 = P2(a1, 1.1, yf), v0 = P2(a0, 1.1, yv), v1 = P2(a1, 1.1, yv);
         const sl = Math.hypot(1.08, 0.75), ny = 1.08 / sl, nn = 0.75 / sl, wdt = a1 - a0;
         const q = (A, n, uu, vv) => M3.v(A[0], A[1], A[2], n[0], n[1], n[2], uu, vv);
@@ -13535,7 +13991,7 @@ uniform vec4 uApron[${capacity * 2}];
       M3.face([-w / 2, He, -d / 2], [w / 2, He, -d / 2], [w / 2, He, d / 2], [-w / 2, He, d / 2], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
       if (cls === CLS.TRIPLE || cls === CLS.ROW) {
         setM(MAT.TRIM);
-        const o = 0.38, a = w / 2 + o, b = d / 2 + o;
+        const o2 = 0.38, a = w / 2 + o2, b = d / 2 + o2;
         M3.box(-a, a, He - 0.42, He + 0.12, -b, b, 51 | 8);
         setM(MAT.FLATROOF);
         M3.face([-a, He + 0.12, -b], [a, He + 0.12, -b], [a, He + 0.12, b], [-a, He + 0.12, b], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
@@ -13670,7 +14126,7 @@ uniform vec4 uApron[${capacity * 2}];
     const pw = a1 - a0, rl = yd && yd.railing !== 255 ? yd.railing : -1, metalPosts = !!yd && yd.posts === 4;
     const wbox = wallBox(M3, p0u, p0v, tu, tv, nu, nv);
     const steps2 = stepAl === stepAl;
-    const point2 = (al, o) => [p0u + tu * al + nu * o, p0v + tv * al + nv * o];
+    const point2 = (al, o2) => [p0u + tu * al + nu * o2, p0v + tv * al + nv * o2];
     const side = nu * tv - nv * tu > 0 ? 1 : -1;
     const planSeed = M3.M[3] & 255;
     const np = Math.max(2, Math.round(pw / 2.6) + 1), ph = metalPosts ? 0.035 : 0.08;
@@ -13699,7 +14155,7 @@ uniform vec4 uApron[${capacity * 2}];
         const i2 = M3.v(q1[0], g1, q1[1], n[0], 0, n[1], ln, 0.95), i3 = M3.v(q0[0], g1, q0[1], n[0], 0, n[1], 0, 0.95);
         M3.quad(i0, i1, i2, i3);
       };
-      const Q = (al, o) => [p0u + tu * al + nu * o, p0v + tv * al + nv * o];
+      const Q = (al, o2) => [p0u + tu * al + nu * o2, p0v + tv * al + nv * o2];
       skirt(Q(a0, dep - 0.04), Q(a1, dep - 0.04), [nu, nv]);
       skirt(Q(a0 + 0.02, 0), Q(a0 + 0.02, dep), [-tu, -tv]);
       skirt(Q(a1 - 0.02, 0), Q(a1 - 0.02, dep), [tu, tv]);
@@ -13767,7 +14223,7 @@ uniform vec4 uApron[${capacity * 2}];
           wbox(ac + 0.23, ac + 0.27, oc - 0.24, oc + 0.24, fy, fy + 0.64, 63);
           const sx2 = seatSite(ac, a0, a1, lv === 0 && steps2 ? stepAl : NaN, seated);
           if (sx2 !== void 0) seated.push(sx2);
-          chair(M3, first, point2(sx2 ?? ac, oc), point2(sx2 ?? ac, oc + 1), fy, kind, sx2 !== void 0);
+          chair2(M3, first, point2(sx2 ?? ac, oc), point2(sx2 ?? ac, oc + 1), fy, kind, sx2 !== void 0);
         }
         M3.W[0] = pw;
       }
@@ -13785,7 +14241,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     setM(MAT.ROOF);
     const o1 = dep + 0.28;
-    const q = (al, o, y) => [p0u + tu * al + nu * o, y, p0v + tv * al + nv * o];
+    const q = (al, o2, y) => [p0u + tu * al + nu * o2, y, p0v + tv * al + nv * o2];
     const pr = yd && yd.porchRoof !== 255 ? yd.porchRoof : 1, xa = a0 - 0.2, xb = a1 + 0.2, ye = roofY + 0.12;
     const tri3 = (A, Bq, C3) => {
       const ax2 = Bq[0] - A[0], ay = Bq[1] - A[1], az2 = Bq[2] - A[2], bx = C3[0] - A[0], by = C3[1] - A[1], bz = C3[2] - A[2];
@@ -13868,27 +14324,27 @@ uniform vec4 uApron[${capacity * 2}];
         rc = Math.cos(r);
         rs = Math.sin(r);
       }
-      let sl = Infinity, sh = -Infinity;
+      let sl = Infinity, sh2 = -Infinity;
       for (const [qu, qv] of [[x0, yy0], [x1, yy0], [x1, yy1], [x0, yy1]]) {
         const u = rc * qu - rs * qv, v = rs * qu + rc * qv;
         let h = Infinity;
         for (const q of pl) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
         sl = Math.min(sl, h);
-        sh = Math.max(sh, h);
+        sh2 = Math.max(sh2, h);
       }
-      if (sh < 0.5) continue;
+      if (sh2 < 0.5) continue;
       secs.push([x0, yy0, x1, yy1, pl, rc, rs, sl]);
       if (sl < low) low = sl;
     }
     return { secs, low, end: p };
   }
-  function fittedSections(dv, o) {
-    const nv = dv.getUint8(o), nh = dv.getUint8(o + 3), ring2 = (q, n) => {
+  function fittedSections(dv, o2) {
+    const nv = dv.getUint8(o2), nh = dv.getUint8(o2 + 3), ring2 = (q, n) => {
       const R2 = [];
       for (let i = 0; i < n; i++, q += 4) R2.push(dv.getInt16(q, true) * 0.025, dv.getInt16(q + 2, true) * 0.025, 0);
       return R2;
     };
-    const parsed = readSections(dv, o + 16 + 4 * nv, dv.getUint8(o + 1)), rings = [ring2(o + 16, nv)];
+    const parsed = readSections(dv, o2 + 16 + 4 * nv, dv.getUint8(o2 + 1)), rings = [ring2(o2 + 16, nv)];
     let p = parsed.end;
     for (let h = 0; h < nh; h++) {
       const n = dv.getUint8(p), H = ring2(p + 1, n);
@@ -13941,16 +14397,16 @@ uniform vec4 uApron[${capacity * 2}];
   function frontOf(reg, id, B, k, roof2 = null) {
     const fs = featsOf(reg, id);
     if (!fs) return null;
-    for (const [kind, o, n] of fs) {
+    for (const [kind, o2, n] of fs) {
       if (kind !== 4 || n < 21) continue;
-      const dv = reg.hf.dv, cx = B[k], cy = B[k + 1], info2 = dv.getUint8(o + 8);
+      const dv = reg.hf.dv, cx = B[k], cy = B[k + 1], info2 = dv.getUint8(o2 + 8);
       const F = {
-        L: [cx + dv.getInt16(o, true) * 0.01, cy + dv.getInt16(o + 2, true) * 0.01],
-        R: [cx + dv.getInt16(o + 4, true) * 0.01, cy + dv.getInt16(o + 6, true) * 0.01],
+        L: [cx + dv.getInt16(o2, true) * 0.01, cy + dv.getInt16(o2 + 2, true) * 0.01],
+        R: [cx + dv.getInt16(o2 + 4, true) * 0.01, cy + dv.getInt16(o2 + 6, true) * 0.01],
         face: info2 & 3,
         gable: (info2 & 4) !== 0,
         storeys: info2 >> 4,
-        porch: dv.getUint8(o + 9),
+        porch: dv.getUint8(o2 + 9),
         // Standard house windows have a 46 cm half sash and 8.5 cm frame.
         // Keep the wider row house and curtain wall treatments separate.
         rowSash: B[k + 6] === 14 && B[k + 12] !== 3 && B[k + 12] !== 7,
@@ -13960,22 +14416,22 @@ uniform vec4 uApron[${capacity * 2}];
         entrySteps: 250,
         stoneEntry: B[k + 6] >= 14 && [1, 2, 6].includes(B[k + 12]),
         sashSteps: (B[k + 6] <= 3 || B[k + 6] === 15) && B[k + 12] !== 3 && B[k + 12] !== 7 ? 250 : 0,
-        pf: dv.getUint8(o + 10) / 250,
-        pt: dv.getUint8(o + 11) / 250,
-        gcol: dv.getUint16(o + 12, true),
+        pf: dv.getUint8(o2 + 10) / 250,
+        pt: dv.getUint8(o2 + 11) / 250,
+        gcol: dv.getUint16(o2 + 12, true),
         doors: null,
         win: null,
         attic: null,
         gar: null
       };
-      let q = o + 20;
+      let q = o2 + 20;
       const take = (c3) => {
         const a = [];
         for (let i = 0; i < c3; i++) a.push(dv.getUint8(q++) / 250);
         return a;
       };
       const c2 = [];
-      for (let i = 0; i < 6; i++) c2.push(dv.getUint8(o + 14 + i));
+      for (let i = 0; i < 6; i++) c2.push(dv.getUint8(o2 + 14 + i));
       F.doors = take(c2[0]);
       F.win = [take(c2[1]), take(c2[2]), take(c2[3])];
       F.attic = take(c2[4]);
@@ -13991,7 +14447,7 @@ uniform vec4 uApron[${capacity * 2}];
       F.dorm = [];
       F.awn = [];
       let e = q + 1;
-      const end = o + n;
+      const end = o2 + n;
       if (e < end) {
         const nb = dv.getUint8(e++);
         for (let i = 0; i < nb && e + 3 <= end; i++, e += 3) F.bays.push([dv.getUint8(e) / 250, dv.getUint8(e + 1) / 250, dv.getUint8(e + 2)]);
@@ -14464,17 +14920,18 @@ uniform vec4 uApron[${capacity * 2}];
   function styleOf(reg, id) {
     const fs = featsOf(reg, id);
     if (fs) {
-      for (const [kind, o, n] of fs) if (kind === 3 && n >= 1) return reg.hf.dv.getUint8(o);
+      for (const [kind, o2, n] of fs) if (kind === 3 && n >= 1) return reg.hf.dv.getUint8(o2);
     }
     return 0;
   }
+  var NO_STOREYS = [0, 0, 0, 0];
   var SPLIT_FLOOR = 1.25;
   var gb = (yd) => yd && yd.grilles >= 1 && yd.grilles <= 3 ? yd.grilles << 7 : 0;
   function yardOf(reg, id) {
     const fs = featsOf(reg, id);
-    if (fs) for (const [kind, o, n] of fs) {
+    if (fs) for (const [kind, o2, n] of fs) {
       if (kind !== 5 || n < 4) continue;
-      const dv = reg.hf.dv, b = (i) => i < n ? dv.getUint8(o + i) : 255;
+      const dv = reg.hf.dv, b = (i) => i < n ? dv.getUint8(o2 + i) : 255;
       return { fence: b(0), mailbox: b(1), shrubs: b(2), drive: b(3), porchRoof: b(4), posts: b(5), railing: b(6), solar: b(7), grilles: b(8) };
     }
     return null;
@@ -14492,8 +14949,8 @@ uniform vec4 uApron[${capacity * 2}];
     let type = -1;
     const fs = featsOf(reg, id);
     if (fs) {
-      for (const [kind, o, n] of fs) if (kind === 2) {
-        type = n >= 1 ? reg.hf.dv.getUint8(o) & 3 : 0;
+      for (const [kind, o2, n] of fs) if (kind === 2) {
+        type = n >= 1 ? reg.hf.dv.getUint8(o2) & 3 : 0;
         break;
       }
     }
@@ -14528,14 +14985,14 @@ uniform vec4 uApron[${capacity * 2}];
       const top = floor - i * rise;
       boxes(door - half4, door + half4, first, 1.1 + i * 0.3, bottom, top, 23);
     }
-    const at2 = (al, o) => [u - ny * al + nx2 * o, v + nx2 * al + ny * o];
+    const at2 = (al, o2) => [u - ny * al + nx2 * o2, v + nx2 * al + ny * o2];
     if (count > 1) member(M3, at2(door, 1.1), at2(door, end), floor, -rise * (count - 1), STEPS, count - 1, half4 * 2);
     if (count > 3) {
       setM(MAT.RAIL);
       M3.W[0] = 0;
       for (const sign of [-1, 1]) {
         const a = door + sign * (half4 - 0.04);
-        const vertex = (o, h, t) => M3.v(u - ny * a + nx2 * o, h + t, v + nx2 * a + ny * o, -sign * ny, 0, sign * nx2, o, t);
+        const vertex = (o2, h, t) => M3.v(u - ny * a + nx2 * o2, h + t, v + nx2 * a + ny * o2, -sign * ny, 0, sign * nx2, o2, t);
         const rail = (p, q, h, H) => {
           M3.quad(vertex(p, h, 0), vertex(q, H, 0), vertex(q, H, 0.96), vertex(p, h, 0.96));
           if (member(M3, at2(a, p), at2(a, q), h, H - h, STAIR, METAL2 | RIGHT, H === h ? 0 : count - 1)) replaceRail(M3);
@@ -14574,7 +15031,7 @@ uniform vec4 uApron[${capacity * 2}];
       walkFrom = porchAt(M3, setM, p0u, p0v, tu, tv, nu, nv, a0, a1, dep, floorY, floorY + decks * fh - 0.25, yb, du, decks, fh, yd, env);
       pSpan = [a0, a1];
     } else if (found > 0.2 && (len2 > 2.5 || lay?.narrowEntry)) {
-      const ground = (al, o) => env ? env.groundAt(p0u + tu * al + nu * o, p0v + tv * al + nv * o) : yb + 0.6;
+      const ground = (al, o2) => env ? env.groundAt(p0u + tu * al + nu * o2, p0v + tv * al + nv * o2) : yb + 0.6;
       const edge = stairClearance(env, p0u + tu * du, p0v + tv * du, tu, tv, nu, nv, 0.8, 6.5);
       const { bottom, height: H, steps: tr, rise, turn, land, tread, reach: reach2 } = stairPlan(floorY, yb, du, len2, edge, ground);
       const run = tr * tread;
@@ -14624,31 +15081,31 @@ uniform vec4 uApron[${capacity * 2}];
       }
       if (open && run > 0.08 && (!turn || land > 0.38)) {
         const along3 = turn || 1, width = turn ? land - 0.15 : 1.6;
-        const unit2 = turn ? [tu * along3, 0, tv * along3] : [nu, 0, nv];
-        const cross = turn ? [nu, 0, nv] : [tu, 0, tv], up = [0, 1, 0];
+        const unit3 = turn ? [tu * along3, 0, tv * along3] : [nu, 0, nv];
+        const cross2 = turn ? [nu, 0, nv] : [tu, 0, tv], up = [0, 1, 0];
         const origin2 = turn ? du + turn * 0.8 : du - 0.8, out = turn ? 0.05 : land;
         const point2 = (x, z, y) => [
-          p0u + tu * origin2 + nu * out + x * unit2[0] + z * cross[0],
+          p0u + tu * origin2 + nu * out + x * unit3[0] + z * cross2[0],
           y,
-          p0v + tv * origin2 + nv * out + x * unit2[2] + z * cross[2]
+          p0v + tv * origin2 + nv * out + x * unit3[2] + z * cross2[2]
         ];
         const t0 = floorY - 0.028, t1 = bottom + rise - 0.028;
         const depth3 = Math.max(0.29, rise + 0.115);
-        const floorN = [-(t0 - t1) * unit2[0], -run, -(t0 - t1) * unit2[2]].map((v) => v / Math.hypot(run, t0 - t1));
+        const floorN = [-(t0 - t1) * unit3[0], -run, -(t0 - t1) * unit3[2]].map((v) => v / Math.hypot(run, t0 - t1));
         for (const lo2 of [0.025, width - 0.159]) {
           const hi2 = lo2 + 0.134;
           const p = point2(0, lo2, t0 - depth3), q = point2(run, lo2, t1 - depth3), r = point2(run, hi2, t1 - depth3), s2 = point2(0, hi2, t0 - depth3);
           const a = point2(0, lo2, t0), b = point2(run, lo2, t1), c2 = point2(run, hi2, t1), d = point2(0, hi2, t0);
-          M3.face(p, q, b, a, cross.map((x) => -x), unit2, up);
-          M3.face(s2, r, c2, d, cross, unit2, up);
-          M3.face(p, q, r, s2, floorN, unit2, cross);
-          M3.face(a, b, c2, d, floorN.map((x) => -x), unit2, cross);
-          M3.face(q, r, c2, b, unit2, cross, up);
+          M3.face(p, q, b, a, cross2.map((x) => -x), unit3, up);
+          M3.face(s2, r, c2, d, cross2, unit3, up);
+          M3.face(p, q, r, s2, floorN, unit3, cross2);
+          M3.face(a, b, c2, d, floorN.map((x) => -x), unit3, cross2);
+          M3.face(q, r, c2, b, unit3, cross2, up);
         }
       }
       walkFrom = turn ? 0.1 : reach2;
       if (turn) walkAl = du + turn * (0.8 + run + 0.62);
-      const Q = (al, o) => [p0u + tu * al + nu * o, p0v + tv * al + nv * o];
+      const Q = (al, o2) => [p0u + tu * al + nu * o2, p0v + tv * al + nv * o2];
       const masonry = brickCore(cls, mat, env);
       if (tr > 0 && run / tr > 0.075 && !lip) {
         if (!turn) member(M3, Q(du, land), Q(du, reach2), floorY, -tr * rise, STEPS, tr, 1.6);
@@ -14691,9 +15148,9 @@ uniform vec4 uApron[${capacity * 2}];
         }
         if (brickCore(cls, mat, env)) {
           setM(MAT.CARDARK);
-          const post3 = (a, o, y) => {
-            wbox(a - 0.034, a + 0.034, o - 0.034, o + 0.034, y - 0.14, y + 0.97, 55);
-            wbox(a - 0.056, a + 0.056, o - 0.056, o + 0.056, y + 0.94, y + 1.006, 55);
+          const post3 = (a, o2, y) => {
+            wbox(a - 0.034, a + 0.034, o2 - 0.034, o2 + 0.034, y - 0.14, y + 0.97, 55);
+            wbox(a - 0.056, a + 0.056, o2 - 0.056, o2 + 0.056, y + 0.94, y + 1.006, 55);
           };
           if (turn) {
             post3(du - turn * 0.78, land - 0.02, floorY);
@@ -14708,13 +15165,13 @@ uniform vec4 uApron[${capacity * 2}];
       }
     }
     if (env && cls !== CLS.GARAGE && cls !== CLS.BARN) {
-      const at2 = (al, o) => [p0u + tu * al + nu * o, p0v + tv * al + nv * o];
+      const at2 = (al, o2) => [p0u + tu * al + nu * o2, p0v + tv * al + nv * o2];
       const strip = (al, wid, o0, o1, lift = 0.07, u0 = 0) => {
         const n = Math.max(1, Math.ceil((o1 - o0) / 2.2));
         let pl = -1, pr = -1;
         for (let i = 0; i <= n; i++) {
-          const o = o0 + (o1 - o0) * i / n, L2 = at2(al - wid / 2, o), Rr = at2(al + wid / 2, o);
-          const il = M3.v(L2[0], env.groundAt(L2[0], L2[1]) + lift, L2[1], 0, 1, 0, u0, o), ir = M3.v(Rr[0], env.groundAt(Rr[0], Rr[1]) + lift, Rr[1], 0, 1, 0, u0 + wid, o);
+          const o2 = o0 + (o1 - o0) * i / n, L2 = at2(al - wid / 2, o2), Rr = at2(al + wid / 2, o2);
+          const il = M3.v(L2[0], env.groundAt(L2[0], L2[1]) + lift, L2[1], 0, 1, 0, u0, o2), ir = M3.v(Rr[0], env.groundAt(Rr[0], Rr[1]) + lift, Rr[1], 0, 1, 0, u0 + wid, o2);
           if (i > 0) M3.quad(pl, pr, ir, il);
           pl = il;
           pr = ir;
@@ -14731,8 +15188,8 @@ uniform vec4 uApron[${capacity * 2}];
         const fo = bk >= 0 ? 0.5 + Y - (bk > 0 ? bk : 1.2) - 0.05 : -1;
         if (fo > 0.8 && fo < 9) {
           let n = 0, pav = 0;
-          for (let a = 0.5; a < len2; a += 1) for (let o = 0.5; o < fo; o += 0.8) {
-            const S = at2(a, o), k = env.lc(S[0], S[1]);
+          for (let a = 0.5; a < len2; a += 1) for (let o2 = 0.5; o2 < fo; o2 += 0.8) {
+            const S = at2(a, o2), k = env.lc(S[0], S[1]);
             if (k < 0) continue;
             n++;
             if (k === 1) pav++;
@@ -14747,23 +15204,7 @@ uniform vec4 uApron[${capacity * 2}];
         }
       }
       let mbAl = NaN, mbOut = 0, mbW = 0;
-      const edge = (a, o, max) => env.roadEdge(...at2(a, o), nu, nv, max, true);
-      if (walkFrom >= 0 && !bricked) {
-        const reach2 = edge(walkAl, walkFrom + 0.3, 30);
-        if (reach2 > 0.5) {
-          const walk = yardPath(env, wall3, at2, outline, walkAl, 1.15, walkFrom - 0.05, walkFrom + 0.3 + reach2);
-          if (walk) {
-            setM(MAT.CONCRETE);
-            const join = env.world.walkJoin?.(env, at2, walk, wall3, outline);
-            layPaving(M3, at2, walk, tu, tv, nu, nv, join);
-            if (reach2 > 1.5 && reach2 < 25) {
-              mbAl = walkAl;
-              mbOut = walk.road;
-              mbW = walk.width;
-            }
-          }
-        }
-      }
+      const edge = (a, o2, max) => env.roadEdge(...at2(a, o2), nu, nv, max, true);
       const reserved = (a, half4) => walkFrom >= 0 && Math.abs(walkAl - a) < half4 + 0.63 || pSpan && a + half4 > pSpan[0] && a - half4 < pSpan[1] || lay?.doors.some((x) => Math.abs(x - a) < half4 + 0.6);
       const garages = garageAprons(wall3, lay?.gar, garageWalls);
       const drives = [];
@@ -14784,8 +15225,8 @@ uniform vec4 uApron[${capacity * 2}];
           const r = edge(a, 0.4, 32);
           if (r <= 2.5) continue;
           let seen = 0, paved = 0, hid = 0;
-          for (let o = 1; o < r - 0.5; o++) for (const dx of [-0.8, 0, 0.8]) {
-            const k = env.lc(...at2(a + dx, o));
+          for (let o2 = 1; o2 < r - 0.5; o2++) for (const dx of [-0.8, 0, 0.8]) {
+            const k = env.lc(...at2(a + dx, o2));
             if (k < 0) continue;
             seen++;
             if (k === 1) paved++;
@@ -14813,6 +15254,46 @@ uniform vec4 uApron[${capacity * 2}];
           }
         }
       }
+      let walkOut = walkFrom >= 0, walkBy = null;
+      const walkOf = () => {
+        const r = h1(seed * 53 + 9, (len2 * 10 | 0) + 31);
+        if (cls <= CLS.RANCH && r < (cls === CLS.RANCH ? 0.1 : 0.24)) {
+          setM(MAT.BRICK);
+          M3.W[0] = -2;
+        } else setM(cls <= CLS.RANCH && r > 0.93 ? MAT.ASPHALT : MAT.CONCRETE);
+      };
+      if (walkFrom >= 0 && !bricked) {
+        const reach2 = edge(walkAl, walkFrom + 0.3, 30);
+        const E = at2(walkAl, walkFrom + 0.7 + reach2), side = reach2 > 4 && drives.length && cls <= CLS.RANCH && h1(seed * 29 + 13, (len2 * 10 | 0) + 5) < 0.86 ? env.walk(E[0], E[1]) : 1;
+        const legs = side !== null && side <= 0 ? walkToDrive(env, wall3, at2, outline, walkAl, walkFrom - 0.05, drives, 0.78 + 0.84 * SHRUB_SIZE[shrubKind(h1(seed * 5 + 3, 91))][1]) : null;
+        if (legs) {
+          walkOf();
+          for (const k of legs) {
+            layPaving(M3, k.at, k.path, k.t[0], k.t[1], k.n[0], k.n[1], null);
+            (M3.banks ?? (M3.banks = [])).push(pathBank(env, k.path, k.at, k.t[0], k.t[1]));
+          }
+          M3.W[0] = 0;
+          walkOut = false;
+          const e = legs[1].at(0, legs[1].path.last), b = (e[0] - p0u) * tu + (e[1] - p0v) * tv;
+          walkBy = [Math.min(b, walkAl) - 0.55, Math.max(b, walkAl) + 0.55, legs[0].path.last - 0.55];
+        } else if (reach2 > 0.5) {
+          const walk = yardPath(env, wall3, at2, outline, walkAl, 1.15, walkFrom - 0.05, walkFrom + 0.3 + reach2, 0, true);
+          if (walk) {
+            walkOf();
+            const laid = walkToPaving(env, walk, at2), join = laid === walk ? env.world.walkJoin?.(env, at2, walk, wall3, outline) : null;
+            if (laid) {
+              layPaving(M3, at2, laid, tu, tv, nu, nv, join);
+              (M3.banks ?? (M3.banks = [])).push(pathBank(env, laid, at2, tu, tv));
+            }
+            M3.W[0] = 0;
+            if (reach2 > 1.5 && reach2 < 25) {
+              mbAl = walkAl;
+              mbOut = walk.road;
+              mbW = walk.width;
+            }
+          }
+        }
+      }
       for (const drive of drives) {
         const { a, width, road } = drive;
         if (road < 30) {
@@ -14829,9 +15310,13 @@ uniform vec4 uApron[${capacity * 2}];
           setM(MAT.ASPHALT);
           if (dm === 3) M3.W[0] = 1;
         }
-        const strip2 = apronEdge2(env, drive, at2, tu, tv);
-        if (strip2) (M3.aprons ?? (M3.aprons = [])).push(strip2);
-        if (strip2 || dm === 2 || dm === 3 || dm === 4 || !onPaving(env, drive, at2)) layPaving(M3, at2, drive, tu, tv, nu, nv);
+        const strips = apronRows(env, drive, at2, tu, tv);
+        if (strips.length || dm === 2 || dm === 3 || dm === 4 || !onPaving(env, drive, at2))
+          layPaving(M3, at2, drive, tu, tv, nu, nv, null, (side, o2) => strips.some((s2) => s2.row[6 + side] && o2 >= s2.first && o2 <= s2.last + 0.3));
+        for (const { row, first, last } of strips) {
+          (M3.aprons ?? (M3.aprons = [])).push(row);
+          (M3.banks ?? (M3.banks = [])).push(pathBank(env, { a, width, rows: [{ lo: first, ro: first }, { lo: last, ro: last }] }, at2, tu, tv, row[6], row[7]));
+        }
         M3.W[0] = 0;
         const pose = r2 < 0.55 && drive === drives[0] && parkingPose(drive, r1);
         if (pose) putCar(M3, setM, r3 * 7.3 % 1 > 0.55 ? 1 : 0, ...at2(a, pose.o), nu, nv, seed & 16 ? 1 : -1, pose);
@@ -14839,11 +15324,11 @@ uniform vec4 uApron[${capacity * 2}];
       }
       const mbRead = yd && yd.mailbox !== 255 ? yd.mailbox : -1;
       if (!Number.isNaN(mbAl) && (mbRead === 1 || mbRead < 0 && cls <= CLS.RANCH)) {
-        const side = seed & 32 ? 1 : -1, a = mbAl + side * (mbW / 2 + 0.45), o = mbOut - 0.7;
+        const side = seed & 32 ? 1 : -1, a = mbAl + side * (mbW / 2 + 0.45), o2 = mbOut - 0.7;
         const E = at2(mbAl, mbOut + 0.5), wk = env.walk(E[0], E[1]);
-        if (wk !== null && (wk <= 0 || mbRead === 1) && o > 1 && !(walkFrom >= 0 && Math.abs(a - walkAl) < 0.74) && !drives.some((d) => Math.abs(a - d.a) < d.width / 2 + 0.18)) {
-          const B = at2(a, o), gb2 = env.groundAt(B[0], B[1]);
-          mailbox(M3, setM, (a0, a1, o0, o1, ya, yb2) => wbox(a0, a1, o0, o1, ya, yb2, 63), at2, a, o, gb2, [tu, tv], [nu, nv], seed, MAT);
+        if (wk !== null && (wk <= 0 || mbRead === 1) && o2 > 1 && !(walkFrom >= 0 && Math.abs(a - walkAl) < 0.74) && !drives.some((d) => Math.abs(a - d.a) < d.width / 2 + 0.18)) {
+          const B = at2(a, o2), gb2 = env.groundAt(B[0], B[1]);
+          mailbox(M3, setM, (a0, a1, o0, o1, ya, yb2) => wbox(a0, a1, o0, o1, ya, yb2, 63), at2, a, o2, gb2, [tu, tv], [nu, nv], seed, MAT);
         }
       }
       const plantP = PLANT[cls] || 0, shRead = yd && yd.shrubs !== 255 ? yd.shrubs : -1;
@@ -14861,7 +15346,7 @@ uniform vec4 uApron[${capacity * 2}];
             const r = h1(seed * 31 + q, 977), wd = SZ[0] + (SZ[1] - SZ[0]) * r, c2 = a + wd / 2;
             if (c2 + wd / 2 > len2 - 0.2) break;
             if (!blocked.some(([b0, b1]) => c2 + wd / 2 > b0 && c2 - wd / 2 < b1) && (shRead !== 1 || h1(seed * 41 + q, 523) < 0.5)) {
-              const o = 0.35 + wd * 0.42, U = p0u + tu * c2 + nu * o, V2 = p0v + tv * c2 + nv * o;
+              const o2 = 0.35 + wd * 0.42, U = p0u + tu * c2 + nu * o2, V2 = p0v + tv * c2 + nv * o2;
               if (env.lc(U, V2) !== 1) {
                 const ht = SZ[2] + (SZ[3] - SZ[2]) * h1(seed * 7 + q, 313);
                 M3.M[0] = MAT.MULCH;
@@ -14870,7 +15355,7 @@ uniform vec4 uApron[${capacity * 2}];
                 M3.W[1] = 0;
                 M3.W[2] = 0;
                 M3.W[3] = -1;
-                mulchBed(M3, at2, env, c2, wd + 0.7, o + wd * 0.42 + 0.4);
+                mulchBed(M3, at2, env, c2, wd + 0.7, o2 + wd * 0.42 + 0.4);
                 shrub(M3, U, V2, env.groundAt(U, V2), tu, tv, nu, nv, wd / 2, wd * 0.42 * (0.9 + 0.2 * r), ht, kind, h1(seed + q * 3, 51));
               }
             }
@@ -14879,6 +15364,28 @@ uniform vec4 uApron[${capacity * 2}];
           }
         }
       }
+      if (plantP > 0 && cls <= CLS.RANCH && len2 > 5) yardThings(M3, MAT.CARDARK, {
+        at: at2,
+        t: [tu, tv],
+        n: [nu, nv],
+        len: len2,
+        door: noDoor ? NaN : du,
+        floorY,
+        porch: pSpan && pSpan[1] - pSpan[0] > 2.2 ? pSpan : null,
+        drives,
+        walk: walkFrom >= 0 ? walkAl : NaN,
+        yard: yard2,
+        seed,
+        ground: (a, o2) => env.groundAt(...at2(a, o2)),
+        free: (a, o2, w) => {
+          for (const [i, j] of [[0, 0], [-w, 0], [w, 0], [0, -w * 0.6], [0, w * 0.6]]) {
+            const Q2 = at2(a + i, o2 + j);
+            if (env.occupied(Q2[0], Q2[1]) || env.lc(Q2[0], Q2[1]) === 1) return false;
+          }
+          const Q = at2(a, o2 + 0.4), e = env.roadEdge(Q[0], Q[1], nu, nv, 12), b = env.back(Q[0], Q[1]);
+          return !(e >= 0 && e < 1.2 + Math.max(0, b)) && !env.trunk(p0u, p0v, tu, tv, nu, nv, a, 2 * w * 0.6, o2 + 1) && !drives.some((d) => d.a !== a && Math.abs(a - d.a) < d.width / 2 + (w > 1.5 ? 1.2 : 0.3)) && !(walkBy && a + w * 0.5 > walkBy[0] && a - w * 0.5 < walkBy[1] && Math.abs(o2 - walkBy[2]) < 1.3) && !(walkFrom >= 0 && Math.abs(a - walkAl) < 0.6 + w * 0.6);
+        }
+      }, (k) => h1(seed * 37 + k * 11 + 3, (len2 * 100 | 0) + k * 131));
       const fRead = yd && yd.fence !== 255 ? yd.fence : -1;
       if (yard2 > 3 && yard2 < (fRead >= 0 ? 40 : 26)) {
         const E = at2(len2 / 2, 0.5 + yard2), mxE = env.mx + env.ca * E[0] - env.sa * E[1], myE = env.my + env.sa * E[0] + env.ca * E[1];
@@ -14891,8 +15398,8 @@ uniform vec4 uApron[${capacity * 2}];
         else if (core2 > 0.25) fk = pr < 0.12 ? 0 : pr < 0.18 ? 1 : -1;
         else if (cape) fk = pr < 0.22 ? 1 : pr < 0.32 ? 3 : -1;
         else fk = pr < 0.07 ? 1 : pr < 0.1 ? 3 : -1;
-        const back = env.back(E[0] - nu * 0.3, E[1] - nv * 0.3);
-        const fo = 0.5 + yard2 - (back > 0 ? back : back === 0 ? 1.2 : -1) - 0.12;
+        const back = env.back(E[0] - nu * 0.3, E[1] - nv * 0.3), level = back === 0 && env.level ? env.level(E[0] - nu * 0.3, E[1] - nv * 0.3) : 0;
+        const fo = 0.5 + yard2 - (back > 0 ? back : back === 0 ? Math.max(1.2, level) : -1) - 0.12;
         if (fk >= 0 && back >= 0 && fo > 1.4 && !(env.fenceNear && env.fenceNear(E[0], E[1]))) {
           const ext = (sg) => {
             for (const e of [1.5, 0.75]) {
@@ -14902,21 +15409,21 @@ uniform vec4 uApron[${capacity * 2}];
             return 0;
           };
           const gaps = [];
-          if (walkFrom >= 0) gaps.push([walkAl - 0.71, walkAl + 0.71]);
+          if (walkOut) gaps.push([walkAl - 0.71, walkAl + 0.71]);
           for (const { a, width } of garages.length ? garages : drives) gaps.push([a - width / 2 - 0.3, a + width / 2 + 0.3]);
           gaps.sort((x, y) => x[0] - y[0]);
           let a0 = -ext(-1);
           const a1 = len2 + ext(1), runs = [];
           const clear = (a) => {
             const Q = at2(a, fo), r = env.roadEdge(Q[0], Q[1], nu, nv, 12);
-            return r < 0 || r > (back > 0 ? back : 1.2) * 0.85;
+            return r < 0 || r > (back > 0 ? back : Math.max(1.2, level)) * 0.85;
           };
           let atF = at2, ok = clear(a0) && clear(a1);
           if (!ok && fRead >= 0) {
             const A = at2(a0, 0.5), Bq = at2(a1, 0.5), rA = env.roadEdge(A[0], A[1], nu, nv, 40), rB = env.roadEdge(Bq[0], Bq[1], nu, nv, 40);
             const off2 = (back > 0 ? back : 1.2) + 0.12, sk = (rB - rA) / (a1 - a0);
             if (rA > 0 && rB > 0 && Math.abs(sk) < 1 && 0.5 + Math.min(rA, rB) - off2 > 1) {
-              atF = (a, o) => at2(a, 0.5 + rA + sk * (a - a0) - off2 + (o - fo));
+              atF = (a, o2) => at2(a, 0.5 + rA + sk * (a - a0) - off2 + (o2 - fo));
               ok = true;
             }
           }
@@ -14942,8 +15449,8 @@ uniform vec4 uApron[${capacity * 2}];
     M3.w[j + 3] = (M3.w[j + 3] < -4 ? -24 : -16) + shift2.y;
     M3.walkShift = Math.max(M3.walkShift || 0, Math.hypot(shift2.x, shift2.y, shift2.z) + 0.1);
   }
-  function layPaving(M3, at2, path, tu, tv, nu, nv, join) {
-    const { a, width, rows: rows2 } = path;
+  function layPaving(M3, at2, path, tu, tv, nu, nv, join, lawn2) {
+    const { a, width } = path, rows2 = path.mouth ? [...path.rows, path.mouth] : path.rows;
     const previous = M3.W[1];
     M3.W[1] = -6 - width;
     let prev;
@@ -14966,6 +15473,7 @@ uniform vec4 uApron[${capacity * 2}];
           const [U, V2] = sign < 0 ? prev.L : prev.R, h = sign < 0 ? p.yl : p.yr;
           M3.face([U, h, V2], [X, y, Z], [X, y - 0.19, Z], [U, h - 0.19, V2], [tu * sign, 0, tv * sign], [nu, 0, nv], [0, 1, 0]);
           M3.w[(M3.n - 2) * 4 + 3] = M3.w[(M3.n - 1) * 4 + 3] = -5;
+          if (lawn2 && !lawn2(sign < 0 ? 0 : 1, (p.lo + p.ro + lo2 + ro) / 4)) for (let k = 1; k < 5; k++) M3.w[(M3.n - k) * 4 + 3] -= 0.5;
           if (tip) {
             const offset = join[sign < 0 ? 0 : 1];
             meetWalk(M3, M3.n - 3, offset);
@@ -15033,7 +15541,7 @@ uniform vec4 uApron[${capacity * 2}];
     const sides = [[p, q], [q, [-p[0], -p[1], -p[2]]], [[-p[0], -p[1], -p[2]], [-q[0], -q[1], -q[2]]], [[-q[0], -q[1], -q[2]], p]];
     for (const [e, f2] of sides) {
       const n = [e[0] + f2[0], e[1] + f2[1], e[2] + f2[2]], nl = Math.hypot(n[0], n[1], n[2]) || 1;
-      const v = (o, w) => M3.v(o[0] + w[0] * r, o[1] + w[1] * r, o[2] + w[2] * r, n[0] / nl, n[1] / nl, n[2] / nl, 0, 0);
+      const v = (o2, w) => M3.v(o2[0] + w[0] * r, o2[1] + w[1] * r, o2[2] + w[2] * r, n[0] / nl, n[1] / nl, n[2] / nl, 0, 0);
       M3.quad(v(a, e), v(b, e), v(b, f2), v(a, f2));
     }
   }
@@ -15057,7 +15565,7 @@ uniform vec4 uApron[${capacity * 2}];
     const sill0 = cls === CLS.CAPE || cls === CLS.RANCH ? 0.9 : cls === CLS.APART || cls === CLS.ROW ? 0.85 : 0.82;
     const found = FOUND3[cls], knee = cls === CLS.CAPE ? 0.7 : cls === CLS.MULTI ? 0.6 : 0;
     for (const pc of pieces2) {
-      const fh = Math.max((pc.eave - found - knee) / pc.lev, 2.2), sill = blk ? blockPane(bw, fh).sill : sill0;
+      const fh = pc.fh || Math.max((pc.eave - found - knee) / pc.lev, 2.2), sill = blk ? blockPane(bw, fh).sill : sill0;
       for (let bi = 0; bi < nb; bi++) {
         const uc = (bi + 0.5) * bw;
         if (uc < pc.a0 + 0.45 || uc > pc.a1 - 0.45) continue;
@@ -15135,7 +15643,7 @@ uniform vec4 uApron[${capacity * 2}];
     const a = side < 0 ? -0.45 : len2 + 0.45;
     const kinds = [h1(id, seed + 31) < 0.45 ? 0 : h1(id, seed + 31) < 0.8 ? 1 : 3, 2];
     for (let i = 0; i < 2; i++) {
-      const o = 0.55 + i * 0.8, Q = at2(a, o), [tu, tv] = [at2(a + 1, o)[0] - Q[0], at2(a + 1, o)[1] - Q[1]], g = env.groundAt(Q[0], Q[1]);
+      const o2 = 0.55 + i * 0.8, Q = at2(a, o2), [tu, tv] = [at2(a + 1, o2)[0] - Q[0], at2(a + 1, o2)[1] - Q[1]], g = env.groundAt(Q[0], Q[1]);
       M3.M[0] = MAT.CART;
       M3.W[0] = kinds[i];
       M3.W[1] = 0;
@@ -15199,7 +15707,7 @@ uniform vec4 uApron[${capacity * 2}];
       id
     ]);
   }
-  function gardenSite(M3, cu, cv, gy, au, av, nu, nv, a, b, h, kind, sid) {
+  function gardenSite(M3, cu, cv, gy, au, av, nu, nv, a, b, h, kind, sid, sides = []) {
     if (!M3.gardens) M3.gardens = [];
     M3.gardens.push([
       M3.ox + M3.ux * cu + M3.vx * cv,
@@ -15211,20 +15719,21 @@ uniform vec4 uApron[${capacity * 2}];
       (M3.uz * nu + M3.vz * nv) * b,
       h,
       kind,
-      sid
+      sid,
+      ...sides
     ]);
   }
   function shrub(M3, cu, cv, gy, au, av, nu, nv, a, b, h, kind, sid) {
-    gardenSite(M3, cu, cv, gy, au, av, nu, nv, a, b, h, kind, sid);
+    const per = Math.PI * (a + b), ids = [], S = 8;
+    const bump = [];
+    for (let k = 0; k < S; k++) bump.push(0.86 + 0.28 * h1(sid * 977 | 0, k * 31 + 7));
+    gardenSite(M3, cu, cv, gy, au, av, nu, nv, a, b, h, kind, sid, bump);
     M3.M[0] = MAT.SHRUB;
     M3.M[1] = kind;
     M3.W[0] = sid;
     M3.W[1] = h;
     M3.W[2] = b;
     M3.W[3] = kind;
-    const per = Math.PI * (a + b), ids = [], S = 8;
-    const bump = [];
-    for (let k = 0; k < S; k++) bump.push(0.86 + 0.28 * h1(sid * 977 | 0, k * 31 + 7));
     bump.push(bump[0]);
     for (let r = 0; r < SHRUB_RINGS.length; r++) {
       const [hf, rf, ny] = SHRUB_RINGS[r], row = [];
@@ -15249,8 +15758,8 @@ uniform vec4 uApron[${capacity * 2}];
     const n = 7, ids = [];
     const C3 = at2(c2, 0.02), ic = M3.v(C3[0], env.groundAt(C3[0], C3[1]) + 0.035, C3[1], 0, 1, 0, c2, 0.02);
     for (let k = 0; k <= n; k++) {
-      const t = Math.PI * k / n, al = c2 - Math.cos(t) * w / 2, o = 0.02 + Math.sin(t) * (e - 0.02), Q = at2(al, o);
-      ids.push(M3.v(Q[0], env.groundAt(Q[0], Q[1]) + 0.035, Q[1], 0, 1, 0, al, o));
+      const t = Math.PI * k / n, al = c2 - Math.cos(t) * w / 2, o2 = 0.02 + Math.sin(t) * (e - 0.02), Q = at2(al, o2);
+      ids.push(M3.v(Q[0], env.groundAt(Q[0], Q[1]) + 0.035, Q[1], 0, 1, 0, al, o2));
     }
     for (let k = 0; k < n; k++) M3.tri(ic, ids[k], ids[k + 1]);
   }
@@ -15307,7 +15816,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     while (idx.length > 3 && Math.abs(P2[idx[0] * 3] - P2[idx[idx.length - 1] * 3]) < 1e-6 && Math.abs(P2[idx[0] * 3 + 1] - P2[idx[idx.length - 1] * 3 + 1]) < 1e-6) idx.pop();
     const X = (i) => P2[i * 3], Y = (i) => P2[i * 3 + 1];
-    const cross = (a, b, c2) => sg * ((X(b) - X(a)) * (Y(c2) - Y(a)) - (Y(b) - Y(a)) * (X(c2) - X(a)));
+    const cross2 = (a, b, c2) => sg * ((X(b) - X(a)) * (Y(c2) - Y(a)) - (Y(b) - Y(a)) * (X(c2) - X(a)));
     const same = (a, b) => Math.abs(X(a) - X(b)) < 1e-6 && Math.abs(Y(a) - Y(b)) < 1e-6;
     const inside2 = (x, y) => {
       let c2 = false;
@@ -15323,7 +15832,7 @@ uniform vec4 uApron[${capacity * 2}];
       let cut = false;
       for (let k = 0; k < idx.length; k++) {
         const i0 = idx[(k + idx.length - 1) % idx.length], i1 = idx[k], i2 = idx[(k + 1) % idx.length];
-        const cr = cross(i0, i1, i2);
+        const cr = cross2(i0, i1, i2);
         if (Math.abs(cr) <= 1e-9) {
           idx.splice(k, 1);
           cut = true;
@@ -15333,7 +15842,7 @@ uniform vec4 uApron[${capacity * 2}];
         let ok = true;
         for (const q of idx) {
           if (q === i0 || q === i1 || q === i2 || same(q, i0) || same(q, i1) || same(q, i2)) continue;
-          const d0 = cross(i0, i1, q), d1 = cross(i1, i2, q), d2 = cross(i2, i0, q);
+          const d0 = cross2(i0, i1, q), d1 = cross2(i1, i2, q), d2 = cross2(i2, i0, q);
           if (d0 >= -eps && d1 >= -eps && d2 >= -eps) {
             ok = false;
             break;
@@ -15348,12 +15857,12 @@ uniform vec4 uApron[${capacity * 2}];
       if (!cut) break;
     }
     if (idx.length === 3) {
-      if (cross(idx[0], idx[1], idx[2]) > 1e-9) tri3(idx[0], idx[1], idx[2]);
+      if (cross2(idx[0], idx[1], idx[2]) > 1e-9) tri3(idx[0], idx[1], idx[2]);
       return;
     }
     for (let k = 1; k + 1 < idx.length; k++) {
       const a = idx[0], b = idx[k], c2 = idx[k + 1];
-      if (cross(a, b, c2) <= 1e-9) continue;
+      if (cross2(a, b, c2) <= 1e-9) continue;
       if (inside2((X(a) + X(b) + X(c2)) / 3, (Y(a) + Y(b) + Y(c2)) / 3)) tri3(a, b, c2);
     }
   }
@@ -15554,7 +16063,6 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return out;
   }
-  var _T = [];
   function wallStoreys(cls, eave2, record, rows2 = null) {
     const guess = clamp2(Math.round((eave2 - FOUND3[cls] - 0.3) / FLOOR2[cls]), 1, 60);
     const home = isHome(cls);
@@ -15575,7 +16083,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (!(flags & 2) && !lay || flags & 48 || mat === 3 || mat === 4 || mat === 7 || !isHome(cls) && cls !== CLS.APART && cls !== CLS.COMM || len2 < 1.52 || b - a < 1.19 || lay && lay.bays.length) return;
     const levels = bits & 63;
     if (levels < 1 || levels > 8) return;
-    const found = FOUND3[cls], fh = Math.max((eave2 - found - KNEE2[cls]) / levels, 2.2);
+    const found = FOUND3[cls], fh = M3.S[3] ? storeyHeight(M3.S[3]) : Math.max((eave2 - found - KNEE2[cls]) / levels, 2.2);
     const bp = (M3.T[3] >> 4 & 255) * 0.1;
     const nb = bp > 0 ? Math.max(1, Math.round(len2 / bp)) : Math.max(1, Math.floor((len2 - 0.6) / bayWidth(cls)));
     if (!lay && nb > 16) return;
@@ -15605,7 +16113,7 @@ uniform vec4 uApron[${capacity * 2}];
       const count = lay ? Math.min(12, lay.win[row].length) : nb;
       for (let slot = 0; slot < count; slot++) {
         const centre2 = lay ? at2(slot) : (slot + 0.5) * len2 / count;
-        if (centre2 < a + w + 0.14 || centre2 > b - w - 0.14) continue;
+        if (centre2 < a + w + 0.14 || centre2 > b - w - 0.14 || !lay && leftOut(M3.S, slot, floor)) continue;
         if (!floor && door >= 0 && Math.abs(centre2 - door) < (lay ? 0.92 : bits >> 6 & 2048 ? w + (isHome(cls) ? 0.92 : 1.12) : bw * 0.5 - 1e-3)) continue;
         let left = centre2 - w - 0.124, right = centre2 + w + 0.124;
         if (lay) {
@@ -15658,13 +16166,10 @@ uniform vec4 uApron[${capacity * 2}];
     if (x < 0 || door >= 0 && Math.abs(x - len2 / 2) > 0.01) return [1 | 512, door];
     return [1, door >= 0 || Math.abs(x - len2 / 2) <= 0.01 ? door : -2 - x];
   };
-  function wallOf(M3, u0, v0, u1, v1, ta, tb, over, yb, lift, len2, info2) {
-    const nu = (v1 - v0) / len2, nv = -(u1 - u0) / len2;
+  function wallTops(u0, v0, u1, v1, ta, tb, over, lift) {
     const all2 = [];
     for (const pl of over) for (const q of pl) all2.push(q);
-    const ts = _T;
-    ts.length = 0;
-    ts.push(ta, tb);
+    const ts = [ta, tb];
     for (let q = 0; q < all2.length; q++) for (let r = q + 1; r < all2.length; r++) {
       const da = all2[q][0] - all2[r][0], db = all2[q][1] - all2[r][1], dc = all2[q][2] - all2[r][2];
       const d0 = da * u0 + db * v0 + dc, d1 = da * u1 + db * v1 + dc;
@@ -15695,6 +16200,10 @@ uniform vec4 uApron[${capacity * 2}];
       if (h < lo2) lo2 = h;
       if (h > hi2) hi2 = h;
     }
+    return { ts, hs: hs2, H, lo: lo2, hi: hi2 };
+  }
+  function wallOf(M3, u0, v0, u1, v1, ta, tb, over, yb, lift, len2, info2, tops = null) {
+    const nu = (v1 - v0) / len2, nv = -(u1 - u0) / len2, { ts, hs: hs2, H, lo: lo2, hi: hi2 } = tops || wallTops(u0, v0, u1, v1, ta, tb, over, lift);
     if (hi2 <= yb + 0.05) return;
     const wi = info2 ? info2(lo2, hi2 - lo2 > 0.6, (tb - ta) * len2, () => atticSpot(H, ts, hs2, len2, lo2)) : null;
     M3.W[0] = len2;
@@ -15723,9 +16232,9 @@ uniform vec4 uApron[${capacity * 2}];
         const u0 = ca * dx0 + sa * dy0, v0 = -sa * dx0 + ca * dy0, u1 = ca * dx1 + sa * dy1, v1 = -sa * dx1 + ca * dy1;
         const len2 = Math.hypot(u1 - u0, v1 - v0);
         if (len2 < 0.1) continue;
-        const tu = (u1 - u0) / len2, tv = (v1 - v0) / len2, nu = -tv, nv = tu, o = nu * u0 + nv * v0;
+        const tu = (u1 - u0) / len2, tv = (v1 - v0) / len2, nu = -tv, nv = tu, o2 = nu * u0 + nv * v0;
         F.R.push({
-          K: [[-nu, -nv, o + hw], [nu, nv, hw - o], [tu, tv, -(tu * u0 + tv * v0)], [-tu, -tv, tu * u1 + tv * v1]],
+          K: [[-nu, -nv, o2 + hw], [nu, nv, hw - o2], [tu, tv, -(tu * u0 + tv * v0)], [-tu, -tv, tu * u1 + tv * v1]],
           C: [u0 + nu * hw, v0 + nv * hw, u1 + nu * hw, v1 + nv * hw, u1 - nu * hw, v1 - nv * hw, u0 - nu * hw, v0 - nv * hw]
         });
       }
@@ -15829,7 +16338,7 @@ uniform vec4 uApron[${capacity * 2}];
             if (t > 0 && t < 1 && q >= 0 && q <= 1) ts.push(t);
           }
         }
-        for (const o of F.R) if (o !== r) for (const h2 of o.K) {
+        for (const o2 of F.R) if (o2 !== r) for (const h2 of o2.K) {
           const d0 = h2[0] * ua + h2[1] * va + h2[2], d1 = h2[0] * ub + h2[1] * vb + h2[2];
           if (d0 < 0 !== d1 < 0 && d0 !== d1) {
             const t = d0 / (d0 - d1);
@@ -15848,10 +16357,10 @@ uniform vec4 uApron[${capacity * 2}];
             skip = true;
             break;
           }
-          if (!skip) for (const o of F.R) {
-            if (o === r) continue;
+          if (!skip) for (const o2 of F.R) {
+            if (o2 === r) continue;
             let inside2 = true;
-            for (const q of o.K) if (q[0] * um + q[1] * vm + q[2] < 1e-3) {
+            for (const q of o2.K) if (q[0] * um + q[1] * vm + q[2] < 1e-3) {
               inside2 = false;
               break;
             }
@@ -15933,7 +16442,7 @@ uniform vec4 uApron[${capacity * 2}];
   }
   var _evAll = [];
   var CLEAR2 = 0.9;
-  function stepEaves(clipped, secs, P2, nv, base, along3, E, lift) {
+  function stepEaves(clipped, secs, P2, nv, base, along3, E, lift, shows) {
     const rings = [], drop = /* @__PURE__ */ new Map(), pl1 = [null];
     for (let c2 = 0; c2 < clipped.length; c2++) {
       const [Q, pl] = clipped[c2], n = Q.length / 3, pieces2 = [];
@@ -15941,7 +16450,8 @@ uniform vec4 uApron[${capacity * 2}];
         if (Q[i * 3 + 2] !== CUT) continue;
         const j = (i + 1) % n, u0 = Q[i * 3], v0 = Q[i * 3 + 1], du = Q[j * 3] - u0, dv = Q[j * 3 + 1] - v0, len2 = Math.hypot(du, dv);
         if (len2 < 1) continue;
-        const nu = dv / len2, nw = -du / len2, K = Math.max(3, Math.ceil(len2 / 0.5));
+        const nu = dv / len2, nw = -du / len2, K = Math.max(3, Math.ceil(len2 / 0.5)), open = shows.get(c2 * 4096 + i), all2 = open.reduce((a, [f2, t]) => a + t - f2, 0);
+        if (all2 * len2 < 0.8) continue;
         const before = (u, v) => {
           let h = inRing(P2, u, v) ? base : -Infinity;
           for (const sc of secs) if (sc[4] !== pl && inSec(sc, u, v, 0)) {
@@ -15955,7 +16465,7 @@ uniform vec4 uApron[${capacity * 2}];
         let from = -1;
         for (let k = 0; k <= K; k++) {
           const t = k === K ? 2 : (k + 0.5) / K, u = u0 + du * t, v = v0 + dv * t;
-          const clear = k < K && roofAt(pl1, u, v) - before(u + nu * 0.35, v + nw * 0.35) > CLEAR2;
+          const clear = k < K && open.some(([f2, e]) => t > f2 && t < e) && roofAt(pl1, u, v) - before(u + nu * 0.35, v + nw * 0.35) > CLEAR2;
           if (clear && from < 0) from = k;
           if (clear || from < 0) continue;
           const ta = from / K, tb = k / K;
@@ -15964,7 +16474,7 @@ uniform vec4 uApron[${capacity * 2}];
           const tm = (ta + tb) / 2, over = [pl], pv = eavePiece(over, u0 + du * tm, v0 + dv * tm, nu, nw, E);
           if (!pv) continue;
           pieces2.push({ i, ta, tb, over, flat: pv.flat, foot: (a, b) => before(a, b) + lift });
-          if (ta <= 0 && tb >= 1) drop.set(c2 * 4096 + i, pv.drop);
+          if (tb - ta > all2 - 1.01 / K) drop.set(c2 * 4096 + i, pv.drop);
         }
       }
       if (!pieces2.length) continue;
@@ -16027,14 +16537,14 @@ uniform vec4 uApron[${capacity * 2}];
       if (sa && (tooShort || sa + 0.01 > (ts[1] - ts[0]) * len2)) joint[i] = null;
       if (sb && (tooShort || sb + 0.01 > (ts[n - 1] - ts[n - 2]) * len2)) joint[j] = null;
     }
-    const corner2 = (i, o) => joint[i] && [P2[i * 3] + joint[i][0] * o, P2[i * 3 + 1] + joint[i][1] * o];
+    const corner2 = (i, o2) => joint[i] && [P2[i * 3] + joint[i][0] * o2, P2[i * 3 + 1] + joint[i][1] * o2];
     const spouts = /* @__PURE__ */ new Set();
     for (const pc of pieces2) {
       const i = pc.i, j = (i + 1) % nv, u0 = P2[i * 3], v0 = P2[i * 3 + 1], u1 = P2[j * 3], v1 = P2[j * 3 + 1];
       const len2 = Math.hypot(u1 - u0, v1 - v0), eu = (u1 - u0) / len2, ew = (v1 - v0) / len2, nu = N3[i * 2], nw = N3[i * 2 + 1];
       if (!(len2 > 0.01)) continue;
-      const o = pc.flat ? E[2] : E[0], t2 = pc.flat ? E[3] : E[1];
-      const ts = pc.ts, cs3 = pc.ta <= 0 ? corner2(i, o) : null, ce = pc.tb >= 1 ? corner2(j, o) : null;
+      const o2 = pc.flat ? E[2] : E[0], t2 = pc.flat ? E[3] : E[1];
+      const ts = pc.ts, cs3 = pc.ta <= 0 ? corner2(i, o2) : null, ce = pc.tb >= 1 ? corner2(j, o2) : null;
       const n = ts.length;
       const at2 = (k, oo, c0, c1) => {
         if (k === 0 && c0) return c0;
@@ -16044,7 +16554,7 @@ uniform vec4 uApron[${capacity * 2}];
       };
       const Wu = [], Wv = [], Wh = [], Ou = [], Ov = [], Oh = [];
       for (let k = 0; k < n; k++) {
-        const t = ts[k], wu = u0 + (u1 - u0) * t, wv = v0 + (v1 - v0) * t, Q = at2(k, o, cs3, ce);
+        const t = ts[k], wu = u0 + (u1 - u0) * t, wv = v0 + (v1 - v0) * t, Q = at2(k, o2, cs3, ce);
         Wu.push(wu);
         Wv.push(wv);
         Wh.push(roofAt(pc.over, wu, wv) + lift);
@@ -16070,11 +16580,11 @@ uniform vec4 uApron[${capacity * 2}];
         M3.quad(
           M3.v(Wu[k], Math.min(Wh[k], Oh[k]) - t2, Wv[k], 0, -1, 0, sa, 0),
           M3.v(Wu[k + 1], Math.min(Wh[k + 1], Oh[k + 1]) - t2, Wv[k + 1], 0, -1, 0, sb, 0),
-          M3.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], 0, -1, 0, sb, o),
-          M3.v(Ou[k], Oh[k] - t2, Ov[k], 0, -1, 0, sa, o)
+          M3.v(Ou[k + 1], Oh[k + 1] - t2, Ov[k + 1], 0, -1, 0, sb, o2),
+          M3.v(Ou[k], Oh[k] - t2, Ov[k], 0, -1, 0, sa, o2)
         );
         if (!pc.flat && Wh[k] - Oh[k] > 0.05 && Wh[k + 1] - Oh[k + 1] > 0.05) {
-          const G02 = at2(k, o + GUT, cs3 && corner2(i, o + GUT), ce && corner2(j, o + GUT)), G1 = at2(k + 1, o + GUT, cs3 && corner2(i, o + GUT), ce && corner2(j, o + GUT));
+          const G02 = at2(k, o2 + GUT, cs3 && corner2(i, o2 + GUT), ce && corner2(j, o2 + GUT)), G1 = at2(k + 1, o2 + GUT, cs3 && corner2(i, o2 + GUT), ce && corner2(j, o2 + GUT));
           const ya = Oh[k] - 0.02, yb2 = Oh[k + 1] - 0.02;
           M3.quad(
             M3.v(G02[0], ya - GUT, G02[1], nu, 0, nw, sa, 0),
@@ -16097,7 +16607,7 @@ uniform vec4 uApron[${capacity * 2}];
             if (top - gy < 1.2) continue;
             spouts.add(vtx4);
             obox(M3, cu, cv, eu, ew, 0.05, 0.04, gy - 0.05, top - 0.28);
-            obox(M3, cu + nu * (o + GUT * 0.5 - 0.05) * 0.5, cv + nw * (o + GUT * 0.5 - 0.05) * 0.5, eu, ew, 0.05, (o + GUT * 0.5) * 0.5, top - 0.28, top);
+            obox(M3, cu + nu * (o2 + GUT * 0.5 - 0.05) * 0.5, cv + nw * (o2 + GUT * 0.5 - 0.05) * 0.5, eu, ew, 0.05, (o2 + GUT * 0.5) * 0.5, top - 0.28, top);
           }
         }
       }
@@ -16107,8 +16617,8 @@ uniform vec4 uApron[${capacity * 2}];
         const kk = end ? n - 1 : 0, s2 = end ? 1 : -1;
         M3.quad(
           M3.v(Wu[kk], Math.min(Wh[kk], Oh[kk]) - t2, Wv[kk], eu * s2, 0, ew * s2, 0, 0),
-          M3.v(Ou[kk], Oh[kk] - t2, Ov[kk], eu * s2, 0, ew * s2, o, 0),
-          M3.v(Ou[kk], Oh[kk], Ov[kk], eu * s2, 0, ew * s2, o, t2),
+          M3.v(Ou[kk], Oh[kk] - t2, Ov[kk], eu * s2, 0, ew * s2, o2, 0),
+          M3.v(Ou[kk], Oh[kk], Ov[kk], eu * s2, 0, ew * s2, o2, t2),
           M3.v(Wu[kk], Wh[kk], Wv[kk], eu * s2, 0, ew * s2, 0, t2)
         );
       }
@@ -16141,10 +16651,10 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) {
     if (!reg.ground || !world2.fineH) return yb;
-    const { dv, base, off: off2 } = reg.real, o = base + off2[id], n = dv.getUint8(o);
-    let foot = yb, u = dv.getInt16(o + 12 + 4 * n, true) * 0.025, v = dv.getInt16(o + 14 + 4 * n, true) * 0.025;
+    const { dv, base, off: off2 } = reg.real, o2 = base + off2[id], n = dv.getUint8(o2);
+    let foot = yb, u = dv.getInt16(o2 + 12 + 4 * n, true) * 0.025, v = dv.getInt16(o2 + 14 + 4 * n, true) * 0.025;
     for (let i = 0; i < n; i++) {
-      const p = o + 16 + i * 4, x = dv.getInt16(p, true) * 0.025, y = dv.getInt16(p + 2, true) * 0.025;
+      const p = o2 + 16 + i * 4, x = dv.getInt16(p, true) * 0.025, y = dv.getInt16(p + 2, true) * 0.025;
       const du = x - u, dvv = y - v, count = Math.max(1, Math.ceil(Math.max(Math.abs(du), Math.abs(dvv)) / 5));
       for (let j = 0; j < count; j++) {
         const s2 = u + du * j / count, t = v + dvv * j / count, X = mx + ca * s2 - sa * t, Y = my + sa * s2 + ca * t;
@@ -16159,14 +16669,14 @@ uniform vec4 uApron[${capacity * 2}];
     return foot;
   }
   function realBuilding(M3, real, id, B, k, g, gmin, gmax, env, theta) {
-    const dv = real.dv, o = real.base + real.off[id];
-    const nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
+    const dv = real.dv, o2 = real.base + real.off[id];
+    const nv = dv.getUint8(o2), ns = dv.getUint8(o2 + 1);
     if (!ns || nv < 3) return false;
-    if (!env.lift && isBlackTavern(env.mx, env.my, theta, dv, o)) {
+    if (!env.lift && isBlackTavern(env.mx, env.my, theta, dv, o2)) {
       blackTavern(M3, env, B[k + 13], Math.min(gmin - g, 0));
       return true;
     }
-    if (B[k + 6] === CLS.COMM && !env.lift && isQuincyMarket(env.mx, env.my, theta, dv, o)) {
+    if (B[k + 6] === CLS.COMM && !env.lift && isQuincyMarket(env.mx, env.my, theta, dv, o2)) {
       quincyMarket(M3, env, B[k + 13], Math.min(gmin - g, 0));
       return true;
     }
@@ -16207,7 +16717,7 @@ uniform vec4 uApron[${capacity * 2}];
       M3.M[2] = cls;
       M3.M[3] = seed;
     };
-    let p = o + 16;
+    let p = o2 + 16;
     const P2 = _A;
     P2.length = 0;
     let minu = Infinity, maxu = -Infinity, minv = Infinity, maxv = -Infinity;
@@ -16219,12 +16729,12 @@ uniform vec4 uApron[${capacity * 2}];
       if (v < minv) minv = v;
       if (v > maxv) maxv = v;
     }
-    const ver = dv.getUint8(o + 2), nch = dv.getUint16(o + 14, true);
+    const ver = dv.getUint8(o2 + 2), nch = dv.getUint16(o2 + 14, true);
     const parsed = readSections(dv, p, ns), { secs } = parsed;
     p = parsed.end;
     if (!secs.length) return false;
     const holes = [];
-    for (let h = 0, nh = dv.getUint8(o + 3); h < nh; h++) {
+    for (let h = 0, nh = dv.getUint8(o2 + 3); h < nh; h++) {
       const n = dv.getUint8(p);
       p += 1;
       const H = [];
@@ -16335,8 +16845,8 @@ uniform vec4 uApron[${capacity * 2}];
     const signWalls = SIGNED[cls] && STORES ? [] : null;
     let frontDoor = -1;
     const blk = LF || plainRec || lays ? 0 : blockOf(env.reg, id), looks = blk ? blockSides(P2, nv, front, env) : null, fronts = blk ? /* @__PURE__ */ new Map() : null;
-    const ringWalls = (R2, front2) => {
-      const nr = R2.length / 3;
+    const planRing = (R2) => {
+      const nr = R2.length / 3, edges2 = [];
       for (let i = 0; i < nr; i++) {
         const j = (i + 1) % nr, u0 = R2[i * 3], v0 = R2[i * 3 + 1], u1 = R2[j * 3], v1 = R2[j * 3 + 1], len2 = Math.hypot(u1 - u0, v1 - v0);
         if (len2 < 0.05) continue;
@@ -16347,7 +16857,125 @@ uniform vec4 uApron[${capacity * 2}];
         if (sunk) sectionCuts(secs, u0 + iu, v0 + iv, u1 + iu, v1 + iv, cuts2);
         if (LF) corrCuts(LF, u0, v0, u1, v1, cuts2);
         cuts2.sort((x, y) => x - y);
-        const lay = R2 === P2 && lays ? lays.get(i) || null : null;
+        const list2 = [];
+        for (let c2 = 0; c2 + 1 < cuts2.length; c2++) {
+          const ta = cuts2[c2], tb = cuts2[c2 + 1];
+          if (tb - ta < 1e-4) continue;
+          const tm = (ta + tb) / 2, um = u0 + (u1 - u0) * tm, vm = v0 + (v1 - v0) * tm;
+          const over2 = [];
+          for (const sc of secs) if (inSec(sc, um, vm, 0.03) || sunk && inSec(sc, um + iu, vm + iv, 0)) over2.push(sc[4]);
+          if (!over2.length) over2.push(basePl);
+          let drop = 0;
+          if (EV && R2 === P2 && over2[0] !== basePl) {
+            const nu = (v1 - v0) / len2, nw = -(u1 - u0) / len2, pv = eavePiece(over2, um, vm, nu, nw, EV);
+            if (pv && !env.occupied(um + nu * 0.6, vm + nw * 0.6)) {
+              evPieces.push({ i, ta, tb, over: over2, flat: pv.flat });
+              drop = pv.drop;
+            }
+          }
+          const tops = wallTops(u0, v0, u1, v1, ta, tb, over2, lift), varies = tops.hi - tops.lo > 0.6;
+          list2.push({ ta, tb, um, vm, over: over2, drop, tops, varies, soffit: Math.max(tops.lo - y0 - (varies ? 0 : drop), 0.3) });
+        }
+        edges2.push({ i, u0, v0, u1, v1, len: len2, list: list2, lay: R2 === P2 && lays ? lays.get(i) || null : null });
+      }
+      return edges2;
+    };
+    const ownStoreys = ({ u0, v0, u1, v1, len: len2, lay }, { um, vm, drop, tops, varies, soffit }) => {
+      const record = lay?.storeys || B[k + 9], lo2 = tops.lo;
+      let eave2 = soffit, lev = wallStoreys(cls, eave2, record, lay?.win);
+      if (drop && !varies && isHome(cls)) {
+        const supported2 = wallStoreys(cls, Math.max(lo2 - y0, 0.3), record, lay?.win);
+        if (lev < supported2 && env.boxOccupied(um + (v1 - v0) * 0.6 / len2, vm - (u1 - u0) * 0.6 / len2))
+          lev = supported2;
+        else if (lev < supported2 && supported2 === record && supported2 <= 3 && KNEE2[cls] > 0 && drop <= KNEE2[cls] && mat !== 3 && mat !== 4 && mat !== 7 && !plainRec && !beacon) {
+          const fh = (lo2 - y0 - FOUND3[cls] - KNEE2[cls]) / supported2;
+          const head = cls === CLS.CAPE ? 2.1 : 2.22;
+          if (fh >= 2.3 && FOUND3[cls] + (supported2 - 1) * fh + head + 0.1 <= eave2) {
+            lev = supported2;
+            eave2 = lo2 - y0;
+          }
+        }
+      }
+      return [eave2, lev];
+    };
+    const storeyed = !LF && !split && !plainRec && !beacon && cls !== CLS.CHURCH && cls !== CLS.BARN && cls !== CLS.CANOPY;
+    let storey = 0, mainWall = 0;
+    const mainStorey = (eave2, lev, size) => {
+      const high = (eave2 - found - KNEE2[cls]) / lev;
+      if (lev > 1 && high >= (isHome(cls) || cls === CLS.GARAGE ? 2.3 : 2.8) && size > mainWall) {
+        mainWall = size;
+        storey = high;
+      }
+    };
+    const outline = planRing(P2);
+    if (storeyed) for (const e of outline) {
+      if (e.len < 1.2) continue;
+      for (const pc of e.list) {
+        const wide = (pc.tb - pc.ta) * e.len, [eave2, lev] = wide > 1.2 ? ownStoreys(e, pc) : [0, 0];
+        mainStorey(eave2, lev, wide * eave2 * (e.i === front ? 4 : 1) * (e.lay ? 16 : 1));
+      }
+    }
+    const bayPitch = (M3.T[3] >> 4 & 255) * 0.1;
+    const windowsOf = (len2, how) => {
+      const n = how & BLOCK ? blockBays(len2, seed, bayPitch, (how & REAR) !== 0) : bayPitch > 0 ? Math.max(1, Math.round(len2 / bayPitch)) : Math.max(1, Math.floor((len2 - 0.6) / bayWidth(cls)));
+      return { n, pane: how & BLOCK ? { ...blockPane(len2 / n, storey), firm: true } : paneOf(cls, mat, bayPitch, len2 / n, storey) };
+    };
+    const steep = storey > 0 && !LF && !env.raised && gmax - gmin > 0.6;
+    const digIn = (e) => {
+      const { i, u0, v0, u1, v1, len: len2 } = e, { n, pane } = windowsOf(len2, looks ? [BLOCK | REAR, PARTY, BLOCK][looks[i]] : 0), tu = (u1 - u0) / len2, tv = (v1 - v0) / len2;
+      const rowsUnder = Array.from({ length: n }, (_, b) => {
+        const x = (b + 0.5) * len2 / n, z = env.groundAt(u0 + tu * x + 0.3 * tv, v0 + tv * x - 0.3 * tu) - y0;
+        let r = 0;
+        while (r < 6 && found + r * storey + pane.sill < z + 0.06) r++;
+        return r;
+      });
+      if (!rowsUnder.some((r) => r)) return;
+      const list2 = [];
+      for (const pc of e.list) {
+        const b0 = Math.min(n - 1, Math.floor(pc.ta * n + 1e-6)), b1 = Math.min(n - 1, Math.floor(pc.tb * n - 1e-6)), here = rowsUnder.slice(b0, b1 + 1);
+        if (pc.varies || here.every((r) => r === here[0])) {
+          list2.push({ ...pc, dug: [...here].sort((a, b) => a - b)[here.length >> 1] });
+          continue;
+        }
+        let ta = pc.ta;
+        for (let b = b0; b <= b1; b++) if (b === b1 || rowsUnder[b + 1] !== rowsUnder[b]) {
+          const tb = b === b1 ? pc.tb : (b + 1) / n, tm = (ta + tb) / 2;
+          if (tb - ta > 1e-4) list2.push({ ...pc, ta, tb, um: u0 + (u1 - u0) * tm, vm: v0 + (v1 - v0) * tm, tops: wallTops(u0, v0, u1, v1, ta, tb, pc.over, lift), dug: rowsUnder[b] });
+          ta = tb;
+        }
+      }
+      e.list = list2;
+    };
+    const edgeBytes = ({ i, len: len2, list: list2 }, ring2) => {
+      const { n, pane } = windowsOf(len2, looks && ring2 ? [BLOCK | REAR, PARTY, BLOCK][looks[i]] : 0), wide = len2 / n;
+      const half4 = Math.min(pane.half + (mat === 1 || mat === 2 || mat === 6 ? 0.16 : 0.085), wide / 2 - 0.01);
+      const walls = list2.map((pc) => [pc.soffit, storeysUnder(pane, found, pc.soffit, storey)]);
+      const part2 = (x) => {
+        const bay = pane.band ? -1 : bayAcross(x, len2, n, half4);
+        if (bay < 0) return null;
+        const mid = (bay + 0.5) * wide;
+        let first = null, row = 15;
+        list2.forEach((pc, c2) => {
+          if (pc.ta * len2 < mid + half4 - 0.01 && pc.tb * len2 > mid - half4 + 0.01) {
+            if (first) row = Math.min(row, partRow(pane, found, storey, first, walls[c2]));
+            else first = walls[c2];
+          }
+        });
+        return [bay, row];
+      };
+      const dug = list2.map((pc) => pc.dug || 0);
+      for (let again = dug.some((r) => r); again; ) {
+        again = false;
+        for (let c2 = 0; c2 < list2.length; c2++) if (dug[c2] && [[list2[c2].ta, c2 - 1], [list2[c2].tb, c2 + 1]].some(([t, d]) => list2[d] && (dug[d] !== dug[c2] || partRow(pane, found, storey, walls[c2], walls[d]) < 15) && bayAcross(t * len2, len2, n, half4) >= 0)) {
+          dug[c2] = 0;
+          again = true;
+        }
+      }
+      return { pane, bytes: list2.map((pc, c2) => dug[c2] ? storeyBytes(storey, null, null, dug[c2]) : storeyBytes(storey, part2(pc.ta * len2), part2(pc.tb * len2))) };
+    };
+    const ringWalls = (R2, front2, edges2 = planRing(R2)) => {
+      for (const e of edges2) {
+        const { i, u0, v0, u1, v1, len: len2, lay } = e;
         const isFront = i === front2, door = R2 === P2 && edgeDoor.has(i) ? edgeDoor.get(i) : lay ? lay.doors.length ? lay.doors[0] : -1 : isFront ? doorAt(len2, cls, seed, M3.T[3]) : -1;
         if (isFront) {
           frontWall = [u0, v0, u1, v1, (v1 - v0) / len2, -(u1 - u0) / len2, len2];
@@ -16358,22 +16986,12 @@ uniform vec4 uApron[${capacity * 2}];
         setM(beacon && R2 === P2 && i === 1 ? MAT.BRICK : MAT.WALL);
         layoutAttrs(M3, lay, len2);
         let attic = false;
-        for (let c2 = 0; c2 + 1 < cuts2.length; c2++) {
-          const ta = cuts2[c2], tb = cuts2[c2 + 1];
-          if (tb - ta < 1e-4) continue;
-          const tm = (ta + tb) / 2, um = u0 + (u1 - u0) * tm, vm = v0 + (v1 - v0) * tm;
-          const over2 = [];
-          for (const sc of secs) if (inSec(sc, um, vm, 0.03) || sunk && inSec(sc, um + iu, vm + iv, 0)) over2.push(sc[4]);
-          if (!over2.length) over2.push(basePl);
+        if (steep && R2 === P2 && !lay && len2 >= 1.2 && !(looks && looks[i] === 2) && !(isFront && signWalls)) digIn(e);
+        const rows2 = storey && !lay && len2 >= 1.2 ? edgeBytes(e, R2 === P2) : null;
+        for (let c2 = 0; c2 < e.list.length; c2++) {
+          const pc = e.list[c2], { ta, tb, um, vm, over: over2 } = pc;
           const foot = LF && inCorr(LF, um, vm, 0.02) ? LF.soff : baseFoot;
-          let drop = 0;
-          if (EV && R2 === P2 && over2[0] !== basePl) {
-            const nu = (v1 - v0) / len2, nw = -(u1 - u0) / len2, pv = eavePiece(over2, um, vm, nu, nw, EV);
-            if (pv && !env.occupied(um + nu * 0.6, vm + nw * 0.6)) {
-              evPieces.push({ i, ta, tb, over: over2, flat: pv.flat });
-              drop = pv.drop;
-            }
-          }
+          M3.S = rows2 ? rows2.bytes[c2] : NO_STOREYS;
           let signSpan = null;
           const piece = wallOf(M3, u0, v0, u1, v1, ta, tb, over2, foot, lift, len2, (lo2, varies, plen, spot) => {
             let blkFlag = 0;
@@ -16385,11 +17003,11 @@ uniform vec4 uApron[${capacity * 2}];
                 const eave3 = Math.max(lo2 - y0, 0.3);
                 let f2 = fronts.get(i);
                 if (!f2) fronts.set(i, f2 = { i, u0, v0, u1, v1, shop: isFront && (cls !== CLS.APART || blk === 4) && len2 > 5, pieces: [] });
-                f2.pieces.push({ a0: ta * len2, a1: tb * len2, eave: eave3, lev: wallStoreys(cls, eave3, B[k + 9]), top: lo2 - y0, flat: flat3 });
+                f2.pieces.push({ a0: ta * len2, a1: tb * len2, eave: eave3, lev: rows2 ? storeysUnder(rows2.pane, found, eave3, storey) : wallStoreys(cls, eave3, B[k + 9]), top: lo2 - y0, flat: flat3, fh: rows2 ? storeyHeight(M3.S[3]) : 0 });
               }
             }
             if (len2 < 1.2 && !lay) return null;
-            const soffit = Math.max(lo2 - y0 - (varies ? 0 : drop), 0.3);
+            const { soffit } = pc;
             let eave2 = soffit;
             let flags = varies && plen > 3 ? 1 : 0, mark = door;
             if (!lay) {
@@ -16409,25 +17027,13 @@ uniform vec4 uApron[${capacity * 2}];
               if (isFront) acPieces.push({ a0: ta * len2, a1: tb * len2, eave: eave2, open: foot > y0 });
               return [eave2, clamp2(Math.round((eave2 - SPLIT_FLOOR - 0.3) / FLOOR2[cls]), 1, 3) + 64 * (flags | 32 | gw), mark, y0];
             }
-            const record = lay?.storeys || B[k + 9];
-            let lev = wallStoreys(cls, eave2, record, lay?.win);
-            if (drop && !varies && isHome(cls)) {
-              const supported2 = wallStoreys(cls, Math.max(lo2 - y0, 0.3), record, lay?.win);
-              if (lev < supported2 && env.boxOccupied(um + (v1 - v0) * 0.6 / len2, vm - (u1 - u0) * 0.6 / len2))
-                lev = supported2;
-              else if (lev < supported2 && supported2 === record && supported2 <= 3 && KNEE2[cls] > 0 && drop <= KNEE2[cls] && mat !== 3 && mat !== 4 && mat !== 7 && !plainRec && !beacon) {
-                const fh = (lo2 - y0 - FOUND3[cls] - KNEE2[cls]) / supported2;
-                const head = cls === CLS.CAPE ? 2.1 : 2.22;
-                if (fh >= 2.3 && FOUND3[cls] + (supported2 - 1) * fh + head + 0.1 <= eave2) {
-                  lev = supported2;
-                  eave2 = lo2 - y0;
-                }
-              }
-            }
+            let lev;
+            if (rows2) lev = storeysUnder(rows2.pane, found, eave2, storey);
+            else [eave2, lev] = ownStoreys(e, pc);
             if (R2 === P2) {
               if (y0 + soffit < edgeEave[i]) edgeEave[i] = y0 + soffit;
               if (isFront || signWalls) {
-                const span3 = { a0: ta * len2, a1: tb * len2, eave: eave2, lev, y0, open: foot > y0 };
+                const span3 = { a0: ta * len2, a1: tb * len2, eave: eave2, lev, y0, open: foot > y0, fh: rows2 ? storeyHeight(M3.S[3]) : 0 };
                 if (isFront) acPieces.push(span3);
                 if (signWalls) {
                   signSpan = span3;
@@ -16447,14 +17053,15 @@ uniform vec4 uApron[${capacity * 2}];
               } });
             }
             return [eave2, lev + 64 * (flags | gw), mark, y0];
-          });
+          }, pc.tops);
           if (signSpan) signSpan.end = M3.n;
           if (piece && (lay || isFront) && !LF && R2 === P2)
             windowProfiles(M3, cls, mat, u0, v0, (u1 - u0) / len2, (v1 - v0) / len2, len2, ta * len2, tb * len2, y0, lay, env);
         }
       }
     };
-    ringWalls(P2, front);
+    ringWalls(P2, front, outline);
+    M3.S = NO_STOREYS;
     layoutAttrs(M3, null);
     if (beacon) beaconFront(M3, env, P2, beacon, edgeEave[1], seed);
     M3.W[0] = 0;
@@ -16487,6 +17094,7 @@ uniform vec4 uApron[${capacity * 2}];
       dish(M3, cls, seed, id, Wd, env);
     }
     for (const H of holes) ringWalls(H, -1);
+    M3.S = NO_STOREYS;
     layoutAttrs(M3, null);
     M3.W[0] = 0;
     M3.W[1] = 0;
@@ -16525,7 +17133,14 @@ uniform vec4 uApron[${capacity * 2}];
     }
     if (T) roofOfTris(M3, setM, T, [], basePl, lift);
     else roofOf(M3, setM, P2, basePl, lift);
-    const over = EV && !T ? stepEaves(clipped, secs, P2, nv, basePl[0][2], evPieces, EV, lift) : null, home = isHome(cls) && cls !== CLS.GARAGE;
+    const shows = /* @__PURE__ */ new Map(), inPlan = (u, v) => inRing(P2, u, v) && !holes.some((H) => inRing(H, u, v));
+    clipped.forEach(([Q, pl], c2) => {
+      for (let i = 0, n = Q.length / 3; i < n; i++) {
+        const a = i * 3, b = (i + 1) % n * 3;
+        if (Q[a + 2] === CUT && Math.hypot(Q[b] - Q[a], Q[b + 1] - Q[a + 1]) > 0.05) shows.set(c2 * 4096 + i, shownAlong(secs, pl, Q[a], Q[a + 1], Q[b], Q[b + 1], inPlan));
+      }
+    });
+    const over = EV && !T ? stepEaves(clipped, secs, P2, nv, basePl[0][2], evPieces, EV, lift, shows) : null, home = isHome(cls) && cls !== CLS.GARAGE;
     if (over) for (const e of over.rings) eaves(M3, setM, e.Q, e.Q.length / 3, e.pieces, EV, lift, home, seed, env);
     const alongP = over ? evPieces.filter((e) => !e.taken) : evPieces;
     if (alongP.length) eaves(M3, setM, P2, nv, alongP, EV, lift, home, seed, env);
@@ -16546,8 +17161,9 @@ uniform vec4 uApron[${capacity * 2}];
       const flags = gable | (plainRec ? 16 : 0) | stepFlag;
       if (up?.atticOnly) return [eave2, wallStoreys(cls, eave2, B[k + 9]) + 64 * (flags | 512), -1, y0];
       if (up) return [eave2, wallStoreys(cls, eave2, up.storeys || B[k + 9], up.win) + 64 * (flags | 64 | gw | (up.ruleAttic ? 1024 : 0)), -1, y0];
-      const lev = wallStoreys(cls, eave2, B[k + 9]);
+      let lev = wallStoreys(cls, eave2, B[k + 9]);
       if (under2 && !varies) eave2 = Math.max(eave2 - under2, 0.3);
+      if (M3.S[3]) lev = storeysUnder(windowsOf(plen, stepFlag).pane, found, eave2, storey);
       return [eave2, lev + 64 * flags, mark, y0];
     };
     const steps2 = [];
@@ -16555,8 +17171,10 @@ uniform vec4 uApron[${capacity * 2}];
       const [Q, pl] = clipped[c2], n = Q.length / 3;
       for (let i = 0; i < n; i++) {
         if (Q[i * 3 + 2] !== CUT) continue;
-        const j = (i + 1) % n, len2 = Math.hypot(Q[j * 3] - Q[i * 3], Q[j * 3 + 1] - Q[i * 3 + 1]);
-        if (len2 > 0.05) steps2.push([Q[i * 3], Q[i * 3 + 1], Q[j * 3], Q[j * 3 + 1], len2, pl, over ? over.drop.get(c2 * 4096 + i) || 0 : 0]);
+        const j = (i + 1) % n, u0 = Q[i * 3], v0 = Q[i * 3 + 1], du = Q[j * 3] - u0, dv2 = Q[j * 3 + 1] - v0, len2 = Math.hypot(du, dv2);
+        if (len2 > 0.05) {
+          for (const [f2, t] of shows.get(c2 * 4096 + i)) if ((t - f2) * len2 > 0.02) steps2.push([u0 + du * f2, v0 + dv2 * f2, u0 + du * t, v0 + dv2 * t, len2 * (t - f2), pl, over ? over.drop.get(c2 * 4096 + i) || 0 : 0]);
+        }
       }
     }
     let ups = null;
@@ -16599,15 +17217,36 @@ uniform vec4 uApron[${capacity * 2}];
         }
       };
     }), cls, B[k + 9]);
+    if (storeyed && !storey) for (const [u0, v0, u1, v1, len2, pl] of steps2) {
+      const eave2 = len2 > 1.2 ? Math.max(wallTops(u0, v0, u1, v1, 0, 1, [pl], lift).lo - y0, 0.3) : 0;
+      if (eave2) mainStorey(eave2, wallStoreys(cls, eave2, B[k + 9]), len2 * eave2);
+    }
+    const sunkRows = (u0, v0, u1, v1, len2, pl) => {
+      const { n, pane: { half: half4, sill } } = windowsOf(len2, stepFlag), wide = len2 / n, nu = (v1 - v0) / len2 * 0.12, nv2 = -(u1 - u0) / len2 * 0.12;
+      let high = -Infinity;
+      for (let b = 0; b < n; b++) for (const s2 of [-half4, 0, half4]) {
+        const t = ((b + 0.5) * wide + s2) / len2, u = u0 + (u1 - u0) * t + nu, v = v0 + (v1 - v0) * t + nv2;
+        for (const sc of secs) if (sc[4] !== pl && inSec(sc, u, v, 0)) {
+          let h = Infinity;
+          for (const q of sc[4]) h = Math.min(h, q[0] * u + q[1] * v + q[2]);
+          if (h > high) high = h;
+        }
+      }
+      let r = 0;
+      while (r < 15 && found + r * storey + sill < Math.max(high, basePl[0][2]) + lift - y0 + 0.08) r++;
+      return r;
+    };
     steps2.forEach(([u0, v0, u1, v1, len2, pl, drop], n) => {
       up = ups ? ups.get(n) || null : null;
       under2 = drop;
       if (up) layoutAttrs(M3, up, len2);
       if (blk) stepFlag = blockStep(P2, nv, front, u0, v0, u1, v1);
+      M3.S = storey && !up && len2 >= 1.2 ? storeyBytes(storey, null, null, sunkRows(u0, v0, u1, v1, len2, pl)) : NO_STOREYS;
       if (holes.length) for (const [ta, tb] of outsideHoles(u0, v0, u1, v1, holes)) wallOf(M3, u0, v0, u1, v1, ta, tb, [pl], basePl[0][2] + lift - 0.05, lift, len2, stepInfo);
       else if (wallOf(M3, u0, v0, u1, v1, 0, 1, [pl], basePl[0][2] + lift - 0.05, lift, len2, stepInfo) && up && !up.atticOnly) windowProfiles(M3, cls, mat, u0, v0, (u1 - u0) / len2, (v1 - v0) / len2, len2, 0, len2, y0, up);
       if (up) layoutAttrs(M3, null);
     });
+    M3.S = NO_STOREYS;
     M3.W[0] = 0;
     M3.W[1] = 0;
     M3.W[2] = 0;
@@ -16710,7 +17349,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     let frontPorch = false;
     if (porches) {
-      const floorY = y0 + found, fh = FLOOR2[cls];
+      const floorY = y0 + found, fh = storey >= 2.5 && storey <= 3.5 ? storey : FLOOR2[cls];
       for (const pc of porches) {
         const i = pc.edge, j = (i + 1) % nv, du = P2[j * 3] - P2[i * 3], dw = P2[j * 3 + 1] - P2[i * 3 + 1], len2 = Math.hypot(du, dw);
         const decks = Math.max(1, Math.min(pc.decks, B[k + 9] || 1));
@@ -16732,7 +17371,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (wd < 1) return;
     const dp = clamp2(wd * 0.28, 0.45, 0.8), cant = wd >= 1.8 ? dp : 0, rise = 0.45;
     const top = y0 + found + st2 * fh, eaveW = found + st2 * fh + KNEE2[cls];
-    const P2 = (s2, o) => [p0u + tu * s2 + nu * o, p0v + tv * s2 + nv * o];
+    const P2 = (s2, o2) => [p0u + tu * s2 + nu * o2, p0v + tv * s2 + nv * o2];
     const pts = [[a, 0], [a + cant, dp], [b - cant, dp], [b, 0]];
     setM(MAT.WALL);
     M3.anyLay = true;
@@ -16765,12 +17404,12 @@ uniform vec4 uApron[${capacity * 2}];
     for (let f2 = 0; f2 < 3; f2++) {
       const A = P2(pts[f2][0], pts[f2][1]), Bq = P2(pts[f2 + 1][0], pts[f2 + 1][1]), fl = Math.hypot(Bq[0] - A[0], Bq[1] - A[1]);
       if (fl < 0.05) continue;
-      const fnu = (Bq[1] - A[1]) / fl, fnv = -(Bq[0] - A[0]) / fl, o = 0.03;
+      const fnu = (Bq[1] - A[1]) / fl, fnv = -(Bq[0] - A[0]) / fl, o2 = 0.03;
       M3.quad(
-        M3.v(A[0] + fnu * o, top - 0.18, A[1] + fnv * o, fnu, 0, fnv, 0, 0),
-        M3.v(Bq[0] + fnu * o, top - 0.18, Bq[1] + fnv * o, fnu, 0, fnv, fl, 0),
-        M3.v(Bq[0] + fnu * o, top + 0.02, Bq[1] + fnv * o, fnu, 0, fnv, fl, 0.2),
-        M3.v(A[0] + fnu * o, top + 0.02, A[1] + fnv * o, fnu, 0, fnv, 0, 0.2)
+        M3.v(A[0] + fnu * o2, top - 0.18, A[1] + fnv * o2, fnu, 0, fnv, 0, 0),
+        M3.v(Bq[0] + fnu * o2, top - 0.18, Bq[1] + fnv * o2, fnu, 0, fnv, fl, 0),
+        M3.v(Bq[0] + fnu * o2, top + 0.02, Bq[1] + fnv * o2, fnu, 0, fnv, fl, 0.2),
+        M3.v(A[0] + fnu * o2, top + 0.02, A[1] + fnv * o2, fnu, 0, fnv, 0, 0.2)
       );
     }
     setM(MAT.ROOF);
@@ -16778,7 +17417,7 @@ uniform vec4 uApron[${capacity * 2}];
     M3.W[1] = 0;
     M3.W[2] = 0;
     M3.W[3] = -1;
-    const E = pts.map(([s2, o]) => P2(s2, o)), R1 = P2(a + cant, 0), R2 = P2(b - cant, 0), yt = top + 0.02, yr = top + 0.02 + rise;
+    const E = pts.map(([s2, o2]) => P2(s2, o2)), R1 = P2(a + cant, 0), R2 = P2(b - cant, 0), yt = top + 0.02, yr = top + 0.02 + rise;
     const sl = Math.hypot(rise, dp), fn = [nu * rise / sl, dp / sl, nv * rise / sl];
     M3.quad(
       M3.v(E[1][0], yt, E[1][1], fn[0], fn[1], fn[2], a + cant, 0),
@@ -16984,10 +17623,10 @@ uniform vec4 uApron[${capacity * 2}];
     if (world2.isHidden && world2.isHidden(reg, id)) return;
     let measured2 = false;
     if (real && id < real.n && real.off[id + 1] > real.off[id]) {
-      const o = real.base + real.off[id];
-      mx = reg.x0 + real.dv.getInt32(o + 4, true) * 0.01;
-      my = reg.y0 + real.dv.getInt32(o + 8, true) * 0.01;
-      a = real.dv.getInt16(o + 12, true) / 1e4;
+      const o2 = real.base + real.off[id];
+      mx = reg.x0 + real.dv.getInt32(o2 + 4, true) * 0.01;
+      my = reg.y0 + real.dv.getInt32(o2 + 8, true) * 0.01;
+      a = real.dv.getInt16(o2 + 12, true) / 1e4;
       measured2 = true;
     }
     const g = world2.groundH(mx, my, true), wg = world2.g;
@@ -17012,13 +17651,13 @@ uniform vec4 uApron[${capacity * 2}];
     const L2 = world2.liftOf ? world2.liftOf(reg, id) : null;
     let parsed = false, archiveSize = 0;
     if (measured2 && cap2 > 1e8) {
-      const dv = real.dv, o = real.base + real.off[id];
-      const nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
+      const dv = real.dv, o2 = real.base + real.off[id];
+      const nv = dv.getUint8(o2), ns = dv.getUint8(o2 + 1);
       if (ns && nv >= 3) {
-        const plan = L2 ? null : districtPlan(dv, o, nv, ns);
-        const market = cls === CLS.COMM && !L2 && isQuincyMarket(mx, my, a, dv, o);
+        const plan = L2 ? null : districtPlan(dv, o2, nv, ns);
+        const market = cls === CLS.COMM && !L2 && isQuincyMarket(mx, my, a, dv, o2);
         const trim3 = withProfile === "planes" && plan && !market;
-        let p = o + 16 + nv * 4;
+        let p = o2 + 16 + nv * 4;
         for (let s2 = 0; s2 < ns; s2++) {
           const x0 = dv.getInt16(p, true) * 0.025, v0 = dv.getInt16(p + 2, true) * 0.025, x1 = dv.getInt16(p + 4, true) * 0.025, v1 = dv.getInt16(p + 6, true) * 0.025;
           const mod2 = dv.getUint8(p + 8), npl2 = dv.getUint8(p + 9);
@@ -17174,6 +17813,18 @@ uniform vec4 uApron[${capacity * 2}];
     const plain = withProfile && world2.isPlain && world2.isPlain(reg, id);
     const splitEntry = withProfile === "planes" && !L2 && cap2 >= 1e8 && !plain && mat !== 3 && mat !== 7 && isHome(cls) && styleOf(reg, id) === 1;
     const baseFoot = parsed && withProfile === "planes" && !L2 && !plain && cls !== CLS.CANOPY ? measuredFoot(world2, reg, id, mx, my, ca, sa, g, yb) : yb;
+    let storey = 0, pane = null;
+    if (withProfile && parsed && boxes.length > 1 && !L2 && !plain && !splitEntry && cls !== CLS.CHURCH && cls !== CLS.BARN && cls !== CLS.CANOPY) {
+      let most = 0;
+      for (const b of boxes) {
+        const eave2 = Math.min(b[4], cap2) - y0, lev = wallStoreys(cls, Math.max(0.3, eave2), list2[k + 9]), high = (eave2 - FOUND3[cls] - KNEE2[cls]) / lev, size = b[2] * b[3] * eave2;
+        if (lev > 1 && high >= (isHome(cls) || cls === CLS.GARAGE ? 2.3 : 2.8) && size > most) {
+          most = size;
+          storey = high;
+        }
+      }
+      if (storey) pane = blockOf(reg, id) ? { ...blockPane(bp > 0 ? bp : 2.05 + 0.1 * (seed % 6), storey), firm: true } : paneOf(cls, mat, bp, bp > 0 ? bp : bayWidth(cls), storey);
+    }
     const P2 = _p3a, B = _p3b;
     cyl(mx, my, g, B);
     for (const b of boxes) {
@@ -17189,6 +17840,10 @@ uniform vec4 uApron[${capacity * 2}];
         let bottom = clamp2(y0 - foot + FOUND3[cls], 0, Math.max(0, h - 0.4));
         let usable = Math.max(0.4, h - bottom - KNEE2[cls]);
         let levels = parsed ? wallStoreys(cls, Math.max(0.3, Math.min(eave2, cap2) - y0), list2[k + 9]) : Math.max(1, list2[k + 9]);
+        if (storey && !b.solid565) {
+          levels = storeysUnder(pane, FOUND3[cls], Math.min(eave2, cap2) - y0, storey);
+          usable = levels * storey;
+        }
         if (splitEntry && !b.solid565 && y0 > foot) {
           const wall3 = eave2 - y0, above = wall3 - SPLIT_FLOOR - KNEE2[cls];
           const n = clamp2(Math.round((wall3 - SPLIT_FLOOR - 0.3) / FLOOR2[cls]), 1, 3);
@@ -17216,12 +17871,12 @@ uniform vec4 uApron[${capacity * 2}];
       const remote = q >= list2.length, id = remote ? extra[(q - list2.length) / 16] : list2[q + 14];
       let mx = list2[q], my = list2[q + 1], angle2 = list2[q + 4], plan = null;
       if (real && id < real.n && real.off[id + 1] > real.off[id]) {
-        const dv = real.dv, o = real.base + real.off[id], nv = dv.getUint8(o), ns = dv.getUint8(o + 1);
-        if (nv >= 3 && ns) plan = districtPlan(dv, o, nv, ns);
+        const dv = real.dv, o2 = real.base + real.off[id], nv = dv.getUint8(o2), ns = dv.getUint8(o2 + 1);
+        if (nv >= 3 && ns) plan = districtPlan(dv, o2, nv, ns);
         if (plan) {
-          mx = reg.x0 + dv.getInt32(o + 4, true) * 0.01;
-          my = reg.y0 + dv.getInt32(o + 8, true) * 0.01;
-          angle2 = dv.getInt16(o + 12, true) / 1e4;
+          mx = reg.x0 + dv.getInt32(o2 + 4, true) * 0.01;
+          my = reg.y0 + dv.getInt32(o2 + 8, true) * 0.01;
+          angle2 = dv.getInt16(o2 + 12, true) / 1e4;
         }
       }
       if (remote && !plan) continue;
@@ -17241,9 +17896,9 @@ uniform vec4 uApron[${capacity * 2}];
       const house = { q, plan, c: c2, s: s2 };
       for (let y = Math.floor(b / 8); y <= Math.floor(t / 8); y++)
         for (let x = Math.floor(l / 8); x <= Math.floor(r / 8); x++) {
-          const key3 = x * 65536 + y;
-          let a = grid3.get(key3);
-          if (!a) grid3.set(key3, a = []);
+          const key4 = x * 65536 + y;
+          let a = grid3.get(key4);
+          if (!a) grid3.set(key4, a = []);
           a.push(house);
         }
     }
@@ -17269,10 +17924,10 @@ uniform vec4 uApron[${capacity * 2}];
     if (!P2) return 1;
     let top = list2[k + 5];
     if (real && id < real.n && real.off[id + 1] > real.off[id]) {
-      const dv = real.dv, o = real.base + real.off[id];
-      let q = o + 16 + dv.getUint8(o) * 4;
+      const dv = real.dv, o2 = real.base + real.off[id];
+      let q = o2 + 16 + dv.getUint8(o2) * 4;
       top = 0;
-      for (let n = dv.getUint8(o + 1); n > 0; n--) {
+      for (let n = dv.getUint8(o2 + 1); n > 0; n--) {
         const u = (dv.getInt16(q, true) + dv.getInt16(q + 4, true)) * 0.0125, v = (dv.getInt16(q + 2, true) + dv.getInt16(q + 6, true)) * 0.0125, np = dv.getUint8(q + 9);
         let z = np ? 1e9 : 0;
         for (let t = 0; t < np; t++) z = Math.min(z, dv.getInt16(q + 10 + t * 6, true) / 8192 * u + dv.getInt16(q + 12 + t * 6, true) / 8192 * v + dv.getInt16(q + 14 + t * 6, true) * 0.02);
@@ -17303,7 +17958,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return all2 ? under2 / all2 : 1;
   }
-  function buildHouseTile(world2, list2, sel, cx, cy, cz, th, reg, extra) {
+  function buildHouseTile(world2, list2, sel, cx, cy, cz, th, reg, extra, corners = null) {
     const real = reg && reg.real ? reg.real : null;
     const M3 = new Mesh();
     const c2 = Math.cos(th), s2 = Math.sin(th);
@@ -17335,6 +17990,10 @@ uniform vec4 uApron[${capacity * 2}];
       back(u, v) {
         return world2.walkBack ? world2.walkBack(this.mx + this.ca * u - this.sa * v, this.my + this.sa * u + this.ca * v) : -1;
       },
+      // how far a level sidewalk reaches there, where the street has no kerb (kerbs.js levelWalk)
+      level(u, v) {
+        return world2.levelWalk ? world2.levelWalk(this.mx + this.ca * u - this.sa * v, this.my + this.sa * u + this.ca * v) : 0;
+      },
       // whether a wall, fence or hedge OpenStreetMap maps (feat.js) stands within about 4 m of (u, v)
       fenceNear(u, v) {
         return world2.fenceNear ? world2.fenceNear(this.mx + this.ca * u - this.sa * v, this.my + this.sa * u + this.ca * v) : false;
@@ -17345,27 +18004,27 @@ uniform vec4 uApron[${capacity * 2}];
       },
       // how far from (u, v) along (nu, nv) the nearest street's edge is, or -1 if none within `max` metres
       roadEdge(u, v, nu, nv, max, access = false) {
-        let o = 0;
-        for (let i = 0; i < 14 && o <= max; i++) {
-          const pu = u + nu * o, pv = v + nv * o;
+        let o2 = 0;
+        for (let i = 0; i < 14 && o2 <= max; i++) {
+          const pu = u + nu * o2, pv = v + nv * o2;
           const e = world2.nearestRoad(this.mx + this.ca * pu - this.sa * pv, this.my + this.sa * pu + this.ca * pv);
           if (e < 0.25) {
             const nr = world2._nr, cls = nr.reg.rCls[nr.road];
             if (cls >= 14) return -1;
-            if (!access) return o;
+            if (!access) return o2;
             if (cls < 2 || cls === 3 || cls === 5 || cls === 7 || cls === 9) return -1;
             const c3 = Math.abs((this.ca * nu - this.sa * nv) * nr.ty - (this.sa * nu + this.ca * nv) * nr.tx);
             if (c3 < 0.55) return -1;
-            return Math.max(0, o + e / (c3 || 1));
+            return Math.max(0, o2 + e / (c3 || 1));
           }
-          o += Math.max(Math.min(e, 40), 0.8);
+          o2 += Math.max(Math.min(e, 40), 0.8);
         }
         return -1;
       },
       // Whether a tree the LiDAR found (worker.js: reg.trees) stands in the lane `half` metres either side of `a` along a
       // wall from (p0u, p0v) and as far as `far` out from it.
       trunk(p0u, p0v, tu, tv, nu, nv, a, half4, far) {
-        const t = reg.trees;
+        const t = reg?.trees;
         if (!t) return false;
         const ts = RS4 / t.T, cu = p0u + tu * a + nu * far / 2, cv = p0v + tv * a + nv * far / 2, r = far / 2 + half4 + 1;
         const x = this.mx + this.ca * cu - this.sa * cv - reg.x0, y = this.my + this.sa * cu + this.ca * cv - reg.y0;
@@ -17375,8 +18034,8 @@ uniform vec4 uApron[${capacity * 2}];
             if (t.mode[k] !== 1) continue;
             for (let q = t.off[k]; q < t.off[k + 1]; q++) {
               const dx = (i + (t.rec[q * 4] + 0.5) / 256) * ts + reg.x0 - this.mx, dy = (j + (t.rec[q * 4 + 1] + 0.5) / 256) * ts + reg.y0 - this.my;
-              const u = this.ca * dx + this.sa * dy - p0u, v = this.ca * dy - this.sa * dx - p0v, o = u * nu + v * nv;
-              if (o > -6 && o < far && Math.abs(u * tu + v * tv - a) < half4) return true;
+              const u = this.ca * dx + this.sa * dy - p0u, v = this.ca * dy - this.sa * dx - p0v, o2 = u * nu + v * nv;
+              if (o2 > -6 && o2 < far && Math.abs(u * tu + v * tv - a) < half4) return true;
             }
           }
         return false;
@@ -17399,9 +18058,9 @@ uniform vec4 uApron[${capacity * 2}];
       if (world2.isHidden && world2.isHidden(reg, id)) continue;
       const c0 = list2[k + 6];
       if (world2.alleys && c0 !== CLS.GARAGE && c0 !== CLS.BARN && c0 !== CLS.INDUS && c0 !== CLS.TOWER && c0 !== CLS.CANOPY) {
-        const o = world2._nr, sd = list2[k + 8], f2 = a + sd * Math.PI / 2, ex = (sd & 1 ? d : w) / 2 + 4;
-        if (world2._near(mx + Math.cos(f2) * ex, my + Math.sin(f2) * ex, false, o, 1e9, false, 13) < 1e8 && o.d < 10 && o.road >= 0 && o.reg.rCls[o.road] === 13 && world2.alleys.has(o.reg.rName[o.road]) && world2._near(mx, my, false, o, 1e9, false, 12) < 1e8 && o.d < 60) {
-          const rx = -o.side * o.ty * o.d, ry = o.side * o.tx * o.d, ca2 = Math.cos(a), sa2 = Math.sin(a);
+        const o2 = world2._nr, sd = list2[k + 8], f2 = a + sd * Math.PI / 2, ex = (sd & 1 ? d : w) / 2 + 4;
+        if (world2._near(mx + Math.cos(f2) * ex, my + Math.sin(f2) * ex, false, o2, 1e9, false, 13) < 1e8 && o2.d < 10 && o2.road >= 0 && o2.reg.rCls[o2.road] === 13 && world2.alleys.has(o2.reg.rName[o2.road]) && world2._near(mx, my, false, o2, 1e9, false, 12) < 1e8 && o2.d < 60) {
+          const rx = -o2.side * o2.ty * o2.d, ry = o2.side * o2.tx * o2.d, ca2 = Math.cos(a), sa2 = Math.sin(a);
           const ru = rx * ca2 + ry * sa2, rv = -rx * sa2 + ry * ca2;
           list2[k + 8] = Math.abs(ru) > Math.abs(rv) ? ru > 0 ? 0 : 2 : rv > 0 ? 1 : 3;
         }
@@ -17412,10 +18071,10 @@ uniform vec4 uApron[${capacity * 2}];
       }
       let measured2 = false;
       if (real && id < real.n && real.off[id + 1] > real.off[id]) {
-        const o = real.base + real.off[id];
-        mx = reg.x0 + real.dv.getInt32(o + 4, true) * 0.01;
-        my = reg.y0 + real.dv.getInt32(o + 8, true) * 0.01;
-        a = real.dv.getInt16(o + 12, true) / 1e4;
+        const o2 = real.base + real.off[id];
+        mx = reg.x0 + real.dv.getInt32(o2 + 4, true) * 0.01;
+        my = reg.y0 + real.dv.getInt32(o2 + 8, true) * 0.01;
+        a = real.dv.getInt16(o2 + 12, true) / 1e4;
         measured2 = true;
       }
       let g = world2.groundH(mx, my, true);
@@ -17501,791 +18160,97 @@ uniform vec4 uApron[${capacity * 2}];
       plainRec = false;
       count++;
     }
-    return { n: M3.n, count, nowhere: M3.nowhere, carpentry: M3.carpentry ? new Float32Array(M3.carpentry) : null, walkShift: M3.walkShift, shops: M3.shops, drives: M3.drives, gardens: M3.gardens, entries: M3.entries, aprons: M3.aprons, laid: M3.laid ? new Float32Array(M3.laid) : null, pos: M3.pos.slice(0, M3.n * 3), nor: M3.nor.slice(0, M3.n * 4), uv: M3.uv.slice(0, M3.n * 2), w: M3.w.slice(0, M3.n * 4), m: M3.m.slice(0, M3.n * 4), c: M3.c.slice(0, M3.n * 3), k: M3.k.slice(0, M3.n * 4), j: M3.j.slice(0, M3.n * 4), t: M3.t.slice(0, M3.n * 4), l: M3.layoutStream(), dd: M3.anyLay ? M3.dd.slice(0, M3.n * 4) : null, idx: M3.idx.slice(0, M3.ni) };
-  }
-
-  // src/steeple_shape.js
-  var WHITE2 = [226, 225, 218];
-  var TRIM2 = [232, 231, 225];
-  var BOARDS = [226, 225, 218, 3];
-  var STONE4 = [172, 166, 152, 2];
-  var LEAD = [112, 118, 120];
-  var SLATE2 = [74, 78, 84, 4];
-  var COPPER3 = [103, 141, 125];
-  var GILT = [214, 170, 84, 11];
-  var IRON4 = [44, 46, 47];
-  var DIAL2 = [231, 229, 219, 8];
-  var PI5 = Math.PI;
-  var clamp3 = (x, a, b) => Math.min(b, Math.max(a, x));
-  function stages({ a, S, T, fin, seed, dome: dome2, wooden, roof: roof2 }) {
-    const spire = T - S > 1.2, wood = fin === 0 || fin === 1 && spire && a < 2.7 || !!dome2 || !!wooden;
-    const lowRoof = !wood && !spire && h12(seed, 13) < 0.45, top = lowRoof ? S - 0.55 * a : wood || spire ? S : S - 1.15;
-    let bh = wood ? clamp3(0.27 * S, 2.8, 8.5) : clamp3(0.3 * S, 3.4, 9.5);
-    if (roof2 > top - bh - 0.6) bh = Math.max(Math.min(bh, 2.7), top - roof2 - 0.6);
-    return { spire, wood, lowRoof, top, bh, b0: top - bh, two: wood && spire && bh > 4.6 };
-  }
-  var h12 = (s2, k) => {
-    let h = Math.imul((s2 | 0) + 7919 * k, 374761393);
-    h = Math.imul(h ^ h >>> 13, 1274126177);
-    return ((h ^ h >>> 16) >>> 0) / 4294967296;
-  };
-  function buildSteeple(M3, how) {
-    const kit = civicKit(M3, how.seed & 255), out = shape(M3, kit, how);
-    kit.finish();
-    return out;
-  }
-  function shape(M3, { frame: frame3, quad: quad4, box, drum, paint: paint2, label }, how) {
-    const { a, S, T, fin, seed, wall: wall3, dome: dome2, roof: roof2 = 0 } = how, { spire, wood, lowRoof, top, bh, b0, two } = stages(how), r = (k2) => h12(seed, k2);
-    const louvre = (light) => {
-      M3.M[0] = MAT.STEEPLE;
+    if (corners) for (const w of corners) {
+      cyl(w.x, w.y, w.g, p32);
+      const dx = p32[0] - cx, dy = p32[1] - cy, dz = p32[2] - cz, seed = Math.floor(w.x * 3 + w.y * 7) & 255;
+      M3.ox = dx;
+      M3.oy = c2 * dy + s2 * dz;
+      M3.oz = -s2 * dy + c2 * dz;
+      M3.ux = 1;
+      M3.uz = 0;
+      M3.vx = 0;
+      M3.vz = -1;
+      M3.C[0] = M3.ox;
+      M3.C[1] = M3.oy;
+      M3.C[2] = M3.oz;
+      M3.M[0] = MAT.CONCRETE;
       M3.M[1] = 0;
-      M3.W[0] = 4;
-      M3.W[1] = light;
-      M3.W[2] = M3.W[3] = 0;
-    };
-    const spireOf = (f2) => {
-      M3.M[0] = MAT.STEEPLE;
-      M3.M[1] = 0;
-      M3.W[0] = 2;
-      M3.W[1] = f2;
-      M3.W[2] = 1;
-      M3.W[3] = 0;
-    };
-    const ashlar = () => {
-      M3.M[0] = MAT.STEEPLE;
-      M3.M[1] = 0;
+      M3.M[2] = CLS.HOUSE;
+      M3.M[3] = seed;
       M3.W[0] = 0;
-      M3.W[1] = 2;
-      M3.W[2] = 1;
-      M3.W[3] = 0;
-    };
-    const raw = (set2, p, n) => {
-      set2();
-      const v = (q) => M3.v(q[0], q[1], q[2], n[0], n[1], n[2], q[0], q[1]);
-      if (p.length === 3) M3.tri(v(p[0]), v(p[1]), v(p[2]));
-      else M3.quad(v(p[0]), v(p[1]), v(p[2]), v(p[3]));
-    };
-    const set = (c2) => typeof c2 === "function" ? c2 : () => paint2(c2);
-    const put2 = (c2, p, n) => raw(set(c2), p, n);
-    const sweep = (n, P2, c2) => {
-      const k0 = Math.tan(PI5 / n);
-      for (let f2 = 0; f2 < n; f2++) {
-        frame3(0, 0, f2 * 2 * PI5 / n);
-        for (let i = 0; i + 1 < P2.length; i++) {
-          const [w0, y0] = P2[i], [w1, y1] = P2[i + 1], l = Math.hypot(w0 - w1, y1 - y0);
-          if (l < 1e-4) continue;
-          const nn = [0, (w0 - w1) / l, (y1 - y0) / l], s0 = w0 * k0, s1 = w1 * k0;
-          set(c2)();
-          const v = (x, y, z, t) => M3.v(x, y, z, nn[0], nn[1], nn[2], x, t);
-          const t1 = Math.abs(nn[1]) > 0.15 ? y0 + l : y1;
-          if (s1 < 0.02) M3.tri(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(0, y1, w1, t1));
-          else M3.quad(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(s1, y1, w1, t1), v(-s1, y1, w1, t1));
-        }
-      }
-      frame3(0, 0, 0);
-    };
-    const cornice = (n, w2, y, k2, to, c2 = TRIM2) => sweep(n, [[w2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.42 * k2], [w2 + 0.2 * k2, y - 0.34 * k2], [w2 + 0.4 * k2, y - 0.16 * k2], [w2 + 0.44 * k2, y - 0.15 * k2], [w2 + 0.44 * k2, y], [to, y + 0.12 * k2]], c2);
-    const head = (hw, pointed2) => {
-      const N3 = pointed2 ? 10 : 12, P2 = [];
-      for (let i = 0; i <= N3; i++) {
-        const u = pointed2 ? hw * (2 * i / N3 - 1) : -hw * Math.cos(PI5 * i / N3);
-        P2.push([u, pointed2 ? Math.sqrt(Math.max(0, 4 * hw * hw - (Math.abs(u) + hw) ** 2)) : Math.sqrt(Math.max(0, hw * hw - u * u))]);
-      }
-      return P2;
-    };
-    const pierced = (c2, x0, x1, y0, y1, z, hw, sill, spring, pointed2, depth2, frameC, light, open) => {
-      const xm = (x0 + x1) / 2, l = xm - hw, rr = xm + hw, H = head(hw, pointed2), F = [0, 0, 1];
-      const q = (a0, b02, a1, b1) => {
-        if (a1 - a0 > 5e-3 && b1 - b02 > 5e-3) put2(c2, [[a0, b02, z], [a1, b02, z], [a1, b1, z], [a0, b1, z]], F);
-      };
-      q(x0, y0, x1, sill);
-      q(x0, sill, l, spring);
-      q(rr, sill, x1, spring);
-      q(x0, spring, l, y1);
-      q(rr, spring, x1, y1);
-      const zb = z - depth2, shade = frameC;
-      for (let i = 0; i + 1 < H.length; i++) {
-        const [u0, v0] = H[i], [u1, v1] = H[i + 1], A = [xm + u0, spring + v0], B = [xm + u1, spring + v1], L2 = Math.hypot(u1 - u0, v1 - v0) || 1;
-        put2(c2, [[A[0], A[1], z], [B[0], B[1], z], [B[0], y1, z], [A[0], y1, z]], F);
-        put2(shade, [[A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], zb], [A[0], A[1], zb]], [(v1 - v0) / L2, -(u1 - u0) / L2, 0]);
-        if (!open) raw(() => louvre(light), [[A[0], spring, zb], [B[0], spring, zb], [B[0], B[1], zb], [A[0], A[1], zb]], F);
-        const k2 = 1 + (pointed2 ? 0.16 : 0.13) / hw, o = (p, s2) => [xm + p[0] * s2, spring + p[1] * s2, z + 0.045];
-        put2(frameC, [o(H[i], 1), o(H[i + 1], 1), o(H[i + 1], k2), o(H[i], k2)], F);
-      }
-      put2(shade, [[l, sill, z], [l, spring, z], [l, spring, zb], [l, sill, zb]], [1, 0, 0]);
-      put2(shade, [[rr, sill, z], [rr, spring, z], [rr, spring, zb], [rr, sill, zb]], [-1, 0, 0]);
-      if (!open) raw(() => louvre(light), [[l, sill, zb], [rr, sill, zb], [rr, spring, zb], [l, spring, zb]], F);
-      for (const s2 of [-1, 1]) box(Array.isArray(frameC) ? frameC : STONE4, xm + s2 * (hw + 0.065) - 0.065, xm + s2 * (hw + 0.065) + 0.065, sill, spring, z, z + 0.045, 19);
-      box(Array.isArray(frameC) ? frameC : STONE4, l - 0.2, rr + 0.2, sill - 0.14, sill, z - depth2, z + 0.12, 31);
-    };
-    const belfry = (n, w2, y0, y1, c2, o) => {
-      const hs2 = w2 * Math.tan(PI5 / n), m = o.n || (o.pair ? 2 : 1);
-      for (let f2 = 0; f2 < n; f2++) {
-        frame3(0, 0, f2 * 2 * PI5 / n);
-        if (o.every && f2 % o.every) {
-          put2(c2, [[-hs2, y0, w2], [hs2, y0, w2], [hs2, y1, w2], [-hs2, y1, w2]], [0, 0, 1]);
-          continue;
-        }
-        const edge = o.edge || 0, step3 = 2 * (hs2 - edge) / m;
-        if (edge) for (const s2 of [-1, 1]) {
-          const A = s2 < 0 ? -hs2 : hs2 - edge;
-          put2(c2, [[A, y0, w2], [A + edge, y0, w2], [A + edge, y1, w2], [A, y1, w2]], [0, 0, 1]);
-        }
-        for (let i = 0; i < m; i++) {
-          const x0 = -hs2 + edge + i * step3, hw = Math.min(o.hw || 9, step3 * 0.33), rise = o.pointed ? 1.732 * hw : hw;
-          const sill = y0 + Math.min(o.sill ?? 0.5, 0.2 * (y1 - y0)), spring = Math.max(sill + 0.3, y1 - (o.over ?? 0.55) - rise);
-          pierced(c2, x0, x0 + step3, y0, y1, w2, hw, sill, spring, o.pointed, o.depth || 0.3, o.frame || TRIM2, o.light ?? 1, o.open);
-        }
-      }
-      frame3(0, 0, 0);
-    };
-    const corners = (w2, y0, y1, b, out, c2 = TRIM2) => {
-      for (let f2 = 0; f2 < 4; f2++) {
-        frame3(0, 0, f2 * PI5 / 2);
-        box(c2, w2 - b, w2 + out, y0, y1, w2 - b, w2 + out, 51);
-      }
-      frame3(0, 0, 0);
-    };
-    const urn = (x, z, y, k2, c2 = TRIM2) => {
-      for (const [h, d, b, t] of [[0, 0.16, 0.1, 0.1], [0.16, 0.1, 0.1, 0.17], [0.26, 0.24, 0.19, 0.21], [0.5, 0.14, 0.21, 0.07], [0.64, 0.4, 0.07, 0.012]]) drum(c2, x, z, y + h * k2, d * k2, b * k2, t * k2, 6);
-    };
-    const disc = (c2, x, y, z, R2) => {
-      paint2(c2);
-      const N3 = 20, m = M3.v(x, y, z, 0, 0, 1, 0.5, 0.5);
-      let p = -1;
-      for (let i = 0; i <= N3; i++) {
-        const t = 2 * PI5 * i / N3, q = M3.v(x + R2 * Math.cos(t), y + R2 * Math.sin(t), z, 0, 0, 1, 0.5 + 0.5 * Math.cos(t), 0.5 + 0.5 * Math.sin(t));
-        if (p >= 0) M3.tri(m, p, q);
-        p = q;
-      }
-    };
-    const hoop = (c2, x, y, z, R2, w2, d) => {
-      const N3 = 20;
-      for (let i = 0; i < N3; i++) {
-        const t = 2 * PI5 * i / N3, u = 2 * PI5 * (i + 1) / N3, p = (g, R0, zz) => [x + R0 * Math.cos(g), y + R0 * Math.sin(g), zz];
-        quad4(c2, p(t, R2, z + d), p(u, R2, z + d), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [0, 0, 1]);
-        quad4(c2, p(t, R2 + w2, z), p(u, R2 + w2, z), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [Math.cos((t + u) / 2), Math.sin((t + u) / 2), 0]);
-      }
-    };
-    const vane = (y, k2, cross) => {
-      drum(cross ? IRON4 : GILT, 0, 0, y - 0.1, 0.16 * k2, 0.05 * k2, 0.17 * k2, 8);
-      drum(cross ? IRON4 : GILT, 0, 0, y - 0.1 + 0.16 * k2, 0.17 * k2, 0.17 * k2, 0.03 * k2, 8);
-      if (cross) {
-        box(GILT, -0.05, 0.05, y, y + 1.7 * k2, -0.05, 0.05);
-        box(GILT, -0.48 * k2, 0.48 * k2, y + 1.1 * k2, y + 1.1 * k2 + 0.1, -0.05, 0.05);
-        return;
-      }
-      box(IRON4, -0.022, 0.022, y, y + 1.6 * k2, -0.022, 0.022);
-      frame3(0, 0, 2 * PI5 * r(31));
-      box(GILT, -0.62 * k2, 0.5 * k2, y + 1.15 * k2, y + 1.21 * k2, -0.018, 0.018);
-      for (const z of [0.012, -0.012]) {
-        const n = [0, 0, Math.sign(z)];
-        quad4(GILT, [0.44 * k2, y + 1.04 * k2, z], [0.78 * k2, y + 1.18 * k2, z], [0.44 * k2, y + 1.32 * k2, z], null, n);
-        quad4(GILT, [-0.86 * k2, y + 1.02 * k2, z], [-0.5 * k2, y + 1.1 * k2, z], [-0.5 * k2, y + 1.26 * k2, z], [-0.86 * k2, y + 1.36 * k2, z], n);
-      }
-      frame3(0, 0, 0);
-    };
-    const walls = wall3 ? () => wall3(2 * a, S) : fin === 0 ? BOARDS : fin === 2 ? ashlar : [128, 70, 58, 1];
-    const shaft = (w2, y0, y1) => {
-      for (let f2 = 0; f2 < 4; f2++) {
-        frame3(0, 0, f2 * PI5 / 2);
-        set(walls)();
-        const v = (x, y) => M3.v(x, y, w2, 0, 0, 1, x + w2, y);
-        M3.quad(v(-w2, y0), v(w2, y0), v(w2, y1), v(-w2, y1));
-      }
-      frame3(0, 0, 0);
-    };
-    const portal = (face2, y) => {
-      frame3(0, 0, face2 * PI5 / 2);
-      const z = a + (wood || fin === 1 ? 0 : 0.02), w2 = Math.min(0.92, 0.46 * a), sill = y + 0.42, h = 2.45, leaf = [[108, 34, 29], [84, 58, 40], [38, 54, 46], [30, 31, 33], [218, 216, 208]][Math.floor(r(23) * (wood ? 5 : 3))];
-      for (let i = 0; i < 3; i++) box(STONE4, -w2 - 0.75 + 0.05 * i, w2 + 0.75 - 0.05 * i, y - 1, sill - 0.14 * (2 - i), z, z + 1.5 - 0.3 * i, 55);
-      quad4([20, 21, 22], [-w2, sill, z + 0.02], [w2, sill, z + 0.02], [w2, sill + h + 0.6, z + 0.02], [-w2, sill + h + 0.6, z + 0.02], [0, 0, 1]);
-      for (const s2 of [-1, 1]) {
-        const x0 = s2 < 0 ? -w2 : 0.012, x1 = s2 < 0 ? -0.012 : w2;
-        box(leaf, x0, x1, sill, sill + h, z + 0.02, z + 0.06, 31);
-        for (const [p, q] of [[0.12, 0.62], [0.74, 1.3], [1.42, 2.3]]) for (const [m, n] of [[0.1, 0.5], [0.5, 0.9]]) box(leaf, x0 + (x1 - x0) * m + 0.02, x0 + (x1 - x0) * n - 0.02, sill + p, sill + q, z + 0.06, z + 0.078, 31);
-        box(GILT, s2 * 0.09 - 0.022, s2 * 0.09 + 0.022, sill + 0.98, sill + 1.1, z + 0.06, z + 0.11, 31);
-      }
-      if (wood && fin === 0) {
-        box([52, 62, 66], -w2 + 0.03, w2 - 0.03, sill + h + 0.06, sill + h + 0.5, z + 0.03, z + 0.04, 16);
-        for (let i = 0; i <= 6; i++) box(TRIM2, -w2 + i * w2 / 3 - 0.02, -w2 + i * w2 / 3 + 0.02, sill + h, sill + h + 0.56, z + 0.04, z + 0.07, 19);
-        for (const v of [0, 0.5]) box(TRIM2, -w2, w2, sill + h + v, sill + h + v + 0.06, z + 0.04, z + 0.08, 31);
-        const H = sill + h + 0.56, W = w2 + 0.3;
-        for (const s2 of [-1, 1]) {
-          const x = s2 * (w2 + 0.15);
-          box(TRIM2, x - 0.15, x + 0.15, sill, H, z, z + 0.15, 51 | 16);
-          box(TRIM2, x - 0.19, x + 0.19, sill, sill + 0.22, z, z + 0.19, 55 | 16);
-          box(TRIM2, x - 0.19, x + 0.19, H - 0.16, H, z, z + 0.19, 59 | 16);
-        }
-        box(TRIM2, -W, W, H, H + 0.34, z, z + 0.17, 63);
-        box(TRIM2, -W - 0.14, W + 0.14, H + 0.34, H + 0.44, z, z + 0.36, 63);
-        quad4(TRIM2, [-W, H + 0.44, z + 0.15], [W, H + 0.44, z + 0.15], [0, H + 0.44 + 0.36 * W, z + 0.15], null, [0, 0, 1]);
-        for (const s2 of [-1, 1]) {
-          const A = [s2 * (W + 0.16), H + 0.42], B = [0, H + 0.52 + 0.4 * W], n = [s2 * 0.37, 0.93, 0];
-          quad4(TRIM2, [A[0], A[1] + 0.1, z], [B[0], B[1] + 0.1, z], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], n);
-          quad4(TRIM2, [A[0], A[1], z + 0.36], [B[0], B[1], z + 0.36], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], [0, 0, 1]);
-          quad4(TRIM2, [A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], z + 0.36], [A[0], A[1], z + 0.36], [-n[0], -n[1], 0]);
-        }
-      } else {
-        const cut2 = fin === 2 ? STONE4 : [186, 178, 160, 2], point2 = r(14) < (fin === 2 ? 0.85 : 0.62), H = head(w2, point2), y1 = sill + h;
-        for (const s2 of [-1, 1]) box(cut2, s2 * (w2 + 0.2) - 0.2, s2 * (w2 + 0.2) + 0.2, sill - 0.42, y1, z, z + 0.3, 19);
-        for (let i = 0; i + 1 < H.length; i++) {
-          const o = (q, k3, d) => [q[0] * k3, y1 + q[1] * k3, z + d], k2 = 1 + 0.4 / w2, A = H[i], B = H[i + 1], L2 = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, n = [-(B[1] - A[1]) / L2, (B[0] - A[0]) / L2];
-          quad4(cut2, o(A, 1, 0.3), o(B, 1, 0.3), o(B, k2, 0.3), o(A, k2, 0.3), [0, 0, 1]);
-          quad4(cut2, o(A, k2, 0), o(B, k2, 0), o(B, k2, 0.3), o(A, k2, 0.3), [n[0], n[1], 0]);
-          quad4(cut2, o(A, 1, 0.02), o(B, 1, 0.02), o(B, 1, 0.3), o(A, 1, 0.3), [-n[0], -n[1], 0]);
-          quad4(cut2, [A[0], y1, z + 0.1], [B[0], y1, z + 0.1], o(B, 1, 0.1), o(A, 1, 0.1), [0, 0, 1]);
-        }
-      }
-      frame3(0, 0, 0);
-    };
-    if (how.plan) {
-      frame3(0, 0, 0);
-      how.plan({ M: M3, frame: frame3, quad: quad4, box, drum, paint: paint2, label, set, put: put2, raw, sweep, cornice, head, pierced, belfry, corners, urn, disc, hoop, vane, louvre });
-      return "plan";
-    }
-    if (how.door) portal(how.door.face, how.door.y);
-    if (wood) {
-      const k2 = clamp3(a / 2.4, 0.65, 1.25);
-      shaft(a, -0.6, b0 - 0.4);
-      if (fin === 0) corners(a, -0.6, b0 - 0.6, 0.2 + 0.05 * a, 0.045);
-      const yc2 = b0 - 0.8 * k2 - Math.min(1.25, 0.55 * a), R2 = Math.min(1, 0.42 * a), clock2 = b0 > 9 && r(3) < 0.45 && yc2 - R2 > roof2 + 0.3;
-      if (b0 > 6 && yc2 - 1.2 > roof2) for (let f2 = 0; f2 < 4; f2++) {
-        frame3(0, 0, f2 * PI5 / 2);
-        if (clock2) {
-          disc(DIAL2, 0, yc2, a + 0.05, R2);
-          hoop(r(5) < 0.4 ? GILT : TRIM2, 0, yc2, a + 0.03, R2, 0.11, 0.07);
-        } else {
-          const hw = Math.min(0.46, 0.24 * a), H = head(hw, false), sp = yc2 + 0.15, si = yc2 - 1.05;
-          raw(() => louvre(1), [[-hw, si, a + 0.02], [hw, si, a + 0.02], [hw, sp, a + 0.02], [-hw, sp, a + 0.02]], [0, 0, 1]);
-          for (let i = 0; i + 1 < H.length; i++) {
-            const p = (q, s2, z) => [q[0] * s2, sp + q[1] * s2, z];
-            raw(() => louvre(1), [[H[i][0], sp, a + 0.02], [H[i + 1][0], sp, a + 0.02], p(H[i + 1], 1, a + 0.02), p(H[i], 1, a + 0.02)], [0, 0, 1]);
-            quad4(TRIM2, p(H[i], 1, a + 0.05), p(H[i + 1], 1, a + 0.05), p(H[i + 1], 1.3, a + 0.05), p(H[i], 1.3, a + 0.05), [0, 0, 1]);
-          }
-          for (const s2 of [-1, 1]) box(TRIM2, s2 * (hw + 0.07) - 0.07, s2 * (hw + 0.07) + 0.07, si, sp, a, a + 0.05, 19);
-          box(TRIM2, -hw - 0.2, hw + 0.2, si - 0.12, si, a, a + 0.11, 31);
-        }
-      }
-      frame3(0, 0, 0);
-      const wb = a * (two ? 0.8 : 0.84), b1 = two ? b0 + 0.6 * bh : S;
-      cornice(4, a, b0, k2, wb);
-      if (a > 1.7) {
-        const p = a + 0.14 * k2, rail = r(7) < 0.55;
-        for (let f2 = 0; f2 < 4; f2++) {
-          frame3(0, 0, f2 * PI5 / 2);
-          box(TRIM2, p - 0.17, p + 0.17, b0, b0 + 1.02, p - 0.17, p + 0.17, 55);
-          box(TRIM2, p - 0.22, p + 0.22, b0 + 1.02, b0 + 1.1, p - 0.22, p + 0.22);
-          urn(p, p, b0 + 1.1, 0.9 * k2);
-          if (rail) {
-            M3.M[0] = MAT.RAIL;
-            M3.M[1] = 0;
-            M3.W[0] = M3.W[1] = M3.W[2] = 0;
-            M3.W[3] = -1;
-            const v = (x, y) => M3.v(x, b0 + y, p, 0, 0, 1, x + p, y);
-            M3.quad(v(-p + 0.17, 0), v(p - 0.17, 0), v(p - 0.17, 1), v(-p + 0.17, 1));
-          }
-        }
-        frame3(0, 0, 0);
-      }
-      belfry(4, wb, b0 + 0.05, b1 - 0.35 * k2, r(9) < 0.5 ? WHITE2 : BOARDS, { hw: 1.05, sill: 0.95, over: 0.35, edge: 0.3 * k2, light: r(10) < 0.6 ? 1 : 0, depth: 0.34 });
-      corners(wb, b0 + 0.05, b1 - 0.5 * k2, 0.3 * k2, 0.06);
-      let w2 = wb;
-      if (two) {
-        const wo = a * 0.7;
-        cornice(4, wb, b1, 0.8 * k2, wo);
-        for (let f2 = 0; f2 < 4; f2++) {
-          frame3(0, 0, f2 * PI5 / 2);
-          urn(wb + 0.05, wb + 0.05, b1 + 0.02, 0.75 * k2);
-        }
-        frame3(0, 0, 0);
-        belfry(8, wo, b1 + 0.05, S - 0.3 * k2, WHITE2, { hw: 0.42, sill: 0.4, over: 0.3, every: r(11) < 0.5 ? 1 : 2, light: 1, depth: 0.22 });
-        w2 = wo;
-        cornice(8, w2, S, 0.7 * k2, 0.94 * w2);
-      } else cornice(spire ? 4 : 4, w2, S, 0.85 * k2, spire ? 0.9 * w2 : 0.7 * w2);
-      if (spire) {
-        const r0 = 0.92 * w2, H = T - S;
-        if (H < 1.7 * r0 || dome2) {
-          const c2 = dome2 || (r(12) < 0.55 ? WHITE2 : r(12) < 0.8 ? LEAD : COPPER3), P2 = [[1.02 * r0, S - 0.1], [1.02 * r0, S + 0.16 * H], [1.1 * r0, S + 0.18 * H]];
-          for (let i = 0; i <= 7; i++) {
-            const t = PI5 / 2 * i / 7;
-            P2.push([Math.max(0.05, r0 * Math.cos(t)), S + 0.2 * H + 0.78 * H * Math.sin(t)]);
-          }
-          sweep(16, P2.slice(0, 3), TRIM2);
-          sweep(16, P2.slice(2), c2);
-        } else sweep(8, [[1.1 * r0, S - 0.1], [1.1 * r0, S + 0.08], [0.97 * r0, S + 0.05 * H], [0.86 * r0, S + 0.13 * H], [0.05, T - 0.1]], () => spireOf(0));
-        vane(T, clamp3(a / 2.4, 0.7, 1.15), false);
-      } else {
-        sweep(4, [[0.7 * w2, S + 0.1], [0.05, S + 0.1 + 0.22 * w2]], LEAD);
-        for (let f2 = 0; f2 < 4; f2++) {
-          frame3(0, 0, f2 * PI5 / 2);
-          urn(w2 + 0.08, w2 + 0.08, S, 0.9 * k2);
-        }
-        frame3(0, 0, 0);
-      }
-      return spire ? two ? "octagon" : "belfry" : "wood tower";
-    }
-    const k = clamp3(a / 2.8, 0.7, 1.3);
-    const cut = fin === 2 ? STONE4 : [186, 178, 160, 2], pointed = r(14) < (fin === 2 ? 0.85 : 0.62);
-    shaft(a, -0.6, b0);
-    const bw = 0.2 * a + 0.1, deep = fin === 2 ? 0.62 * k : 0.2;
-    for (let f2 = 0; f2 < 4; f2++) {
-      frame3(0, 0, f2 * PI5 / 2);
-      for (const s2 of [-1, 1]) {
-        const wrap = fin === 2 ? 0 : deep, x0 = s2 > 0 ? a - bw : -a - wrap, x1 = x0 + bw + wrap;
-        let y = -0.6;
-        for (const [f1, d] of fin === 2 ? [[0.42, 1], [0.78, 0.66], [1, 0.36]] : [[1, 1]]) {
-          const y1 = b0 * f1 + (f1 === 1 ? bh * 0.12 : 0), z1 = a + deep * d, zn = a + deep * (d === 1 && fin === 2 ? 0.66 : d === 0.66 ? 0.36 : 0);
-          set(walls)();
-          const v = (x, yy, z, n, t) => M3.v(x, yy, z, n[0], n[1], n[2], t, yy);
-          M3.quad(v(x0, y, z1, [0, 0, 1], x0 + a), v(x1, y, z1, [0, 0, 1], x1 + a), v(x1, y1, z1, [0, 0, 1], x1 + a), v(x0, y1, z1, [0, 0, 1], x0 + a));
-          for (const [x, n] of [[x0, -1], [x1, 1]]) M3.quad(v(x, y, a, [n, 0, 0], 0), v(x, y, z1, [n, 0, 0], z1 - a), v(x, y1, z1, [n, 0, 0], z1 - a), v(x, y1, a, [n, 0, 0], 0));
-          const h = 0.9 * (z1 - zn) + 0.05;
-          quad4(cut, [x0 - 0.03, y1, z1 + 0.04], [x1 + 0.03, y1, z1 + 0.04], [x1 + 0.03, y1 + h, zn], [x0 - 0.03, y1 + h, zn], [0, 0.74, 0.67]);
-          for (const [x, n] of [[x0, -1], [x1, 1]]) quad4(cut, [x, y1, z1], [x, y1 + h, zn], [x, y1, zn], null, [n, 0, 0]);
-          y = y1;
-        }
-      }
-    }
-    frame3(0, 0, 0);
-    sweep(4, [[a, b0 - 0.16], [a + 0.09, b0 - 0.13], [a + 0.09, b0 + 0.05], [a, b0 + 0.14]], cut);
-    const face = wall3 ? () => wall3(2 * a, S) : walls;
-    belfry(4, a, b0, top - 0.55 * k, face, { pair: a > 2.5 && r(15) < 0.7, hw: 0.95, sill: 0.9, over: 0.5, pointed, frame: cut, light: 0, depth: 0.42, edge: bw * 0.9 });
-    const yc = b0 - 0.5 - Math.min(1.5, 0.6 * a), clock = b0 > 9 && r(3) < 0.3 && yc - 1.3 > roof2;
-    if (b0 > 7 && yc - 0.8 > roof2) for (let f2 = 0; f2 < 4; f2++) {
-      frame3(0, 0, f2 * PI5 / 2);
-      if (clock) {
-        disc(DIAL2, 0, yc, a + 0.05, Math.min(1.1, 0.4 * a));
-        hoop(cut, 0, yc, a, Math.min(1.1, 0.4 * a), 0.16, 0.1);
-      } else {
-        const R2 = Math.min(0.55, 0.22 * a);
-        paint2([20, 22, 26]);
-        const N3 = 16, m = M3.v(0, yc, a + 0.02, 0, 0, 1, 0.5, 0.5);
-        let p = -1;
-        for (let i = 0; i <= N3; i++) {
-          const t = 2 * PI5 * i / N3, q = M3.v(R2 * Math.cos(t), yc + R2 * Math.sin(t), a + 0.02, 0, 0, 1, 0, 0);
-          if (p >= 0) M3.tri(m, p, q);
-          p = q;
-        }
-        hoop(cut, 0, yc, a, R2, 0.16, 0.08);
-      }
-    }
-    frame3(0, 0, 0);
-    const cap2 = top - 0.55 * k;
-    sweep(4, [[a, cap2], [a + 0.1 * k, cap2 + 0.08 * k], [a + 0.1 * k, cap2 + 0.2 * k], [a + 0.24 * k, cap2 + 0.32 * k], [a + 0.24 * k, cap2 + 0.55 * k]], cut);
-    const w = a + 0.24 * k;
-    if (spire || !lowRoof) {
-      const merlon = !spire && r(16) < (fin === 2 ? 0.75 : 0.35), hp = spire ? 0.3 : merlon ? 0.55 : 1.15;
-      sweep(4, [[w, top], [w, top + hp], [w - 0.32, top + hp], [w - 0.32, top]], cut);
-      if (merlon) {
-        const n = Math.max(3, Math.round(2 * w / 1.15)) | 1, st2 = 2 * w / n;
-        for (let f2 = 0; f2 < 4; f2++) {
-          frame3(0, 0, f2 * PI5 / 2);
-          for (let i = 1; i < n; i += 2) box(cut, -w + i * st2, -w + (i + 1) * st2, top + hp, top + 1.15, w - 0.32, w, 55);
-        }
-        frame3(0, 0, 0);
-      }
-      quad4(LEAD, [-w + 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, w - 0.3], [-w + 0.3, top + 0.1, w - 0.3], [0, 1, 0]);
-      if (fin === 2 || r(17) < 0.6) {
-        const p = w - 0.28 * k, s2 = 0.3 * k, y1 = spire ? top + 1.3 * k : S + 0.15, tip = spire ? 1.9 * k : 1.3 * k;
-        for (let f2 = 0; f2 < 4; f2++) {
-          frame3(0, 0, f2 * PI5 / 2);
-          box(cut, p - s2, p + s2, top, y1, p - s2, p + s2, 51);
-          for (const [n, q0, q1] of [[[0, 0.35, 0.94], [-s2, s2], [s2, s2]], [[0.94, 0.35, 0], [s2, s2], [s2, -s2]], [[0, 0.35, -0.94], [s2, -s2], [-s2, -s2]], [[-0.94, 0.35, 0], [-s2, -s2], [-s2, s2]]]) quad4(cut, [p + 1.25 * q0[0], y1, p + 1.25 * q0[1]], [p + 1.25 * q1[0], y1, p + 1.25 * q1[1]], [p, y1 + tip, p], null, n);
-        }
-        frame3(0, 0, 0);
-      }
-    } else {
-      sweep(4, [[w, top], [w + 0.3, top + 0.02], [w + 0.3, top + 0.16], [0.05, T]], r(18) < 0.4 ? COPPER3 : SLATE2);
-      vane(T, 0.7, false);
-    }
-    if (spire && T - S < 1.7 * a) {
-      sweep(4, [[w + 0.05, S + 0.2], [w + 0.05, S + 0.5], [0.05, T]], r(19) < 0.25 ? COPPER3 : () => spireOf(2));
-      vane(T, 0.75 * k, r(20) < 0.7);
-    } else if (spire) {
-      const r0 = 0.9 * a, H = T - S, lead = r(19) < 0.25, f0 = S + 0.02;
-      sweep(8, [[1.02 * r0, f0], [0.96 * r0, f0 + 0.03 * H], [0.05, T - 0.1]], lead ? COPPER3 : () => spireOf(2));
-      const lu = 0.24 * a, yl = S + 0.1 * H, slope = 0.96 * r0 / (0.97 * H), at2 = (y) => 0.96 * r0 - slope * (y - f0 - 0.03 * H);
-      if (H > 2.8 * a) for (let f2 = 0; f2 < 4; f2++) {
-        frame3(0, 0, f2 * PI5 / 2);
-        const z = at2(yl) + 0.12, y1 = yl + 3 * lu, zb = (y) => at2(y) - 0.05;
-        box(cut, -lu, lu, yl - 0.4, y1, zb(y1), z, 3);
-        raw(() => louvre(0), [[-0.62 * lu, yl, z + 0.01], [0.62 * lu, yl, z + 0.01], [0.62 * lu, y1 - 0.1, z + 0.01], [-0.62 * lu, y1 - 0.1, z + 0.01]], [0, 0, 1]);
-        quad4(cut, [-lu, yl - 0.4, z], [lu, yl - 0.4, z], [lu, y1, z], [-lu, y1, z], [0, 0, 1]);
-        quad4(cut, [-lu, y1, z], [lu, y1, z], [0, y1 + 1.7 * lu, z], null, [0, 0, 1]);
-        for (const s2 of [-1, 1]) quad4(SLATE2, [s2 * lu * 1.2, y1 - 0.3 * lu, z + 0.1], [0, y1 + 1.75 * lu, z + 0.1], [0, y1 + 1.75 * lu, zb(y1 + 1.75 * lu)], [s2 * lu * 1.2, y1 - 0.3 * lu, zb(y1 - 0.3 * lu)], [s2 * 0.86, 0.5, 0]);
-      }
-      frame3(0, 0, 0);
-      vane(T, k, r(20) < 0.7);
-    }
-    return (fin === 2 ? "stone" : "brick") + (spire ? " spire" : lowRoof ? " low roof" : " parapet");
-  }
-
-  // src/steeple_fit.js
-  var ROOF_OVER = { 29209880: 18.6, 29514339: 12.5, 29551954: 9.7, 29559357: 17.7, 29561731: 12, 29588187: 7.4, 29608116: 9.3, 29624675: 15.7, 29633679: 8.1, 29644351: 9.5, 29684658: 12.5, 29708654: 10.1, 29727432: 13.1, 29738552: 6.9, 29746847: 12.5, 29764942: 12.6, 29791913: 19.7, 29796006: 20.2, 29806142: 13.3, 29812215: 16.2, 29812806: 11.8, 29812920: 9.8, 29819649: 14.5, 29820799: 18.3, 29821172: 15.8, 29821579: 7.8, 29839531: 13.4, 29839924: 12.7, 29840726: 9.9, 29865902: 6.7, 29890697: 10.3, 29908112: 13.2, 29914716: 13.9, 29922790: 15.3, 29931795: 12.3, 29941486: 14, 29965736: 9.8, 39561105: 7.6, 49160221: 4.9, 80143488: 9.4, 88615798: 6.3, 88969839: 13.4, 100227227: 11.1, 128310936: 12.3, 137185480: 8.6, 144945132: 12.8, 145639940: 19.1, 145696224: 8.6, 163775256: 15, 164024901: 15.4, 172760715: 11.7, 196513218: 15.3, 196759287: 12.4, 201286278: 11.8, 201352983: 12.1, 211783926: 10.5, 211813265: 15.3, 211836325: 4.8, 211836378: 13.7, 211842863: 12.9, 211845628: 7.1, 211859504: 9, 211860740: 5.2, 211966419: 15.2, 211982189: 6.7, 212002710: 12.3, 212061550: 9.6, 212238843: 13.2, 212263352: 12.1, 212321656: 9.1, 212336769: 15.2, 212475276: 7.9, 212475482: 14.7, 212521388: 9.3, 212572172: 10.9, 212579801: 7.1, 212580663: 8.8, 212583823: 11.9, 212638831: 9.8, 212641089: 13.1, 212912216: 8.4, 212912246: 12.2, 212973991: 16.6, 213005975: 16.6, 213230726: 15.5, 213230788: 7.1, 213232032: 11.4, 213263855: 7.5, 213281848: 19.8, 213399365: 7.7, 213606965: 9.8, 213616468: 12.3, 213671447: 12.7, 213687634: 19, 213716785: 16.8, 213744247: 24.5, 213756781: 10.3, 213769692: 11.1, 213779230: 7.3, 213796440: 6.6, 213962732: 9.1, 213969194: 12.4, 214009931: 10.7, 214021874: 12.8, 214105839: 8.6, 214106075: 12, 214130033: 12.9, 214141900: 9.9, 214146195: 12.3, 214176296: 17.4, 214184426: 18.5, 214207073: 17.1, 214252151: 7.3, 214278033: 6.6, 214285057: 11.9, 214314010: 6.7, 214321195: 9.9, 214328085: 19.5, 214330134: 7, 214353411: 12.6, 214389520: 11, 214391307: 11.2, 214397255: 3.9, 214578623: 17.7, 214642285: 12.2, 214644573: 11.2, 214713337: 7.6, 214725588: 10.2, 214746754: 36.9, 214819886: 10.9, 214832797: 12.9, 214843825: 14.9, 214873763: 18, 214923140: 13.4, 214982563: 16.4, 215147270: 14.2, 215697846: 17.7, 215698411: 16.2, 215699119: 8.9, 215710186: 13.6, 215766450: 12, 215883358: 12.1, 215936545: 12, 215957302: 9.3, 215965950: 11.8, 215970717: 11.3, 215980796: 14.5, 215990349: 11.2, 216168635: 13.2, 216182650: 5.4, 216356635: 17.4, 216367388: 9.5, 216372321: 16.1, 216425978: 11.8, 216433897: 10, 216434154: 11.3, 216446332: 11.6, 216446696: 11.3, 217028856: 11.8, 217034564: 14.6, 217053443: 8.5, 217059022: 11.4, 217077163: 9.9, 217079412: 9, 217219093: 14.6, 217227647: 8.9, 217242221: 15, 217242440: 22.1, 217252677: 9.4, 252705084: 17.3, 440558387: 5.1, 560485500: 17.3, 576050047: 10.9, 1193854504: 20.3, 1317655468: 13.3 };
-  var TOWER_TOPS = { 131: [[18435, 26628, 22729, 5, 788], [18435, 26628, 22729, 7, 788]], 186: [[18475, 25655, 37410, 5, 418]], 187: [[5536, 24917, 21221, 2, 648]], 238: [[6983, 52889, 20782, 5, 615]], 265: [[29922, 11959, 47666, 3, 914], [29922, 11959, 47666, 4, 914], [20322, 6043, 39922, 2, 511]], 266: [[10457, 27622, 51244, 3, 790], [10457, 27622, 51244, 6, 790]], 272: [[11911, 11671, 35846, 7, 686], [12454, 9893, 38422, 5, 801], [13055, 9363, 39382, 4, 645]], 287: [[5106, 24632, 25496, 1, 464], [12347, 39295, 37418, 3, 538]], 293: [[9482, 46032, 9926, 10, 800]], 295: [[29179, 52956, 57149, 5, 491]], 296: [[22053, 57393, 25600, 4, 537]], 297: [[27907, 56815, 16813, 3, 1024], [27907, 56815, 16813, 4, 1024]], 298: [[49201, 20159, 39442, 1, 1414], [16589, 48, 11349, 1, 516], [34368, 14549, 25913, 0, 419], [54608, 23799, 46750, 6, 661], [54608, 23799, 46750, 8, 661]], 325: [[55980, 8808, 35541, 5, 700], [55980, 8808, 35541, 7, 700], [55978, 7849, 35487, 6, 622], [23517, 26980, 14434, 5, 897]], 326: [[5814, 43249, 2446, 0, 1434], [5814, 43249, 2446, 1, 1434], [5814, 43249, 2446, 2, 1434]], 346: [[5609, 13452, 57488, 4, 749]], 349: [[20397, 14359, 45852, 3, 540]], 355: [[3117, 44475, 3654, 3, 595], [19970, 27566, 16957, 0, 803]], 380: [[39152, 38210, 39538, 4, 699], [8317, 44326, 12168, 2, 250], [8317, 44326, 12168, 4, 250], [26429, 32610, 26273, 6, 994]] };
-
-  // src/steeples.js
-  var DOMES = { 29577249: [214, 170, 84, 11] };
-  function steeplesIn(world2, ix, iy, s2) {
-    const S = world2.steeples;
-    if (!S) return false;
-    const X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
-    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
-      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
-        for (const i of S.cells.get(cy * 65536 + cx) || []) {
-          const e = S.L[i];
-          if (H && H.has(e.id)) continue;
-          if (e.x >= X0 && e.x < X0 + s2 && e.y >= Y0 && e.y < Y0 + s2) return true;
-        }
-    return false;
-  }
-  function addSteeples(M3, world2, ix, iy, s2, P2) {
-    const S = world2.steeples, X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
-    let count = 0;
-    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
-      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
-        for (const i of S.cells.get(cy * 65536 + cx) || []) {
-          const e = S.L[i];
-          if (H && H.has(e.id)) continue;
-          if (e.x < X0 || e.x >= X0 + s2 || e.y < Y0 || e.y >= Y0 + s2) continue;
-          steeple(M3, P2, e, world2);
-          count++;
-        }
-    return count;
-  }
-  var LIKE = [[0, 5], [1], [2, 6]];
-  var clad2 = (c2) => LIKE.findIndex((l) => l.includes(c2));
-  function churchOf(reg, e) {
-    if (!reg || !reg.nBld) return null;
-    const cs3 = RS4 / reg.cells, cx = Math.floor((e.x - reg.x0) / cs3), cy = Math.floor((e.y - reg.y0) / cs3);
-    let best = 6, r = null;
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-      const B = cellBuildings(reg, cx + i, cy + j);
-      if (!B) continue;
-      for (let k = 0; k < B.length; k += 16) {
-        const dx = e.x - B[k], dy = e.y - B[k + 1];
-        if (dx * dx + dy * dy > 3600) continue;
-        const c2 = Math.cos(B[k + 4]), s2 = Math.sin(B[k + 4]), u = dx * c2 + dy * s2, v = dy * c2 - dx * s2;
-        const o = Math.max(Math.abs(u) - B[k + 2] / 2, Math.abs(v) - B[k + 3] / 2) + (B[k + 6] === 9 ? 0 : 3);
-        if (o < best) {
-          best = o;
-          r = { id: B[k + 14], clad: B[k + 12], cls: B[k + 6], seed: B[k + 13], c: c2, s: s2, u, v, w: B[k + 2], d: B[k + 3], side: B[k + 8] };
-        }
-      }
-    }
-    return r;
-  }
-  function churchWall(M3, reg, r) {
-    const wc = reg.wall ? reg.wall[r.id] : 0, J = wc > 0 ? [(wc >> 11 & 31) * 255 / 31, (wc >> 5 & 63) * 255 / 63, (wc & 31) * 255 / 31, 255] : [0, 0, 0, 0];
-    return (len2, eave2) => {
-      M3.M[0] = MAT.WALL;
-      M3.M[1] = r.clad;
-      M3.M[2] = r.cls;
-      M3.M[3] = r.seed;
-      M3.W[0] = len2;
-      M3.W[1] = eave2;
-      M3.W[2] = 1 + 16 * 64;
+      M3.W[1] = 0;
+      M3.W[2] = 0;
       M3.W[3] = -1;
-      for (let k = 0; k < 4; k++) M3.J[k] = J[k];
+      for (const q of [M3.K, M3.J, M3.T]) q[0] = q[1] = q[2] = q[3] = 0;
+      layPaving(M3, (a, o2) => [w.tu * a + w.nu * o2, w.tv * a + w.nv * o2], { a: 0, width: w.width, rows: w.rows }, w.tu, w.tv, w.nu, w.nv, null, () => false);
+    }
+    return { n: M3.n, count, nowhere: M3.nowhere, carpentry: M3.carpentry ? new Float32Array(M3.carpentry) : null, walkShift: M3.walkShift, shops: M3.shops, drives: M3.drives, gardens: M3.gardens, entries: M3.entries, aprons: M3.aprons, banks: M3.banks, laid: M3.laid ? new Float32Array(M3.laid) : null, pos: M3.pos.slice(0, M3.n * 3), nor: M3.nor.slice(0, M3.n * 4), uv: M3.uv.slice(0, M3.n * 2), w: M3.w.slice(0, M3.n * 4), m: M3.m.slice(0, M3.n * 4), c: M3.c.slice(0, M3.n * 3), k: M3.k.slice(0, M3.n * 4), j: M3.j.slice(0, M3.n * 4), t: M3.t.slice(0, M3.n * 4), l: M3.layoutStream(), dd: M3.anyLay ? M3.dd.slice(0, M3.n * 4) : null, idx: M3.idx.slice(0, M3.ni) };
+  }
+
+  // src/islets.js
+  var TILE = ROOT / 256;
+  var GRID = TILE / (4 * Math.round(TILE / 4));
+  var DEEP = 12;
+  var LEAST = 8;
+  var MOST3 = 700;
+  var SHARE = 0.25;
+  var key2 = (i, j) => i * 1048576 + j;
+  function islets(ask, known = () => false) {
+    const of = /* @__PURE__ */ new Map(), AT2 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    return (i, j) => {
+      const got = of.get(key2(i, j));
+      if (got !== void 0) return got;
+      if (known(i, j) || !(ask(i, j).ue > 0)) return null;
+      const path = [key2(i, j)];
+      for (let a = i, b = j, ue = ask(i, j).ue, open2 = ue > DEEP; ; ) {
+        if (open2) {
+          for (const id of path) of.set(id, null);
+          return null;
+        }
+        let best = null, most = ue;
+        for (const [p, q] of AT2) {
+          const s2 = ask(a + p, b + q).ue;
+          if (s2 > most) {
+            most = s2;
+            best = [a + p, b + q];
+          }
+        }
+        if (!best) break;
+        [a, b] = best;
+        ue = most;
+        path.push(key2(a, b));
+        open2 = ue > DEEP || of.get(key2(a, b)) === null || known(a, b);
+      }
+      const cells = [[i, j]], on = /* @__PURE__ */ new Set([key2(i, j)]);
+      let edge = 0, kerbs = 0, open = false;
+      for (let c2 = 0; c2 < cells.length && !open; c2++) {
+        const [a, b] = cells[c2];
+        let rim = false;
+        for (const [p, q] of AT2) {
+          const id = key2(a + p, b + q);
+          if (on.has(id)) continue;
+          const s2 = ask(a + p, b + q);
+          if (!(s2.ue > 0)) {
+            rim = true;
+            continue;
+          }
+          if (s2.ue > DEEP || of.get(id) === null || known(a + p, b + q)) {
+            open = true;
+            break;
+          }
+          on.add(id);
+          cells.push([a + p, b + q]);
+        }
+        if (rim) {
+          edge++;
+          if (ask(a, b).k) kerbs++;
+        }
+        if (cells.length > MOST3) open = true;
+      }
+      const found = open ? null : { n: cells.length, edge, kerbs, kerbed: cells.length >= LEAST && kerbs >= SHARE * edge, cells };
+      for (const id of on) of.set(id, found);
+      return found;
     };
-  }
-  function frontOf2(world2, e, r) {
-    const S = [[r.w / 2 - r.u, 1, 0], [r.d / 2 - r.v, 0, 1], [r.w / 2 + r.u, -1, 0], [r.d / 2 + r.v, 0, -1]];
-    let k = S[r.side][0] < e.a + 0.8 ? r.side : -1;
-    if (k < 0) {
-      for (const i of r.w > r.d ? [0, 2] : [1, 3]) if (S[i][0] < e.a + 0.8) k = i;
-    }
-    if (k < 0) return null;
-    const nx2 = S[k][1] * r.c - S[k][2] * r.s, ny = S[k][1] * r.s + S[k][2] * r.c, ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
-    const F = [[-uy, ux], [-ux, -uy], [uy, -ux], [ux, uy]];
-    let face = 0;
-    for (let f2 = 1; f2 < 4; f2++) if (F[f2][0] * nx2 + F[f2][1] * ny > F[face][0] * nx2 + F[face][1] * ny) face = f2;
-    const y = world2.groundH(e.x + F[face][0] * (e.a + 0.8), e.y + F[face][1] * (e.a + 0.8), true) - e.g;
-    return y > -2.5 && y < 2 ? { face, y } : null;
-  }
-  function steeple(M3, P2, e, world2) {
-    const q = P2(e.x, e.y, e.g), ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
-    const was = [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz], J = M3.J;
-    M3.ox = q[0];
-    M3.oy = q[1];
-    M3.oz = q[2];
-    M3.ux = ux;
-    M3.uz = -uy;
-    M3.vx = -uy;
-    M3.vz = -ux;
-    M3.C[0] = q[0];
-    M3.C[1] = q[1] + (e.t - e.g) / 2;
-    M3.C[2] = q[2];
-    M3.J = [0, 0, 0, 0];
-    M3.K[0] = M3.K[1] = M3.K[2] = M3.K[3] = 0;
-    M3.T[0] = M3.T[1] = M3.T[2] = M3.T[3] = 0;
-    const spire = e.s < e.t - 0.5;
-    const reg = world2.regionAt(e.x, e.y), r = churchOf(reg, e), own = r ? clad2(r.clad) : -1;
-    const fin = e.m === 0 && own > 0 ? own : e.m;
-    buildSteeple(M3, {
-      a: e.a,
-      S: (spire ? e.s : e.t) - e.g,
-      T: e.t - e.g,
-      fin,
-      seed: e.id | 0,
-      wooden: fin !== e.m,
-      dome: DOMES[e.id],
-      roof: ROOF_OVER[e.id] || 0,
-      wall: own === fin && r.clad !== 6 ? churchWall(M3, reg, r) : null,
-      door: r && frontOf2(world2, e, r)
-    });
-    [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz] = was;
-    M3.J = J;
-  }
-  function capTowers(buf, reg, key3) {
-    const L2 = TOWER_TOPS[key3], b = reg && reg.b, dv = new DataView(buf);
-    if (!L2 || !b || buf.byteLength < 12 || dv.getUint32(0, true) !== 860113986) return buf;
-    const n = dv.getUint32(4, true), base = 8 + (n + 1) * 4;
-    if (n * 12 !== b.length) return buf;
-    for (const [id, x, y, sec, top] of L2) {
-      if (id >= n || (b[id * 12] | b[id * 12 + 1] << 8) !== x || (b[id * 12 + 2] | b[id * 12 + 3] << 8) !== y) continue;
-      const a = dv.getUint32(8 + id * 4, true);
-      if (dv.getUint32(12 + id * 4, true) <= a || sec >= dv.getUint8(base + a + 1)) continue;
-      let p = base + a + 16 + dv.getUint8(base + a) * 4;
-      for (let i = 0; i <= sec; i++) {
-        const m = dv.getUint8(p + 8), k = dv.getUint8(p + 9);
-        if (i === sec) for (let q = 0; q < k; q++) {
-          dv.setInt16(p + 10 + q * 6, 0, true);
-          dv.setInt16(p + 12 + q * 6, 0, true);
-          dv.setInt16(p + 14 + q * 6, top, true);
-        }
-        p += 10 + k * 6 + (m & 64 ? 2 : 0);
-      }
-    }
-    return buf;
-  }
-
-  // src/house_cells.js
-  function streetCell(reg, ix, iy) {
-    if (!reg?.nBld) return null;
-    const cx = (ix >> 1) - reg.rx * reg.cells, cy = (iy >> 1) - reg.ry * reg.cells;
-    const list2 = cellBuildings(reg, cx, cy);
-    if (!list2) return null;
-    const side = RS4 / reg.cells;
-    const x = reg.x0 + (cx + 0.5) * side, y = reg.y0 + (cy + 0.5) * side;
-    const east4 = !!(ix & 1), north3 = !!(iy & 1), sel = [];
-    for (let k = 0; k < list2.length; k += 16)
-      if (list2[k] >= x === east4 && list2[k + 1] >= y === north3) sel.push(k);
-    return sel.length ? { list: list2, sel, cx, cy } : null;
-  }
-
-  // src/adjacent.js
-  var cache = /* @__PURE__ */ new WeakMap();
-  var none = new Uint32Array(0);
-  var PAD = 36;
-  function bounds(real, id, out) {
-    const { dv, off: off2, base } = real;
-    if (off2[id] === off2[id + 1]) return false;
-    const o = base + off2[id], n = dv.getUint8(o);
-    if (n < 3 || !dv.getUint8(o + 1)) return false;
-    const mx = dv.getInt32(o + 4, true) * 0.01, my = dv.getInt32(o + 8, true) * 0.01;
-    const a = dv.getInt16(o + 12, true) / 1e4, c2 = Math.cos(a) * 0.025, s2 = Math.sin(a) * 0.025;
-    let l = Infinity, b = Infinity, r = -Infinity, t = -Infinity;
-    let area3 = 0, u0 = dv.getInt16(o + 12 + 4 * n, true), v0 = dv.getInt16(o + 14 + 4 * n, true);
-    for (let p = o + 16, end = p + 4 * n; p < end; p += 4) {
-      const u = dv.getInt16(p, true), v = dv.getInt16(p + 2, true);
-      const x = mx + c2 * u - s2 * v, y = my + s2 * u + c2 * v;
-      l = Math.min(l, x);
-      r = Math.max(r, x);
-      b = Math.min(b, y);
-      t = Math.max(t, y);
-      area3 += u0 * v - u * v0;
-      u0 = u;
-      v0 = v;
-    }
-    if (Math.abs(area3) < 3200) return false;
-    out[0] = l;
-    out[1] = b;
-    out[2] = r;
-    out[3] = t;
-    return true;
-  }
-  function scan(reg, state, cx, cy, cell4) {
-    const { real, bCell, cells } = reg, w = RS4 / cells, x = cx * w, y = cy * w;
-    const stop = Math.min(real.n, bCell[cell4 + 1]), box = [0, 0, 0, 0];
-    for (let id = bCell[cell4]; id < stop; id++) {
-      if (!bounds(real, id, box)) continue;
-      const l = box[0] - x, b = box[1] - y, r = box[2] - x, t = box[3] - y;
-      state.side[id] = (l <= PAD ? 1 : 0) | (r >= w - PAD ? 2 : 0) | (b <= PAD ? 4 : 0) | (t >= w - PAD ? 8 : 0);
-      const reach2 = 4;
-      if (l - reach2 < -PAD || b - reach2 < -PAD || r + reach2 > w + PAD || t + reach2 > w + PAD) {
-        const wings = state.wings[cell4] || (state.wings[cell4] = []);
-        wings.push([box[0] - reach2, box[1] - reach2, box[2] + reach2, box[3] + reach2]);
-      }
-    }
-    state.done[cell4] = 1;
-  }
-  function overlapsWing(real, id, wings, box) {
-    if (!bounds(real, id, box)) return false;
-    for (const a of wings)
-      if (box[0] <= a[2] && box[2] >= a[0] && box[1] <= a[3] && box[3] >= a[1]) return true;
-    return false;
-  }
-  function adjacentPlans(reg, cx, cy) {
-    if (!reg?.real || !reg.bCell || cx < 0 || cy < 0 || cx >= reg.cells || cy >= reg.cells) return none;
-    const { real, bCell, cells } = reg;
-    let state = cache.get(reg);
-    if (!state || state.real !== real || state.bCell !== bCell) {
-      state = { real, bCell, side: new Uint8Array(real.n), done: new Uint8Array(cells * cells), wings: [], ids: [] };
-      cache.set(reg, state);
-    }
-    const own = cy * cells + cx;
-    if (state.ids[own]) return state.ids[own];
-    if (!state.done[own]) scan(reg, state, cx, cy, own);
-    const ids = [], wings = state.wings[own], box = [0, 0, 0, 0];
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      const x = cx + dx, y = cy + dy;
-      if (!dx && !dy || x < 0 || y < 0 || x >= cells || y >= cells) continue;
-      const cell4 = y * cells + x;
-      if (!state.done[cell4]) scan(reg, state, x, y, cell4);
-      const mask = (dx < 0 ? 2 : dx > 0 ? 1 : 0) | (dy < 0 ? 8 : dy > 0 ? 4 : 0);
-      const stop = Math.min(real.n, bCell[cell4 + 1]);
-      for (let id = bCell[cell4]; id < stop; id++)
-        if ((state.side[id] & mask) === mask || wings && overlapsWing(real, id, wings, box)) ids.push(id);
-    }
-    return state.ids[own] = ids.length ? Uint32Array.from(ids) : none;
-  }
-
-  // src/mapped_entries.js
-  var packet = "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";
-  var entries = /* @__PURE__ */ new Map();
-  var key2 = (x, y) => Math.floor(y / 64) * 8192 + Math.floor(x / 64);
-  function unpack(raw) {
-    const b = Uint8Array.from(atob(raw), (c2) => c2.charCodeAt(0));
-    const d = new DataView(b.buffer);
-    const pos = (i) => (d.getUint16(i, true) + b[i + 2] * 65536) / 40;
-    for (let p = 0; p < b.length; p += 24) {
-      const x = pos(p), y = pos(p + 3), a = b[p + 6] * Math.PI / 128;
-      const point2 = (i) => (i % 2 ? y : x) + d.getInt16(p + 12 + 2 * i, true) / 40;
-      const e = {
-        x,
-        y,
-        c: Math.cos(a),
-        s: Math.sin(a),
-        kind: ["main", "yes", "home"][b[p + 7]],
-        area: Math.exp(d.getUint16(p + 8, true) / 4096),
-        length: Math.exp(d.getUint16(p + 10, true) / 4096),
-        left: point2(0),
-        bottom: point2(1),
-        right: point2(2),
-        top: point2(3),
-        cx: point2(4),
-        cy: point2(5)
-      };
-      for (let i = Math.floor((e.left - 0.2) / 64); i <= Math.floor((e.right + 0.2) / 64); i++)
-        for (let j = Math.floor((e.bottom - 0.2) / 64); j <= Math.floor((e.top + 0.2) / 64); j++) {
-          const k = j * 8192 + i;
-          if (!entries.has(k)) entries.set(k, []);
-          entries.get(k).push(e);
-        }
-    }
-  }
-  unpack(packet);
-  function mappedEntry(P2, env) {
-    const { mx, my, ca, sa } = env, rows2 = entries.get(key2(mx, my));
-    if (!rows2) return null;
-    let area3 = 0, total = 0, cx = 0, cy = 0, left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
-    for (let i = 0, j = P2.length - 3; i < P2.length; j = i, i += 3) {
-      const u = P2[i], v = P2[i + 1], x = mx + ca * u - sa * v, y = my + sa * u + ca * v;
-      left = Math.min(left, x);
-      right = Math.max(right, x);
-      bottom = Math.min(bottom, y);
-      top = Math.max(top, y);
-      const det = P2[j] * v - u * P2[j + 1];
-      area3 += det;
-      cx += (P2[j] + u) * det;
-      cy += (P2[j + 1] + v) * det;
-      total += Math.hypot(u - P2[j], v - P2[j + 1]);
-    }
-    if (!(area3 >= 19.6)) return null;
-    const gx = mx + (ca * cx - sa * cy) / (3 * area3), gy = my + (sa * cx + ca * cy) / (3 * area3);
-    let found = null;
-    for (const e of rows2) {
-      if (Math.abs(0.5 * area3 / e.area - 1) > 6e-3 || Math.abs(total / e.length - 1) > 4e-3 || Math.hypot(gx - e.cx, gy - e.cy) > 0.12 || Math.abs(left - e.left) > 0.14 || Math.abs(right - e.right) > 0.14 || Math.abs(bottom - e.bottom) > 0.14 || Math.abs(top - e.top) > 0.14) continue;
-      const u = (e.x - mx) * ca + (e.y - my) * sa, v = (e.y - my) * ca - (e.x - mx) * sa;
-      for (let i = 0; i < P2.length; i += 3) {
-        const j = (i + 3) % P2.length, du = P2[j] - P2[i], dv = P2[j + 1] - P2[i + 1], len2 = Math.hypot(du, dv);
-        if (!(len2 > 2.5) || (ca * du - sa * dv) * e.c + (sa * du + ca * dv) * e.s < 0.995 * len2) continue;
-        const x = u - P2[i], y = v - P2[i + 1], door = (x * du + y * dv) / len2;
-        if (door < 1.05 || door > len2 - 1.05 || Math.abs(x * dv - y * du) > 0.12 * len2) continue;
-        if (found) return null;
-        found = { edge: i / 3, door, kind: e.kind };
-      }
-    }
-    return found;
-  }
-
-  // src/boston_colours.js
-  var colours = [
-    [47087, 9710, 37509, 4163576980, 1618565018, 15658700, null],
-    // way 241045785
-    [47328, 15724, 38161, 3028013183, 984024360, 6710835, null],
-    // way 241953128
-    [47329, 15824, 38265, 2043713338, 3419285195, 4465152, null],
-    // way 241953123
-    [49384, 21903, 39073, 2076928604, 72515345, 2236962, null],
-    // way 203020490
-    [50084, 19841, 41687, 1418107743, 483754309, 14540202, null],
-    // way 240390129
-    [50184, 20698, 42332, 907255184, 1464553700, 15658734, null],
-    // way 244539286
-    [51457, 20306, 42539, 2772912993, 1164320226, 15658734, null],
-    // way 408746620
-    [52226, 5031, 44722, 875971685, 2822096098, 9013390, null],
-    // way 132600548
-    [52259, 7032, 44705, 332211653, 3606798864, 12893614, null],
-    // way 32526782
-    [52305, 8212, 44643, 4277092961, 1991213162, 13683890, 6447967],
-    // way 32517839
-    [52306, 9132, 44761, 1880282307, 1504902789, 13615010, null],
-    // way 29650662
-    [52312, 7450, 44368, 2789257653, 3421684572, 11575688, null],
-    // way 32517290
-    [53095, 21059, 45359, 2859783545, 3219286083, 14540202, null],
-    // way 29740970
-    [54304, 7778, 46839, 2241029176, 4072217414, null, 15856622]
-    // way 29575544
-  ];
-  function rgb565(rgb) {
-    return Math.round((rgb >> 16) * 31 / 255) << 11 | Math.round((rgb >> 8 & 255) * 63 / 255) << 5 | Math.round((rgb & 255) * 31 / 255);
-  }
-  function applyBostonColours(reg, world2) {
-    if (reg.rx !== 18 || reg.ry !== 10 || reg.nBld !== 75870) return;
-    const { b, wall: wall3, roof: roof2, real, nBld } = reg;
-    if (!real || real.n !== nBld || real.off.length !== nBld + 1 || b?.length !== nBld * 12 || wall3?.length !== nBld || roof2?.length !== nBld) return;
-    const { dv, base, off: off2 } = real;
-    const records = new DataView(b.buffer, b.byteOffset, b.byteLength);
-    const fits = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
-    const overrides = world2.overrides?.get(regionKey(reg.rx, reg.ry));
-    for (const [i, x, y, row, fit2, paint2, top] of colours) {
-      const p = i * 12, start = base + off2[i], end = base + off2[i + 1];
-      if (records.getUint16(p, true) !== x || records.getUint16(p + 2, true) !== y || checksum(b.subarray(p, p + 12)) !== row || end <= start || end > fits.length || checksum(fits.subarray(start, end)) !== fit2) continue;
-      if (world2.isHidden(reg, i) || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
-      if (paint2 !== null && !wall3[i]) wall3[i] = rgb565(paint2);
-      if (top !== null && !roof2[i]) roof2[i] = rgb565(top);
-    }
-    if (vurl("data/r2/18_10.png") !== "data/r2/18_10.png?h=2850e5dd19" || vurl("data/b3/18_10.png") !== "data/b3/18_10.png?h=45885e3f0f") return;
-    for (const [i, paint2] of [
-      [44995, 11180424],
-      [49604, 11438199],
-      [49606, 11438199],
-      [49608, 11438199],
-      [50081, 14540202],
-      [50647, 12893614],
-      [51418, 15658717],
-      [54212, 5133399]
-    ]) {
-      const p = i * 12, x = records.getUint16(p, true), y = records.getUint16(p + 2, true);
-      if (world2.isHidden(reg, i) || world2.isPlain?.(reg, i) || world2.liftOf?.(reg, i) || off2[i + 1] <= off2[i] || base + off2[i + 1] > fits.length || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
-      const target = i === 54212 ? roof2 : wall3;
-      if (!target[i]) target[i] = rgb565(paint2);
-    }
   }
 
   // src/garden_walk.js
@@ -18305,15 +18270,15 @@ uniform vec4 uApron[${capacity * 2}];
   }
 
   // src/delineators.js
-  var STEP3 = 1.905;
-  var EVERY = STEP3 * 12;
+  var STEP4 = 1.905;
+  var EVERY = STEP4 * 12;
   var minus = (v) => [-v[0], -v[1], -v[2]];
   var dot = (v, w) => v[0] * w[0] + v[1] * w[1] + v[2] * w[2];
   function beamBack(out, a, b, c2, d, m, n, sa, sb, qa, qb) {
     const vertex = (p, v2, x, y) => out.push(p[0], p[1], p[2], -v2[0], -v2[1], -v2[2], -705.5, x, y);
     const u = b.map((x, i) => x - a[i]), v = c2.map((x, i) => x - a[i]);
-    const cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-    const pos = dot(cross, m) + dot(cross, n) > 0;
+    const cross2 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const pos = dot(cross2, m) + dot(cross2, n) > 0;
     const A = () => vertex(a, m, sa, qa), B = () => vertex(b, m, sa, qb);
     const C3 = () => vertex(c2, n, sb, qb), D2 = () => vertex(d, n, sb, qa);
     if (pos) {
@@ -18334,7 +18299,7 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function delineators(out, world2, A, B, p, q, coverage) {
     if (A.look === 2 || q[8] <= p[8]) return;
-    let s2 = STEP3 + EVERY * Math.ceil((p[8] - STEP3 - 1e-8) / EVERY);
+    let s2 = STEP4 + EVERY * Math.ceil((p[8] - STEP4 - 1e-8) / EVERY);
     for (; s2 < q[8] - 1e-8; s2 += EVERY) {
       const t = (s2 - p[8]) / (q[8] - p[8]);
       if (coverage && !coverage.place(p, q, t)) continue;
@@ -18431,6 +18396,88 @@ uniform vec4 uApron[${capacity * 2}];
     }
   };
 
+  // src/flag.js
+  var FLY = 2.44;
+  var FLAG_CLOTH = (
+    /* glsl */
+    `
+float flagRed(float x) { return floor(x * .5) + min(2. * fract(x * .5), 1.); }
+vec3 flagCloth(vec2 q) {
+  float s = 13. * (1. - q.y), ws = max(fwidth(s), .02), wq = max(fwidth(q.x), .0015);
+  vec3 c = mix(vec3(.76, .75, .72), vec3(.43, .012, .042), clamp((flagRed(s + .5 * ws) - flagRed(s - .5 * ws)) / ws, 0., 1.));
+  float un = (1. - smoothstep(.4 - .5 * wq, .4 + .5 * wq, q.x)) * (1. - smoothstep(7. - .5 * ws, 7. + .5 * ws, s));
+  if (un > 0.) {
+    vec2 g = vec2(q.x * 30., s * 10. / 7.), r = floor(g + .5), d = (g - r) * .082;         // (columns, rows; metres on a 5 by 8 foot flag)
+    float px = max(ws * .117, wq * 2.44), on = mod(r.x + r.y, 2.) < .5 && r.x > .5 && r.x < 11.5 && r.y > .5 && r.y < 9.5 ? 1. : 0.;
+    float a = atan(d.x, -d.y), star = .043 * (.62 + .38 * pow(abs(cos(2.5 * a)), 3.));
+    float white = mix(on * (1. - smoothstep(star - .5 * px, star + .5 * px, length(d))), .17, smoothstep(.03, .07, px));
+    c = mix(c, mix(vec3(.006, .020, .085), vec3(.76, .75, .72), white), un);
+  }
+  return c;
+}
+// Beside it where two or three poles stand together (flagsBeside): 1 the state's, white with its blue shield, a figure in gold on it and a ribbon
+// under it; 2 the black one for prisoners of war and the missing, a white disc on it.  As they read from a street, no finer.
+vec3 stateCloth(vec2 q, float which) {
+  vec2 p = (q - .5) * vec2(${(2.44 / 1.52).toFixed(3)}, 1.);
+  float w = max(length(fwidth(p)), .004), r = length(p);
+  if (which > 1.5) {
+    float disc = 1. - smoothstep(.27 - w, .27 + w, r), head = 1. - smoothstep(-w, w, length((p - vec2(.05, -.05)) * vec2(1., .72)) - .12);
+    float lines = (1. - smoothstep(.022, .022 + w, abs(abs(p.y) - .39))) * (1. - smoothstep(.30, .30 + w, abs(p.x)));
+    return mix(vec3(.010, .010, .011), vec3(.70, .70, .68), max(disc * (1. - head), .8 * lines));
+  }
+  float y = p.y - .03, half_ = .155 * sqrt(clamp((y + .23) / .16, 0., 1.)), shield = (1. - smoothstep(half_ - w, half_ + w, abs(p.x))) * (1. - smoothstep(.17 - w, .17 + w, y)) * smoothstep(-.23 - w, -.23 + w, y);
+  float man = 1. - smoothstep(-w, w, length((p - vec2(0., .0)) * vec2(1., .36)) - .042), rib = (1. - smoothstep(.030, .030 + w, abs(p.y + .27 + .9 * p.x * p.x))) * (1. - smoothstep(.27, .27 + w, abs(p.x)));
+  vec3 c = mix(vec3(.76, .75, .72), vec3(.010, .045, .22), max(shield, rib));
+  return mix(c, vec3(.55, .36, .06), shield * man);
+}
+`
+  );
+  function flagsBeside(f2, POLE = 11) {
+    if (f2.flags) return f2.flags;
+    const P2 = [], got = {};
+    for (let i = 0; i < f2.nP; i++) if (f2.kind[i] === POLE) P2.push(i);
+    const left = new Set(P2);
+    for (const i of P2) {
+      if (!left.has(i)) continue;
+      const G = [i];
+      left.delete(i);
+      for (let k = 0; k < G.length; k++) for (const j of left) if (Math.hypot(f2.px[j] - f2.px[G[k]], f2.py[j] - f2.py[G[k]]) < 8) {
+        G.push(j);
+        left.delete(j);
+      }
+      if (G.length === 2) got[Math.max(...G)] = 1;
+      if (G.length === 3) {
+        let far = [0, 1], most = -1;
+        for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) {
+          const d = Math.hypot(f2.px[G[a]] - f2.px[G[b]], f2.py[G[a]] - f2.py[G[b]]);
+          if (d > most) {
+            most = d;
+            far = [a, b];
+          }
+        }
+        got[G[far[0]]] = 1;
+        got[G[far[1]]] = 2;
+      }
+    }
+    return f2.flags = got;
+  }
+  var FLAG_WAVE = (
+    /* glsl */
+    `
+vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
+  float gust = clamp((.62 + .24 * sin(t * .37 + f) + .14 * sin(t * .83 + 2.3 * f)) * (.55 + .45 * w), .25, 1.15);
+  float k = 7.2, a = .17 * q.x * (.45 + .55 * gust), v = t * (3.1 + 2.2 * gust) + f, h = k * q.x - v + .9 * q.y;
+  float sink = (1.15 - gust) * .95, side = sign(n.z);
+  p.x *= 1. - .28 * sink * q.x;
+  p.y -= sink * q.x * q.x * 1.25 + .05 * q.x * sin(h * .5 + 1.);
+  p.z += a * sin(h) + .05 * q.x * sin(1.9 * h + 2.);
+  float slope = (a * k * cos(h) + .05 * q.x * 1.9 * k * cos(1.9 * h + 2.) + .17 * sin(h)) / ${FLY.toFixed(2)};
+  n = side * normalize(vec3(-slope, .12 * a * cos(h), 1.));
+  return p;
+}
+`
+  );
+
   // src/feat.js
   var MAGIC = 827606342;
   var SIGNAL = 0;
@@ -18446,7 +18493,7 @@ uniform vec4 uApron[${capacity * 2}];
   var BOLLARD = 17;
   var BIKEPARK = 18;
   var BIKESHARE = 19;
-  var PART = {
+  var PART2 = {
     STOP: 0,
     YIELD: 1,
     SIGNAL: 2,
@@ -18516,10 +18563,10 @@ uniform vec4 uApron[${capacity * 2}];
     if (mount === 3) return -1;
     const fancy = lantern || colour;
     if (mount === 1 || mount === 0 && lantern) {
-      if (!fancy) return PART.POSTTOP;
-      return colour === 2 ? PART.LANTERN_BRONZE : colour === 3 ? PART.LANTERN_GREEN : PART.LANTERN_BLACK;
+      if (!fancy) return PART2.POSTTOP;
+      return colour === 2 ? PART2.LANTERN_BRONZE : colour === 3 ? PART2.LANTERN_GREEN : PART2.LANTERN_BLACK;
     }
-    return mount === 2 && fancy ? PART.CROOK : PART.LAMP;
+    return mount === 2 && fancy ? PART2.CROOK : PART2.LAMP;
   }
   var TOWER = { LATTICE: 0, HFRAME: 1, POLE: 2, LATTICE2: 3 };
   var HANG = [
@@ -18533,7 +18580,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (dv.getUint32(0, true) !== MAGIC) throw new Error("bad feature file");
     const nP = dv.getUint32(4, true), nAp = dv.getUint32(8, true), nL = dv.getUint32(12, true), nLV = dv.getUint32(16, true);
     const nA2 = dv.getUint32(20, true), nR = dv.getUint32(24, true), nAV = dv.getUint32(28, true);
-    let o = 32;
+    let o2 = 32;
     const f2 = { nP, nL, nA: nA2 };
     f2.px = new Float32Array(nP);
     f2.py = new Float32Array(nP);
@@ -18542,99 +18589,99 @@ uniform vec4 uApron[${capacity * 2}];
     f2.h = new Float32Array(nP);
     f2.napp = new Uint8Array(nP);
     f2.first = new Uint32Array(nP);
-    for (let i = 0; i < nP; i++, o += 16) {
-      f2.px[i] = dv.getInt32(o, true) / 10;
-      f2.py[i] = dv.getInt32(o + 4, true) / 10;
-      f2.kind[i] = dv.getUint8(o + 8);
-      f2.sub[i] = dv.getUint8(o + 9);
-      f2.h[i] = dv.getUint8(o + 10) / 2;
-      f2.napp[i] = dv.getUint8(o + 11);
-      f2.first[i] = dv.getUint32(o + 12, true);
+    for (let i = 0; i < nP; i++, o2 += 16) {
+      f2.px[i] = dv.getInt32(o2, true) / 10;
+      f2.py[i] = dv.getInt32(o2 + 4, true) / 10;
+      f2.kind[i] = dv.getUint8(o2 + 8);
+      f2.sub[i] = dv.getUint8(o2 + 9);
+      f2.h[i] = dv.getUint8(o2 + 10) / 2;
+      f2.napp[i] = dv.getUint8(o2 + 11);
+      f2.first[i] = dv.getUint32(o2 + 12, true);
     }
     f2.apH = new Float32Array(nAp);
     f2.apCls = new Uint8Array(nAp);
     f2.apFoot = new Uint8Array(nAp);
     f2.apOne = new Uint8Array(nAp);
     f2.apFace = new Uint8Array(nAp);
-    for (let j = 0; j < nAp; j++, o += 4) {
-      f2.apH[j] = dv.getUint16(o, true) / 65536 * 2 * Math.PI;
-      const c2 = dv.getUint8(o + 2);
+    for (let j = 0; j < nAp; j++, o2 += 4) {
+      f2.apH[j] = dv.getUint16(o2, true) / 65536 * 2 * Math.PI;
+      const c2 = dv.getUint8(o2 + 2);
       f2.apCls[j] = c2 & 15;
       f2.apFoot[j] = c2 >> 4 & 1;
       f2.apOne[j] = c2 >> 5 & 1;
-      f2.apFace[j] = dv.getUint8(o + 3);
+      f2.apFace[j] = dv.getUint8(o2 + 3);
     }
     f2.lStart = new Uint32Array(nL);
     f2.lCount = new Uint32Array(nL);
     f2.lKv = new Float32Array(nL);
     f2.lKind = new Uint8Array(nL);
     f2.lCab = new Uint8Array(nL);
-    for (let i = 0; i < nL; i++, o += 12) {
-      f2.lStart[i] = dv.getUint32(o, true);
-      f2.lCount[i] = dv.getUint32(o + 4, true);
-      f2.lKv[i] = dv.getUint16(o + 8, true) / 10;
-      f2.lKind[i] = dv.getUint8(o + 10);
-      f2.lCab[i] = dv.getUint8(o + 11);
+    for (let i = 0; i < nL; i++, o2 += 12) {
+      f2.lStart[i] = dv.getUint32(o2, true);
+      f2.lCount[i] = dv.getUint32(o2 + 4, true);
+      f2.lKv[i] = dv.getUint16(o2 + 8, true) / 10;
+      f2.lKind[i] = dv.getUint8(o2 + 10);
+      f2.lCab[i] = dv.getUint8(o2 + 11);
     }
     f2.lx = new Float32Array(nLV);
     f2.ly = new Float32Array(nLV);
-    for (let i = 0; i < nLV; i++) f2.lx[i] = dv.getInt32(o + i * 4, true) / 10;
-    o += nLV * 4;
-    for (let i = 0; i < nLV; i++) f2.ly[i] = dv.getInt32(o + i * 4, true) / 10;
-    o += nLV * 4;
-    f2.lk = new Uint8Array(e.buffer.slice(e.byteOffset + o, e.byteOffset + o + nLV));
-    o += nLV;
-    o = o + 3 & ~3;
+    for (let i = 0; i < nLV; i++) f2.lx[i] = dv.getInt32(o2 + i * 4, true) / 10;
+    o2 += nLV * 4;
+    for (let i = 0; i < nLV; i++) f2.ly[i] = dv.getInt32(o2 + i * 4, true) / 10;
+    o2 += nLV * 4;
+    f2.lk = new Uint8Array(e.buffer.slice(e.byteOffset + o2, e.byteOffset + o2 + nLV));
+    o2 += nLV;
+    o2 = o2 + 3 & ~3;
     f2.aRing = new Uint32Array(nA2);
     f2.aRings = new Uint16Array(nA2);
     f2.aKind = new Uint8Array(nA2);
     f2.aSub = new Uint8Array(nA2);
-    for (let i = 0; i < nA2; i++, o += 8) {
-      f2.aRing[i] = dv.getUint32(o, true);
-      f2.aRings[i] = dv.getUint16(o + 4, true);
-      f2.aKind[i] = dv.getUint8(o + 6);
-      f2.aSub[i] = dv.getUint8(o + 7);
+    for (let i = 0; i < nA2; i++, o2 += 8) {
+      f2.aRing[i] = dv.getUint32(o2, true);
+      f2.aRings[i] = dv.getUint16(o2 + 4, true);
+      f2.aKind[i] = dv.getUint8(o2 + 6);
+      f2.aSub[i] = dv.getUint8(o2 + 7);
     }
     f2.rStart = new Uint32Array(nR);
     f2.rCount = new Uint32Array(nR);
     f2.rOuter = new Uint8Array(nR);
-    for (let i = 0; i < nR; i++, o += 12) {
-      f2.rStart[i] = dv.getUint32(o, true);
-      f2.rCount[i] = dv.getUint32(o + 4, true);
-      f2.rOuter[i] = dv.getUint8(o + 8);
+    for (let i = 0; i < nR; i++, o2 += 12) {
+      f2.rStart[i] = dv.getUint32(o2, true);
+      f2.rCount[i] = dv.getUint32(o2 + 4, true);
+      f2.rOuter[i] = dv.getUint8(o2 + 8);
     }
     f2.ax = new Float32Array(nAV);
     f2.ay = new Float32Array(nAV);
-    for (let i = 0; i < nAV; i++) f2.ax[i] = dv.getInt32(o + i * 4, true) / 10;
-    o += nAV * 4;
-    for (let i = 0; i < nAV; i++) f2.ay[i] = dv.getInt32(o + i * 4, true) / 10;
-    o += nAV * 4;
+    for (let i = 0; i < nAV; i++) f2.ax[i] = dv.getInt32(o2 + i * 4, true) / 10;
+    o2 += nAV * 4;
+    for (let i = 0; i < nAV; i++) f2.ay[i] = dv.getInt32(o2 + i * 4, true) / 10;
+    o2 += nAV * 4;
     f2.nG = 0;
     f2.nB = 0;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1279869266) {
-      const nG = dv.getUint32(o + 4, true), nGV = dv.getUint32(o + 8, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1279869266) {
+      const nG = dv.getUint32(o2 + 4, true), nGV = dv.getUint32(o2 + 8, true);
+      o2 += 16;
       f2.nG = nG;
       f2.gStart = new Uint32Array(nG);
       f2.gCount = new Uint32Array(nG);
       f2.gKind = new Uint8Array(nG);
       f2.gLayer = new Int8Array(nG);
-      for (let i = 0; i < nG; i++, o += 12) {
-        f2.gStart[i] = dv.getUint32(o, true);
-        f2.gCount[i] = dv.getUint32(o + 4, true);
-        f2.gKind[i] = dv.getUint8(o + 8);
-        f2.gLayer[i] = dv.getInt8(o + 9);
+      for (let i = 0; i < nG; i++, o2 += 12) {
+        f2.gStart[i] = dv.getUint32(o2, true);
+        f2.gCount[i] = dv.getUint32(o2 + 4, true);
+        f2.gKind[i] = dv.getUint8(o2 + 8);
+        f2.gLayer[i] = dv.getInt8(o2 + 9);
       }
       f2.gx = new Float32Array(nGV);
       f2.gy = new Float32Array(nGV);
-      for (let i = 0; i < nGV; i++) f2.gx[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nGV * 4;
-      for (let i = 0; i < nGV; i++) f2.gy[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nGV * 4;
+      for (let i = 0; i < nGV; i++) f2.gx[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nGV * 4;
+      for (let i = 0; i < nGV; i++) f2.gy[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nGV * 4;
     }
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1381122370) {
-      const nB2 = dv.getUint32(o + 4, true), nBV = dv.getUint32(o + 8, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1381122370) {
+      const nB2 = dv.getUint32(o2 + 4, true), nBV = dv.getUint32(o2 + 8, true);
+      o2 += 16;
       f2.nB = nB2;
       f2.bStart = new Uint32Array(nB2);
       f2.bCount = new Uint32Array(nB2);
@@ -18642,25 +18689,25 @@ uniform vec4 uApron[${capacity * 2}];
       f2.bSub = new Uint8Array(nB2);
       f2.bH = new Float32Array(nB2);
       f2.bSeed = new Uint8Array(nB2);
-      for (let i = 0; i < nB2; i++, o += 12) {
-        f2.bStart[i] = dv.getUint32(o, true);
-        f2.bCount[i] = dv.getUint32(o + 4, true);
-        f2.bKind[i] = dv.getUint8(o + 8);
-        f2.bSub[i] = dv.getUint8(o + 9);
-        f2.bH[i] = dv.getUint8(o + 10) / 10;
-        f2.bSeed[i] = dv.getUint8(o + 11);
+      for (let i = 0; i < nB2; i++, o2 += 12) {
+        f2.bStart[i] = dv.getUint32(o2, true);
+        f2.bCount[i] = dv.getUint32(o2 + 4, true);
+        f2.bKind[i] = dv.getUint8(o2 + 8);
+        f2.bSub[i] = dv.getUint8(o2 + 9);
+        f2.bH[i] = dv.getUint8(o2 + 10) / 10;
+        f2.bSeed[i] = dv.getUint8(o2 + 11);
       }
       f2.bx = new Float32Array(nBV);
       f2.by = new Float32Array(nBV);
-      for (let i = 0; i < nBV; i++) f2.bx[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nBV * 4;
-      for (let i = 0; i < nBV; i++) f2.by[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nBV * 4;
+      for (let i = 0; i < nBV; i++) f2.bx[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nBV * 4;
+      for (let i = 0; i < nBV; i++) f2.by[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nBV * 4;
     }
     f2.nC = 0;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1396789059) {
-      const nC = dv.getUint32(o + 4, true), nCV = dv.getUint32(o + 8, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1396789059) {
+      const nC = dv.getUint32(o2 + 4, true), nCV = dv.getUint32(o2 + 8, true);
+      o2 += 16;
       f2.nC = nC;
       f2.cStart = new Uint32Array(nC);
       f2.cCount = new Uint32Array(nC);
@@ -18669,26 +18716,26 @@ uniform vec4 uApron[${capacity * 2}];
       f2.cTop = new Float32Array(nC);
       f2.cW = new Float32Array(nC);
       f2.cSeed = new Uint8Array(nC);
-      for (let i = 0; i < nC; i++, o += 16) {
-        f2.cStart[i] = dv.getUint32(o, true);
-        f2.cCount[i] = dv.getUint32(o + 4, true);
-        f2.cKind[i] = dv.getUint8(o + 8);
-        f2.cSub[i] = dv.getUint8(o + 9);
-        f2.cTop[i] = dv.getInt16(o + 10, true) / 10;
-        f2.cW[i] = dv.getUint16(o + 12, true) / 10;
-        f2.cSeed[i] = dv.getUint8(o + 14);
+      for (let i = 0; i < nC; i++, o2 += 16) {
+        f2.cStart[i] = dv.getUint32(o2, true);
+        f2.cCount[i] = dv.getUint32(o2 + 4, true);
+        f2.cKind[i] = dv.getUint8(o2 + 8);
+        f2.cSub[i] = dv.getUint8(o2 + 9);
+        f2.cTop[i] = dv.getInt16(o2 + 10, true) / 10;
+        f2.cW[i] = dv.getUint16(o2 + 12, true) / 10;
+        f2.cSeed[i] = dv.getUint8(o2 + 14);
       }
       f2.cx = new Float32Array(nCV);
       f2.cy = new Float32Array(nCV);
-      for (let i = 0; i < nCV; i++) f2.cx[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nCV * 4;
-      for (let i = 0; i < nCV; i++) f2.cy[i] = dv.getInt32(o + i * 4, true) / 10;
-      o += nCV * 4;
+      for (let i = 0; i < nCV; i++) f2.cx[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nCV * 4;
+      for (let i = 0; i < nCV; i++) f2.cy[i] = dv.getInt32(o2 + i * 4, true) / 10;
+      o2 += nCV * 4;
     }
     f2.nW = 0;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1465012801) {
-      const nW = dv.getUint32(o + 4, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1465012801) {
+      const nW = dv.getUint32(o2 + 4, true);
+      o2 += 16;
       f2.nW = nW;
       f2.wx = new Float32Array(nW);
       f2.wy = new Float32Array(nW);
@@ -18696,49 +18743,49 @@ uniform vec4 uApron[${capacity * 2}];
       f2.wN = new Uint8Array(nW);
       f2.wFl = new Uint8Array(nW);
       f2.wCodes = new Uint32Array(nW);
-      for (let i = 0; i < nW; i++, o += 16) {
-        f2.wx[i] = dv.getInt32(o, true) / 10;
-        f2.wy[i] = dv.getInt32(o + 4, true) / 10;
-        f2.wHd[i] = dv.getUint16(o + 8, true) / 65536 * 2 * Math.PI;
-        f2.wN[i] = dv.getUint8(o + 10);
-        f2.wFl[i] = dv.getUint8(o + 11);
-        f2.wCodes[i] = dv.getUint32(o + 12, true);
+      for (let i = 0; i < nW; i++, o2 += 16) {
+        f2.wx[i] = dv.getInt32(o2, true) / 10;
+        f2.wy[i] = dv.getInt32(o2 + 4, true) / 10;
+        f2.wHd[i] = dv.getUint16(o2 + 8, true) / 65536 * 2 * Math.PI;
+        f2.wN[i] = dv.getUint8(o2 + 10);
+        f2.wFl[i] = dv.getUint8(o2 + 11);
+        f2.wCodes[i] = dv.getUint32(o2 + 12, true);
       }
     }
     f2.mp = null;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1280266317) {
-      const nP2 = dv.getUint32(o + 4, true), nS = dv.getUint32(o + 8, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1280266317) {
+      const nP2 = dv.getUint32(o2 + 4, true), nS = dv.getUint32(o2 + 8, true);
+      o2 += 16;
       const mp = f2.mp = { n: nP2, road: new Uint32Array(nP2), s: new Float32Array(nP2), side: new Int8Array(nP2), carries: new Uint8Array(nP2), next: new Int32Array(nP2), cov: /* @__PURE__ */ new Map() };
-      for (let i = 0; i < nP2; i++, o += 16) {
-        mp.road[i] = dv.getUint32(o, true);
-        mp.s[i] = dv.getFloat32(o + 4, true);
-        mp.side[i] = dv.getInt8(o + 8);
-        mp.carries[i] = dv.getUint8(o + 9);
-        mp.next[i] = dv.getInt32(o + 12, true);
+      for (let i = 0; i < nP2; i++, o2 += 16) {
+        mp.road[i] = dv.getUint32(o2, true);
+        mp.s[i] = dv.getFloat32(o2 + 4, true);
+        mp.side[i] = dv.getInt8(o2 + 8);
+        mp.carries[i] = dv.getUint8(o2 + 9);
+        mp.next[i] = dv.getInt32(o2 + 12, true);
       }
-      for (let i = 0; i < nS; i++, o += 12) {
-        const r = dv.getUint32(o, true);
+      for (let i = 0; i < nS; i++, o2 += 12) {
+        const r = dv.getUint32(o2, true);
         if (!mp.cov.has(r)) mp.cov.set(r, []);
-        mp.cov.get(r).push(dv.getFloat32(o + 4, true), dv.getFloat32(o + 8, true));
+        mp.cov.get(r).push(dv.getFloat32(o2 + 4, true), dv.getFloat32(o2 + 8, true));
       }
     }
     f2.dt = null;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1280591172) {
-      const nD = dv.getUint32(o + 4, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1280591172) {
+      const nD = dv.getUint32(o2 + 4, true);
+      o2 += 16;
       const dt = f2.dt = { n: nD, x: new Float32Array(nD), y: new Float32Array(nD), k: new Uint8Array(nD), a: new Float32Array(nD) };
-      for (let i = 0; i < nD; i++, o += 12) {
-        dt.x[i] = dv.getInt32(o, true) / 10;
-        dt.y[i] = dv.getInt32(o + 4, true) / 10;
-        dt.k[i] = dv.getUint8(o + 8);
-        dt.a[i] = dv.getUint16(o + 10, true) / 65536 * 2 * Math.PI;
+      for (let i = 0; i < nD; i++, o2 += 12) {
+        dt.x[i] = dv.getInt32(o2, true) / 10;
+        dt.y[i] = dv.getInt32(o2 + 4, true) / 10;
+        dt.k[i] = dv.getUint8(o2 + 8);
+        dt.a[i] = dv.getUint16(o2 + 10, true) / 65536 * 2 * Math.PI;
       }
     }
     f2.st = null;
-    if (o + 16 <= e.byteLength && dv.getUint32(o, true) === 1279349843) {
-      const nS = dv.getUint32(o + 4, true);
-      o += 16;
+    if (o2 + 16 <= e.byteLength && dv.getUint32(o2, true) === 1279349843) {
+      const nS = dv.getUint32(o2 + 4, true);
+      o2 += 16;
       const st2 = f2.st = {
         n: nS,
         x: new Float32Array(nS),
@@ -18750,15 +18797,15 @@ uniform vec4 uApron[${capacity * 2}];
         off: new Float32Array(nS),
         len: new Float32Array(nS)
       };
-      for (let i = 0; i < nS; i++, o += 16) {
-        st2.x[i] = dv.getInt32(o, true) / 10;
-        st2.y[i] = dv.getInt32(o + 4, true) / 10;
-        st2.hd[i] = dv.getUint16(o + 8, true) / 65536 * 2 * Math.PI;
-        st2.pit[i] = dv.getUint16(o + 10, true) / 1e3;
-        st2.cnt[i] = dv.getUint8(o + 12);
-        st2.fl[i] = dv.getUint8(o + 13);
-        st2.off[i] = dv.getUint8(o + 14) / 10;
-        st2.len[i] = dv.getUint8(o + 15) / 10;
+      for (let i = 0; i < nS; i++, o2 += 16) {
+        st2.x[i] = dv.getInt32(o2, true) / 10;
+        st2.y[i] = dv.getInt32(o2 + 4, true) / 10;
+        st2.hd[i] = dv.getUint16(o2 + 8, true) / 65536 * 2 * Math.PI;
+        st2.pit[i] = dv.getUint16(o2 + 10, true) / 1e3;
+        st2.cnt[i] = dv.getUint8(o2 + 12);
+        st2.fl[i] = dv.getUint8(o2 + 13);
+        st2.off[i] = dv.getUint8(o2 + 14) / 10;
+        st2.len[i] = dv.getUint8(o2 + 15) / 10;
       }
     }
     f2.aBox = new Float32Array(nA2 * 4);
@@ -18906,11 +18953,11 @@ uniform vec4 uApron[${capacity * 2}];
     if (d < hw + 0.7) d2 = walk ? hw + 0.7 : par;
     else if (d > par + 4.5) return true;
     else if (d > par) d2 = par;
-    const sh = side * (d2 - d);
-    place2(mx + ty * sh, my - tx * sh, z + (walk && d2 > hw ? 0.18 : 0), Math.atan2(side * tx, -side * ty) + Math.PI / 2);
+    const sh2 = side * (d2 - d);
+    place2(mx + ty * sh2, my - tx * sh2, z + (walk && d2 > hw ? 0.18 : 0), Math.atan2(side * tx, -side * ty) + Math.PI / 2);
     return true;
   }
-  function kerbSide(world2, mx, my, back, o) {
+  function kerbSide(world2, mx, my, back, o2) {
     if (world2.nearestRoad(mx, my) > 30) return false;
     const nr = world2._nr, R2 = nr.reg, ri = nr.road, lat = nr.side * nr.d, tx = nr.tx, ty = nr.ty;
     let left = -nr.hw, right = nr.hw;
@@ -18920,10 +18967,10 @@ uniform vec4 uApron[${capacity * 2}];
       right = kb.right;
     }
     const mid = (left + right) / 2, nl = lat >= mid ? Math.max(lat, right + back) : Math.min(lat, left - back);
-    o.x = mx + ty * (nl - lat);
-    o.y = my - tx * (nl - lat);
+    o2.x = mx + ty * (nl - lat);
+    o2.y = my - tx * (nl - lat);
     const tw = mid > nl ? 1 : -1;
-    o.yaw = Math.atan2(-tw * tx, tw * ty) + Math.PI / 2;
+    o2.yaw = Math.atan2(-tw * tx, tw * ty) + Math.PI / 2;
     return true;
   }
   var ks = { x: 0, y: 0, yaw: 0 };
@@ -18993,9 +19040,9 @@ uniform vec4 uApron[${capacity * 2}];
           }
         }
         if (isNaN(ix) || ix < lx0 || ix >= lx0 + s2 || iy < ly0 || iy >= ly0 + s2) continue;
-        const key3 = Math.round(ix / 6) + "," + Math.round(iy / 6) + "," + Math.min(reg.rName[ri], reg.rName[rj]) + "," + Math.max(reg.rName[ri], reg.rName[rj]);
-        if (seen.has(key3)) continue;
-        seen.add(key3);
+        const key4 = Math.round(ix / 6) + "," + Math.round(iy / 6) + "," + Math.min(reg.rName[ri], reg.rName[rj]) + "," + Math.max(reg.rName[ri], reg.rName[rj]);
+        if (seen.has(key4)) continue;
+        seen.add(key4);
         J.push([ix, iy, ri, q, rj, pj]);
       }
     }
@@ -19021,19 +19068,19 @@ uniform vec4 uApron[${capacity * 2}];
           const x = mx + da[0] * a + db[0] * b, y = my + da[1] * a + db[1] * b;
           if (pavingEdge(world2, x, y) < 0.6 || world2.nearestRoad(x, y) < 0.6 || world2.sdfAt(x, y) < 2) continue;
           const yA = Math.atan2(da[1], da[0]), yB = Math.atan2(db[1], db[0]);
-          if (put2(x, y, yA, PART.NAME_POST, reg.rName[A], 0) === void 0) continue;
-          put2(x, y, yB, PART.NAME_TOP, reg.rName[B], 0);
+          if (put2(x, y, yA, PART2.NAME_POST, reg.rName[A], 0) === void 0) continue;
+          put2(x, y, yB, PART2.NAME_TOP, reg.rName[B], 0);
           let low = 0;
           for (const [W, qw] of [[A, qa], [B, qb]]) {
             if (!(reg.rFlags[W] & 1)) continue;
-            put2(x, y, Math.atan2(py[qw + 1] - py[qw], px[qw + 1] - px[qw]), PART.ONE_WAY, 0, 0, low);
+            put2(x, y, Math.atan2(py[qw + 1] - py[qw], px[qw + 1] - px[qw]), PART2.ONE_WAY, 0, 0, low);
             low -= 0.37;
           }
           placed = true;
           if (hyds && hash2(Math.round(ix * 7), Math.round(iy * 7)) < 0.45 && world2.coverAt(mx, my, 0) >= 0.3 && !hyds.some(([hx, hy, mapped]) => Math.hypot(hx - ix, hy - iy) < (mapped ? 90 : 70))) {
             const ca = armsA[(kk + 1) % armsA.length], cb = armsB[(Math.floor(kk / armsA.length) + 1) % armsB.length];
             const ox = mx + ca[0] * (hwB + 2.5) / sn3 + cb[0] * (hwA + 0.5) / sn3, oy = my + ca[1] * (hwB + 2.5) / sn3 + cb[1] * (hwA + 0.5) / sn3;
-            if (kerbSide(world2, ox, oy, 0.6, ks) && pavingEdge(world2, ks.x, ks.y) > 0.3 && world2.sdfAt(ks.x, ks.y) > 2 && put2(ks.x, ks.y, ks.yaw, PART.HYDRANT, 0, 0) !== void 0)
+            if (kerbSide(world2, ox, oy, 0.6, ks) && pavingEdge(world2, ks.x, ks.y) > 0.3 && world2.sdfAt(ks.x, ks.y) > 2 && put2(ks.x, ks.y, ks.yaw, PART2.HYDRANT, 0, 0) !== void 0)
               hyds.push([ks.x - reg.x0, ks.y - reg.y0, 0]);
           }
         }
@@ -19088,7 +19135,7 @@ uniform vec4 uApron[${capacity * 2}];
         if (sx2 < lx0 || sx2 >= lx0 + s2 || sy2 < ly0 || sy2 >= ly0 + s2) return;
         const mx = reg.x0 + sx2, my = reg.y0 + sy2;
         if (pavingEdge(world2, mx, my) < 0.5 || world2.nearestRoad(mx, my) < 0.5 || world2.sdfAt(mx, my) < 2) continue;
-        if (put2(mx, my, Math.atan2(-tx, ty), PART.SPEED, mph, 0) !== void 0) return;
+        if (put2(mx, my, Math.atan2(-tx, ty), PART2.SPEED, mph, 0) !== void 0) return;
       }
     };
     const ways = /* @__PURE__ */ new Set();
@@ -19160,62 +19207,62 @@ uniform vec4 uApron[${capacity * 2}];
           if (x < lx0 || x >= lx0 + s2 || y < ly0 || y >= ly0 + s2) break;
           const mx = reg.x0 + x, my = reg.y0 + y;
           if (pavingEdge(world2, mx, my) < 0.4 || world2.sdfAt(mx, my) < 2) continue;
-          if (put2(mx, my, Math.atan2(dx, -dy), PART.NO_ENTRY, 0, 0) !== void 0) break;
+          if (put2(mx, my, Math.atan2(dx, -dy), PART2.NO_ENTRY, 0, 0) !== void 0) break;
         }
       }
     }
   }
   var MS = [
     null,
-    [PART.NO_ENTRY, 0],
-    [PART.MS_ONE, 28],
-    [PART.MS_ONE, 29],
-    [PART.MS_DIA, 25],
-    [PART.SPEED, 0],
+    [PART2.NO_ENTRY, 0],
+    [PART2.MS_ONE, 28],
+    [PART2.MS_ONE, 29],
+    [PART2.MS_DIA, 25],
+    [PART2.SPEED, 0],
     // 1 DO NOT ENTER, 2-3 ONE WAY, 4 crossing, 5 speed
-    [PART.MS_NOPARK, 7],
-    [PART.MS_RECT, 0],
+    [PART2.MS_NOPARK, 7],
+    [PART2.MS_RECT, 0],
     // 6 NO PARKING, 7 NO TURN ON RED
-    [PART.MS_SQ, 8],
-    [PART.MS_SQ, 9],
-    [PART.MS_SQ, 10],
-    [PART.MS_SQ, 11],
+    [PART2.MS_SQ, 8],
+    [PART2.MS_SQ, 9],
+    [PART2.MS_SQ, 10],
+    [PART2.MS_SQ, 11],
     // 8 no left, 9 no right, 10 no U-turn, 11 NO TURNS
-    [PART.MS_RECT, 1],
-    [PART.MS_RECT, 65],
-    [PART.MS_PENT, 24],
-    [PART.MS_RECT, 2],
+    [PART2.MS_RECT, 1],
+    [PART2.MS_RECT, 65],
+    [PART2.MS_PENT, 24],
+    [PART2.MS_RECT, 2],
     // 12-13 keep right, left, 14 school, 15 END SCHOOL ZONE
-    [PART.MS_RECT, 3],
-    [PART.MS_RECT, 4],
-    [PART.MS_RECTL, 5],
-    [PART.MS_CHEV, 6],
-    [PART.MS_CHEV, 70],
+    [PART2.MS_RECT, 3],
+    [PART2.MS_RECT, 4],
+    [PART2.MS_RECTL, 5],
+    [PART2.MS_CHEV, 6],
+    [PART2.MS_CHEV, 70],
     // 16 DNP, 17 DNBI, 18 LTYG, 19-20 chevrons
-    [PART.MS_DIA, 13],
-    [PART.MS_DIA, 77],
-    [PART.MS_DIA, 14],
-    [PART.MS_DIA, 78],
+    [PART2.MS_DIA, 13],
+    [PART2.MS_DIA, 77],
+    [PART2.MS_DIA, 14],
+    [PART2.MS_DIA, 78],
     // 21-22 curve, 23-24 turn (right, left)
-    [PART.MS_DIA, 15],
-    [PART.MS_DIA, 16],
-    [PART.MS_DIA, 17],
-    [PART.MS_DIA, 81],
+    [PART2.MS_DIA, 15],
+    [PART2.MS_DIA, 16],
+    [PART2.MS_DIA, 17],
+    [PART2.MS_DIA, 81],
     // 25 stop ahead, 26 signal ahead, 27-28 merge
-    [PART.MS_DIA, 18],
-    [PART.MS_DIA, 82],
-    [PART.MS_DIA, 19],
-    [PART.MS_DIA, 83],
+    [PART2.MS_DIA, 18],
+    [PART2.MS_DIA, 82],
+    [PART2.MS_DIA, 19],
+    [PART2.MS_DIA, 83],
     // 29-30 lane ends, 31-32 added lane
-    [PART.MS_DIA, 20],
-    [PART.MS_DIA, 84],
-    [PART.MS_DIA, 21],
-    [PART.MS_DIA, 22],
-    [PART.MS_DIA, 23],
+    [PART2.MS_DIA, 20],
+    [PART2.MS_DIA, 84],
+    [PART2.MS_DIA, 21],
+    [PART2.MS_DIA, 22],
+    [PART2.MS_DIA, 23],
     // 33-34 side road, 35 crossroad, 36 bicycles, 37 deer
-    [PART.MS_WW, 26],
-    [PART.MS_OM, 27],
-    [PART.MS_SQ, 12]
+    [PART2.MS_WW, 26],
+    [PART2.MS_OM, 27],
+    [PART2.MS_SQ, 12]
   ];
   var MSIG = null;
   function setMlySigns(buf) {
@@ -19233,7 +19280,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     MSIG = { X, Y, K, V: V2, cells };
   }
-  function oneWayNear(world2, mx, my, r, o) {
+  function oneWayNear(world2, mx, my, r, o2) {
     const reg = world2.regionAt(mx, my);
     if (!reg || !reg.nRoads || !reg.gstart) return false;
     const c2 = world2.cellOf(reg, mx, my);
@@ -19249,8 +19296,8 @@ uniform vec4 uApron[${capacity * 2}];
       if (e < best) {
         best = e;
         const l = Math.sqrt(l2);
-        o.tx = dx / l;
-        o.ty = dy / l;
+        o2.tx = dx / l;
+        o2.ty = dy / l;
       }
     }
     return best < r;
@@ -19288,17 +19335,17 @@ uniform vec4 uApron[${capacity * 2}];
           } else yaw = Math.atan2(-tx, ty);
           if (k === 4) {
             for (let j = 0; j < xs2.length; j += 2) if (Math.hypot(xs2[j] - x, xs2[j + 1] - y) < 15) {
-              part2 = PART.PED_XING;
+              part2 = PART2.PED_XING;
               code = 0;
               break;
             }
           }
           if (k === 5) code = V2[i];
-          const want = k === 1 ? PART.NO_ENTRY : k === 4 ? PART.PED_XING : k === 5 ? PART.SPEED : -1, dup = k === 5 ? 40 : 20;
+          const want = k === 1 ? PART2.NO_ENTRY : k === 4 ? PART2.PED_XING : k === 5 ? PART2.SPEED : -1, dup = k === 5 ? 40 : 20;
           let had = false;
           for (let j = 0; j < ruled.length && !had; j += 4) {
             const p = ruled[j + 2];
-            if (!(p === want || (k === 2 || k === 3) && (p === PART.ONE_WAY || p === PART.MS_ONE) || k === 4 && p === PART.MS_DIA)) continue;
+            if (!(p === want || (k === 2 || k === 3) && (p === PART2.ONE_WAY || p === PART2.MS_ONE) || k === 4 && p === PART2.MS_DIA)) continue;
             if (k === 5 && ruled[j + 3] !== code) continue;
             had = Math.hypot(ruled[j] - x, ruled[j + 1] - y) < dup;
           }
@@ -19311,7 +19358,7 @@ uniform vec4 uApron[${capacity * 2}];
           }
           if (post3 >= 0) {
             const nOn = placed[post3 + 2];
-            if (nOn >= 3 || part2 === PART.SPEED || part2 === PART.PED_XING || part2 === PART.NO_ENTRY) continue;
+            if (nOn >= 3 || part2 === PART2.SPEED || part2 === PART2.PED_XING || part2 === PART2.NO_ENTRY) continue;
             qx = placed[post3] + 0.02 * nOn;
             qy = placed[post3 + 1];
             lift = nOn === 1 ? 0.82 : -0.62;
@@ -19378,8 +19425,8 @@ uniform vec4 uApron[${capacity * 2}];
           let near = false;
           for (let j = 0; j < placed.length && !near; j += 2) near = Math.hypot(placed[j] - ks.x, placed[j + 1] - ks.y) < 0.9;
           if (near) continue;
-          const part2 = k === 1 ? PART.PED_HEAD : k === 2 ? PART.METER : PART.PEDESTAL;
-          if (put2(ks.x, ks.y, k === 2 ? ks.yaw + Math.PI : ks.yaw, part2 === PART.PEDESTAL && cabinet(x, y) ? PART.CABINET : part2, k === 1 ? 31 : 0, 0) !== void 0) placed.push(ks.x, ks.y);
+          const part2 = k === 1 ? PART2.PED_HEAD : k === 2 ? PART2.METER : PART2.PEDESTAL;
+          if (put2(ks.x, ks.y, k === 2 ? ks.yaw + Math.PI : ks.yaw, part2 === PART2.PEDESTAL && cabinet(x, y) ? PART2.CABINET : part2, k === 1 ? 31 : 0, 0) !== void 0) placed.push(ks.x, ks.y);
         }
       }
   }
@@ -19463,12 +19510,12 @@ uniform vec4 uApron[${capacity * 2}];
               const lx = reg.x0 + f2.px[li], ly = reg.y0 + f2.py[li];
               if (world2.nearestDeck(lx, ly) < 4 || !kerbSide(world2, lx, ly, 0.7, ks)) continue;
               const lh = (f2.h[li] > 0 ? clamp2(f2.h[li] / LAMP_TOP[lp], 0.6, 1.6) : 1) * LAMP_TOP[lp];
-              part2 = PART.BANNER_ON;
+              part2 = PART2.BANNER_ON;
               lift = clamp2(lh - 0.45, 4.3, 5.6) - 4.95;
             } else {
               ok = kerbSide(world2, x - sd * (d0 - 0.3 * hw) * ty, y + sd * (d0 - 0.3 * hw) * tx, 0.45, ks);
               if (!ok) continue;
-              part2 = PART.BANNER;
+              part2 = PART2.BANNER;
             }
             part2 += Math.floor(hash2(T[i], 41) * 4);
           } else if (k === 2) {
@@ -19479,12 +19526,12 @@ uniform vec4 uApron[${capacity * 2}];
           for (let j = 0; j < placed.length && !near; j += 2) near = Math.hypot(placed[j] - ks.x, placed[j + 1] - ks.y) < 0.8;
           if (near) continue;
           let ok2 = false;
-          if (k === 1) ok2 = put2(ks.x, ks.y, ks.yaw, world2.coreAt(ks.x, ks.y) >= 0.6 ? PART.BENCH_METAL : PART.BENCH, 0, 0) !== void 0;
+          if (k === 1) ok2 = put2(ks.x, ks.y, ks.yaw, world2.coreAt(ks.x, ks.y) >= 0.6 ? PART2.BENCH_METAL : PART2.BENCH, 0, 0) !== void 0;
           else if (k === 2) {
-            for (const o of [-0.45, 0.45]) ok2 = put2(ks.x + tx * o, ks.y + ty * o, ks.yaw, PART.BIKE_HOOP, 0, 0) !== void 0 || ok2;
-          } else if (k === 3) ok2 = put2(ks.x, ks.y, ks.yaw + Math.PI, solar.has(T[i]) ? PART.BIN : PART.BIN_CAN, 0, 0) !== void 0;
+            for (const o2 of [-0.45, 0.45]) ok2 = put2(ks.x + tx * o2, ks.y + ty * o2, ks.yaw, PART2.BIKE_HOOP, 0, 0) !== void 0 || ok2;
+          } else if (k === 3) ok2 = put2(ks.x, ks.y, ks.yaw + Math.PI, solar.has(T[i]) ? PART2.BIN : PART2.BIN_CAN, 0, 0) !== void 0;
           else if (k === 4) ok2 = put2(ks.x, ks.y, ks.yaw, part2, 0, 0, lift) !== void 0;
-          else ok2 = put2(ks.x, ks.y, ks.yaw + Math.PI, PART.MAILBOX, 0, 0) !== void 0;
+          else ok2 = put2(ks.x, ks.y, ks.yaw + Math.PI, PART2.MAILBOX, 0, 0) !== void 0;
           if (ok2) placed.push(ks.x, ks.y);
         }
       }
@@ -19513,7 +19560,7 @@ uniform vec4 uApron[${capacity * 2}];
             const tx = ux * d, ty = uy * d;
             if (!kerbSide(world2, x + ty * (hw + 1), y - tx * (hw + 1), 0.8, ks)) continue;
             if (ks.x < mx0 || ks.x >= mx0 + s2 || ks.y < my0 || ks.y >= my0 + s2) continue;
-            put2(ks.x, ks.y, Math.atan2(-tx, ty), PART.TOWN, d > 0 ? to : from, d > 0 ? yTo : yFrom);
+            put2(ks.x, ks.y, Math.atan2(-tx, ty), PART2.TOWN, d > 0 ? to : from, d > 0 ? yTo : yFrom);
           }
         }
       }
@@ -19540,14 +19587,14 @@ uniform vec4 uApron[${capacity * 2}];
       for (let ci = Math.max(0, Math.floor(gx0 / cz)); ci <= Math.min(reg.cells - 1, Math.floor((lx0 + s2 + 1e3) / cz)); ci++) {
         const c2 = cj * reg.cells + ci, a = reg.bCell[c2], n = reg.bCell[c2 + 1] - a;
         for (let i = 0; i < n; i++) {
-          const o = (a + i) * BREC, w = b[o + 4] / 16, d = b[o + 5] / 16;
+          const o2 = (a + i) * BREC, w = b[o2 + 4] / 16, d = b[o2 + 5] / 16;
           if (w * w * d * d < 70) break;
-          const x = (b[o] | b[o + 1] << 8) * 0.2, y = (b[o + 2] | b[o + 3] << 8) * 0.2;
+          const x = (b[o2] | b[o2 + 1] << 8) * 0.2, y = (b[o2 + 2] | b[o2 + 3] << 8) * 0.2;
           const kx = Math.floor((x - gx0) / G), ky = Math.floor((y - gy0) / G);
           if (kx < 0 || ky < 0 || kx >= gn || ky >= gn) continue;
-          const key3 = ky * gn + kx;
-          let L2 = grid3.get(key3);
-          if (!L2) grid3.set(key3, L2 = []);
+          const key4 = ky * gn + kx;
+          let L2 = grid3.get(key4);
+          if (!L2) grid3.set(key4, L2 = []);
           L2.push(BX.length);
           BX.push(x);
           BY.push(y);
@@ -19635,8 +19682,8 @@ uniform vec4 uApron[${capacity * 2}];
               const t = clamp2(((BX[j] - x0) * dx + (BY[j] - y0) * dy) / l2, 0, 1);
               const dd = Math.hypot(x0 + dx * t - BX[j], y0 + dy * t - BY[j]);
               if (dd > 45) continue;
-              const o = near.get(j);
-              if (!o || dd < o[0]) near.set(j, [dd, S[i] + Math.sqrt(l2) * t]);
+              const o2 = near.get(j);
+              if (!o2 || dd < o2[0]) near.set(j, [dd, S[i] + Math.sqrt(l2) * t]);
             }
           }
       }
@@ -19678,7 +19725,7 @@ uniform vec4 uApron[${capacity * 2}];
           if (hash2(Math.round(P2[0] / 5) + 17, Math.round(P2[1] / 5) * 3 + dir) > 0.67) continue;
           const tx = P2[2] * dir, ty = P2[3] * dir;
           if (!kerbSide(world2, reg.x0 + P2[0] + ty * (hw + 1.2), reg.y0 + P2[1] - tx * (hw + 1.2), 0.7, ks)) continue;
-          put2(ks.x, ks.y, Math.atan2(-tx, ty), PART.THICK, 0, 0);
+          put2(ks.x, ks.y, Math.atan2(-tx, ty), PART2.THICK, 0, 0);
         }
       }
     }
@@ -19817,8 +19864,8 @@ uniform vec4 uApron[${capacity * 2}];
       if (!A) continue;
       {
         const [ax2, ay, tx, ty, ri, sAl] = A, hw = paintHw(reg, ri, sAl);
-        for (const o of [4, 5.5, 7, 9]) {
-          const sx2 = ax2 + ty * (hw + o), sy2 = ay - tx * (hw + o);
+        for (const o2 of [4, 5.5, 7, 9]) {
+          const sx2 = ax2 + ty * (hw + o2), sy2 = ay - tx * (hw + o2);
           if (sx2 < lx0 - 20 || sx2 >= lx0 + s2 + 20 || sy2 < ly0 - 20 || sy2 >= ly0 + s2 + 20) break;
           const gx = reg.x0 + sx2, gy = reg.y0 + sy2;
           if (world2.nearestRoad(gx, gy) > 2.5 && world2.sdfAt(gx, gy) > 3) {
@@ -19925,7 +19972,7 @@ uniform vec4 uApron[${capacity * 2}];
     }
     for (const [mx, my, h, yaw, kind, ad, draw, x, y] of cand) {
       if (x < lx0 || x >= lx0 + s2 || y < ly0 || y >= ly0 + s2) continue;
-      if (cand.some((o) => o[6] < draw && Math.hypot(o[0] - mx, o[1] - my) < 60 && Math.cos(o[3] - yaw) > 0.8)) continue;
+      if (cand.some((o2) => o2[6] < draw && Math.hypot(o2[0] - mx, o2[1] - my) < 60 && Math.cos(o2[3] - yaw) > 0.8)) continue;
       cyl(mx, my, h, p32);
       out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, yaw, kind, ad, 0);
     }
@@ -19943,7 +19990,7 @@ uniform vec4 uApron[${capacity * 2}];
     const lx0 = mx0 - reg.x0, ly0 = my0 - reg.y0;
     flexPosts(world2, reg, lx0, ly0, s2, (mx, my, h, yaw) => {
       cyl(mx, my, h, p32);
-      out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, yaw, PART.FLEXPOST, 0, 0);
+      out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, yaw, PART2.FLEXPOST, 0, 0);
     });
     let zD = null;
     let hNode = 0;
@@ -19960,7 +20007,7 @@ uniform vec4 uApron[${capacity * 2}];
       }
       cyl(mx, my, h + (lift || 0), p32);
       out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, yaw, part2, phase, arm);
-      if (part2 === PART.NO_ENTRY || part2 === PART.ONE_WAY || part2 === PART.MS_ONE || part2 === PART.PED_XING || part2 === PART.SPEED) ruled.push(mx, my, part2, phase);
+      if (part2 === PART2.NO_ENTRY || part2 === PART2.ONE_WAY || part2 === PART2.MS_ONE || part2 === PART2.PED_XING || part2 === PART2.SPEED) ruled.push(mx, my, part2, phase);
       return h + (lift || 0);
     };
     const ruled = [];
@@ -20002,21 +20049,21 @@ uniform vec4 uApron[${capacity * 2}];
             const phase = signalPhase(reg, i, t);
             const C3 = zD === null ? approachLanes(world2, mx - dx * (back + 1), my - dy * (back + 1), dx, dy) : null;
             if (C3 && C3.length) {
-              const n = put2(ox, oy, t - Math.PI / 2, PART.SIGNAL_MAST, phase, 0);
+              const n = put2(ox, oy, t - Math.PI / 2, PART2.SIGNAL_MAST, phase, 0);
               if (n === void 0) continue;
               const hm = n, far = Math.min(...C3) - 0.4, reach3 = Math.min(20, side - far);
               const bx = mx - dx * back, by = my - dy * back;
-              out.push(out[out.length - 7], out[out.length - 6], out[out.length - 5], t - Math.PI / 2, PART.SIGNAL_ARM, phase, reach3);
+              out.push(out[out.length - 7], out[out.length - 6], out[out.length - 5], t - Math.PI / 2, PART2.SIGNAL_ARM, phase, reach3);
               for (const c2 of C3) {
                 if (side - c2 > 20) continue;
                 cyl(bx + dy * c2, by - dx * c2, hm, p32);
-                out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, t - Math.PI / 2, PART.SIGNAL_HEAD, phase, 0);
+                out.push(p32[0] - cx, p32[1] - cy, p32[2] - cz, t - Math.PI / 2, PART2.SIGNAL_HEAD, phase, 0);
               }
               continue;
             }
             const reach2 = f2.apOne[j] ? 2 * hw : hw;
-            put2(ox, oy, t - Math.PI / 2, reach2 > 7.5 ? PART.SIGNAL_LONG : PART.SIGNAL, phase, reach2);
-          } else put2(ox, oy, t - Math.PI / 2, k === STOP ? PART.STOP : k === GIVEWAY ? PART.YIELD : PART.CROSSBUCK, 0, 0);
+            put2(ox, oy, t - Math.PI / 2, reach2 > 7.5 ? PART2.SIGNAL_LONG : PART2.SIGNAL, phase, reach2);
+          } else put2(ox, oy, t - Math.PI / 2, k === STOP ? PART2.STOP : k === GIVEWAY ? PART2.YIELD : PART2.CROSSBUCK, 0, 0);
         }
       } else if (k === CROSSING) {
         if (zD !== null || !f2.sub[i]) continue;
@@ -20034,26 +20081,26 @@ uniform vec4 uApron[${capacity * 2}];
         const near = (px, py, yaw, part2) => xsigns.some(([qx, qy, qy2, qp]) => qp === part2 && Math.hypot(qx - px, qy - py) < 12 && Math.cos(qy2 - yaw) > 0.8);
         if (!one && hwX <= 6.5 && dev >= 0.45 && hash2(i * 5 + 1, 77) <= 0.55) {
           const off2 = hash2(i, 13) < 0.5 ? -2.6 : 2.6, yaw = Math.atan2(dx, -dy);
-          if (!near(mx + dx * off2, my + dy * off2, yaw, PART.PADDLE) && !near(mx + dx * off2, my + dy * off2, yaw + Math.PI, PART.PADDLE)) {
-            put2(mx + dx * off2, my + dy * off2, yaw, PART.PADDLE, 0, 0);
-            xsigns.push([mx + dx * off2, my + dy * off2, yaw, PART.PADDLE]);
+          if (!near(mx + dx * off2, my + dy * off2, yaw, PART2.PADDLE) && !near(mx + dx * off2, my + dy * off2, yaw + Math.PI, PART2.PADDLE)) {
+            put2(mx + dx * off2, my + dy * off2, yaw, PART2.PADDLE, 0, 0);
+            xsigns.push([mx + dx * off2, my + dy * off2, yaw, PART2.PADDLE]);
           }
         }
         if (roadCount(f2, i) <= 2 && hash2(i * 3 + 7, 91) < 0.67) {
           for (const dir of one ? [1] : [1, -1]) {
             const ax2 = dx * dir, ay = dy * dir;
             const ox = mx - ax2 * 1 + ay * (hwX + 1), oy = my - ay * 1 - ax2 * (hwX + 1);
-            if (!kerbSide(world2, ox, oy, 0.6, ks) || near(ks.x, ks.y, Math.atan2(-ax2, ay), PART.PED_XING)) continue;
-            put2(ks.x, ks.y, Math.atan2(-ax2, ay), PART.PED_XING, 0, 0);
-            xsigns.push([ks.x, ks.y, Math.atan2(-ax2, ay), PART.PED_XING]);
+            if (!kerbSide(world2, ox, oy, 0.6, ks) || near(ks.x, ks.y, Math.atan2(-ax2, ay), PART2.PED_XING)) continue;
+            put2(ks.x, ks.y, Math.atan2(-ax2, ay), PART2.PED_XING, 0, 0);
+            xsigns.push([ks.x, ks.y, Math.atan2(-ax2, ay), PART2.PED_XING]);
           }
         }
       } else if (k === HYDRANT) {
-        if (zD === null && kerbSide(world2, mx, my, 0.6, ks)) put2(ks.x, ks.y, ks.yaw, PART.HYDRANT, 0, 0);
-        else put2(mx, my, hash2(i, 5) * 6.28, PART.HYDRANT, 0, 0);
+        if (zD === null && kerbSide(world2, mx, my, 0.6, ks)) put2(ks.x, ks.y, ks.yaw, PART2.HYDRANT, 0, 0);
+        else put2(mx, my, hash2(i, 5) * 6.28, PART2.HYDRANT, 0, 0);
       } else if (k === BUSSTOP || k === LAMP) {
         if (k === LAMP && gardenFixture(mx, my)) continue;
-        const part2 = k === LAMP ? lampPart(f2.sub[i]) : f2.sub[i] ? PART.SHELTER : PART.BUS;
+        const part2 = k === LAMP ? lampPart(f2.sub[i]) : f2.sub[i] ? PART2.SHELTER : PART2.BUS;
         if (part2 < 0) continue;
         const ht = k === LAMP ? f2.h[i] : i + 1;
         if (k === LAMP && lampOnDeck(world2, mx, my, (x2, y2, h, yaw) => {
@@ -20066,10 +20113,10 @@ uniform vec4 uApron[${capacity * 2}];
         }
         put2(ks.x, ks.y, ks.yaw, part2, 0, ht);
       } else if (k === FLAGPOLE) {
-        put2(mx, my, hash2(i, 9) * 6.28, PART.FLAGPOLE, f2.h[i] || 0, 0);
+        put2(mx, my, 0.1 + 0.5 * hash2(i, 9), PART2.FLAGPOLE, f2.h[i] || 0, flagsBeside(f2)[i] || 0);
       } else if (k === BENCH) {
         const sb = f2.sub[i], back = sb & 1, mat = sb >> 1 & 3;
-        const part2 = mat === 2 ? PART.BENCH_STONE : mat === 1 ? back ? PART.BENCH_METAL : PART.BENCH_METAL_BARE : back ? PART.BENCH : PART.BENCH_BARE;
+        const part2 = mat === 2 ? PART2.BENCH_STONE : mat === 1 ? back ? PART2.BENCH_METAL : PART2.BENCH_METAL_BARE : back ? PART2.BENCH : PART2.BENCH_BARE;
         if (sb & 8) put2(mx, my, (sb >> 4 & 15) * Math.PI / 8 + Math.PI / 2, part2, 0, 0);
         else if (zD === null && world2.nearestRoad(mx, my) < 12 && kerbSide(world2, mx, my, 0.6, ks)) put2(ks.x, ks.y, ks.yaw, part2, 0, 0);
         else put2(mx, my, hash2(i, 7) * 6.28, part2, 0, 0);
@@ -20077,7 +20124,7 @@ uniform vec4 uApron[${capacity * 2}];
         const t = f2.sub[i], cap2 = Math.round(f2.h[i] * 2), share = k === BIKESHARE;
         if (!share && t === 3) continue;
         const n = share ? clamp2(cap2 || 15, 4, 40) : t === 2 ? clamp2(cap2 || 2, 1, 12) : clamp2(Math.ceil((cap2 || 4) / 2), 1, 12);
-        const gap2 = share ? 0.75 : t === 2 ? 1.2 : 0.9, part2 = share ? PART.DOCK : t === 2 ? PART.BIKE_POST : PART.BIKE_HOOP;
+        const gap2 = share ? 0.75 : t === 2 ? 1.2 : 0.9, part2 = share ? PART2.DOCK : t === 2 ? PART2.BIKE_POST : PART2.BIKE_HOOP;
         let x2 = mx, y2 = my, yaw = hash2(i, 13) * 6.28, tx = Math.cos(yaw), ty = Math.sin(yaw);
         if (zD === null && world2.nearestRoad(mx, my) < 15 && kerbSide(world2, mx, my, share ? -100 : 0.6, ks)) {
           x2 = ks.x;
@@ -20087,16 +20134,16 @@ uniform vec4 uApron[${capacity * 2}];
           ty = world2._nr.ty;
         }
         for (let j = 0; j < n; j++) {
-          const o = (j - (n - 1) / 2) * gap2;
-          put2(x2 + tx * o, y2 + ty * o, yaw, part2, 0, 0);
+          const o2 = (j - (n - 1) / 2) * gap2;
+          put2(x2 + tx * o2, y2 + ty * o2, yaw, part2, 0, 0);
         }
         if (share) {
-          const o = ((n - 1) / 2 + 1.1) * gap2;
-          put2(x2 + tx * o, y2 + ty * o, yaw, PART.KIOSK, 0, 0);
+          const o2 = ((n - 1) / 2 + 1.1) * gap2;
+          put2(x2 + tx * o2, y2 + ty * o2, yaw, PART2.KIOSK, 0, 0);
         }
       } else if (k === BOLLARD) {
         const t = f2.sub[i];
-        put2(mx, my, hash2(i, 11) * 6.28, t === 3 ? PART.FLEXPOST : t ? PART.BOLLARD_STEEL : PART.BOLLARD, 0, 0);
+        put2(mx, my, hash2(i, 11) * 6.28, t === 3 ? PART2.FLEXPOST : t ? PART2.BOLLARD_STEEL : PART2.BOLLARD, 0, 0);
       }
     }
     zD = null;
@@ -20120,7 +20167,7 @@ uniform vec4 uApron[${capacity * 2}];
     return cx >= 0 && cy >= 0 && cx < st2.covW && cy < st2.covW && (bm[cy * st2.rowB + (cx >> 3)] >> (cx & 7) & 1) === 1;
   }
   function paintTris(world2, reg, mx0, my0, s2, cx, cy, cz) {
-    const covers = [];
+    const covers2 = [];
     const f2 = reg.feat || NOFEAT;
     if (!MMK && !f2.nP && !f2.nW && !f2.dt) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3);
@@ -20288,7 +20335,7 @@ uniform vec4 uApron[${capacity * 2}];
           grate(quad4, mx, my, dx, dy);
           continue;
         }
-        covers.push(out.length, mx, my);
+        covers2.push(out.length, mx, my);
         const h0 = surfaceH(world2, mx, my, zD), gx = (surfaceH(world2, mx + 0.35, my, zD) - h0) / 0.35, gy = (surfaceH(world2, mx, my + 0.35, zD) - h0) / 0.35;
         const V2 = [];
         for (let q = 0; q <= 8; q++) {
@@ -20309,9 +20356,9 @@ uniform vec4 uApron[${capacity * 2}];
     ruleDrains(world2, reg, f2, lx0, ly0, s2, quad4, cx, cy, cz, out, p32, u3, (h) => {
       hNode = h;
       zD = null;
-    }, covers);
+    }, covers2);
     const paint2 = new Float32Array(out);
-    if (covers.length) paint2.covers = new Float64Array(covers);
+    if (covers2.length) paint2.covers = new Float64Array(covers2);
     return paint2;
   }
   var G_FRAME = [0.052, 0.049, 0.046];
@@ -20325,7 +20372,7 @@ uniform vec4 uApron[${capacity * 2}];
       quad4(mx, my, tx, ty, a - 0.024, a + 0.024, -0.24, 0.24, G_BAR, 0.051);
     }
   }
-  function ruleDrains(world2, reg, f2, lx0, ly0, s2, quad4, cx, cy, cz, out, p32, u3, setH, covers) {
+  function ruleDrains(world2, reg, f2, lx0, ly0, s2, quad4, cx, cy, cz, out, p32, u3, setH, covers2) {
     if (!reg.nRoads || !reg.gstart) return;
     const COVER = [0.075, 0.07, 0.065];
     const px = reg.px, py = reg.py, cum = reg.cum, gw = reg.gw, gs = reg.gstart, gi = reg.gitems, segR = reg.segR;
@@ -20368,9 +20415,9 @@ uniform vec4 uApron[${capacity * 2}];
         const h0 = world2.groundH(mx, my, true);
         if (world2.g.water || world2.g.deck > -1e8) continue;
         setH(h0);
-        covers.push(out.length, mx, my);
-        const sh = (x2, y2) => surfaceH(world2, x2, y2, null);
-        const hm = sh(mx, my), gx = (sh(mx + 0.35, my) - hm) / 0.35, gy = (sh(mx, my + 0.35) - hm) / 0.35;
+        covers2.push(out.length, mx, my);
+        const sh2 = (x2, y2) => surfaceH(world2, x2, y2, null);
+        const hm = sh2(mx, my), gx = (sh2(mx + 0.35, my) - hm) / 0.35, gy = (sh2(mx, my + 0.35) - hm) / 0.35;
         const V2 = [];
         for (let q = 0; q <= 8; q++) {
           const qx = q === 8 ? mx : mx + 0.35 * Math.cos(q * Math.PI / 4), qy = q === 8 ? my : my + 0.35 * Math.sin(q * Math.PI / 4);
@@ -20398,7 +20445,7 @@ uniform vec4 uApron[${capacity * 2}];
           const lat = side * (pw - 0.35), lx = x + ty * lat, ly = y - tx * lat;
           if (!inTile2(lx, ly) || surveyPainted(reg, lx, ly)) continue;
           const mx = reg.x0 + lx, my = reg.y0 + ly;
-          if (sidewalkAt(world2, reg.x0 + x + ty * side * (pw + 0.3), reg.y0 + y - tx * side * (pw + 0.3)) < 0) continue;
+          if (!kerbAt(world2, reg.x0 + x + ty * side * (pw + 0.3), reg.y0 + y - tx * side * (pw + 0.3))) continue;
           if (world2.nearestRoad(mx, my) > -0.1 || world2._nr.reg !== reg || world2._nr.road !== ri) continue;
           const h0 = world2.groundH(mx, my, true);
           if (world2.g.water || world2.g.deck > -1e8) continue;
@@ -20430,9 +20477,9 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function approachLanes(world2, x, y, dx, dy) {
     if (world2.nearestRoad(x, y) > 0.5) return null;
-    const o = world2._nr, sg = o.tx * dx + o.ty * dy;
+    const o2 = world2._nr, sg = o2.tx * dx + o2.ty * dy;
     if (Math.abs(sg) < 0.7) return null;
-    const G = paintedLanes(o.reg, o.road, o.s - o.reg.cum[o.reg.rStart[o.road]], _lg, x - o.reg.x0, y - o.reg.y0);
+    const G = paintedLanes(o2.reg, o2.road, o2.s - o2.reg.cum[o2.reg.rStart[o2.road]], _lg, x - o2.reg.x0, y - o2.reg.y0);
     if (G.style !== 1 && G.style !== 2) return null;
     if (G.style === 2 && sg < 0) return null;
     const n = Math.min(6, Math.max(1, Math.round(G.style === 2 ? G.nF : sg > 0 ? G.nF : G.nB))), le = G.style === 2 ? G.le : sg > 0 ? G.cR : -G.cL;
@@ -20441,19 +20488,19 @@ uniform vec4 uApron[${capacity * 2}];
     return out;
   }
   function innerEdge(world2, x, y, dx, dy, zD) {
-    let o;
+    let o2;
     if (zD !== null) {
       world2.nearestDeck(x, y, zD + 0.6);
-      o = world2._nd;
+      o2 = world2._nd;
     } else {
       world2.nearestRoad(x, y);
-      o = world2._nr;
+      o2 = world2._nr;
     }
-    if (!o.reg || o.road < 0 || o.d > o.hw + 1) return 0;
-    const sR = o.s - o.reg.cum[o.reg.rStart[o.road]], G = zD === null ? paintedLanes(o.reg, o.road, sR, _lg, x - o.reg.x0, y - o.reg.y0) : lanesAt(o.reg, o.road, sR, _lg);
+    if (!o2.reg || o2.road < 0 || o2.d > o2.hw + 1) return 0;
+    const sR = o2.s - o2.reg.cum[o2.reg.rStart[o2.road]], G = zD === null ? paintedLanes(o2.reg, o2.road, sR, _lg, x - o2.reg.x0, y - o2.reg.y0) : lanesAt(o2.reg, o2.road, sR, _lg);
     if (G.style !== 1) return 0;
-    const lat = zD === null && G.mid ? o.side * o.d : 0;
-    return o.tx * dx + o.ty * dy >= 0 ? G.cR - lat : lat - G.cL;
+    const lat = zD === null && G.mid ? o2.side * o2.d : 0;
+    return o2.tx * dx + o2.ty * dy >= 0 ? G.cR - lat : lat - G.cL;
   }
   var NOFEAT = { nP: 0, nW: 0, nB: 0, nG: 0 };
   var MMK = null;
@@ -20906,7 +20953,7 @@ uniform vec4 uApron[${capacity * 2}];
     const P2 = [];
     for (let k = 0; k < n; k++) P2.push([f2.ax[v0 + k], f2.ay[v0 + k]]);
     P2.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    const cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
+    const cr = (o2, p, q) => (p[0] - o2[0]) * (q[1] - o2[1]) - (p[1] - o2[1]) * (q[0] - o2[0]);
     const lo2 = [], hi2 = [];
     for (const p of P2) {
       while (lo2.length >= 2 && cr(lo2[lo2.length - 2], lo2[lo2.length - 1], p) <= 0) lo2.pop();
@@ -20966,16 +21013,25 @@ uniform vec4 uApron[${capacity * 2}];
       if (L2 < 0.05) return;
       const ux = (x1 - x0) / L2, uy = (y1 - y0) / L2, nx2 = -uy * w / 2, ny = ux * w / 2;
       const n = Math.max(1, Math.ceil(L2 / 2));
-      let A = vtx4(x0 - nx2, y0 - ny), B = vtx4(x0 + nx2, y0 + ny);
+      const col2 = [col[0], col[1], col[2] + 5e-3];
+      const out2 = (P2, x, y, k) => {
+        cyl(x, y, 20, p32);
+        cyl(x + k * nx2, y + k * ny, 20, u3);
+        P2[3] = u3[0] - p32[0];
+        P2[4] = u3[1] - p32[1];
+        P2[5] = u3[2] - p32[2];
+        return P2;
+      };
+      let A = out2(vtx4(x0 - nx2, y0 - ny), x0, y0, -1), B = out2(vtx4(x0 + nx2, y0 + ny), x0, y0, 1);
       for (let k = 1; k <= n; k++) {
         const t = k / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-        const C3 = vtx4(x - nx2, y - ny), D2 = vtx4(x + nx2, y + ny);
+        const C3 = out2(vtx4(x - nx2, y - ny), x, y, -1), D2 = out2(vtx4(x + nx2, y + ny), x, y, 1);
         push(A, col);
         push(C3, col);
-        push(D2, col);
+        push(D2, col2);
         push(A, col);
-        push(D2, col);
-        push(B, col);
+        push(D2, col2);
+        push(B, col2);
         A = C3;
         B = D2;
       }
@@ -20988,9 +21044,9 @@ uniform vec4 uApron[${capacity * 2}];
       if (f2.aBox[b + 2] < lx0 || f2.aBox[b] > lx0 + s2 || f2.aBox[b + 3] < ly0 || f2.aBox[b + 1] > ly0 + s2) continue;
       if (f2.aBox[b + 2] - f2.aBox[b] > 250 || f2.aBox[b + 3] - f2.aBox[b + 1] > 250) continue;
       if (kind === A_SPACE && surveyPainted(reg, (f2.aBox[b] + f2.aBox[b + 2]) / 2, (f2.aBox[b + 1] + f2.aBox[b + 3]) / 2)) continue;
-      const o = obb(f2, a);
-      if (!o) continue;
-      const [ocx, ocy, ux, uy, L2, W] = o;
+      const o2 = obb(f2, a);
+      if (!o2) continue;
+      const [ocx, ocy, ux, uy, L2, W] = o2;
       if (ocx < lx0 || ocx >= lx0 + s2 || ocy < ly0 || ocy >= ly0 + s2) continue;
       const X = reg.x0 + ocx, Y = reg.y0 + ocy, vx = -uy, vy = ux;
       const at2 = (p, q) => [X + ux * p + vx * q, Y + uy * p + vy * q];
@@ -21070,17 +21126,17 @@ uniform vec4 uApron[${capacity * 2}];
         } else seg(hl, -hw, hl, hw, 0.05);
         for (const e of ends) {
           const base = e * hl, inw = -e;
-          const key3 = 5.79 * k, kw = 4.88 * k / 2;
-          seg(base, -kw, base + inw * key3, -kw, 0.05);
-          seg(base, kw, base + inw * key3, kw, 0.05);
-          seg(base + inw * key3, -kw, base + inw * key3, kw, 0.05);
-          arc(base + inw * key3, 0, 1.83 * k, inw > 0 ? -Math.PI / 2 : Math.PI / 2, inw > 0 ? Math.PI / 2 : 3 * Math.PI / 2, 0.05);
-          const hoop = base + inw * 1.6 * k, r3 = Math.min(7.24 * k, hw - 0.3), qs = Math.min(6.7 * k, hw - 0.3);
-          const tc = Math.asin(Math.min(1, qs / r3)), pend = hoop + inw * r3 * Math.cos(tc);
+          const key4 = 5.79 * k, kw = 4.88 * k / 2;
+          seg(base, -kw, base + inw * key4, -kw, 0.05);
+          seg(base, kw, base + inw * key4, kw, 0.05);
+          seg(base + inw * key4, -kw, base + inw * key4, kw, 0.05);
+          arc(base + inw * key4, 0, 1.83 * k, inw > 0 ? -Math.PI / 2 : Math.PI / 2, inw > 0 ? Math.PI / 2 : 3 * Math.PI / 2, 0.05);
+          const hoop2 = base + inw * 1.6 * k, r3 = Math.min(7.24 * k, hw - 0.3), qs = Math.min(6.7 * k, hw - 0.3);
+          const tc = Math.asin(Math.min(1, qs / r3)), pend = hoop2 + inw * r3 * Math.cos(tc);
           seg(base, -qs, pend, -qs, 0.05);
           seg(base, qs, pend, qs, 0.05);
-          if (inw > 0) arc(hoop, 0, r3, -tc, tc, 0.05);
-          else arc(hoop, 0, r3, Math.PI - tc, Math.PI + tc, 0.05);
+          if (inw > 0) arc(hoop2, 0, r3, -tc, tc, 0.05);
+          else arc(hoop2, 0, r3, Math.PI - tc, Math.PI + tc, 0.05);
         }
       } else if (sp === S_SOCCER) {
         const k = Math.min(1, L2 / 105, W / 68), hl = L2 / 2 - 0.5, hw = W / 2 - 0.5;
@@ -21195,16 +21251,16 @@ uniform vec4 uApron[${capacity * 2}];
     _gw.y = -k * nr.tx;
     return Math.min(a, b);
   }
-  function railPoint(world2, mx, my, layer2, kind, o) {
-    o.look = -1;
-    o.rdx = 0;
-    o.rdy = 0;
-    o.x = mx;
-    o.y = my;
-    o.drop = 0;
+  function railPoint(world2, mx, my, layer2, kind, o2) {
+    o2.look = -1;
+    o2.rdx = 0;
+    o2.rdy = 0;
+    o2.x = mx;
+    o2.y = my;
+    o2.drop = 0;
     if (kind >= 2) {
       const z = world2.groundH(mx, my, true);
-      if (world2.g.water) return o;
+      if (world2.g.water) return o2;
       let lo2 = z, hi2 = z;
       if (world2.nearestRoad(mx, my) < 12) {
         const nr = world2._nr, zA = nr.z, rA = nr.road, gA = nr.reg, ux = nr.side * nr.ty, uy = -nr.side * nr.tx;
@@ -21217,23 +21273,23 @@ uniform vec4 uApron[${capacity * 2}];
           inB = intoLanes(world2, hb, -ux * 0.7, -uy * 0.7);
         }
         if (inA > 0 || inB > 0) {
-          if (inA + inB > -0.05) return o;
+          if (inA + inB > -0.05) return o2;
           const by = Math.max(inA, inB) + 0.02, bx = inA > inB ? ax2 : _gw.x, cy = inA > inB ? ay : _gw.y;
-          if (by > 1.5) return o;
-          o.x = mx += bx * by;
-          o.y = my += cy * by;
-          if (world2.nearestRoad(mx, my) < 6 && intoLanes(world2, hb, 0, 0) > 0.03) return o;
+          if (by > 1.5) return o2;
+          o2.x = mx += bx * by;
+          o2.y = my += cy * by;
+          if (world2.nearestRoad(mx, my) < 6 && intoLanes(world2, hb, 0, 0) > 0.03) return o2;
         }
         const hA = world2.groundH(mx - ux * 0.7, my - uy * 0.7, true), hB = world2.groundH(mx + ux * 0.7, my + uy * 0.7, true);
         lo2 = Math.min(lo2, zA, hA, hB);
         hi2 = Math.max(hi2, zA, hA, hB);
       }
-      o.z = hi2;
-      o.drop = hi2 - lo2 + 0.05;
-      o.look = kind + 1;
-      return o;
+      o2.z = hi2;
+      o2.drop = hi2 - lo2 + 0.05;
+      o2.look = kind + 1;
+      return o2;
     }
-    if (layer2 < 0 && world2.nearestTunnel(mx, my) < 3) return o;
+    if (layer2 < 0 && world2.nearestTunnel(mx, my) < 3) return o2;
     const dd = world2.nearestDeck(mx, my);
     if (dd < 8) {
       const nd = world2._nd, R2 = nd.reg, ri = nd.road, hw = nd.hw, side = nd.side, lat = side * nd.d, z = nd.z, tx = nd.tx, ty = nd.ty, sAt = nd.s;
@@ -21241,21 +21297,21 @@ uniform vec4 uApron[${capacity * 2}];
       let onDeck = high && layer2 >= 1;
       if (high && !onDeck && dd < 2.5) onDeck = world2.nearestRoad(mx, my) > 8;
       if (onDeck) {
-        if (R2.rCls[ri] >= 14) return o;
+        if (R2.rCls[ri] >= 14) return o2;
         const wS = walkW(R2, ri, sAt - R2.cum[R2.rStart[ri]], side);
-        o.z = z;
+        o2.z = z;
         if (Math.abs(lat) < hw - 1) {
-          o.look = kind;
-          return o;
+          o2.look = kind;
+          return o2;
         }
-        if (wS < 1) return o;
-        const sh = side * hw - lat;
-        o.x = mx + ty * sh;
-        o.y = my - tx * sh;
-        o.rdx = -side * ty;
-        o.rdy = side * tx;
-        o.look = kind === 1 ? 1 : 2;
-        return o;
+        if (wS < 1) return o2;
+        const sh2 = side * hw - lat;
+        o2.x = mx + ty * sh2;
+        o2.y = my - tx * sh2;
+        o2.rdx = -side * ty;
+        o2.rdy = side * tx;
+        o2.look = kind === 1 ? 1 : 2;
+        return o2;
       }
     }
     const look = kind === 1 ? 1 : 0, e = world2.nearestRoad(mx, my);
@@ -21275,22 +21331,22 @@ uniform vec4 uApron[${capacity * 2}];
         else if (lat < mid && lat > left - out) nl = left - out;
       }
       if (nl !== lat) {
-        o.x = mx + ty * (nl - lat);
-        o.y = my - tx * (nl - lat);
-        if (world2.nearestRoad(o.x, o.y) < -0.05 && (world2._nr.road !== ri || world2._nr.reg !== R2)) {
-          o.x = mx;
-          o.y = my;
+        o2.x = mx + ty * (nl - lat);
+        o2.y = my - tx * (nl - lat);
+        if (world2.nearestRoad(o2.x, o2.y) < -0.05 && (world2._nr.road !== ri || world2._nr.reg !== R2)) {
+          o2.x = mx;
+          o2.y = my;
           nl = lat;
         }
       }
       const tw = mid > nl ? 1 : -1;
-      o.rdx = tw * ty;
-      o.rdy = -tw * tx;
+      o2.rdx = tw * ty;
+      o2.rdy = -tw * tx;
     }
-    o.z = world2.groundH(o.x, o.y, true);
-    if (world2.g.water) return o;
-    o.look = look;
-    return o;
+    o2.z = world2.groundH(o2.x, o2.y, true);
+    if (world2.g.water) return o2;
+    o2.look = look;
+    return o2;
   }
   function railTris(world2, reg, mx0, my0, s2, cx, cy, cz, lc) {
     const f2 = reg.feat;
@@ -21691,15 +21747,15 @@ uniform vec4 uApron[${capacity * 2}];
     if (sub === 4) return [BT.CONC, 0];
     return [BT.NOISE, seed & 1];
   }
-  function barPoint(world2, mx, my, o) {
-    o.ok = false;
-    if (gardenFixture(mx, my)) return o;
-    if (world2.nearestRoad(mx, my) < -0.2) return o;
-    if (world2.nearestDeck(mx, my) < 1) return o;
-    o.z = world2.groundH(mx, my, true);
-    if (world2.g.water) return o;
-    o.ok = true;
-    return o;
+  function barPoint(world2, mx, my, o2) {
+    o2.ok = false;
+    if (gardenFixture(mx, my)) return o2;
+    if (world2.nearestRoad(mx, my) < -0.2) return o2;
+    if (world2.nearestDeck(mx, my) < 1) return o2;
+    o2.z = world2.groundH(mx, my, true);
+    if (world2.g.water) return o2;
+    o2.ok = true;
+    return o2;
   }
   function barSamples(f2, g) {
     const a0 = f2.bStart[g], n = f2.bCount[g], kind = f2.bKind[g];
@@ -22061,7 +22117,7 @@ uniform vec4 uApron[${capacity * 2}];
   var APRON_H = 0.06;
   var TOP_W = 0.15;
   var BANK_W = 1;
-  var STEP4 = 1.5;
+  var STEP5 = 1.5;
   var COL = {
     kerb: [0.25, 0.245, 0.24],
     conc: [0.27, 0.262, 0.248],
@@ -22149,7 +22205,7 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function hullIfRound(P2) {
     const Q = P2.map((p) => p.slice()).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const cr = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]);
     const lo2 = [], up = [];
     for (const p of Q) {
       while (lo2.length >= 2 && cr(lo2[lo2.length - 2], lo2[lo2.length - 1], p) <= 0) lo2.pop();
@@ -22189,15 +22245,15 @@ uniform vec4 uApron[${capacity * 2}];
   }
   function earcut(P2) {
     const idx = P2.map((_, i) => i), tris = [];
-    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-    const inTri = (p, a, b, c2) => cross(a, b, p) >= 0 && cross(b, c2, p) >= 0 && cross(c2, a, p) >= 0;
+    const cross2 = (o2, a, b) => (a[0] - o2[0]) * (b[1] - o2[1]) - (a[1] - o2[1]) * (b[0] - o2[0]);
+    const inTri = (p, a, b, c2) => cross2(a, b, p) >= 0 && cross2(b, c2, p) >= 0 && cross2(c2, a, p) >= 0;
     let guard = 0;
     while (idx.length > 3 && guard++ < 1e4) {
       let cut = false;
       for (let k = 0; k < idx.length; k++) {
         const i0 = idx[(k + idx.length - 1) % idx.length], i1 = idx[k], i2 = idx[(k + 1) % idx.length];
         const a = P2[i0], b = P2[i1], c2 = P2[i2];
-        if (cross(a, b, c2) <= 1e-9) continue;
+        if (cross2(a, b, c2) <= 1e-9) continue;
         let ok = true;
         for (const j of idx) {
           if (j === i0 || j === i1 || j === i2) continue;
@@ -22222,11 +22278,11 @@ uniform vec4 uApron[${capacity * 2}];
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), A3 = new Float64Array(3);
     const hc2 = /* @__PURE__ */ new Map();
     const ground = (x, y) => {
-      const key3 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
-      let h = hc2.get(key3);
+      const key4 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
+      let h = hc2.get(key4);
       if (h === void 0) {
         h = world2.groundH(x, y, true);
-        hc2.set(key3, h);
+        hc2.set(key4, h);
       }
       return h;
     };
@@ -22311,7 +22367,7 @@ uniform vec4 uApron[${capacity * 2}];
       const T1 = inset(Q, TOP_W), T2 = I.kind === 1 ? inset(Q, TOP_W + BANK_W) : null;
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n;
-        const L2 = Math.hypot(P2[j][0] - P2[i][0], P2[j][1] - P2[i][1]), m = Math.max(1, Math.ceil(L2 / STEP4));
+        const L2 = Math.hypot(P2[j][0] - P2[i][0], P2[j][1] - P2[i][1]), m = Math.max(1, Math.ceil(L2 / STEP5));
         for (let k = 0; k < m; k++) {
           const t0 = k / m, t1 = (k + 1) / m;
           const a = lerp(P2[i], P2[j], t0), b = lerp(P2[i], P2[j], t1);
@@ -22367,8 +22423,8 @@ uniform vec4 uApron[${capacity * 2}];
   }
 
   // src/front_walks.js
-  var DEEP = 13.5;
-  var REACH2 = DEEP + 1;
+  var DEEP2 = 13.5;
+  var REACH2 = DEEP2 + 1;
   var GAP = 2;
   var SPREAD = [1, 0.685, 0.2205];
   var LINED = /* @__PURE__ */ new Set([6, 7, 10, 11, 13]);
@@ -22380,17 +22436,17 @@ uniform vec4 uApron[${capacity * 2}];
     const cs3 = RS4 / cells;
     let n = 0;
     for (const [x, y, hw] of pts) {
-      const far = hw + DEEP, r2 = shopReach(world2.coreAt(x, y)), lx = x - reg.x0, ly = y - reg.y0, R2 = far + 40;
+      const far = hw + DEEP2, r2 = shopReach(world2.coreAt(x, y)), lx = x - reg.x0, ly = y - reg.y0, R2 = far + 40;
       let hit = false;
       for (let cy = Math.max(0, Math.floor((ly - R2) / cs3)); cy <= Math.min(cells - 1, Math.floor((ly + R2) / cs3)) && !hit; cy++) {
         for (let cx = Math.max(0, Math.floor((lx - R2) / cs3)); cx <= Math.min(cells - 1, Math.floor((lx + R2) / cs3)) && !hit; cx++) {
           const c2 = cy * cells + cx;
           for (let i = off2[c2]; i < off2[c2 + 1] && !hit; i++) {
-            const o = i * 12, k = reg.blockRec && reg.blockRec[i], lim = k ? far : r2 && LINED.has(b[o + 8] & 15) ? hw + r2 : 0;
+            const o2 = i * 12, k = reg.blockRec && reg.blockRec[i], lim = k ? far : r2 && LINED.has(b[o2 + 8] & 15) ? hw + r2 : 0;
             if (!lim) continue;
-            const dx = lx - (b[o] | b[o + 1] << 8) * 0.2, dy = ly - (b[o + 2] | b[o + 3] << 8) * 0.2;
+            const dx = lx - (b[o2] | b[o2 + 1] << 8) * 0.2, dy = ly - (b[o2 + 2] | b[o2 + 3] << 8) * 0.2;
             if (dx > R2 || dx < -R2 || dy > R2 || dy < -R2) continue;
-            const a = b[o + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a), w = b[o + 4] / 16, d = b[o + 5] / 16;
+            const a = b[o2 + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a), w = b[o2 + 4] / 16, d = b[o2 + 5] / 16;
             hit = Math.hypot(Math.max(Math.abs(dx * ca + dy * sa) - w * w / 2, 0), Math.max(Math.abs(dy * ca - dx * sa) - d * d / 2, 0)) < lim;
           }
         }
@@ -22404,10 +22460,10 @@ uniform vec4 uApron[${capacity * 2}];
     let any = false, reach2 = -1, cell4 = -1;
     for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
       const k = (j + a0) * W + i + a0;
-      if (lc[k] !== 1 || !(e[k] > -0.3 && e[k] < DEEP) || K[k]) continue;
+      if (lc[k] !== 1 || !(e[k] > -0.3 && e[k] < DEEP2) || K[k]) continue;
       const X = nx2[k], Y = ny[k], x = i + a0 + 0.5, y = j + a0 + 0.5;
       let miss = 0, far = 0;
-      for (let t = 1; e[k] + t <= DEEP + 0.5; t++) {
+      for (let t = 1; e[k] + t <= DEEP2 + 0.5; t++) {
         const a = Math.floor(x + X * t), b = Math.floor(y + Y * t);
         if (a < 0 || b < 0 || a >= W || b >= W) break;
         const q = b * W + a, w = K[q];
@@ -22462,6 +22518,8 @@ uniform vec4 uApron[${capacity * 2}];
   var KERB_W = 0.17;
   var BACK = 1;
   var LAID = 0.012;
+  var THIN = 0.34;
+  var BEND = 0.028;
   var CROSSING2 = 3;
   var COL2 = {
     kerb: [0.25, 0.245, 0.24],
@@ -22478,8 +22536,8 @@ uniform vec4 uApron[${capacity * 2}];
   var WRAP = 64 * LAY;
   var CYCLE = 12.192;
   var alongRun = (rg, ri, s2) => {
-    const o = dashOff(rg)[ri];
-    return s2 + o + CYCLE * rg.dashN[ri];
+    const o2 = dashOff(rg)[ri];
+    return s2 + o2 + CYCLE * rg.dashN[ri];
   };
   var wrapped = (S) => S - WRAP * Math.floor(S / WRAP);
   function runWays(rg) {
@@ -22539,32 +22597,40 @@ uniform vec4 uApron[${capacity * 2}];
     return info(world2, x, y, _pe).ue;
   }
   function sidewalkAt(world2, x, y) {
-    const o = info(world2, x, y, _pe);
-    return !o.k ? -1 : o.w1 > KERB_W + 0.01 ? 1 : 0;
+    const o2 = info(world2, x, y, _pe);
+    return o2.walk ? 1 : o2.k ? 0 : -1;
+  }
+  function kerbAt(world2, x, y) {
+    return info(world2, x, y, _pe).k;
+  }
+  function levelWalk(world2, x, y) {
+    const o2 = info(world2, x, y, _pe);
+    return o2.walk && !o2.k ? o2.w1 : 0;
   }
   function walkBack(world2, x, y) {
-    const o = info(world2, x, y, _pe);
-    return o.k ? o.w1 : 0;
+    const o2 = info(world2, x, y, _pe);
+    return o2.k ? o2.w1 : 0;
   }
   var _cx = {};
-  function info(world2, x, y, o) {
-    o.ue = 56;
-    o.k = 0;
-    o.w0 = 1.25;
-    o.w1 = 2.8;
-    o.s = o.S = 0;
-    o.ri = -1;
-    o.rg = null;
+  function info(world2, x, y, o2) {
+    o2.ue = 56;
+    o2.k = 0;
+    o2.walk = 0;
+    o2.w0 = 1.25;
+    o2.w1 = 2.8;
+    o2.s = o2.S = 0;
+    o2.ri = -1;
+    o2.rg = null;
     const e = world2.nearestRoad(x, y);
-    if (!(e < 14)) return o;
+    if (!(e < 14)) return o2;
     const nr = world2._nr, rg = nr.reg;
     if (e < 6 && (nr.t === 0 || nr.t === 1) && (!rg.streets || !streetsCovered(rg.streets, x - rg.x0, y - rg.y0))) throughPaint(nr, x, y);
     const ri = nr.road;
-    o.S = alongRun(rg, ri, nr.s);
-    o.s = wrapped(o.S);
-    o.rg = rg;
-    o.ri = rg.dashRun[ri] + (rg.rx * 64 + rg.ry) * 1e6;
-    if (rg.rCls[ri] >= 14 || rg.rFlags[ri] & 6) return o;
+    o2.S = alongRun(rg, ri, nr.s);
+    o2.s = wrapped(o2.S);
+    o2.rg = rg;
+    o2.ri = rg.dashRun[ri] + (rg.rx * 64 + rg.ry) * 1e6;
+    if (rg.rCls[ri] >= 14 || rg.rFlags[ri] & 6) return o2;
     const pw = paintHw(rg, ri, nr.s - rg.cum[rg.rStart[ri]]);
     const kd = roadKind(rg, ri), style = kd & 3;
     const nd = Math.abs(world2.onCurve(nr).ds);
@@ -22573,13 +22639,12 @@ uniform vec4 uApron[${capacity * 2}];
       ue = Math.abs(nr.u - (nr.d - nr.hw)) < 1e-4 ? nd - pw : Math.min(nr.u, nd - pw);
       const cxr = e < 8 ? world2.crossingAt(x, y, _cx) : null;
       if (cxr && cxr.e > -12) {
-        const r = Math.min(9, Math.max(4, 3 + 0.5 * Math.min(pw, cxr.hw))), a0 = nd - pw, b0 = -cxr.e;
-        const ru = Math.max(r, Math.min(a0, b0)) - Math.hypot(Math.max(r - a0, 0), Math.max(r - b0, 0));
+        const ru = cornerEdge(nd - pw, cxr, pw);
         if (ru < ue) ue = ru;
       }
     }
-    o.ue = ue;
-    if (pw < 2.4) return o;
+    o2.ue = ue;
+    if (pw < 2.4) return o2;
     const S = sidesOf(rg, ri), k6 = kd >> 6 & 1;
     let kerb = k6, wft = 0;
     if (S) {
@@ -22587,22 +22652,38 @@ uniform vec4 uApron[${capacity * 2}];
       wft = Math.min(nr.side > 0 ? S[0] : S[1], 31);
     }
     const cov = world2.coverAt(x, y, 0);
-    if (!S && cov < 0.15) return o;
-    o.k = kerb;
+    if (!S && cov < 0.15) return o2;
+    o2.k = kerb;
     const urban = smoothstep(0.62, 0.8, cov);
-    o.w0 = 1.25 + (0.17 - 1.25) * urban;
+    o2.w0 = 1.25 + (0.17 - 1.25) * urban;
     const walk = S ? wft > 0 : k6 === 1;
-    o.w1 = !walk ? KERB_W : S ? o.w0 + wft * 0.3048 : 2.8 + 0.6 * urban;
-    if (!walk) o.w0 = KERB_W;
-    return o;
+    o2.w1 = !walk ? KERB_W : S ? o2.w0 + wft * 0.3048 : 2.8 + 0.6 * urban;
+    if (!walk) o2.w0 = KERB_W;
+    o2.walk = walk ? 1 : 0;
+    return o2;
   }
-  var kerbDebug = { V: null };
+  var kerbDebug = { V: null, isles: null };
   function kerbTris(world2, mx0, my0, s2, cx, cy, cz, lc) {
     const reg = world2.regionAt(mx0 + s2 / 2, my0 + s2 / 2);
     if (!reg || !reg.nRoads) return new Float32Array(0);
     const NC = 1 + Math.max(1, Math.round(s2 / 4)), RC = s2 / (NC - 1), R2 = RC / 4;
     const co = { ue: 0, k: 0, w0: 0, w1: 0 };
     const cue = new Float32Array(NC * NC), ck = new Uint8Array(NC * NC), cw = new Float32Array(NC * NC);
+    const N3 = Math.round(s2 / R2) + 1, F = Math.round(RC / R2);
+    const V2 = /* @__PURE__ */ new Map();
+    kerbDebug.V = V2;
+    const vert = (i, j) => {
+      const key4 = (j + 2) * (N3 + 4) + i + 2;
+      let v = V2.get(key4);
+      if (v) return v;
+      const x = mx0 + i * R2, y = my0 + j * R2;
+      info(world2, x, y, co);
+      v = { x, y, ue: co.ue, k: co.k, w0: co.w0, w1: co.w1, i, j, h: void 0, drive: -1, veg: -1, s: co.s, S: co.S, ri: co.ri, rg: co.rg, isle: void 0 };
+      if (reg.streets && streetsCovered(reg.streets, x - reg.x0, y - reg.y0)) v.k = 0;
+      else if (v.k && v.ue > -2 && v.ue < 6 && inIsland(x, y)) v.k = 0;
+      V2.set(key4, v);
+      return v;
+    };
     let any = false;
     for (let j = 0; j < NC; j++) for (let i = 0; i < NC; i++) {
       info(world2, mx0 + i * RC, my0 + j * RC, co);
@@ -22612,7 +22693,50 @@ uniform vec4 uApron[${capacity * 2}];
       if (co.k) any = true;
     }
     if (!any) return new Float32Array(0);
-    const N3 = Math.round(s2 / R2) + 1, F = Math.round(RC / R2);
+    const openC = new Uint8Array(NC * NC), wave = [];
+    for (let q = 0; q < NC * NC; q++) if (cue[q] > DEEP) {
+      openC[q] = 1;
+      wave.push(q);
+    }
+    for (let w = 0; w < wave.length; w++) {
+      const q = wave[w], i = q % NC, j = (q - i) / NC;
+      for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) if (a >= 0 && b >= 0 && a < NC && b < NC && !openC[b * NC + a] && cue[b * NC + a] > 0) {
+        openC[b * NC + a] = 1;
+        wave.push(b * NC + a);
+      }
+    }
+    const far = /* @__PURE__ */ new Map(), co2 = { ue: 0, k: 0 };
+    const land = islets((i, j) => {
+      if (i >= -2 && j >= -2 && i < N3 + 2 && j < N3 + 2) return vert(i, j);
+      const id = i * 1048576 + j;
+      let v = far.get(id);
+      if (!v) {
+        const x = mx0 + i * R2, y = my0 + j * R2;
+        info(world2, x, y, co2);
+        far.set(id, v = { ue: co2.ue, k: co2.k && !(reg.streets && streetsCovered(reg.streets, x - reg.x0, y - reg.y0)) && !inIsland(x, y) ? 1 : 0 });
+      }
+      return v;
+    }, (i, j) => {
+      const a = Math.floor(i / F), b = Math.floor(j / F);
+      if (a < 0 || b < 0 || a >= NC - 1 || b >= NC - 1) return false;
+      const q = b * NC + a;
+      return cue[q] > 0 && cue[q + 1] > 0 && cue[q + NC] > 0 && cue[q + NC + 1] > 0 && (openC[q] | openC[q + 1] | openC[q + NC] | openC[q + NC + 1]) === 1;
+    });
+    const isleAt = (v) => {
+      if (v.isle !== void 0) return v.isle;
+      v.isle = null;
+      if (v.ue > 0) {
+        const I = land(v.i, v.j);
+        if (I && I.kerbed) v.isle = I;
+      } else if (v.ue > -1.6) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+        const w = vert(Math.max(-2, Math.min(N3 + 1, v.i + a)), Math.max(-2, Math.min(N3 + 1, v.j + b)));
+        if (w.ue > 0 && isleAt(w)) {
+          v.isle = w.isle;
+          break;
+        }
+      }
+      return v.isle;
+    };
     const active = new Uint8Array((NC - 1) * (NC - 1));
     for (let j = 0; j < NC - 1; j++) for (let i = 0; i < NC - 1; i++) {
       let k = 0, lo2 = 1e9, hi2 = -1e9, wmax = 0;
@@ -22625,19 +22749,50 @@ uniform vec4 uApron[${capacity * 2}];
       }
       if (k && lo2 < wmax + BACK + RC && hi2 > -RC) active[j * (NC - 1) + i] = 1;
     }
-    const V2 = /* @__PURE__ */ new Map();
-    kerbDebug.V = V2;
-    const vert = (i, j) => {
-      const key3 = (j + 1) * (N3 + 2) + i + 1;
-      let v = V2.get(key3);
-      if (v) return v;
-      const x = mx0 + i * R2, y = my0 + j * R2;
-      info(world2, x, y, co);
-      v = { x, y, ue: co.ue, k: co.k, w0: co.w0, w1: co.w1, i, j, h: void 0, drive: -1, veg: -1, s: co.s, S: co.S, ri: co.ri, rg: co.rg };
-      if (reg.streets && streetsCovered(reg.streets, x - reg.x0, y - reg.y0)) v.k = 0;
-      else if (v.k && v.ue > -2 && v.ue < 6 && inIsland(x, y)) v.k = 0;
-      V2.set(key3, v);
-      return v;
+    const isles = kerbDebug.isles = /* @__PURE__ */ new Set();
+    for (let q = 0; q < active.length; q++) if (active[q]) {
+      const ci = q % (NC - 1), cj = (q - ci) / (NC - 1);
+      for (let b = 0; b <= F; b++) for (let a = 0; a <= F; a++) {
+        const v = vert(ci * F + a, cj * F + b);
+        if (v.ue > 0 && v.ue <= DEEP) {
+          const I = isleAt(v);
+          if (I) isles.add(I);
+        }
+      }
+    }
+    for (const I of isles) for (const [i, j] of I.cells) for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const ci = Math.floor((i + a) / F), cj = Math.floor((j + b) / F);
+      if (ci >= 0 && cj >= 0 && ci < NC - 1 && cj < NC - 1) active[cj * (NC - 1) + ci] = 1;
+    }
+    const settle = (v) => {
+      const I = isleAt(v);
+      if (!I) return;
+      if (I.grass === void 0) {
+        let soft = 0, x = 0, y = 0;
+        for (const [i, j] of I.cells) {
+          const c2 = lc ? lc(mx0 + i * R2, my0 + j * R2) : 1;
+          if (c2 >= 2 && c2 !== 14 && c2 !== 15) soft++;
+          x += i;
+          y += j;
+        }
+        I.grass = soft > 0.5 * I.n ? 1 : 0;
+        I.conc = walkConc(world2, mx0 + x / I.n * R2, my0 + y / I.n * R2) > 0.5 ? 1 : 0;
+      }
+      v.k = 1;
+      v.w0 = v.w1 = 60;
+      v.drive = 0;
+      v.veg = I.grass;
+    };
+    const backed = (v) => {
+      if (v.land !== void 0) return v.land;
+      let k = v.k;
+      if (k && v.ue < THIN) {
+        const need = Math.min(THIN, v.ue + 1.95);
+        let most = v.ue;
+        for (let b = -2; b <= 2 && most < need; b++) for (let a = -2; a <= 2 && most < need; a++) most = Math.max(most, vert(v.i + a, v.j + b).ue);
+        if (most < need) k = 0;
+      }
+      return v.land = k;
     };
     const X = [];
     const f2 = reg.feat;
@@ -22650,7 +22805,10 @@ uniform vec4 uApron[${capacity * 2}];
         t = f2.apH[a];
         break;
       }
-      if (t !== null) X.push([x, y, Math.cos(t), Math.sin(t)]);
+      if (t !== null) {
+        const e = world2.nearestRoad(x, y);
+        X.push([x, y, Math.cos(t), Math.sin(t), (e < 1 ? world2._nr.hw : 8) + 4]);
+      }
     }
     const B = [];
     if (reg.nBld) {
@@ -22676,9 +22834,9 @@ uniform vec4 uApron[${capacity * 2}];
     const rise = (v) => {
       const { x, y, ue } = v;
       let r = 1;
-      for (const [px, py, dx, dy] of X) {
+      for (const [px, py, dx, dy, reach2] of X) {
         const ax2 = x - px, ay = y - py;
-        if (Math.abs(ax2) > 30 || Math.abs(ay) > 30) continue;
+        if (Math.abs(ax2) > 30 || Math.abs(ay) > 30 || Math.abs(ay * dx - ax2 * dy) > reach2) continue;
         const along3 = Math.abs(ax2 * dx + ay * dy);
         if (along3 >= 2.45) continue;
         r = Math.min(r, Math.max(along3 < 1.65 ? 0 : smoothstep(1.65, 2.45, along3), smoothstep(0, 1.8, ue)));
@@ -22687,6 +22845,8 @@ uniform vec4 uApron[${capacity * 2}];
       return Math.max(LAID, CURB * r * Math.min(1, (v.mask - 0.6) * 2.5));
     };
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), A3 = new Float64Array(3);
+    const foot = [];
+    let ends = 0;
     const tri3 = (a, b, c2, col, want, wk) => {
       const P2 = [a, b, c2].map(([x, y, h]) => {
         cyl(x, y, h, p32);
@@ -22711,6 +22871,7 @@ uniform vec4 uApron[${capacity * 2}];
         const c3 = per ? col[i] : col, w = wk[i];
         out.push(P2[i][0], P2[i][1], P2[i][2], nx2, ny, nz, c3[0], c3[1], c3[2], w[0], w[1], w[2], w[3]);
       }
+      foot.push(a[0], a[1], b[0], b[1], c2[0], c2[1]);
     };
     const away = (v) => {
       const l = vert(v.i - 1, v.j), r = vert(v.i + 1, v.j), d = vert(v.i, v.j - 1), u = vert(v.i, v.j + 1);
@@ -22723,8 +22884,20 @@ uniform vec4 uApron[${capacity * 2}];
       if (!lc || v.w0 <= KERB_W + 0.05) return 0;
       const g = away(v);
       if (!g) return 0;
-      const t = (KERB_W + v.w0) / 2 - v.ue, c2 = lc(v.x + g[0] * t, v.y + g[1] * t);
-      v.veg = c2 >= 2 && c2 !== 14 && c2 !== 15 ? 1 : 0;
+      const soft = (o2, t) => {
+        const c2 = lc(v.x + g[0] * t - g[1] * o2, v.y + g[1] * t + g[0] * o2);
+        return c2 >= 2 && c2 !== 14 && c2 !== 15;
+      };
+      const mid = (KERB_W + v.w0) / 2 - v.ue, back = v.w1 + 1.3 - v.ue;
+      let n = 0, k = 0;
+      if (soft(0, mid) || soft(0, back)) for (let o2 = -12; o2 <= 12; o2 += 2) {
+        const on = soft(o2, mid);
+        if (on || soft(o2, back)) {
+          n++;
+          if (on) k++;
+        }
+      }
+      v.veg = n > 2 && k >= 0.4 * n ? 1 : 0;
       return v.veg;
     };
     const driveAt = (v) => {
@@ -22734,15 +22907,17 @@ uniform vec4 uApron[${capacity * 2}];
       const g = away(v);
       if (!g) return 0;
       const [gx, gy] = g, t = v.w1 - v.ue;
-      const at2 = (o, back) => lc(v.x + gx * (t + back) - gy * o, v.y + gy * (t + back) + gx * o) === 1;
-      const hard = (o) => at2(o, 1.3) || at2(o, 2.3);
+      const at2 = (o2, back) => lc(v.x + gx * (t + back) - gy * o2, v.y + gy * (t + back) + gx * o2) === 1;
+      const hard = (o2) => at2(o2, 1.3) || at2(o2, 2.3);
       if (!hard(0)) return 0;
       let a = 0, b = 0;
       while (a < 10 && (hard(-a - 0.5) || hard(-a - 1))) a += 0.5;
       while (b < 10 && (hard(b + 0.5) || hard(b + 1))) b += 0.5;
       const near = Math.min(a, b), whole = a + b <= 10, mid = whole ? (b - a) / 2 : 0;
       if (a + b < 2.2 || !whole && near > 6.4) return 0;
-      for (const back of [1, 2.5, 6]) {
+      for (const back of [1, 2.5, 6, 9]) {
+        if (info(world2, v.x + gx * (t + back) - gy * mid, v.y + gy * (t + back) + gx * mid, _pe).ue < 0.3) return 0;
+        if (back > 6) break;
         if (!at2(mid, back) && !at2(mid - 0.7, back) && !at2(mid + 0.7, back)) return 0;
         if (inBuilding(v.x + gx * (t + back) - gy * mid, v.y + gy * (t + back) + gx * mid)) return 0;
       }
@@ -22806,39 +22981,116 @@ uniform vec4 uApron[${capacity * 2}];
       tri3([s0.x, s0.y, g0 + h0], [s0.x, s0.y, g0 - skirt], [s1.x, s1.y, g1 - skirt], COL2.face, want, [W0, W0b, W1b]);
     };
     const laid = layer(world2);
+    const mids = /* @__PURE__ */ new Map();
+    const between = (a, b, first) => {
+      const key4 = Math.round((a.i + b.i + 8) * 2) * 65536 + Math.round((a.j + b.j + 8) * 2);
+      let m = mids.get(key4);
+      if (m !== void 0) return m;
+      m = null;
+      const straight = (a.ue + b.ue) / 2, back = Math.max(a.w1, b.w1) > 50 ? KERB_W : Math.max(a.w1, b.w1);
+      if (Math.min(a.ue, b.ue) < back + 0.3 && Math.max(a.ue, b.ue) > -0.3) {
+        let ask = !first;
+        if (first) {
+          const di = b.i - a.i, dj = b.j - a.j, off2 = (vert(a.i - di, a.j - dj).ue + vert(b.i + di, b.j + dj).ue) / 2 - straight;
+          ask = Math.abs(off2) > BEND * 5;
+        }
+        if (ask) {
+          info(world2, (a.x + b.x) / 2, (a.y + b.y) / 2, co);
+          if (Math.abs(co.ue - straight) > BEND && Math.abs(co.ue - straight) < 0.5) {
+            m = lerp(a, b, 0.5);
+            m.i = (a.i + b.i) / 2;
+            m.j = (a.j + b.j) / 2;
+            let u = co.ue;
+            if (a.ue < 0 && b.ue < 0) u = Math.min(u, -2e-3);
+            else if (a.ue >= 0 && b.ue >= 0) u = Math.max(u, 2e-3);
+            if (gOf(a, 3) > 0 && gOf(b, 3) > 0) u = Math.max(u, m.w1 + 2e-3);
+            else if (gOf(a, 3) <= 0 && gOf(b, 3) <= 0) u = Math.min(u, m.w1 - 2e-3);
+            m.ue = u;
+          }
+        }
+      }
+      mids.set(key4, m);
+      return m;
+    };
+    const pieces2 = (P2, into, first = true) => {
+      const [a, b, c2] = P2, ab = between(a, b, first), bc = between(b, c2, first), ca = between(c2, a, first);
+      const on = (...Q) => {
+        if (first) pieces2(Q, into, false);
+        else into.push(Q);
+      };
+      if (!ab && !bc && !ca) into.push(P2);
+      else if (ab && bc && ca) {
+        on(a, ab, ca);
+        on(ab, b, bc);
+        on(ca, bc, c2);
+        on(ab, bc, ca);
+      } else if (ab && bc) {
+        on(ab, b, bc);
+        on(a, ab, bc);
+        on(a, bc, c2);
+      } else if (bc && ca) {
+        on(bc, c2, ca);
+        on(b, bc, ca);
+        on(b, ca, a);
+      } else if (ca && ab) {
+        on(ca, a, ab);
+        on(c2, ca, ab);
+        on(c2, ab, b);
+      } else if (ab) {
+        on(a, ab, c2);
+        on(ab, b, c2);
+      } else if (bc) {
+        on(b, bc, a);
+        on(bc, c2, a);
+      } else {
+        on(c2, ca, b);
+        on(ca, a, b);
+      }
+      return into;
+    };
     const triangle = (a, b, c2) => {
       const own = [a, b, c2].reduce((p, q) => q.ue < p.ue ? q : p);
+      if (isles.size) {
+        settle(a);
+        settle(b);
+        settle(c2);
+      }
+      const isle = isles.size ? a.isle || b.isle || c2.isle : null;
       if (!(a.k || b.k || c2.k)) return;
       if (gOf(a, 3) > 0 && gOf(b, 3) > 0 && gOf(c2, 3) > 0) return;
       if (a.ue < 0 && b.ue < 0 && c2.ue < 0) return;
+      if (!(backed(a) || backed(b) || backed(c2))) return;
       for (const p of [a, b, c2]) if (p.h === void 0) {
         p.h = world2.groundH(p.x, p.y, true);
-        p.mask = p.k;
-        if (p.k && p.ue < 0 && p.ue > -4) {
+        p.mask = backed(p);
+        if (p.mask && !p.isle && p.ue < 0 && p.ue > -4) {
           const { i, j } = p;
           if (!vert(i - 1, j).k || !vert(i + 1, j).k || !vert(i, j - 1).k || !vert(i, j + 1).k) p.mask = 0.42;
         }
         driveAt(p);
         vegAt(p);
       }
-      const vv = { tip: a.mask + b.mask + c2.mask < 3, sOK: a.ri >= 0 && a.ri === b.ri && b.ri === c2.ri && Math.max(a.s, b.s, c2.s) - Math.min(a.s, b.s, c2.s) < 8 };
-      const P2 = [a, b, c2], deck = vv.tip ? half4(P2, 4, true) : P2;
-      const paved = (v) => laid(v) ? COL2.walk : COL2.asph, walk = vv.sOK ? null : paved(own);
-      for (const [lo2, hi2, col0] of [[0, 1, COL2.kerb], [1, 2, "strip"], [2, 3, "walk"]]) {
-        if (lo2 && P2.every((v) => (lo2 === 1 ? v.w0 - KERB_W : v.w1 - v.w0) < 1e-8)) continue;
-        if (vv.tip) faceAt(P2, 4, vv, true, lo2);
-        const Q = clip2(deck, lo2, hi2);
-        if (Q.length < 3) continue;
-        const H = Q.map((q) => [q.x, q.y, q.h + rise(q)]);
-        const C3 = lo2 ? Q.map((q) => {
-          const w = walk || paved({ S: own.S + q.s - own.s, ri: own.ri, rg: own.rg }), f3 = lo2 === 1 ? smoothstep(0.25, 0.75, Math.max(0, Math.min(1, q.veg))) : 0;
-          return [0, 1, 2].map((k) => w[k] + (COL2.grass[k] - w[k]) * f3);
-        }) : null;
-        const Wk = Q.map((q) => [vv.sOK ? q.s : -1e4, lo2 === 0 ? q.ue : lo2 === 1 ? q.ue - KERB_W : q.ue - q.w0, lo2 === 2 ? q.w1 - q.w0 : lo2 === 1 ? q.w0 - KERB_W : 1, lo2]);
-        for (let i = 1; i + 1 < H.length; i++) tri3(H[0], H[i], H[i + 1], C3 ? [C3[0], C3[i], C3[i + 1]] : col0, void 0, [Wk[0], Wk[i], Wk[i + 1]]);
+      const vv = { tip: a.mask + b.mask + c2.mask < 3, sOK: !isle && a.ri >= 0 && a.ri === b.ri && b.ri === c2.ri && Math.max(a.s, b.s, c2.s) - Math.min(a.s, b.s, c2.s) < 8 };
+      if (vv.tip) ends++;
+      const paved = (v) => laid(v) ? COL2.walk : COL2.asph, walk = isle ? isle.conc ? COL2.walk : COL2.asph : vv.sOK ? null : paved(own);
+      for (const P2 of pieces2([a, b, c2], [])) {
+        const deck = vv.tip ? half4(P2, 4, true) : P2;
+        for (const [lo2, hi2, col0] of [[0, 1, COL2.kerb], [1, 2, "strip"], [2, 3, "walk"]]) {
+          if (lo2 && P2.every((v) => (lo2 === 1 ? v.w0 - KERB_W : v.w1 - v.w0) < 1e-8)) continue;
+          if (vv.tip) faceAt(P2, 4, vv, true, lo2);
+          const Q = clip2(deck, lo2, hi2);
+          if (Q.length < 3) continue;
+          const H = Q.map((q) => [q.x, q.y, q.h + rise(q)]);
+          const C3 = lo2 ? Q.map((q) => {
+            const w = walk || paved({ S: own.S + q.s - own.s, ri: own.ri, rg: own.rg }), f3 = lo2 === 1 ? smoothstep(0.25, 0.75, Math.max(0, Math.min(1, q.veg))) : 0;
+            return [0, 1, 2].map((k) => w[k] + (COL2.grass[k] - w[k]) * f3);
+          }) : null;
+          const Wk = Q.map((q) => [vv.sOK ? q.s : -1e4, lo2 === 0 ? q.ue : lo2 === 1 ? q.ue - KERB_W : q.ue - q.w0, lo2 === 2 ? q.w1 - q.w0 : lo2 === 1 ? q.w0 - KERB_W : 1, lo2]);
+          for (let i = 1; i + 1 < H.length; i++) tri3(H[0], H[i], H[i + 1], C3 ? [C3[0], C3[i], C3[i + 1]] : col0, void 0, [Wk[0], Wk[i], Wk[i + 1]]);
+        }
+        faceAt(P2, 0, vv, true);
+        faceAt(P2, 3, vv, false);
       }
-      faceAt(P2, 0, vv, true);
-      faceAt(P2, 3, vv, false);
     };
     for (let cj = 0; cj < NC - 1; cj++) for (let ci = 0; ci < NC - 1; ci++) {
       if (!active[cj * (NC - 1) + ci]) continue;
@@ -22850,7 +23102,1000 @@ uniform vec4 uApron[${capacity * 2}];
         triangle(v00, v11, v01);
       }
     }
-    return new Float32Array(out);
+    return ends ? stubs(out, foot, mx0, my0, s2) : new Float32Array(out);
+  }
+  var STUB = 3;
+  function stubs(out, foot, x0, y0, s2) {
+    const n = foot.length / 6, seen = /* @__PURE__ */ new Map(), up = [], own = new Int32Array(n);
+    const root = (i) => {
+      while (up[i] !== i) i = up[i] = up[up[i]];
+      return i;
+    };
+    for (let t = 0; t < n; t++) {
+      let r = -1;
+      for (let k = 0; k < 3; k++) {
+        const key4 = Math.round((foot[6 * t + 2 * k] - x0) * 50) * 65536 + Math.round((foot[6 * t + 2 * k + 1] - y0) * 50);
+        let i = seen.get(key4);
+        if (i === void 0) {
+          i = up.length;
+          up.push(i);
+          seen.set(key4, i);
+        }
+        i = root(i);
+        if (r < 0) r = i;
+        else if (i !== r) up[i] = r;
+      }
+      own[t] = r;
+    }
+    const long = new Float64Array(up.length);
+    let short = false;
+    for (let t = 0; t < n; t++) {
+      const i = root(own[t]), q = 6 * t;
+      own[t] = i;
+      for (let k = 0; k < 6; k++) {
+        const d = foot[q + k] - (k & 1 ? y0 : x0);
+        if (d < 0.02 || d > s2 - 0.02) long[i] = Infinity;
+      }
+      if (out[39 * t + 12] === 3) long[i] += Math.max(Math.hypot(foot[q] - foot[q + 2], foot[q + 1] - foot[q + 3]), Math.hypot(foot[q] - foot[q + 4], foot[q + 1] - foot[q + 5])) / 2;
+    }
+    for (let t = 0; t < n && !short; t++) short = long[own[t]] < STUB;
+    if (!short) return new Float32Array(out);
+    const kept = [];
+    for (let t = 0; t < n; t++) if (long[own[t]] >= STUB) for (let k = 39 * t; k < 39 * t + 39; k++) kept.push(out[k]);
+    return new Float32Array(kept);
+  }
+
+  // src/corner_walks.js
+  var FROM = 26;
+  var RAMP = 1.9;
+  var STEP6 = 0.25;
+  var o = {};
+  var lies = (world2, x, y) => {
+    info(world2, x, y, o);
+    return o.ue <= (o.k ? 0.17 : 0.05) ? 2 : !o.walk ? 0 : o.ue > o.w0 - 0.08 && o.ue < o.w1 + 0.08 ? 1 : 3;
+  };
+  function walkTop(world2, x, y) {
+    const i = Math.floor(x / GRID), j = Math.floor(y / GRID), u = x / GRID - i, v = y / GRID - j, h = (a, b) => world2.groundH((i + a) * GRID, (j + b) * GRID, true);
+    const p = h(0, 0), q = h(1, 1), r = u > v ? h(1, 0) : h(0, 1);
+    return 0.15 + (u > v ? p + (r - p) * u + (q - r) * v : p + (q - r) * u + (r - p) * v);
+  }
+  var sh = { r: 0, l: 0, b: 0 };
+  function gravel({ reg, road, s: s2, side }) {
+    if (!shoulderUnpaved(reg, road, side)) return 0;
+    const along3 = s2 - reg.cum[reg.rStart[road]];
+    shouldersAt(reg, road, along3, paintHw(reg, road, along3), sh);
+    return sh.b ? Math.max(0, (side > 0 ? sh.r : sh.l) - 0.15) : 0;
+  }
+  function walkToStreet(world2, reg, node, [r, S0, to], left) {
+    const from0 = reg.cum[reg.rStart[r]], q = [0, 0, 0, 0];
+    const along3 = (s2) => {
+      pointOn(reg, r, S0 + to * s2, q);
+      return [reg.x0 + q[0], reg.y0 + q[1], q[2] * to, q[3] * to];
+    };
+    const long = Math.min(FROM, to > 0 ? reg.cum[reg.rStart[r] + reg.rCount[r] - 1] - S0 : S0 - from0), sg = left ? 1 : -1;
+    if (long < 9) return null;
+    let mid = 0, w0 = 0, w1 = 0, raised3 = false, at2 = 0;
+    for (let s2 = Math.min(long, 20); s2 >= 7 && !mid; s2 -= 2.5) {
+      const [x2, y2, ux, uy] = along3(s2), hw = paintHw(reg, r, S0 + to * s2 - from0);
+      for (const m of [1.2, 2, 2.8]) {
+        const e = hw + m;
+        if (lies(world2, x2 - uy * e * sg, y2 + ux * e * sg) === 1 && o.rg === reg) {
+          mid = e - o.ue + (o.w0 + o.w1) / 2;
+          w0 = o.w0;
+          w1 = o.w1;
+          raised3 = !!o.k;
+          at2 = s2;
+          break;
+        }
+      }
+    }
+    if (!mid || w1 - w0 < 0.7) return null;
+    const spot = (s2) => {
+      const [x2, y2, ux, uy] = along3(s2);
+      return [x2 - uy * mid * sg, y2 + ux * mid * sg];
+    };
+    let end = -1, street = -1, open = 0;
+    for (let s2 = at2; s2 > 0; s2 -= STEP6) {
+      const k = lies(world2, ...spot(s2));
+      if (end < 0) {
+        if (k === 1) continue;
+        if (k === 2) return null;
+        end = s2;
+      } else if (k === 1) return null;
+      else if (k === 2) {
+        street = s2;
+        break;
+      }
+      if (k === 0) open++;
+    }
+    if (end < 0 || street < 0 || end - street < 0.5 || end - street > 8 || open * STEP6 < 0.5 * (end - street)) return null;
+    let runs = 0, asked = 0;
+    for (let s2 = end + 0.5; s2 <= Math.min(long, end + 14); s2++) {
+      asked++;
+      if (lies(world2, ...spot(s2)) === 1) runs++;
+    }
+    if (runs < 5 || runs < 0.7 * asked) return null;
+    const [x, y] = spot(end), [ex, ey] = spot(street), l = Math.hypot(ex - x, ey - y), nu = (ex - x) / l, nv = (ey - y) / l, tu = nv, tv = -nu, half4 = (w1 - w0) / 2;
+    if (l < 0.5) return null;
+    const side = (e) => {
+      const p = (d) => lies(world2, x + tu * e + nu * d, y + tv * e + nv * d);
+      let from = 0, till = l;
+      if (p(0) === 1) {
+        while (from < l && p(from + STEP6) === 1) from += STEP6;
+      } else while (from > -3 && p(from) !== 1) from -= STEP6;
+      if (p(l) === 2) {
+        while (till > from && p(till - STEP6) === 2) till -= STEP6;
+      } else while (till < l + 3 && p(till) !== 2) till += STEP6;
+      if (p(till) !== 2) return null;
+      let off2 = till - STEP6;
+      for (let q2 = 0; q2 < 4; q2++) {
+        const m = (off2 + till) / 2;
+        if (p(m) === 2) till = m;
+        else off2 = m;
+      }
+      p(till + 0.05);
+      const nr = world2._nr, deep = gravel(nr);
+      from = Math.max(from, -2.5);
+      return [from - 1.1, from, Math.max(till + 0.05 + deep / Math.max(0.5, Math.abs(nu * nr.ty - nv * nr.tx)), from + 0.3)];
+    };
+    const L2 = side(-half4 * 0.97), R2 = side(half4 * 0.97), mid3 = [-0.5, 0, 0.5].map((f2) => side(f2 * half4));
+    if (!L2 || !R2) return null;
+    let on = 0, lot2 = 0, n9 = 0;
+    for (let q2 = 0; q2 < 15; q2++) {
+      const f2 = (q2 % 3 - 1) * 0.7, t = (Math.floor(q2 / 3) + 0.5) / 5, a = L2[1] + (R2[1] - L2[1]) * (f2 + 1) / 2, b = L2[2] + (R2[2] - L2[2]) * (f2 + 1) / 2, d = a + (b - a) * t;
+      if (lies(world2, x + tu * f2 * half4 + nu * d, y + tv * f2 * half4 + nv * d) === 1) on++;
+    }
+    if (on > 8) return null;
+    const [, , bx, by] = along3(end);
+    if (world2.lcAt) for (const o2 of [1.5, 3, 4.5]) for (const d of [0, 2, 4]) {
+      const k = world2.lcAt(x - by * sg * (half4 + o2) - nu * d, y + bx * sg * (half4 + o2) - nv * d);
+      if (k >= 0) {
+        n9++;
+        if (k === 1) lot2++;
+      }
+    }
+    if (lot2 * 9 > n9 * 5) return null;
+    const past = Math.min(0.6, Math.max(0, ...mid3.map((m, k) => m ? m[2] - L2[2] - (R2[2] - L2[2]) * (k + 1) / 4 : 0)));
+    for (const E of [L2, R2]) {
+      E[2] += past;
+      E[1] += Math.min(0.4, 0.3 * (E[2] - E[1]));
+    }
+    const kerbed = [-0.7, 0, 0.7].every((f2) => {
+      const d = L2[2] + (R2[2] - L2[2]) * (f2 + 1) / 2 + 0.3;
+      info(world2, x + tu * f2 * half4 + nu * d, y + tv * f2 * half4 + nv * d, o);
+      return o.k && world2._nr.road !== r;
+    });
+    const g = world2.groundH(x, y, true), rows2 = [];
+    const top = (t) => raised3 ? kerbed ? 0.17 : 0.035 + 0.135 * t : 0.035 + 0.01 * t, down = (d, E) => Math.min(1, Math.max(0, (E[2] - d) / Math.min(RAMP, E[2] - E[1])));
+    const stands = (a, b) => {
+      info(world2, a, b, o);
+      return o.k && o.ue > -0.05 && o.ue < o.w1 + 0.1;
+    };
+    const row = (k, t) => {
+      const lo2 = L2[k] + (L2[k + 1] - L2[k]) * t, ro = R2[k] + (R2[k + 1] - R2[k]) * t, at3 = (e, d) => [x + tu * e + nu * d, y + tv * e + nv * d];
+      const yl = world2.groundH(...at3(-half4, lo2), true) - g + top(down(lo2, L2)), yr = world2.groundH(...at3(half4, ro), true) - g + top(down(ro, R2));
+      let lift = 0;
+      for (let q2 = 0; q2 <= 4; q2++) {
+        const P2 = at3((q2 / 2 - 1) * half4, lo2 + (ro - lo2) * q2 / 4), need = raised3 && (!k || stands(...P2)) ? walkTop(world2, ...P2) + 0.015 : world2.groundH(...P2, true) + 0.03;
+        lift = Math.max(lift, need - g - yl - (yr - yl) * q2 / 4);
+      }
+      if (k && t === 1) lift = Math.min(lift, 0.03);
+      rows2.push({ lo: lo2, ro, yl: yl + lift, yr: yr + lift });
+    };
+    for (const t of [0, 0.5, 1]) row(0, t);
+    const n = Math.max(2, Math.ceil(Math.max(L2[2] - L2[1], R2[2] - R2[1]) / 0.5));
+    for (let q2 = 1; q2 <= n; q2++) row(1, q2 / n);
+    return { x, y, g, tu, tv, nu, nv, width: 2 * half4, rows: rows2, raised: raised3 };
+  }
+  function cornerWalks(world2, reg, mx0, my0, s2) {
+    const out = [], x0 = mx0 - reg.x0, y0 = my0 - reg.y0;
+    if (!reg.nRoads) return out;
+    const seen = /* @__PURE__ */ new Map(), land = islets((a, b) => {
+      const k = a * 1048576 + b;
+      let v = seen.get(k);
+      if (!v) {
+        info(world2, a * GRID, b * GRID, o);
+        seen.set(k, v = { ue: o.ue, k: o.k });
+      }
+      return v;
+    });
+    for (const j of junctions(reg)) {
+      if (j.x < x0 || j.x >= x0 + s2 || j.y < y0 || j.y >= y0 + s2 || reg.streets && streetsCovered(reg.streets, j.x, j.y)) continue;
+      const arms = j.arms.map((h) => [h, Math.atan2(h[4], h[3])]).sort((p, q) => p[1] - q[1]);
+      arms.forEach(([A, from], k) => {
+        const [B, till] = arms[(k + 1) % arms.length], gap2 = (till - from + 4 * Math.PI) % (2 * Math.PI);
+        if (gap2 < 0.5 || gap2 > 2.8) return;
+        for (const [arm, left] of [[A, true], [B, false]]) {
+          const w = walkToStreet(world2, reg, j, arm, left);
+          if (w && !land(Math.round(w.x / GRID), Math.round(w.y / GRID))?.kerbed) out.push(w);
+        }
+      });
+    }
+    return out;
+  }
+
+  // src/steeple_shape.js
+  var WHITE2 = [226, 225, 218];
+  var TRIM2 = [232, 231, 225];
+  var BOARDS = [226, 225, 218, 3];
+  var STONE4 = [172, 166, 152, 2];
+  var LEAD = [112, 118, 120];
+  var SLATE2 = [74, 78, 84, 4];
+  var COPPER3 = [103, 141, 125];
+  var GILT = [214, 170, 84, 11];
+  var IRON4 = [44, 46, 47];
+  var DIAL2 = [231, 229, 219, 8];
+  var PI5 = Math.PI;
+  var clamp3 = (x, a, b) => Math.min(b, Math.max(a, x));
+  function stages({ a, S, T, fin, seed, dome: dome2, wooden, roof: roof2 }) {
+    const spire = T - S > 1.2, wood = fin === 0 || fin === 1 && spire && a < 2.7 || !!dome2 || !!wooden;
+    const lowRoof = !wood && !spire && h12(seed, 13) < 0.45, top = lowRoof ? S - 0.55 * a : wood || spire ? S : S - 1.15;
+    let bh = wood ? clamp3(0.27 * S, 2.8, 8.5) : clamp3(0.3 * S, 3.4, 9.5);
+    if (roof2 > top - bh - 0.6) bh = Math.max(Math.min(bh, 2.7), top - roof2 - 0.6);
+    return { spire, wood, lowRoof, top, bh, b0: top - bh, two: wood && spire && bh > 4.6 };
+  }
+  var h12 = (s2, k) => {
+    let h = Math.imul((s2 | 0) + 7919 * k, 374761393);
+    h = Math.imul(h ^ h >>> 13, 1274126177);
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  };
+  function buildSteeple(M3, how) {
+    const kit = civicKit(M3, how.seed & 255), out = shape(M3, kit, how);
+    kit.finish();
+    return out;
+  }
+  function shape(M3, { frame: frame3, quad: quad4, box, drum, paint: paint2, label }, how) {
+    const { a, S, T, fin, seed, wall: wall3, dome: dome2, roof: roof2 = 0 } = how, { spire, wood, lowRoof, top, bh, b0, two } = stages(how), r = (k2) => h12(seed, k2);
+    const louvre = (light) => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 4;
+      M3.W[1] = light;
+      M3.W[2] = M3.W[3] = 0;
+    };
+    const spireOf = (f2) => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 2;
+      M3.W[1] = f2;
+      M3.W[2] = 1;
+      M3.W[3] = 0;
+    };
+    const ashlar = () => {
+      M3.M[0] = MAT.STEEPLE;
+      M3.M[1] = 0;
+      M3.W[0] = 0;
+      M3.W[1] = 2;
+      M3.W[2] = 1;
+      M3.W[3] = 0;
+    };
+    const raw = (set2, p, n) => {
+      set2();
+      const v = (q) => M3.v(q[0], q[1], q[2], n[0], n[1], n[2], q[0], q[1]);
+      if (p.length === 3) M3.tri(v(p[0]), v(p[1]), v(p[2]));
+      else M3.quad(v(p[0]), v(p[1]), v(p[2]), v(p[3]));
+    };
+    const set = (c2) => typeof c2 === "function" ? c2 : () => paint2(c2);
+    const put2 = (c2, p, n) => raw(set(c2), p, n);
+    const sweep = (n, P2, c2) => {
+      const k0 = Math.tan(PI5 / n);
+      for (let f2 = 0; f2 < n; f2++) {
+        frame3(0, 0, f2 * 2 * PI5 / n);
+        for (let i = 0; i + 1 < P2.length; i++) {
+          const [w0, y0] = P2[i], [w1, y1] = P2[i + 1], l = Math.hypot(w0 - w1, y1 - y0);
+          if (l < 1e-4) continue;
+          const nn = [0, (w0 - w1) / l, (y1 - y0) / l], s0 = w0 * k0, s1 = w1 * k0;
+          set(c2)();
+          const v = (x, y, z, t) => M3.v(x, y, z, nn[0], nn[1], nn[2], x, t);
+          const t1 = Math.abs(nn[1]) > 0.15 ? y0 + l : y1;
+          if (s1 < 0.02) M3.tri(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(0, y1, w1, t1));
+          else M3.quad(v(-s0, y0, w0, y0), v(s0, y0, w0, y0), v(s1, y1, w1, t1), v(-s1, y1, w1, t1));
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    const cornice = (n, w2, y, k2, to, c2 = TRIM2) => sweep(n, [[w2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.8 * k2], [w2 + 0.06 * k2, y - 0.42 * k2], [w2 + 0.2 * k2, y - 0.34 * k2], [w2 + 0.4 * k2, y - 0.16 * k2], [w2 + 0.44 * k2, y - 0.15 * k2], [w2 + 0.44 * k2, y], [to, y + 0.12 * k2]], c2);
+    const head = (hw, pointed2) => {
+      const N3 = pointed2 ? 10 : 12, P2 = [];
+      for (let i = 0; i <= N3; i++) {
+        const u = pointed2 ? hw * (2 * i / N3 - 1) : -hw * Math.cos(PI5 * i / N3);
+        P2.push([u, pointed2 ? Math.sqrt(Math.max(0, 4 * hw * hw - (Math.abs(u) + hw) ** 2)) : Math.sqrt(Math.max(0, hw * hw - u * u))]);
+      }
+      return P2;
+    };
+    const pierced = (c2, x0, x1, y0, y1, z, hw, sill, spring, pointed2, depth2, frameC, light, open) => {
+      const xm = (x0 + x1) / 2, l = xm - hw, rr = xm + hw, H = head(hw, pointed2), F = [0, 0, 1];
+      const q = (a0, b02, a1, b1) => {
+        if (a1 - a0 > 5e-3 && b1 - b02 > 5e-3) put2(c2, [[a0, b02, z], [a1, b02, z], [a1, b1, z], [a0, b1, z]], F);
+      };
+      q(x0, y0, x1, sill);
+      q(x0, sill, l, spring);
+      q(rr, sill, x1, spring);
+      q(x0, spring, l, y1);
+      q(rr, spring, x1, y1);
+      const zb = z - depth2, shade = frameC;
+      for (let i = 0; i + 1 < H.length; i++) {
+        const [u0, v0] = H[i], [u1, v1] = H[i + 1], A = [xm + u0, spring + v0], B = [xm + u1, spring + v1], L2 = Math.hypot(u1 - u0, v1 - v0) || 1;
+        put2(c2, [[A[0], A[1], z], [B[0], B[1], z], [B[0], y1, z], [A[0], y1, z]], F);
+        put2(shade, [[A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], zb], [A[0], A[1], zb]], [(v1 - v0) / L2, -(u1 - u0) / L2, 0]);
+        if (!open) raw(() => louvre(light), [[A[0], spring, zb], [B[0], spring, zb], [B[0], B[1], zb], [A[0], A[1], zb]], F);
+        const k2 = 1 + (pointed2 ? 0.16 : 0.13) / hw, o2 = (p, s2) => [xm + p[0] * s2, spring + p[1] * s2, z + 0.045];
+        put2(frameC, [o2(H[i], 1), o2(H[i + 1], 1), o2(H[i + 1], k2), o2(H[i], k2)], F);
+      }
+      put2(shade, [[l, sill, z], [l, spring, z], [l, spring, zb], [l, sill, zb]], [1, 0, 0]);
+      put2(shade, [[rr, sill, z], [rr, spring, z], [rr, spring, zb], [rr, sill, zb]], [-1, 0, 0]);
+      if (!open) raw(() => louvre(light), [[l, sill, zb], [rr, sill, zb], [rr, spring, zb], [l, spring, zb]], F);
+      for (const s2 of [-1, 1]) box(Array.isArray(frameC) ? frameC : STONE4, xm + s2 * (hw + 0.065) - 0.065, xm + s2 * (hw + 0.065) + 0.065, sill, spring, z, z + 0.045, 19);
+      box(Array.isArray(frameC) ? frameC : STONE4, l - 0.2, rr + 0.2, sill - 0.14, sill, z - depth2, z + 0.12, 31);
+    };
+    const belfry = (n, w2, y0, y1, c2, o2) => {
+      const hs2 = w2 * Math.tan(PI5 / n), m = o2.n || (o2.pair ? 2 : 1);
+      for (let f2 = 0; f2 < n; f2++) {
+        frame3(0, 0, f2 * 2 * PI5 / n);
+        if (o2.every && f2 % o2.every) {
+          put2(c2, [[-hs2, y0, w2], [hs2, y0, w2], [hs2, y1, w2], [-hs2, y1, w2]], [0, 0, 1]);
+          continue;
+        }
+        const edge = o2.edge || 0, step3 = 2 * (hs2 - edge) / m;
+        if (edge) for (const s2 of [-1, 1]) {
+          const A = s2 < 0 ? -hs2 : hs2 - edge;
+          put2(c2, [[A, y0, w2], [A + edge, y0, w2], [A + edge, y1, w2], [A, y1, w2]], [0, 0, 1]);
+        }
+        for (let i = 0; i < m; i++) {
+          const x0 = -hs2 + edge + i * step3, hw = Math.min(o2.hw || 9, step3 * 0.33), rise = o2.pointed ? 1.732 * hw : hw;
+          const sill = y0 + Math.min(o2.sill ?? 0.5, 0.2 * (y1 - y0)), spring = Math.max(sill + 0.3, y1 - (o2.over ?? 0.55) - rise);
+          pierced(c2, x0, x0 + step3, y0, y1, w2, hw, sill, spring, o2.pointed, o2.depth || 0.3, o2.frame || TRIM2, o2.light ?? 1, o2.open);
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    const corners = (w2, y0, y1, b, out, c2 = TRIM2) => {
+      for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        box(c2, w2 - b, w2 + out, y0, y1, w2 - b, w2 + out, 51);
+      }
+      frame3(0, 0, 0);
+    };
+    const urn = (x, z, y, k2, c2 = TRIM2) => {
+      for (const [h, d, b, t] of [[0, 0.16, 0.1, 0.1], [0.16, 0.1, 0.1, 0.17], [0.26, 0.24, 0.19, 0.21], [0.5, 0.14, 0.21, 0.07], [0.64, 0.4, 0.07, 0.012]]) drum(c2, x, z, y + h * k2, d * k2, b * k2, t * k2, 6);
+    };
+    const disc = (c2, x, y, z, R2) => {
+      paint2(c2);
+      const N3 = 20, m = M3.v(x, y, z, 0, 0, 1, 0.5, 0.5);
+      let p = -1;
+      for (let i = 0; i <= N3; i++) {
+        const t = 2 * PI5 * i / N3, q = M3.v(x + R2 * Math.cos(t), y + R2 * Math.sin(t), z, 0, 0, 1, 0.5 + 0.5 * Math.cos(t), 0.5 + 0.5 * Math.sin(t));
+        if (p >= 0) M3.tri(m, p, q);
+        p = q;
+      }
+    };
+    const hoop2 = (c2, x, y, z, R2, w2, d) => {
+      const N3 = 20;
+      for (let i = 0; i < N3; i++) {
+        const t = 2 * PI5 * i / N3, u = 2 * PI5 * (i + 1) / N3, p = (g, R0, zz) => [x + R0 * Math.cos(g), y + R0 * Math.sin(g), zz];
+        quad4(c2, p(t, R2, z + d), p(u, R2, z + d), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [0, 0, 1]);
+        quad4(c2, p(t, R2 + w2, z), p(u, R2 + w2, z), p(u, R2 + w2, z + d), p(t, R2 + w2, z + d), [Math.cos((t + u) / 2), Math.sin((t + u) / 2), 0]);
+      }
+    };
+    const vane = (y, k2, cross2) => {
+      drum(cross2 ? IRON4 : GILT, 0, 0, y - 0.1, 0.16 * k2, 0.05 * k2, 0.17 * k2, 8);
+      drum(cross2 ? IRON4 : GILT, 0, 0, y - 0.1 + 0.16 * k2, 0.17 * k2, 0.17 * k2, 0.03 * k2, 8);
+      if (cross2) {
+        box(GILT, -0.05, 0.05, y, y + 1.7 * k2, -0.05, 0.05);
+        box(GILT, -0.48 * k2, 0.48 * k2, y + 1.1 * k2, y + 1.1 * k2 + 0.1, -0.05, 0.05);
+        return;
+      }
+      box(IRON4, -0.022, 0.022, y, y + 1.6 * k2, -0.022, 0.022);
+      frame3(0, 0, 2 * PI5 * r(31));
+      box(GILT, -0.62 * k2, 0.5 * k2, y + 1.15 * k2, y + 1.21 * k2, -0.018, 0.018);
+      for (const z of [0.012, -0.012]) {
+        const n = [0, 0, Math.sign(z)];
+        quad4(GILT, [0.44 * k2, y + 1.04 * k2, z], [0.78 * k2, y + 1.18 * k2, z], [0.44 * k2, y + 1.32 * k2, z], null, n);
+        quad4(GILT, [-0.86 * k2, y + 1.02 * k2, z], [-0.5 * k2, y + 1.1 * k2, z], [-0.5 * k2, y + 1.26 * k2, z], [-0.86 * k2, y + 1.36 * k2, z], n);
+      }
+      frame3(0, 0, 0);
+    };
+    const walls = wall3 ? () => wall3(2 * a, S) : fin === 0 ? BOARDS : fin === 2 ? ashlar : [128, 70, 58, 1];
+    const shaft = (w2, y0, y1) => {
+      for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        set(walls)();
+        const v = (x, y) => M3.v(x, y, w2, 0, 0, 1, x + w2, y);
+        M3.quad(v(-w2, y0), v(w2, y0), v(w2, y1), v(-w2, y1));
+      }
+      frame3(0, 0, 0);
+    };
+    const portal = (face2, y) => {
+      frame3(0, 0, face2 * PI5 / 2);
+      const z = a + (wood || fin === 1 ? 0 : 0.02), w2 = Math.min(0.92, 0.46 * a), sill = y + 0.42, h = 2.45, leaf = [[108, 34, 29], [84, 58, 40], [38, 54, 46], [30, 31, 33], [218, 216, 208]][Math.floor(r(23) * (wood ? 5 : 3))];
+      for (let i = 0; i < 3; i++) box(STONE4, -w2 - 0.75 + 0.05 * i, w2 + 0.75 - 0.05 * i, y - 1, sill - 0.14 * (2 - i), z, z + 1.5 - 0.3 * i, 55);
+      quad4([20, 21, 22], [-w2, sill, z + 0.02], [w2, sill, z + 0.02], [w2, sill + h + 0.6, z + 0.02], [-w2, sill + h + 0.6, z + 0.02], [0, 0, 1]);
+      for (const s2 of [-1, 1]) {
+        const x0 = s2 < 0 ? -w2 : 0.012, x1 = s2 < 0 ? -0.012 : w2;
+        box(leaf, x0, x1, sill, sill + h, z + 0.02, z + 0.06, 31);
+        for (const [p, q] of [[0.12, 0.62], [0.74, 1.3], [1.42, 2.3]]) for (const [m, n] of [[0.1, 0.5], [0.5, 0.9]]) box(leaf, x0 + (x1 - x0) * m + 0.02, x0 + (x1 - x0) * n - 0.02, sill + p, sill + q, z + 0.06, z + 0.078, 31);
+        box(GILT, s2 * 0.09 - 0.022, s2 * 0.09 + 0.022, sill + 0.98, sill + 1.1, z + 0.06, z + 0.11, 31);
+      }
+      if (wood && fin === 0) {
+        box([52, 62, 66], -w2 + 0.03, w2 - 0.03, sill + h + 0.06, sill + h + 0.5, z + 0.03, z + 0.04, 16);
+        for (let i = 0; i <= 6; i++) box(TRIM2, -w2 + i * w2 / 3 - 0.02, -w2 + i * w2 / 3 + 0.02, sill + h, sill + h + 0.56, z + 0.04, z + 0.07, 19);
+        for (const v of [0, 0.5]) box(TRIM2, -w2, w2, sill + h + v, sill + h + v + 0.06, z + 0.04, z + 0.08, 31);
+        const H = sill + h + 0.56, W = w2 + 0.3;
+        for (const s2 of [-1, 1]) {
+          const x = s2 * (w2 + 0.15);
+          box(TRIM2, x - 0.15, x + 0.15, sill, H, z, z + 0.15, 51 | 16);
+          box(TRIM2, x - 0.19, x + 0.19, sill, sill + 0.22, z, z + 0.19, 55 | 16);
+          box(TRIM2, x - 0.19, x + 0.19, H - 0.16, H, z, z + 0.19, 59 | 16);
+        }
+        box(TRIM2, -W, W, H, H + 0.34, z, z + 0.17, 63);
+        box(TRIM2, -W - 0.14, W + 0.14, H + 0.34, H + 0.44, z, z + 0.36, 63);
+        quad4(TRIM2, [-W, H + 0.44, z + 0.15], [W, H + 0.44, z + 0.15], [0, H + 0.44 + 0.36 * W, z + 0.15], null, [0, 0, 1]);
+        for (const s2 of [-1, 1]) {
+          const A = [s2 * (W + 0.16), H + 0.42], B = [0, H + 0.52 + 0.4 * W], n = [s2 * 0.37, 0.93, 0];
+          quad4(TRIM2, [A[0], A[1] + 0.1, z], [B[0], B[1] + 0.1, z], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], n);
+          quad4(TRIM2, [A[0], A[1], z + 0.36], [B[0], B[1], z + 0.36], [B[0], B[1] + 0.1, z + 0.36], [A[0], A[1] + 0.1, z + 0.36], [0, 0, 1]);
+          quad4(TRIM2, [A[0], A[1], z], [B[0], B[1], z], [B[0], B[1], z + 0.36], [A[0], A[1], z + 0.36], [-n[0], -n[1], 0]);
+        }
+      } else {
+        const cut2 = fin === 2 ? STONE4 : [186, 178, 160, 2], point2 = r(14) < (fin === 2 ? 0.85 : 0.62), H = head(w2, point2), y1 = sill + h;
+        for (const s2 of [-1, 1]) box(cut2, s2 * (w2 + 0.2) - 0.2, s2 * (w2 + 0.2) + 0.2, sill - 0.42, y1, z, z + 0.3, 19);
+        for (let i = 0; i + 1 < H.length; i++) {
+          const o2 = (q, k3, d) => [q[0] * k3, y1 + q[1] * k3, z + d], k2 = 1 + 0.4 / w2, A = H[i], B = H[i + 1], L2 = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, n = [-(B[1] - A[1]) / L2, (B[0] - A[0]) / L2];
+          quad4(cut2, o2(A, 1, 0.3), o2(B, 1, 0.3), o2(B, k2, 0.3), o2(A, k2, 0.3), [0, 0, 1]);
+          quad4(cut2, o2(A, k2, 0), o2(B, k2, 0), o2(B, k2, 0.3), o2(A, k2, 0.3), [n[0], n[1], 0]);
+          quad4(cut2, o2(A, 1, 0.02), o2(B, 1, 0.02), o2(B, 1, 0.3), o2(A, 1, 0.3), [-n[0], -n[1], 0]);
+          quad4(cut2, [A[0], y1, z + 0.1], [B[0], y1, z + 0.1], o2(B, 1, 0.1), o2(A, 1, 0.1), [0, 0, 1]);
+        }
+      }
+      frame3(0, 0, 0);
+    };
+    if (how.plan) {
+      frame3(0, 0, 0);
+      how.plan({ M: M3, frame: frame3, quad: quad4, box, drum, paint: paint2, label, set, put: put2, raw, sweep, cornice, head, pierced, belfry, corners, urn, disc, hoop: hoop2, vane, louvre });
+      return "plan";
+    }
+    if (how.door) portal(how.door.face, how.door.y);
+    if (wood) {
+      const k2 = clamp3(a / 2.4, 0.65, 1.25);
+      shaft(a, -0.6, b0 - 0.4);
+      if (fin === 0) corners(a, -0.6, b0 - 0.6, 0.2 + 0.05 * a, 0.045);
+      const yc2 = b0 - 0.8 * k2 - Math.min(1.25, 0.55 * a), R2 = Math.min(1, 0.42 * a), clock2 = b0 > 9 && r(3) < 0.45 && yc2 - R2 > roof2 + 0.3;
+      if (b0 > 6 && yc2 - 1.2 > roof2) for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        if (clock2) {
+          disc(DIAL2, 0, yc2, a + 0.05, R2);
+          hoop2(r(5) < 0.4 ? GILT : TRIM2, 0, yc2, a + 0.03, R2, 0.11, 0.07);
+        } else {
+          const hw = Math.min(0.46, 0.24 * a), H = head(hw, false), sp = yc2 + 0.15, si = yc2 - 1.05;
+          raw(() => louvre(1), [[-hw, si, a + 0.02], [hw, si, a + 0.02], [hw, sp, a + 0.02], [-hw, sp, a + 0.02]], [0, 0, 1]);
+          for (let i = 0; i + 1 < H.length; i++) {
+            const p = (q, s2, z) => [q[0] * s2, sp + q[1] * s2, z];
+            raw(() => louvre(1), [[H[i][0], sp, a + 0.02], [H[i + 1][0], sp, a + 0.02], p(H[i + 1], 1, a + 0.02), p(H[i], 1, a + 0.02)], [0, 0, 1]);
+            quad4(TRIM2, p(H[i], 1, a + 0.05), p(H[i + 1], 1, a + 0.05), p(H[i + 1], 1.3, a + 0.05), p(H[i], 1.3, a + 0.05), [0, 0, 1]);
+          }
+          for (const s2 of [-1, 1]) box(TRIM2, s2 * (hw + 0.07) - 0.07, s2 * (hw + 0.07) + 0.07, si, sp, a, a + 0.05, 19);
+          box(TRIM2, -hw - 0.2, hw + 0.2, si - 0.12, si, a, a + 0.11, 31);
+        }
+      }
+      frame3(0, 0, 0);
+      const wb = a * (two ? 0.8 : 0.84), b1 = two ? b0 + 0.6 * bh : S;
+      cornice(4, a, b0, k2, wb);
+      if (a > 1.7) {
+        const p = a + 0.14 * k2, rail = r(7) < 0.55;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          box(TRIM2, p - 0.17, p + 0.17, b0, b0 + 1.02, p - 0.17, p + 0.17, 55);
+          box(TRIM2, p - 0.22, p + 0.22, b0 + 1.02, b0 + 1.1, p - 0.22, p + 0.22);
+          urn(p, p, b0 + 1.1, 0.9 * k2);
+          if (rail) {
+            M3.M[0] = MAT.RAIL;
+            M3.M[1] = 0;
+            M3.W[0] = M3.W[1] = M3.W[2] = 0;
+            M3.W[3] = -1;
+            const v = (x, y) => M3.v(x, b0 + y, p, 0, 0, 1, x + p, y);
+            M3.quad(v(-p + 0.17, 0), v(p - 0.17, 0), v(p - 0.17, 1), v(-p + 0.17, 1));
+          }
+        }
+        frame3(0, 0, 0);
+      }
+      belfry(4, wb, b0 + 0.05, b1 - 0.35 * k2, r(9) < 0.5 ? WHITE2 : BOARDS, { hw: 1.05, sill: 0.95, over: 0.35, edge: 0.3 * k2, light: r(10) < 0.6 ? 1 : 0, depth: 0.34 });
+      corners(wb, b0 + 0.05, b1 - 0.5 * k2, 0.3 * k2, 0.06);
+      let w2 = wb;
+      if (two) {
+        const wo = a * 0.7;
+        cornice(4, wb, b1, 0.8 * k2, wo);
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          urn(wb + 0.05, wb + 0.05, b1 + 0.02, 0.75 * k2);
+        }
+        frame3(0, 0, 0);
+        belfry(8, wo, b1 + 0.05, S - 0.3 * k2, WHITE2, { hw: 0.42, sill: 0.4, over: 0.3, every: r(11) < 0.5 ? 1 : 2, light: 1, depth: 0.22 });
+        w2 = wo;
+        cornice(8, w2, S, 0.7 * k2, 0.94 * w2);
+      } else cornice(spire ? 4 : 4, w2, S, 0.85 * k2, spire ? 0.9 * w2 : 0.7 * w2);
+      if (spire) {
+        const r0 = 0.92 * w2, H = T - S;
+        if (H < 1.7 * r0 || dome2) {
+          const c2 = dome2 || (r(12) < 0.55 ? WHITE2 : r(12) < 0.8 ? LEAD : COPPER3), P2 = [[1.02 * r0, S - 0.1], [1.02 * r0, S + 0.16 * H], [1.1 * r0, S + 0.18 * H]];
+          for (let i = 0; i <= 7; i++) {
+            const t = PI5 / 2 * i / 7;
+            P2.push([Math.max(0.05, r0 * Math.cos(t)), S + 0.2 * H + 0.78 * H * Math.sin(t)]);
+          }
+          sweep(16, P2.slice(0, 3), TRIM2);
+          sweep(16, P2.slice(2), c2);
+        } else sweep(8, [[1.1 * r0, S - 0.1], [1.1 * r0, S + 0.08], [0.97 * r0, S + 0.05 * H], [0.86 * r0, S + 0.13 * H], [0.05, T - 0.1]], () => spireOf(0));
+        vane(T, clamp3(a / 2.4, 0.7, 1.15), false);
+      } else {
+        sweep(4, [[0.7 * w2, S + 0.1], [0.05, S + 0.1 + 0.22 * w2]], LEAD);
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          urn(w2 + 0.08, w2 + 0.08, S, 0.9 * k2);
+        }
+        frame3(0, 0, 0);
+      }
+      return spire ? two ? "octagon" : "belfry" : "wood tower";
+    }
+    const k = clamp3(a / 2.8, 0.7, 1.3);
+    const cut = fin === 2 ? STONE4 : [186, 178, 160, 2], pointed = r(14) < (fin === 2 ? 0.85 : 0.62);
+    shaft(a, -0.6, b0);
+    const bw = 0.2 * a + 0.1, deep = fin === 2 ? 0.62 * k : 0.2;
+    for (let f2 = 0; f2 < 4; f2++) {
+      frame3(0, 0, f2 * PI5 / 2);
+      for (const s2 of [-1, 1]) {
+        const wrap = fin === 2 ? 0 : deep, x0 = s2 > 0 ? a - bw : -a - wrap, x1 = x0 + bw + wrap;
+        let y = -0.6;
+        for (const [f1, d] of fin === 2 ? [[0.42, 1], [0.78, 0.66], [1, 0.36]] : [[1, 1]]) {
+          const y1 = b0 * f1 + (f1 === 1 ? bh * 0.12 : 0), z1 = a + deep * d, zn = a + deep * (d === 1 && fin === 2 ? 0.66 : d === 0.66 ? 0.36 : 0);
+          set(walls)();
+          const v = (x, yy, z, n, t) => M3.v(x, yy, z, n[0], n[1], n[2], t, yy);
+          M3.quad(v(x0, y, z1, [0, 0, 1], x0 + a), v(x1, y, z1, [0, 0, 1], x1 + a), v(x1, y1, z1, [0, 0, 1], x1 + a), v(x0, y1, z1, [0, 0, 1], x0 + a));
+          for (const [x, n] of [[x0, -1], [x1, 1]]) M3.quad(v(x, y, a, [n, 0, 0], 0), v(x, y, z1, [n, 0, 0], z1 - a), v(x, y1, z1, [n, 0, 0], z1 - a), v(x, y1, a, [n, 0, 0], 0));
+          const h = 0.9 * (z1 - zn) + 0.05;
+          quad4(cut, [x0 - 0.03, y1, z1 + 0.04], [x1 + 0.03, y1, z1 + 0.04], [x1 + 0.03, y1 + h, zn], [x0 - 0.03, y1 + h, zn], [0, 0.74, 0.67]);
+          for (const [x, n] of [[x0, -1], [x1, 1]]) quad4(cut, [x, y1, z1], [x, y1 + h, zn], [x, y1, zn], null, [n, 0, 0]);
+          y = y1;
+        }
+      }
+    }
+    frame3(0, 0, 0);
+    sweep(4, [[a, b0 - 0.16], [a + 0.09, b0 - 0.13], [a + 0.09, b0 + 0.05], [a, b0 + 0.14]], cut);
+    const face = wall3 ? () => wall3(2 * a, S) : walls;
+    belfry(4, a, b0, top - 0.55 * k, face, { pair: a > 2.5 && r(15) < 0.7, hw: 0.95, sill: 0.9, over: 0.5, pointed, frame: cut, light: 0, depth: 0.42, edge: bw * 0.9 });
+    const yc = b0 - 0.5 - Math.min(1.5, 0.6 * a), clock = b0 > 9 && r(3) < 0.3 && yc - 1.3 > roof2;
+    if (b0 > 7 && yc - 0.8 > roof2) for (let f2 = 0; f2 < 4; f2++) {
+      frame3(0, 0, f2 * PI5 / 2);
+      if (clock) {
+        disc(DIAL2, 0, yc, a + 0.05, Math.min(1.1, 0.4 * a));
+        hoop2(cut, 0, yc, a, Math.min(1.1, 0.4 * a), 0.16, 0.1);
+      } else {
+        const R2 = Math.min(0.55, 0.22 * a);
+        paint2([20, 22, 26]);
+        const N3 = 16, m = M3.v(0, yc, a + 0.02, 0, 0, 1, 0.5, 0.5);
+        let p = -1;
+        for (let i = 0; i <= N3; i++) {
+          const t = 2 * PI5 * i / N3, q = M3.v(R2 * Math.cos(t), yc + R2 * Math.sin(t), a + 0.02, 0, 0, 1, 0, 0);
+          if (p >= 0) M3.tri(m, p, q);
+          p = q;
+        }
+        hoop2(cut, 0, yc, a, R2, 0.16, 0.08);
+      }
+    }
+    frame3(0, 0, 0);
+    const cap2 = top - 0.55 * k;
+    sweep(4, [[a, cap2], [a + 0.1 * k, cap2 + 0.08 * k], [a + 0.1 * k, cap2 + 0.2 * k], [a + 0.24 * k, cap2 + 0.32 * k], [a + 0.24 * k, cap2 + 0.55 * k]], cut);
+    const w = a + 0.24 * k;
+    if (spire || !lowRoof) {
+      const merlon = !spire && r(16) < (fin === 2 ? 0.75 : 0.35), hp = spire ? 0.3 : merlon ? 0.55 : 1.15;
+      sweep(4, [[w, top], [w, top + hp], [w - 0.32, top + hp], [w - 0.32, top]], cut);
+      if (merlon) {
+        const n = Math.max(3, Math.round(2 * w / 1.15)) | 1, st2 = 2 * w / n;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          for (let i = 1; i < n; i += 2) box(cut, -w + i * st2, -w + (i + 1) * st2, top + hp, top + 1.15, w - 0.32, w, 55);
+        }
+        frame3(0, 0, 0);
+      }
+      quad4(LEAD, [-w + 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, -w + 0.3], [w - 0.3, top + 0.1, w - 0.3], [-w + 0.3, top + 0.1, w - 0.3], [0, 1, 0]);
+      if (fin === 2 || r(17) < 0.6) {
+        const p = w - 0.28 * k, s2 = 0.3 * k, y1 = spire ? top + 1.3 * k : S + 0.15, tip = spire ? 1.9 * k : 1.3 * k;
+        for (let f2 = 0; f2 < 4; f2++) {
+          frame3(0, 0, f2 * PI5 / 2);
+          box(cut, p - s2, p + s2, top, y1, p - s2, p + s2, 51);
+          for (const [n, q0, q1] of [[[0, 0.35, 0.94], [-s2, s2], [s2, s2]], [[0.94, 0.35, 0], [s2, s2], [s2, -s2]], [[0, 0.35, -0.94], [s2, -s2], [-s2, -s2]], [[-0.94, 0.35, 0], [-s2, -s2], [-s2, s2]]]) quad4(cut, [p + 1.25 * q0[0], y1, p + 1.25 * q0[1]], [p + 1.25 * q1[0], y1, p + 1.25 * q1[1]], [p, y1 + tip, p], null, n);
+        }
+        frame3(0, 0, 0);
+      }
+    } else {
+      sweep(4, [[w, top], [w + 0.3, top + 0.02], [w + 0.3, top + 0.16], [0.05, T]], r(18) < 0.4 ? COPPER3 : SLATE2);
+      vane(T, 0.7, false);
+    }
+    if (spire && T - S < 1.7 * a) {
+      sweep(4, [[w + 0.05, S + 0.2], [w + 0.05, S + 0.5], [0.05, T]], r(19) < 0.25 ? COPPER3 : () => spireOf(2));
+      vane(T, 0.75 * k, r(20) < 0.7);
+    } else if (spire) {
+      const r0 = 0.9 * a, H = T - S, lead = r(19) < 0.25, f0 = S + 0.02;
+      sweep(8, [[1.02 * r0, f0], [0.96 * r0, f0 + 0.03 * H], [0.05, T - 0.1]], lead ? COPPER3 : () => spireOf(2));
+      const lu = 0.24 * a, yl = S + 0.1 * H, slope = 0.96 * r0 / (0.97 * H), at2 = (y) => 0.96 * r0 - slope * (y - f0 - 0.03 * H);
+      if (H > 2.8 * a) for (let f2 = 0; f2 < 4; f2++) {
+        frame3(0, 0, f2 * PI5 / 2);
+        const z = at2(yl) + 0.12, y1 = yl + 3 * lu, zb = (y) => at2(y) - 0.05;
+        box(cut, -lu, lu, yl - 0.4, y1, zb(y1), z, 3);
+        raw(() => louvre(0), [[-0.62 * lu, yl, z + 0.01], [0.62 * lu, yl, z + 0.01], [0.62 * lu, y1 - 0.1, z + 0.01], [-0.62 * lu, y1 - 0.1, z + 0.01]], [0, 0, 1]);
+        quad4(cut, [-lu, yl - 0.4, z], [lu, yl - 0.4, z], [lu, y1, z], [-lu, y1, z], [0, 0, 1]);
+        quad4(cut, [-lu, y1, z], [lu, y1, z], [0, y1 + 1.7 * lu, z], null, [0, 0, 1]);
+        for (const s2 of [-1, 1]) quad4(SLATE2, [s2 * lu * 1.2, y1 - 0.3 * lu, z + 0.1], [0, y1 + 1.75 * lu, z + 0.1], [0, y1 + 1.75 * lu, zb(y1 + 1.75 * lu)], [s2 * lu * 1.2, y1 - 0.3 * lu, zb(y1 - 0.3 * lu)], [s2 * 0.86, 0.5, 0]);
+      }
+      frame3(0, 0, 0);
+      vane(T, k, r(20) < 0.7);
+    }
+    return (fin === 2 ? "stone" : "brick") + (spire ? " spire" : lowRoof ? " low roof" : " parapet");
+  }
+
+  // src/steeple_fit.js
+  var ROOF_OVER = { 29209880: 18.6, 29514339: 12.5, 29551954: 9.7, 29559357: 17.7, 29561731: 12, 29588187: 7.4, 29608116: 9.3, 29624675: 15.7, 29633679: 8.1, 29644351: 9.5, 29684658: 12.5, 29708654: 10.1, 29727432: 13.1, 29738552: 6.9, 29746847: 12.5, 29764942: 12.6, 29791913: 19.7, 29796006: 20.2, 29806142: 13.3, 29812215: 16.2, 29812806: 11.8, 29812920: 9.8, 29819649: 14.5, 29820799: 18.3, 29821172: 15.8, 29821579: 7.8, 29839531: 13.4, 29839924: 12.7, 29840726: 9.9, 29865902: 6.7, 29890697: 10.3, 29908112: 13.2, 29914716: 13.9, 29922790: 15.3, 29931795: 12.3, 29941486: 14, 29965736: 9.8, 39561105: 7.6, 49160221: 4.9, 80143488: 9.4, 88615798: 6.3, 88969839: 13.4, 100227227: 11.1, 128310936: 12.3, 137185480: 8.6, 144945132: 12.8, 145639940: 19.1, 145696224: 8.6, 163775256: 15, 164024901: 15.4, 172760715: 11.7, 196513218: 15.3, 196759287: 12.4, 201286278: 11.8, 201352983: 12.1, 211783926: 10.5, 211813265: 15.3, 211836325: 4.8, 211836378: 13.7, 211842863: 12.9, 211845628: 7.1, 211859504: 9, 211860740: 5.2, 211966419: 15.2, 211982189: 6.7, 212002710: 12.3, 212061550: 9.6, 212238843: 13.2, 212263352: 12.1, 212321656: 9.1, 212336769: 15.2, 212475276: 7.9, 212475482: 14.7, 212521388: 9.3, 212572172: 10.9, 212579801: 7.1, 212580663: 8.8, 212583823: 11.9, 212638831: 9.8, 212641089: 13.1, 212912216: 8.4, 212912246: 12.2, 212973991: 16.6, 213005975: 16.6, 213230726: 15.5, 213230788: 7.1, 213232032: 11.4, 213263855: 7.5, 213281848: 19.8, 213399365: 7.7, 213606965: 9.8, 213616468: 12.3, 213671447: 12.7, 213687634: 19, 213716785: 16.8, 213744247: 24.5, 213756781: 10.3, 213769692: 11.1, 213779230: 7.3, 213796440: 6.6, 213962732: 9.1, 213969194: 12.4, 214009931: 10.7, 214021874: 12.8, 214105839: 8.6, 214106075: 12, 214130033: 12.9, 214141900: 9.9, 214146195: 12.3, 214176296: 17.4, 214184426: 18.5, 214207073: 17.1, 214252151: 7.3, 214278033: 6.6, 214285057: 11.9, 214314010: 6.7, 214321195: 9.9, 214328085: 19.5, 214330134: 7, 214353411: 12.6, 214389520: 11, 214391307: 11.2, 214397255: 3.9, 214578623: 17.7, 214642285: 12.2, 214644573: 11.2, 214713337: 7.6, 214725588: 10.2, 214746754: 36.9, 214819886: 10.9, 214832797: 12.9, 214843825: 14.9, 214873763: 18, 214923140: 13.4, 214982563: 16.4, 215147270: 14.2, 215697846: 17.7, 215698411: 16.2, 215699119: 8.9, 215710186: 13.6, 215766450: 12, 215883358: 12.1, 215936545: 12, 215957302: 9.3, 215965950: 11.8, 215970717: 11.3, 215980796: 14.5, 215990349: 11.2, 216168635: 13.2, 216182650: 5.4, 216356635: 17.4, 216367388: 9.5, 216372321: 16.1, 216425978: 11.8, 216433897: 10, 216434154: 11.3, 216446332: 11.6, 216446696: 11.3, 217028856: 11.8, 217034564: 14.6, 217053443: 8.5, 217059022: 11.4, 217077163: 9.9, 217079412: 9, 217219093: 14.6, 217227647: 8.9, 217242221: 15, 217242440: 22.1, 217252677: 9.4, 252705084: 17.3, 440558387: 5.1, 560485500: 17.3, 576050047: 10.9, 1193854504: 20.3, 1317655468: 13.3 };
+  var TOWER_TOPS = { 131: [[18435, 26628, 22729, 5, 788], [18435, 26628, 22729, 7, 788]], 186: [[18475, 25655, 37410, 5, 418]], 187: [[5536, 24917, 21221, 2, 648]], 238: [[6983, 52889, 20782, 5, 615]], 265: [[29922, 11959, 47666, 3, 914], [29922, 11959, 47666, 4, 914], [20322, 6043, 39922, 2, 511]], 266: [[10457, 27622, 51244, 3, 790], [10457, 27622, 51244, 6, 790]], 272: [[11911, 11671, 35846, 7, 686], [12454, 9893, 38422, 5, 801], [13055, 9363, 39382, 4, 645]], 287: [[5106, 24632, 25496, 1, 464], [12347, 39295, 37418, 3, 538]], 293: [[9482, 46032, 9926, 10, 800]], 295: [[29179, 52956, 57149, 5, 491]], 296: [[22053, 57393, 25600, 4, 537]], 297: [[27907, 56815, 16813, 3, 1024], [27907, 56815, 16813, 4, 1024]], 298: [[49201, 20159, 39442, 1, 1414], [16589, 48, 11349, 1, 516], [34368, 14549, 25913, 0, 419], [54608, 23799, 46750, 6, 661], [54608, 23799, 46750, 8, 661]], 325: [[55980, 8808, 35541, 5, 700], [55980, 8808, 35541, 7, 700], [55978, 7849, 35487, 6, 622], [23517, 26980, 14434, 5, 897]], 326: [[5814, 43249, 2446, 0, 1434], [5814, 43249, 2446, 1, 1434], [5814, 43249, 2446, 2, 1434]], 346: [[5609, 13452, 57488, 4, 749]], 349: [[20397, 14359, 45852, 3, 540]], 355: [[3117, 44475, 3654, 3, 595], [19970, 27566, 16957, 0, 803]], 380: [[39152, 38210, 39538, 4, 699], [8317, 44326, 12168, 2, 250], [8317, 44326, 12168, 4, 250], [26429, 32610, 26273, 6, 994]] };
+
+  // src/steeples.js
+  var DOMES = { 29577249: [214, 170, 84, 11] };
+  function steeplesIn(world2, ix, iy, s2) {
+    const S = world2.steeples;
+    if (!S) return false;
+    const X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
+    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
+      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
+        for (const i of S.cells.get(cy * 65536 + cx) || []) {
+          const e = S.L[i];
+          if (H && H.has(e.id)) continue;
+          if (e.x >= X0 && e.x < X0 + s2 && e.y >= Y0 && e.y < Y0 + s2) return true;
+        }
+    return false;
+  }
+  function addSteeples(M3, world2, ix, iy, s2, P2) {
+    const S = world2.steeples, X0 = ix * s2, Y0 = iy * s2, H = world2.steepleHide;
+    let count = 0;
+    for (let cy = Math.floor(Y0 / DCELL); cy <= Math.floor((Y0 + s2) / DCELL); cy++)
+      for (let cx = Math.floor(X0 / DCELL); cx <= Math.floor((X0 + s2) / DCELL); cx++)
+        for (const i of S.cells.get(cy * 65536 + cx) || []) {
+          const e = S.L[i];
+          if (H && H.has(e.id)) continue;
+          if (e.x < X0 || e.x >= X0 + s2 || e.y < Y0 || e.y >= Y0 + s2) continue;
+          steeple(M3, P2, e, world2);
+          count++;
+        }
+    return count;
+  }
+  var LIKE = [[0, 5], [1], [2, 6]];
+  var clad2 = (c2) => LIKE.findIndex((l) => l.includes(c2));
+  function churchOf(reg, e) {
+    if (!reg || !reg.nBld) return null;
+    const cs3 = RS4 / reg.cells, cx = Math.floor((e.x - reg.x0) / cs3), cy = Math.floor((e.y - reg.y0) / cs3);
+    let best = 6, r = null;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const B = cellBuildings(reg, cx + i, cy + j);
+      if (!B) continue;
+      for (let k = 0; k < B.length; k += 16) {
+        const dx = e.x - B[k], dy = e.y - B[k + 1];
+        if (dx * dx + dy * dy > 3600) continue;
+        const c2 = Math.cos(B[k + 4]), s2 = Math.sin(B[k + 4]), u = dx * c2 + dy * s2, v = dy * c2 - dx * s2;
+        const o2 = Math.max(Math.abs(u) - B[k + 2] / 2, Math.abs(v) - B[k + 3] / 2) + (B[k + 6] === 9 ? 0 : 3);
+        if (o2 < best) {
+          best = o2;
+          r = { id: B[k + 14], clad: B[k + 12], cls: B[k + 6], seed: B[k + 13], c: c2, s: s2, u, v, w: B[k + 2], d: B[k + 3], side: B[k + 8] };
+        }
+      }
+    }
+    return r;
+  }
+  function churchWall(M3, reg, r) {
+    const wc = reg.wall ? reg.wall[r.id] : 0, J = wc > 0 ? [(wc >> 11 & 31) * 255 / 31, (wc >> 5 & 63) * 255 / 63, (wc & 31) * 255 / 31, 255] : [0, 0, 0, 0];
+    return (len2, eave2) => {
+      M3.M[0] = MAT.WALL;
+      M3.M[1] = r.clad;
+      M3.M[2] = r.cls;
+      M3.M[3] = r.seed;
+      M3.W[0] = len2;
+      M3.W[1] = eave2;
+      M3.W[2] = 1 + 16 * 64;
+      M3.W[3] = -1;
+      for (let k = 0; k < 4; k++) M3.J[k] = J[k];
+    };
+  }
+  function frontOf2(world2, e, r) {
+    const S = [[r.w / 2 - r.u, 1, 0], [r.d / 2 - r.v, 0, 1], [r.w / 2 + r.u, -1, 0], [r.d / 2 + r.v, 0, -1]];
+    let k = S[r.side][0] < e.a + 0.8 ? r.side : -1;
+    if (k < 0) {
+      for (const i of r.w > r.d ? [0, 2] : [1, 3]) if (S[i][0] < e.a + 0.8) k = i;
+    }
+    if (k < 0) return null;
+    const nx2 = S[k][1] * r.c - S[k][2] * r.s, ny = S[k][1] * r.s + S[k][2] * r.c, ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
+    const F = [[-uy, ux], [-ux, -uy], [uy, -ux], [ux, uy]];
+    let face = 0;
+    for (let f2 = 1; f2 < 4; f2++) if (F[f2][0] * nx2 + F[f2][1] * ny > F[face][0] * nx2 + F[face][1] * ny) face = f2;
+    const y = world2.groundH(e.x + F[face][0] * (e.a + 0.8), e.y + F[face][1] * (e.a + 0.8), true) - e.g;
+    return y > -2.5 && y < 2 ? { face, y } : null;
+  }
+  function steeple(M3, P2, e, world2) {
+    const q = P2(e.x, e.y, e.g), ux = Math.cos(e.o || 0), uy = Math.sin(e.o || 0);
+    const was = [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz], J = M3.J;
+    M3.ox = q[0];
+    M3.oy = q[1];
+    M3.oz = q[2];
+    M3.ux = ux;
+    M3.uz = -uy;
+    M3.vx = -uy;
+    M3.vz = -ux;
+    M3.C[0] = q[0];
+    M3.C[1] = q[1] + (e.t - e.g) / 2;
+    M3.C[2] = q[2];
+    M3.J = [0, 0, 0, 0];
+    M3.K[0] = M3.K[1] = M3.K[2] = M3.K[3] = 0;
+    M3.T[0] = M3.T[1] = M3.T[2] = M3.T[3] = 0;
+    const spire = e.s < e.t - 0.5;
+    const reg = world2.regionAt(e.x, e.y), r = churchOf(reg, e), own = r ? clad2(r.clad) : -1;
+    const fin = e.m === 0 && own > 0 ? own : e.m;
+    buildSteeple(M3, {
+      a: e.a,
+      S: (spire ? e.s : e.t) - e.g,
+      T: e.t - e.g,
+      fin,
+      seed: e.id | 0,
+      wooden: fin !== e.m,
+      dome: DOMES[e.id],
+      roof: ROOF_OVER[e.id] || 0,
+      wall: own === fin && r.clad !== 6 ? churchWall(M3, reg, r) : null,
+      door: r && frontOf2(world2, e, r)
+    });
+    [M3.ox, M3.oy, M3.oz, M3.ux, M3.uz, M3.vx, M3.vz] = was;
+    M3.J = J;
+  }
+  function capTowers(buf, reg, key4) {
+    const L2 = TOWER_TOPS[key4], b = reg && reg.b, dv = new DataView(buf);
+    if (!L2 || !b || buf.byteLength < 12 || dv.getUint32(0, true) !== 860113986) return buf;
+    const n = dv.getUint32(4, true), base = 8 + (n + 1) * 4;
+    if (n * 12 !== b.length) return buf;
+    for (const [id, x, y, sec, top] of L2) {
+      if (id >= n || (b[id * 12] | b[id * 12 + 1] << 8) !== x || (b[id * 12 + 2] | b[id * 12 + 3] << 8) !== y) continue;
+      const a = dv.getUint32(8 + id * 4, true);
+      if (dv.getUint32(12 + id * 4, true) <= a || sec >= dv.getUint8(base + a + 1)) continue;
+      let p = base + a + 16 + dv.getUint8(base + a) * 4;
+      for (let i = 0; i <= sec; i++) {
+        const m = dv.getUint8(p + 8), k = dv.getUint8(p + 9);
+        if (i === sec) for (let q = 0; q < k; q++) {
+          dv.setInt16(p + 10 + q * 6, 0, true);
+          dv.setInt16(p + 12 + q * 6, 0, true);
+          dv.setInt16(p + 14 + q * 6, top, true);
+        }
+        p += 10 + k * 6 + (m & 64 ? 2 : 0);
+      }
+    }
+    return buf;
+  }
+
+  // src/house_cells.js
+  function streetCell(reg, ix, iy) {
+    if (!reg?.nBld) return null;
+    const cx = (ix >> 1) - reg.rx * reg.cells, cy = (iy >> 1) - reg.ry * reg.cells;
+    const list2 = cellBuildings(reg, cx, cy);
+    if (!list2) return null;
+    const side = RS4 / reg.cells;
+    const x = reg.x0 + (cx + 0.5) * side, y = reg.y0 + (cy + 0.5) * side;
+    const east4 = !!(ix & 1), north3 = !!(iy & 1), sel = [];
+    for (let k = 0; k < list2.length; k += 16)
+      if (list2[k] >= x === east4 && list2[k + 1] >= y === north3) sel.push(k);
+    return sel.length ? { list: list2, sel, cx, cy } : null;
+  }
+
+  // src/adjacent.js
+  var cache = /* @__PURE__ */ new WeakMap();
+  var none = new Uint32Array(0);
+  var PAD = 36;
+  function bounds(real, id, out) {
+    const { dv, off: off2, base } = real;
+    if (off2[id] === off2[id + 1]) return false;
+    const o2 = base + off2[id], n = dv.getUint8(o2);
+    if (n < 3 || !dv.getUint8(o2 + 1)) return false;
+    const mx = dv.getInt32(o2 + 4, true) * 0.01, my = dv.getInt32(o2 + 8, true) * 0.01;
+    const a = dv.getInt16(o2 + 12, true) / 1e4, c2 = Math.cos(a) * 0.025, s2 = Math.sin(a) * 0.025;
+    let l = Infinity, b = Infinity, r = -Infinity, t = -Infinity;
+    let area3 = 0, u0 = dv.getInt16(o2 + 12 + 4 * n, true), v0 = dv.getInt16(o2 + 14 + 4 * n, true);
+    for (let p = o2 + 16, end = p + 4 * n; p < end; p += 4) {
+      const u = dv.getInt16(p, true), v = dv.getInt16(p + 2, true);
+      const x = mx + c2 * u - s2 * v, y = my + s2 * u + c2 * v;
+      l = Math.min(l, x);
+      r = Math.max(r, x);
+      b = Math.min(b, y);
+      t = Math.max(t, y);
+      area3 += u0 * v - u * v0;
+      u0 = u;
+      v0 = v;
+    }
+    if (Math.abs(area3) < 3200) return false;
+    out[0] = l;
+    out[1] = b;
+    out[2] = r;
+    out[3] = t;
+    return true;
+  }
+  function scan(reg, state, cx, cy, cell4) {
+    const { real, bCell, cells } = reg, w = RS4 / cells, x = cx * w, y = cy * w;
+    const stop = Math.min(real.n, bCell[cell4 + 1]), box = [0, 0, 0, 0];
+    for (let id = bCell[cell4]; id < stop; id++) {
+      if (!bounds(real, id, box)) continue;
+      const l = box[0] - x, b = box[1] - y, r = box[2] - x, t = box[3] - y;
+      state.side[id] = (l <= PAD ? 1 : 0) | (r >= w - PAD ? 2 : 0) | (b <= PAD ? 4 : 0) | (t >= w - PAD ? 8 : 0);
+      const reach2 = 4;
+      if (l - reach2 < -PAD || b - reach2 < -PAD || r + reach2 > w + PAD || t + reach2 > w + PAD) {
+        const wings = state.wings[cell4] || (state.wings[cell4] = []);
+        wings.push([box[0] - reach2, box[1] - reach2, box[2] + reach2, box[3] + reach2]);
+      }
+    }
+    state.done[cell4] = 1;
+  }
+  function overlapsWing(real, id, wings, box) {
+    if (!bounds(real, id, box)) return false;
+    for (const a of wings)
+      if (box[0] <= a[2] && box[2] >= a[0] && box[1] <= a[3] && box[3] >= a[1]) return true;
+    return false;
+  }
+  function adjacentPlans(reg, cx, cy) {
+    if (!reg?.real || !reg.bCell || cx < 0 || cy < 0 || cx >= reg.cells || cy >= reg.cells) return none;
+    const { real, bCell, cells } = reg;
+    let state = cache.get(reg);
+    if (!state || state.real !== real || state.bCell !== bCell) {
+      state = { real, bCell, side: new Uint8Array(real.n), done: new Uint8Array(cells * cells), wings: [], ids: [] };
+      cache.set(reg, state);
+    }
+    const own = cy * cells + cx;
+    if (state.ids[own]) return state.ids[own];
+    if (!state.done[own]) scan(reg, state, cx, cy, own);
+    const ids = [], wings = state.wings[own], box = [0, 0, 0, 0];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const x = cx + dx, y = cy + dy;
+      if (!dx && !dy || x < 0 || y < 0 || x >= cells || y >= cells) continue;
+      const cell4 = y * cells + x;
+      if (!state.done[cell4]) scan(reg, state, x, y, cell4);
+      const mask = (dx < 0 ? 2 : dx > 0 ? 1 : 0) | (dy < 0 ? 8 : dy > 0 ? 4 : 0);
+      const stop = Math.min(real.n, bCell[cell4 + 1]);
+      for (let id = bCell[cell4]; id < stop; id++)
+        if ((state.side[id] & mask) === mask || wings && overlapsWing(real, id, wings, box)) ids.push(id);
+    }
+    return state.ids[own] = ids.length ? Uint32Array.from(ids) : none;
+  }
+
+  // src/mapped_entries.js
+  var packet = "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";
+  var entries = /* @__PURE__ */ new Map();
+  var key3 = (x, y) => Math.floor(y / 64) * 8192 + Math.floor(x / 64);
+  function unpack(raw) {
+    const b = Uint8Array.from(atob(raw), (c2) => c2.charCodeAt(0));
+    const d = new DataView(b.buffer);
+    const pos = (i) => (d.getUint16(i, true) + b[i + 2] * 65536) / 40;
+    for (let p = 0; p < b.length; p += 24) {
+      const x = pos(p), y = pos(p + 3), a = b[p + 6] * Math.PI / 128;
+      const point2 = (i) => (i % 2 ? y : x) + d.getInt16(p + 12 + 2 * i, true) / 40;
+      const e = {
+        x,
+        y,
+        c: Math.cos(a),
+        s: Math.sin(a),
+        kind: ["main", "yes", "home"][b[p + 7]],
+        area: Math.exp(d.getUint16(p + 8, true) / 4096),
+        length: Math.exp(d.getUint16(p + 10, true) / 4096),
+        left: point2(0),
+        bottom: point2(1),
+        right: point2(2),
+        top: point2(3),
+        cx: point2(4),
+        cy: point2(5)
+      };
+      for (let i = Math.floor((e.left - 0.2) / 64); i <= Math.floor((e.right + 0.2) / 64); i++)
+        for (let j = Math.floor((e.bottom - 0.2) / 64); j <= Math.floor((e.top + 0.2) / 64); j++) {
+          const k = j * 8192 + i;
+          if (!entries.has(k)) entries.set(k, []);
+          entries.get(k).push(e);
+        }
+    }
+  }
+  unpack(packet);
+  function mappedEntry(P2, env) {
+    const { mx, my, ca, sa } = env, rows2 = entries.get(key3(mx, my));
+    if (!rows2) return null;
+    let area3 = 0, total = 0, cx = 0, cy = 0, left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (let i = 0, j = P2.length - 3; i < P2.length; j = i, i += 3) {
+      const u = P2[i], v = P2[i + 1], x = mx + ca * u - sa * v, y = my + sa * u + ca * v;
+      left = Math.min(left, x);
+      right = Math.max(right, x);
+      bottom = Math.min(bottom, y);
+      top = Math.max(top, y);
+      const det = P2[j] * v - u * P2[j + 1];
+      area3 += det;
+      cx += (P2[j] + u) * det;
+      cy += (P2[j + 1] + v) * det;
+      total += Math.hypot(u - P2[j], v - P2[j + 1]);
+    }
+    if (!(area3 >= 19.6)) return null;
+    const gx = mx + (ca * cx - sa * cy) / (3 * area3), gy = my + (sa * cx + ca * cy) / (3 * area3);
+    let found = null;
+    for (const e of rows2) {
+      if (Math.abs(0.5 * area3 / e.area - 1) > 6e-3 || Math.abs(total / e.length - 1) > 4e-3 || Math.hypot(gx - e.cx, gy - e.cy) > 0.12 || Math.abs(left - e.left) > 0.14 || Math.abs(right - e.right) > 0.14 || Math.abs(bottom - e.bottom) > 0.14 || Math.abs(top - e.top) > 0.14) continue;
+      const u = (e.x - mx) * ca + (e.y - my) * sa, v = (e.y - my) * ca - (e.x - mx) * sa;
+      for (let i = 0; i < P2.length; i += 3) {
+        const j = (i + 3) % P2.length, du = P2[j] - P2[i], dv = P2[j + 1] - P2[i + 1], len2 = Math.hypot(du, dv);
+        if (!(len2 > 2.5) || (ca * du - sa * dv) * e.c + (sa * du + ca * dv) * e.s < 0.995 * len2) continue;
+        const x = u - P2[i], y = v - P2[i + 1], door = (x * du + y * dv) / len2;
+        if (door < 1.05 || door > len2 - 1.05 || Math.abs(x * dv - y * du) > 0.12 * len2) continue;
+        if (found) return null;
+        found = { edge: i / 3, door, kind: e.kind };
+      }
+    }
+    return found;
+  }
+
+  // src/boston_colours.js
+  var colours = [
+    [47087, 9710, 37509, 4163576980, 1618565018, 15658700, null],
+    // way 241045785
+    [47328, 15724, 38161, 3028013183, 984024360, 6710835, null],
+    // way 241953128
+    [47329, 15824, 38265, 2043713338, 3419285195, 4465152, null],
+    // way 241953123
+    [49384, 21903, 39073, 2076928604, 72515345, 2236962, null],
+    // way 203020490
+    [50084, 19841, 41687, 1418107743, 483754309, 14540202, null],
+    // way 240390129
+    [50184, 20698, 42332, 907255184, 1464553700, 15658734, null],
+    // way 244539286
+    [51457, 20306, 42539, 2772912993, 1164320226, 15658734, null],
+    // way 408746620
+    [52226, 5031, 44722, 875971685, 2822096098, 9013390, null],
+    // way 132600548
+    [52259, 7032, 44705, 332211653, 3606798864, 12893614, null],
+    // way 32526782
+    [52305, 8212, 44643, 4277092961, 1991213162, 13683890, 6447967],
+    // way 32517839
+    [52306, 9132, 44761, 1880282307, 1504902789, 13615010, null],
+    // way 29650662
+    [52312, 7450, 44368, 2789257653, 3421684572, 11575688, null],
+    // way 32517290
+    [53095, 21059, 45359, 2859783545, 3219286083, 14540202, null],
+    // way 29740970
+    [54304, 7778, 46839, 2241029176, 4072217414, null, 15856622]
+    // way 29575544
+  ];
+  function rgb565(rgb) {
+    return Math.round((rgb >> 16) * 31 / 255) << 11 | Math.round((rgb >> 8 & 255) * 63 / 255) << 5 | Math.round((rgb & 255) * 31 / 255);
+  }
+  function applyBostonColours(reg, world2) {
+    if (reg.rx !== 18 || reg.ry !== 10 || reg.nBld !== 75870) return;
+    const { b, wall: wall3, roof: roof2, real, nBld } = reg;
+    if (!real || real.n !== nBld || real.off.length !== nBld + 1 || b?.length !== nBld * 12 || wall3?.length !== nBld || roof2?.length !== nBld) return;
+    const { dv, base, off: off2 } = real;
+    const records = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    const fits = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+    const overrides = world2.overrides?.get(regionKey(reg.rx, reg.ry));
+    for (const [i, x, y, row, fit2, paint2, top] of colours) {
+      const p = i * 12, start = base + off2[i], end = base + off2[i + 1];
+      if (records.getUint16(p, true) !== x || records.getUint16(p + 2, true) !== y || checksum(b.subarray(p, p + 12)) !== row || end <= start || end > fits.length || checksum(fits.subarray(start, end)) !== fit2) continue;
+      if (world2.isHidden(reg, i) || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
+      if (paint2 !== null && !wall3[i]) wall3[i] = rgb565(paint2);
+      if (top !== null && !roof2[i]) roof2[i] = rgb565(top);
+    }
+    if (vurl("data/r2/18_10.png") !== "data/r2/18_10.png?h=2850e5dd19" || vurl("data/b3/18_10.png") !== "data/b3/18_10.png?h=45885e3f0f") return;
+    for (const [i, paint2] of [
+      [44995, 11180424],
+      [49604, 11438199],
+      [49606, 11438199],
+      [49608, 11438199],
+      [50081, 14540202],
+      [50647, 12893614],
+      [51418, 15658717],
+      [54212, 5133399]
+    ]) {
+      const p = i * 12, x = records.getUint16(p, true), y = records.getUint16(p + 2, true);
+      if (world2.isHidden(reg, i) || world2.isPlain?.(reg, i) || world2.liftOf?.(reg, i) || off2[i + 1] <= off2[i] || base + off2[i + 1] > fits.length || overrides?.some((e) => e[1] === x && e[2] === y)) continue;
+      const target = i === 54212 ? roof2 : wall3;
+      if (!target[i]) target[i] = rgb565(paint2);
+    }
   }
 
   // src/parking_layout.js
@@ -22885,8 +24130,8 @@ uniform vec4 uApron[${capacity * 2}];
     const N3 = laneCounts(reg), st2 = N3[ri * 4];
     if (st2 === 2 || st2 === 1 && !(fl & 1)) {
       const xs2 = xsOf(reg, ri);
-      const sh = shoulderOf(reg, ri, hw, _shT);
-      const G = laneGeom(st2, N3[ri * 4 + 1], N3[ri * 4 + 2], N3[ri * 4 + 3], hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, _lg2, sh.r, sh.l);
+      const sh2 = shoulderOf(reg, ri, hw, _shT);
+      const G = laneGeom(st2, N3[ri * 4 + 1], N3[ri * 4 + 2], N3[ri * 4 + 3], hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, _lg2, sh2.r, sh2.l);
       if (st2 === 2) return G.le + G.w * (Math.floor(pick * Math.max(1, Math.round(N3[ri * 4 + 1]))) + 0.5);
       const n2 = Math.max(1, Math.round(N3[ri * 4 + (dir > 0 ? 1 : 2)]));
       let off3 = (dir > 0 ? G.cR : -G.cL) + G.w * (Math.floor(pick * n2) + 0.5);
@@ -23020,16 +24265,16 @@ uniform vec4 uApron[${capacity * 2}];
     const angle2 = clamp2((upper[4] - upper[0]) / (2 * nose), -0.108, 0.108);
     for (let attempt = 0; attempt < (Math.abs(angle2) > 0.01 ? 2 : 1); attempt++) {
       const turn = attempt ? 0 : angle2;
-      let o = off2 + shift, inside2 = off2 - shift;
+      let o2 = off2 + shift, inside2 = off2 - shift;
       for (let j = 0; j < 5; j++) {
-        o = Math.min(o, upper[j] - half2 - gap - turn * along[j]);
+        o2 = Math.min(o2, upper[j] - half2 - gap - turn * along[j]);
         inside2 = Math.max(inside2, lower[j] + 2.19 - turn * along[j]);
       }
-      if (o < inside2) continue;
+      if (o2 < inside2) continue;
       const scale = 1 / Math.sqrt(1 + turn * turn);
       const ux = (tx + turn * dx) * scale, uy = (ty + turn * dy) * scale;
       const vx = uy * side, vy = -ux * side;
-      let x = x0 + dx * o, y = y0 + dy * o, worst = -Infinity;
+      let x = x0 + dx * o2, y = y0 + dy * o2, worst = -Infinity;
       for (const z of along) {
         const a = x + z * ux, b = y + z * uy;
         worst = Math.max(worst, outside(a + vx * half2, b + vy * half2));
@@ -23037,10 +24282,10 @@ uniform vec4 uApron[${capacity * 2}];
       }
       if (worst > -7e-3) {
         const move = worst + 0.047;
-        if (o - move < inside2 || move > 0.21) continue;
+        if (o2 - move < inside2 || move > 0.21) continue;
         x -= move * dx;
         y -= move * dy;
-        o -= move;
+        o2 -= move;
         if (along.some((z) => outside(x + ux * z + vx * half2, y + uy * z + vy * half2) > 0 || outside(x + ux * z - vx * half2, y + uy * z - vy * half2) > 0)) continue;
       }
       if (city && !onPaving2(st2, x - reg.x0, y - reg.y0, ux, uy)) continue;
@@ -23049,7 +24294,7 @@ uniform vec4 uApron[${capacity * 2}];
       const fx = ux * dir, fy = uy * dir;
       const ride = wheelPlane(world2, x, y, fx, fy);
       if (!ride) return "ground";
-      return { x, y, ...ride, yaw: Math.atan2(-fx, fy), city, turn, o, inside: inside2 };
+      return { x, y, ...ride, yaw: Math.atan2(-fx, fy), city, turn, o: o2, inside: inside2 };
     }
     return "clearance";
   }
@@ -23099,7 +24344,7 @@ uniform vec4 uApron[${capacity * 2}];
   var PANEL3 = [0.17, 0.04, 0.03];
   var RAMP_STEP = 0.3;
   var UV = new Float64Array(3);
-  function rampUV(r, x, y, o) {
+  function rampUV(r, x, y, o2) {
     const P2 = r.P, n = P2.length / 2;
     let best = 1e18;
     for (let j = 0; j + 1 < n; j++) {
@@ -23111,9 +24356,9 @@ uniform vec4 uApron[${capacity * 2}];
       if (d2 < best) {
         best = d2;
         const L3 = Math.sqrt(L2);
-        o[0] = r.cum[j] + t * L3 - r.sB;
-        o[1] = (dx * (y - ay) - dy * (x - ax2)) / L3;
-        o[2] = j;
+        o2[0] = r.cum[j] + t * L3 - r.sB;
+        o2[1] = (dx * (y - ay) - dy * (x - ax2)) / L3;
+        o2[2] = j;
       }
     }
   }
@@ -23159,7 +24404,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (!ent) return null;
     const [off2, len2] = ent, dv = st2.dv, base = st2.e.byteOffset + off2, buf = st2.e.buffer;
     let q = off2;
-    const u16 = (o, n) => new Uint16Array(buf.slice(base + (o - off2), base + (o - off2) + n * 2));
+    const u16 = (o2, n) => new Uint16Array(buf.slice(base + (o2 - off2), base + (o2 - off2) + n * 2));
     const nv = dv.getUint32(q, true), nt = dv.getUint32(q + 4, true);
     q += 8;
     const V2 = u16(q, nv * 2);
@@ -23211,11 +24456,11 @@ uniform vec4 uApron[${capacity * 2}];
     const k = TS / 65535;
     const hc2 = /* @__PURE__ */ new Map();
     const ground = (x, y) => {
-      const key3 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
-      let h = hc2.get(key3);
+      const key4 = Math.round(x * 20) * 1e7 + Math.round(y * 20);
+      let h = hc2.get(key4);
       if (h === void 0) {
         h = world2.groundH(x, y, true);
-        hc2.set(key3, h);
+        hc2.set(key4, h);
       }
       return h;
     };
@@ -23568,12 +24813,12 @@ uniform vec4 uApron[${capacity * 2}];
     const a = Math.floor((x - reg.x0) / cs3), b = Math.floor((y - reg.y0) / cs3);
     for (let j = b - 1; j <= b + 1; j++) for (let i = a - 1; i <= a + 1; i++) {
       if (i < 0 || j < 0 || i >= reg.cells || j >= reg.cells) continue;
-      const key3 = i + reg.cells * j;
-      let cell4 = cells.get(key3);
+      const key4 = i + reg.cells * j;
+      let cell4 = cells.get(key4);
       if (!cell4) {
         const list3 = cellBuildings(reg, i, j);
         cell4 = { list: list3, polys: [] };
-        cells.set(key3, cell4);
+        cells.set(key4, cell4);
       }
       const { list: list2, polys } = cell4;
       if (!list2) continue;
@@ -23600,7 +24845,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (max < 0.28) return;
     const ux = mast ? Math.cos(pt.angle) : ex, uy = mast ? Math.sin(pt.angle) : ey;
     const walls = neighbors(reg, cells, x, y, max + 3);
-    const other = objects.filter((o) => o !== pt && !pt.pair?.includes(o) && (o.x - x) ** 2 + (o.y - y) ** 2 < (max + 3.4) ** 2 && Math.abs(o.h - h) < 2.51);
+    const other = objects.filter((o2) => o2 !== pt && !pt.pair?.includes(o2) && (o2.x - x) ** 2 + (o2.y - y) ** 2 < (max + 3.4) ** 2 && Math.abs(o2.h - h) < 2.51);
     const margin = room + 0.176;
     const start = world2.nearestRoad(x, y);
     if (start > 9) return;
@@ -23631,9 +24876,9 @@ uniform vec4 uApron[${capacity * 2}];
         const score = d + 0.226 * (d - q) + 0.31 * Math.abs(edge - margin - 0.176);
         if (score >= best) continue;
         let ok = true;
-        for (const o of other) {
-          const gap2 = room + radius(o.p) + (room < 0.18 && radius(o.p) < 0.18 ? 0.594 : 0.288);
-          if ((xx - o.x) ** 2 + (yy - o.y) ** 2 < gap2 * gap2) {
+        for (const o2 of other) {
+          const gap2 = room + radius(o2.p) + (room < 0.18 && radius(o2.p) < 0.18 ? 0.594 : 0.288);
+          if ((xx - o2.x) ** 2 + (yy - o2.y) ** 2 < gap2 * gap2) {
             ok = false;
             break;
           }
@@ -23662,14 +24907,14 @@ uniform vec4 uApron[${capacity * 2}];
       for (let j = 0; j < 3; j++) coords[j] = c2[j] + data[i + j];
       const [x, y, h] = uncyl(coords, pt);
       const p = data[i + 4], angle2 = data[i + 3];
-      const o = { p, x, y, h, angle: angle2, i: i / 7, length: data[i + 6] };
-      positions.push(o);
+      const o2 = { p, x, y, h, angle: angle2, i: i / 7, length: data[i + 6] };
+      positions.push(o2);
       const attach = p === 30 || p === 31 || p === 34 || p === 28 || p === 29 || p === 9 || p >= 11 && p <= 15 || p >= 58 && p <= 61;
       if (attach) {
-        const key3 = Math.round(x * 20) * 4194304 + Math.round(y * 20);
-        const list2 = posts.get(key3) || [];
-        list2.push(o);
-        posts.set(key3, list2);
+        const key4 = Math.round(x * 20) * 4194304 + Math.round(y * 20);
+        const list2 = posts.get(key4) || [];
+        list2.push(o2);
+        posts.set(key4, list2);
       }
     }
     for (const group2 of posts.values()) {
@@ -23680,17 +24925,17 @@ uniform vec4 uApron[${capacity * 2}];
         else if (p.p === 9 || p.p >= 11 && p.p <= 15) p.pair = group2.filter((v) => v.p >= 58 && v.p <= 61);
       }
     }
-    function push(o, x, y, h, arm) {
+    function push(o2, x, y, h, arm) {
       cyl(x, y, h, coords);
-      out.push(o.i, coords[0] - c2[0], coords[1] - c2[1], coords[2] - c2[2], arm);
-      o.x = x;
-      o.y = y;
-      o.h = h;
+      out.push(o2.i, coords[0] - c2[0], coords[1] - c2[1], coords[2] - c2[2], arm);
+      o2.x = x;
+      o2.y = y;
+      o2.h = h;
     }
-    for (const o of positions) {
-      const { x, y, h, p } = o;
+    for (const o2 of positions) {
+      const { x, y, h, p } = o2;
       if (!roam.has(p) && !stand.has(p)) continue;
-      if (p === 29 && !o.arm) continue;
+      if (p === 29 && !o2.arm) continue;
       if (x < reg.x0 || x > reg.x0 + RS4 || y < reg.y0 || y > reg.y0 + RS4) continue;
       const st2 = reg.streets, u = x - reg.x0, v = y - reg.y0;
       const city = !!st2 && streetsCovered(st2, u, v);
@@ -23700,7 +24945,7 @@ uniform vec4 uApron[${capacity * 2}];
       if (roam.has(p) && edge < room + 0.052 && Math.abs(world2.groundH(x, y, true) - h) < 0.17 && world2.nearestDeck(x, y) > 1.5 && world2.nearestRoad(x, y) < 9) {
         const nr = world2._nr;
         const ex = nr.ty * nr.side, ey = -nr.tx * nr.side;
-        q = nearby(f2, o, city, room, ex, ey);
+        q = nearby(f2, o2, city, room, ex, ey);
       }
       const move = !!q;
       if (!q && city && stand.has(p) && edge > 0.07) {
@@ -23713,9 +24958,9 @@ uniform vec4 uApron[${capacity * 2}];
         if (deck > q.h - 0.049 && deck < q.h + 0.289) q.h = deck;
       }
       if (!move && Math.abs(q.h - h) < 0.012) continue;
-      if (report) report({ p, x, y, h, city, edge, room, dx: q.x - x, dy: q.y - y, z: q.h, index: o.i });
-      push(o, q.x, q.y, q.h, o.length);
-      if (o.pair) for (const child of o.pair) {
+      if (report) report({ p, x, y, h, city, edge, room, dx: q.x - x, dy: q.y - y, z: q.h, index: o2.i });
+      push(o2, q.x, q.y, q.h, o2.length);
+      if (o2.pair) for (const child of o2.pair) {
         push(child, q.x, q.y, child.h + q.h - h, child.p === 28 ? child.length + q.d : child.length);
       }
     }
@@ -23883,8 +25128,8 @@ uniform vec4 uApron[${capacity * 2}];
     let bits = (fl & 1 ? hw >= 3.5 : hw >= 4) ? 3 : poleSide(reg, ri) < 0 ? 1 : 2;
     const N3 = laneCounts(reg), st2 = N3[ri * 4];
     if (st2 === 1 || st2 === 2) {
-      const sh = shoulderOf(reg, ri, hw, _shP);
-      const G = laneGeom(st2, N3[ri * 4 + 1], N3[ri * 4 + 2], N3[ri * 4 + 3], hw, 0, 0, _lgP, sh.r, sh.l);
+      const sh2 = shoulderOf(reg, ri, hw, _shP);
+      const G = laneGeom(st2, N3[ri * 4 + 1], N3[ri * 4 + 2], N3[ri * 4 + 3], hw, 0, 0, _lgP, sh2.r, sh2.l);
       const rR = st2 === 2 ? hw - (G.le + N3[ri * 4 + 1] * G.w) : hw - (G.cR + N3[ri * 4 + 1] * G.w);
       const rL = st2 === 2 ? hw + G.le : hw + (G.cL - N3[ri * 4 + 2] * G.w);
       if (rR < 2) bits &= 2;
@@ -24007,7 +25252,7 @@ uniform vec4 uApron[${capacity * 2}];
             if (paved < 3) continue;
             const t = w1 + 1.75;
             let sides = 0;
-            for (const o of [-5, 5]) if (lc(ex + nx2 * t + tx * (a + o), ey + ny * t + ty * (a + o)) === 1) sides++;
+            for (const o2 of [-5, 5]) if (lc(ex + nx2 * t + tx * (a + o2), ey + ny * t + ty * (a + o2)) === 1) sides++;
             if (sides < 2) return true;
           }
           return false;
@@ -24143,14 +25388,14 @@ uniform vec4 uApron[${capacity * 2}];
     const cp = reg.streets && reg.streets.poles;
     if (cp && (kind === "poles" || kind === "wires")) {
       const TS2 = RS4 / 64, ti = Math.round(lx0 / TS2), tj = Math.round(ly0 / TS2);
-      const at2 = (p, o) => {
-        o.mx = reg.x0 + p.x;
-        o.my = reg.y0 + p.y;
-        o.tx = p.tx;
-        o.ty = p.ty;
-        o.yaw = Math.atan2(-p.tx, p.ty) + (p.side < 0 ? Math.PI : 0);
-        o.h = world2.groundH(o.mx, o.my, true);
-        if (world2.g.water || world2.g.deck > -1e8 && world2.g.deck < o.h + 12) return false;
+      const at2 = (p, o2) => {
+        o2.mx = reg.x0 + p.x;
+        o2.my = reg.y0 + p.y;
+        o2.tx = p.tx;
+        o2.ty = p.ty;
+        o2.yaw = Math.atan2(-p.tx, p.ty) + (p.side < 0 ? Math.PI : 0);
+        o2.h = world2.groundH(o2.mx, o2.my, true);
+        if (world2.g.water || world2.g.deck > -1e8 && world2.g.deck < o2.h + 12) return false;
         return true;
       };
       for (const i of cp.byTile.get(tj * 64 + ti) || []) {
@@ -24331,9 +25576,9 @@ uniform vec4 uApron[${capacity * 2}];
     const hw = reg.rHw[ri], en = reg.rEnd[ri], rim0 = (en & 1) > 0, rim1 = (en & 2) > 0;
     const mine = (s2) => segs.some(([u, v]) => s2 >= u - 1e-6 && s2 < v);
     const g = [0, 0, 0, 0, 0], q = [0, 0, 0];
-    const at2 = (s2, o, y) => {
+    const at2 = (s2, o2, y) => {
       along2(reg, ri, clamp2(s2, 0, len2), g);
-      const r = P2(g[0] + g[4] * o, g[1] - g[3] * o, g[2] + y);
+      const r = P2(g[0] + g[4] * o2, g[1] - g[3] * o2, g[2] + y);
       return [r[0], r[1], r[2]];
     };
     const upAt = (s2) => {
@@ -24353,17 +25598,17 @@ uniform vec4 uApron[${capacity * 2}];
         if (!mine(s2)) continue;
         const s1 = Math.min(s2 + step3, len2), up = upAt((s2 + s1) / 2);
         for (const side of [-1, 1]) {
-          const o = side * (hw + PW - 0.25);
+          const o2 = side * (hw + PW - 0.25);
           let d = gd;
           for (const sm of [s2, (s2 + s1) / 2, s1]) {
             along2(reg, ri, clamp2(sm, 0, len2), g);
-            const X = g[0] + g[4] * o, Y = g[1] - g[3] * o, top = g[2] - DT;
+            const X = g[0] + g[4] * o2, Y = g[1] - g[3] * o2, top = g[2] - DT;
             let floor = world2.groundH(X, Y, true);
             if (world2.nearestDeck(X, Y, top - 1) < 0.5) floor = Math.max(floor, world2._nd.z);
             d = Math.min(d, top - floor - UNDER_CLEAR);
           }
           if (d < 0.25) continue;
-          bm(M3, at2(s2, o, -DT - d / 2), at2(s1, o, -DT - d / 2), 0.22, d / 2, up);
+          bm(M3, at2(s2, o2, -DT - d / 2), at2(s1, o2, -DT - d / 2), 0.22, d / 2, up);
         }
       }
       return;
@@ -24384,16 +25629,16 @@ uniform vec4 uApron[${capacity * 2}];
           if (!mine(s2)) continue;
           const up = upAt((s2 + sN) / 2);
           for (const side of [-1, 1]) {
-            const o = side * off2;
-            bm(M3, at2(s2, o, y0), at2(sN, o, y0), cw, ch, up);
+            const o2 = side * off2;
+            bm(M3, at2(s2, o2, y0), at2(sN, o2, y0), cw, ch, up);
             const first = j === 0 && end0, last = j === np - 1 && end1;
-            if (first) bm(M3, at2(s2, o, y0), at2(sN, o, y1), cw, ch, up);
-            else if (last) bm(M3, at2(s2, o, y1), at2(sN, o, y0), cw, ch, up);
-            else bm(M3, at2(s2, o, y1), at2(sN, o, y1), cw, ch, up);
-            if (j > 0) bm(M3, at2(s2, o, y0), at2(s2, o, y1), cw * 0.7, ch * 0.7, up);
+            if (first) bm(M3, at2(s2, o2, y0), at2(sN, o2, y1), cw, ch, up);
+            else if (last) bm(M3, at2(s2, o2, y1), at2(sN, o2, y0), cw, ch, up);
+            else bm(M3, at2(s2, o2, y1), at2(sN, o2, y1), cw, ch, up);
+            if (j > 0) bm(M3, at2(s2, o2, y0), at2(s2, o2, y1), cw * 0.7, ch * 0.7, up);
             if (!first && !last) {
-              if (s2 + pl / 2 < (S0 + S1) / 2) bm(M3, at2(s2, o, y1), at2(sN, o, y0), cw * 0.6, ch * 0.6, up);
-              else bm(M3, at2(s2, o, y0), at2(sN, o, y1), cw * 0.6, ch * 0.6, up);
+              if (s2 + pl / 2 < (S0 + S1) / 2) bm(M3, at2(s2, o2, y1), at2(sN, o2, y0), cw * 0.6, ch * 0.6, up);
+              else bm(M3, at2(s2, o2, y0), at2(sN, o2, y1), cw * 0.6, ch * 0.6, up);
             }
           }
           if (j > 0) bm(M3, at2(s2, -off2, y1), at2(s2, off2, y1), 0.18, 0.25, up);
@@ -24429,9 +25674,9 @@ uniform vec4 uApron[${capacity * 2}];
             }
           } else {
             for (const side of [-1, 1]) {
-              const o = side * hw * 0.7;
-              bm(M3, at2(u0, o, yAt(u0)), at2(u1, o, yAt(u1)), 0.45, 0.55, up);
-              if (k > 0 && yAt(u0) < -DT - 1) bm(M3, at2(u0, o, yAt(u0)), at2(u0, o, -DT), 0.3, 0.3, up);
+              const o2 = side * hw * 0.7;
+              bm(M3, at2(u0, o2, yAt(u0)), at2(u1, o2, yAt(u1)), 0.45, 0.55, up);
+              if (k > 0 && yAt(u0) < -DT - 1) bm(M3, at2(u0, o2, yAt(u0)), at2(u0, o2, -DT), 0.3, 0.3, up);
             }
           }
         }
@@ -24470,8 +25715,8 @@ uniform vec4 uApron[${capacity * 2}];
       const x = cx + tx * s2, y = cy + ty * s2;
       return world2.nearestDeck(x, y) < 12 ? world2._nd.z : z0;
     };
-    const at2 = (s2, o, y, z) => {
-      const r = P2(cx + tx * s2 + nx2 * o, cy + ty * s2 + ny * o, (z === void 0 ? zAt2(s2) : z) + y);
+    const at2 = (s2, o2, y, z) => {
+      const r = P2(cx + tx * s2 + nx2 * o2, cy + ty * s2 + ny * o2, (z === void 0 ? zAt2(s2) : z) + y);
       return [r[0], r[1], r[2]];
     };
     const up = (() => {
@@ -24487,9 +25732,9 @@ uniform vec4 uApron[${capacity * 2}];
       for (let k = 0; k < N3; k++) {
         const s0 = -Ls / 2 + Ls * k / N3, s1 = -Ls / 2 + Ls * (k + 1) / N3;
         for (const side of [-1, 1]) {
-          const o = side * off2;
-          bm(M3, at2(s0, o, yR(s0)), at2(s1, o, yR(s1)), 0.55, depth2, up);
-          if (k > 0 && yR(s0) > 1.5) bm(M3, at2(s0, o, yR(s0)), at2(s0, o, 0), 0.08, 0.08, up);
+          const o2 = side * off2;
+          bm(M3, at2(s0, o2, yR(s0)), at2(s1, o2, yR(s1)), 0.55, depth2, up);
+          if (k > 0 && yR(s0) > 1.5) bm(M3, at2(s0, o2, yR(s0)), at2(s0, o2, 0), 0.08, 0.08, up);
         }
         if (k % 2 === 0 && yR(s0) > 6.5) bm(M3, at2(s0, -off2, yR(s0) + depth2 * 0.5), at2(s0, off2, yR(s0) + depth2 * 0.5), 0.25, 0.4, up);
       }
@@ -24523,9 +25768,9 @@ uniform vec4 uApron[${capacity * 2}];
       for (let k = 0; k < N3; k++) {
         const s0 = -Ls / 2 + Ls * k / N3, s1 = -Ls / 2 + Ls * (k + 1) / N3;
         for (const side of [-1, 1]) {
-          const o = side * off2;
-          bm(M3, at2(s0, o, yC(s0)), at2(s1, o, yC(s1)), 0.18, 0.18, up);
-          if (k > 0) bm(M3, at2(s0, o, yC(s0)), at2(s0, o, 0.8), 0.04, 0.04, up);
+          const o2 = side * off2;
+          bm(M3, at2(s0, o2, yC(s0)), at2(s1, o2, yC(s1)), 0.18, 0.18, up);
+          if (k > 0) bm(M3, at2(s0, o2, yC(s0)), at2(s0, o2, 0.8), 0.04, 0.04, up);
         }
       }
       return;
@@ -24545,27 +25790,27 @@ uniform vec4 uApron[${capacity * 2}];
       for (let k = 0; k < N3; k++) {
         const s0 = -Ls / 2 + Ls * k / N3, s1 = -Ls / 2 + Ls * (k + 1) / N3;
         for (const side of [-1, 1]) {
-          const o = side * (hw + 0.3);
-          bm(M3, at2(s0, o, H), at2(s1, o, H), 0.25, 0.3, up);
-          bm(M3, at2(s0, o, 0), at2(s0, o, H), 0.2, 0.2, up);
-          bm(M3, at2(s0, o, k % 2 ? H : 0), at2(s1, o, k % 2 ? 0 : H), 0.15, 0.15, up);
+          const o2 = side * (hw + 0.3);
+          bm(M3, at2(s0, o2, H), at2(s1, o2, H), 0.25, 0.3, up);
+          bm(M3, at2(s0, o2, 0), at2(s0, o2, H), 0.2, 0.2, up);
+          bm(M3, at2(s0, o2, k % 2 ? H : 0), at2(s1, o2, k % 2 ? 0 : H), 0.15, 0.15, up);
         }
       }
       return;
     }
     if (des === D.BASCULE) {
       setM(MAT.CONCRETE);
-      const s0 = Ls / 2 + 4, o = hw + 3.2;
-      bm(M3, at2(s0, o, -0.5), at2(s0, o, 4.2), 2.2, 2.6, up);
+      const s0 = Ls / 2 + 4, o2 = hw + 3.2;
+      bm(M3, at2(s0, o2, -0.5), at2(s0, o2, 4.2), 2.2, 2.6, up);
       setM(MAT.ROOF || MAT.CONCRETE);
-      bm(M3, at2(s0, o, 4.2), at2(s0, o, 4.8), 2.6, 3, up);
+      bm(M3, at2(s0, o2, 4.2), at2(s0, o2, 4.8), 2.6, 3, up);
     }
   }
 
   // src/tunnels.js
   var SHELL = 0.6;
   var KERB = 0.22;
-  var STEP5 = 1.5;
+  var STEP7 = 1.5;
   function onTube(reg, lx, ly, z, ri, walls = 1) {
     return !isNaN(floorAt(reg, lx, ly, z, ri, walls));
   }
@@ -24686,9 +25931,9 @@ uniform vec4 uApron[${capacity * 2}];
       if (!reg.rTun[ri]) continue;
       const a = reg.rStart[ri], n = reg.rCount[ri];
       for (let q = a; q < a + n - 1; q++) {
-        const key3 = Math.floor((reg.y0 + (reg.py[q] + reg.py[q + 1]) / 2) / s2) * 65536 + Math.floor((reg.x0 + (reg.px[q] + reg.px[q + 1]) / 2) / s2);
-        let l = m.get(key3);
-        if (!l) m.set(key3, l = []);
+        const key4 = Math.floor((reg.y0 + (reg.py[q] + reg.py[q + 1]) / 2) / s2) * 65536 + Math.floor((reg.x0 + (reg.px[q] + reg.px[q + 1]) / 2) / s2);
+        let l = m.get(key4);
+        if (!l) m.set(key4, l = []);
         l.push(q);
       }
     }
@@ -24700,7 +25945,7 @@ uniform vec4 uApron[${capacity * 2}];
     if (!list2) return 0;
     const info2 = tunnelInfo(reg), D2 = info2.d;
     const px = reg.px, py = reg.py, pz = reg.pz, segR = reg.segR;
-    const cross = (ri, q, out) => {
+    const cross2 = (ri, q, out) => {
       const a = reg.rStart[ri], b = a + reg.rCount[ri] - 1;
       let tx = 0, ty = 0;
       if (q > a) {
@@ -24733,8 +25978,8 @@ uniform vec4 uApron[${capacity * 2}];
       const len2 = Math.hypot(bx - ax2, by - ay);
       if (len2 < 0.05) continue;
       const tx = (bx - ax2) / len2, ty = (by - ay) / len2;
-      cross(ri, q, n0);
-      cross(ri, q + 1, n1);
+      cross2(ri, q, n0);
+      cross2(ri, q + 1, n1);
       const dA = Math.min(D2[q], 999), dB = Math.min(D2[q + 1], 999);
       const mid = P2((ax2 + bx) / 2, (ay + by) / 2, (az2 + bz) / 2);
       M3.C[0] = mid[0];
@@ -24761,13 +26006,13 @@ uniform vec4 uApron[${capacity * 2}];
         const i3 = M3.v(t[0], t[1], t[2], cxB * nl, nu, -cyB * nl, uB, tv0);
         M3.quad(i0, i1, i2, i3);
       };
-      const n = Math.max(1, Math.ceil(len2 / STEP5)), cov = { [-1]: new Uint8Array(n), [1]: new Uint8Array(n) };
+      const n = Math.max(1, Math.ceil(len2 / STEP7)), cov = { [-1]: new Uint8Array(n), [1]: new Uint8Array(n) };
       const open = (sg) => {
         const out = [];
         let start = -1;
         for (let k = 0; k < n; k++) {
-          const f2 = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f2, cy = n0[1] + (n1[1] - n0[1]) * f2, o = sg * (Wl + 0.3);
-          const covered = onTube(reg, px[q] + (px[q + 1] - px[q]) * f2 + cx * o, py[q] + (py[q + 1] - py[q]) * f2 + cy * o, az2 + (bz - az2) * f2, ri);
+          const f2 = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f2, cy = n0[1] + (n1[1] - n0[1]) * f2, o2 = sg * (Wl + 0.3);
+          const covered = onTube(reg, px[q] + (px[q + 1] - px[q]) * f2 + cx * o2, py[q] + (py[q + 1] - py[q]) * f2 + cy * o2, az2 + (bz - az2) * f2, ri);
           cov[sg][k] = covered ? 1 : 0;
           if (!covered && start < 0) start = k;
           if ((covered || k === n - 1) && start >= 0) {
@@ -24804,11 +26049,11 @@ uniform vec4 uApron[${capacity * 2}];
           if (!cov[sg][k]) continue;
           const f2 = (k + 0.5) / n, cx = n0[0] + (n1[0] - n0[0]) * f2, cy = n0[1] + (n1[1] - n0[1]) * f2;
           const lx = px[q] + (px[q + 1] - px[q]) * f2, ly = py[q] + (py[q + 1] - py[q]) * f2, z = az2 + (bz - az2) * f2;
-          let o = hw, zn = NaN;
-          while (o < Wl && isNaN(zn = floorAt(reg, lx + cx * sg * (o + 0.125), ly + cy * sg * (o + 0.125), z, ri, 0))) o += 0.25;
-          const oe = Math.min(Wl, o + 0.05);
+          let o2 = hw, zn = NaN;
+          while (o2 < Wl && isNaN(zn = floorAt(reg, lx + cx * sg * (o2 + 0.125), ly + cy * sg * (o2 + 0.125), z, ri, 0))) o2 += 0.25;
+          const oe = Math.min(Wl, o2 + 0.05);
           if (oe - hw > 0.1) strip(k / n, (k + 1) / n, sg * hw, 0, sg * oe, 0, 0, 1, hw, oe);
-          if (zn < z - 0.03) strip(k / n, (k + 1) / n, sg * Math.min(Wl, o), zn - z, sg * Math.min(Wl, o), 0, sg, 0, zn - z, 0);
+          if (zn < z - 0.03) strip(k / n, (k + 1) / n, sg * Math.min(Wl, o2), zn - z, sg * Math.min(Wl, o2), 0, sg, 0, zn - z, 0);
         }
       }
       M3.W[0] = 2;
@@ -24868,7 +26113,7 @@ uniform vec4 uApron[${capacity * 2}];
   }
 
   // src/stations.js
-  var TILE = RS4 / 32;
+  var TILE2 = RS4 / 32;
   var GC = 64;
   var COPPER4 = [134, 188, 162, 255];
   var COPPER_ROOF = [104, 150, 128, 255];
@@ -24896,9 +26141,9 @@ uniform vec4 uApron[${capacity * 2}];
       it.cx = cx;
       it.cy = cy;
       it.bb = [x0, y0, x1, y1];
-      const key3 = Math.floor(cy / TILE) * 65536 + Math.floor(cx / TILE);
-      let l = st.tiles.get(key3);
-      if (!l) st.tiles.set(key3, l = []);
+      const key4 = Math.floor(cy / TILE2) * 65536 + Math.floor(cx / TILE2);
+      let l = st.tiles.get(key4);
+      if (!l) st.tiles.set(key4, l = []);
       l.push(it);
       return it;
     };
@@ -25535,9 +26780,9 @@ uniform vec4 uApron[${capacity * 2}];
       const j = (r) => (hash2(seed * 13 + r, hk) - 0.5) * 0.5 * size;
       const P7 = [[-(c2 + run * kh), bed], [-(c2 + 0.45 * run * kh), crest - 0.55 * H * kh + j(1)], [-c2, crest + j(2) * 0.9], [0, crest + j(3) * 0.8], [c2, crest + j(4) * 0.9], [c2 + 0.45 * run * kh, crest - 0.55 * H * kh + j(5)], [c2 + run * kh, bed]];
       let dv = 0;
-      return P7.map(([o, h], q) => {
-        if (q) dv += Math.hypot(o - P7[q - 1][0], h - P7[q - 1][1]);
-        return [x + nx2 * o, y + ny * o, h, sAt, dv];
+      return P7.map(([o2, h], q) => {
+        if (q) dv += Math.hypot(o2 - P7[q - 1][0], h - P7[q - 1][1]);
+        return [x + nx2 * o2, y + ny * o2, h, sAt, dv];
       });
     };
     const a = st2[0], b = st2[st2.length - 1];
@@ -25677,7 +26922,7 @@ uniform vec4 uApron[${capacity * 2}];
           continue;
         }
         const offs = w > 5 ? [-hw + 0.3, 0, hw - 0.3] : [-hw + 0.25, hw - 0.25];
-        for (const o of offs) post2(M3, P2, x + an[0] * o, y + an[1] * o, A[3], A[4], 0.14, 0.14, bed, top - th);
+        for (const o2 of offs) post2(M3, P2, x + an[0] * o2, y + an[1] * o2, A[3], A[4], 0.14, 0.14, bed, top - th);
       }
       n++;
     }
@@ -25867,7 +27112,7 @@ uniform vec4 uApron[${capacity * 2}];
   // src/solar.js
   var PITCH3 = 5.5;
   var DEPTH = 3.6;
-  var LOW = 0.8;
+  var LOW2 = 0.8;
   var RISE = Math.tan(25 * Math.PI / 180);
   var POST = 8;
   var RUN = 24;
@@ -25990,7 +27235,7 @@ uniform vec4 uApron[${capacity * 2}];
           const g = (p) => world2.groundH(p[0], p[1], true);
           const gF0 = g(F0), gF1 = g(F1), gB0 = g(B0), gB1 = g(B1);
           if (world2.g.water) continue;
-          const zF0 = gF0 + LOW, zF1 = gF1 + LOW, zB0 = Math.max(gB0, gF0) + LOW + d * RISE, zB1 = Math.max(gB1, gF1) + LOW + d * RISE;
+          const zF0 = gF0 + LOW2, zF1 = gF1 + LOW2, zB0 = Math.max(gB0, gF0) + LOW2 + d * RISE, zB1 = Math.max(gB1, gF1) + LOW2 + d * RISE;
           const q3 = P2(mx, my, (zF0 + zB1) / 2);
           M3.C[0] = q3[0];
           M3.C[1] = q3[1];
@@ -26067,7 +27312,7 @@ uniform vec4 uApron[${capacity * 2}];
       for (let i = 0; i < 3; i++) u[i] /= m;
       const v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]], e = (g, k) => u[k] * Math.cos(g) + v[k] * Math.sin(g);
       for (let i = 0; i < n; i++) {
-        const a = 2 * PI6 * i / n, b = 2 * PI6 * (i + 1) / n, g = (o, r, h) => [0, 1, 2].map((k) => o[k] + e(h, k) * r);
+        const a = 2 * PI6 * i / n, b = 2 * PI6 * (i + 1) / n, g = (o2, r, h) => [0, 1, 2].map((k) => o2[k] + e(h, k) * r);
         put2(c2, [g(p, r0, a), g(p, r0, b), g(q, r1, b), g(q, r1, a)], [0, 1, 2].map((k) => e((a + b) / 2, k)));
       }
     };
@@ -26126,12 +27371,12 @@ uniform vec4 uApron[${capacity * 2}];
         const f2 = (z - S[i][0]) / (S[i + 1][0] - S[i][0]), mix3 = (k) => S[i][k] + (S[i + 1][k] - S[i][k]) * f2, half4 = (Y) => mix3(3) + (mix3(1) - mix3(3)) * (Y / mix3(2)) ** 1.55;
         const da = Math.atan2(half4(y) - (S[i + 1][3] + (S[i + 1][1] - S[i + 1][3]) * (y / S[i + 1][2]) ** 1.55), S[i + 1][0] - z);
         at2(s2 * half4(y + h * 0.5), z, s2 * (PI6 / 2 - da));
-        for (const [o, c2, zz] of [[0.16, SHADE, 0.32], [0, WHITE3, 0.36]]) [...word].forEach((ch, q) => {
+        for (const [o2, c2, zz] of [[0.16, SHADE, 0.32], [0, WHITE3, 0.36]]) [...word].forEach((ch, q) => {
           const x0 = (q - (word.length - 1) / 2) * h * 0.78 - h * 0.28, w = h * 0.56, b = h * 0.085;
           for (const g of SEG[ch]) {
             const [ax2, ay, bx, by] = BAR[g];
             const lean = (Y) => half4(y + Y * h) - half4(y + h * 0.5);
-            t.quad(c2, [x0 + ax2 * w - b + o, y + ay * h / 2 - b - o * 0.6, zz + lean(ay / 2)], [x0 + bx * w + b + o, y + ay * h / 2 - b - o * 0.6, zz + lean(ay / 2)], [x0 + bx * w + b + o, y + by * h / 2 + b - o * 0.6, zz + lean(by / 2)], [x0 + ax2 * w - b + o, y + by * h / 2 + b - o * 0.6, zz + lean(by / 2)], [0, 0, 1]);
+            t.quad(c2, [x0 + ax2 * w - b + o2, y + ay * h / 2 - b - o2 * 0.6, zz + lean(ay / 2)], [x0 + bx * w + b + o2, y + ay * h / 2 - b - o2 * 0.6, zz + lean(ay / 2)], [x0 + bx * w + b + o2, y + by * h / 2 + b - o2 * 0.6, zz + lean(by / 2)], [x0 + ax2 * w - b + o2, y + by * h / 2 + b - o2 * 0.6, zz + lean(by / 2)], [0, 0, 1]);
           }
         });
       }
@@ -26383,7 +27628,7 @@ uniform vec4 uApron[${capacity * 2}];
     drum(BRONZE, 0, 0, 27.9, 0.35, 0.3, 0.04, 8);
   }
   function standish(t) {
-    const { sweep, turn, faces, slit, box, quad: quad4, arcade, drum, hoop, head } = tools(t), G = PINK;
+    const { sweep, turn, faces, slit, box, quad: quad4, arcade, drum, hoop: hoop2, head } = tools(t), G = PINK;
     sweep(4, [[4.6, -1.5], [4.6, 0.8], [4.25, 1], [4, 6.2], [4.3, 6.4], [4.3, 6.9], [3.6, 7.2]], G);
     sweep(4, [[3.6, 7.2], [0.05, 7.4]], G);
     faces((f2) => {
@@ -26949,9 +28194,9 @@ ${stationOrigins}
   }
   function roofPlanes(q, p, zE, rh) {
     if (q.r === ROOF6.FLAT || rh < 0.05) return [[0, 0, zE]];
-    const o = obb2(p);
-    if (!o) return [[0, 0, zE]];
-    let { cx, cy, ux, uy, hl, hw } = o;
+    const o2 = obb2(p);
+    if (!o2) return [[0, 0, zE]];
+    let { cx, cy, ux, uy, hl, hw } = o2;
     if (q.ro === 1 && (q.r === ROOF6.GABLED || q.r === ROOF6.HIPPED)) {
       [ux, uy] = [-uy, ux];
       [hl, hw] = [hw, hl];
@@ -27127,8 +28372,8 @@ ${stationOrigins}
     M3.W[2] = lin2(c2[2]) * k;
     M3.W[3] = 0;
   }
-  function band(M3, a, b, n, c2, o = {}) {
-    const { x = 0, z = 0, jit = 0, seed = 0, finish = PLAIN, from = 0, to = n } = o;
+  function band(M3, a, b, n, c2, o2 = {}) {
+    const { x = 0, z = 0, jit = 0, seed = 0, finish = PLAIN, from = 0, to = n } = o2;
     const row = (q) => {
       const id = [];
       for (let j = from; j <= to; j++) {
@@ -27141,8 +28386,8 @@ ${stationOrigins}
     const A = row(a), B = row(b);
     for (let j = 0; j < to - from; j++) M3.quad(A[j], A[j + 1], B[j + 1], B[j]);
   }
-  function facets(M3, a, b, n, c2, o = {}) {
-    const { x = 0, z = 0, turn = 0, jit = 0, seed = 0, finish = PLAIN, skip = -1 } = o;
+  function facets(M3, a, b, n, c2, o2 = {}) {
+    const { x = 0, z = 0, turn = 0, jit = 0, seed = 0, finish = PLAIN, skip = -1 } = o2;
     const slope = Math.atan2(a[0] - b[0], b[1] - a[1]);
     for (let j = 0; j < n; j++) {
       if (j === skip) continue;
@@ -27153,10 +28398,10 @@ ${stationOrigins}
       M3.quad(p(t0, a, 0), p(t1, a, w), p(t1, b, w), p(t0, b, 0));
     }
   }
-  var flat2 = (M3, r0, r1, h, n, c2, o) => band(M3, [r0, h, 0, 1], [r1, h, 0, 1], n, c2, o);
-  function dome(M3, r, eave2, rise, n, c2, p = 1.7, o = {}) {
+  var flat2 = (M3, r0, r1, h, n, c2, o2) => band(M3, [r0, h, 0, 1], [r1, h, 0, 1], n, c2, o2);
+  function dome(M3, r, eave2, rise, n, c2, p = 1.7, o2 = {}) {
     const R2 = [1, 0.8, 0.52, 0.2, 0.02].map((q) => [q * r, eave2 + rise * (1 - Math.pow(q, p)), rise * p * Math.pow(q, p - 1) / r, 1, 0.97 + 0.03 * (1 - q)]);
-    for (let i = 0; i + 1 < R2.length; i++) band(M3, R2[i], R2[i + 1], n, c2, { ...o, jit: 0.02 });
+    for (let i = 0; i + 1 < R2.length; i++) band(M3, R2[i], R2[i + 1], n, c2, { ...o2, jit: 0.02 });
   }
   function railing(M3, r, h, n, c2) {
     for (const y of [0.55, 1.05]) band(M3, [r, h + y, 1, 0], [r, h + y + 0.05, 1, 0], n, c2);
@@ -27184,7 +28429,7 @@ ${stationOrigins}
     }
   }
   function upright(M3, r, t, w, d, gap2, h0, h13, c2, k = 1, finish = PLAIN) {
-    const ca = Math.cos(t), sa = Math.sin(t), at2 = (e2, o) => [ca * (r + gap2 + o) - sa * e2, sa * (r + gap2 + o) + ca * e2];
+    const ca = Math.cos(t), sa = Math.sin(t), at2 = (e2, o2) => [ca * (r + gap2 + o2) - sa * e2, sa * (r + gap2 + o2) + ca * e2];
     const face = (p, q2, nx2, nz) => {
       paint(M3, c2, k, finish);
       const v = (s2, h, u) => M3.v(s2[0], h, s2[1], nx2, 0, nz, u, h);
@@ -27250,8 +28495,8 @@ ${stationOrigins}
   function saltShed(M3, e, world2) {
     const { r, eave: eave2, rise, seed } = e, n = 20, top = eave2 + rise;
     let toward = seed / 255 * TAU;
-    const o = world2._nr;
-    if (o && world2._near && world2._near(e.x, e.y, false, o, 1e9, false, 13) < 1e8 && o.road >= 0 && o.d < 400) toward = Math.atan2(o.side * o.tx, -o.side * o.ty);
+    const o2 = world2._nr;
+    if (o2 && world2._near && world2._near(e.x, e.y, false, o2, 1e9, false, 13) < 1e8 && o2.road >= 0 && o2.d < 400) toward = Math.atan2(o2.side * o2.tx, -o2.side * o2.ty);
     const turn = toward / TAU * n - 0.5, boards = [158, 141, 120], shingles = e.rgb && e.rgb[0] + e.rgb[1] + e.rgb[2] < 480 ? e.rgb : [112, 101, 90];
     facets(M3, [r, -1.2], [r, 1], n, CONCRETE2, { turn, finish: STONE5 });
     facets(M3, [r, 1], [r, eave2], n, boards, { turn, jit: 0.16, seed, finish: WOOD3 });
@@ -27284,11 +28529,11 @@ ${stationOrigins}
   var TOWER2 = [150, 147, 139];
   var SPACE = [21.6, 17.6];
   function egg(M3, x, z, seed) {
-    const EGG = EGGS.outline, n = 32, o = { x, z, jit: 0.03, seed }, N3 = EGG.map((q, i) => {
+    const EGG = EGGS.outline, n = 32, o2 = { x, z, jit: 0.03, seed }, N3 = EGG.map((q, i) => {
       const a = EGG[Math.max(0, i - 1)], b = EGG[Math.min(EGG.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
       return [q[0], q[1], (b[1] - a[1]) / l, (a[0] - b[0]) / l, i < 2 ? 0.86 : 1];
     });
-    for (let i = 0; i + 1 < N3.length; i++) band(M3, N3[i], N3[i + 1], n, SHELL2, o);
+    for (let i = 0; i + 1 < N3.length; i++) band(M3, N3[i], N3[i + 1], n, SHELL2, o2);
     const ring2 = (r0, h0, r1, h13, c2) => {
       const l = Math.hypot(r1 - r0, h13 - h0) || 1;
       band(M3, [r0, h0, (h13 - h0) / l, (r0 - r1) / l], [r1, h13, (h13 - h0) / l, (r0 - r1) / l], n, c2, { x, z });
@@ -27411,8 +28656,8 @@ ${stationOrigins}
         const A = arc(t0, radius2, v), B = arc(t1, radius2, v);
         setM(MAT.SEASTONE);
         face(A, B, [B[0], -depth2, v], [A[0], -depth2, v], normal);
-        const key3 = i === (blocks - 1) / 2, outer = radius2 + (key3 ? 0.65 : 0.49);
-        const front = v + side * (key3 ? 0.15 : 0.095);
+        const key4 = i === (blocks - 1) / 2, outer = radius2 + (key4 ? 0.65 : 0.49);
+        const front = v + side * (key4 ? 0.15 : 0.095);
         const corners = (w) => [
           arc(t0 + 1e-3, radius2, w),
           arc(t1 - 1e-3, radius2, w),
@@ -27431,16 +28676,16 @@ ${stationOrigins}
     M3.W[0] = 0;
   }
   var _abut = {};
-  function drawAbutment(M3, P2, o) {
-    const base = P2(o.X, o.Y, 0);
+  function drawAbutment(M3, P2, o2) {
+    const base = P2(o2.X, o2.Y, 0);
     M3.ox = base[0];
     M3.oy = base[1];
     M3.oz = base[2];
-    M3.ux = o.ux;
-    M3.uz = -o.uy;
-    M3.vx = o.vx;
-    M3.vz = -o.vy;
-    M3.box(-o.th, 0, o.low, o.top, -o.len, o.len, 1 | 16 | 32);
+    M3.ux = o2.ux;
+    M3.uz = -o2.uy;
+    M3.vx = o2.vx;
+    M3.vz = -o2.vy;
+    M3.box(-o2.th, 0, o2.low, o2.top, -o2.len, o2.len, 1 | 16 | 32);
     M3.ox = 0;
     M3.oy = 0;
     M3.oz = 0;
@@ -27448,10 +28693,10 @@ ${stationOrigins}
     M3.uz = 0;
     M3.vx = 0;
     M3.vz = 1;
-    for (const [x0, y0, x1, y1, t0, t1, f0, f1, side] of o.wings) {
+    for (const [x0, y0, x1, y1, t0, t1, f0, f1, side] of o2.wings) {
       const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1;
       let nx2 = dy / l, ny = -dx / l;
-      if (nx2 * o.vx * side + ny * o.vy * side < 0) {
+      if (nx2 * o2.vx * side + ny * o2.vy * side < 0) {
         nx2 = -nx2;
         ny = -ny;
       }
@@ -27469,20 +28714,20 @@ ${stationOrigins}
       M3.quad(j0, j1, j2, j3);
     }
   }
-  function drawPier(M3, P2, X, Y, o, kind, setM) {
+  function drawPier(M3, P2, X, Y, o2, kind, setM) {
     const base = P2(X, Y, 0);
     M3.ox = base[0];
     M3.oy = base[1];
     M3.oz = base[2];
-    M3.ux = o.ux;
-    M3.uz = -o.uy;
-    M3.vx = o.vx;
-    M3.vz = -o.vy;
-    const y0 = o.low - 1.5, y1 = o.top - o.capD, th = o.th, L2 = o.len;
+    M3.ux = o2.ux;
+    M3.uz = -o2.uy;
+    M3.vx = o2.vx;
+    M3.vz = -o2.vy;
+    const y0 = o2.low - 1.5, y1 = o2.top - o2.capD, th = o2.th, L2 = o2.len;
     if (kind === 3) setM(MAT.SEASTONE);
     if (kind === 1) {
-      for (const c2 of o.cols) {
-        const r = o.cr, ring2 = [];
+      for (const c2 of o2.cols) {
+        const r = o2.cr, ring2 = [];
         for (let i = 0; i < 8; i++) {
           const a = (i + 0.5) * Math.PI / 4;
           ring2.push([Math.cos(a), Math.sin(a)]);
@@ -27496,7 +28741,7 @@ ${stationOrigins}
       }
     } else if (kind === 2) {
       M3.box(-th, th, y0, y1, -L2, L2, 1 | 2);
-      const n = o.nose;
+      const n = o2.nose;
       for (const e of [1, -1]) {
         for (const side of [1, -1]) {
           const nu = n * side, nv = th * e, i0 = M3.v(side * th, y0, e * L2, nu, 0, nv, 0, 0), i1 = M3.v(0, y0, e * (L2 + n), nu, 0, nv, n, 0);
@@ -27506,7 +28751,7 @@ ${stationOrigins}
         M3.tri(M3.v(th, y1, e * L2, 0, 1, 0, 0, 0), M3.v(0, y1, e * (L2 + n), 0, 1, 0, 0, n), M3.v(-th, y1, e * L2, 0, 1, 0, 2 * th, 0));
       }
     } else M3.box(-th, th, y0, y1, -L2, L2, 1 | 2 | 16 | 32);
-    M3.box(-o.capT, o.capT, y1, o.top, -o.capL, o.capL, 1 | 2 | 8 | 16 | 32);
+    M3.box(-o2.capT, o2.capT, y1, o2.top, -o2.capL, o2.capL, 1 | 2 | 8 | 16 | 32);
     if (kind === 3) setM(MAT.CONCRETE);
     M3.ox = 0;
     M3.oy = 0;
@@ -27520,8 +28765,8 @@ ${stationOrigins}
   var p3 = new Float64Array(3);
   var runsL = [];
   var runsR = [];
-  var lin3 = (o, f2) => typeof o === "number" ? o : o[0] + (o[1] - o[0]) * f2;
-  var off = (o, d, s2 = 1) => typeof o === "number" ? s2 * o + d : [s2 * o[0] + d, s2 * o[1] + d];
+  var lin3 = (o2, f2) => typeof o2 === "number" ? o2 : o2[0] + (o2[1] - o2[0]) * f2;
+  var off = (o2, d, s2 = 1) => typeof o2 === "number" ? s2 * o2 + d : [s2 * o2[0] + d, s2 * o2[1] + d];
   function openRuns(reg, ri, ax2, ay, az2, bx, by, bz, n0, n1, off2, out) {
     const len2 = Math.hypot(bx - ax2, by - ay), n = Math.max(1, Math.ceil(len2 / EDGE_STEP));
     const cov = (f2) => {
@@ -27561,9 +28806,9 @@ ${stationOrigins}
       if (!reg.rEnd[ri]) continue;
       const a = reg.rStart[ri], n = reg.rCount[ri];
       for (let q = a; q < a + n - 1; q++) {
-        const key3 = Math.floor((reg.y0 + (reg.py[q] + reg.py[q + 1]) / 2) / s2) * 65536 + Math.floor((reg.x0 + (reg.px[q] + reg.px[q + 1]) / 2) / s2);
-        let l = m.get(key3);
-        if (!l) m.set(key3, l = []);
+        const key4 = Math.floor((reg.y0 + (reg.py[q] + reg.py[q + 1]) / 2) / s2) * 65536 + Math.floor((reg.x0 + (reg.px[q] + reg.px[q + 1]) / 2) / s2);
+        let l = m.get(key4);
+        if (!l) m.set(key4, l = []);
         l.push(q);
       }
     }
@@ -27593,7 +28838,7 @@ ${stationOrigins}
       T[2] = -sn3 * dy + c2 * dz;
       return T;
     };
-    const cross = (ri, q, out, unit2) => {
+    const cross2 = (ri, q, out, unit3) => {
       const a = reg.rStart[ri], b = a + reg.rCount[ri] - 1;
       let tx = 0, ty = 0;
       if (q > a) {
@@ -27616,8 +28861,8 @@ ${stationOrigins}
       }
       out[0] = ty * k;
       out[1] = -tx * k;
-      unit2[0] = ty;
-      unit2[1] = -tx;
+      unit3[0] = ty;
+      unit3[1] = -tx;
     };
     const n0 = [0, 0], n1 = [0, 0], u0 = [0, 0], u1 = [0, 0];
     let count = 0;
@@ -27639,8 +28884,8 @@ ${stationOrigins}
       const len2 = Math.hypot(bx - ax2, by - ay);
       if (len2 < 0.05) continue;
       const tx = (bx - ax2) / len2, ty = (by - ay) / len2;
-      cross(ri, q, n0, u0);
-      cross(ri, q + 1, n1, u1);
+      cross2(ri, q, n0, u0);
+      cross2(ri, q + 1, n1, u1);
       const great = reg.greatBridge === ri;
       const PW = great ? 0.22 : rail ? 0.34 : 0.42, PH = rail ? 0.55 : 0.86, DT = great ? 0.32 : rail ? 1.5 : DECK_T - 0.05;
       const xs2 = rail ? void 0 : xsOf(reg, ri), qi = q - reg.rStart[ri];
@@ -27739,9 +28984,9 @@ ${stationOrigins}
       const own = rail || covL < 0.01 && covR < 0.01 && deckOwnerAt(reg, (lx + lbx) / 2, (ly + lby) / 2, (az2 + bz) / 2, ri, thi, oi, 0.25, 0.02) < 0 ? null : new Int32Array((NA + 1) * (NC + 1));
       if (own) {
         for (let ia = 0; ia <= NA; ia++) for (let ic = 0; ic <= NC; ic++) {
-          const f2 = ia / NA, o = -hw + 2 * hw * ic / NC;
+          const f2 = ia / NA, o2 = -hw + 2 * hw * ic / NC;
           const cxA = n0[0] + (n1[0] - n0[0]) * f2, cyA = n0[1] + (n1[1] - n0[1]) * f2;
-          const rj = deckOwnerAt(reg, lx + (lbx - lx) * f2 + cxA * o, ly + (lby - ly) * f2 + cyA * o, az2 + (bz - az2) * f2, ri, thi, oi, 0.25, 0.02);
+          const rj = deckOwnerAt(reg, lx + (lbx - lx) * f2 + cxA * o2, ly + (lby - ly) * f2 + cyA * o2, az2 + (bz - az2) * f2, ri, thi, oi, 0.25, 0.02);
           if (rj >= 0) {
             own[ia * (NC + 1) + ic] = rj + 1;
             any = true;
@@ -27889,8 +29134,8 @@ ${stationOrigins}
         if (spanSts && underMainSpan(X, Y)) continue;
         const half4 = clamp2(hw * 0.62, 0.6, 5), nx2 = ty, ny = -tx;
         let low = 1e9, ok = true;
-        for (const o of [-half4, 0, half4]) {
-          const gx = X + nx2 * o, gy = Y + ny * o;
+        for (const o2 of [-half4, 0, half4]) {
+          const gx = X + nx2 * o2, gy = Y + ny * o2;
           const g = world2.groundH(gx, gy, true);
           if (world2.g.road >= 0 && world2.g.edge < 2) {
             ok = false;
@@ -27930,8 +29175,8 @@ ${stationOrigins}
       count++;
     }
     if (nbi) {
-      const key3 = reg.ry * 28 + reg.rx;
-      const recs = nbi.ways.get(key3), sts = nbi.structures.get(key3);
+      const key4 = reg.ry * 28 + reg.rx;
+      const recs = nbi.ways.get(key4), sts = nbi.structures.get(key4);
       const setW = (cls, seed) => (m) => {
         M3.M[0] = m;
         M3.M[1] = 0;
@@ -28146,12 +29391,12 @@ ${stationOrigins}
   // src/footpaths.js
   var N2 = 800;
   var half3 = N2 / 2;
-  var unit = 4;
+  var unit2 = 4;
   var range = 91.25;
   var step2 = 0.4;
   var mesh;
   function index3(x, y) {
-    return half3 + Math.floor(x * unit) + N2 * (half3 + Math.floor(y * unit));
+    return half3 + Math.floor(x * unit2) + N2 * (half3 + Math.floor(y * unit2));
   }
   function point(x, y) {
     return mesh[index3(x, y)];
@@ -28244,14 +29489,14 @@ ${stationOrigins}
       planes[3 * n] = zx;
       planes[3 * n + 1] = zy;
       planes[3 * n + 2] = z - zx * x - zy * y;
-      const lx = Math.max(-half3, Math.ceil((x + Math.min(0, ax2, bx)) * unit - 0.5));
-      const hx = Math.min(half3 - 1, Math.floor((x + Math.max(0, ax2, bx)) * unit - 0.5));
-      const ly = Math.max(-half3, Math.ceil((y + Math.min(0, ay, by)) * unit - 0.5));
-      const hy = Math.min(half3 - 1, Math.floor((y + Math.max(0, ay, by)) * unit - 0.5));
+      const lx = Math.max(-half3, Math.ceil((x + Math.min(0, ax2, bx)) * unit2 - 0.5));
+      const hx = Math.min(half3 - 1, Math.floor((x + Math.max(0, ax2, bx)) * unit2 - 0.5));
+      const ly = Math.max(-half3, Math.ceil((y + Math.min(0, ay, by)) * unit2 - 0.5));
+      const hy = Math.min(half3 - 1, Math.floor((y + Math.max(0, ay, by)) * unit2 - 0.5));
       for (let j = ly; j <= hy; j++) {
-        const py = (j + 0.5) / unit - y;
+        const py = (j + 0.5) / unit2 - y;
         for (let k = lx; k <= hx; k++) {
-          const px = (k + 0.5) / unit - x, u = (px * by - py * bx) / det, v = (ax2 * py - ay * px) / det;
+          const px = (k + 0.5) / unit2 - x, u = (px * by - py * bx) / det, v = (ax2 * py - ay * px) / det;
           if (u >= -1e-6 && v >= -1e-6 && u + v <= 1.000001) mesh[half3 + k + (half3 + j) * N2] = n;
         }
       }
@@ -28326,9 +29571,9 @@ ${stationOrigins}
       const a = Math.floor((Math.min(x, X) - pad) / 8), b = Math.floor((Math.max(x, X) + pad) / 8);
       const c2 = Math.floor((Math.min(y, Y) - pad) / 8), f2 = Math.floor((Math.max(y, Y) + pad) / 8);
       for (let q = c2; q <= f2; q++) for (let r = a; r <= b; r++) {
-        const key3 = q * 64 + r;
-        if (!table2.has(key3)) table2.set(key3, []);
-        table2.get(key3).push(seg);
+        const key4 = q * 64 + r;
+        if (!table2.has(key4)) table2.set(key4, []);
+        table2.get(key4).push(seg);
       }
     }
     return table2;
@@ -28361,13 +29606,13 @@ ${stationOrigins}
     const tx = Math.floor(x / span2), ty = Math.floor(y / span2);
     const X = tx * span2, Y = ty * span2, r = world2.regionAt(X + span2 / 2, Y + span2 / 2);
     const vertex = (i2, j2) => {
-      const key3 = tx * (steps + 1) + i2 + 524288 * (ty * (steps + 1) + j2);
-      if (points.has(key3)) return points.get(key3);
+      const key4 = tx * (steps + 1) + i2 + 524288 * (ty * (steps + 1) + j2);
+      if (points.has(key4)) return points.get(key4);
       const a2 = X + i2 * cell3, b2 = Y + j2 * cell3, p = info(world2, a2, b2, {});
       p.x = a2;
       p.y = b2;
       if (!r?.nRoads || r.streets && streetsCovered(r.streets, a2 - r.x0, b2 - r.y0) || p.k && p.ue > -2 && p.ue < 6 && inIsland(a2, b2)) p.k = 0;
-      points.set(key3, p);
+      points.set(key4, p);
       return p;
     };
     const u = (x - X) / cell3, v = (y - Y) / cell3, i = Math.floor(u), j = Math.floor(v), fx = u - i, fy = v - j;
@@ -28470,15 +29715,15 @@ ${stationOrigins}
     const points = /* @__PURE__ */ new Map(), base = cyl(mx, my, g, []);
     const result = [];
     for (const f2 of [-0.5, 0.5, 0]) {
-      const side = f2 + 0.5, o = tip.lo + (tip.ro - tip.lo) * side;
+      const side = f2 + 0.5, o2 = tip.lo + (tip.ro - tip.lo) * side;
       const y = tip.yl + (tip.yr - tip.yl) * side;
-      const [pu, pv] = at2(a + width * f2, o), east4 = ca * pu - sa * pv, north3 = sa * pu + ca * pv;
+      const [pu, pv] = at2(a + width * f2, o2), east4 = ca * pu - sa * pv, north3 = sa * pu + ca * pv;
       const p = [base[0] + east4, base[1] + s2 * north3 + c2 * y, base[2] - c2 * north3 + s2 * y];
       const q = uncyl(p, []);
       const hit = edgeOfWalk(world2, q[0], q[1], u, v, points);
       if (!hit) return;
       const { d, h, survey: survey4 } = hit;
-      const reach2 = o + d + overlap;
+      const reach2 = o2 + d + overlap;
       const rise = h - q[2];
       const begin = prev.lo + (prev.ro - prev.lo) * side;
       const old = prev.yl + (prev.yr - prev.yl) * side;
@@ -28508,8 +29753,8 @@ ${stationOrigins}
     const far = Math.max(l.reach, r.reach), near = Math.min(tip.lo, tip.ro);
     const [X, Z] = at2(a, 0);
     if (far > near && obstructed(env, wall3, outline, X, Z, width * 0.5, near, far)) return;
-    for (const [side, t, o] of [[-1, l, tip.lo], [0, m, (tip.lo + tip.ro) / 2], [1, r, tip.ro]]) {
-      for (let d = t.reach; d >= o - 0.01; d -= 0.31)
+    for (const [side, t, o2] of [[-1, l, tip.lo], [0, m, (tip.lo + tip.ro) / 2], [1, r, tip.ro]]) {
+      for (let d = t.reach; d >= o2 - 0.01; d -= 0.31)
         if (env.occupied(...at2(a + side * 0.5 * width, d))) return;
     }
     return result;
@@ -28537,7 +29782,7 @@ ${stationOrigins}
     };
     let any = false;
     const poly = [];
-    const fill = (h, kind) => {
+    const fill2 = (h, kind) => {
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       const np = poly.length / 2;
       for (let i = 0; i < np; i++) {
@@ -28570,10 +29815,10 @@ ${stationOrigins}
     for (const [cxm, cym] of [[gx0, gy0], [gx0 + W, gy0], [gx0, gy0 + W], [gx0 + W, gy0 + W]]) {
       const rx = Math.floor(cxm / RS4), ry = (Math.floor(cym / RS4) % RNY + RNY) % RNY;
       if (rx < 0 || rx >= RNX) continue;
-      const key3 = regionKey(rx, ry);
-      if (seen.has(key3)) continue;
-      seen.add(key3);
-      const rg = world2.regions.get(key3);
+      const key4 = regionKey(rx, ry);
+      if (seen.has(key4)) continue;
+      seen.add(key4);
+      const rg = world2.regions.get(key4);
       if (!rg || !rg.b || !rg.nBld || !rg.bCell) continue;
       const cs3 = RS4 / rg.cells / px, ox = relX(rg.x0), oy = relY(rg.y0), RSq = RS4 / px;
       const i0 = clamp2(Math.floor((-ox - 60) / cs3), 0, rg.cells - 1), i1 = clamp2(Math.floor((W - ox + 60) / cs3), 0, rg.cells - 1);
@@ -28583,9 +29828,9 @@ ${stationOrigins}
       for (let cj = j0; cj <= j1; cj++) for (let ci = i0; ci <= i1; ci++) {
         const c2 = cj * rg.cells + ci, e = rg.bCell[c2 + 1];
         for (let id = rg.bCell[c2]; id < e; id++) {
-          const o = id * BREC;
-          const hq = b[o + 7] / 16, h = hq * hq;
-          if (h < 1.5 || (b[o + 8] & 15) === skip) continue;
+          const o2 = id * BREC;
+          const hq = b[o2 + 7] / 16, h = hq * hq;
+          if (h < 1.5 || (b[o2 + 8] & 15) === skip) continue;
           if (world2.isHidden && world2.isHidden(rg, id)) continue;
           const lf = world2.liftOf ? world2.liftOf(rg, id) : null;
           if (lf && lf.c) continue;
@@ -28601,13 +29846,13 @@ ${stationOrigins}
               poly.push(mx + ca * u - sa * w, my + sa * u + ca * w);
             }
           } else {
-            const mx = (b[o] | b[o + 1] << 8) * 0.2 / px + ox, my = (b[o + 2] | b[o + 3] << 8) * 0.2 / px + oy;
+            const mx = (b[o2] | b[o2 + 1] << 8) * 0.2 / px + ox, my = (b[o2 + 2] | b[o2 + 3] << 8) * 0.2 / px + oy;
             if (mx < -120 || my < -120 || mx > W + 120 || my > W + 120) continue;
-            const wq = b[o + 4] / 16, dq = b[o + 5] / 16, w = wq * wq / px, d = dq * dq / px;
-            const a = b[o + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a);
+            const wq = b[o2 + 4] / 16, dq = b[o2 + 5] / 16, w = wq * wq / px, d = dq * dq / px;
+            const a = b[o2 + 6] / 256 * Math.PI, ca = Math.cos(a), sa = Math.sin(a);
             for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) poly.push(mx + (ca * su * w - sa * sv * d) / 2, my + (sa * su * w + ca * sv * d) / 2);
           }
-          fill(h, K ? kindOf(rg, id) : 0);
+          fill2(h, K ? kindOf(rg, id) : 0);
         }
       }
     }
@@ -28627,8 +29872,8 @@ ${stationOrigins}
     };
     const { any, seen } = raiseWalls(world2, gx0, gy0, W, px, H);
     const crowns = [];
-    for (const key3 of seen) {
-      const rg = world2.regions.get(key3), tr = rg && rg.trees;
+    for (const key4 of seen) {
+      const rg = world2.regions.get(key4), tr = rg && rg.trees;
       if (!tr || !tr.off || !tr.rec) continue;
       const ox = relX(rg.x0), oy = relY(rg.y0), TS2 = TREE_S / px, RSq = RS4 / px;
       const t0x = clamp2(Math.floor((-ox - 20) / TS2), 0, tr.T - 1), t1x = clamp2(Math.floor((W - ox + 20) / TS2), 0, tr.T - 1);
@@ -28728,7 +29973,7 @@ ${stationOrigins}
   var OUT = 3.6;
   var AWAY = 7.5;
   var MOUTH = 8;
-  var DEEP2 = 12;
+  var DEEP3 = 12;
   var SPREAD2 = [1, 0.685, 0.2205, 0.0333];
   var CLEAR3 = 5;
   var STRIP = [[1.6, 4.4], [0.7, 3], [0.3, 1.5]];
@@ -28870,7 +30115,7 @@ ${stationOrigins}
         }
       }
       const n = cells.length, long = Math.max(i1 - i0, j1 - j0) + 1;
-      const band2 = joins > MOUTH && !wall3 && away < DEEP2 && n < 4.5 * joins && !(world2.coverBilinear(gx0 + (i0 + i1) / 2, gy0 + (j0 + j1) / 2, 0) > 0.5);
+      const band2 = joins > MOUTH && !wall3 && away < DEEP3 && n < 4.5 * joins && !(world2.coverBilinear(gx0 + (i0 + i1) / 2, gy0 + (j0 + j1) / 2, 0) > 0.5);
       const keep = i0 === 0 || j0 === 0 || i1 === W - 1 || j1 === W - 1 || (band2 ? long >= LONG2 && joins >= 0.9 * long : n >= LARGE || long >= LONG2 || joins > 0 && n >= 12 && (wall3 || away >= AWAY));
       for (const k of cells) st2[k] = keep ? 3 : 4;
       if (keep) for (const k of cells) edge.push(k);
@@ -29720,9 +30965,9 @@ ${ribbons}
   var landmarksReady = null;
   var useRoots = false;
   var rootsReady = null;
-  function cityRoots(key3, bytes2, n) {
+  function cityRoots(key4, bytes2, n) {
     rootsReady ?? (rootsReady = fetch(vurl(anchorKey), { signal: AbortSignal.timeout(8e3) }).then((r) => r.ok ? r.arrayBuffer() : null).then((b) => b ? readAnchors(new Uint8Array(b)) : null).catch(() => null));
-    return rootsReady.then((regions) => attachRoots(regions, key3, bytes2, n));
+    return rootsReady.then((regions) => attachRoots(regions, key4, bytes2, n));
   }
   function workerArray(Type, view) {
     return view instanceof Type ? view : new Type(view);
@@ -29742,6 +30987,7 @@ ${ribbons}
     world.walkJoin = walkJoin;
     world.lcAt = (mx, my) => lcAt(mx, my, 0);
     world.sidewalkAt = (mx, my) => sidewalkAt(world, mx, my);
+    world.levelWalk = (mx, my) => levelWalk(world, mx, my);
     world.walkBack = (mx, my) => walkBack(world, mx, my);
     world.fenceNear = (mx, my) => {
       const reg = world.regionAt(mx, my);
@@ -29979,8 +31225,8 @@ ${ribbons}
       for (let x = x0; x < x0 + W; ) {
         const gx = Math.floor(x / LCQ), x1 = Math.min(x0 + W, (gx + 1) * LCQ), k = quadKey(x, y, 0), c2 = k >= 0 ? quadCache[0].get(k) : null;
         if (c2 && c2.data) for (let yy = y; yy < y1; yy++) {
-          const o = (yy - gy * LCQ) * LCQ - gx * LCQ;
-          out.set(c2.data.subarray(o + x, o + x1), (yy - y0) * W + x - x0);
+          const o2 = (yy - gy * LCQ) * LCQ - gx * LCQ;
+          out.set(c2.data.subarray(o2 + x, o2 + x1), (yy - y0) * W + x - x0);
         }
         x = x1;
       }
@@ -30215,8 +31461,8 @@ ${ribbons}
     }
     return false;
   }
-  function crossesWall(w, o, p, dx, dy) {
-    const sd = w[o * 4], sdp = sd + dx * w[o * 4 + 1] + dy * w[o * 4 + 2];
+  function crossesWall(w, o2, p, dx, dy) {
+    const sd = w[o2 * 4], sdp = sd + dx * w[o2 * 4 + 1] + dy * w[o2 * 4 + 2];
     return sd > 0 !== sdp > 0;
   }
   function wallsNear(x0, y0, size) {
@@ -30240,11 +31486,11 @@ ${ribbons}
     const coarseNormals = (st2) => {
       const M3 = N3 / st2 + 1, a = new Float32Array(M3 * M3 * 3);
       for (let J = 0; J < M3; J++) for (let I = 0; I < M3; I++) {
-        const i = I * st2, j = J * st2, o = (j + 1) * G + i + 1;
-        const hl = hAt(i - st2, j), hr = hAt(i + st2, j), hd = hAt(i, j - st2), hu = hAt(i, j + st2), h0 = hs2[o];
+        const i = I * st2, j = J * st2, o2 = (j + 1) * G + i + 1;
+        const hl = hAt(i - st2, j), hr = hAt(i + st2, j), hd = hAt(i, j - st2), hu = hAt(i, j + st2), h0 = hs2[o2];
         const inG = (ii, jj) => ii >= -1 && ii <= N3 + 1 && jj >= -1 && jj <= N3 + 1;
-        const l = hasAcross && inG(i - st2, j) && across2(o, o - st2), r = hasAcross && inG(i + st2, j) && across2(o, o + st2);
-        const d = hasAcross && inG(i, j - st2) && across2(o, o - st2 * G), u = hasAcross && inG(i, j + st2) && across2(o, o + st2 * G);
+        const l = hasAcross && inG(i - st2, j) && across2(o2, o2 - st2), r = hasAcross && inG(i + st2, j) && across2(o2, o2 + st2);
+        const d = hasAcross && inG(i, j - st2) && across2(o2, o2 - st2 * G), u = hasAcross && inG(i, j + st2) && across2(o2, o2 + st2 * G);
         const w = st2 * cell4;
         const dx = l && r ? 0 : l ? (hr - h0) / w : r ? (h0 - hl) / w : (hr - hl) / (2 * w);
         const dy = d && u ? 0 : d ? (hu - h0) / w : u ? (h0 - hd) / w : (hu - hd) / (2 * w);
@@ -30286,13 +31532,13 @@ ${ribbons}
           y2 = J + 1;
           w2 = 1 - a;
         }
-        const o = v * 6 + t * 3, cg = cgs && cgs[t];
+        const o2 = v * 6 + t * 3, cg = cgs && cgs[t];
         if (cg) {
           const P2 = cg.cp, c0 = (y0 * M3 + x0) * 3, c1 = (y1 * M3 + x1) * 3, c22 = (y2 * M3 + x2) * 3;
-          for (let k = 0; k < 3; k++) mor[o + k] = w0 * P2[c0 + k] + w1 * P2[c1 + k] + w2 * P2[c22 + k] - pos[v * 3 + k];
+          for (let k = 0; k < 3; k++) mor[o2 + k] = w0 * P2[c0 + k] + w1 * P2[c1 + k] + w2 * P2[c22 + k] - pos[v * 3 + k];
         } else {
           const v0 = y0 * st2 * N1 + x0 * st2, v1 = y1 * st2 * N1 + x1 * st2, v2 = y2 * st2 * N1 + x2 * st2;
-          for (let k = 0; k < 3; k++) mor[o + k] = w0 * pos[v0 * 3 + k] + w1 * pos[v1 * 3 + k] + w2 * pos[v2 * 3 + k] - pos[v * 3 + k];
+          for (let k = 0; k < 3; k++) mor[o2 + k] = w0 * pos[v0 * 3 + k] + w1 * pos[v1 * 3 + k] + w2 * pos[v2 * 3 + k] - pos[v * 3 + k];
         }
         const q0 = (y0 * M3 + x0) * 3, q1 = (y1 * M3 + x1) * 3, q2 = (y2 * M3 + x2) * 3;
         let ne = w0 * C3[q0] + w1 * C3[q1] + w2 * C3[q2], nn = w0 * C3[q0 + 1] + w1 * C3[q1 + 1] + w2 * C3[q2 + 1], nu = w0 * C3[q0 + 2] + w1 * C3[q1 + 2] + w2 * C3[q2 + 2];
@@ -30300,9 +31546,9 @@ ${ribbons}
         ne *= il;
         nn *= il;
         nu *= il;
-        morN[o] = Math.round(ne * 127);
-        morN[o + 1] = Math.round((nn * sn3 + nu * c2) * 127);
-        morN[o + 2] = Math.round((-nn * c2 + nu * sn3) * 127);
+        morN[o2] = Math.round(ne * 127);
+        morN[o2 + 1] = Math.round((nn * sn3 + nu * c2) * 127);
+        morN[o2 + 2] = Math.round((-nn * c2 + nu * sn3) * 127);
       }
     }
     let s2 = N1 * N1;
@@ -30356,39 +31602,39 @@ ${ribbons}
       off2 = new Float32Array(G * G * 2);
       wside = new Float32Array(G * G * 4);
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const mx = mx0 + (i - 1) * cell4, my = my0 + (j - 1) * cell4, o = (j * G + i) * 4;
+        const mx = mx0 + (i - 1) * cell4, my = my0 + (j - 1) * cell4, o2 = (j * G + i) * 4;
         const wl = walls ? world._wallNear(mx, my, true) : null;
         if (wl && !wl.end && wl.d <= 2 * cell4 && wl.top - wl.foot >= 0.4) {
-          wside[o] = wl.sd || -1e-3;
-          wside[o + 1] = wl.nx;
-          wside[o + 2] = wl.ny;
-          wside[o + 3] = 1;
+          wside[o2] = wl.sd || -1e-3;
+          wside[o2 + 1] = wl.nx;
+          wside[o2 + 2] = wl.ny;
+          wside[o2 + 3] = 1;
           continue;
         }
         const ds = dams ? world._damStep(mx, my, 2 * cell4) : null;
         if (ds) {
-          wside[o] = ds.sd || -1e-3;
-          wside[o + 1] = ds.nx;
-          wside[o + 2] = ds.ny;
-          wside[o + 3] = 1;
+          wside[o2] = ds.sd || -1e-3;
+          wside[o2 + 1] = ds.nx;
+          wside[o2 + 2] = ds.ny;
+          wside[o2 + 3] = 1;
         }
       }
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const o = j * G + i;
-        if (!wside[o * 4 + 3]) continue;
+        const o2 = j * G + i;
+        if (!wside[o2 * 4 + 3]) continue;
         if (quayGrid && terminal(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4)) continue;
         let across3 = false;
         for (let b = -1; b <= 1 && !across3; b++) for (let a = -1; a <= 1; a++) {
           const jj = j + b, ii = i + a;
-          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && crossesWall(wside, o, jj * G + ii, a * cell4, b * cell4)) {
+          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && crossesWall(wside, o2, jj * G + ii, a * cell4, b * cell4)) {
             across3 = true;
             break;
           }
         }
         if (!across3) continue;
-        const sd = wside[o * 4], mv = (sd > 0 ? 0.08 : -0.08) - sd;
-        off2[o * 2] = wside[o * 4 + 1] * mv;
-        off2[o * 2 + 1] = wside[o * 4 + 2] * mv;
+        const sd = wside[o2 * 4], mv = (sd > 0 ? 0.08 : -0.08) - sd;
+        off2[o2 * 2] = wside[o2 * 4 + 1] * mv;
+        off2[o2 * 2 + 1] = wside[o2 * 4 + 2] * mv;
       }
     }
     let rs = null;
@@ -30398,32 +31644,32 @@ ${ribbons}
       rs = new Int8Array(G * G);
       const re = new Float32Array(G * G), rnx = new Float32Array(G * G), rny = new Float32Array(G * G);
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const o = j * G + i;
-        re[o] = NaN;
-        if (off2[o * 2] || off2[o * 2 + 1]) continue;
-        if (quayGrid && wside && wside[o * 4 + 3] && terminal(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4)) continue;
+        const o2 = j * G + i;
+        re[o2] = NaN;
+        if (off2[o2 * 2] || off2[o2 * 2 + 1]) continue;
+        if (quayGrid && wside && wside[o2 * 4 + 3] && terminal(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4)) continue;
         const e = world.nearestRoad(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4), nr = world._nr;
         if (!(e < 40) || nr.road < 0 || nr.reg.rCls[nr.road] >= 18) continue;
-        re[o] = e - 0.6;
-        rnx[o] = nr.side * nr.ty;
-        rny[o] = -nr.side * nr.tx;
-        rs[o] = re[o] > 0 ? 1 : -1;
+        re[o2] = e - 0.6;
+        rnx[o2] = nr.side * nr.ty;
+        rny[o2] = -nr.side * nr.tx;
+        rs[o2] = re[o2] > 0 ? 1 : -1;
       }
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const o = j * G + i, e = re[o];
+        const o2 = j * G + i, e = re[o2];
         if (!(Math.abs(e) < 0.71 * cell4)) continue;
         let across3 = false;
         for (let b = -1; b <= 1 && !across3; b++) for (let a = -1; a <= 1; a++) {
           const jj = j + b, ii = i + a, q2 = jj * G + ii;
-          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && rs[q2] && rs[q2] !== rs[o]) {
+          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && rs[q2] && rs[q2] !== rs[o2]) {
             across3 = true;
             break;
           }
         }
         if (!across3) continue;
         const mv = (e > 0 ? 0.02 : -0.02) - e;
-        off2[o * 2] = rnx[o] * mv;
-        off2[o * 2 + 1] = rny[o] * mv;
+        off2[o2 * 2] = rnx[o2] * mv;
+        off2[o2 * 2 + 1] = rny[o2] * mv;
       }
     }
     const hs2 = new Float32Array(G * G);
@@ -30431,9 +31677,9 @@ ${ribbons}
     for (let j = 0; j < G; j++) {
       const my = my0 + (j - 1) * cell4;
       for (let i = 0; i < G; i++) {
-        const o = j * G + i;
-        const h = sea ? 0 : off2 ? world.groundH(mx0 + (i - 1) * cell4 + off2[o * 2], my + off2[o * 2 + 1], carve, !realBuildings) : world.groundH(mx0 + (i - 1) * cell4, my, carve, !realBuildings);
-        hs2[o] = h;
+        const o2 = j * G + i;
+        const h = sea ? 0 : off2 ? world.groundH(mx0 + (i - 1) * cell4 + off2[o2 * 2], my + off2[o2 * 2 + 1], carve, !realBuildings) : world.groundH(mx0 + (i - 1) * cell4, my, carve, !realBuildings);
+        hs2[o2] = h;
         if (h < hmin) hmin = h;
         if (h > hmax) hmax = h;
       }
@@ -30465,33 +31711,33 @@ ${ribbons}
     let v = 0;
     const N1 = N3 + 1;
     const nrm = new Float32Array(N1 * N1 * 3);
-    const across2 = (o, p) => wside && wside[o * 4 + 3] && crossesWall(wside, o, p, (p % G - o % G) * cell4, (Math.floor(p / G) - Math.floor(o / G)) * cell4) || rs && rs[o] && rs[p] && rs[o] !== rs[p];
+    const across2 = (o2, p) => wside && wside[o2 * 4 + 3] && crossesWall(wside, o2, p, (p % G - o2 % G) * cell4, (Math.floor(p / G) - Math.floor(o2 / G)) * cell4) || rs && rs[o2] && rs[p] && rs[o2] !== rs[p];
     for (let j = 0; j <= N3; j++) {
       const my = my0 + j * cell4;
       for (let i = 0; i <= N3; i++) {
-        const o = (j + 1) * G + i + 1;
+        const o2 = (j + 1) * G + i + 1;
         let dx, dy;
         if (!wside && !rs) {
-          dx = (hs2[o + 1] - hs2[o - 1]) / (2 * cell4);
-          dy = (hs2[o + G] - hs2[o - G]) / (2 * cell4);
+          dx = (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell4);
+          dy = (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell4);
         } else {
-          const l = across2(o, o - 1), r = across2(o, o + 1), d = across2(o, o - G), u = across2(o, o + G);
-          dx = l && r ? 0 : l ? (hs2[o + 1] - hs2[o]) / cell4 : r ? (hs2[o] - hs2[o - 1]) / cell4 : (hs2[o + 1] - hs2[o - 1]) / (2 * cell4);
-          dy = d && u ? 0 : d ? (hs2[o + G] - hs2[o]) / cell4 : u ? (hs2[o] - hs2[o - G]) / cell4 : (hs2[o + G] - hs2[o - G]) / (2 * cell4);
+          const l = across2(o2, o2 - 1), r = across2(o2, o2 + 1), d = across2(o2, o2 - G), u = across2(o2, o2 + G);
+          dx = l && r ? 0 : l ? (hs2[o2 + 1] - hs2[o2]) / cell4 : r ? (hs2[o2] - hs2[o2 - 1]) / cell4 : (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell4);
+          dy = d && u ? 0 : d ? (hs2[o2 + G] - hs2[o2]) / cell4 : u ? (hs2[o2] - hs2[o2 - G]) / cell4 : (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell4);
         }
         const il = 1 / Math.hypot(dx, dy, 1);
         const k = (j * N1 + i) * 3;
         nrm[k] = -dx * il;
         nrm[k + 1] = -dy * il;
         nrm[k + 2] = il;
-        const ox = off2 ? off2[o * 2] : 0, oy = off2 ? off2[o * 2 + 1] : 0;
-        put2(v++, mx0 + i * cell4 + ox, my + oy, hs2[o], nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+        const ox = off2 ? off2[o2 * 2] : 0, oy = off2 ? off2[o2 * 2 + 1] : 0;
+        put2(v++, mx0 + i * cell4 + ox, my + oy, hs2[o2], nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
       }
     }
     const edge = (i, j) => {
-      const o = (j + 1) * G + i + 1, k = (j * N1 + i) * 3;
-      const ox = off2 ? off2[o * 2] : 0, oy = off2 ? off2[o * 2 + 1] : 0;
-      put2(v++, mx0 + i * cell4 + ox, my0 + j * cell4 + oy, hs2[o] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+      const o2 = (j + 1) * G + i + 1, k = (j * N1 + i) * 3;
+      const ox = off2 ? off2[o2 * 2] : 0, oy = off2 ? off2[o2 * 2 + 1] : 0;
+      put2(v++, mx0 + i * cell4 + ox, my0 + j * cell4 + oy, hs2[o2] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
     };
     for (let i = 0; i <= N3; i++) edge(i, 0);
     for (let i = 0; i <= N3; i++) edge(i, N3);
@@ -30562,8 +31808,8 @@ ${ribbons}
       const acrossC = (q2, p, I, J, a, b) => {
         if (sd[q2] && sd[p] && sd[q2] !== sd[p]) return true;
         if (!wl || !wside) return false;
-        const o = childO(I, J), o2 = childO(I + a, J + b);
-        return o >= 0 && o2 >= 0 && !!wside[o * 4 + 3] && crossesWall(wside, o, o2, a * cc, b * cc);
+        const o2 = childO(I, J), o22 = childO(I + a, J + b);
+        return o2 >= 0 && o22 >= 0 && !!wside[o2 * 4 + 3] && crossesWall(wside, o2, o22, a * cc, b * cc);
       };
       const nrm2 = new Float32Array((M3 + 1) * (M3 + 1) * 3);
       for (let J = 0; J <= M3; J++) for (let I = 0; I <= M3; I++) {
@@ -30583,16 +31829,18 @@ ${ribbons}
     const brad = Math.hypot(bx1 - bx0, by1 - by0, bz1 - bz0) / 2;
     let road = null, roadK = null;
     const T = level >= 8 ? 96 : 192;
-    const _cx2 = { e: 0, big: false, hw: 0 };
+    const _cx2 = { e: 0, big: false, hw: 0, stop: 0, turn: 1 };
     const junField = (jun, kk, mx, my, hw, JM, cx2) => {
       if (!cx2) cx2 = world.crossingAt(mx, my, _cx2);
       const ej = Math.max(cx2.e, -1.5), tx = world._nr.tx, ty = world._nr.ty;
-      let all2 = -1.5;
-      if (ej > -1.5) {
-        let stop = cx2.big;
-        for (let i = 0; i < JM.sig.length && !stop; i += 2) if (Math.hypot(JM.sig[i] - mx, JM.sig[i + 1] - my) < 30) stop = true;
-        if (stop) all2 = ej;
+      let all2 = cx2.stop;
+      if (ej > all2) {
+        for (let i = 0; i < JM.sig.length; i += 2) if (Math.hypot(JM.sig[i] - mx, JM.sig[i + 1] - my) < 30) {
+          all2 = ej;
+          break;
+        }
       }
+      all2 = Math.max(all2 + 0.5, -1.5);
       for (let i = 0; i < JM.cw.length; i += 4) {
         const ux = JM.cw[i + 2], uy = JM.cw[i + 3];
         if (Math.abs(ux * tx + uy * ty) < 0.8) continue;
@@ -30732,15 +31980,14 @@ ${ribbons}
             data[k + 1] = toHalf(notSt && nr.road !== nr.reg.frenchRiver ? nr.hw + 8e-3 * (nr.road & 7) : pw);
             data[k + 2] = cyc(canon * (nr.s + (notSt ? 0 : dashOff(nr.reg)[nr.road])) / DASH);
             data[k + 3] = toHalf(Math.atan2(canon * nr.cy, canon * nr.cx));
-            if (!notSt) tone[(b * T + a) * 4] = Math.round(toneAt(nr.reg, nr.road, nr.s - nr.reg.cum[nr.reg.rStart[nr.road]]));
             const kk = (b * T + a) * 4;
             kind[kk] = roadKind(nr.reg, nr.road);
             let ue = Math.abs(nr.u - (nr.d - nr.hw)) < 1e-4 ? nd - pw : Math.min(nr.u, nd - pw);
             if (notSt) ue = frenchRiverPaint(nr, ue);
             const cxr = !notSt && e < 8 ? world.crossingAt(mx, my, _cx2) : null;
+            if (!notSt) tone[kk] = Math.round(cxr && cxr.over >= 0 ? toneAt(nr.reg, cxr.over, cxr.overS) : toneAt(nr.reg, nr.road, nr.s - nr.reg.cum[nr.reg.rStart[nr.road]]));
             if (cxr && cxr.e > -12) {
-              const r = clamp2(3 + 0.5 * Math.min(pw, cxr.hw), 4, 9), a0 = nd - pw, b0 = -cxr.e;
-              const ru = Math.max(r, Math.min(a0, b0)) - Math.hypot(Math.max(r - a0, 0), Math.max(r - b0, 0));
+              const ru = cornerEdge(nd - pw, cxr, pw);
               if (ru < ue) ue = ru;
             }
             kind[kk + 1] = Math.round(clamp2((ue + 1.5) / 6, 0, 1) * 255);
@@ -31117,8 +32364,8 @@ ${ribbons}
         h.extents = houseExtents(h);
         if (trim3) prepareFacade(h, msg.center, msg.my);
       }
-      for (const key3 of ["pos", "nor", "uv", "w", "m", "c", "k", "idx", "j", "t", "l", "dd", "extents", "trim", "trimOrigins", "carpentry"]) {
-        if (h[key3]) buffers.push(h[key3].buffer);
+      for (const key4 of ["pos", "nor", "uv", "w", "m", "c", "k", "idx", "j", "t", "l", "dd", "extents", "trim", "trimOrigins", "carpentry"]) {
+        if (h[key4]) buffers.push(h[key4].buffer);
       }
     }
     postMessage(msg, buffers);
@@ -31333,7 +32580,8 @@ ${ribbons}
         cz,
         (my0 + s2 / 2) / R,
         reg,
-        adjacentPlans(reg, cell5.cx, cell5.cy)
+        adjacentPlans(reg, cell5.cx, cell5.cy),
+        cornerWalks(world, reg, mx0, my0, s2)
       ) : null;
       const msg = { type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, house: t, data: new Float32Array(0), stride: 1 };
       sendSolid(msg, q.trim);
@@ -31412,17 +32660,17 @@ ${ribbons}
         const n = farBoxes(world, list2, k, reg, 0, 0, 0, out);
         if (!n) continue;
         for (let i = 0; i < n; i++) {
-          const o = i * 17;
-          P2[0] = out[o];
-          P2[1] = out[o + 1];
-          P2[2] = out[o + 2];
+          const o2 = i * 17;
+          P2[0] = out[o2];
+          P2[1] = out[o2 + 1];
+          P2[2] = out[o2 + 2];
           uncyl(P2, M3);
           const fx = M3[0], fy = M3[1], fz = M3[2];
-          P2[0] = out[o + 12];
-          P2[1] = out[o + 13];
-          P2[2] = out[o + 14];
+          P2[0] = out[o2 + 12];
+          P2[1] = out[o2 + 13];
+          P2[2] = out[o2 + 14];
           uncyl(P2, M3);
-          rec2.push(list2[k + 14], n, fx, fy, fz, out[o + 3], out[o + 4], out[o + 5], out[o + 6], out[o + 7], out[o + 8], out[o + 9], out[o + 10], out[o + 11], M3[0], M3[1], M3[2], out[o + 15], out[o + 16]);
+          rec2.push(list2[k + 14], n, fx, fy, fz, out[o2 + 3], out[o2 + 4], out[o2 + 5], out[o2 + 6], out[o2 + 7], out[o2 + 8], out[o2 + 9], out[o2 + 10], out[o2 + 11], M3[0], M3[1], M3[2], out[o2 + 15], out[o2 + 16]);
         }
       }
     }
