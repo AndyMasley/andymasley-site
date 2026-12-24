@@ -18101,7 +18101,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var STONE565 = STONE.map(c5653);
   function blockTrim(add6, q) {
     const look2 = blockLook(q.seed), nb = blockBays(q.len, q.seed, q.spacing, q.rear), bw = q.len / nb, stone3 = STONE565[look2.stone];
-    const metal5 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span9 = q.hi - q.lo;
+    const metal5 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span10 = q.hi - q.lo;
     const { half: half4, sill: sill3, head: head2 } = blockPane(bw, q.fh), k = corniceSize(q.top);
     for (let fl = first; fl < Math.min(q.floors, 6); fl++) {
       const base3 = q.found + fl * q.fh, low = base3 + sill3, top5 = base3 + head2;
@@ -18123,8 +18123,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
       if (q.wood || q.rear) continue;
-      if (look2.belt === 1) add6(mid3, span9, low - 0.15, low - 0.02, 0.1, 9, stone3);
-      else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add6(mid3, span9, base3 - 0.13, base3 + 0.09, 0.07, 9, stone3);
+      if (look2.belt === 1) add6(mid3, span10, low - 0.15, low - 0.02, 0.1, 9, stone3);
+      else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add6(mid3, span10, base3 - 0.13, base3 + 0.09, 0.07, 9, stone3);
     }
     if (!q.cornice || look2.top !== 0 && !q.wood) return;
     const step6 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step6);
@@ -24187,6 +24187,120 @@ vec2 mapUnder(vec3 P) {
 `
   );
 
+  // src/field_relief.js
+  var FIELD_RELIEF = (
+    /* glsl */
+    `
+uniform vec2 uRowStand;     // radius of the geometry on this tile, how much has grown in
+float fieldGrowth(vec3 photograph) {
+  return smoothstep(.025,.14,(photograph.g-max(photograph.r,photograph.b))/max(photograph.g,.006));
+}
+
+// A swath of leaves overhead. Seen obliquely, each row covers a little
+// more of the soil behind it. Apply the same projection from the lamp
+// for shade. Stop at full cover before a grazing ray can skip a row.
+float bedMask(float x,float w,float span,float shift) {
+  float d=min(.996,span+abs(shift));
+  return stripes(x+.5*(d+shift),max(.031,w),d);
+}
+vec3 fieldRelief(int code,vec2 m,vec2 ml,vec3 photograph,vec3 flatLand,
+                 vec4 diff,vec3 eye,vec3 ray,float dist) {
+  int g=code>>4;
+  bool row=g==2||g==3||g==9||g==11;
+  float reach=(1.-smoothstep(320.,675.,dist))*surfaceDaylight()*(1.-uWinter);
+  if(reach<.001||!(row||g==0||g==6||g==4||g==5))return flatLand;
+  float a=float(code&15)*.19634954085;
+  vec2 d=vec2(cos(a),sin(a)),n=vec2(-d.y,d.x);
+  float u=dot(m,n),v=dot(m,d);
+  // Use the projected screen footprint. The width across a row can
+  // stay tiny when the footprint along it is several metres.
+  float du=max(.012,abs(dot(n,diff.xy))+abs(dot(n,diff.zw)));
+  float dv=max(.012,abs(dot(d,diff.xy))+abs(dot(d,diff.zw)));
+  float px=max(du,dv);
+  float high=1.-smoothstep(.095,.45,px);
+  float tuft=vnoise(vec2(u*1.24,v*.57)+5.3)-.5;
+  float drift=vnoise(vec2(u*.25,v*.086)+1.45)-.5;
+  float grain=0.,chip=0.;
+  if(high>.001) {
+    grain=high*(fineNoise(ml,287.,37)-.5);
+    chip=(1.-smoothstep(.025,.12,px))*(fineNoise(ml,1040.,28)-.5);
+  }
+  if(!row) {
+    // Cut grass settles differently across a swath. The bend and
+    // brightness vary continuously along the direction of the mower.
+    float grainK=g==4?.43:g==5?.20:.17;
+    vec3 c=flatLand;
+    if(g==0||g==6) {
+      float period=g==0?7.2:3.6;
+      float p=(u+.45*drift+.09*tuft)/period,w=du/period;
+      float lean=bands(p,w)*(1.-smoothstep(.46,1.3,w));
+      float straw=stripes(p*2.+.034,w*2.,.069)-.069;
+      float comb=(stripes(p*19.+.23*tuft,w*19.,.41)-.41)*(1.-smoothstep(.2,.7,du));
+      float glint=dot(eye.xy-ray.xy,n);
+      c=photograph*(1.+(.052+.042*glint)*lean+.085*straw+.095*comb);
+    }
+    return mix(flatLand,c*(1.+grainK*tuft+.13*drift+.28*grain+.24*chip),reach);
+  }
+  float pitch=g==9?3.:g==2?.76:.91;
+  float h=g==9?1.05:g==2?1.91:g==3?.44:.36;
+  float width=g==9?.43:g==2?.76:g==3?.61:.66;
+  float growth=fieldGrowth(photograph);
+  float w=du/pitch;
+  float scale=max(.007,min(length(diff.xy),length(diff.zw)));
+  float blades=0.,sunlit=0.;
+  if(scale<.53&&px<4.8) {
+    // The tops of the rows break up the long edges even where the
+    // furrows are nearly end-on. Filter the mottling at two sizes.
+    float shortK=1.-smoothstep(.13,.53,scale);
+    float fineK=(1.-smoothstep(.06,.24,scale))*(1.-smoothstep(.48,1.7,px));
+    float crown=vnoise(vec2(u*2.72,v*2.15)+.26*drift)-.5;
+    float folds=fineNoise(ml,346.,153)-.5;
+    blades=.74*shortK*crown*(1.-smoothstep(.94,4.8,px))+.77*fineK*folds;
+    sunlit=.24*blades*dot(n,ray.xy)+.092*tuft;
+  }
+  vec3 canopy=photograph*(1.+.122*drift+.18*tuft+blades+sunlit);
+  if(w>2.2)return mix(flatLand,mix(photograph*(1.+.09*drift),canopy,growth),reach);
+  float resolved=1.-smoothstep(.48,1.65,w);
+  float run=(1.-smoothstep(.24,1.25,dv));
+  float f=u/pitch;
+  float rowNum=floor(f+.5);
+  float stem=vnoise(vec2(v*1.91,rowNum*1.7))-.5;
+  float irregular=.094*drift+.046*tuft+.092*grain+.052*blades;
+  f+=irregular*(g==2?.35:1.);
+  float vigor=mix(.69,1.15,smoothstep(-.41,.13,tuft+.37*drift+.25*stem*run));
+  float span=clamp(width*vigor+(.21*stem*run+.18*grain+.14*chip)*resolved,.22,.89);
+  float viewU=dot(eye.xy,n)/max(.075,eye.z),lightU=dot(ray.xy,n)/max(.12,ray.z);
+  float rise=h*vigor*(.76+.17*tuft)/pitch;
+  float can=bedMask(f,w+.061,span,viewU*rise);
+  float shade=bedMask(f+.09*grain,w+.17,span*.89,lightU*rise);
+  float crest=cos(6.2831853*(f+.145*tuft))*resolved;
+  float ridge=sin(6.2831853*f)*dot(n,ray.xy)*resolved;
+  float rill=(.11*crest+.15*ridge)*(.65+.35*high);
+  float tilth=1.+rill+.16*drift+.21*tuft+.21*grain+.14*chip;
+  vec3 bare=photograph*tilth;
+  // Small dark hollows under the stems remain in diffuse light.
+  float stemAO=bedMask(f,w+.18,.37,0.);
+  vec3 soil=FIELD_SOIL*vec3(1.,.90,.83)*tilth*(1.-.31*shade-.22*stemAO);
+  vec3 leaves=max((photograph-(1.-width)*FIELD_SOIL*.51)/width,photograph*.6);
+  leaves*=1.+.19*tuft+.24*run*stem+.47*grain+.36*chip+.08*ridge;
+  // When the sightline crosses many rows, return to the photograph's
+  // mean. A near-horizontal view should never reveal a striped plane.
+  float deep=smoothstep(.33,1.85,abs(viewU*rise));
+  float open=1.-.72*deep;
+  vec3 visible=mix(canopy,mix(soil,leaves*(1.+.74*blades),can),open);
+  vec3 growing=mix(canopy,visible,resolved);
+  if(uRowStand.x>0. && g!=2) {
+    float nearBed=uRowStand.y*(1.-smoothstep(.49*uRowStand.x,.95*uRowStand.x,dist));
+    float altitude=abs(eye.z)*dist;
+    nearBed*=mix(1.,.23,smoothstep(2.6,12.,altitude));
+    nearBed*=1.-smoothstep(6.,.93*uRowStand.x,dist);
+    growing=mix(growing,soil*1.14,nearBed);
+  }
+  return mix(flatLand,mix(bare,growing,growth),reach);
+}
+`
+  );
+
   // src/iron_finish.js
   var IRON_VS = (
     /* glsl */
@@ -25968,8 +26082,8 @@ float trailSurface(inout vec3 alb,vec3 rel,float room,float exposed,out float he
     [449, 249, 288, 156, 0.79]
   ].map(([x2, y2, a, b2, r]) => {
     const p = grid([x2, y2]), q = grid([a, b2]);
-    const dx3 = q[0] - p[0], dy3 = q[1] - p[1], span9 = Math.hypot(dx3, dy3);
-    return [...p, dx3 / span9, dy3 / span9, span9, r];
+    const dx3 = q[0] - p[0], dy3 = q[1] - p[1], span10 = Math.hypot(dx3, dy3);
+    return [...p, dx3 / span10, dy3 / span10, span10, r];
   });
   var inside = ({ edges }, x2, y2) => Math.min(...edges.map(([a, b2, c2]) => a * x2 + b2 * y2 + c2));
   function walkDistance(x2, y2) {
@@ -34528,6 +34642,7 @@ float pulseInt(float x, float d) { return floor(x) * d + min(fract(x), d); }
 float stripes(float x, float w, float d) { w = max(w, 1e-3); return (pulseInt(x + 0.5 * w, d) - pulseInt(x - 0.5 * w, d)) / w; }
 // across a set of stripes of period 1 at x: a square wave of +1 and -1, averaged over the pixel w
 float bands(float x, float w) { return 2.0 * stripes(x, w, 0.5) - 1.0; }
+${FIELD_RELIEF}
 vec3 fieldPattern(int code, vec2 m, vec3 col, vec2 fwm) {
   int g = code >> 4;
   float an = float(code & 15) * 0.19634954;
@@ -34607,6 +34722,7 @@ void main() {
   vec2 m = vMap;                                    // absolute map metres (east, north)
   vec2 ml = uTex0 + vLoc;                           // ... modulo 48 m, exact: for fineNoise
   vec2 fwm = fwidth(vLoc);
+  vec4 farmDiff = vec4(dFdx(vLoc),dFdy(vLoc));
   float fp = max(length(fwm), 0.02);                // pixel footprint on the ground (m), long axis
   float fpn = max(min(length(dFdx(vLoc)), length(dFdy(vLoc))), 0.02);   // ... and its short axis (keeps lines thin at grazing angles)
 
@@ -35375,7 +35491,13 @@ ${APRON_EDGE}
     }
   }
   if (fcode >= 0) {
-    land = mix(land, fieldPattern(fcode, m, land, fwm), kLc);
+    vec3 planted = fieldPattern(fcode, m, land, fwm);
+    if (uSunCol.r > .06 && uWinter < 1. && dist < 675.) {
+      vec3 ray=normalize(uSunPos-P);
+      planted=fieldRelief(fcode,m,ml,land,planted,farmDiff,vec3(V.x,dot(V,north),dot(V,up)),
+                          vec3(ray.x,dot(ray,north),dot(ray,up)),dist);
+    }
+    land = mix(land, planted, kLc);
     // where the corn stands in 3D round the camera, seen from among its stalks (the camera no higher than its tassels
     // above this ground), the ground is the soil in its shade; from above it, the rows' leaves fill in between the plants
     if (uPlants3D > 0.5 && (fcode >> 4) == 2) {
@@ -35577,6 +35699,12 @@ ${FRONT_WALK}
     det = mix(det, vec3(1.0), max(sand, steep * 0.8));
     det = mix(det, mix(dS, vec3(1.0), surfSoft * paved), max(max(shoulder * 0.7, paved * dirt), bed * 0.8));
     det = mix(det, dS, lcSoil);
+    // Tilled soil has fine grains and low ridges. The green texture
+    // of standing grass stands out in the gaps under broad leaves.
+    if (fcode>=0 && ((fcode>>4)==3||(fcode>>4)==9||(fcode>>4)==11)) {
+      float earth=surfaceDaylight()*(1.-uWinter);
+      det=mix(det,vec3(.78+.22*clamp(dot(det,vec3(.22,.65,.13)),.13,2.)),earth);
+    }
     det = mix(det, dV, gravelBare);
     det = mix(det, dA, lcPave);                                         // (paving is asphalt throughout, as its colour above)
     det = mix(det, mix(dA, vec3(1.0), surfHard), paved * (1.0 - dirt));
@@ -47526,8 +47654,8 @@ void main(){
   var W = 512;
   var H = 64;
   function letter(g, name, w, h, ci, seed2) {
-    const span9 = H * w / h;
-    g.scale(W / span9, 1);
+    const span10 = H * w / h;
+    g.scale(W / span10, 1);
     const serif = ci === 0 || ci === 3 || ci === 6;
     const title = seed2 % 5 === 0 && name.length > 6;
     const font = serif ? 'Georgia, "Times New Roman", serif' : '"Helvetica Neue", Arial, sans-serif';
@@ -47538,7 +47666,7 @@ void main(){
     g.letterSpacing = title ? "0.35px" : serif ? "2px" : "1.15px";
     const text3 = (title ? name : name.toUpperCase()).replace(/\u200b/g, "");
     const bounds = g.measureText(text3);
-    const maxW = span9 - Math.max(0.102 * span9, 24);
+    const maxW = span10 - Math.max(0.102 * span10, 24);
     const height2 = bounds.actualBoundingBoxAscent + bounds.actualBoundingBoxDescent || 38;
     let lines2 = [text3], weight3 = Infinity;
     if (bounds.width > 1.58 * maxW) for (let i = 1; i < text3.length - 1; i++) {
@@ -47552,7 +47680,7 @@ void main(){
     }
     const sy3 = lines2.length === 1 ? Math.min(1.15, 37 / height2) : 0.5;
     const sx3 = lines2.length === 1 ? Math.min(sy3 * 1.1, maxW / bounds.width) : Math.min(0.57, maxW / weight3);
-    g.translate(span9 * 0.5, H * 0.5);
+    g.translate(span10 * 0.5, H * 0.5);
     g.scale(sx3, sy3);
     for (let i = 0; i < lines2.length; i++) {
       const measure = g.measureText(lines2[i]);
@@ -47588,6 +47716,424 @@ void main(){
     Object.assign(mat.defaultAttributeValues, base3.defaultAttributeValues);
     return mat;
   }
+
+  // src/row_leaves.js
+  function rowLeafMesh(detail) {
+    const xyz2 = [], uv2 = [], n6 = [], indices = [];
+    const v2 = (x2, y2, z, s31, t, face4) => {
+      xyz2.push(x2, y2, z);
+      uv2.push(s31, t);
+      n6.push(...face4);
+      return xyz2.length / 3 - 1;
+    };
+    const leaves2 = detail ? 8 : 5;
+    for (let i = 0; i < leaves2; i++) {
+      let edge8 = function(t, side4, w) {
+        const d = extent * t * (0.65 + 0.35 * t), dh = extent * (0.65 + 0.7 * t);
+        const z = lift * t - droop * t * t - 0.058 + (0.081 * Math.sin(11 * t + ph2 + side4 * 0.6) + 0.02) * Math.abs(side4) * w;
+        const dz = lift - 2 * droop * t;
+        const off = breadth * (w * side4 * (1 + 0.092 * Math.cos(ph2 * 4 + side4 + 8 * t)) + 0.24 * Math.sin(ph2 * 3.5) * t * t);
+        const curl = side4 * w * (0.34 - 0.7 * Math.sin(11 * t + ph2 + side4 * 0.6));
+        return v2(c2 * d - s31 * off, s31 * d + c2 * off, z, -side4 * w, t, [-c2 * dz - s31 * curl, -s31 * dz + c2 * curl, dh]);
+      };
+      const a = 2.399963 * (i + (detail ? 5 : 0));
+      const c2 = Math.cos(a), s31 = Math.sin(a);
+      const ph2 = (i + (detail ? 5 : 0)) % 5;
+      const tilt = detail ? i < 4 ? 0.14 + 0.061 * i : 0.44 + 0.134 * (i - 4) : 0.23 + 0.122 * ph2;
+      const extent = 0.97 - 0.47 * tilt;
+      const lift = 1.6 + 0.28 * tilt;
+      const droop = 1.47 - 0.69 * tilt;
+      const breadth = (0.314 - 0.13 * tilt) * (detail ? 1.07 : 1.13);
+      let b2 = edge8(0, 0, 0);
+      if (!detail) {
+        const l2 = edge8(0.385, -1, 0.72), r2 = edge8(0.385, 1, 0.72);
+        const q = edge8(0.75, -1, 0.92), p = edge8(0.75, 1, 0.92), end2 = edge8(1, 0, 0);
+        indices.push(b2, r2, l2, l2, r2, q, q, r2, p, q, p, end2);
+        continue;
+      }
+      let l = b2, r = b2;
+      for (const [t, w] of [[0.22, 0.18], [0.37, 0.6], [0.54, 1], [0.66, 0.94], [0.79, 0.91], [0.914, 0.59], [0.966, 0.322]]) {
+        const a2 = edge8(t, -1, w), q = edge8(t, 0, w), p = edge8(t, 1, w);
+        if (l !== b2) indices.push(l, b2, a2, b2, r, p);
+        indices.push(a2, b2, q, b2, p, q);
+        l = a2;
+        r = p;
+        b2 = q;
+      }
+      const tip = edge8(1, 0, 0);
+      indices.push(l, b2, tip, b2, r, tip);
+    }
+    const g = new Yt();
+    g.setAttribute("position", new At(xyz2, 3));
+    g.setAttribute("normal", new At(n6, 3));
+    g.setAttribute("uv", new At(uv2, 2));
+    g.setIndex(indices);
+    return g;
+  }
+  var ROW_VS = (
+    /* glsl */
+    `
+precision highp sampler2DArray;
+${ATMOS}
+uniform sampler2DArray uAerNear;
+uniform vec2 uAerBlock,uAer0Block;
+uniform vec4 uAerOk,uAerCol;
+uniform float uAer0Ok[16],uAutumn,uWind;
+uniform float rowReach,rowClock;
+attribute float planted;
+attribute vec4 sprout;            // relative to the terrain origin, scale
+attribute vec4 variety;           // E/N metres, turn, seed
+varying vec3 vRel,vLeaf,vFace;
+varying vec4 vRib;
+
+// Read only a resident cell. In the moving 4x4 atlas a slot can
+// contain the other end of the state until its replacement arrives.
+vec3 rowPhoto(vec2 xy) {
+  vec2 rg=xy/(6.2831853*RC/16.);
+  vec2 tile=rg*4.,b=tile-uAer0Block,s=mod(floor(tile),4.);
+  float ring=min(min(b.x,b.y),min(4.-b.x,4.-b.y));
+  vec3 c=vec3(.073,.118,.042);
+  vec2 z=rg-uAerBlock,t=mod(floor(rg),2.);
+  if(ring<=.17 || uAer0Ok[int(s.x+4.*s.y+.5)]<.999) {
+    float coarse=min(min(z.x,z.y),min(2.-z.x,2.-z.y));
+    if(coarse>.001) {
+      float f=uAerOk[int(t.x+t.y*2.+.5)]*smoothstep(.001,.0679,coarse);
+      if(f>.001)c=mix(c,max(vec3(0.),textureLod(uAerNear,vec3(rg*.5,0.),0.).rgb*uAerCol.x+uAerCol.yzw),f);
+    }
+  }
+  float nearPhoto=uAer0Ok[int(s.x+4.*s.y+.5)]*smoothstep(.001,.17,ring);
+  if(nearPhoto>.001)c=mix(c,max(vec3(0.),textureLod(uAerNear,vec3(rg,1.),0.).rgb*uAerCol.x+uAerCol.yzw),nearPhoto);
+  return c;
+}
+void main() {
+  vec3 base=(modelMatrix*vec4(sprout.xyz,1.)).xyz;
+  float d=length(base),seed=variety.w;
+  float fade=(1.-smoothstep(.38*rowReach,rowReach*(.86+.14*seed),d))*smoothstep(0.,.52,rowClock-planted);
+  if(fade<.001){ gl_Position=vec4(2.,2.,2.,1.); return; }
+  vec3 src=rowPhoto(variety.xy);
+  // Harvested or freshly ploughed in the photographs. Break the
+  // transition to living green plant by plant over a few metres.
+  float green=(src.g-max(src.r,src.b))/max(.006,src.g);
+  float growth=smoothstep(.024,.151,green+.049*(seed-.5));
+  if(growth<.004){ gl_Position=vec4(2.,2.,2.,1.); return; }
+  float height=sprout.w*fade*growth*(1.-.29*uAutumn);
+  vec3 up=vec3(0.,-normalize((uCam+base).yz)),north=vec3(0.,up.z,-up.y);
+  float turn=variety.z;
+  vec2 axis=vec2(cos(turn),sin(turn));
+  mat2 spin=mat2(axis,vec2(-axis.y,axis.x));
+  float t=uv.y;
+  vec2 p=spin*position.xy;
+  float curl=sin(turn*5.3+position.x*3.25+position.y*10.+seed*19.);
+  float arc=sin(seed*23.14+position.y*6.21+position.x*3.4);
+  p.x*=.87+.38*fract(seed*7.94);
+  p.y*=.88+.34*fract(seed*17.3);
+  p+=vec2(-p.y,p.x)*(.22*arc*t+.048*curl);
+  p+=vec2(.172*arc,-.19*curl)*position.z;
+  vec2 gust=vec2(.074,.054);
+  float phase=uTime*1.71+dot(mod(variety.xy,512.),vec2(.17180585,.07363108));
+  float wind=uWind*(.46+.41*sin(phase)+.17*sin(phase*2.+seed*4.6)+.11*sin(4.8*uTime+turn));
+  p+=gust*(wind*1.4+.26*(seed-.5))*t*t;
+  float lift=position.z*(.87+.32*fract(seed*11.27)+.083*arc)+
+       .12*t*t*sin(turn+position.x*7.3-position.y*9.4)+.045*t*t*wind+.039*t*curl;
+  vRel=base+height*(vec3(p.x,0.,0.)+north*p.y+up*lift);
+  vec2 n=spin*normal.xy+vec2(curl,arc)*.14;
+  vFace=normalize(vec3(n.x,0.,0.)+north*n.y+up*max(.16,normal.z-wind*.14*t));
+  vec3 hue=mix(vec3(.48,1.,.34),vec3(.818,1.,.51),fract(seed*17.32));
+  vLeaf=mix(hue*clamp(src.g,.05,.187),clamp(src,vec3(.022),vec3(.204)),.215);
+  vLeaf=mix(vLeaf,vLeaf.g*vec3(1.15,.79,.26),uAutumn*(.24+.61*seed));
+  vLeaf*=(.86+.29*seed)*(.68+.55*smoothstep(0.,.75,position.z));
+  vLeaf=mix(vLeaf,src,.67*smoothstep(23.,57.,d));
+  vRib=vec4(uv,seed,position.z);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}
+`
+  );
+  var ROW_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+varying vec3 vRel,vLeaf,vFace;
+varying vec4 vRib;
+void main(){
+  float t=vRib.y,s=abs(vRib.x),w=max(.005,fwidth(vRib.x));
+  float rib=1.-smoothstep(.026*(1.-t),.067*(1.-t)+w,s);
+  float thin=1.-smoothstep(.018,.11,w);
+  float side=abs(fract(t*8.25-.59*s-.74*s*s+vRib.z*4.+.071*sin(t*21.))-.5);
+  float veins=(1.-smoothstep(.031,.12+1.6*w,side))*thin;
+  float margin=smoothstep(.74,1.,s)*thin;
+  float fleck=thin*(.17*sin(49.*t+5.3*vRib.z)*cos(vRib.x*25.-17.*t)+.17*sin(side*34.));
+  vec3 leaf=vLeaf*(1.+.19*veins+.27*margin+.38*fleck);
+  leaf*=mix(vec3(.82,.94,.90),vec3(1.09,1.04,.75),smoothstep(.06,1.,s));
+  leaf=mix(leaf,vec3(.20,.258,.076),.65*rib*thin);
+  vec3 absP=uCam+vRel,up=vec3(0.,-normalize(absP.yz)),N=normalize(vFace);
+  vec3 Ld=normalize(uSunPos-absP),V=-normalize(vRel);
+  if(dot(N,V)<0.)N=-N;
+  float cloud;
+  vec3 sun=uSunCol*sunTrans(absP,Ld,cloud)*sunShadowFast(vRel,up,Ld);
+  float f=dot(N,Ld);
+  float ao=.52+.48*smoothstep(-.05,.61,vRib.w);
+  vec3 transmission=vec3(.70,.91,.32)*max(-f,0.)*(1.-.47*rib);
+  float sheen=pow(max(0.,dot(reflect(-Ld,N),V)),19.)*(.012+.014*vRib.z);
+  vec3 col=leaf*1.55*(sun*(.11+.92*max(f,0.)+transmission)*ao+
+     ambient(normalize(N+up*.76),up)*(.53+.57*ao)+uAmbIrr*(.13+.18*ao));
+  // A leaf is not a miniature unlit cutout at the edge of its reach.
+  // Distant stems tend to the same sunlit mean as the survey below.
+  vec3 cap=leaf*1.55*(sun*max(dot(Ld,up),0.)+ambient(up,up));
+  col=mix(col,cap,.81*smoothstep(12.,54.,length(vRel)));
+  col+=sun*sheen*ao;
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+
+  // src/farm_rows.js
+  var span7 = ROOT / 1024;
+  var supported3 = (v2) => v2 >= 112 && v2 < 128 || v2 >= 208 && v2 < 224 || v2 >= 240;
+  function rowCodes(image) {
+    const { data, width: w } = image;
+    const stride6 = data.length / (w * w);
+    let codes = null;
+    for (let i = 0; i < data.length; i += stride6) {
+      const c2 = data[i];
+      if (!supported3(c2)) continue;
+      if (!codes) codes = /* @__PURE__ */ new Set();
+      codes.add(c2);
+    }
+    return codes;
+  }
+  function standingCrop(c2, n6, codes, cx2 = 0, cy2 = 0) {
+    const { data, width: w } = c2.lcTex.image, channels = data.length / (w * w);
+    const { position: position3, aLoc } = c2.mesh.geometry.attributes;
+    const x02 = c2.ix * span7 + cx2 * span7 / 2, y02 = c2.iy * span7 + cy2 * span7 / 2;
+    const size2 = span7 / 2, xm = x02 + size2 / 2, ym = y02 + size2 / 2;
+    const ground = new Float64Array(6), plants = [];
+    for (const code2 of codes) {
+      const angle4 = (code2 & 15) * Math.PI / 16, dx3 = Math.cos(angle4), dy3 = Math.sin(angle4);
+      const vine = code2 >> 4 === 13;
+      const step6 = vine ? 3 : 0.91, length4 = vine ? 0.71 : 0.48;
+      const u02 = -dy3 * xm + dx3 * ym, v02 = dx3 * xm + dy3 * ym;
+      const reach3 = size2 * 0.5 * (Math.abs(dx3) + Math.abs(dy3)) + 0.55;
+      const k1 = Math.floor((u02 + reach3) / step6), j1 = Math.floor((v02 + reach3) / length4);
+      for (let k = Math.ceil((u02 - reach3) / step6); k <= k1; k++) {
+        const off = hash2(k * 17 + 9, 843);
+        for (let j = Math.floor((v02 - reach3) / length4) - 1; j <= j1; j++) {
+          const seed2 = hash2(k * 7 + 51, j * 5 + 11);
+          if (seed2 < 0.023) continue;
+          const u = k * step6 + 0.083 * (hash2(j + 51, k * 3) - 0.5);
+          const v2 = (j + off + 0.34 * (hash2(k * 11 - 13, j + 107) - 0.5)) * length4;
+          const mx2 = v2 * dx3 - u * dy3, my2 = v2 * dy3 + u * dx3;
+          if (mx2 < x02 || my2 < y02 || mx2 >= x02 + size2 || my2 >= y02 + size2) continue;
+          const x2 = mx2 - c2.ix * span7, y2 = my2 - c2.iy * span7;
+          const ix2 = Math.floor(x2 * w / span7), iy2 = Math.floor(y2 * w / span7);
+          if (data[(iy2 * w + ix2) * channels] !== code2) continue;
+          if (pavedShare(c2, x2, y2, span7) > 0.24 || roadGap(c2.roadTex, x2, y2, span7, c2.roadKTex) < (vine ? 0.96 : 0.59)) continue;
+          if (!rootAt(position3.array, aLoc.array, n6, x2, y2, span7, ground)) continue;
+          const yC = ground[1] + c2.center[1], zC = ground[2] + c2.center[2];
+          const r = Math.hypot(yC, zC);
+          if (r > R - 0.18 || Math.abs(yC * ground[4] + zC * ground[5]) < 0.879 * r * Math.hypot(ground[3], ground[4], ground[5])) continue;
+          const vigor = vnoise(mx2 * 0.38 + 0.17, my2 * 0.38 + 0.11);
+          if (vigor < 0.2 && seed2 < 0.37) continue;
+          const scale3 = vine ? 0.966 : code2 >= 240 ? 0.44 : 0.504;
+          const h = scale3 * (0.43 + 0.57 * seed2 + 0.55 * vigor);
+          plants.push(ground[0], ground[1], ground[2], h, mx2, my2, 6.2831853 * hash2(j - 81, k + 97), seed2);
+        }
+      }
+    }
+    return new Float32Array(plants);
+  }
+  function disposePatch(mesh, scene) {
+    if (!mesh) return;
+    mesh.visible = false;
+    scene.remove(mesh);
+    const g = mesh.geometry;
+    g.setIndex(null);
+    for (const id4 of ["position", "normal", "uv"]) g.deleteAttribute(id4);
+    g.dispose();
+  }
+  var FieldRows = class {
+    constructor(terrain) {
+      this.terrain = terrain;
+      this.patches = /* @__PURE__ */ new Map();
+      this.checked = /* @__PURE__ */ new WeakMap();
+      const quality = terrain.game.qualityName;
+      this.range = quality === "high" ? 83 : quality === "fast" ? 43 : 61;
+      this.detail = quality === "high" ? 20 : quality === "fast" ? 8 : 13;
+      this.clock = { value: 0 };
+      this.origin = new Float64Array(3);
+      this.previous = new Float64Array(3);
+      this.rebuild = true;
+      this.layers = [false, true].map((inner) => ({
+        shape: rowLeafMesh(inner),
+        material: new Rn({
+          uniforms: { ...terrain.U, rowClock: this.clock, rowReach: { value: inner ? this.detail : this.range } },
+          defines: terrain.defines,
+          side: Bn,
+          vertexShader: ROW_VS,
+          fragmentShader: ROW_FS
+        })
+      }));
+    }
+    add(plants, when) {
+      const { shape, material } = this.layers[0];
+      const g = new gl();
+      g.setIndex(shape.index);
+      for (const [k, a] of Object.entries(shape.attributes)) g.setAttribute(k, a);
+      const v2 = new Zh(plants, 8);
+      g.setAttribute("sprout", new Wi(v2, 4, 0));
+      g.setAttribute("variety", new Wi(v2, 4, 4));
+      g.instanceCount = plants.length / 8;
+      g.setAttribute("planted", new vi(new Float32Array([when]), 1, false, g.instanceCount));
+      const box4 = new Be(), p = new C();
+      for (let i = 0; i < plants.length; i += 8) box4.expandByPoint(p.fromArray(plants, i));
+      g.boundingSphere = box4.expandByScalar(1.7).getBoundingSphere(new Ie());
+      const obj = new Ce(g, material);
+      obj.name = "Field rows";
+      obj.visible = false;
+      obj.matrixAutoUpdate = false;
+      this.terrain.scene.add(obj);
+      return obj;
+    }
+    // Keep a single stream of the nearest folded leaves. Sending an
+    // entire patch when just its corner was in reach used to submit
+    // thousands of invisible plants. Rebase in double precision, keep
+    // a guard band and rebuild only as the eye moves or tiles arrive.
+    innerLeaves(cam, show) {
+      let target2 = this.inner;
+      if (!show || !this.patches.size) {
+        if (target2) disposePatch(target2, this.terrain.scene);
+        this.inner = null;
+        this.rebuild = true;
+        return;
+      }
+      const c2 = cyl(cam[0], cam[1], cam[2], this.previous), o = this.origin;
+      if (this.rebuild || Math.hypot(o[0] - c2[0], o[1] - c2[1], o[2] - c2[2]) > 1.8) {
+        this.rebuild = false;
+        const edge8 = this.detail + 2.15, reach3 = edge8 * edge8;
+        o.set(c2);
+        let n6 = 0;
+        for (const [tile2, record] of this.patches) {
+          if (record.last !== this.terrain.frame) continue;
+          const dx3 = tile2.center[0] - o[0], dy3 = tile2.center[1] - o[1], dz = tile2.center[2] - o[2];
+          for (const p of record.parts) {
+            if (!p?.outer || !p.outer.visible) continue;
+            const a = p.plants, b2 = p.outer.geometry.boundingSphere;
+            const x2 = b2.center.x + dx3, y2 = b2.center.y + dy3, z = b2.center.z + dz;
+            if (x2 * x2 + y2 * y2 + z * z > (edge8 + b2.radius) ** 2) continue;
+            for (let i = 0; i < a.length; i += 8) {
+              const u = a[i] + dx3, v2 = a[i + 1] + dy3, w = a[i + 2] + dz;
+              if (u * u + v2 * v2 + w * w > reach3) continue;
+              if (!target2) {
+                const { shape, material } = this.layers[1];
+                const g = new gl();
+                g.setIndex(shape.index);
+                for (const [k, attr] of Object.entries(shape.attributes)) g.setAttribute(k, attr);
+                const src = new Float32Array(9 * Math.ceil(3.2 * Math.PI * (edge8 + 2) ** 2));
+                const buffer = new Zh(src, 9).setUsage(Zm);
+                g.setAttribute("sprout", new Wi(buffer, 4, 0));
+                g.setAttribute("variety", new Wi(buffer, 4, 4));
+                g.setAttribute("planted", new Wi(buffer, 1, 8));
+                target2 = this.inner = new Ce(g, material);
+                target2.name = "Folded leaves";
+                target2.matrixAutoUpdate = false;
+                target2.frustumCulled = false;
+                this.terrain.scene.add(target2);
+              }
+              const dest = target2.geometry.attributes.sprout.data.array;
+              if (n6 + 9 > dest.length) break;
+              dest[n6++] = u;
+              dest[n6++] = v2;
+              dest[n6++] = w;
+              for (let j = 3; j < 8; j++) dest[n6++] = a[i + j];
+              dest[n6++] = p.when;
+            }
+          }
+        }
+        if (target2) {
+          const buf = target2.geometry.attributes.sprout.data;
+          buf.clearUpdateRanges();
+          if (n6) {
+            buf.addUpdateRange(0, n6);
+            buf.needsUpdate = true;
+          }
+          target2.geometry.instanceCount = n6 / 9;
+        }
+      }
+      if (!target2) return;
+      target2.visible = target2.geometry.instanceCount > 0;
+      target2.matrix.makeTranslation(o[0] - c2[0], o[1] - c2[1], o[2] - c2[2]);
+      target2.matrixWorld.copy(target2.matrix);
+    }
+    update(cam) {
+      const t = this.terrain, U = t.U, game2 = t.game, frame4 = t.frame;
+      const [x2, y2, z] = cam;
+      const active = U.uSunCol.value.x > 0.06 && U.uWinter.value < 0.5 && !(t.staging && !t.hidden) && z - game2.groundUnderCam < this.range + 19;
+      const now2 = performance.now() * 1e-3;
+      this.clock.value = now2;
+      const work = [];
+      if (active) for (const c2 of t.drawn) {
+        if (c2.level !== 10 || !c2.lcTex || c2.sea || c2.mesh.material.uniforms.uMorph.value.z > 1e-3) continue;
+        const u = x2 - (c2.ix + 0.5) * span7, v2 = y2 - (c2.iy + 0.5) * span7;
+        if (u * u + v2 * v2 > (this.range + 45) ** 2) continue;
+        let codes = this.checked.get(c2);
+        if (codes === void 0) {
+          codes = rowCodes(c2.lcTex.image);
+          this.checked.set(c2, codes);
+        }
+        if (!codes) continue;
+        let q = this.patches.get(c2);
+        if (!q) {
+          q = { parts: new Array(4), ready: 0, start: 0 };
+          this.patches.set(c2, q);
+        }
+        if (q.last !== frame4 - 1) this.rebuild = true;
+        q.last = frame4;
+        const stand = c2.mesh.material.uniforms.uRowStand.value;
+        stand.set(this.range, q.ready === 4 ? Math.min(1, (now2 - q.start) * 1.9) : 0);
+        for (let i = 0; i < 4; i++) {
+          const a = i % 2, b2 = i >> 1;
+          const dist = Math.hypot(u - (a - 0.5) * span7 * 0.5, v2 - (b2 - 0.5) * span7 * 0.5) - span7 * 0.354;
+          const p = q.parts[i];
+          if (!p) {
+            work.push({ c: c2, q, i, a, b: b2, codes, dist });
+            continue;
+          }
+          if (!p.outer) continue;
+          const mesh = p.outer;
+          mesh.visible = dist < this.range;
+          if (mesh.visible) {
+            mesh.matrix.copy(c2.mesh.matrix);
+            mesh.matrixWorld.copy(c2.mesh.matrixWorld);
+          }
+        }
+      }
+      for (const [c2, q] of this.patches) {
+        if (q.last === frame4) continue;
+        c2.mesh.material.uniforms.uRowStand.value.set(0, 0);
+        if (q.last === frame4 - 1) this.rebuild = true;
+        const retired = !active || frame4 - q.last > 26 || this.patches.size > 52;
+        for (const p of q.parts) if (p?.outer) {
+          p.outer.visible = false;
+          if (retired) disposePatch(p.outer, t.scene);
+        }
+        if (retired) this.patches.delete(c2);
+      }
+      this.innerLeaves(cam, active);
+      if (!work.length) return;
+      work.sort((a, b2) => a.dist - b2.dist);
+      const until = performance.now() + (t.hidden ? 4.3 : 1.45);
+      for (const { c: c2, q, i, a, b: b2, codes } of work) {
+        const plants = standingCrop(c2, t.N, codes, a, b2);
+        const outer2 = plants.length ? this.add(plants, now2) : null;
+        q.parts[i] = { plants, outer: outer2, when: now2 };
+        if (outer2) this.rebuild = true;
+        if (++q.ready === 4) q.start = now2;
+        if (performance.now() >= until) break;
+      }
+    }
+  };
 
   // src/shrubbery.js
   var ROW = 20;
@@ -50994,9 +51540,9 @@ void main(){
       const B2 = uv2[2 * idx[p + 1] + 1] === uv2[2 * A2 + 1] ? idx[p + 1] : idx[p + 2];
       const C3 = idx[p + 1] === B2 ? idx[p + 2] : idx[p + 1];
       const D = idx[p + 4] === C3 ? idx[p + 5] : idx[p + 4];
-      const lo3 = uv2[A2 * 2], hi3 = uv2[B2 * 2], span9 = hi3 - lo3;
+      const lo3 = uv2[A2 * 2], hi3 = uv2[B2 * 2], span10 = hi3 - lo3;
       const len2 = w[a], eave = w[a + 1], bits = w[a + 2], door2 = w[a + 3];
-      if (span9 < 1.15 || len2 < 1.5 || len2 > 90 || eave < 2.65 || uv2[B2 * 2 + 1] !== uv2[A2 * 2 + 1] || uv2[C3 * 2] !== hi3 || uv2[D * 2] !== lo3 || Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]) < eave - 0.04) continue;
+      if (span10 < 1.15 || len2 < 1.5 || len2 > 90 || eave < 2.65 || uv2[B2 * 2 + 1] !== uv2[A2 * 2 + 1] || uv2[C3 * 2] !== hi3 || uv2[D * 2] !== lo3 || Math.min(uv2[C3 * 2 + 1], uv2[D * 2 + 1]) < eave - 0.04) continue;
       p += 3;
       const clad = m[a + 1], cls = m[a + 2], seed2 = m[a + 3];
       const floors = bits & 63, flags = bits >> 6 & 127, measured = flags & 64;
@@ -51008,7 +51554,7 @@ void main(){
       const front4 = flags & 2, wood3 = home && (clad === 0 || clad === 5);
       const split = (flags & 32) !== 0;
       if (split && (!home || !front4 && !measured)) continue;
-      const tx2 = (pos[B2 * 3] - pos[A2 * 3]) / span9, tz = (pos[B2 * 3 + 2] - pos[A2 * 3 + 2]) / span9;
+      const tx2 = (pos[B2 * 3] - pos[A2 * 3]) / span10, tz = (pos[B2 * 3 + 2] - pos[A2 * 3 + 2]) / span10;
       const sign = tx2 * nor[a + 2] - tz * nor[a] < 0 ? -1 : 1;
       const y2 = pos[A2 * 3 + 1] - uv2[A2 * 2 + 1];
       const tb = t ? t[a + 3] : 0;
@@ -51188,8 +51734,8 @@ void main(){
         }
       }
       if (!(flags & 1) && (wood3 || cls === 14) && fh2 + knee - head2 > 0.26) {
-        put((lo3 + hi3) * 0.5, span9, eave - 0.183, eave - 0.092, 0.063, FASCIA);
-        put((lo3 + hi3) * 0.5, span9, eave - 0.092, eave - 0.019, 0.118, CROWN);
+        put((lo3 + hi3) * 0.5, span10, eave - 0.183, eave - 0.092, 0.063, FASCIA);
+        put((lo3 + hi3) * 0.5, span10, eave - 0.092, eave - 0.019, 0.118, CROWN);
       }
       if (used === STRIDE * LIMIT) break;
     }
@@ -53180,6 +53726,7 @@ void main() {
           uRoadK: { value: roadKTex || this.dummyKA },
           uRoadT: { value: m.roadT },
           uPave: { value: m.pave ?? -1 },
+          uRowStand: { value: new et() },
           uLawnRim: { value: noRim },
           uHasLc: { value: lcTex ? 1 : 0 },
           uLc: { value: lcTex || this.dummyK },
@@ -53498,6 +54045,7 @@ void main() {
       fitCovers(this, cm2);
       this.walkSurface?.update(this, cm2);
       this.verge?.update(cm2);
+      this.fieldRows?.update(cm2);
       this.updateVeg();
       if (this.frame === this.relocated) this.cancelRemoteQueue();
       this.pump();
@@ -54471,7 +55019,10 @@ void main() {
         this.U.uVegBand.value.set(this.leafR - 80, this.leafR - 30, q.treeR, 0);
         this.grassGeo = grassGeometry();
         this.grassR = this.game.qualityName === "high" ? 70 : this.game.qualityName === "med" ? 54 : 42;
-        if (!this.game.software) this.verge = new Verge(this);
+        if (!this.game.software) {
+          this.verge = new Verge(this);
+          this.fieldRows = new FieldRows(this);
+        }
         this.grassMat = new Rn({ vertexShader: TREE_VS, fragmentShader: TREE_FS, defines: Object.assign({ GRASS: 1, GRASS_R: this.grassR.toFixed(1) }, this.defines), side: Bn, uniforms: Object.assign({}, this.U), alphaToCoverage: true });
         this.cornGeo = cornGeometry();
         this.cornMat = new Rn({ vertexShader: TREE_VS, fragmentShader: TREE_FS, defines: Object.assign({ GRASS: 1, CORN: 1, GRASS_R: "80.0" }, this.defines), side: Bn, uniforms: Object.assign({}, this.U, { uLeafTex: this.U.uCornTex }), alphaToCoverage: true });
@@ -57110,13 +57661,13 @@ vec3 clockFace(vec2 p,float footprint){
       else for (let i = 2; i < poly.length; i++) this.indices.push(first, first + i - 1, first + i);
     }
     panel(w, x02, x1, z02, z1, d, kind, tint, amount = 1) {
-      const p = w.p, span9 = x1 - x02;
+      const p = w.p, span10 = x1 - x02;
       this.face(
         [p(x02, z02, d), p(x1, z02, d), p(x1, z1, d), p(x02, z1, d)],
         kind,
         tint,
-        [[0, z02], [span9, z02], [span9, z1], [0, z1]],
-        span9,
+        [[0, z02], [span10, z02], [span10, z1], [0, z1]],
+        span10,
         amount
       );
     }
@@ -57560,22 +58111,22 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       const normal4 = vec2().crossVectors(tangent2, up8);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
       const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north10, cy2).addScaledVector(up8, centreZ);
-      const span9 = w.w + 1.4;
+      const span10 = w.w + 1.4;
       const offset4 = x2;
-      const scale3 = pixels / width / span9;
+      const scale3 = pixels / width / span10;
       uniforms.uGlassWall.value[slot3].set(w.tx, w.ty, scale3, (x2 + pixels * 0.5) / width - scale3 * origin5.dot(tangent2));
       x2 += pixels;
-      const half4 = vec2().copy(tangent2).multiplyScalar(span9 / 2);
+      const half4 = vec2().copy(tangent2).multiplyScalar(span10 / 2);
       const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
       const box4 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
         box4.expandByPoint(origin5.clone().addScaledVector(half4, a).addScaledVector(size2, b2));
-      return { tangent: tangent2, normal: normal4, up: up8, origin: origin5, span: span9, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
+      return { tangent: tangent2, normal: normal4, up: up8, origin: origin5, span: span10, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
     });
   }
   function glassProjection(matrix3, face4, centre3, d) {
-    const { normal: n6, tangent: t, up: up8, span: span9, origin: o } = face4;
-    const a = 2 / span9, b2 = 2 / spanZ;
+    const { normal: n6, tangent: t, up: up8, span: span10, origin: o } = face4;
+    const a = 2 / span10, b2 = 2 / spanZ;
     const x2 = a * (o.dot(t) + centre3.dot(t)), y2 = b2 * (o.dot(up8) + centre3.dot(up8));
     const near2 = d + 0.01, far = d + 364, k = (far + near2) / (far - near2);
     return matrix3.set(
@@ -59433,14 +59984,14 @@ void main(){
       c2.lineWidth = w;
       c2.stroke();
     }
-    function letters2(text3, r, span9, flip) {
+    function letters2(text3, r, span10, flip) {
       const dir = flip ? -1 : 1;
       c2.font = "bold 24px Georgia,serif";
       c2.textAlign = "center";
       c2.textBaseline = "middle";
       for (let i = 0; i < text3.length; i++) {
         c2.save();
-        c2.rotate(dir * (i / (text3.length - 1) - 0.5) * span9 + (flip ? Math.PI : 0));
+        c2.rotate(dir * (i / (text3.length - 1) - 0.5) * span10 + (flip ? Math.PI : 0));
         c2.translate(0, -r);
         if (flip) c2.rotate(Math.PI);
         c2.fillText(text3[i], 0, 0, 16);
@@ -59813,16 +60364,16 @@ void main(){
     c2.textBaseline = "middle";
     c2.textAlign = "center";
     const name = "CONSTITUTION";
-    const span9 = Array.from(name, (s31) => c2.measureText(s31).width);
-    const gap3 = (952 - span9.reduce((a, b2) => a + b2)) / (span9.length - 1);
+    const span10 = Array.from(name, (s31) => c2.measureText(s31).width);
+    const gap3 = (952 - span10.reduce((a, b2) => a + b2)) / (span10.length - 1);
     let p = 36;
     for (let i = 0; i < name.length; i++) {
-      const x2 = p + span9[i] / 2;
+      const x2 = p + span10[i] / 2;
       c2.fillStyle = "#a28e57";
       c2.fillText(name[i], x2 + 2, 940);
       c2.fillStyle = "#fffbe7";
       c2.fillText(name[i], x2, 937);
-      p += span9[i] + gap3;
+      p += span10[i] + gap3;
     }
     pierSigns(c2);
   }
@@ -60445,11 +60996,11 @@ void main(){
     c2.textAlign = "center";
     c2.textBaseline = "middle";
     c2.scale(scale3, scale3);
-    for (const [i, [span9, line6, font]] of rows4.entries()) {
+    for (const [i, [span10, line6, font]] of rows4.entries()) {
       c2.save();
       c2.font = "bold 81px " + (font || "Georgia");
-      c2.translate(span9 * 0.5, rowHeight * (i + 0.544));
-      c2.scale((span9 - 24) / c2.measureText(line6).width, 1);
+      c2.translate(span10 * 0.5, rowHeight * (i + 0.544));
+      c2.scale((span10 - 24) / c2.measureText(line6).width, 1);
       c2.fillText(line6, 0, 0);
       c2.restore();
     }
@@ -62781,9 +63332,9 @@ void main(){
     const pitch = tau11 / gores, a = (i + 0.5) * pitch, w = (2 * u - 1) * Math.tan(pitch * 0.5);
     const c2 = Math.cos(a), s31 = Math.sin(a), t = r * radius3 * Math.cos(pitch * 0.5);
     const bow = 4 * u * (1 - u);
-    const span9 = t * (1 + bow * (0.059 - 0.088 * r * r));
+    const span10 = t * (1 + bow * (0.059 - 0.088 * r * r));
     const y2 = top3 - 0.035 * r - 0.156 * r * r - 0.027 * r ** 7 + 0.027 * r * r * bow;
-    return [span9 * s31 + t * w * c2, y2, grip2 + span9 * c2 - t * w * s31];
+    return [span10 * s31 + t * w * c2, y2, grip2 + span10 * c2 - t * w * s31];
   }
   function sheet(t, b2, m, i) {
     const radial2 = t.near ? 9 : 4, across2 = t.near ? 6 : 2;
@@ -63414,8 +63965,8 @@ void main(){
     houses(t, x2, y2, z, a, b2, f3, g) {
       if (!t.houseRanges || !t.fullHouse) return;
       const p = t.fullHouse.attributes.position.array, ix2 = t.fullHouse.index.array;
-      for (const span9 of t.houseRanges) {
-        const { min, max: max2 } = span9.box;
+      for (const span10 of t.houseRanges) {
+        const { min, max: max2 } = span10.box;
         if (min.x + x2 > 94 || max2.x + x2 < -94) continue;
         const yl = y2 + Math.min(a * min.y, a * max2.y) + Math.min(b2 * min.z, b2 * max2.z);
         const yh = y2 + Math.max(a * min.y, a * max2.y) + Math.max(b2 * min.z, b2 * max2.z);
@@ -63425,7 +63976,7 @@ void main(){
           const ox2 = x2 - l.x, oy2 = y2 - l.y, len2 = last * stride4;
           if (Math.min(0, dx3 * len2) > ox2 + max2.x + gap || Math.max(0, dx3 * len2) < ox2 + min.x - gap || l.y + Math.min(0, dy3 * len2) > yh + gap || l.y + Math.max(0, dy3 * len2) < yl - gap) continue;
           const low = l.z0 + 0.06, high = l.z1 + 2.03;
-          for (let j = span9.start; j < span9.end; j += 3) {
+          for (let j = span10.start; j < span10.end; j += 3) {
             const i0 = ix2[j] * 3, i1 = ix2[j + 1] * 3, i2 = ix2[j + 2] * 3;
             const h02 = z + f3 * p[i0 + 1] + g * p[i0 + 2], h1 = z + f3 * p[i1 + 1] + g * p[i1 + 2], h2 = z + f3 * p[i2 + 1] + g * p[i2 + 2];
             const top5 = Math.max(h02, h1, h2), foot2 = Math.min(h02, h1, h2);
@@ -65723,16 +66274,16 @@ void main(){
     const back2 = t > arrive;
     const { distance, path: path2 } = back2 ? walkBack2() : circuit();
     const accel = back2 ? 0.429 : 0.972, decel = back2 ? 0.583 : 1.58;
-    const span9 = back2 ? retrieve - arrive : arrive - depart;
-    const s31 = clamp2(t - (back2 ? arrive : depart), 0, span9);
-    const rate = distance / (span9 - 0.5 * (accel + decel));
-    const u = s31 < accel ? s31 * s31 / (2 * accel) : s31 < span9 - decel ? s31 - 0.5 * accel : distance / rate - (span9 - s31) ** 2 / (2 * decel);
+    const span10 = back2 ? retrieve - arrive : arrive - depart;
+    const s31 = clamp2(t - (back2 ? arrive : depart), 0, span10);
+    const rate = distance / (span10 - 0.5 * (accel + decel));
+    const u = s31 < accel ? s31 * s31 / (2 * accel) : s31 < span10 - decel ? s31 - 0.5 * accel : distance / rate - (span10 - s31) ** 2 / (2 * decel);
     const d = clamp2(u * rate, 0, distance);
     path2.getPointAt(d / distance, position2);
     path2.getTangentAt(d / distance, along2);
     o.x = position2.x;
     o.z = position2.z;
-    o.speed = rate * clamp2(Math.min(s31 / accel, (span9 - s31) / decel), 0, 1);
+    o.speed = rate * clamp2(Math.min(s31 / accel, (span10 - s31) / decel), 0, 1);
     o.yaw = Math.atan2(along2.x, along2.z);
     o.m = d;
     o.path = path2;
@@ -65745,8 +66296,8 @@ void main(){
   var target = new C();
   var east7 = -sa3 * fx2 + ca3 * fz;
   var north6 = ca3 * fx2 + sa3 * fz;
-  function ready(t, span9) {
-    return t <= 0 ? 0 : t < span9 ? 0.5 * t * t / span9 : t - 0.5 * span9;
+  function ready(t, span10) {
+    return t <= 0 ? 0 : t < span10 ? 0.5 * t * t / span10 : t - 0.5 * span10;
   }
   function followFlight(t, site3, fly) {
     const { end: end2 } = drive2();
@@ -66559,12 +67110,12 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         hand2.setPosition(this.hands[j]);
       } else this.joint(i + 2, null, this.hands[j], this.aim[j], -0.163, -0.213 * s31, this.scale);
     }
-    stance(x2, y2, z, yaw, span9, spread = 0) {
+    stance(x2, y2, z, yaw, span10, spread = 0) {
       this.hip.set(x2, y2, z);
       const ankle = 0.084 * this.scale + 0.013;
       for (let j = 0; j < 2; j++) {
         const s31 = j ? 1 : -1;
-        relative(this.feet[j], this.hip, yaw, s31 * span9, -y2 + ankle, s31 * spread);
+        relative(this.feet[j], this.hip, yaw, s31 * span10, -y2 + ankle, s31 * spread);
         this.bearing[j] = yaw + s31 * 0.19;
       }
     }
@@ -69671,10 +70222,10 @@ void main(){
   // src/cabin_pose.js
   var offset2 = (p, s31) => p.map((x2) => x2 * s31);
   var make = (p, x2 = X, y2 = Y2, z = Z) => ({ p, x: x2, y: y2, z });
-  function byLimbs(a, b2, axis, span9) {
+  function byLimbs(a, b2, axis, span10) {
     const d = plus(b2, a, -1);
     const x2 = unit5(cross6(d, axis)), y2 = unit5(cross6(x2, d));
-    return make(a, x2, y2, offset2(d, 1 / span9));
+    return make(a, x2, y2, offset2(d, 1 / span10));
   }
   function elbow(a, b2, pole, h = 0.31, l = 0.264) {
     const delta = plus(b2, a, -1);
@@ -77598,17 +78149,17 @@ vec4 screenPixel(){
       const { base: b2, bw: W6, bh: H3, bScale: scale3, hOff, bg: d, cover: c2, cw, ch, sdf: s31, sw, sh } = w;
       const data = this.bytes, i0 = this.ix - half3, j02 = this.iy - half3;
       const dx3 = cw / (W6 - 1), sx3 = sw / (W6 - 1);
-      const span9 = Math.max(3, Math.round(390 / d));
+      const span10 = Math.max(3, Math.round(390 / d));
       const inv = 1 / (4 * 61);
       let k = 0;
       for (let v2 = 0; v2 < side3; v2++) {
         const j = wrap(j02 + v2, H3);
-        const row = j * W6, lo3 = wrap(j - span9, H3) * W6, hi3 = wrap(j + span9, H3) * W6;
+        const row = j * W6, lo3 = wrap(j - span10, H3) * W6, hi3 = wrap(j + span10, H3) * W6;
         const a = Math.floor(j * ch / H3) * cw, sl2 = Math.floor(j * sh / H3) * sw;
         for (let u = 0; u < side3; u++) {
           const i = clamp6(i0 + u, 0, W6 - 1), p = i + row;
           const height2 = b2[p] * scale3 - hOff;
-          const bowl = (b2[row + Math.max(i - span9, 0)] + b2[row + Math.min(i + span9, W6 - 1)] + b2[lo3 + i] + b2[hi3 + i] - 4 * b2[p]) * scale3 * inv;
+          const bowl = (b2[row + Math.max(i - span10, 0)] + b2[row + Math.min(i + span10, W6 - 1)] + b2[lo3 + i] + b2[hi3 + i] - 4 * b2[p]) * scale3 * inv;
           const cell7 = 4 * (a + Math.min(cw - 1, Math.floor(i * dx3)));
           const wet = s31[sl2 + Math.min(sw - 1, Math.floor(i * sx3))];
           const creek = clamp6(1 - (wet - 122) * (w.sdfRange / (127.5 * 244)), 0, 1);
@@ -77907,7 +78458,7 @@ void main(){
 `
   );
   var radius4 = 2304;
-  var span7 = 4700;
+  var span8 = 4700;
   var DISTRICT_HIGH_VS = (
     /* glsl */
     `
@@ -78088,7 +78639,7 @@ vec2 districtShade(vec3 p,vec3 n){
       for (const t of items) {
         const [px3, py2, pz] = t.p;
         const x2 = px3 - c2.x, y2 = py2 - c2.y, z = pz - c2.z;
-        const limit4 = span7 + (t.mesh.geometry.boundingSphere?.radius || 1350);
+        const limit4 = span8 + (t.mesh.geometry.boundingSphere?.radius || 1350);
         if (x2 * x2 + y2 * y2 + z * z > limit4 * limit4) continue;
         if (!this.target) this.prepare(g);
         let shape = this.shapes.get(t);
@@ -78122,8 +78673,8 @@ vec2 districtShade(vec3 p,vec3 n){
       const d = lamp2.length();
       cam.up.set(0, -c2.z, c2.y).normalize();
       cam.lookAt(0, 0, 0);
-      cam.near = d - span7;
-      cam.far = d + span7;
+      cam.near = d - span8;
+      cam.far = d + span8;
       cam.fov = 2 * Math.atan(radius4 / d) * 180 / Math.PI;
       cam.updateProjectionMatrix();
       cam.updateMatrixWorld(true);
@@ -78134,7 +78685,7 @@ vec2 districtShade(vec3 p,vec3 n){
         if (tile2.band !== 1) continue;
         const x2 = tile2.C[0] - c2.x, y2 = tile2.C[1] - c2.y, z = tile2.C[2] - c2.z;
         const a = x2 + tile2.offset.x, b2 = y2 + tile2.offset.y, h = z + tile2.offset.z;
-        const limit4 = span7 + tile2.half;
+        const limit4 = span8 + tile2.half;
         if (a * a + b2 * b2 + h * h > limit4 * limit4) continue;
         if (!this.target) this.prepare(g);
         let shape = this.shapes.get(tile2);
@@ -78157,7 +78708,7 @@ vec2 districtShade(vec3 p,vec3 n){
           if (!chunk.subs) continue;
           for (const tile2 of chunk.subs) {
             const a = tile2.M[0] - c2.x, b2 = tile2.M[1] - c2.y, h = tile2.M[2] - c2.z;
-            const limit4 = span7 + tile2.half;
+            const limit4 = span8 + tile2.half;
             if (a * a + b2 * b2 + h * h > limit4 * limit4) continue;
             if (!this.target) this.prepare(g);
             let shape = this.shapes.get(tile2);
@@ -80861,6 +81412,55 @@ void main(){
     return true;
   }
 
+  // src/scenic_reveal.js
+  var prominent = /* @__PURE__ */ new Set(["trees", "clumps", "buildings", "houses", "decks", "streets"]);
+  function touches(tile2, x2, y2, r) {
+    const size2 = ROOT / (1 << tile2.level);
+    const dx3 = Math.max(0, Math.abs((tile2.ix + 0.5) * size2 - x2) - size2 * 0.5);
+    const dy3 = Math.max(0, Math.abs((tile2.iy + 0.5) * size2 - y2) - size2 * 0.5);
+    return dx3 * dx3 + dy3 * dy3 <= r * r;
+  }
+  function foregroundReady(g, start2) {
+    const t = g.terrain;
+    if (g.arriving || t.frame - start2 < 4 || !t.drawn.length) return false;
+    const [x2, y2, z] = g.player.camMap, agl = Math.max(0, z - g.groundUnderCam);
+    const radius5 = Math.min(344, 86 + agl * 1.35);
+    const minLevel = Math.min(agl < 150 ? 8 : agl < 435 ? 7 : 5, t.maxLevel);
+    let here2 = false;
+    for (const c2 of t.drawn) {
+      if (!touches(c2, x2, y2, radius5)) continue;
+      if (c2.level < minLevel && !c2.sea) return false;
+      here2 = true;
+    }
+    if (!here2) return false;
+    for (const p of t.scatter.values()) {
+      if (p.state === "pending" && t.frame - p.cur < 3 && prominent.has(p.kind) && touches(p, x2, y2, radius5)) return false;
+    }
+    return true;
+  }
+  function revealScenery(g, current) {
+    if (!g.terrain?.drawn || typeof requestAnimationFrame === "undefined") return Promise.resolve();
+    const frame4 = g.terrain.frame;
+    return new Promise((resolve) => {
+      let seen = -1, id4 = 0;
+      const end2 = () => {
+        clearTimeout(timer);
+        cancelAnimationFrame(id4);
+        resolve();
+      };
+      const timer = setTimeout(end2, 3650);
+      function check() {
+        if (!current()) return end2();
+        if (foregroundReady(g, frame4)) {
+          if (seen >= 0 && g.terrain.frame > seen) return end2();
+          seen = g.terrain.frame;
+        } else seen = -1;
+        id4 = requestAnimationFrame(check);
+      }
+      id4 = requestAnimationFrame(check);
+    });
+  }
+
   // src/atlas.js
   function key2(s31) {
     return s31.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/borough\b/g, "boro").replace(/\bstreet\b/g, "st").replace(/\bavenue\b/g, "ave").replace(/\bdrive\b/g, "dr").replace(/\broad\b/g, "rd").replace(/\blane\b/g, "ln").replace(/\bboulevard\b/g, "blvd");
@@ -82091,8 +82691,11 @@ void main(){
               try {
                 if (await visit(g, s31, current)) {
                   this.modeButtons();
-                  this.closeModal();
-                  this.toast(s31.name);
+                  if (s31.scenic) await revealScenery(g, current);
+                  if (current()) {
+                    this.closeModal();
+                    this.toast(s31.name);
+                  }
                 }
               } catch {
                 if (current()) b2.textContent = "Retry " + s31.name;
@@ -82398,15 +83001,15 @@ void main(){
     const header = refs.length > 0, unit8 = Math.min(column2 / Math.max(1, refs.length), h * 0.785);
     if (header) {
       const size2 = Math.min(h * 0.314, unit8 * 0.55);
-      const span9 = Math.min(unit8 * 1.057, column2 * 0.89 / refs.length);
+      const span10 = Math.min(unit8 * 1.057, column2 * 0.89 / refs.length);
       for (let i = 0; i < refs.length; i++) {
         const [name, d] = refs[i];
         const wide = name.replace(/^\D+/, "").length > 2 ? 1.13 : 1;
-        const x2 = mid3 + span9 * (i - (refs.length - 1) * 0.5);
-        const centre3 = x2 - (d ? span9 * 0.231 : 0);
+        const x2 = mid3 + span10 * (i - (refs.length - 1) * 0.5);
+        const centre3 = x2 - (d ? span10 * 0.231 : 0);
         shield(c2, name, centre3 - size2 * wide * 0.5, h * 0.062, size2 * wide, size2, false);
         const direction = { N: "NORTH", S: "SOUTH", W: "WEST", E: "EAST" }[d];
-        if (d) type2(c2, direction, x2 + span9 * 0.244, h * 0.072 + size2 * 0.485, Math.min(span9 * 0.206, size2 * 0.499), span9 * 0.477);
+        if (d) type2(c2, direction, x2 + span10 * 0.244, h * 0.072 + size2 * 0.485, Math.min(span10 * 0.206, size2 * 0.499), span10 * 0.477);
       }
     }
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
@@ -82530,7 +83133,7 @@ void main(){
     const m = new CityModel({ x: x2, y: y2, base: base3 }, 0), f3 = wall2(p(0, 0), p(1, 0));
     const bar = (x02, x1, z02, z1, d02, d1, tint = zinc2, k = 1) => m.block(f3, x02, x1, z02, z1, d02, d1, tint, k);
     const beam = (u, z, d, v2, b2, e2, r, tint = zinc2, n6 = 6) => m.beam(p(u, z, d), p(v2, b2, e2), r, tint, 1, n6);
-    const span9 = type3 === "span", big = span9 || type3 === "guide", wide = big || type3 === "exit";
+    const span10 = type3 === "span", big = span10 || type3 === "guide", wide = big || type3 === "exit";
     const depth2 = big ? 0.048 : wide ? 0.025 : 9e-3;
     let top5 = 0;
     for (const r of rects) {
@@ -82568,7 +83171,7 @@ void main(){
         bar(u - 0.048, u + 0.048, h - 0.67, z + rh - 0.041, -0.164, -0.087);
       }
     }
-    if (!span9) {
+    if (!span10) {
       for (const [u, ground] of legs2) {
         const lo3 = ground - base3, hi3 = (big ? h : top5) - 0.095;
         const r = big ? 0.124 : wide ? 0.062 : 0.041;
@@ -83248,7 +83851,7 @@ void main(){
   // src/fall_leaves.js
   var TAU7 = 2 * Math.PI;
   var edge7 = ROOT / 1024;
-  var span8 = ROOT / 256;
+  var span9 = ROOT / 256;
   var FLY2 = 42;
   var REST = 16;
   var V6 = () => new C();
@@ -83359,8 +83962,8 @@ void main(){
       return (mx2 - x2) ** 2 + dy3 * dy3 < r * r;
     };
     const m = new Ht(), world = new Ht();
-    for (let b2 = Math.floor((y2 - reach3) / span8); b2 <= Math.floor((y2 + reach3) / span8); b2++)
-      for (let a = Math.floor((x2 - reach3) / span8); a <= Math.floor((x2 + reach3) / span8); a++) {
+    for (let b2 = Math.floor((y2 - reach3) / span9); b2 <= Math.floor((y2 + reach3) / span9); b2++)
+      for (let a = Math.floor((x2 - reach3) / span9); a <= Math.floor((x2 + reach3) / span9); a++) {
         const key5 = "trees/" + a + "/" + (b2 + rows6) % rows6, t = trees.get(key5);
         if (!t?.show || !t.nTrees || !t.mesh) continue;
         const origin5 = V6().fromArray(t.center);
@@ -83538,8 +84141,8 @@ void main(){
     for (let j = 0; j < 4; j++) {
       const ax3 = j === 0 ? b2.fx : j === 1 ? b2.fy : j === 2 ? fx3 : fy2;
       const ay2 = j === 0 ? b2.fy : j === 1 ? -b2.fx : j === 2 ? fy2 : -fx3;
-      const span9 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width3 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width3 * sine : w + width3 * cosine + length2 * sine;
-      const d = x2 * ax3 + y2 * ay2, depth2 = span9 - Math.abs(d);
+      const span10 = j === 0 ? length2 + l * cosine + w * sine : j === 1 ? width3 + w * cosine + l * sine : j === 2 ? l + length2 * cosine + width3 * sine : w + width3 * cosine + length2 * sine;
+      const d = x2 * ax3 + y2 * ay2, depth2 = span10 - Math.abs(d);
       if (depth2 <= 0) return 0;
       if (depth2 < min) {
         min = depth2;
@@ -84712,10 +85315,10 @@ void main(){
     }
     const l = path2.length;
     if (l < 3) return 0;
-    const sample2 = path2[Math.max(l - 9, 0)], span9 = d - sample2[2];
+    const sample2 = path2[Math.max(l - 9, 0)], span10 = d - sample2[2];
     const offset4 = Math.cos(yaw) * (sample2[0] - x2) - Math.sin(yaw) * (sample2[1] - y2);
-    const k = Math.min(1, span9 / (0.51 * length4));
-    return k * Math.max(-0.65, Math.min(0.65, offset4 * length4 / Math.max(1, span9 * span9)));
+    const k = Math.min(1, span10 / (0.51 * length4));
+    return k * Math.max(-0.65, Math.min(0.65, offset4 * length4 / Math.max(1, span10 * span10)));
   }
   function wakeSurface() {
     const rows6 = 23, cols2 = 4, geo = new Yt(), p = [], indices = [];
@@ -84918,13 +85521,13 @@ void main(){
   var gold2 = [0.973, 0.55, 0.042];
   var rose = [0.518, 0.209, 0.168];
   function gullShape(near2 = true) {
-    const vertices = [], normal4 = [], tint = [], index3 = [], span9 = [];
+    const vertices = [], normal4 = [], tint = [], index3 = [], span10 = [];
     const vertex4 = (p, n6, c2, j = 0) => {
       const i = vertices.length / 3, k = 1 / (Math.hypot(...n6) || 1);
       vertices.push(...p);
       normal4.push(n6[0] * k, n6[1] * k, n6[2] * k);
       tint.push(...c2);
-      span9.push(j);
+      span10.push(j);
       return i;
     };
     const quad = (a, b2, c2, d) => index3.push(a, b2, c2, a, c2, d);
@@ -85066,9 +85669,9 @@ void main(){
       p: new Float32Array(vertices),
       n: new Float32Array(normal4),
       tint: new Float32Array(tint),
-      joints: new Int8Array(span9),
+      joints: new Int8Array(span10),
       tri: new Uint16Array(index3),
-      count: span9.length
+      count: span10.length
     };
   }
 
@@ -85268,7 +85871,7 @@ void main(){
     // Additional foraging groups fixed to the map, independent of the
     // observer and of the ferry timetable. Water distance bounds the orbit.
     coastal() {
-      const span9 = 414, cam = this.map, a = this.anchor;
+      const span10 = 414, cam = this.map, a = this.anchor;
       if ((cam[0] - 217391) ** 2 + (cam[1] - 126785) ** 2 < (this.reach + 74) ** 2 && this.open(217391, 126785, 88)) {
         a.x = 217391;
         a.y = 126785;
@@ -85278,11 +85881,11 @@ void main(){
         a.z = 7.1;
         this.circle(this.low ? 3 : 4, 1);
       }
-      const x02 = Math.floor(cam[0] / span9), y02 = Math.floor(cam[1] / span9);
+      const x02 = Math.floor(cam[0] / span10), y02 = Math.floor(cam[1] / span10);
       for (let i = x02 - 1; i <= x02 + 1; i++) for (let j = y02 - 1; j <= y02 + 1; j++) {
         const k = frac2(19.23 * sin4(i * 46.139 + j * 7.231));
         if (k > 0.57) continue;
-        const x2 = span9 * (i + 0.243 + 0.514 * frac2(13.74 * k)), y2 = span9 * (j + 0.243 + 0.514 * frac2(5.31 * k));
+        const x2 = span10 * (i + 0.243 + 0.514 * frac2(13.74 * k)), y2 = span10 * (j + 0.243 + 0.514 * frac2(5.31 * k));
         if ((x2 - cam[0]) ** 2 + (y2 - cam[1]) ** 2 > (this.reach + 107) ** 2) continue;
         const w = this.fleet.game.world;
         const sea = -w.sdfAt(x2, y2);
@@ -85720,9 +86323,9 @@ void main(){
       let add6 = function(q) {
         const len2 = length3(q, path2[path2.length - 1]);
         if (len2 < 1e-3) return;
-        span9 += len2;
+        span10 += len2;
         path2.push(q);
-        dist.push(span9);
+        dist.push(span10);
       };
       const [x2, y2] = p[end2 ? p.length - 1 : 0];
       if (x2 < X3 || x2 > X3 + 211 || y2 < Y4 - 121 || y2 > Y4 + 260) continue;
@@ -85738,7 +86341,7 @@ void main(){
       const a = p[at5(k - 1)], b2 = p[at5(k)];
       knots.push([mix7(a[0], b2[0], t), mix7(a[1], b2[1], t)]);
       const path2 = [knots[0]], dist = [0];
-      let span9 = 0;
+      let span10 = 0;
       for (let i = 1; i < knots.length - 1; i++) {
         const a2 = knots[i - 1], b3 = knots[i], c2 = knots[i + 1];
         const left2 = length3(a2, b3), right2 = length3(b3, c2);
@@ -85760,17 +86363,17 @@ void main(){
       }
       yaw.push(dirs[dirs.length - 1]);
       const speed = f3.r.v;
-      if (!(speed > 0) || span9 < shape[2] + 95) return null;
+      if (!(speed > 0) || span10 < shape[2] + 95) return null;
       const turn2 = shape[2] + 24;
-      const depart2 = pilot(span9, speed, 0);
-      const dock = pilot(span9, speed, turn2);
+      const depart2 = pilot(span10, speed, 0);
+      const dock = pilot(span10, speed, turn2);
       const transfer = (140 * (1 + Math.log(1 / 0.12)) + join2 - 140) / speed;
       const away = depart2.t - transfer, home = dock.t - transfer;
       return {
         path: path2,
         yaw,
         dist,
-        span: span9,
+        span: span10,
         end: end2,
         join: join2,
         depart: depart2,
@@ -85812,7 +86415,7 @@ void main(){
     return { t, runs, spin: spin2 };
   }
   function portClock(plan3, t, phase, trip) {
-    const { out, back: back2, transfer, end: end2, join: join2, span: span9, clock: clock2 } = plan3;
+    const { out, back: back2, transfer, end: end2, join: join2, span: span10, clock: clock2 } = plan3;
     const old = 2 * (trip + 45), lap = old + out + back2;
     if (plan3.phase === void 0) {
       const p = phase % 1 * old, returning2 = p > trip + 45;
@@ -85850,12 +86453,12 @@ void main(){
     clock2.v = leg3.v0 + z * leg3.a;
     clock2.spin = leaving ? 0 : ease5(run.spin, run.spin + 40, dt2);
     clock2.leaving = leaving;
-    const k = d > span9 - 80 ? join2 - (span9 - d) : d * (join2 - 80) / (span9 - 80);
+    const k = d > span10 - 80 ? join2 - (span10 - d) : d * (join2 - 80) / (span10 - 80);
     clock2.track = k;
     return clock2;
   }
   function comeAlongside(plan3, out) {
-    const { path: path2, yaw, dist, span: span9, clock: clock2 } = plan3;
+    const { path: path2, yaw, dist, span: span10, clock: clock2 } = plan3;
     const { d, spin: spin2, leaving } = clock2;
     let a = 0, b2 = dist.length - 1;
     while (b2 > a + 1) {
@@ -85865,7 +86468,7 @@ void main(){
     }
     const u = (d - dist[a]) / (dist[b2] - dist[a]);
     const delta = yaw[b2] - yaw[a], h = yaw[a] + u * Math.atan2(Math.sin(delta), Math.cos(delta));
-    const merge = ease5(span9 - 60, span9, d);
+    const merge = ease5(span10 - 60, span10, d);
     const side4 = (leaving ? 1 : -1) * ease5(23, 110, d) * 3.7;
     const x2 = mix7(path2[a][0], path2[b2][0], u) + Math.cos(h) * side4;
     const y2 = mix7(path2[a][1], path2[b2][1], u) - Math.sin(h) * side4;
@@ -88598,12 +89201,12 @@ void main(){
       for (const h of [0.4, 1.63]) rod(low(h), low(h + 0.074), 0.129, h < 1 ? grey4 : band5);
       const top5 = high(0.438);
       rod(high(0.363), high(0.489), 0.113, zinc3);
-      const span9 = Math.hypot(x2 - q[0], y2 - q[1]);
+      const span10 = Math.hypot(x2 - q[0], y2 - q[1]);
       wire3(top5, center2, 0.065, 0.026);
       wire3(high(0.18), plus2(q, 0.176), 0.045, 0.018);
       for (let k = 0; k < 4; k++) {
-        const u = (0.328 + 0.067 * k) / span9;
-        rod(interp(top5, center2, u), interp(top5, center2, u + 0.027 / span9), 0.077, ceramic, 0.041);
+        const u = (0.328 + 0.067 * k) / span10;
+        rod(interp(top5, center2, u), interp(top5, center2, u + 0.027 / span10), 0.077, ceramic, 0.041);
       }
     }
     rod(plus2(q, 0.018), center2, 0.015, grey4);
@@ -90168,11 +90771,11 @@ void main(){
       if (!centre3 && len2 < 10) continue;
       for (let j = 0; j < n6; j++) {
         const f3 = (j + 0.18 + 0.64 * rnd()) / n6, bx2 = ax3 + dx3 * f3, by2 = ay2 + dy3 * f3;
-        let span9;
-        if (len2 < 5 && centre3) span9 = [centre3[0] + (f3 - 0.5) * dx3, centre3[1] + (f3 - 0.5) * dy3, ...centre3.slice(2)];
-        else span9 = axes2(world, bx2, by2, tx2, ty2);
-        if (!span9) continue;
-        const [ex2, ey2, u, v2, sea] = span9;
+        let span10;
+        if (len2 < 5 && centre3) span10 = [centre3[0] + (f3 - 0.5) * dx3, centre3[1] + (f3 - 0.5) * dy3, ...centre3.slice(2)];
+        else span10 = axes2(world, bx2, by2, tx2, ty2);
+        if (!span10) continue;
+        const [ex2, ey2, u, v2, sea] = span10;
         if (sea && k !== 1) continue;
         const vein = vnoise(bx2 * 0.049, by2 * 0.049), weight3 = vnoise(bx2 * 0.131, by2 * 0.131);
         const phase = vnoise(bx2 * 3e-3, by2 * 3e-3) * 2.67 - 0.42;
@@ -90630,7 +91233,7 @@ void main(){
     return p;
   }
   function drum(m, n6, a, z02, r02, z1, r1, tint, kind = METAL2, shade2 = 1, smooth8 = n6 > 16) {
-    const step6 = tau13 / n6, r = Math.max(1e-3, r02, r1), span9 = step6 * r;
+    const step6 = tau13 / n6, r = Math.max(1e-3, r02, r1), span10 = step6 * r;
     const slope = Math.atan2(r02 - r1, z1 - z02), s31 = Math.sin(slope), c2 = Math.cos(slope);
     for (let i = 0; i < n6; i++) {
       const u = a + (i - 0.5) * step6, v2 = u + step6, start2 = m.normal.length;
@@ -90638,8 +91241,8 @@ void main(){
         [point3(u, r02, z02), point3(v2, r02, z02), point3(v2, r1, z1), point3(u, r1, z1)],
         kind,
         tint,
-        [[i * span9, z02], [(i + 1) * span9, z02], [(i + 1) * span9, z1], [i * span9, z1]],
-        span9 * n6,
+        [[i * span10, z02], [(i + 1) * span10, z02], [(i + 1) * span10, z1], [i * span10, z1]],
+        span10 * n6,
         shade2
       );
       if (smooth8 && m.normal.length - start2 === 12) {
