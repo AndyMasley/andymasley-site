@@ -262,6 +262,982 @@
 `
   );
 
+  // src/light_shore.js
+  var headlands = [
+    // Boston Light
+    [230267.68, 123272.59, 77, 7.9, [
+      24,
+      25,
+      26,
+      26,
+      28,
+      37,
+      38,
+      41,
+      44,
+      84,
+      76,
+      74,
+      70,
+      66,
+      62,
+      56,
+      53,
+      49,
+      46,
+      54,
+      60,
+      58,
+      59,
+      58,
+      57,
+      58,
+      64,
+      70,
+      88,
+      95,
+      95,
+      95,
+      95,
+      95,
+      60,
+      57,
+      46,
+      41,
+      38,
+      36,
+      35,
+      28,
+      26,
+      24,
+      22,
+      21,
+      20,
+      19,
+      17,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      18,
+      18,
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      24
+    ]],
+    // Annisquam Harbor Light
+    [247103.88, 160510.68, 43, 3.2, [
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      30,
+      26,
+      24,
+      22,
+      21,
+      20,
+      20,
+      18,
+      15,
+      14,
+      15,
+      15,
+      16,
+      16,
+      16,
+      15,
+      15,
+      14,
+      14,
+      14,
+      14,
+      14,
+      15,
+      15,
+      16,
+      16,
+      17,
+      16,
+      16,
+      17,
+      19,
+      20,
+      21,
+      20,
+      18,
+      17,
+      17,
+      17,
+      17,
+      18,
+      20,
+      24,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61,
+      61
+    ]],
+    // Eastern Point Light
+    [248589.87, 151456.36, 48, 8.3, [
+      55,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      66,
+      65,
+      59,
+      54,
+      52,
+      49,
+      46,
+      38,
+      34,
+      66,
+      66,
+      40,
+      30,
+      25,
+      26,
+      26,
+      27,
+      28,
+      30,
+      32,
+      34,
+      34,
+      35,
+      37,
+      42,
+      38,
+      32,
+      24,
+      22,
+      22,
+      38,
+      39,
+      40,
+      41,
+      43,
+      44,
+      46,
+      46,
+      47,
+      51,
+      52,
+      52,
+      53,
+      53,
+      54
+    ]],
+    // Bird Island Light
+    [245179.51, 50237.8, 92, 2, [
+      80,
+      79,
+      79,
+      78,
+      76,
+      73,
+      71,
+      70,
+      70,
+      69,
+      68,
+      64,
+      66,
+      71,
+      80,
+      100,
+      86,
+      79,
+      76,
+      72,
+      71,
+      70,
+      69,
+      69,
+      69,
+      69,
+      66,
+      63,
+      61,
+      60,
+      59,
+      58,
+      54,
+      50,
+      50,
+      44,
+      42,
+      41,
+      40,
+      41,
+      40,
+      39,
+      40,
+      41,
+      42,
+      42,
+      44,
+      46,
+      47,
+      50,
+      50,
+      54,
+      54,
+      55,
+      57,
+      58,
+      60,
+      62,
+      63,
+      64,
+      67,
+      70,
+      74,
+      78
+    ]],
+    // Thacher Island North Light
+    [255880.18, 158076.71, 73, 14.4, [
+      48,
+      49,
+      63,
+      77,
+      80,
+      85,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      88,
+      82,
+      82,
+      80,
+      83,
+      76,
+      75,
+      75,
+      80,
+      73,
+      70,
+      69,
+      71,
+      74,
+      75,
+      77,
+      80,
+      82,
+      72,
+      83,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      91,
+      90,
+      84,
+      83,
+      85,
+      90,
+      88,
+      60
+    ]],
+    // Cape Ann Light
+    [255866.85, 157816.48, 69, 12.4, [
+      44,
+      64,
+      65,
+      68,
+      70,
+      84,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      87,
+      69,
+      75,
+      79,
+      83,
+      64,
+      63,
+      65,
+      60,
+      51,
+      56,
+      62,
+      60,
+      56,
+      51,
+      46,
+      44,
+      33,
+      34,
+      36,
+      37,
+      39,
+      40,
+      42
+    ]],
+    // Brant Point Light
+    [298089.88, 8776.99, 50, 0.9, [
+      5,
+      6,
+      7,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      22,
+      24,
+      26,
+      28,
+      29,
+      31,
+      33,
+      35,
+      38,
+      41,
+      44,
+      48,
+      52,
+      59,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      68,
+      69,
+      25,
+      19,
+      15,
+      12,
+      10,
+      9,
+      8,
+      8,
+      8,
+      8,
+      7,
+      6,
+      6,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5
+    ]],
+    // Old Scituate Light
+    [244757.42, 109710.13, 36, 3.8, [
+      22,
+      21,
+      21,
+      21,
+      22,
+      22,
+      22,
+      24,
+      25,
+      27,
+      30,
+      33,
+      38,
+      47,
+      53,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      47,
+      42,
+      39,
+      38,
+      38,
+      40,
+      43,
+      47,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      54,
+      46,
+      33,
+      29,
+      27,
+      25,
+      24,
+      23
+    ]],
+    // Marblehead Light
+    [234764.81, 143023.03, 49, 9.6, [
+      67,
+      61,
+      48,
+      44,
+      38,
+      34,
+      33,
+      36,
+      40,
+      46,
+      50,
+      52,
+      53,
+      49,
+      47,
+      53,
+      50,
+      51,
+      51,
+      51,
+      51,
+      50,
+      47,
+      43,
+      39,
+      35,
+      32,
+      30,
+      28,
+      27,
+      26,
+      26,
+      28,
+      30,
+      31,
+      42,
+      46,
+      50,
+      68,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67,
+      67
+    ]]
+  ];
+  var legend = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  var stationRelief = [
+    // Boston Light
+    [
+      "qqrrrrqqqppqppppponnmjfdb9866",
+      "qqrrrrqqqqqqqpppponnmifdb9867",
+      "qrrrrrrqqqqqqqppoonnlheca8878",
+      "rrrrsrrrqqqqppppponnkfdb989aa",
+      "rrrsssrrrqqppppppoonkgdcabddc",
+      "rrrrrrrrrqqppppppponkgebcghge",
+      "rrqqrrrrrrqqppppqqpolgebbfhfe",
+      "rqqqrrrsrrrqqqqqqqqpmifb99988",
+      "qqqqrrsssrrrrrrrrrrqolgc97640",
+      "qqqrrrsssssssssssssrpnie97500",
+      "qrrrrssssssttttttttsrokgc8500",
+      "rrrrsssttttuuuuuuuuutqnkic500",
+      "sssttttuuuvvvvvvvuuuusolhb600",
+      "uuuuvvvwwwwwwvvvvvvuvtlhe7000",
+      "wwwwwxxxxxwwwwwwvvvvvukfc7000",
+      "xxxxxyyxxxwwwwwwwwwvvreba6000",
+      "zAAzzyyxxxwwwwwwxxxwsf7664000",
+      "ACBBAzyxxwwwwxxxxxxwm76554000",
+      "wzAAAyxxxwwvvwxyyxwtd66540000",
+      "vyzzzxxwwwsnjmtxxwri750000000",
+      "uxzzyxwwwujbabioole8400000000",
+      "swzAywwwwqc877799000000000000",
+      "iquyyvvvul8765400000000000000",
+      "cmorsrrsqc5554000000000000000",
+      "9gdcefffe50440000000000046887",
+      "456500000000000000000057abcb9",
+      "0340000000000000000058bdeedba",
+      "00000000000000000057aceeedc76",
+      "0000000000000000008bcddedc900"
+    ],
+    // Annisquam Harbor Light
+    [
+      "000000000000000003455679abefg",
+      "00000000000000003455678abcfgg",
+      "0000000000000003467878acdefgg",
+      "0000000000000044689a99ceffggg",
+      "000000000000344579aaaadefgggh",
+      "000000000033445689aaaacegghhh",
+      "00000000000445569bbaaabegghhh",
+      "00000000000445568baabbcdfghhh",
+      "0000000000044667789accddfghhi",
+      "0000000004446777779cdeefgghhi",
+      "0000300366667888878cdfggghhii",
+      "00034000677889aaa99befgggghhi",
+      "000030046899bcccba89cefffghhh",
+      "0000000478abcdeeca878bdeefggg",
+      "0000000068abcddedb8778abccegg",
+      "00000000579bcccddc977889aacef",
+      "00000000679abbccca876778899bd",
+      "000000006899aaaba98666677889b",
+      "00000000489889999876656677789",
+      "00000000358877788765556666778",
+      "00000000006876677555555666677",
+      "00000000000665556544455556667",
+      "00000034000454304000344455566",
+      "00000003000344000000003345555",
+      "00000000000043000000000034555",
+      "00000000000000000000000004455",
+      "00000000000000000000000003445",
+      "00000000000000000000000000346",
+      "00000000000000000000000000058"
+    ],
+    // Eastern Point Light
+    [
+      "56788adgijklllmmnoprrrrrrrqqq",
+      "56789adgiklllmmmnoqssssssrrrq",
+      "56789bfhjllllmmnoprsssssssrrq",
+      "4678afiklmmnnmnnoqsssrsssrrrr",
+      "4679cgjlmnopponnoqrsrrrrrqqrr",
+      "458cegjlmnoqqpoooprrrrrrqqqqq",
+      "458degjlnopqrqpoopqrrrrqqqqqq",
+      "458cegjlnoprsrqpppqrrrrqqqqqq",
+      "a89bdfilnpqrrrqqpqrssrrqqqqqq",
+      "ccccdfhlopqrrrrqqrstssrqqqqqq",
+      "abcdefhkopqrsssrrrssstsrqqqqp",
+      "78abdfhjnqqsuuuutssssstsrqqpp",
+      "5568adfjnqsuwxwvuttssssssqqpo",
+      "0037acgkortwxyxwwwutrrssrqpon",
+      "000aegknqtvxyzyxwvutrqqqqponm",
+      "006chknpruwyzzyxwvutrqponmmlk",
+      "007dimpqsuwyAzxvuutrqnkjkjjjj",
+      "009eimprsuwyyxvutsqmjffhijjjk",
+      "009eimpstvxwutsrqmifdfhjllmlm",
+      "009einprtuvusqolhdbbdhjlmnoon",
+      "008einprstsqnjfbaaachjlmnnopp",
+      "048dhmoprpmjfb9988bfjlnnnnopq",
+      "05adgjlmmjfeca8778chjlmmmnooq",
+      "06abdedefeedb86669ehjlkklmnoo",
+      "0699988adfge75446aegiiijlmnnn",
+      "0036989beghd40036bdegijklmmmm",
+      "0006999ceggb00008bcdfhijkkkkl",
+      "0005789bdfd60005acdddfhijiihh",
+      "00005779ac800007bddcdeghggeef"
+    ],
+    // Bird Island Light
+    [
+      "77777777777777777777777777776",
+      "77777777777777777777777777777",
+      "77777777777888877777777777777",
+      "77778777778888877877777777777",
+      "88888887777887877887788877777",
+      "88888888877887788888888887777",
+      "88888888877788788887778888888",
+      "88888888887778888888778888888",
+      "88888888888877888888888888888",
+      "88888888888888888888888888888",
+      "88888888899888888888888888888",
+      "88888888899888888888888888888",
+      "88888888899988888888888888888",
+      "88888888899988888888888888888",
+      "88888888888999888888888888898",
+      "88888888888888888888888888899",
+      "88888888898888888899899888888",
+      "78888888889999889999888888888",
+      "77788888889999999999888888888",
+      "77778888889999999999888888888",
+      "87777888889999999999888888888",
+      "98777788888899999998889888888",
+      "99877778888888888888889888888",
+      "99987777888888888888889988888",
+      "99998777888888888888888888888",
+      "89999877788888888888888888888",
+      "58999987777888888888888888888",
+      "35899998777788888888888888888",
+      "23689999877778888888888888888"
+    ],
+    // Thacher Island North Light
+    [
+      "suuvvwwxxyyzABBBBBBBBAzvtsrrr",
+      "tuuuvvwxyzABCDEDDDDDDBBzxusrr",
+      "rstuvwxyzBCDEFGFFFGFECBAywvts",
+      "pqsvxyzBCEFGHIJJIIIFEDCAzzzyw",
+      "pqtwzACEGHJJKMMNNNMJFDCCCCCBA",
+      "pruyBDEGJLMMNOOOPPPLHFEEFGGFD",
+      "qsvzCDFILNOPPQPOOPPLIIGGHIHGD",
+      "rsvzCDFJMOPPQQPOOONLKJIIJJHFC",
+      "tuwzCEGJNPQQRRQQPONLLLLKKJHEC",
+      "vvyACEHKNPQRSTTSRQPONONLKJIEB",
+      "xwyACEHKNPRTUVVUTSSRRQPOLKJFA",
+      "xxzCCEHKNQTUVVVVUUTRQPQPOMKDy",
+      "yyBDDEHKNRUVWVVVVUTRPPPQQNIAw",
+      "yzACCEHKNQUWXWVVVVTQOOOPNJExu",
+      "zzzACEHKOQTWXXWWWWUQNMNNLIDvs",
+      "AAAABDGJNPSVWWWWWWTPLKLKJGAsp",
+      "CDDBBCEILOQSUVVWWVSOKJJJHEwol",
+      "DFFECCDGKNQRSUUVUSQMKJKIEyqjh",
+      "EFGGFDDFILOPQSTSRPNLIKKGzqkhf",
+      "EGHIJHFFGJLMNOPPOMLHEHFysmjge",
+      "FGHJKIGFEGIKKLMMKHEBAAwqnljhe",
+      "FGHIIHHFDDGIHGHHGBxusqommljhg",
+      "CEGHGGFEBACFECDDBwqonmlllljhg",
+      "yACEEFFDAyzBAzAAwrnmllllllkih",
+      "wxzBBCDCzwvuuuwxsnmlllmllmlji",
+      "vwyxvvxzxvutrqrromllllmllmmlj",
+      "tuwwtrrstuurommmkkkkllmmlmmll",
+      "tsstronmmopnkjjjjjkllmmmmmmml",
+      "srrpnmkjkkkjiiiiijjllmmmnopnm"
+    ],
+    // Cape Ann Light
+    [
+      "FEBzxxyzBBzzyzzABCEFGFEEECBBB",
+      "FDAzyxyABAzzzzABCEGHIGGGGEBBB",
+      "FDAyyxyBBAAAAABCEHIJJIIIHFCBB",
+      "DCAyyyzABBAAACDEGJKKKJJJIECCB",
+      "DCAyyyzBCCBBBCEGJLLLKKKJIEEEB",
+      "DCzxxyAEFEDCCDFIKLLLLLKKIGGFC",
+      "DCAyxyCGGGGGFFGJKLLLMLLKIHGGD",
+      "DDCAzzCGHHIIIIJKLLMMMLLKIHGFE",
+      "EEDDDDEGIIJJKKLLMMMMMLKJIHGFE",
+      "EEEEEFGHIJJKLLMMNNNMMLKIHHGEE",
+      "EBDEEFGHIJKLLMMNNNNMMLJIGGFEE",
+      "DzzCEFGIJKLLMNNNOONMLKJHGGGFF",
+      "zyyzACGIJKLLMNNOOONLKKKHGHHGF",
+      "yxxxyADHJKLMNNOOOOOLJKLIIJIGF",
+      "xxxxyzDGIKMNNOOOOPOLKKKKKKIGE",
+      "xxxxxzDGIJMNOONNOPOMLLKKKIHGD",
+      "wwwwxzDFGJLNOONNOONKJKJJIHGFB",
+      "wwwwyADFGIKLMMMMNNKHHJJIHFEDA",
+      "wwxyzBDFGIIJJKKLMLIGGHHHFCAAy",
+      "wxyyACDFGHIIJJKKIGFFGGFECyuus",
+      "wxyzBDEFGHHIIIIHDBCDDDCzwropn",
+      "wwyACEEFGHHHHGEEBzABBBzvqljjg",
+      "wxzBDEEFGGGFFBzBByzAAzvpkfdcb",
+      "xxzBEEEFFFFEAuuxzyyyvsmifb975",
+      "xxzBDDDEEEDBvruvxvrqoliec7430",
+      "xzBCCCCDDDBzssvwvsmkkjf973000",
+      "zBCDCCCCDCAwpsvurokjjie642330",
+      "ACDDCCCBCAwsnprqqnmkkjf965765",
+      "ACDDCBAAAytqonnpqponkjfa77776"
+    ],
+    // Brant Point Light
+    [
+      "aa998877654333332000000000000",
+      "aaa99988765443333220000000000",
+      "aa999888876544333320000000000",
+      "99988887877655433332000000000",
+      "88777777776655444333000000000",
+      "87666666666655544333000000000",
+      "87666655555655444333000000000",
+      "88766665555555444433000000000",
+      "88776665555555444333000000000",
+      "98876655555554444332000000000",
+      "88776554455544444332000000000",
+      "88765544445544443432000000000",
+      "87654444455444443321000000000",
+      "76654444454444433300000000000",
+      "65544444444444332000000000000",
+      "55444444444444430000000000000",
+      "45444444333444320000000000000",
+      "44444443333333220000000000000",
+      "44443333333320200000000000000",
+      "43333333332200000000000000000",
+      "33333333322000000000000000000",
+      "33333333200000000000000000000",
+      "33323330000000000000000000000",
+      "22332000000000000000000000000",
+      "23330000000000000000000000000",
+      "33320000000000000000000000000",
+      "33200000000000000000000000000",
+      "20000000000000000000000000000",
+      "00000000000000000000000000000"
+    ],
+    // Old Scituate Light
+    [
+      "ccbbbbcccgklkhfdba98750000000",
+      "cbbbbbcccfklkigdba98754000000",
+      "ccbbbccccfklkjgecba9864000000",
+      "cccccccccejlljhfdca9864000000",
+      "cccccccddejllkhfecba864000000",
+      "ccccccddddhllkigedba865000000",
+      "dddccdddddgklljhfeca975000000",
+      "ddddddeeddfkllkjgfeb975400000",
+      "ddddddeeeeeikkkkigeca86400000",
+      "ddddddeeeeeehklljhfeb86500000",
+      "eeddddddddddehklkjhfc96500000",
+      "eeeeeeddeeddefhkkkjgda7540000",
+      "ffeeeeeeeeeeeefhjkkheb8640000",
+      "ffffeeeeeeeeeffghjkieb8640000",
+      "eeeffeeeddeeeefggikifc9650000",
+      "eeeeeeeddeeeeefggikjgc9764000",
+      "eeeeeddddeeeefgghjkjhea864000",
+      "eeededdddeefffghjkkjhfb865000",
+      "eeddeddddeeffghjllkjifb875000",
+      "ddddedddddeefghjllkkigc976400",
+      "dddddddddddegghjkllkjgda86400",
+      "bcddddddddefggiijkkihgeb96500",
+      "9abccddddeefghiijjjhghfb97500",
+      "89abbccddeefghiijjihggfda8640",
+      "6789abcdddefghiijjjhgggfc9764",
+      "56789abcddefghiijjjigfgfeb975",
+      "45678abbcdefghhijjiigfffeca86",
+      "045689abccdefghiiiihgeeeedb98",
+      "004679abbcdefghhiiihgeddfedba"
+    ],
+    // Marblehead Light
+    [
+      "09gjloqqqqqoljlnliijkjihiljc0",
+      "07gkmprrrrrqpnoonmlkmmllnnia4",
+      "07glnqrssssssrrqppnnoonoqog90",
+      "07hlorstuttttsssssrqqpoprme80",
+      "06glorsuxvuuuuuvutssrrqqpjd60",
+      "05gloqswyxwvvvwxwutttutsnhb50",
+      "05glprtxzzyxwwxxwvvuvwvqke854",
+      "05gmpsuxAzyxxxyyxxwwwwtnic755",
+      "00gmpsuyzzyyyyzzyyxxxvrlgb876",
+      "00eloruxxyyyzzAAzzyyxtokfa998",
+      "00elortvwxyzzABAAzzyyuojebaaa",
+      "00elprtuwyyzABCBBAAzyupkecccb",
+      "00emprtvxyzABCCCCBAAyupkfeedd",
+      "04dlprtvxyzBCCCCCCBAzvqmihggg",
+      "07fmqsuvxyACCCCCCCBBzwrnkkjii",
+      "5ahmqsuwxyACCCCCCBBBAwsonnmml",
+      "9ejnqtvwxyzBCCCCCBAAzxuqppppo",
+      "chlnruvxyyzABCCCCAAzzxvsrqqqq",
+      "ejmptvwxyyzBCCDCCAAzzywussssr",
+      "gmoruvwxyzABCDDCCBAzzyxvutttt",
+      "hnqtvvwxyzBCCDDCCBAzyyyxwvuut",
+      "joqtvwwxyABBCCDCCBAzyyyyxwvuu",
+      "joqtvwxxyAABCCCCCCBAyyyyyxwvv",
+      "lprtuwxyyzABCCCCCCBAzyyyyxxww",
+      "lqrtuwxyyzzBBCCCCBBAzyyyyyxxw",
+      "lqstuvwyyzzABCCCBBBAzzyyyyyxx",
+      "nrstuvwxyyzAABBBBAAAzzyyyyyyx",
+      "nrstuvwxyyzzAABBAAAAAzzyyyyyy",
+      "nrsuuvwxxyzzzAAAABBBAAzzyyyyy"
+    ]
+  ];
+  function stationGround(p, x, y) {
+    const u = 14 + (x - p.x) * 0.5, v = 14 - (y - p.y) * 0.5;
+    if (u <= 0 || v <= 0 || u >= 28 || v >= 28) return 0;
+    const i = u | 0, j = v | 0, fx = u - i, fy = v - j, k = i + j * 29, a = p.relief;
+    const lo2 = a[k] + (a[k + 1] - a[k]) * fx, hi2 = a[k + 29] + (a[k + 30] - a[k + 29]) * fx;
+    return 0.25 * (lo2 + (hi2 - lo2) * fy) * weight(Math.min(u, v, 28 - u, 28 - v), 0, 3);
+  }
+  var patches = headlands.map(([x, y, r, z, lengths], id) => {
+    const n = lengths.length;
+    const ends = lengths.map((d, i) => {
+      const a = i * 2 * Math.PI / n;
+      return [Math.cos(a) * d, Math.sin(a) * d];
+    });
+    const segments = new Float64Array(5 * n);
+    for (let i = 0; i < n; i++) {
+      const [a, b] = ends[i], next = ends[(i + 1) % n];
+      const u = next[0] - a, v = next[1] - b;
+      segments.set([a, b, u, v, 1 / (u * u + v * v)], i * 5);
+    }
+    const relief = Uint8Array.from(stationRelief[id].join(""), (q) => legend.indexOf(q));
+    return { x, y, r, z, segments, relief };
+  });
+  var bins = /* @__PURE__ */ new Map();
+  for (const p of patches) {
+    const a = p.r + 20;
+    for (let y = p.y - a >> 8; y <= p.y + a >> 8; y++) for (let x = p.x - a >> 8; x <= p.x + a >> 8; x++) {
+      const k = y * 2048 + x;
+      let list2 = bins.get(k);
+      if (!list2) bins.set(k, list2 = []);
+      list2.push(p);
+    }
+  }
+  function lightShelf(x, y) {
+    if (x < 230100 || x > 298300) return null;
+    const list2 = bins.get((y >> 8) * 2048 + (x >> 8));
+    if (list2) for (let i = 0; i < list2.length; i++) {
+      const p = list2[i];
+      if ((x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + 20) ** 2) return p;
+    }
+    return null;
+  }
+  function lightExtent(x, y, s2) {
+    if (x + s2 < 230100 || x > 298300) return false;
+    for (const p of patches) {
+      const a = p.r + 23;
+      if (x <= p.x + a && x + s2 >= p.x - a && y <= p.y + a && y + s2 >= p.y - a) return true;
+    }
+    return false;
+  }
+  function weight(d, a, b) {
+    const k = Math.min(1, Math.max(0, (d - a) / (b - a)));
+    return k * k * (3 - 2 * k);
+  }
+  function lightDistance(p, mx, my, old) {
+    const x = mx - p.x, y = my - p.y;
+    let inside2 = false, best = 1e10;
+    const e = p.segments;
+    for (let i = 0; i < e.length; i += 5) {
+      const dx = x - e[i], dy = y - e[i + 1], u = e[i + 2], v = e[i + 3];
+      const k = Math.max(0, Math.min(1, (dx * u + dy * v) * e[i + 4]));
+      const a = dx - k * u, b = dy - k * v;
+      best = Math.min(best, a * a + b * b);
+      if (dy < 0 !== dy < v && dx < u * dy / v) inside2 = !inside2;
+    }
+    const s2 = (inside2 ? 1 : -1) * Math.sqrt(best);
+    if (s2 < old) return old;
+    return s2 + (old - s2) * weight(Math.hypot(x, y), p.r, p.r + 19);
+  }
+  function lightBank(p, x, y, s2, terr, fine, level, old) {
+    const d = Math.hypot(x - p.x, y - p.y);
+    const influence = 1 - weight(d, 0.59 * p.r, p.r);
+    if (!influence) return old;
+    const raw = fine ? terr : Math.max(terr, p.z * (1 - weight(d, 0.14 * p.r, 0.89 * p.r)));
+    const top = Math.max(raw, stationGround(p, x, y));
+    const edge = level + 0.14;
+    const adjusted = edge + Math.max(top - edge, 0) * weight(s2, 0, Math.min(9, 2.9 + 0.72 * Math.max(0, top - level)));
+    return old + Math.max(0, adjusted - old) * influence;
+  }
+
   // src/garden_plan.js
   var lagoonRings = [
     [
@@ -1309,11 +2285,11 @@
     const s2 = (v - a) / (b - a);
     return s2 * s2 * (3 - 2 * s2);
   }
-  function weight(x, y) {
+  function weight2(x, y) {
     return ease(-24, 4, x) * (1 - ease(268, 311, x)) * ease(-150, -114, y) * (1 - ease(136, 170, y));
   }
   function wharfShore(x, y, old) {
-    const t = weight(x - wharfX, y - wharfY);
+    const t = weight2(x - wharfX, y - wharfY);
     const s2 = wharfDistance(x, y);
     return t === 1 ? s2 : old + (s2 - old) * t;
   }
@@ -1335,7 +2311,7 @@
   }
   function wharfGround(mx, my, h) {
     const x = mx - wharfX, y = my - wharfY;
-    const t = weight(x, y);
+    const t = weight2(x, y);
     return h + (wharfTop(x, y) - h) * t;
   }
   function wharfWalls(list2) {
@@ -4842,15 +5818,15 @@
       if (!blend) return main.z;
     }
     if (hi2 - lo2 > 1.3) return caps[dominant] > 0.05 || ds[dominant] < 0.31 ? zs[through] : main.z;
-    let weight2 = 0, height = 0;
+    let weight3 = 0, height = 0;
     for (let j = 0; j < count; j++) {
       const f2 = ds[j], cl = rCls[ids[j]];
       const bias = cl === 0 || cl === 2 ? 6 : 1;
       const w = bias * f2 * f2;
       height += w * zs[j];
-      weight2 += w;
+      weight3 += w;
     }
-    return weight2 > 1e-8 ? height / weight2 : main.z;
+    return weight3 > 1e-8 ? height / weight3 : main.z;
   }
   function medianGrade(reg, lx, ly, main, z) {
     const { px, py, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
@@ -4968,8 +5944,8 @@
     if (!(pool > 0) || level <= pool || x < 134900 || x > 135600 || y < 162e3 || y > 162700) return level;
     const u = x - 135245, v = y - 162350;
     const along3 = 0.75 * u + 0.66144 * v, cross2 = 0.75 * v - 0.66144 * u;
-    const weight2 = (1 - smoothstep(215, 296, Math.abs(along3))) * (1 - smoothstep(121, 158, Math.abs(cross2)));
-    return level + (pool - level) * weight2;
+    const weight3 = (1 - smoothstep(215, 296, Math.abs(along3))) * (1 - smoothstep(121, 158, Math.abs(cross2)));
+    return level + (pool - level) * weight3;
   }
   function huntsApproach(x, y, z, grade, lev) {
     if (x < 135035 || x > 135342 || y < 162218 || y > 162442 || Math.abs(lev - 291.91) > 0.05 || grade < 291.55 || grade > 293.4) return z;
@@ -5322,6 +6298,8 @@
       if (berthArea(mx, my)) s2 = slipShore(mx, my, s2);
       const sw = this._swHit = this.walls && this.walls.seaCells.size ? this._seaNear(mx, wrapY(my)) : null;
       if (sw && sw.land > 0 && s2 < sw.sd) s2 += (sw.sd - s2) * sw.land;
+      const shelf = this._lightShelf = lightShelf(mx, my);
+      if (shelf) s2 = lightDistance(shelf, mx, my, s2);
       return wharfArea(mx, my) ? wharfShore(mx, my, s2) : s2;
     }
     _sdfAt(mx, my) {
@@ -6239,6 +7217,7 @@
         const bank = clamp2(30 + 0.6 * (terr - lev), 30, 400), sb = s2 + 2 * bank * swLand;
         const A = lev + 0.3 + Math.max(terr - lev - 0.3, 0) * smoothstep(0, bank, sb);
         h = sb < bank ? A : A + (terr - A) * smoothstep(bank, 2 * bank, sb);
+        if (this._lightShelf) h = lightBank(this._lightShelf, mx, my, s2, terr, gi.fine, lev, h);
         if (s2 < 60 && gardenExtent(mx, my)) h = gardenBank(terr, s2);
         if (wharfArea(mx, my)) h = wharfGround(mx, my, h);
       }
@@ -7027,6 +8006,55 @@
     if (x < 148517 || x > 148546 || y < 92268 || y > 92286) return false;
     const [m, c2] = squareSites;
     return (x - m.x) ** 2 + (y - m.y) ** 2 < 5.8 ** 2 || (x - c2.x) ** 2 + (y - c2.y) ** 2 < 6.55 ** 2;
+  }
+
+  // src/littoral_dunes.js
+  var taps = [];
+  for (let v = -6; v <= 6; v += 2) for (let u = -6; u <= 6; u += 2) {
+    const q = u * u + v * v;
+    if (q <= 38) taps.push([u, v, Math.round(96 * Math.exp(-q / 16))]);
+  }
+  var full = taps.reduce((s2, t) => s2 + t[2], 0);
+  function duneEdge(chunk, world2, cover, step3) {
+    const { size: s2, mx0: x, my0: y, loc } = chunk;
+    if (!chunk.lc || chunk.level < 7 || x + s2 < 186e3 || chunk.hmin > 42 || Math.abs(world2.sdfAt(x + s2 / 2, y + s2 / 2)) > 438 + s2 * 0.75) return null;
+    const w = Math.ceil(s2) + 16, X = Math.floor(x) - 7, Y = Math.floor(y) - 7;
+    const map = cover(X, Y, w);
+    if (!map.includes(13) && !map.includes(14)) return null;
+    const flags = new Uint8Array(w * w), mix3 = new Uint8Array(loc.length);
+    const kernel = taps.map(([u, v, q]) => [v * w + u, q]);
+    const fixed2 = world2.regionAt(x + s2 / 2, y + s2 / 2), single = world2.regionAt(X, Y) === fixed2 && world2.regionAt(X + w, Y + w) === fixed2;
+    let any = false;
+    for (let i = 0; i < loc.length; i += 2) {
+      const a = Math.floor(x + loc[i]) - X, b = Math.floor(y + loc[i + 1]) - Y;
+      const row = b * w + a;
+      let white = 0, grass = 0;
+      for (let j = 0; j < kernel.length; j++) {
+        const pos = row + kernel[j][0], weight3 = kernel[j][1];
+        let c2 = flags[pos];
+        if (!c2) {
+          const kind = map[pos];
+          c2 = 1;
+          if (kind === 13) c2 = 2;
+          else if (kind === 14) {
+            const u = X + pos % w + 0.5, v = Y + Math.floor(pos / w) + 0.5;
+            const f2 = (single ? fixed2 : world2.regionAt(u, v))?.fld;
+            if (f2) {
+              const col = Math.floor(u / step3) - f2.I0, line = Math.floor(v / step3) - f2.J0;
+              const field = col >= 0 && line >= 0 && col < f2.w && line < f2.h ? f2.data[line * f2.w + col] : 0;
+              if (field >= 6 && field <= 8) c2 = 2;
+            }
+          } else if (kind === 5 || kind === 9 || kind === 12) c2 = 3;
+          flags[pos] = c2;
+        }
+        if (c2 === 2) white += weight3;
+        else if (c2 === 3) grass += weight3;
+      }
+      mix3[i] = Math.round(255 * white / full);
+      mix3[i + 1] = Math.round(255 * grass / full);
+      if (white) any = true;
+    }
+    return any ? mix3 : null;
   }
 
   // src/wharf_mesh.js
@@ -10665,10 +11693,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         );
       }
     }
-    function arch(c2, x, y, z, r, w, full = false) {
+    function arch(c2, x, y, z, r, w, full2 = false) {
       for (let j = 0; j < 12; j++) {
         const a = j * PI2 / 12, b = (j + 1) * PI2 / 12, p = (a2, r2) => [x + r2 * Math.cos(a2), y + r2 * Math.sin(a2), z];
-        quad4(c2, p(a, r), p(b, r), full ? [x, y, z] : p(b, r + w), full ? null : p(a, r + w), [0, 0, 1]);
+        quad4(c2, p(a, r), p(b, r), full2 ? [x, y, z] : p(b, r + w), full2 ? null : p(a, r + w), [0, 0, 1]);
       }
     }
     function vault(c2, x, y, z, r, back, inside2) {
@@ -15020,9 +16048,9 @@ uniform vec4 uApron[${capacity * 2}];
     } else if (noDoor) {
       walkFrom = -1;
     } else if (porch && len2 > 4.2) {
-      const full = cls !== CLS.TRIPLE || (seed & 2) > 0;
-      const pw = full ? len2 : Math.max(3, len2 * 0.55);
-      const start = full ? 0 : clamp2(du - pw / 2, 0, len2 - pw);
+      const full2 = cls !== CLS.TRIPLE || (seed & 2) > 0;
+      const pw = full2 ? len2 : Math.max(3, len2 * 0.55);
+      const start = full2 ? 0 : clamp2(du - pw / 2, 0, len2 - pw);
       const [a0, a1] = lay?.porch || [start, start + pw];
       const stacked = lay?.face === 0 ? lay.porchType === 3 : cls === CLS.TRIPLE;
       const dep = stacked ? 2.1 : 1.9;
@@ -19711,13 +20739,13 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
         return [X[i] + (X[i + 1] - X[i]) * t, Y[i] + (Y[i + 1] - Y[i]) * t, (X[i + 1] - X[i]) / l, (Y[i + 1] - Y[i]) / l];
       };
       const one = reg.rFlags[W] & 1, hw = reg.rHw[W];
-      const full = (i, dir) => i >= 0 && i < A.length && (dir > 0 ? cnt(A[i], A[i] + 402) : cnt(A[i] - 402, A[i] + 1e-3)) >= 8;
+      const full2 = (i, dir) => i >= 0 && i < A.length && (dir > 0 ? cnt(A[i], A[i] + 402) : cnt(A[i] - 402, A[i] + 1e-3)) >= 8;
       for (const dir of one ? [1] : [1, -1]) {
         for (let i = 0; i < A.length; i++) {
           const b0 = A[i], sg = b0 - 25 * dir;
           if (sg < sW0 || sg > sW1) continue;
           if (dir > 0 ? b0 - 427 < 0 || b0 + 402 > sEnd : b0 - 402 < 0 || b0 + 427 > sEnd) continue;
-          if (!full(i, dir) || full(i - dir, dir)) continue;
+          if (!full2(i, dir) || full2(i - dir, dir)) continue;
           if (dir > 0 ? cnt(b0 - 427, b0 - 25) > 3 : cnt(b0 + 25 + 1e-3, b0 + 427) > 3) continue;
           const P2 = at2(sg), E0 = at2(b0 - 427 * dir), E1 = at2(b0 + 402 * dir);
           if (!inReg(P2[0], P2[1]) || !inReg(E0[0], E0[1]) || !inReg(E1[0], E1[1])) continue;
@@ -21114,13 +22142,13 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
           }
         }
       } else if (sp === S_BASKETBALL) {
-        const full = L2 > 19;
-        const k = Math.min(1, (L2 - 0.6) / (full ? 28.65 : 14.3), (W - 0.6) / 15.24);
+        const full2 = L2 > 19;
+        const k = Math.min(1, (L2 - 0.6) / (full2 ? 28.65 : 14.3), (W - 0.6) / 15.24);
         if (k < 0.45) continue;
-        const hl = (full ? 28.65 : 14.3) * k / 2, hw = 15.24 * k / 2;
+        const hl = (full2 ? 28.65 : 14.3) * k / 2, hw = 15.24 * k / 2;
         rect2(-hl, -hw, hl, hw, 0.05);
-        const ends = full ? [-1, 1] : [-1];
-        if (full) {
+        const ends = full2 ? [-1, 1] : [-1];
+        if (full2) {
           seg(0, -hw, 0, hw, 0.05);
           arc(0, 0, 1.83 * k, 0, 2 * Math.PI, 0.05);
         } else seg(hl, -hw, hl, hw, 0.05);
@@ -25341,9 +26369,9 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
               else if (c2 !== CLS.GARAGE && c2 !== CLS.BARN && c2 !== CLS.CANOPY) busyA += a;
             }
           }
-        const byDay = busyA >= homeA, full = clamp2(0.55 + 0.4 * world2.coreAt(mxl, myl), 0.55, 0.95);
+        const byDay = busyA >= homeA, full2 = clamp2(0.55 + 0.4 * world2.coreAt(mxl, myl), 0.55, 0.95);
         for (let k = 0; k < n; k++) {
-          if (hash2(i * 131 + k * 7 + 3, reg.rx * 97 + reg.ry * 13) > full) continue;
+          if (hash2(i * 131 + k * 7 + 3, reg.rx * 97 + reg.ry * 13) > full2) continue;
           const bx = reg.x0 + st2.x[i] + ux * pit * (k + 0.5) + nx2 * st2.off[i], by = reg.y0 + st2.y[i] + uy * pit * (k + 0.5) + ny * st2.off[i];
           const mx = bx + dx * L2 / 2, my = by + dy * L2 / 2;
           const h = world2.groundH(mx, my, true);
@@ -31572,7 +32600,8 @@ ${ribbons}
     let N3 = q.n;
     const reg = level >= 5 ? world.regionAt(mx0 + s2 / 2, my0 + s2 / 2) : null;
     const hasRoads = !!reg && roadsNear(reg, mx0 - 48 - reg.x0, my0 - 48 - reg.y0, mx0 + s2 + 48 - reg.x0, my0 + s2 + 48 - reg.y0);
-    let sea = !hasRoads;
+    const shelf = level >= 4 && lightExtent(mx0, my0, s2);
+    let sea = !hasRoads && !shelf;
     if (sea) {
       for (let b = 0; b <= 4 && sea; b++) for (let a = 0; a <= 4; a++) {
         if (world.sdfAt(mx0 + a * s2 / 4, my0 + b * s2 / 4) > -world.sdfRange * 0.93) {
@@ -32033,7 +33062,7 @@ ${ribbons}
     const cityShore = level >= 6 && shoreNear(mx0, my0, s2);
     const yard2 = level >= 5 && berthArea(mx0, my0, s2);
     const wharf = level >= 5 && wharfArea(mx0, my0, s2);
-    const wantShore = garden || yard2 || wharf || cityShore;
+    const wantShore = garden || yard2 || wharf || cityShore || shelf;
     if (wantTun || wantShore) {
       const nc = wantShore ? 4 : 2, data = new Uint16Array(T * T * nc);
       let any = false;
@@ -32057,7 +33086,7 @@ ${ribbons}
             data[k + 1] = none2;
           }
           if (wantShore) {
-            if (garden && gardenExtent(mx, my) || yard2 && berthArea(mx, my) || wharf && wharfArea(mx, my) || cityShore && (surveyedAt(mx, my) || seawallAt(mx, my))) {
+            if (shelf && lightShelf(mx, my) || garden && gardenExtent(mx, my) || yard2 && berthArea(mx, my) || wharf && wharfArea(mx, my) || cityShore && (surveyedAt(mx, my) || seawallAt(mx, my))) {
               data[k + 2] = toHalf(world.sdfAt(mx, my));
               data[k + 3] = one;
               any = true;
@@ -32165,6 +33194,8 @@ ${ribbons}
     if (quayGrid && !sea && shore) cutWharf(res);
     const tr = [res.pos.buffer, res.nor.buffer, res.loc.buffer, res.mor.buffer, res.morN.buffer];
     if (res.quay) tr.push(res.quay.buffer);
+    res.dune = duneEdge(res, world, rawCover, FLD);
+    if (res.dune) tr.push(res.dune.buffer);
     if (road) tr.push(road.buffer);
     if (roadK) tr.push(roadK.buffer);
     if (tun) tr.push(tun.buffer);
@@ -32304,6 +33335,7 @@ ${ribbons}
       for (let q = tr.off[tI]; q < tr.off[tI + 1]; q++) {
         let mx = mx0 + (tr.rec[q * 4] + 0.5) * s2 / 256, my = my0 + (tr.rec[q * 4 + 1] + 0.5) * s2 / 256;
         if (inMemorial(mx, my) || onGardenPlot(mx, my)) continue;
+        if (Math.abs(mx - 299049.67) < 0.27 && Math.abs(my - 92016.2) < 0.27) continue;
         const topX = mx, topY = my;
         const tall = tr.rec[q * 4 + 2] * 0.25;
         const e = world.nearestRoad(mx, my);
