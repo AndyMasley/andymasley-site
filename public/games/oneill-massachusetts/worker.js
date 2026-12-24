@@ -3446,6 +3446,10 @@
     const n = N3[ri * 4 + 1] + N3[ri * 4 + 2] + N3[ri * 4 + 3];
     return clamp2(hw - n * Math.min(3.5, (2 * hw - 0.5) / Math.max(n, 1)) / 2, 0.25, 3);
   }
+  function freeShoulder(reg, ri, N3) {
+    const p = ri * 4, xs2 = xsOf(reg, ri);
+    return !(xs2 && (xs2[1] || xs2[4])) && 2 * reg.rHw[ri] >= 0.5 + 2.4 * (N3[p + 1] + N3[p + 2] + N3[p + 3]);
+  }
   function shouldersAt(reg, ri, s2, hw, o) {
     shoulderOf(reg, ri, hw, o);
     const N3 = laneCounts(reg), st2 = N3[ri * 4];
@@ -3458,12 +3462,21 @@
       if (rj < 0 || d >= T || N3[rj * 4] !== st2) continue;
       const same = e !== joinEnd(reg, ri, e, rj);
       if (st2 === 2 && !same) continue;
-      shoulderOf(reg, rj, hw, _shJ);
+      const cl = reg.rCls[ri];
+      const taper = st2 === 1 && cl === reg.rCls[rj] && !(cl < 10 && cl & 1) && !((reg.rFlags[ri] | reg.rFlags[rj]) & 14) && !reg.endPast?.[ri * 2 + e] && Math.abs(reg.rHw[ri] - reg.rHw[rj]) > 0.15 && freeShoulder(reg, ri, N3) && freeShoulder(reg, rj, N3);
+      const hw0 = taper ? reg.rHw[ri] : hw, hw1 = taper ? reg.rHw[rj] : hw;
+      if (taper) {
+        shoulderOf(reg, ri, hw0, o);
+        known = o.b > 0;
+        r0 = o.r;
+        l0 = o.l;
+      }
+      shoulderOf(reg, rj, hw1, _shJ);
       if (!known && !_shJ.b) continue;
-      const pj = _shJ.b ? 0 : plainShoulder(N3, rj, hw), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
+      const pj = _shJ.b ? 0 : plainShoulder(N3, rj, hw1), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
       if (!known) {
         known = true;
-        r0 = l0 = o.r = o.l = plainShoulder(N3, ri, hw);
+        r0 = l0 = o.r = o.l = plainShoulder(N3, ri, hw0);
       }
       const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri, rj, e);
       o.r += (r1 - r0) * w;
@@ -9858,6 +9871,59 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     out.set(extra, base.length);
     out.trackStart = base.length / 9;
     return out;
+  }
+
+  // src/through_paint.js
+  function throughPaint(o, x, y) {
+    if (o.t !== 0 && o.t !== 1) return false;
+    const r = o.reg, i = o.road;
+    const cls = r.rCls[i];
+    if (cls > 13 || cls < 10 && cls & 1 || r.rFlags[i] & 14 || r.rEnd[i] || r.rTun[i] || o.d > o.hw + 6) return false;
+    const q = o.q + o.t;
+    if (q !== r.rStart[i] + o.t * (r.rCount[i] - 1)) return false;
+    if (!r.endWay) endHw(r);
+    const slot = 2 * i + o.t, j = r.endWay[slot];
+    if (j < 0 || r.endPast[slot] || cls !== r.rCls[j] || r.rFlags[j] & 14 || (r.rFlags[i] ^ r.rFlags[j]) & 1 || r.rEnd[j] || r.rTun[j] || r.rHw[i] - r.rHw[j] <= 0.15) return false;
+    const a = r.rStart[j], b = a + r.rCount[j] - 1;
+    const from = r.endWay[j * 2] === i, other = 2 * j + Number(!from);
+    if (r.endWay[other] !== i || r.endPast[other]) return false;
+    const p = from ? a : b;
+    const { px, py, cum } = r;
+    if (Math.abs(px[p] - px[q]) > 0.058 || Math.abs(py[p] - py[q]) > 0.058 || Math.abs(r.pz[p] - r.pz[q]) > 0.153) return false;
+    const lx = x - r.x0, ly = y - r.y0;
+    const cap2 = (lx - px[q]) * o.tx + (ly - py[q]) * o.ty;
+    if ((o.t === 1 ? cap2 : -cap2) <= 0) return false;
+    const step3 = from ? 1 : -1;
+    let best = o.d * o.d, hit = -1, t = 0;
+    for (let k = from ? a : b - 1; k >= a && k < b; k += step3) {
+      if (Math.abs(cum[k + (from ? 0 : 1)] - cum[p]) > 2.4 * o.d + 0.25) break;
+      const dx2 = px[k + 1] - px[k], dy2 = py[k + 1] - py[k];
+      const uu = lx - px[k], vv = ly - py[k], l2 = dx2 * dx2 + dy2 * dy2;
+      if (l2 < 1e-7) continue;
+      const f2 = Math.min(1, Math.max(0, (uu * dx2 + vv * dy2) / l2));
+      const d2 = (uu - f2 * dx2) ** 2 + (vv - f2 * dy2) ** 2;
+      if (d2 < best) {
+        hit = k;
+        t = f2;
+        best = d2;
+      }
+    }
+    if (hit < 0 || hit === a && t === 0 || hit === b - 1 && t === 1) return false;
+    const dx = px[hit + 1] - px[hit], dy = py[hit + 1] - py[hit], len2 = Math.hypot(dx, dy);
+    const mine = Math.abs(o.u - (o.d - o.hw)) < 1e-4;
+    o.d = Math.sqrt(best);
+    o.hw = r.rHw[j];
+    o.road = j;
+    o.q = hit;
+    o.t = t;
+    o.tx = dx / len2;
+    o.ty = dy / len2;
+    o.len = len2;
+    o.s = cum[hit] + (cum[hit + 1] - cum[hit]) * t;
+    o.z = r.pz[hit] + (r.pz[hit + 1] - r.pz[hit]) * t;
+    o.side = (lx - px[hit]) * dy >= (ly - py[hit]) * dx ? 1 : -1;
+    if (mine) o.u = o.d - o.hw;
+    return true;
   }
 
   // src/mailbox.js
@@ -22491,7 +22557,9 @@ uniform vec4 uApron[${capacity * 2}];
     o.rg = null;
     const e = world2.nearestRoad(x, y);
     if (!(e < 14)) return o;
-    const nr = world2._nr, rg = nr.reg, ri = nr.road;
+    const nr = world2._nr, rg = nr.reg;
+    if (e < 6 && (nr.t === 0 || nr.t === 1) && (!rg.streets || !streetsCovered(rg.streets, x - rg.x0, y - rg.y0))) throughPaint(nr, x, y);
+    const ri = nr.road;
     o.S = alongRun(rg, ri, nr.s);
     o.s = wrapped(o.S);
     o.rg = rg;
@@ -30654,6 +30722,7 @@ ${ribbons}
           }
           if (e < 56) {
             const nr = world._nr;
+            if (e < 6 && (nr.t === 0 || nr.t === 1)) throughPaint(nr, mx, my);
             const notSt = nr.reg.rCls[nr.road] >= 14;
             const canon = notSt && (nr.tx < -1e-3 || nr.tx <= 1e-3 && nr.ty < 0) ? -1 : 1;
             const pw = notSt ? nr.hw : paintHw(nr.reg, nr.road, nr.s - nr.reg.cum[nr.reg.rStart[nr.road]]);
