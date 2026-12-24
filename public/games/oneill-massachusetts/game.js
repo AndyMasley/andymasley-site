@@ -18102,24 +18102,24 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function blockTrim(add6, q) {
     const look2 = blockLook(q.seed), nb = blockBays(q.len, q.seed, q.spacing, q.rear), bw = q.len / nb, stone3 = STONE565[look2.stone];
     const metal5 = q.trim >= 0 ? q.trim : PAINT565[look2.paint], first = q.shop ? 1 : 0, mid3 = (q.lo + q.hi) / 2, span9 = q.hi - q.lo;
-    const { half: half3, sill: sill3, head: head2 } = blockPane(bw, q.fh), k = corniceSize(q.top);
+    const { half: half4, sill: sill3, head: head2 } = blockPane(bw, q.fh), k = corniceSize(q.top);
     for (let fl = first; fl < Math.min(q.floors, 6); fl++) {
       const base3 = q.found + fl * q.fh, low = base3 + sill3, top5 = base3 + head2;
       if (top5 + 0.3 > q.top) break;
       for (let i = 0; i < nb; i++) {
         const x2 = (i + 0.5) * bw;
-        if (x2 - half3 - 0.12 < q.lo || x2 + half3 + 0.12 > q.hi || fl === 0 && q.blocked(x2, half3) || q.out?.(i, fl)) continue;
+        if (x2 - half4 - 0.12 < q.lo || x2 + half4 + 0.12 > q.hi || fl === 0 && q.blocked(x2, half4) || q.out?.(i, fl)) continue;
         if (q.wood) {
-          for (const d of [-1, 1]) add6(x2 + d * (half3 + 0.05), 0.1, low - 0.03, top5 + 0.03, 0.05, 0, metal5);
-          add6(x2, 2 * half3 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal5);
-          add6(x2, 2 * half3 + 0.34, top5 + 0.02, top5 + 0.17, 0.09, 2, metal5);
+          for (const d of [-1, 1]) add6(x2 + d * (half4 + 0.05), 0.1, low - 0.03, top5 + 0.03, 0.05, 0, metal5);
+          add6(x2, 2 * half4 + 0.28, low - 0.11, low - 0.02, 0.11, 2, metal5);
+          add6(x2, 2 * half4 + 0.34, top5 + 0.02, top5 + 0.17, 0.09, 2, metal5);
           continue;
         }
-        if (look2.belt !== 1 || q.rear) add6(x2, 2 * half3 + 0.22, low - 0.15, low - 0.02, 0.105, 9, stone3);
-        if (look2.head === 0 || look2.head === 3) add6(x2, 2 * half3 + 0.32, top5 + 0.02, top5 + 0.27, 0.035, 9, stone3);
+        if (look2.belt !== 1 || q.rear) add6(x2, 2 * half4 + 0.22, low - 0.15, low - 0.02, 0.105, 9, stone3);
+        if (look2.head === 0 || look2.head === 3) add6(x2, 2 * half4 + 0.32, top5 + 0.02, top5 + 0.27, 0.035, 9, stone3);
         if (look2.head === 3 && !q.rear) {
-          add6(x2, 2 * half3 + 0.5, top5 + 0.27, top5 + 0.37, 0.19, 9, stone3);
-          for (const d of [-1, 1]) add6(x2 + d * (half3 + 0.12), 0.09, top5 + 0.05, top5 + 0.27, 0.13, 9, stone3);
+          add6(x2, 2 * half4 + 0.5, top5 + 0.27, top5 + 0.37, 0.19, 9, stone3);
+          for (const d of [-1, 1]) add6(x2 + d * (half4 + 0.12), 0.09, top5 + 0.05, top5 + 0.27, 0.13, 9, stone3);
         }
       }
       if (q.wood || q.rear) continue;
@@ -18551,8 +18551,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           B2[N3 - 1] = t1;
           continue;
         }
-        const D02 = s0 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, was)) : 0, D1 = s1 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, after)) : 0, half3 = L2 / 2, whole = D02 + D1 > L2;
-        let share2 = 0, h02 = whole ? Math.min(D02, half3) : D02, h1 = whole ? Math.min(D1, half3) : D1;
+        const D02 = s0 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, was)) : 0, D1 = s1 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, after)) : 0, half4 = L2 / 2, whole = D02 + D1 > L2;
+        let share2 = 0, h02 = whole ? Math.min(D02, half4) : D02, h1 = whole ? Math.min(D1, half4) : D1;
         const p02 = h02 * s0 * 4 / 27, p1 = h1 * s1 * 4 / 27;
         h02 /= 1 + 0.75 * p02;
         h1 /= 1 + 0.75 * p1;
@@ -18566,10 +18566,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           p *= L2;
           share2 = 1 / (1 + 0.75 * p);
           const km = Math.abs(share2 * (t02 - t1) / L2), k02 = Math.max(km, Math.abs(share2 * (4 * t02 + 2 * t1) / L2 + (h02 ? (1 - share2) * 4 * t02 / h02 : 0))), k1 = Math.max(km, Math.abs(share2 * (2 * t02 + 4 * t1) / L2 + (h1 ? (1 - share2) * 4 * t1 / h1 : 0)));
-          const w02 = (k02 + km) * half3 / 2, w1 = (k1 + km) * half3 / 2, f02 = w02 / (w02 + w1), m = pieces(L2, p, w02 + w1, 12);
+          const w02 = (k02 + km) * half4 / 2, w1 = (k1 + km) * half4 / 2, f02 = w02 / (w02 + w1), m = pieces(L2, p, w02 + w1, 12);
           for (let j = 1; j < m; j++) {
             const f3 = j / m;
-            xs[nx2++] = f3 < f02 ? way(f3 / f02, half3, km / k02) : L2 - way((1 - f3) / (1 - f02), half3, km / k1);
+            xs[nx2++] = f3 < f02 ? way(f3 / f02, half4, km / k02) : L2 - way((1 - f3) / (1 - f02), half4, km / k1);
           }
         } else {
           const m02 = h02 ? Math.max(1, pieces(h02, p02, 1.3 * s0, 6)) : 0, m1 = h1 ? Math.max(1, pieces(h1, p1, 1.3 * s1, 6)) : 0;
@@ -19585,8 +19585,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   var pierHalf = (clear) => 0.55 + Math.max(0, clear - 8) * 0.04;
   function pierShape(kind, hw, pw, clear, angle4, o) {
-    const k = 1 / Math.cos(angle4 * Math.PI / 180), half3 = clamp2(hw * 0.62, 0.6, 5);
-    const wide = clear < 12 ? half3 : Math.max(half3, hw * 0.8);
+    const k = 1 / Math.cos(angle4 * Math.PI / 180), half4 = clamp2(hw * 0.62, 0.6, 5);
+    const wide = clear < 12 ? half4 : Math.max(half4, hw * 0.8);
     o.th = pierHalf(clear);
     o.len = wide * k;
     o.nose = kind === 2 ? o.th * 1.4 : 0;
@@ -19693,8 +19693,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o.low = low - 0.8;
     const wl2 = clamp2(o.top - low, 2, 8), back2 = st + wl2;
     o.wings = [];
-    for (const side3 of [-1, 1]) {
-      const sx3 = X4 + o.vx * o.len * side3, sy3 = Y5 + o.vy * o.len * side3;
+    for (const side4 of [-1, 1]) {
+      const sx3 = X4 + o.vx * o.len * side4, sy3 = Y5 + o.vy * o.len * side4;
       if (world.walls && world.walls.bank) {
         const wl3 = world._wallNear(sx3, sy3, true);
         if (wl3 && wl3.d < 0.8 && world.walls.bank[wl3.w]) continue;
@@ -19707,14 +19707,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const tp2 = wayPoint(reg, ri2, base3 + sg * Math.max(0, st - back2 * f3), _ab5)[2] + 0.3;
         world.groundH(x2, y2, true);
         if (world.g.road >= 0 && world.g.edge < 0.2) road5 = true;
-        const gh = world.groundH(x2 + side3 * o.vx * 0.6, y2 + side3 * o.vy * 0.6, true);
+        const gh = world.groundH(x2 + side4 * o.vx * 0.6, y2 + side4 * o.vy * 0.6, true);
         if (world.g.road >= 0 && world.g.edge < 0.3 && world._nr.z < tp2 - 2.3) road5 = true;
         foot2 = Math.min(foot2, gh);
         shows = Math.max(shows, tp2 - gh);
         ps2.push([x2, y2, tp2]);
       }
       if (road5 || shows < 0.6) continue;
-      for (let k = 0; k < n6; k++) o.wings.push([ps2[k][0], ps2[k][1], ps2[k + 1][0], ps2[k + 1][1], ps2[k][2], ps2[k + 1][2], foot2 - 0.5, foot2 - 0.5, side3]);
+      for (let k = 0; k < n6; k++) o.wings.push([ps2[k][0], ps2[k][1], ps2[k + 1][0], ps2[k + 1][1], ps2[k][2], ps2[k + 1][2], foot2 - 0.5, foot2 - 0.5, side4]);
     }
     return true;
   }
@@ -19752,10 +19752,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o.clear = clear;
     return true;
   }
-  function walkW(reg, ri2, s31, side3) {
+  function walkW(reg, ri2, s31, side4) {
     const xs2 = xsOf(reg, ri2);
     if (!xs2) return 0;
-    const pr2 = side3 > 0 ? xs2[9] : xs2[10], base3 = side3 > 0 ? xs2[7] : xs2[8];
+    const pr2 = side4 > 0 ? xs2[9] : xs2[10], base3 = side4 > 0 ? xs2[7] : xs2[8];
     if (!pr2 || !pr2.length) return base3 >= 10 ? base3 / 10 : 0;
     const a = reg.rStart[ri2], n6 = reg.rCount[ri2], cum = reg.cum;
     let k = 0;
@@ -20350,7 +20350,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const a02 = find(0, 7, 199996.49, 124724.575, 26.45, 199830.4, 124650.35, 27.6);
       const a1 = find(1, 8, 199994.85, 124730.655, 26.45, 199827.15, 124655.305, 27.75);
       if (d1 >= 0 && a02 >= 0 && a1 >= 0 && matches(d02 + 1, 199815.2, 124641.85, 28.05) && matches(d1 + 1, 199808.12, 124644.12, 28.25) && matches(a02 + 5, 199851.5, 124661.6, 27) && matches(a1 + 6, 199854.25, 124669.5, 27.1)) {
-        let side3 = function(q, i) {
+        let side4 = function(q, i) {
           const X4 = px3[i] - px3[q], Y5 = py2[i] - py2[q], s31 = -ny2 * X4 + nx3 * Y5;
           return { z: pz[q], grade: (pz[i] - pz[q]) / s31, cross: (nx3 * X4 + ny2 * Y5) / s31 };
         };
@@ -20362,8 +20362,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           width: width4,
           nx: nx3,
           ny: ny2,
-          approach: [side3(a02 + 6, a02 + 5), side3(a1 + 7, a1 + 6)],
-          deck: [side3(d02, d02 + 1), side3(d1, d1 + 1)]
+          approach: [side4(a02 + 6, a02 + 5), side4(a1 + 7, a1 + 6)],
+          deck: [side4(d02, d02 + 1), side4(d1, d1 + 1)]
         };
       }
     }
@@ -20489,10 +20489,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     reg.apronDecks = [bridge2, other];
     (reg.joinedBeds ?? (reg.joinedBeds = [])).push(fork, pike);
   }
-  function rampStation(bend2, q, t, side3, d, len2) {
+  function rampStation(bend2, q, t, side4, d, len2) {
     const k = q - bend2.start;
     if (k < 0 || k >= bend2.turn.length - 1) return t;
-    const a = Math.max(0, -side3 * d * bend2.turn[k]), b2 = Math.max(0, -side3 * d * bend2.turn[k + 1]);
+    const a = Math.max(0, -side4 * d * bend2.turn[k]), b2 = Math.max(0, -side4 * d * bend2.turn[k + 1]);
     return len2 > a + b2 + 0.01 ? clamp2((len2 * t - a) / (len2 - a - b2), 0, 1) : t;
   }
   function apronEdge(reg, nr2, edge8) {
@@ -21399,13 +21399,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         o.reg = null;
         return 1e9;
       }
-      const p = bq * 7, dx3 = f3[p + 2], dy3 = f3[p + 3], len2 = f3[p + 6], il = len2 > 0 ? 1 / len2 : 0, ri2 = k[bq * 2], pi4 = K.li[bq], side3 = bx2 * dy3 - by2 * dx3 >= 0 ? 1 : -1;
+      const p = bq * 7, dx3 = f3[p + 2], dy3 = f3[p + 3], len2 = f3[p + 6], il = len2 > 0 ? 1 / len2 : 0, ri2 = k[bq * 2], pi4 = K.li[bq], side4 = bx2 * dy3 - by2 * dx3 >= 0 ? 1 : -1;
       o.d = bd2;
       o.road = ri2;
       o.reg = reg;
       o.hw = f3[p + 5];
-      o.side = side3;
-      const zt = reg.rampBend && reg.rStart[ri2] === reg.rampBend.start ? rampStation(reg.rampBend, pi4, bt2, side3, bd2, len2) : bt2;
+      o.side = side4;
+      const zt = reg.rampBend && reg.rStart[ri2] === reg.rampBend.start ? rampStation(reg.rampBend, pi4, bt2, side4, bd2, len2) : bt2;
       o.z = reg.pz[pi4] + (reg.pz[pi4 + 1] - reg.pz[pi4]) * zt;
       o.s = reg.cum[pi4] + len2 * bt2;
       o.tx = dx3 * il;
@@ -22734,16 +22734,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     F2.addScaledVector(b2.U, -F2.dot(b2.U));
     if (F2.lengthSq() < 1e-3) F2 = V2().crossVectors(b2.U, V2(1, 0, 0));
     F2.normalize().applyAxisAngle(b2.U, b2.turn);
-    const side3 = V2().crossVectors(b2.U, F2).normalize(), out = [];
+    const side4 = V2().crossVectors(b2.U, F2).normalize(), out = [];
     for (let k = 0; k < 4; k++) {
-      const t = k >> 1, x2 = (k & 1) - 0.5, P5 = b2.C.clone().addScaledVector(b2.U, (t - 0.46) * b2.z).addScaledVector(side3, x2 * 0.96 * b2.z);
+      const t = k >> 1, x2 = (k & 1) - 0.5, P5 = b2.C.clone().addScaledVector(b2.U, (t - 0.46) * b2.z).addScaledVector(side4, x2 * 0.96 * b2.z);
       const far = Math.hypot(P5.x, P5.z);
       if (far > S2.R) {
         P5.x *= S2.R / far;
         P5.z *= S2.R / far;
       }
       P5.y = Math.min(P5.y, S2.H);
-      const N3 = b2.N.clone().addScaledVector(side3, 1.25 * x2).addScaledVector(b2.U, 0.8 * (t - 0.42)).normalize(), l = b2.shade * (0.9 + 0.17 * t);
+      const N3 = b2.N.clone().addScaledVector(side4, 1.25 * x2).addScaledVector(b2.U, 0.8 * (t - 0.42)).normalize(), l = b2.shade * (0.9 + 0.17 * t);
       out.push({ P: P5, N: N3, c: S2.col.map((v2) => v2 * l), u: x2 > 0 ? 0.996 : 4e-3, v: 4e-3 + 0.99 * t });
     }
     out.face = packFace(F2);
@@ -22792,10 +22792,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const axis = b2.clone().sub(a).normalize();
         const u = V2(1, 0, 0);
         if (Math.abs(axis.x) > 0.84) u.set(0, 0, 1);
-        const side3 = u.addScaledVector(axis, -axis.dot(u)).normalize();
+        const side4 = u.addScaledVector(axis, -axis.dot(u)).normalize();
         const points2 = [];
         for (let i = 0; i < 3; i++) {
-          const n6 = side3.clone().applyAxisAngle(axis, i * 2 * Math.PI / 3);
+          const n6 = side4.clone().applyAxisAngle(axis, i * 2 * Math.PI / 3);
           points2.push([a.clone().addScaledVector(n6, r), n6]);
         }
         points2.push([b2, axis]);
@@ -23354,11 +23354,11 @@ float leafGrain(vec2 q, float seed, float many) {
     const gain = [0, 1, 2].map((k) => was[k] / wasA / Math.max(now2[k] / nowA, 1e-6));
     twigs.sort((a, b2) => b2.reach - a.reach);
     for (const q of twigs) {
-      const side3 = V3().crossVectors(q.U, q.F).normalize(), foot2 = q.C.clone().addScaledVector(q.U, -0.46 * q.z), ids2 = [];
+      const side4 = V3().crossVectors(q.U, q.F).normalize(), foot2 = q.C.clone().addScaledVector(q.U, -0.46 * q.z), ids2 = [];
       for (let k = 0; k < 4; k++) {
         const t = k >> 1, x2 = (k & 1) - 0.5;
-        const O = side3.clone().multiplyScalar(x2 * q.z * 0.96).addScaledVector(q.U, q.z * t);
-        const N3 = q.N.clone().addScaledVector(side3, x2 * (bough2 ? 1.25 : 0.62)).addScaledVector(q.U, (t - 0.45) * (bough2 ? 0.8 : 0.34)).normalize();
+        const O = side4.clone().multiplyScalar(x2 * q.z * 0.96).addScaledVector(q.U, q.z * t);
+        const N3 = q.N.clone().addScaledVector(side4, x2 * (bough2 ? 1.25 : 0.62)).addScaledVector(q.U, (t - 0.45) * (bough2 ? 0.8 : 0.34)).normalize();
         const X4 = foot2.x + O.x, Z2 = foot2.z + O.z, far = Math.hypot(X4, Z2);
         if (far > S2.R) {
           O.x = X4 * S2.R / far - foot2.x;
@@ -27220,12 +27220,12 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     const m = carMesh(variant, 0), W6 = m.wheel;
     const p = [], n6 = [], mat = [];
     const width4 = variant ? 0.935 : 0.91;
-    const side3 = (z) => variant ? 1.09 + (z - 0.3) * (z < 0.3 ? 0.04 / 1.28 : 0.04 / 1.42) : 0.955 + (z - 0.28) * (z < 0.28 ? 0.035 / 1.2 : 0.045 / 1.3);
+    const side4 = (z) => variant ? 1.09 + (z - 0.3) * (z < 0.3 ? 0.04 / 1.28 : 0.04 / 1.42) : 0.955 + (z - 0.28) * (z < 0.28 ? 0.035 / 1.2 : 0.045 / 1.3);
     const mz = variant ? -0.68 : -0.62;
     for (let i = 0; i < m.wheelStart; i += 3) {
       if (m.mat[i] === CM.PAINT && [0, 1, 2].every((j) => {
         const k = (i + j) * 3;
-        return Math.abs(m.pos[k]) > width4 - 0.067 && m.pos[k + 1] > side3(mz) + 0.02 && Math.abs(m.pos[k + 2] - mz) < 0.05;
+        return Math.abs(m.pos[k]) > width4 - 0.067 && m.pos[k + 1] > side4(mz) + 0.02 && Math.abs(m.pos[k + 2] - mz) < 0.05;
       })) continue;
       for (let j = i; j < i + 3; j++) {
         const k = j * 3, x2 = m.pos[k], y2 = m.pos[k + 1], z = m.pos[k + 2];
@@ -27271,18 +27271,18 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
       const zs = variant ? [-0.87, 0.3, 1.66] : [-0.79, 0.28, 0.85, 1.44];
       for (let j = 1; j < zs.length; j++) {
         const a = zs[j - 1], b3 = zs[j];
-        const edge8 = (z2, h2) => out(width4 - 0.04 + Math.max(0, -h2) * 0.92, side3(z2) + h2, z2);
+        const edge8 = (z2, h2) => out(width4 - 0.04 + Math.max(0, -h2) * 0.92, side4(z2) + h2, z2);
         plate3([edge8(a, -0.012), edge8(b3, -0.012), edge8(b3, 6e-3), edge8(a, 6e-3)], flank2, CM.HUB);
       }
       for (const z2 of variant ? [0.108, 0.926] : [0.241, 0.945]) {
-        const h2 = side3(z2) - 0.121;
+        const h2 = side4(z2) - 0.121;
         const grip4 = (t, y3) => out(width4 + 3e-3 + 0.023 * Math.min(1, 2.8 * (1 - Math.abs(t))), h2 + y3, z2 + 0.093 * t);
         for (const [a, b3] of [[-1, -0.61], [-0.61, 0.61], [0.61, 1]]) {
           plate3([grip4(a, -0.012), grip4(a, 0.018), grip4(b3, 0.018), grip4(b3, -0.012)], flank2, CM.HUB);
           plate3([grip4(a, 0.018), grip4(b3, 0.018), out(width4, h2 + 0.017, z2 + 0.093 * b3), out(width4, h2 + 0.017, z2 + 0.093 * a)], [0, 1, 0], CM.PAINT);
         }
       }
-      const y2 = side3(mz) + 0.084;
+      const y2 = side4(mz) + 0.084;
       const mirror2 = (t, h2, z2) => out(width4 + 0.033 + t, y2 + h2, mz + z2 + 0.147 * t);
       const outline3 = [[-0.094, -0.035], [0.068, -0.057], [0.108, -0.031], [0.099, 0.028], [0.065, 0.063], [-0.069, 0.057]];
       const ring = (r, z2) => outline3.map(([t, h2]) => mirror2(t * r, h2 * r, z2));
@@ -27934,8 +27934,8 @@ vec3 passengerPlate(vec2 uv, float seed, vec2 pixels){
         for (let v2 = Math.max(0, (y2 | 0) - range3); v2 <= Math.min(N2 - 1, (y2 | 0) + range3); v2++)
           for (let u = Math.max(0, (x2 | 0) - range3); u <= Math.min(N2 - 1, (x2 | 0) + range3); u++) {
             const dx3 = u + 0.5 - x2, dy3 = v2 + 0.5 - y2;
-            const side3 = dx3 * cos5 + dy3 * sin5, along4 = dy3 * cos5 - dx3 * sin5;
-            const score = bus ? 0.56 * side3 * side3 + 0.054 * along4 * along4 : side3 * side3 + 0.287 * along4 * along4;
+            const side4 = dx3 * cos5 + dy3 * sin5, along4 = dy3 * cos5 - dx3 * sin5;
+            const score = bus ? 0.56 * side4 * side4 + 0.054 * along4 * along4 : side4 * side4 + 0.287 * along4 * along4;
             if (score > 4.94) continue;
             const cell7 = 4 * (v2 * N2 + u);
             if (!a[cell7] || score < a[cell7 + 1]) {
@@ -28227,7 +28227,7 @@ float roadTraffic(vec3 pos) {
       );
     }
     const levels = [0, 0.038, 0.092, 0.158, 0.23, 0.348, 0.49, 0.62, 0.72, 0.8, 0.858, 0.896, 0.919, 0.944, 0.968, 0.988, 1];
-    function side3(s31, t, z) {
+    function side4(s31, t, z) {
       const y2 = mix3(foot(z), waist(z), t), x2 = s31 * flank(y2, z);
       return [x2, y2, corner(x2, y2, z)];
     }
@@ -28241,16 +28241,16 @@ float roadTraffic(vec3 pos) {
       surface2(
         last,
         levels.length - 1,
-        (u, v2, i, j) => side3(s31, levels[j], Z2[i]),
+        (u, v2, i, j) => side4(s31, levels[j], Z2[i]),
         out,
         (u, v2, i, j) => j === 0 && arch(Z2[i]) > 0.397 ? CLAD : PAINT2
       );
       surface2(last, 1, (u, v2, i) => {
-        const [x2, y2, z] = side3(s31, 0, Z2[i]);
+        const [x2, y2, z] = side4(s31, 0, Z2[i]);
         return [mix3(x2, 0.56 * s31, v2), y2 - 0.027 * v2, z];
       }, down, DARK);
       surface2(last, 1, (u, v2, i) => {
-        const [, y2, z] = side3(s31, 0, Z2[i]);
+        const [, y2, z] = side4(s31, 0, Z2[i]);
         return [0.56 * s31, mix3(y2 - 0.027, floor(Z2[i]), v2), z];
       }, out, DARK);
       const bands = [0, 0.043, 0.081, 0.205, 0.437, 0.663, 0.832, 0.886, 0.932, 0.97, 1];
@@ -28344,7 +28344,7 @@ float roadTraffic(vec3 pos) {
         if (!back2 || Math.abs(x2) < 0.999) return p;
         const t = (y3 - floor(z)) / (waist(z) - floor(z));
         const j = Math.max(1, levels.findIndex((l) => l >= t));
-        const a2 = side3(x2, levels[j - 1], z), b3 = side3(x2, levels[j], z);
+        const a2 = side4(x2, levels[j - 1], z), b3 = side4(x2, levels[j], z);
         const k = (t - levels[j - 1]) / (levels[j] - levels[j - 1]);
         return a2.map((n6, i) => mix3(n6, b3[i], k));
       };
@@ -29946,17 +29946,17 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         const u = Math.cos(a), v2 = Math.sin(a), lean = 1.52 * Math.cos(3.23 * j + 4.56 * i);
         const start2 = part.length;
         for (let k = 0; k < 4; k++) {
-          const up8 = k >> 1, side3 = (k & 1) * 2 - 1;
-          const dx3 = x2 + side3 * w * u - v2 * lean * (up8 - 0.35);
-          const dz = z + side3 * w * v2 + u * lean * (up8 - 0.35);
+          const up8 = k >> 1, side4 = (k & 1) * 2 - 1;
+          const dx3 = x2 + side4 * w * u - v2 * lean * (up8 - 0.35);
+          const dz = z + side4 * w * v2 + u * lean * (up8 - 0.35);
           const scale3 = Math.min(1, 16.99 / Math.hypot(dx3, dz));
           pos.push(dx3 * scale3, up8 ? h : -1.85, dz * scale3);
-          const N3 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side3 * u, up8 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side3 * v2).normalize();
+          const N3 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side4 * u, up8 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side4 * v2).normalize();
           nor.push(...N3.toArray());
           part.push(2);
           const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up8;
           col.push(0.042 * gain, 0.084 * gain, 0.023 * gain);
-          uv2.push(side3 > 0 ? 0.992 : 8e-3, up8 ? 0.992 : 8e-3, i);
+          uv2.push(side4 > 0 ? 0.992 : 8e-3, up8 ? 0.992 : 8e-3, i);
           axes3.push(u, 0, v2);
         }
         indices.push(start2, start2 + 2, start2 + 1, start2 + 1, start2 + 2, start2 + 3);
@@ -30168,8 +30168,8 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         dir.applyAxisAngle(top5, angle4).addScaledVector(top5, 0.29 + 0.28 * Math.sin(seed2 + n6));
         if (h > 0.79) dir.y += 0.56;
         dir.normalize();
-        const side3 = vector().crossVectors(dir, top5).normalize();
-        side3.applyAxisAngle(dir, 1.316 * Math.sin(seed2 + 2.28 * n6));
+        const side4 = vector().crossVectors(dir, top5).normalize();
+        side4.applyAxisAngle(dir, 1.316 * Math.sin(seed2 + 2.28 * n6));
         const len2 = (wide ? 2.83 : 1.84) * (0.97 + 0.236 * Math.cos(n6 * 2.36 + seed2));
         const end2 = root.clone().addScaledVector(dir, len2);
         const limit4 = (p, width5) => {
@@ -30178,19 +30178,19 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
           p.x *= edge8;
           p.z *= edge8;
           p.y = Math.min(p.y, H3);
-          const k = side3.x ** 2 + side3.z ** 2;
-          const m = Math.abs(p.x * side3.x + p.z * side3.z);
+          const k = side4.x ** 2 + side4.z ** 2;
+          const m = Math.abs(p.x * side4.x + p.z * side4.z);
           const space = Math.max(0, R2 * R2 - p.x * p.x - p.z * p.z);
           const maxWidth = k > 1e-5 ? (Math.sqrt(m * m + k * space) - m) / k : width5;
-          return Math.min(width5, maxWidth, (H3 - p.y) / Math.max(1e-3, Math.abs(side3.y)));
+          return Math.min(width5, maxWidth, (H3 - p.y) / Math.max(1e-3, Math.abs(side4.y)));
         };
         const width4 = len2 * (wide ? 0.473 : 0.425);
         const topWidth = limit4(end2, width4), bottomWidth = limit4(root.clone(), width4);
         const id4 = attributes.aTuv.length / 2;
         for (let k = 0; k < 4; k++) {
           const right2 = k & 1, up8 = k >> 1, sgn = right2 ? 1 : -1;
-          const off = (up8 ? end2 : root).clone().sub(root).addScaledVector(side3, sgn * (up8 ? topWidth : bottomWidth));
-          const normal4 = dir.clone().addScaledVector(top5, 0.62).addScaledVector(side3, sgn * 0.45).normalize();
+          const off = (up8 ? end2 : root).clone().sub(root).addScaledVector(side4, sgn * (up8 ? topWidth : bottomWidth));
+          const normal4 = dir.clone().addScaledVector(top5, 0.62).addScaledVector(side4, sgn * 0.45).normalize();
           attributes.position.push(...root.toArray());
           attributes.aOff.push(...off.toArray());
           attributes.normal.push(...normal4.toArray());
@@ -30285,13 +30285,13 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     });
     for (const [i, { start: start2, end: end2 }] of sockets.entries()) {
       const axis = end2.clone().sub(start2).normalize();
-      const side3 = axis.clone().cross(V4(0, 1, 0)).normalize();
-      side3.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
+      const side4 = axis.clone().cross(V4(0, 1, 0)).normalize();
+      side4.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
       const normal4 = V4(end2.x, 0.8, end2.z).normalize();
-      const half3 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
+      const half4 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
       for (let k = 0; k < 4; k++) {
         const j = i * 4 + k;
-        const p = (k >= 2 ? end2 : start2).clone().addScaledVector(side3, (k % 2 ? 1 : -1) * half3);
+        const p = (k >= 2 ? end2 : start2).clone().addScaledVector(side4, (k % 2 ? 1 : -1) * half4);
         if (k >= 2) {
           const shrink = Math.min(1, 3.9 / Math.max(1e-4, Math.hypot(p.x, p.z)));
           p.x *= shrink;
@@ -32045,15 +32045,15 @@ const vec3 W_ACCENT[16] = vec3[16](
     const wood3 = (points2, radii) => b2.limb(points2, radii, 3, (p) => 0.79 + 0.19 * Math.sin(p.y * 1.37));
     function shoot(base3, angle4, lift, h, roll) {
       const forward = ray(angle4, lift).normalize();
-      const side3 = v(-forward.z, 0, forward.x).normalize().applyAxisAngle(forward, roll);
-      const upper3 = new C().crossVectors(side3, forward);
+      const side4 = v(-forward.z, 0, forward.x).normalize().applyAxisAngle(forward, roll);
+      const upper3 = new C().crossVectors(side4, forward);
       const w = h * (0.78 + 0.18 * random());
       const flip = random() < 0.5;
       const a = b2.p.length / 3;
       for (let k = 0; k < 4; k++) {
         const t = k >> 1, x2 = (k & 1) - 0.5;
-        const offset4 = side3.clone().multiplyScalar(w * x2).addScaledVector(forward, h * (t - 0.045));
-        const normal4 = forward.clone().multiplyScalar(0.62).addScaledVector(side3, x2 * 0.66).addScaledVector(upper3, 0.25).addScaledVector(up2, 0.48).normalize();
+        const offset4 = side4.clone().multiplyScalar(w * x2).addScaledVector(forward, h * (t - 0.045));
+        const normal4 = forward.clone().multiplyScalar(0.62).addScaledVector(side4, x2 * 0.66).addScaledVector(upper3, 0.25).addScaledVector(up2, 0.48).normalize();
         const col = (0.58 + 0.49 * t) * (0.83 + 0.26 * random());
         let u = x2 > 0 ? 0.996 : 4e-3;
         if (flip) u = 1 - u;
@@ -32948,12 +32948,12 @@ float surfaceReflection(vec3 N, vec3 V, vec3 L, float roughness) {
     }
     return cells;
   }
-  function supported(cells, x2, y2, h, dx3, dy3, side3) {
+  function supported(cells, x2, y2, h, dx3, dy3, side4) {
     const edges = cells.get(Math.floor(x2 / 64) * 8192 + Math.floor(y2 / 64));
     if (!edges) return false;
     for (const e2 of edges) {
       const parallel = e2.dx * dx3 + e2.dy * dy3;
-      if (parallel * side3 > -0.935) continue;
+      if (parallel * side4 > -0.935) continue;
       const u = x2 - e2.x, v2 = y2 - e2.y, t = u * e2.dx + v2 * e2.dy;
       if (t < -0.04 || t > e2.len + 0.04) continue;
       const gap3 = u * e2.dy - v2 * e2.dx;
@@ -35842,6 +35842,15 @@ ${LOT_JOINT}  }
   // waves or window panels. Limit their unresolved glare without
   // dimming a single nearby ripple or the light of the moon.
   float remoteGlare=daySurface*smoothstep(8400.,49000.,dist);
+  // The edge of a hull window is a light strip seventy-two metres
+  // across. At a grazing angle it lies entirely within a single pixel.
+  // Integrate both sides of the strip over the footprint. The glass
+  // and the quay then share the pixel in their actual proportions.
+  float spanQ=max(2.,min(2080.,max(.91*fwidth(zd),1.12*fpn)));
+  float windowQ=smoothstep(-spanQ,spanQ,zd+72.);
+  float paneQ=smoothstep(-spanQ,spanQ,zd);
+  float quayQ=clamp(1.-paneQ/max(.00001,windowQ),0.,1.);
+  glassK=mix(glassK,windowQ*step(sdf,-.7*uSdfRange),remoteGlare);
   float exposed=daySurface*vSeaward.w*(1.-river)*(1.-gardenPool);
   vec2 uprush=vec2(0.);
   if(exposed>.001 && sdf> -3.9 && sdf<9.5 && h<1.5) {
@@ -36124,8 +36133,11 @@ ${LOT_JOINT}  }
               + vec3(0.008, 0.010, 0.012) * (sunE * max(dot(up, Ld), 0.0) + uAmbIrr);          // a film on the pane takes the lamp's light
     vec3 steel = mix(vec3(0.30, 0.31, 0.33), vec3(0.22, 0.225, 0.24), f2 * (1.0 - max(f0, f1))) * (0.9 + 0.2 * nB);
     vec3 wcol = mix(pane, steel * E * 1.55, frame);
-    float quay = 1.0 - smoothstep(-la, la, zd);
-    wcol = mix(wcol, vec3(0.33, 0.325, 0.31) * (0.85 + 0.3 * nC) * (1.0 - 0.35 * band(zd, -66.0, 1.2, la)) * E * 1.55, quay);
+    float quay = mix(1.0-smoothstep(-la,la,zd),quayQ,remoteGlare);
+    // Far below the size of a pixel the steel meets the soft light
+    // reflected by the neighbouring panes.
+    wcol=mix(wcol,pane,.51*remoteGlare*smoothstep(45.,200.,la));
+    wcol = mix(wcol, vec3(0.33, 0.325, 0.31) * (0.85 + 0.3 * nC) * (1.0 - 0.35 * band(zd, -66.0, 1.2, la)) * E * (1.55-.73*remoteGlare), quay);
     col = mix(col, wcol, glassK);
     nodeLamp = (1.0 - smoothstep(0.0, max(70.0, fpn * 1.6), length(d0))) * glassK * (1.0 - quay);
     // lamp standards down the middle of the quay, about one every 40 m
@@ -40581,16 +40593,16 @@ void main() {
     const im2 = c2.roadTex && c2.roadKTex?.image;
     if (!im2) return null;
     const n6 = im2.width, i = Math.min(n6 - 1, Math.round(x2 * (n6 - 1) / width4)), j = Math.min(n6 - 1, Math.round(y2 * (n6 - 1) / width4)), k = 4 * (j * n6 + i);
-    const kd2 = im2.data[k], side3 = im2.data[8 * n6 * n6 + k + 2];
-    if ((kd2 & 3) === 3 || side3 === void 0) return null;
-    if (side3 & 1) {
-      const feet = side3 >> 2 & 31, wide = im2.data[(c2.roadTex.image.data[k] & 32768 ? 12 : 8) * n6 * n6 + k + 3] / 40;
-      if (!feet && !(side3 & 2) && side3 >> 7 && wide >= 0.2 && !(kd2 & 32)) {
+    const kd2 = im2.data[k], side4 = im2.data[8 * n6 * n6 + k + 2];
+    if ((kd2 & 3) === 3 || side4 === void 0) return null;
+    if (side4 & 1) {
+      const feet = side4 >> 2 & 31, wide = im2.data[(c2.roadTex.image.data[k] & 32768 ? 12 : 8) * n6 * n6 + k + 3] / 40;
+      if (!feet && !(side4 & 2) && side4 >> 7 && wide >= 0.2 && !(kd2 & 32)) {
         gravelWide = wide;
         return wide + 0.2;
       }
-      if (feet && !(side3 & 2)) stripWide = 1.25;
-      return feet ? 1.42 + feet * 0.3048 : side3 & 2 ? 0.36 : BARE;
+      if (feet && !(side4 & 2)) stripWide = 1.25;
+      return feet ? 1.42 + feet * 0.3048 : side4 & 2 ? 0.36 : BARE;
     }
     return kd2 >> 6 & 1 ? null : BARE;
   }
@@ -40729,7 +40741,7 @@ void main() {
   );
   var Turf = class {
     // far: how far out verge.js plants
-    constructor(terrain, half3, far = TURF_REACH) {
+    constructor(terrain, half4, far = TURF_REACH) {
       this.scene = terrain.scene;
       this.ready = false;
       this.far = Math.max(TURF_REACH, far);
@@ -40740,7 +40752,7 @@ void main() {
         side: Bn,
         alphaToCoverage: true,
         vertexShader: VS2,
-        fragmentShader: FS2.replace("${HALF}", half3.toFixed(3))
+        fragmentShader: FS2.replace("${HALF}", half4.toFixed(3))
       });
     }
     picture(t) {
@@ -40962,8 +40974,8 @@ void main() {
   var CROSS = 11;
   var bucket = (x2) => Math.max(0, Math.min(BINS - 1, Math.floor(x2 * BIN)));
   var code = (v2) => Math.max(0, Math.min(63, Math.round((v2 - 0.25) * 63)));
-  function shade(attr, i, side3, crest, drop, lateral, h) {
-    const at5 = 4 * i + 3, v2 = attr[at5] | 0, off = side3 * 12;
+  function shade(attr, i, side4, crest, drop, lateral, h) {
+    const at5 = 4 * i + 3, v2 = attr[at5] | 0, off = side4 * 12;
     const low = code(1 + (crest - drop * 0.135) / h - lateral);
     const high = code(1 + (crest - drop * 0.67) / h - lateral);
     if (!(low | high)) return;
@@ -40984,11 +40996,11 @@ void main() {
           if (same && j >= i) continue;
           const east10 = B2[j] - x2, dist = Math.abs(east10);
           if (dist > REACH3 || dist < 0.7) continue;
-          const side3 = Math.abs(B2[j + 1] - y2);
+          const side4 = Math.abs(B2[j + 1] - y2);
           const wA = A2[i + 3], wB = B2[j + 3], width4 = Math.min(CROSS, wA + wB);
-          if (side3 > width4) continue;
+          if (side4 > width4) continue;
           const delta = B2[j + 2] - A2[i + 2], hA = A2[i + 4], hB = B2[j + 4];
-          const u = side3 / (0.75 * wB + 0.25 * wA), v2 = side3 / (0.75 * wA + 0.25 * wB);
+          const u = side4 / (0.75 * wB + 0.25 * wA), v2 = side4 / (0.75 * wA + 0.25 * wB);
           const reach3 = Math.max(0.75, dist - 0.31 * width4);
           if (u < 1.42) shade(a.attr.array, i / 5, +(east10 < 0), delta, reach3, 0.33 * u * u, hA);
           if (v2 < 1.42) shade(b2.attr.array, k, +(east10 > 0), -delta, reach3, 0.33 * v2 * v2, hB);
@@ -41675,7 +41687,7 @@ void main(){
     // A cross section described by (lateral distance, radius), rolled
     // around the X axle. Use the same tool on the fenders and chainguard.
     turned(col, m, z, y2, section5, count, from = 0, to2 = tau3) {
-      const end2 = section5.length - 1, wrap2 = to2 - from === tau3, steps2 = count + Number(!wrap2);
+      const end2 = section5.length - 1, wrap3 = to2 - from === tau3, steps2 = count + Number(!wrap3);
       const p = new C(), n6 = new C();
       let k = this.parts.length;
       for (let i = 0; i <= end2; i++) {
@@ -41685,7 +41697,7 @@ void main(){
           const angle4 = from + j * (to2 - from) / count, c2 = Math.cos(angle4), s31 = Math.sin(angle4);
           this.vertex(p.set(x2, y2 + r * c2, z + r * s31), n6.set(-dr2, dx3 * c2, dx3 * s31).normalize(), col, m);
         }
-        if (i) this.connect(k - steps2, k, steps2, wrap2);
+        if (i) this.connect(k - steps2, k, steps2, wrap3);
         k += steps2;
       }
     }
@@ -43219,24 +43231,24 @@ void main(){
     if (layer2 < 0 && world.nearestTunnel(mx2, my2) < 3) return o;
     const dd = world.nearestDeck(mx2, my2);
     if (dd < 8) {
-      const nd2 = world._nd, R2 = nd2.reg, ri2 = nd2.road, hw = nd2.hw, side3 = nd2.side, lat = side3 * nd2.d, z = nd2.z, tx2 = nd2.tx, ty2 = nd2.ty, sAt = nd2.s;
+      const nd2 = world._nd, R2 = nd2.reg, ri2 = nd2.road, hw = nd2.hw, side4 = nd2.side, lat = side4 * nd2.d, z = nd2.z, tx2 = nd2.tx, ty2 = nd2.ty, sAt = nd2.s;
       const gz2 = world.groundH(mx2, my2, true), high = world.g.water || z > gz2 + 2;
       let onDeck = high && layer2 >= 1;
       if (high && !onDeck && dd < 2.5) onDeck = world.nearestRoad(mx2, my2) > 8;
       if (onDeck) {
         if (R2.rCls[ri2] >= 14) return o;
-        const wS2 = walkW(R2, ri2, sAt - R2.cum[R2.rStart[ri2]], side3);
+        const wS2 = walkW(R2, ri2, sAt - R2.cum[R2.rStart[ri2]], side4);
         o.z = z;
         if (Math.abs(lat) < hw - 1) {
           o.look = kind;
           return o;
         }
         if (wS2 < 1) return o;
-        const sh = side3 * hw - lat;
+        const sh = side4 * hw - lat;
         o.x = mx2 + ty2 * sh;
         o.y = my2 - tx2 * sh;
-        o.rdx = -side3 * ty2;
-        o.rdy = side3 * tx2;
+        o.rdx = -side4 * ty2;
+        o.rdy = side4 * tx2;
         o.look = kind === 1 ? 1 : 2;
         return o;
       }
@@ -43251,9 +43263,9 @@ void main(){
         left2 = kb.left;
         right2 = kb.right;
       }
-      const mid3 = (left2 + right2) / 2, half3 = (right2 - left2) / 2, out = RAIL[look2].out;
+      const mid3 = (left2 + right2) / 2, half4 = (right2 - left2) / 2, out = RAIL[look2].out;
       let nl = lat;
-      if (Math.abs(lat - mid3) >= half3 - 1.5) {
+      if (Math.abs(lat - mid3) >= half4 - 1.5) {
         if (lat >= mid3 && lat < right2 + out) nl = right2 + out;
         else if (lat < mid3 && lat > left2 - out) nl = left2 - out;
       }
@@ -43329,7 +43341,7 @@ void main(){
         if (v4 > a02) L2 += Math.hypot(x2 - f3.gx[v4 - 1], y2 - f3.gy[v4 - 1]);
       }
       if (bx1 < lx0 - 4 || bx0 > lx1 + 4 || by1 < ly0 - 4 || by0 > ly1 + 4 || L2 < 1) continue;
-      const half3 = MEDIAN_HALF[kind - 2], K = Math.ceil(L2 / RAIL_STEP - 1e-6);
+      const half4 = MEDIAN_HALF[kind - 2], K = Math.ceil(L2 / RAIL_STEP - 1e-6);
       let v2 = a02, sA = 0, sl2 = Math.hypot(f3.gx[v2 + 1] - f3.gx[v2], f3.gy[v2 + 1] - f3.gy[v2]), px3 = 0, py2 = 0, prev = false;
       for (let k = 0; k <= K; k++) {
         const sk = Math.min(k * RAIL_STEP, L2);
@@ -43348,7 +43360,7 @@ void main(){
         }
         if (ok && prev) {
           const mx2 = (px3 + ox2) / 2, my2 = (py2 + oy2) / 2;
-          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + px3, reg.y0 + py2, reg.x0 + ox2, reg.y0 + oy2, half3);
+          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + px3, reg.y0 + py2, reg.x0 + ox2, reg.y0 + oy2, half4);
         }
         prev = ok;
         px3 = ox2;
@@ -43376,14 +43388,14 @@ void main(){
       const sm2 = barSamples(f3, g);
       if (!sm2) continue;
       const { PX, PY } = sm2, ns2 = PX.length, kind = f3.bKind[g];
-      const half3 = kind === 0 ? WALL_HALF[f3.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
+      const half4 = kind === 0 ? WALL_HALF[f3.bSub[g]] || 0.2 : kind === 2 ? 0.5 : 0.05;
       let prev = false;
       for (let i = 0; i < ns2; i++) {
         const near2 = PX[i] > lx0 - 4 && PX[i] < lx1 + 4 && PY[i] > ly0 - 4 && PY[i] < ly1 + 4;
         const ok = near2 && barPoint(world, reg.x0 + PX[i], reg.y0 + PY[i], tmp2).ok;
         if (ok && prev) {
           const mx2 = (PX[i - 1] + PX[i]) / 2, my2 = (PY[i - 1] + PY[i]) / 2;
-          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + PX[i - 1], reg.y0 + PY[i - 1], reg.x0 + PX[i], reg.y0 + PY[i], half3);
+          if (mx2 >= lx0 && mx2 < lx1 && my2 >= ly0 && my2 < ly1) cb(reg.x0 + PX[i - 1], reg.y0 + PY[i - 1], reg.x0 + PX[i], reg.y0 + PY[i], half4);
         }
         prev = ok;
       }
@@ -43766,8 +43778,8 @@ void main(){
         if (Math.abs(x2) > 2 + r || Math.abs(z) > 2 + r || Math.abs(b2[j + 13] - a[k + 13]) > 1.24) continue;
         const d = -a[k + 8] * x2 - a[k + 10] * z;
         if (d < 0.082 - r || d > 1.87 + r) continue;
-        const side3 = Math.abs(a[k] * x2 + a[k + 2] * z);
-        if (side3 < (d < 0.924 ? 0.337 : d < 1.327 ? 0.211 : 0.128) + r) return false;
+        const side4 = Math.abs(a[k] * x2 + a[k + 2] * z);
+        if (side4 < (d < 0.924 ? 0.337 : d < 1.327 ? 0.211 : 0.128) + r) return false;
       }
     }
     return true;
@@ -44101,8 +44113,8 @@ void main(){
     t.collar(c2, x2, y2 - 0.15, z, r * 0.86, 0.228, 0.34, 12);
     t.collar(c2, x2, y2 + 0.04, z, r, 0.078, 0.32, 12);
     t.collar(c2, x2, y2 + 0.113, z, r * 0.84, 0.125, 0.44, 12, r * 0.717);
-    for (const side3 of [-1, 1]) for (const s31 of [-1, 1]) {
-      const dx3 = 0.649 * r * side3, dz = 0.649 * r * s31;
+    for (const side4 of [-1, 1]) for (const s31 of [-1, 1]) {
+      const dx3 = 0.649 * r * side4, dz = 0.649 * r * s31;
       t.collar(steel, x2 + dx3, y2 + 0.103, z + dz, 0.021, 0.039, 0.68, 6);
     }
   }
@@ -44114,13 +44126,13 @@ void main(){
     t.bolt(0, y2, face4);
   }
   function post(t, p) {
-    const half3 = p === 0 || p === 1 || p === 6 ? 0.03 : 0.025;
+    const half4 = p === 0 || p === 1 || p === 6 ? 0.03 : 0.025;
     if (p !== 31) {
-      t.block(zinc, 0, 0.048, 0, half3 * 2 + 0.015, 0.371, half3 * 2 + 0.015);
-      t.block(steel, 0, 0.224, 0, half3 * 2 + 0.019, 0.025, half3 * 2 + 0.019, 0.589);
-      t.bolt(0, 0.171, half3 + 8e-3);
-      t.bolt(0, 0.171, -half3 - 8e-3, -1);
-      t.link(black2, [half3, 0.119, 0], [-half3 - 0.021, 0.119, 0], 9e-3, 0.26, 6);
+      t.block(zinc, 0, 0.048, 0, half4 * 2 + 0.015, 0.371, half4 * 2 + 0.015);
+      t.block(steel, 0, 0.224, 0, half4 * 2 + 0.019, 0.025, half4 * 2 + 0.019, 0.589);
+      t.bolt(0, 0.171, half4 + 8e-3);
+      t.bolt(0, 0.171, -half4 - 8e-3, -1);
+      t.link(black2, [half4, 0.119, 0], [-half4 - 0.021, 0.119, 0], 9e-3, 0.26, 6);
     }
     if (p === 30) {
       t.block(zinc, 0, 2.529, 0, 0.127, 0.039, 0.058, 0.5);
@@ -44136,8 +44148,8 @@ void main(){
       t.bolt(0, 2.883, 0.018);
       t.bolt(0, 2.883, -0.018, -1);
     } else if (p === 0 || p === 1) {
-      clamp4(t, p === 0 ? 1.889 : 1.876, 0.025, 0.057, half3);
-      clamp4(t, p === 0 ? 2.401 : 2.265, 0.024, 0.057, half3);
+      clamp4(t, p === 0 ? 1.889 : 1.876, 0.025, 0.057, half4);
+      clamp4(t, p === 0 ? 2.401 : 2.265, 0.024, 0.057, half4);
       t.block(zinc, 0, 2.137, -5e-3, 0.062, 0.605, 0.051, 0.36);
       for (const u of [-1, 1]) t.block(steel, u * 0.028, 2.139, -0.037, 9e-3, 0.596, 0.02, 0.48);
     } else if (p === 36) {
@@ -44147,7 +44159,7 @@ void main(){
     } else if (p === 4) {
       t.bolt(0, 2.95, 0.084);
     } else if (p === 6) {
-      for (const y2 of [2.219, 2.663]) clamp4(t, y2, 0.029, 0.054, half3);
+      for (const y2 of [2.219, 2.663]) clamp4(t, y2, 0.029, 0.054, half4);
       t.block(ink, 0, 2.546, 0.053, 0.116, 0.117, 7e-3, 0.24);
       for (const s31 of [-1, 1]) {
         t.block(white2, s31 * 0.027, 2.553, 0.057, 0.049, 0.044, 5e-3);
@@ -44169,9 +44181,9 @@ void main(){
       t.dial(cast, x2, y2 + 0.708, z + 0.046, 0.029, 0.014, 0.5, 8);
       t.tube(wire2, [x2 + 0.131, y2 + 0.752, z], [x2 + 0.23, y2 + 0.56, z - 0.3], [x2 + 0.06, y2 + 0.293, z - 0.194], 0.013);
     } else {
-      for (const side3 of [-1, 1]) {
-        t.link(cast, [x2, y2 + side3 * 0.423, z - 0.295], [x2, y2 + side3 * 0.423, z - 0.109], 0.056);
-        t.collar(zinc, x2, y2 + side3 * 0.423, 0, 0.167, 0.045, 0.46, 10);
+      for (const side4 of [-1, 1]) {
+        t.link(cast, [x2, y2 + side4 * 0.423, z - 0.295], [x2, y2 + side4 * 0.423, z - 0.109], 0.056);
+        t.collar(zinc, x2, y2 + side4 * 0.423, 0, 0.167, 0.045, 0.46, 10);
       }
     }
     t.block(black2, x2, y2, z - 0.168, 0.117, 1.02, 0.06);
@@ -44181,9 +44193,9 @@ void main(){
       t.dial(rubber2, x2, cy2, z + 0.14, 0.145, 9e-3, 0.127, 16);
       t.dial(lens, x2, cy2, z + 0.149, 0.126, 4e-3, 0.326, 16);
       t.shade(x2, cy2, z + 0.153, 0.117, 0.223);
-      for (const side3 of [-1, 1]) {
-        t.block(cast, x2 - 0.173, cy2 + 0.117 * side3, z + 0.114, 0.032, 0.051, 0.051);
-        t.dial(grey, x2 + 0.161, cy2 + 0.104 * side3, z + 0.14, 9e-3, 9e-3, 0.59, 6);
+      for (const side4 of [-1, 1]) {
+        t.block(cast, x2 - 0.173, cy2 + 0.117 * side4, z + 0.114, 0.032, 0.051, 0.051);
+        t.dial(grey, x2 + 0.161, cy2 + 0.104 * side4, z + 0.14, 9e-3, 9e-3, 0.59, 6);
       }
     }
   }
@@ -44365,9 +44377,9 @@ void main(){
     t.block(black2, 0, 2.852, 0.236, 0.483, 0.036, 0.528, 0.18);
     t.block(zinc, 0, 2.853, 0.495, 0.487, 0.033, 0.022, 0.31);
     t.block(black2, 0, 2.398, 0.213, 0.473, 0.036, 0.228, 0.28);
-    for (const side3 of [-1, 1]) {
-      t.block(black2, side3 * 0.223, 2.614, 0.247, 0.027, 0.478, 0.421, 0.26);
-      t.bolt(side3 * 0.211, 2.86, 0.508);
+    for (const side4 of [-1, 1]) {
+      t.block(black2, side4 * 0.223, 2.614, 0.247, 0.027, 0.478, 0.421, 0.26);
+      t.bolt(side4 * 0.211, 2.86, 0.508);
     }
     t.block(black2, 0, 1.038, 0.077, 0.163, 0.301, 0.097);
     t.block(13804851, 0, 1.043, 0.126, 0.157, 0.265, 0.028);
@@ -44388,14 +44400,14 @@ void main(){
     const front4 = p === 51 ? 0.29 : 0.269, w = p === 51 ? 0.421 : 0.33, top5 = p === 51 ? 1.47 : 1;
     const motor = p === 51 ? grey : 3758919;
     t.block(motor, 0, top5 + 2e-3, 0, 2 * w + 0.103, 0.045, front4 * 2 + 0.02);
-    for (const side3 of [-1, 1]) {
+    for (const side4 of [-1, 1]) {
       for (let j = 0; j < 6; j++) {
         const y2 = top5 - 0.133 - 0.026 * j;
-        t.block(motor, side3 * w * 0.533, y2, front4, w * 0.584, 0.014, 0.024, 0.36);
-        t.block(ink, side3 * w * 0.533, y2 - 8e-3, front4, w * 0.56, 8e-3, 0.012, 0.13);
+        t.block(motor, side4 * w * 0.533, y2, front4, w * 0.584, 0.014, 0.024, 0.36);
+        t.block(ink, side4 * w * 0.533, y2 - 8e-3, front4, w * 0.56, 8e-3, 0.012, 0.13);
       }
-      for (let i = 0; i < 3; i++) t.collar(cast, side3 * w, 0.203 + i * (top5 - 0.54) * 0.5, front4, 0.013, 0.078, 0.4, 6);
-      t.block(cast, 0.049 * side3, 0.57 * top5, front4, 0.021, 0.109, 0.023);
+      for (let i = 0; i < 3; i++) t.collar(cast, side4 * w, 0.203 + i * (top5 - 0.54) * 0.5, front4, 0.013, 0.078, 0.4, 6);
+      t.block(cast, 0.049 * side4, 0.57 * top5, front4, 0.021, 0.109, 0.023);
     }
     t.block(ink, 0, (top5 + 0.113) * 0.5, front4 - 1e-3, 8e-3, top5 - 0.141, 0.015);
     t.block(13345099, w * 0.623, 0.542 * top5, front4, 0.123, 0.083, 0.011, 0.234);
@@ -44410,8 +44422,8 @@ void main(){
     t.block(3498567, 0, 0.433, 0.339, 0.517, 0.679, 0.014);
     t.block(white2, 0, 0.584, 0.348, 0.327, 0.096, 6e-3, 0.157);
     t.dial(zinc, 0.214, 0.725, 0.35, 0.025, 0.017, 0.48);
-    for (const side3 of [-1, 1]) for (const z of [-1, 1]) {
-      t.block(2180147, 0.318 * side3, 0.64, 0.321 * z, 0.038, 1.129, 0.038);
+    for (const side4 of [-1, 1]) for (const z of [-1, 1]) {
+      t.block(2180147, 0.318 * side4, 0.64, 0.321 * z, 0.038, 1.129, 0.038);
     }
     for (let k = 1; k < 5; k++) {
       t.block(5855584, 0, 1.278, -0.25 + 0.1 * k, 0.486, 0.01, 5e-3, 0.62);
@@ -45413,14 +45425,14 @@ void main(){
         this.dial(steel2, x2, y2, z + 0.041, 0.013, 0.013, 0.85, 6);
       }
     }
-    glazing(x2, z, w, side3) {
-      this.panes.push([x2, z, w, side3]);
+    glazing(x2, z, w, side4) {
+      this.panes.push([x2, z, w, side4]);
       for (const y2 of [0.178, 2.273])
-        this.block(trim, x2, y2, z, side3 ? 0.019 : w, 0.028, side3 ? w : 0.019, 0.54);
+        this.block(trim, x2, y2, z, side4 ? 0.019 : w, 0.028, side4 ? w : 0.019, 0.54);
       for (const edge8 of [-1, 1]) {
         const e2 = (w * 0.5 - 0.044) * edge8;
         for (const y2 of [0.238, 2.165]) {
-          this.block(galv, x2 + (side3 ? 0 : e2), y2, z + (side3 ? e2 : 0), side3 ? 0.044 : 0.113, 0.054, side3 ? 0.113 : 0.044, 0.74);
+          this.block(galv, x2 + (side4 ? 0 : e2), y2, z + (side4 ? e2 : 0), side4 ? 0.044 : 0.113, 0.054, side4 ? 0.113 : 0.044, 0.74);
         }
       }
     }
@@ -45484,8 +45496,8 @@ void main(){
         for (let i = -1; i <= 1; i++) this.glazing(i * 1.041, -0.747, 1.001, false);
       }
       const solid = this.index.length;
-      if (roof2) for (const [x2, z, w, side3] of this.panes)
-        this.panel([0, 0, 512, 512], x2, 0.175, z, side3 ? 0 : 1, side3 ? 1 : 0, w, 2.101, pane);
+      if (roof2) for (const [x2, z, w, side4] of this.panes)
+        this.panel([0, 0, 512, 512], x2, 0.175, z, side4 ? 0 : 1, side4 ? 1 : 0, w, 2.101, pane);
       while (this.uv.length < this.p.length * 2 / 3) this.uv.push(0);
       const g = this.finish();
       g.setAttribute("aLabel", new At(this.uv, 2));
@@ -46043,21 +46055,21 @@ void main(){
         }
         strip(-0.65, 0.65, low - 0.044, 0.038, 0.017, CLAD2);
         strip(-0.365, 0.365, low - 0.041, 0.012, 0.023, truck ? HUB2 : DARK2);
-        for (const side3 of [-1, 1]) {
+        for (const side4 of [-1, 1]) {
           const lo3 = low - 0.032;
           surface2(5, 3, (u, v2) => {
-            const x2 = side3 * (0.42 + u * 0.257 + 0.037 * v2);
+            const x2 = side4 * (0.42 + u * 0.257 + 0.037 * v2);
             const y2 = lo3 + 0.026 * u * u + v2 * (truck ? 0.15 : 0.127);
             return pt(x2, y2, 0.02 + 0.015 * Math.sin(u * Math.PI) * v2);
           }, dir, (u, v2) => v2 > 0.72 ? PAINT3 : CLAD2);
-          strip(side3 * 0.514, side3 * 0.666, lo3 + 0.071, 0.016, 0.039, HUB2, 4);
+          strip(side4 * 0.514, side4 * 0.666, lo3 + 0.071, 0.016, 0.039, HUB2, 4);
         }
       }
       for (const s31 of [-1, 1]) {
         const tip = rear3 ? truck ? 0.531 : wagon ? 0.328 : 0.261 : truck ? 0.509 : sport ? 0.443 : wagon ? 0.411 : 0.371;
         const height2 = rear3 ? truck ? 0.277 : wagon ? 0.162 : 0.128 : truck ? 0.164 : sport ? 0.136 : 0.116;
         const rise = rear3 ? wagon ? 0.134 : truck ? 0.038 : 0.057 : truck ? 0.025 : sport ? 0.073 : 0.089;
-        const wrap2 = rear3 ? truck ? 0.279 : 0.369 : truck ? 0.246 : 0.295;
+        const wrap3 = rear3 ? truck ? 0.279 : 0.369 : truck ? 0.246 : 0.295;
         const divisions = rear3 ? 9 : 10;
         surface2(divisions + 2, 4, (_, t02, column2, row) => {
           const i = Math.min(divisions, Math.max(0, column2 - 1));
@@ -46073,7 +46085,7 @@ void main(){
           const thick = height2 * (1 - narrowing * smooth4(t));
           const y2 = b2 - thick * (1 - v2) + bend2 - 0.012 + 0.011 * Math.sin(Math.PI * u) * v2;
           const bulge = edgeRow ? 0 : 3e-3 * Math.sin(Math.PI * v2);
-          const along4 = i <= corner3 ? 0 : i === corner3 + 1 ? 0.079 : i === corner3 + 2 ? 0.158 : wrap2 - (column2 === divisions + 1 ? 8e-3 : 0);
+          const along4 = i <= corner3 ? 0 : i === corner3 + 1 ? 0.079 : i === corner3 + 2 ? 0.158 : wrap3 - (column2 === divisions + 1 ? 8e-3 : 0);
           const part = z - end2 * along4;
           const edge8 = flank2(y2, part);
           const w = i < corner3 ? mix4(tip + bevel + (column2 === 1 ? 6e-3 : 0), 0.666, i / (corner3 - 1)) : edge8;
@@ -46348,8 +46360,8 @@ void main(){
       }
     }
     const h = rear3 ? 1.086 : 1.191;
-    for (const side3 of [-1, 1]) {
-      const a = x2 + 0.071 * side3;
+    for (const side4 of [-1, 1]) {
+      const a = x2 + 0.071 * side4;
       b2.cord([[a, h - 0.167, z], [a, h - 0.067, z + 0.014]], 8e-3, 4, 5);
     }
     b2.pad(x2, h, z - 0.026, rear3 ? 0.14 : 0.138, rear3 ? 0.088 : 0.11, 0.077, 2, 0.63, 0.04);
@@ -46944,7 +46956,7 @@ void main(){
     if (t.vergeMask) return t.vergeMask;
     const g = t.fullHouse || t.mesh.geometry, indices = g.index.array;
     const p = g.attributes.position.array, m = g.attributes.aM.array, q = g.attributes.aW?.array;
-    const out = [], roofs = [], once = /* @__PURE__ */ new Map(), side3 = (x2, y2, z, w) => {
+    const out = [], roofs = [], once = /* @__PURE__ */ new Map(), side4 = (x2, y2, z, w) => {
       const a = Math.round(x2 * 40) + "," + Math.round(y2 * 40), b2 = Math.round(z * 40) + "," + Math.round(w * 40);
       return a < b2 ? a + "/" + b2 : b2 + "/" + a;
     };
@@ -46972,7 +46984,7 @@ void main(){
       );
       const over = f3 === MAT.ROOF ? EAVE[m[4 * a + 2]]?.[0] ?? 0 : 0;
       if (over > 0.09) {
-        const sides3 = [side3(ax3, ay2, cx2, cy2), side3(ax3, ay2, bx2, by2), side3(bx2, by2, cx2, cy2)];
+        const sides3 = [side4(ax3, ay2, cx2, cy2), side4(ax3, ay2, bx2, by2), side4(bx2, by2, cx2, cy2)];
         for (const e2 of sides3) once.set(e2, (once.get(e2) || 0) + 1);
         roofs.push([out.length - 3, over, sides3]);
       }
@@ -46993,7 +47005,7 @@ void main(){
         const a = points2[i + 4], b2 = points2[i + 5], dx3 = points2[i + 6] - a, dy3 = points2[i + 7] - b2;
         const ex2 = points2[i + 8] - a, ey2 = points2[i + 9] - b2;
         const det = dx3 * ey2 - dy3 * ex2, sign = Math.sign(det), la2 = sign / Math.hypot(ex2, ey2), lb = sign / Math.hypot(dx3, dy3), lc2 = sign / Math.hypot(dx3 - ex2, dy3 - ey2);
-        const oa2 = points2[i + 10], ob = points2[i + 11], oc = points2[i + 12], q = cols / edge2, half3 = 0.7072 / q;
+        const oa2 = points2[i + 10], ob = points2[i + 11], oc = points2[i + 12], q = cols / edge2, half4 = 0.7072 / q;
         const x1 = Math.max(0, Math.floor((points2[i] - xo2 - 0.46) * q)), x2 = Math.min(cols - 1, Math.floor((points2[i + 2] - xo2 + 0.46) * q));
         const y1 = Math.max(0, Math.floor((points2[i + 1] - yo - 0.46) * q)), y2 = Math.min(cols - 1, Math.floor((points2[i + 3] - yo + 0.46) * q));
         const fine2 = into.fine ?? (into.fine = new Uint8Array(FINE * FINE));
@@ -47002,9 +47014,9 @@ void main(){
           if (da2 < -0.46 || db < -0.46 || dc2 < -0.46) continue;
           bits[j * cols + l] = 1;
           const in1 = Math.min(da2 + oa2, db + ob, dc2 + oc), at5 = (j * FINE + l) * 4;
-          if (in1 < -half3) continue;
+          if (in1 < -half4) continue;
           for (let m = 0; m < 4; m++) for (let k = 0; k < 4; k++) {
-            if (in1 < half3) {
+            if (in1 < half4) {
               const p = x3 + ((k + 0.5) * 0.25 - 0.5) / q, r = y3 + ((m + 0.5) * 0.25 - 0.5) / q, s31 = p * ey2 - r * ex2, t2 = r * dx3 - p * dy3;
               if (s31 * la2 + oa2 < 0 || t2 * lb + ob < 0 || (det - s31 - t2) * lc2 + oc < 0) continue;
             }
@@ -47623,7 +47635,7 @@ void main(){
       let i = 1;
       while (i < 4 && sum[i] < q) i++;
       const [y02, r02] = OUTLINE[i - 1], [y1, r1] = OUTLINE[i], u = (q - sum[i - 1]) / (sum[i] - sum[i - 1]), d = r1 - r02;
-      const s31 = Math.abs(d) < 1e-6 ? u : (-r02 + Math.sqrt(r02 * r02 + u * d * (r02 + r1))) / d, y2 = y02 + (y1 - y02) * s31, rad = r02 + d * s31, side3 = (j * 4.94427 + 0.5 * r()) % 8;
+      const s31 = Math.abs(d) < 1e-6 ? u : (-r02 + Math.sqrt(r02 * r02 + u * d * (r02 + r1))) / d, y2 = y02 + (y1 - y02) * s31, rad = r02 + d * s31, side4 = (j * 4.94427 + 0.5 * r()) % 8;
       const l = Math.hypot(d * K.a, (y1 - y02) * K.h), out = [0, -d * K.a / l, (y1 - y02) * K.h / l];
       const U = norm([K.grow[0] * (r() - 0.5), K.grow[1] + 0.25 * out[1], K.grow[2] * out[2] + 0.35 * (r() - 0.5)]), turn2 = 1.7 * (r() - 0.5);
       let F2 = [0, 1, 2].map((k) => out[k] - U[k] * dot2(out, U));
@@ -47635,7 +47647,7 @@ void main(){
       const back2 = Math.max(dot2(corner3(0, 1), out), dot2(corner3(1, 1), out)) - (K.past[0] + K.past[1] * r()) * big;
       for (let b2 = 0; b2 < 2; b2++) for (let a = 0; a < 2; a++) {
         const c2 = corner3(a, b2);
-        at5.push(side3, y2, rad);
+        at5.push(side4, y2, rad);
         o.push(...c2.map((v2, k) => v2 - out[k] * back2));
         nor.push(...norm(out.map((v2, k) => v2 + 0.55 * S2[k] * (a - 0.5) + 0.25 * f3[k] + (k === 1 ? 0.2 : 0))));
         leaf2.push((cell7[0] + 4e-3 + 0.992 * (flip ? 1 - a : a)) / 4, (cell7[1] + 4e-3 + 0.992 * b2) / 6, lift * (0.62 + 0.38 * b2) * (0.66 + 0.34 * Math.min(1, y2 * 1.7)));
@@ -47653,7 +47665,7 @@ void main(){
       const y2 = 0.34 + 0.62 * Math.pow((j + 0.2 + 0.6 * r()) / H3.heads, 0.8);
       let i = 1;
       while (i < 4 && OUTLINE[i][0] < y2) i++;
-      const [y02, r02] = OUTLINE[i - 1], [y1, r1] = OUTLINE[i], rad = r02 + (r1 - r02) * (y2 - y02) / (y1 - y02), side3 = (j * 4.94427 + 0.8 * r()) % 8;
+      const [y02, r02] = OUTLINE[i - 1], [y1, r1] = OUTLINE[i], rad = r02 + (r1 - r02) * (y2 - y02) / (y1 - y02), side4 = (j * 4.94427 + 0.8 * r()) % 8;
       const out = norm([0, (r02 - r1) * K.a, (y1 - y02) * K.h]), A2 = norm([0.4 * (r() - 0.5), out[1] + 0.55, out[2]]), X4 = norm(cross3(A2, [1, 0, 0])), Y5 = cross3(A2, X4), R2 = H3.r * (0.82 + 0.36 * r());
       const stem = K.past[0] * 0.4 + 0.025 + 0.04 * r(), C3 = [0, 1, 2].map((k) => out[k] * stem), spin2 = 6.2832 * r(), n6 = H3.n[level3];
       for (let q = 0; q < n6; q++) {
@@ -47661,7 +47673,7 @@ void main(){
         const e2 = norm(cross3(d, Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), f3 = cross3(d, e2), t = 6.2832 * r(), w = H3.w[level3] * (0.85 + 0.3 * r()), base3 = at5.length / 3, light3 = 0.8 + 0.2 * up8 + 0.12 * r();
         for (let v2 = -1; v2 < 2; v2 += 2) for (let u = -1; u < 2; u += 2) {
           const x2 = u * Math.cos(t) - v2 * Math.sin(t), z = u * Math.sin(t) + v2 * Math.cos(t);
-          at5.push(side3, y2, rad);
+          at5.push(side4, y2, rad);
           o.push(...[0, 1, 2].map((k) => C3[k] + d[k] * R2 * (0.86 + 0.14 * light3) + (e2[k] * x2 + f3[k] * z) * w));
           nor.push(...norm([0, 1, 2].map((k) => d[k] + 0.35 * A2[k])));
           leaf2.push(u, v2, H3.petals + Math.min(0.99, light3));
@@ -47879,12 +47891,12 @@ void main() {
     }
     function blade2(o, angle4, sz, tilt, fat, part = leaf) {
       const away = polar(angle4, sz, tilt * sz);
-      const half3 = polar(angle4 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
+      const half4 = polar(angle4 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
       const mid3 = add3(o, away, 0.46);
       mid3[1] += sz * 0.148;
       const tip = add3(o, away);
       tip[1] -= sz * 0.12;
-      const l = add3(mid3, half3, -1), r = add3(mid3, half3);
+      const l = add3(mid3, half4, -1), r = add3(mid3, half4);
       const bend2 = add3(mid3, [0, sz * 0.103, 0]);
       const a = normal(o, l, tip), b2 = normal(o, tip, r), both = unit3(add3(a, b2));
       const tint = 0.47 + 0.53 * next();
@@ -48444,7 +48456,7 @@ void main() {
   }
   function stonesOf(look2, variant) {
     const r = rng4(9137 + look2 * 977 + variant * 131), old = look2 === TUMBLED, out = [];
-    const half3 = (y2) => old ? y2 < 0.5 ? 1 - 0.14 * y2 : 0.93 - 0.52 * (y2 - 0.5) : 1 - 0.12 * y2;
+    const half4 = (y2) => old ? y2 < 0.5 ? 1 - 0.14 * y2 : 0.93 - 0.52 * (y2 - 0.5) : 1 - 0.12 * y2;
     const add6 = (row, x2, y2, z, a, b2, c2, spin2, show, kind = 0, inset2 = 0) => out.push({ row, x: x2 / LONG, y: y2, z, a, b: b2, c: c2, show, kind, inset: inset2, M: turned(spin2 * (r() - 0.5), spin2 * (r() - 0.5), spin2 * 0.8 * (r() - 0.5)), key: Math.floor(r() * 1e6), seed: r() });
     const rows6 = old ? [[-0.04, 0.3], [0.28, 0.6], [0.57, 0.88]] : [[-0.03, 0.25], [0.25, 0.49], [0.49, 0.71], [0.71, 0.9]];
     const course2 = (from, short, long2) => {
@@ -48462,10 +48474,10 @@ void main() {
         return [mid3, w];
       });
     };
-    for (const side3 of [-1, 1]) rows6.forEach(([y02, y1], q) => {
-      for (const [mid3, L2] of course2(0.36 * ((q * 0.618 + (side3 > 0 ? 0.31 : 0)) % 1) - 0.18, old ? 0.24 : 0.27, old ? 0.64 : 0.8)) {
+    for (const side4 of [-1, 1]) rows6.forEach(([y02, y1], q) => {
+      for (const [mid3, L2] of course2(0.36 * ((q * 0.618 + (side4 > 0 ? 0.31 : 0)) % 1) - 0.18, old ? 0.24 : 0.27, old ? 0.64 : 0.8)) {
         const b2 = (y1 - y02) * TALL2 / 2 * (old ? 1.06 + 0.22 * r() : 1.02 + 0.08 * r()), c2 = old ? 0.13 + 0.1 * r() : 0.12 + 0.07 * r(), y2 = (y02 + y1) / 2 + (old ? 0.05 : 0.012) * (r() - 0.5), jut = 0.05 * (r() - 0.5);
-        add6(q * 2 + (side3 > 0 ? 1 : 0), mid3, y2, side3 * half3(y2), L2 / 2 * (old ? 1.09 : 1.04), b2, c2, old ? 0.62 : 0.14, [0, 0, side3], 0, side3 * (jut - 0.6 * c2));
+        add6(q * 2 + (side4 > 0 ? 1 : 0), mid3, y2, side4 * half4(y2), L2 / 2 * (old ? 1.09 : 1.04), b2, c2, old ? 0.62 : 0.14, [0, 0, side4], 0, side4 * (jut - 0.6 * c2));
       }
     });
     for (const [mid3, L2] of course2(0.09, old ? 0.28 : 0.42, old ? 0.7 : 0.95)) {
@@ -48474,12 +48486,12 @@ void main() {
       add6(20, mid3, up8, z, L2 / 2 * (old ? 1.06 : 1), b2, c2, old ? 0.7 : 0.07, [0, 1, 0]);
     }
     for (let i = 0; i < 9; i++) {
-      const side3 = i % 2 ? 1 : -1, y2 = rows6[1 + i % (rows6.length - 1)][0] + 0.03 * (r() - 0.5), s31 = 0.035 + 0.03 * r();
-      add6(-1, LONG * r(), y2, side3 * half3(y2), s31 * (1 + r()), s31, s31, 1.2, [0, 0, side3], 1, side3 * -0.015);
+      const side4 = i % 2 ? 1 : -1, y2 = rows6[1 + i % (rows6.length - 1)][0] + 0.03 * (r() - 0.5), s31 = 0.035 + 0.03 * r();
+      add6(-1, LONG * r(), y2, side4 * half4(y2), s31 * (1 + r()), s31, s31, 1.2, [0, 0, side4], 1, side4 * -0.015);
     }
     if (old) for (let i = Math.floor(r() * 2.6); i > 0; i--) {
-      const side3 = r() < 0.5 ? -1 : 1, s31 = 0.08 + 0.09 * r();
-      add6(-1, LONG * r(), 0.045, side3 * (1.12 + 0.55 * r()), s31 * (1.1 + 0.5 * r()), s31 * 0.8, s31 * 1.1, 1.6, [0, 1, 0]);
+      const side4 = r() < 0.5 ? -1 : 1, s31 = 0.08 + 0.09 * r();
+      add6(-1, LONG * r(), 0.045, side4 * (1.12 + 0.55 * r()), s31 * (1.1 + 0.5 * r()), s31 * 0.8, s31 * 1.1, 1.6, [0, 1, 0]);
     }
     return out;
   }
@@ -48532,11 +48544,11 @@ void main() {
     for (let i = 1; i < SIDE2.length; i++) run.push(run[i - 1] + Math.hypot((SIDE2[i][0] - SIDE2[i - 1][0]) * HW, (SIDE2[i][1] - SIDE2[i - 1][1]) * HH));
     const all2 = run[run.length - 1];
     for (let j = 0; j < count; j++) {
-      const side3 = j % 2 ? 1 : -1, at5 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
+      const side4 = j % 2 ? 1 : -1, at5 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
       let k = 1;
       while (k < run.length - 1 && run[k] < at5) k++;
-      const t = (at5 - run[k - 1]) / (run[k] - run[k - 1]), y2 = SIDE2[k - 1][1] + (SIDE2[k][1] - SIDE2[k - 1][1]) * t, x2 = side3 * (SIDE2[k - 1][0] + (SIDE2[k][0] - SIDE2[k - 1][0]) * t);
-      const dz = (SIDE2[k][0] - SIDE2[k - 1][0]) * HW, dy3 = (SIDE2[k][1] - SIDE2[k - 1][1]) * HH, l = Math.hypot(dz, dy3), out = [0, -dz / l, side3 * dy3 / l];
+      const t = (at5 - run[k - 1]) / (run[k] - run[k - 1]), y2 = SIDE2[k - 1][1] + (SIDE2[k][1] - SIDE2[k - 1][1]) * t, x2 = side4 * (SIDE2[k - 1][0] + (SIDE2[k][0] - SIDE2[k - 1][0]) * t);
+      const dz = (SIDE2[k][0] - SIDE2[k - 1][0]) * HW, dy3 = (SIDE2[k][1] - SIDE2[k - 1][1]) * HH, l = Math.hypot(dz, dy3), out = [0, -dz / l, side4 * dy3 / l];
       const U = norm2([0.55 * (r() - 0.5), 0.95 + 0.25 * out[1], 0.42 * out[2] + 0.3 * (r() - 0.5)]), a = 1.7 * (r() - 0.5);
       let F2 = [out[0] - U[0] * dot3(out, U), out[1] - U[1] * dot3(out, U), out[2] - U[2] * dot3(out, U)];
       if (Math.hypot(...F2) < 0.3) F2 = [Math.cos(j * 2.4), 0, Math.sin(j * 2.4)];
@@ -49441,8 +49453,8 @@ void main(){
         bar(-0.084, 0, 0.121, 0, iron8 ? 0.033 : 0.066, iron8 ? 0.029 : 0.07, mat, 0.75);
       }
       if (flags & CAP) {
-        const side3 = flags & LEFT ? -1 : 1;
-        post3(0, 0.884, 0.953, 0.062, mat, 0.91, side3 * 0.053, 0.115);
+        const side4 = flags & LEFT ? -1 : 1;
+        post3(0, 0.884, 0.953, 0.062, mat, 0.91, side4 * 0.053, 0.115);
       }
       const dx3 = steps2 ? Math.min(0.036, w * 0.124) : 0;
       rail2(0, w - dx3, rake * (w - dx3) / 2, rake, iron8);
@@ -50463,12 +50475,12 @@ void main(){
       const rows6 = bend2 ? [[0, 0], [0.5, bend2], [1, bend2 * 0.3]] : [[0, 0], [1, 0]];
       for (const [t, off] of rows6) {
         const row = [];
-        for (let side3 = 0; side3 < 2; side3++) {
-          const O = V5().addScaledVector(U, h * t - back2).addScaledVector(S2, (side3 - 0.5) * w).addScaledVector(F2, h * off);
+        for (let side4 = 0; side4 < 2; side4++) {
+          const O = V5().addScaledVector(U, h * t - back2).addScaledVector(S2, (side4 - 0.5) * w).addScaledVector(F2, h * off);
           const P5 = V5().copy(base3).add(O), cn2 = crown3.normal(P5);
-          const N3 = V5().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side3 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
+          const N3 = V5().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side4 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
           const a = ao2 * (0.36 + 0.64 * smooth5(0.2, 1, crown3.e(P5))) * (0.8 + 0.2 * smooth5(-1, 1, (P5.y - crown3.C.y) / (crown3.ry || (crown3.y1 - crown3.y0) / 2)));
-          let su = side3 ? 0.996 : 4e-3;
+          let su = side4 ? 0.996 : 4e-3;
           if (flip) su = 1 - su;
           const flush = (t - 0.5) * 0.64 + (outer2 - 0.5) * 0.53 + bud * 0.23;
           const lum = a * (0.85 + t * 0.28 + bud * 0.092);
@@ -50562,10 +50574,10 @@ void main(){
     }
   };
   function curve3(A2, B2, lift, wig, rnd, n6 = 3) {
-    const d = V5().subVectors(B2, A2), L2 = d.length(), side3 = across(d.clone().normalize()), pts = [A2.clone()];
+    const d = V5().subVectors(B2, A2), L2 = d.length(), side4 = across(d.clone().normalize()), pts = [A2.clone()];
     for (let i = 1; i < n6; i++) {
       const t = i / n6;
-      pts.push(V5().copy(A2).addScaledVector(d, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side3, wig * L2 * (rnd() - 0.5)).addScaledVector(V5().crossVectors(d, side3).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
+      pts.push(V5().copy(A2).addScaledVector(d, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side4, wig * L2 * (rnd() - 0.5)).addScaledVector(V5().crossVectors(d, side4).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
     }
     pts.push(B2.clone());
     return pts;
@@ -50619,9 +50631,9 @@ void main(){
         sk.clusters.push({ Q: end2, D: tipD, level: 1, tip: true });
         sk.clusters.push({ Q: lp2[2].clone(), D: V5().copy(d).add(V5(0, 0.25, 0)).normalize(), level: 1, tip: false });
         if (sp !== SHRUB) {
-          const side3 = across(d).multiplyScalar((s31 + k) % 2 ? -1 : 1);
+          const side4 = across(d).multiplyScalar((s31 + k) % 2 ? -1 : 1);
           const joint = pathAt3(lp2, 0.46 + 0.12 * Math.sin(az22 * 2.4));
-          const outward = V5().copy(d).addScaledVector(side3, 1.12).addScaledVector(UP3, -0.58).normalize();
+          const outward = V5().copy(d).addScaledVector(side4, 1.12).addScaledVector(UP3, -0.58).normalize();
           const length4 = Math.min(lim.exit(joint, outward, 1.08), R2 * (0.44 + 0.13 * Math.cos(az22)));
           if (length4 > 0.19 * R2) {
             const elbow2 = joint.clone().addScaledVector(outward, length4 * 0.53).addScaledVector(UP3, -0.082 * length4);
@@ -50631,8 +50643,8 @@ void main(){
           }
         }
         for (let j = 0; j < o.sec; j++) {
-          const t = 0.32 + 0.58 * (j + 0.3 * r()) / o.sec, Q = pathAt3(lp2, t), side3 = across(d).multiplyScalar(j % 2 ? 1 : -1);
-          const bd2 = V5().copy(d).addScaledVector(side3, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
+          const t = 0.32 + 0.58 * (j + 0.3 * r()) / o.sec, Q = pathAt3(lp2, t), side4 = across(d).multiplyScalar(j % 2 ? 1 : -1);
+          const bd2 = V5().copy(d).addScaledVector(side4, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
           const bl2 = Math.min(lim.exit(Q, bd2, 1), L2 * (0.42 + 0.14 * r()));
           if (bl2 < 0.08 * R2) continue;
           const B2 = V5().copy(Q).addScaledVector(bd2, bl2), bp2 = curve3(Q, B2, o.droop ? -o.droop : 0.08, o.wig * 0.8, r, 2);
@@ -50855,12 +50867,12 @@ void main(){
   function grassGeometry() {
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], idx = [];
     for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side3 = V5(-out.z, 0, out.x);
-      const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half3 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
+      const a = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V5(Math.cos(a), 0, Math.sin(a)), side4 = V5(-out.z, 0, out.x);
+      const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half4 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
       const slip = [0.06, -0.08, -0.05, 0.09][k], up8 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half3 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
-        p.push(out.x * r + side3.x * u, t * up8, out.z * r + side3.z * u);
+        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half4 + slip, N3 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        p.push(out.x * r + side4.x * u, t * up8, out.z * r + side4.z * u);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
         c2.push(ao2, ao2, ao2);
@@ -50883,10 +50895,10 @@ void main(){
   function cornGeometry() {
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], idx = [], gain = [1, 1, 1];
     for (let k = 0; k < 2; k++) {
-      const side3 = k ? -1 : 1, a = side3 * 0.06, ca5 = Math.cos(a), sa5 = Math.sin(a), base3 = p.length / 3;
+      const side4 = k ? -1 : 1, a = side4 * 0.06, ca5 = Math.cos(a), sa5 = Math.sin(a), base3 = p.length / 3;
       for (const [sx3, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
-        const lx2 = (sx3 - 0.5) * 1.8, x2 = lx2 * ca5, z = side3 * 0.07 - lx2 * sa5;
-        const N3 = V5(0, 0.71 * 5.06, side3 * 0.71), ao2 = 0.5 + 0.5 * t;
+        const lx2 = (sx3 - 0.5) * 1.8, x2 = lx2 * ca5, z = side4 * 0.07 - lx2 * sa5;
+        const N3 = V5(0, 0.71 * 5.06, side4 * 0.71), ao2 = 0.5 + 0.5 * t;
         p.push(x2, t, z);
         o.push(0, 0, 0);
         n6.push(N3.x, N3.y, N3.z);
@@ -51031,7 +51043,7 @@ void main(){
         }
       }
       const doorGap = bits >> 6 & 2048 ? home ? 0.92 : 1.12 : split && measured ? 0.92 : home ? 0.59 : 0.97;
-      const blocks2 = (x2, half3) => doors2.some((d) => Math.abs(x2 - d) < half3 + doorGap) || garages.some(([g, r]) => Math.abs(x2 - g) < half3 + r + 0.12);
+      const blocks2 = (x2, half4) => doors2.some((d) => Math.abs(x2 - d) < half4 + doorGap) || garages.some(([g, r]) => Math.abs(x2 - g) < half4 + r + 0.12);
       if (mapped && door2 - 0.965 >= lo3 && door2 + 0.965 <= hi3 && found + 2.158 <= eave) {
         for (const dir of [-1, 1]) {
           put(door2 + dir * 0.904, 0.105, found, found + 2.05, 0.117, PILASTER);
@@ -51088,7 +51100,7 @@ void main(){
           rear: !!(own & REAR),
           trim: tb & 1 ? t[a] : -1,
           out: rows6 && ((i, fl) => leftOut(rows6, i, fl)),
-          blocked: (x2, half3) => doors2.some((d) => Math.abs(x2 - d) < half3 + 1.12)
+          blocked: (x2, half4) => doors2.some((d) => Math.abs(x2 - d) < half4 + 1.12)
         });
         continue;
       }
@@ -51123,9 +51135,9 @@ void main(){
         if (measured) for (let i = 0; i < n6; i++) {
           const x2 = row[i];
           const gap3 = Math.min(i ? x2 - row[i - 1] : 1e3, i + 1 < n6 ? row[i + 1] - x2 : 1e3);
-          const half3 = Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
-          const r = half3 + Math.min(0.084, gap3 * 0.5 - half3 - 2e-3);
-          widths2[i] = gap3 >= 0.37 && x2 - r >= lo3 && x2 + r <= hi3 && (!entry || !blocks2(x2, r)) ? half3 : 0;
+          const half4 = Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
+          const r = half4 + Math.min(0.084, gap3 * 0.5 - half4 - 2e-3);
+          widths2[i] = gap3 >= 0.37 && x2 - r >= lo3 && x2 + r <= hi3 && (!entry || !blocks2(x2, r)) ? half4 : 0;
         }
         let joinedLeft = false;
         for (let i = 0; i < n6; i++) {
@@ -51136,25 +51148,25 @@ void main(){
           if (rows6 && leftOut(rows6, i, fl)) continue;
           if (measured && !widths2[i]) continue;
           const gap3 = measured ? Math.min(i ? x2 - row[i - 1] : 1e3, i + 1 < n6 ? row[i + 1] - x2 : 1e3) : bw;
-          const half3 = measured ? widths2[i] : Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
-          const trim4 = Math.min(0.084, gap3 * 0.5 - half3 - 2e-3);
-          if (!measured && (x2 - half3 - trim4 < lo3 || x2 + half3 + trim4 > hi3 || entry && blocks2(x2, half3 + trim4))) continue;
-          const between = measured && i + 1 < n6 && widths2[i + 1] ? row[i + 1] - widths2[i + 1] - x2 - half3 : 0;
+          const half4 = measured ? widths2[i] : Math.min(broad2 ? 0.56 : 0.46, gap3 * 0.5 - 0.045);
+          const trim4 = Math.min(0.084, gap3 * 0.5 - half4 - 2e-3);
+          if (!measured && (x2 - half4 - trim4 < lo3 || x2 + half4 + trim4 > hi3 || entry && blocks2(x2, half4 + trim4))) continue;
+          const between = measured && i + 1 < n6 && widths2[i + 1] ? row[i + 1] - widths2[i + 1] - x2 - half4 : 0;
           const joinedRight = between > 0.078 && between <= 0.172;
-          const panels4 = shutter && gap3 > 2 * half3 + (measured ? 0.9 : 1) && x2 - half3 - 0.44 > lo3 && x2 + half3 + 0.44 < hi3 && (!entry || !blocks2(x2, half3 + 0.44));
-          for (let side3 = -1; side3 <= 1; side3 += 2) {
-            if (side3 < 0 && joinedLeft) continue;
-            if (side3 > 0 && joinedRight) {
-              put(x2 + half3 + between * 0.5, between, bottom - 0.019, top5 + 0.021, 0.065, JOIN);
+          const panels4 = shutter && gap3 > 2 * half4 + (measured ? 0.9 : 1) && x2 - half4 - 0.44 > lo3 && x2 + half4 + 0.44 < hi3 && (!entry || !blocks2(x2, half4 + 0.44));
+          for (let side4 = -1; side4 <= 1; side4 += 2) {
+            if (side4 < 0 && joinedLeft) continue;
+            if (side4 > 0 && joinedRight) {
+              put(x2 + half4 + between * 0.5, between, bottom - 0.019, top5 + 0.021, 0.065, JOIN);
               continue;
             }
-            put(x2 + side3 * (half3 + trim4 * 0.5), trim4, bottom - 0.023, top5 + 0.023, 0.048, CASING2);
-            if (panels4) put(x2 + side3 * (half3 + 0.27), 0.34, bottom - 0.02, top5 + 0.02, 0.068, SHUTTER);
+            put(x2 + side4 * (half4 + trim4 * 0.5), trim4, bottom - 0.023, top5 + 0.023, 0.048, CASING2);
+            if (panels4) put(x2 + side4 * (half4 + 0.27), 0.34, bottom - 0.02, top5 + 0.02, 0.068, SHUTTER);
           }
           joinedLeft = joinedRight;
-          if (!front4 && !measured || split && gap3 > 2 * half3 + 0.23 && (!entry || !blocks2(x2, half3 + 0.112))) {
-            put(x2, 2 * half3 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
-            put(x2, 2 * half3 + 0.184, top5 + 0.018, top5 + 0.098, 0.071, LEDGE);
+          if (!front4 && !measured || split && gap3 > 2 * half4 + 0.23 && (!entry || !blocks2(x2, half4 + 0.112))) {
+            put(x2, 2 * half4 + 0.223, bottom - 0.097, bottom - 0.017, 0.106, LEDGE);
+            put(x2, 2 * half4 + 0.184, top5 + 0.018, top5 + 0.098, 0.071, LEDGE);
           }
         }
       }
@@ -51165,8 +51177,8 @@ void main(){
           const threshold = split ? 0.45 : found;
           const top5 = threshold + (cls === 3 || cls >= 14 ? 2.51 : 2.05);
           if (top5 + 0.207 > eave || d - 0.727 < lo3 || d + 0.727 > hi3 || garages.some(([g, r]) => Math.abs(d - g) < r + 0.84) || doors2.some((other) => other !== d && Math.abs(d - other) < 1.46)) continue;
-          for (let side3 = -1; side3 <= 1; side3 += 2) {
-            const x2 = d + side3 * 0.53;
+          for (let side4 = -1; side4 <= 1; side4 += 2) {
+            const x2 = d + side4 * 0.53;
             put(x2, 0.109, threshold, top5, 0.087, PILASTER);
             put(x2, 0.14, threshold, threshold + 0.23, 0.119, LEDGE);
             put(x2, 0.149, top5 - 0.113, top5, 0.125, LEDGE);
@@ -51941,8 +51953,8 @@ void main() {
         add6("aC", Cc2, 2);
         g.instanceCount = n6;
         bounds.finish();
-        const half3 = bounds.radius;
-        g.boundingSphere = new Ie(new C(bounds.x, bounds.y, bounds.z), half3);
+        const half4 = bounds.radius;
+        g.boundingSphere = new Ie(new C(bounds.x, bounds.y, bounds.z), half4);
         const mesh = new Ce(g, this.mat);
         mesh.matrixAutoUpdate = false;
         mesh.frustumCulled = true;
@@ -51955,7 +51967,7 @@ void main() {
           mesh,
           ends,
           n: n6,
-          half: half3,
+          half: half4,
           C: C3,
           M: M2,
           basis: new Ht().set(1, 0, 0, 0, 0, cs4, -sn4, 0, 0, sn4, cs4, 0, 0, 0, 0, 1),
@@ -55012,13 +55024,13 @@ void main() {
         for (let j = 0; j < list2.length; j++) {
           const i = list2[j], p = i * 16;
           const dx3 = src[p + 12] - cam.x, dy3 = src[p + 13] - cam.y, dz = src[p + 14] - cam.z, d2 = dx3 * dx3 + dy3 * dy3 + dz * dz;
-          const f3 = inst[i * 4] * 7.77 + 0.31, h = f3 - Math.floor(f3), wrap2 = h < 1e-3 || h > 0.999;
+          const f3 = inst[i * 4] * 7.77 + 0.31, h = f3 - Math.floor(f3), wrap3 = h < 1e-3 || h > 0.999;
           const inner = lod.x + h * (lod.y - lod.x);
           const turn2 = near2 ? near2.x + h * (near2.y - near2.x) : 0;
-          const outer2 = fine2 ? (wrap2 ? near2.y : turn2) + 13 : hi3 ? (wrap2 ? lod.y : inner) + 15 : (wrap2 ? band6.y : band6.x + h * (band6.y - band6.x)) + 29;
-          if (leafy && d2 < Math.max(0, (wrap2 ? near2.x : turn2) - 13) ** 2) continue;
+          const outer2 = fine2 ? (wrap3 ? near2.y : turn2) + 13 : hi3 ? (wrap3 ? lod.y : inner) + 15 : (wrap3 ? band6.y : band6.x + h * (band6.y - band6.x)) + 29;
+          if (leafy && d2 < Math.max(0, (wrap3 ? near2.x : turn2) - 13) ** 2) continue;
           if ((hi3 || split) && d2 > outer2 * outer2) continue;
-          if (!hi3 && d2 < Math.max(0, (wrap2 ? lod.x : inner) - 15) ** 2) continue;
+          if (!hi3 && d2 < Math.max(0, (wrap3 ? lod.x : inner) - 15) ** 2) continue;
           order.push(hi3 ? Math.floor(d2) * t.n + i : i);
         }
         if (hi3) order.sort((a, b2) => a - b2);
@@ -57553,11 +57565,11 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       const scale3 = pixels / width / span9;
       uniforms.uGlassWall.value[slot3].set(w.tx, w.ty, scale3, (x2 + pixels * 0.5) / width - scale3 * origin5.dot(tangent2));
       x2 += pixels;
-      const half3 = vec2().copy(tangent2).multiplyScalar(span9 / 2);
+      const half4 = vec2().copy(tangent2).multiplyScalar(span9 / 2);
       const size2 = vec2().copy(up8).multiplyScalar(spanZ / 2);
       const box4 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
-        box4.expandByPoint(origin5.clone().addScaledVector(half3, a).addScaledVector(size2, b2));
+        box4.expandByPoint(origin5.clone().addScaledVector(half4, a).addScaledVector(size2, b2));
       return { tangent: tangent2, normal: normal4, up: up8, origin: origin5, span: span9, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
     });
   }
@@ -60171,8 +60183,8 @@ void main(){
       const r = g.renderer, prev = r.getRenderTarget(), a = r.getClearAlpha();
       r.getClearColor(this.clearColour);
       if (!this.targets) {
-        const side3 = g.qualityName === "high" ? 672 : 448;
-        this.targets = [0, 1].map(() => new je(side3, Math.round(side3 * 0.625), {
+        const side4 = g.qualityName === "high" ? 672 : 448;
+        this.targets = [0, 1].map(() => new je(side4, Math.round(side4 * 0.625), {
           generateMipmaps: true,
           minFilter: In
         }));
@@ -60478,9 +60490,9 @@ void main(){
         const r = 0.029 + t * t * 0.117 + reach3 * t * 0.73;
         const y2 = tip * t + 0.593 * k * t * (1 - t) - 0.022;
         const core3 = at5(a, r, y2);
-        const row = [-1, 0, 1].map((side3) => {
-          const off = at5(a + 1.5708, side3 * fold2, Math.abs(side3) * fold2 * (side3 * 0.245 - 0.437));
-          return v2(add6(core3, off), 0, (0.48 + 0.716 * t) * phase, side3);
+        const row = [-1, 0, 1].map((side4) => {
+          const off = at5(a + 1.5708, side4 * fold2, Math.abs(side4) * fold2 * (side4 * 0.245 - 0.437));
+          return v2(add6(core3, off), 0, (0.48 + 0.716 * t) * phase, side4);
         });
         if (j) for (let h = 0; h < 2; h++)
           idx.push(last[h], row[h], row[h + 1], row[h + 1], last[h + 1], last[h]);
@@ -60559,7 +60571,7 @@ void main(){
         const outline3 = [];
         for (let j = 0; j < 10; j++) {
           const u = tau9 * j / 10, reach3 = 0.053 + 0.02 * rand();
-          const petal2 = (side3, d) => v2(add6(head2, at5(u + side3, reach3 * d, -0.014 * d + 7e-3 * Math.sin(u + a) * d)), 2, 0.981 + d * 0.128, d);
+          const petal2 = (side4, d) => v2(add6(head2, at5(u + side4, reach3 * d, -0.014 * d + 7e-3 * Math.sin(u + a) * d)), 2, 0.981 + d * 0.128, d);
           const l = petal2(-0.218, 0.836), r2 = petal2(0.218, 0.841), tip = petal2(0, 1);
           const inner = rim4[j], base3 = v2(add6(head2, at5(u, 0.013, 0)), 2, 0.644, 0);
           idx.push(disk, inner, rim4[(j + 1) % 10], base3, l, tip, base3, tip, r2);
@@ -61573,10 +61585,10 @@ void main(){
       }
       const centre3 = w / 2;
       carve(title, centre3, 54, Math.min(w - 51, title.length * (wide ? 18 : 13.8)), wide ? 29 : 23);
-      for (const side3 of [-1, 1]) {
+      for (const side4 of [-1, 1]) {
         c2.beginPath();
-        c2.moveTo(centre3 + side3 * 12, 81);
-        c2.lineTo(centre3 + side3 * (w * 0.347), 81);
+        c2.moveTo(centre3 + side4 * 12, 81);
+        c2.lineTo(centre3 + side4 * (w * 0.347), 81);
         c2.stroke();
       }
       c2.beginPath();
@@ -62428,13 +62440,13 @@ void main(){
     const gum = 3.2 * bell(u / 18, (y2 + 33) / 15) - 1.9 * bell((u - 24) / 5, (y2 + 30) / 14);
     return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket2 + nose2 + jaw) * clamp5((1 - r) * 6);
   }
-  function patch(t, h, m, wrap2 = false) {
+  function patch(t, h, m, wrap3 = false) {
     let start2 = -1;
     return (row) => {
       const i = t.xyz.length / 3, n6 = row.length;
       for (const [x2, y2, z] of row) t.vertex(x2 * 1e-3, y2 * 1e-3, z * 1e-3, h, m);
       if (start2 !== -1) {
-        for (let j = 0; j < n6 - (wrap2 ? 0 : 1); j++) {
+        for (let j = 0; j < n6 - (wrap3 ? 0 : 1); j++) {
           const l = (j + 1) % n6;
           t.index.push(start2 + j, start2 + l, i + j, i + j, start2 + l, i + l);
         }
@@ -62577,14 +62589,14 @@ void main(){
         for (const r of [0, 0.18, 0.49, 0.78, 1]) {
           const line6 = [];
           const f3 = (gathered ? 0.089 : 0.033) + 0.761 * r;
-          for (const side3 of [-1, 0, 1]) {
-            const b2 = a + drift * r + side3 * (0.041 + 0.061 * Math.sin(3.14 * r));
-            const p = pos(b2, f3, side3 !== 0 ? -2 : curl ? 5.9 : 2.4);
+          for (const side4 of [-1, 0, 1]) {
+            const b2 = a + drift * r + side4 * (0.041 + 0.061 * Math.sin(3.14 * r));
+            const p = pos(b2, f3, side4 !== 0 ? -2 : curl ? 5.9 : 2.4);
             if (r === 0) {
               p[1] -= (curl ? 11 : short ? 3 : 1) * (1.24 + 0.478 * Math.cos(j * 3.47));
               if (curl) p[0] += 6.7 * Math.sin(j * 2.92);
             }
-            if (curl) p[1] += (side3 === 0 ? 4 : -1.5) * Math.cos(a * 11 + 8 * r);
+            if (curl) p[1] += (side4 === 0 ? 4 : -1.5) * Math.cos(a * 11 + 8 * r);
             line6.push(p);
           }
           lock(line6);
@@ -62965,8 +62977,8 @@ void main(){
       const a = i * 0.012;
       t.cord(b2, M.trim, [-0.034, -0.017 + a, 0.121 - 1.48 * a], [0.034, -0.017 + a, 0.121 - 1.48 * a], 26e-4);
     }
-    if (run || k === 0) for (const side3 of [-1, 1])
-      t.cord(b2, M.sole, [side3 * 0.056, -0.046, 0.105], [side3 * 0.053, -0.012, 9e-3], 7e-3, 0.012);
+    if (run || k === 0) for (const side4 of [-1, 1])
+      t.cord(b2, M.sole, [side4 * 0.056, -0.046, 0.105], [side4 * 0.053, -0.012, 9e-3], 7e-3, 0.012);
     t.cord(b2, M.trim, [-0.033, -0.015, -0.05], [0.033, -0.015, -0.05], 6e-3);
   }
   function lower(t, k) {
@@ -62978,8 +62990,8 @@ void main(){
       [0, hip * 0.88, 0.102, -8e-3],
       [0.088, 0.124, 0.079]
     ], 12);
-    for (const side3 of [-1, 1]) {
-      const b2 = side3 < 0 ? J.thigh : J.thigh + 6, s31 = b2 + 1, l = LENGTH.leg;
+    for (const side4 of [-1, 1]) {
+      const b2 = side4 < 0 ? J.thigh : J.thigh + 6, s31 = b2 + 1, l = LENGTH.leg;
       const link = (f3) => [s31, f3, 0, l, 0];
       const u = wide ? 1.06 : k === 1 ? 0.91 : 1;
       if (short) {
@@ -62990,7 +63002,7 @@ void main(){
           [-0.149, 0.081, 0.09]
         ], 9);
         t.loft(b2, M.pants, [[-0.297, 0.082, 0.095, 0.01], [-0.284, 0.088, 0.098, 0.01], [-0.07, 0.085, 0.109], [-5e-3, 0.071, 0.089]], 10);
-        if (t.near) t.cord(b2, M.trim, [side3 * 0.083, -0.085, 0.013], [side3 * 0.087, -0.29, 0.025], 8e-3);
+        if (t.near) t.cord(b2, M.trim, [side4 * 0.083, -0.085, 0.013], [side4 * 0.087, -0.29, 0.025], 8e-3);
       } else {
         t.loft(b2, M.pants, [
           [-l - 0.046, 0.059 * u, 0.056, 4e-3, 0, link(0.869)],
@@ -63018,7 +63030,7 @@ void main(){
       footwear(t, s31 + 1, k);
     }
   }
-  function fingers(t, b2, k, side3) {
+  function fingers(t, b2, k, side4) {
     const m = k === 4 ? M.shoe : M.skin;
     if (!t.near) {
       t.loft(b2, m, [
@@ -63037,7 +63049,7 @@ void main(){
       [0.012, 0.024, 0.027]
     ], 10);
     for (let j = 0; j < 4; j++) {
-      const z = j * 0.019 - 0.019, y2 = -[0.149, 0.161, 0.168, 0.159][j], u = side3 * 6e-3;
+      const z = j * 0.019 - 0.019, y2 = -[0.149, 0.161, 0.168, 0.159][j], u = side4 * 6e-3;
       const r = j ? 99e-4 : 88e-4;
       t.loft(b2, m, [
         [y2 - 5e-3, 4e-3, 5e-3, z + 0.011, -u * 3],
@@ -63048,17 +63060,17 @@ void main(){
       ], 7);
     }
     t.loft(b2, m, [
-      [-0.108, 6e-3, 7e-3, 0.06, -side3 * 0.026],
-      [-0.1, 0.01, 0.011, 0.061, -side3 * 0.024],
-      [-0.077, 0.013, 0.012, 0.055, -side3 * 0.019],
-      [-0.046, 0.015, 0.019, 0.034, -side3 * 0.011],
+      [-0.108, 6e-3, 7e-3, 0.06, -side4 * 0.026],
+      [-0.1, 0.01, 0.011, 0.061, -side4 * 0.024],
+      [-0.077, 0.013, 0.012, 0.055, -side4 * 0.019],
+      [-0.046, 0.015, 0.019, 0.034, -side4 * 0.011],
       [-0.028, 0.012, 0.017, 0.018, 0]
     ], 7);
   }
   function arms(t, k, cover2, hands) {
     const p = k === 1 ? 0.908 : k === 4 ? 1.112 : 1;
-    for (const side3 of [-1, 1]) {
-      const b2 = side3 < 0 ? J.sleeve : J.sleeve + 6, f3 = b2 + 1, l = LENGTH.arm;
+    for (const side4 of [-1, 1]) {
+      const b2 = side4 < 0 ? J.sleeve : J.sleeve + 6, f3 = b2 + 1, l = LENGTH.arm;
       const hinge = (a) => [f3, a, 0, l, 0];
       const short = k === 2, cloth2 = short ? M.skin : M.coat;
       t.loft(b2, cloth2, [
@@ -63072,12 +63084,12 @@ void main(){
         ] : [],
         [-0.181, 0.051 * p, 0.061 * p, 3e-3],
         [-0.113, 0.056 * p, 0.066 * p],
-        ...short ? [[-0.022, 0.048, 0.054, 0, -side3 * 0.017]] : [
-          [-0.06, 0.064 * p, 0.079 * p, -3e-3, -side3 * 2e-3],
-          [-0.012, 0.068 * p, 0.082 * p, -7e-3, -side3 * 6e-3],
-          [0.027, 0.063 * p, 0.071 * p, -9e-3, -side3 * 0.017],
-          [0.052, 0.051 * p, 0.061 * p, -0.011, -side3 * 0.028],
-          [0.074, 0.024, 0.037, -0.01, -side3 * 0.047]
+        ...short ? [[-0.022, 0.048, 0.054, 0, -side4 * 0.017]] : [
+          [-0.06, 0.064 * p, 0.079 * p, -3e-3, -side4 * 2e-3],
+          [-0.012, 0.068 * p, 0.082 * p, -7e-3, -side4 * 6e-3],
+          [0.027, 0.063 * p, 0.071 * p, -9e-3, -side4 * 0.017],
+          [0.052, 0.051 * p, 0.061 * p, -0.011, -side4 * 0.028],
+          [0.074, 0.024, 0.037, -0.01, -side4 * 0.047]
         ]
       ], 12);
       if (short) {
@@ -63085,10 +63097,10 @@ void main(){
           [-0.171, 0.061, 0.071],
           [-0.158, 0.065, 0.074],
           [-0.08, 0.066, 0.077, -3e-3],
-          [-0.019, 0.07, 0.084, -7e-3, -side3 * 6e-3],
-          [0.024, 0.065, 0.076, -6e-3, -side3 * 0.017],
-          [0.056, 0.054, 0.063, -3e-3, -side3 * 0.031],
-          [0.074, 0.028, 0.039, -5e-3, -side3 * 0.043]
+          [-0.019, 0.07, 0.084, -7e-3, -side4 * 6e-3],
+          [0.024, 0.065, 0.076, -6e-3, -side4 * 0.017],
+          [0.056, 0.054, 0.063, -3e-3, -side4 * 0.031],
+          [0.074, 0.028, 0.039, -5e-3, -side4 * 0.043]
         ], 12);
         if (t.near) t.loft(b2, M.shade, [[-0.177, 0.064, 0.073], [-0.164, 0.066, 0.075]], 12);
       }
@@ -63113,18 +63125,18 @@ void main(){
         [-0.231, 0.039 * p, 0.041 * p]
       ], 10);
       if (t.near) {
-        if (side3 < 0 && k !== 4 && !hands) {
+        if (side4 < 0 && k !== 4 && !hands) {
           t.loft(f3, M.iris, [[-0.282, 0.032, 0.036], [-0.262, 0.034, 0.037]], 10);
           t.bead(f3, M.zip, -0.033, -0.272, 0, 7e-3, 0.018, 0.018, 10, 3);
           t.bead(f3, M.glass, -0.037, -0.272, 0, 5e-3, 0.015, 0.015, 10, 3);
         }
       }
-      if (hands) hands(t, f3 + 1, k, side3);
-      else if (cover2 && side3 === 1) umbrella(t, f3 + 1, k, M);
-      else fingers(t, f3 + 1, k, side3);
+      if (hands) hands(t, f3 + 1, k, side4);
+      else if (cover2 && side4 === 1) umbrella(t, f3 + 1, k, M);
+      else fingers(t, f3 + 1, k, side4);
     }
   }
-  function trim2(t, m, side3, rows6, thick) {
+  function trim2(t, m, side4, rows6, thick) {
     const first = t.xyz.length / 3;
     for (let j = 0; j < rows6.length; j++) {
       const [x2, y2, z, w, r = 0] = rows6[j];
@@ -63135,7 +63147,7 @@ void main(){
         const u = Math.sin(Math.PI * k / 4), v2 = Math.cos(Math.PI * k / 4);
         const px3 = w * Math.sign(u) * Math.pow(Math.abs(u), 0.65);
         const d = v2 * thick;
-        t.vertex((x2 + px3) * side3, y2 - d * s31, z + d * c2 + r * px3, J.spine, m);
+        t.vertex((x2 + px3) * side4, y2 - d * s31, z + d * c2 + r * px3, J.spine, m);
       }
       if (j === 0) continue;
       for (let k = 0; k < 8; k++) {
@@ -63260,8 +63272,8 @@ void main(){
         ], 6, 0.67);
         t.cord(j, M.zip, [0, 0.338, pin + 4e-3], [4e-3, 0.318, pin + 0.014], 2e-3, 34e-4, 6);
       }
-      for (const side3 of [-1, 1]) {
-        if ((office2 || slim) && side3 > 0) for (let i = 0; i < 3; i++)
+      for (const side4 of [-1, 1]) {
+        if ((office2 || slim) && side4 > 0) for (let i = 0; i < 3; i++)
           t.bead(j, M.zip, 4e-3, 5e-3 + 0.067 * i, u + (i === 0 ? 0.01 : 0.017), 6e-3, 6e-3, 6e-3, 5, 3);
       }
     }
@@ -63279,10 +63291,10 @@ void main(){
         [0.148, 0.115, 0.038, -0.235],
         [0.161, 0.109, 0.026, -0.23]
       ], 9, 0.61);
-      for (const side3 of [-1, 1]) {
+      for (const side4 of [-1, 1]) {
         if (t.near) {
           const x2 = w * 0.137;
-          trim2(t, M.pack, side3, [
+          trim2(t, M.pack, side4, [
             [0.115, 0.277, -0.17, 0.024],
             [x2, 0.374, -0.108, 0.028],
             [x2 * 0.978, 0.416, -0.069, 0.027],
@@ -63295,14 +63307,14 @@ void main(){
             [x2 * 1.192, 0.071, 0.019, 0.015, -0.813],
             [0.131, 0.028, -0.166, 0.016]
           ], 0.011);
-          trim2(t, M.zip, side3, [
+          trim2(t, M.zip, side4, [
             [x2 * 0.967, 0.258, u * 0.956, 0.023, -0.552],
             [x2 * 0.978, 0.274, u * 0.943, 0.023, -0.536]
           ], 0.014);
         } else {
-          t.cord(j, M.pack, [side3 * 0.11, 0.259, -0.171], [side3 * 0.135, 0.424, -0.021], 0.024, 0.021);
-          t.cord(j, M.pack, [side3 * 0.135, 0.424, -0.021], [side3 * 0.149, 0.327, 0.09], 0.023);
-          t.cord(j, M.pack, [side3 * 0.149, 0.327, 0.09], [side3 * 0.164, 0.051, 0.015], 0.023, 0.017);
+          t.cord(j, M.pack, [side4 * 0.11, 0.259, -0.171], [side4 * 0.135, 0.424, -0.021], 0.024, 0.021);
+          t.cord(j, M.pack, [side4 * 0.135, 0.424, -0.021], [side4 * 0.149, 0.327, 0.09], 0.023);
+          t.cord(j, M.pack, [side4 * 0.149, 0.327, 0.09], [side4 * 0.164, 0.051, 0.015], 0.023, 0.017);
         }
       }
       if (t.near) {
@@ -63380,9 +63392,9 @@ void main(){
       for (const line6 of this.lines) {
         const { dx: dx3, dy: dy3, z0: z02, z1 } = line6;
         if (h < z02 - 3.5 || h > z1 + 2) continue;
-        const a = x2 - line6.x, b2 = y2 - line6.y, side3 = a * dy3 - b2 * dx3;
-        if (Math.abs(side3) >= radius5) continue;
-        const d = a * dx3 + b2 * dy3, r = Math.sqrt(radius5 * radius5 - side3 * side3);
+        const a = x2 - line6.x, b2 = y2 - line6.y, side4 = a * dy3 - b2 * dx3;
+        if (Math.abs(side4) >= radius5) continue;
+        const d = a * dx3 + b2 * dy3, r = Math.sqrt(radius5 * radius5 - side4 * side4);
         this.block(line6, d - r, d + r, h - 1, h + 3.5);
       }
     }
@@ -64001,8 +64013,8 @@ void main(){
   var lowered = 0.356 - (0.061 + 0.032 * INSIDE);
   var dx2 = (p, r, f3) => p.fy * r + p.fx * f3;
   var dy2 = (p, r, f3) => p.fy * f3 - p.fx * r;
-  function crossing(world, p, x2, y2, side3, u) {
-    const end2 = DOOR + (DOOR - u) * (1.3 - INSIDE) / (side3 - 1.3);
+  function crossing(world, p, x2, y2, side4, u) {
+    const end2 = DOOR + (DOOR - u) * (1.3 - INSIDE) / (side4 - 1.3);
     if (Math.abs(end2 - DOOR) > 0.433) return;
     const fx3 = p.mx + dx2(p, INSIDE, end2), fy2 = p.my + dy2(p, INSIDE, end2);
     const length4 = Math.hypot(fx3 - x2, fy2 - y2);
@@ -64297,7 +64309,7 @@ void main(){
         1 / Math.sqrt(width4)
       );
       for (let j = 0; j < 2; j++) {
-        const side3 = j ? 1 : -1, x2 = side3 * 0.103 * width4, b2 = JOINT2.thigh + j * 6;
+        const side4 = j ? 1 : -1, x2 = side4 * 0.103 * width4, b2 = JOINT2.thigh + j * 6;
         const toe = 0.382 + 0.058 * Math.cos(42 * seed2 + 4.14 * j);
         const leg3 = legAngles(y2 - footBase, toe, this.feet[j]);
         this.joint(b2, root, x2, y2, 0, leg3.upper, 0, 0, width4, 1, width4);
@@ -64314,19 +64326,19 @@ void main(){
           1,
           width4
         );
-        this.joint(b2 + 2, root, x2, footBase, toe, 0, 0.184 * side3);
+        this.joint(b2 + 2, root, x2, footBase, toe, 0, 0.184 * side4);
         const gesture = speaking * Math.max(0, Math.cos(2.081 * now2 + j * 3.14159) + 0.09 * Math.cos(5.38 * now2) - 0.17);
-        const arm = side3 * (variant === 3 ? 0.209 : variant === 1 ? 0.179 : 0.197) * width4;
+        const arm = side4 * (variant === 3 ? 0.209 : variant === 1 ? 0.179 : 0.197) * width4;
         const sy3 = y2 + 0.112 + 0.342 * (1 + breath) * Math.cos(lean) - 9e-3 * Math.sin(lean);
         const sz = 0.342 * (1 + breath) * Math.sin(lean) + 9e-3 * Math.cos(lean);
         const bend2 = 0.218 + 0.142 * Math.sin(32 * seed2 + 3.4 * j) + 0.103 * gesture;
         const ey2 = sy3 - LENGTH.arm * Math.cos(bend2), ez = sz + LENGTH.arm * Math.sin(bend2);
         const wrist = (bench2 ? 0.649 : 0.789) / height2 + (bench2 ? 0.257 : 0.177) * gesture + 4e-3 * attention;
         const pitch = -Math.PI / 2 - Math.asin(clamp2((wrist - ey2) / LENGTH.forearm, -0.61, 0.934));
-        const yaw = -side3 * (reading ? 0.061 : bench2 ? 0.253 + 0.048 * attention : 0.182 + 0.079 * attention);
+        const yaw = -side4 * (reading ? 0.061 : bench2 ? 0.253 + 0.048 * attention : 0.182 + 0.079 * attention);
         this.joint(b2 + 3, root, arm, sy3, sz, -bend2, 0, 0, width4, 1, width4);
         this.joint(b2 + 4, root, arm, ey2, ez, pitch, yaw, 0, width4, 1, width4);
-        this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, -Math.PI / 2 - pitch - 0.394 * gesture, side3 * 1.34, side3 * 0.093);
+        this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, -Math.PI / 2 - pitch - 0.394 * gesture, side4 * 1.34, side4 * 0.093);
       }
       return this.matrix;
     }
@@ -64397,8 +64409,8 @@ void main(){
         1 / Math.sqrt(width4)
       );
       for (let j = 0; j < 2; j++) {
-        const side3 = j === 0 ? -1 : 1, f3 = this.feet[j], b2 = JOINT2.thigh + j * 6;
-        const x2 = side3 * 0.093 * width4;
+        const side4 = j === 0 ? -1 : 1, f3 = this.feet[j], b2 = JOINT2.thigh + j * 6;
+        const x2 = side4 * 0.093 * width4;
         const lateral = sway - f3.across;
         legAngles(Math.hypot(h - f3.y, lateral), f3.z - f3.hipZ, f3);
         const lean = this.roll.makeRotationZ(Math.atan2(-lateral, h - f3.y)).setPosition(x2 + sway, h, f3.hipZ).premultiply(root);
@@ -64416,8 +64428,8 @@ void main(){
           1,
           width4
         );
-        this.joint(b2 + 2, root, x2 + f3.across, f3.y, f3.z, f3.pitch, f3.yaw - side3 * 0.047);
-        const arm = -side3 * (0.32 * movement * Math.cos(p - 0.18) + 0.041 * Math.cos(2 * p + 0.617)) * k;
+        this.joint(b2 + 2, root, x2 + f3.across, f3.y, f3.z, f3.pitch, f3.yaw - side4 * 0.047);
+        const arm = -side4 * (0.32 * movement * Math.cos(p - 0.18) + 0.041 * Math.cos(2 * p + 0.617)) * k;
         const shoulder2 = variant === 1 ? 0.179 : variant === 4 ? 0.227 : office2 ? 0.209 : 0.197;
         if (j && track.cover) {
           const drift = 0.022 * Math.sin(time * 1.71 + 31 * seed2);
@@ -64440,34 +64452,34 @@ void main(){
           this.joint(
             b2 + 3,
             joint[spine],
-            side3 * shoulder2,
+            side4 * shoulder2,
             0.342,
             9e-3,
             -0.396 - 0.59 * reach3,
-            side3 * 0.124,
-            side3 * 0.184
+            side4 * 0.124,
+            side4 * 0.184
           );
-          this.joint(b2 + 4, joint[b2 + 3], 0, -LENGTH.arm, 0, -1.08 + 0.613 * reach3, 0, -side3 * 0.391);
-          this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, 0.362, -side3 * 0.221);
+          this.joint(b2 + 4, joint[b2 + 3], 0, -LENGTH.arm, 0, -1.08 + 0.613 * reach3, 0, -side4 * 0.391);
+          this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, 0.362, -side4 * 0.221);
           continue;
         }
         const point4 = gaze && j === (seed2 < 0.5 ? 1 : 0) ? gaze.point : 0;
-        const tuck = waiting && side3 * settle > 0.337 ? 0.64 + 0.057 * shift : 0;
+        const tuck = waiting && side4 * settle > 0.337 ? 0.64 + 0.057 * shift : 0;
         const hold2 = waiting && seed2 > 0.689 ? 0.64 + 0.08 * shift : 0;
         const flex = (1 - point4) * Math.max(tuck, hold2);
         const bend2 = 0.172 + (office2 ? 0.132 : 0.228) * k + 0.13 * arm + 0.077 * seed2 + 0.273 * point4 + 1.583 * flex;
         this.joint(
           b2 + 3,
           joint[spine],
-          side3 * shoulder2,
+          side4 * shoulder2,
           0.342,
           9e-3,
           0.121 + arm - 1.223 * point4 - 0.341 * flex,
-          -side3 * (0.082 + 0.763 * flex) + point4 * (gaze?.yaw || 0) * 0.52,
-          side3 * (0.103 + 0.028 * left2 + 0.054 * flex)
+          -side4 * (0.082 + 0.763 * flex) + point4 * (gaze?.yaw || 0) * 0.52,
+          side4 * (0.103 + 0.028 * left2 + 0.054 * flex)
         );
-        this.joint(b2 + 4, joint[b2 + 3], 0, -LENGTH.arm, 0, -bend2, 0, -side3 * (0.107 + 0.43 * flex));
-        this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, 0.053 - 0.116 * arm, -side3 * 0.14);
+        this.joint(b2 + 4, joint[b2 + 3], 0, -LENGTH.arm, 0, -bend2, 0, -side4 * (0.107 + 0.43 * flex));
+        this.joint(b2 + 5, joint[b2 + 4], 0, -LENGTH.forearm, 0, 0.053 - 0.116 * arm, -side4 * 0.14);
       }
       return this.matrix;
     }
@@ -64479,12 +64491,12 @@ void main(){
   var origin2 = cyl(east6, north5, 0, []);
   var way2 = { c: origin2, co: Math.cos(north5 / R), sn: Math.sin(north5 / R) };
   var step3 = 0.1;
-  function passage(world, knots, side3, offset4) {
+  function passage(world, knots, side4, offset4) {
     const strip = [], heights = [];
     let previous, station = 0, target2 = 0;
     const point4 = (u, v2) => {
-      const pinch = side3 < 0 && v2 < 9 ? 0.624 * Math.exp(-(((u - basin[0]) / 10.2) ** 4)) : 0;
-      const [a, b2] = plot.world(u, basin[1] + side3 * (v2 + offset4 - pinch)), x2 = a - east6, y2 = b2 - north5;
+      const pinch = side4 < 0 && v2 < 9 ? 0.624 * Math.exp(-(((u - basin[0]) / 10.2) ** 4)) : 0;
+      const [a, b2] = plot.world(u, basin[1] + side4 * (v2 + offset4 - pinch)), x2 = a - east6, y2 = b2 - north5;
       previous ?? (previous = [x2, y2]);
       const dx3 = x2 - previous[0], dy3 = y2 - previous[1], d = Math.hypot(dx3, dy3);
       while (target2 <= station + d) {
@@ -64544,9 +64556,9 @@ void main(){
         routes.push({ way: way2, line: line6, begin, length: length4, seed: hash2(id4 + 15317, i + 257) });
       }
     }
-    for (const side3 of [-1, 1]) {
-      add6(passage(world, axis, side3, 0), 20 + side3, 1);
-      add6(passage(world, axis, side3, 1.086), 15 + side3, 3);
+    for (const side4 of [-1, 1]) {
+      add6(passage(world, axis, side4, 0), 20 + side4, 1);
+      add6(passage(world, axis, side4, 1.086), 15 + side4, 3);
     }
     add6(passage(world, [[-36.88, 10.21, -0.032], [-17.03, 10.04, 0.043]], -1, 0), 7, 1);
     add6(passage(world, [[-36.1, 10.96, -0.027], [-15.85, 10.43, -0.023]], 1, 0), 8, 1);
@@ -65508,20 +65520,20 @@ void main(){
       ring([[0.721, 0.084, 0.076, 0.154], [0.731, 0.087, 0.073, 0.152]], 3, 2, fine2 ? 8 : 4);
       ring([[0.623, 0.062, 0.058, 0.024], [0.735, 0.086, 0.087, 0.044]], 2, 2, fine2 ? 7 : 5, false);
     }
-    for (const side3 of [-1, 1]) {
-      const x2 = side3 * 0.187, arm = side3 < 0 ? 3 : 4;
-      const elbow2 = [x2, 0.247, 0.118], wrist = [side3 * 0.104, 0.252, 0.342];
-      limb([side3 * 0.17, 0.471, 0.051], elbow2, mid3 ? 0.073 : 0.086, mid3 ? 0.052 : 0.06, 0, arm, fine2 ? 7 : mid3 ? 4 : 3);
+    for (const side4 of [-1, 1]) {
+      const x2 = side4 * 0.187, arm = side4 < 0 ? 3 : 4;
+      const elbow2 = [x2, 0.247, 0.118], wrist = [side4 * 0.104, 0.252, 0.342];
+      limb([side4 * 0.17, 0.471, 0.051], elbow2, mid3 ? 0.073 : 0.086, mid3 ? 0.052 : 0.06, 0, arm, fine2 ? 7 : mid3 ? 4 : 3);
       limb(elbow2, wrist, 0.048, 0.038, 8, arm + 2, fine2 ? 7 : mid3 ? 4 : 3);
       if (!mid3) continue;
       limb([x2, 0.414, 0.063], [x2, 0.315, 0.106], 0.062, 0.064, 0, arm, fine2 ? 7 : 5);
-      limb(wrist, [side3 * 0.047, 0.265, 0.374], 0.037, 0.031, 8, arm + 2, 5);
-      const hip = [side3 * 0.092, 0.092, 0.02], knee = [side3 * 0.129, 0.114, 0.409];
+      limb(wrist, [side4 * 0.047, 0.265, 0.374], 0.037, 0.031, 8, arm + 2, 5);
+      const hip = [side4 * 0.092, 0.092, 0.02], knee = [side4 * 0.129, 0.114, 0.409];
       limb(hip, knee, 0.106, 0.081, 4, 0, fine2 ? 7 : 5);
-      limb(knee, [side3 * 0.135, -0.288, 0.411], 0.073, 0.049, 4, 0, fine2 ? 7 : 4);
+      limb(knee, [side4 * 0.135, -0.288, 0.411], 0.073, 0.049, 4, 0, fine2 ? 7 : 4);
       if (fine2) {
-        limb([side3 * 0.134, -0.321, 0.367], [side3 * 0.138, -0.341, 0.551], 0.065, 0.056, 5, 0, 6);
-        limb([side3 * 0.134, -0.361, 0.383], [side3 * 0.138, -0.374, 0.553], 0.045, 0.041, 7, 0, 5);
+        limb([side4 * 0.134, -0.321, 0.367], [side4 * 0.138, -0.341, 0.551], 0.065, 0.056, 5, 0, 6);
+        limb([side4 * 0.134, -0.361, 0.383], [side4 * 0.138, -0.374, 0.553], 0.045, 0.041, 7, 0, 5);
       }
     }
     const g = new gl();
@@ -65745,10 +65757,10 @@ void main(){
     ballAt(lag, eye);
     const u = clamp2(lag / end2, 0, 1);
     const turn2 = smoothstep(0.08, 0.879, u);
-    const side3 = 1.16 + 3.185 * Math.sin(Math.PI * u) - 0.484 * turn2;
+    const side4 = 1.16 + 3.185 * Math.sin(Math.PI * u) - 0.484 * turn2;
     const trailing = 4.572 - 4.048 * turn2;
-    const x2 = plate2[0] - sa3 * eye.x + ca3 * eye.z - east7 * trailing + north6 * side3;
-    const z = plate2[1] - ca3 * eye.x - sa3 * eye.z + north6 * trailing + east7 * side3;
+    const x2 = plate2[0] - sa3 * eye.x + ca3 * eye.z - east7 * trailing + north6 * side4;
+    const z = plate2[1] - ca3 * eye.x - sa3 * eye.z + north6 * trailing + east7 * side4;
     const h = eye.y + 1.684 - 1.76 * turn2;
     const lead3 = ready(t + 0.103, 0.206);
     ballAt(lead3, target);
@@ -66487,11 +66499,11 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     // Local -Y is the long axis of every limb. Retain a stable frame
     // about it, including at the fully extended pitching elbow.
     link(j, a, b2, length4) {
-      const { x: x2, y: y2, z, side: side3 } = this;
+      const { x: x2, y: y2, z, side: side4 } = this;
       y2.subVectors(a, b2);
       const stretch = y2.length() / length4;
       y2.normalize();
-      z.crossVectors(side3, y2);
+      z.crossVectors(side4, y2);
       if (z.lengthSq() < 1e-4) z.set(0, 1, 0).cross(y2);
       z.normalize();
       x2.crossVectors(y2, z);
@@ -66618,7 +66630,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         blend(z, travel2.z, transit)
       );
       for (let j = 0; j < 2; j++) {
-        const side3 = j ? 1 : -1;
+        const side4 = j ? 1 : -1;
         const foot2 = this.feet[j];
         const z02 = j ? 0.413 + 0.215 * stride6 * reset : -0.181;
         const offset4 = j ? 0.099 * clock(t, -0.626, -0.374, -0.347, -0.154) : 0;
@@ -66637,14 +66649,14 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           const q = travel2.path.getPointAt(u, this.stepPoint);
           const f3 = travel2.path.getTangentAt(u, this.stepAim);
           const angle5 = arc(Math.atan2(f3.x, f3.z), 1.492, kneel);
-          q.x += side3 * (0.104 + 0.106 * kneel) * Math.cos(angle5);
-          q.z -= side3 * (0.104 + 0.106 * kneel) * Math.sin(angle5);
+          q.x += side4 * (0.104 + 0.106 * kneel) * Math.cos(angle5);
+          q.z -= side4 * (0.104 + 0.106 * kneel) * Math.sin(angle5);
           q.y = ankle + height2 * running3 + baseLift(u * travel2.distance);
           const turn2 = j ? ease4(1.288, 2.16, pickup) : ease4(1.935, 2.934, pickup);
           const weight3 = ease4(0.571, 1.403, t) * (1 - turn2);
           foot2.lerp(q, weight3);
           if (turn2 > 0) foot2.y += 0.118 * Math.sin(turn2 * pi2);
-          this.bearing[j] = arc(this.bearing[j], angle5 + side3 * (0.045 + 0.139 * kneel), weight3);
+          this.bearing[j] = arc(this.bearing[j], angle5 + side4 * (0.045 + 0.139 * kneel), weight3);
           this.pitch[j] = blend(pitch, running3 * up8 * (travel2.back ? 0.456 : 0.737 + 0.486 * Math.cos(flight2 * pi2)), weight3);
         }
       }
@@ -66748,9 +66760,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const track = Math.atan2(45 - x2, 92 - z);
       const look2 = arc(yaw, track, alert);
       const body3 = arc(yaw, track, alert * (close ? 0.17 : 0.787));
-      const side3 = 0.117 * alert * Math.sin(i * 3.13) + 0.017 * idle2;
+      const side4 = 0.117 * alert * Math.sin(i * 3.13) + 0.017 * idle2;
       const height2 = 0.91 * this.scale - 0.094 * bend2 - 0.328 * crouch * bend2 + 0.019 * alert;
-      this.stance(x2 + side3, height2, z, body3, 0.236 + 0.098 * bend2, 0.081 * Math.sin(i * 73));
+      this.stance(x2 + side4, height2, z, body3, 0.236 + 0.098 * bend2, 0.081 * Math.sin(i * 73));
       const angle4 = body3 + 0.083 * idle2;
       this.torso(body3, angle4, 0.103 + 0.338 * bend2 + 0.074 * crouch, 0.039 * idle2, look2, -0.428 * alert - 0.12 * bend2);
       for (let j = 0; j < 2; j++) {
@@ -66972,8 +66984,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     lower(t, 0);
     uniform(t, role);
     const hitter = role === "hitter" || role === "deck";
-    arms(t, 2, false, (t2, b2, k, side3) => {
-      if (side3 === 1 && !hitter && role !== "plate") leather2(t2, b2);
+    arms(t, 2, false, (t2, b2, k, side4) => {
+      if (side4 === 1 && !hitter && role !== "plate") leather2(t2, b2);
       else palm(t2, b2, hitter ? FABRIC.sole : FABRIC.skin);
     });
     portrait(t, 0, JOINT2, FABRIC, false, true);
@@ -67967,8 +67979,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const x2 = w.w * 0.5;
       m.panel(w, x2 - 4.92, x2 + 4.92, 101.56, 115.39, 0.142, SURF.masonry, warm);
       m.block(w, x2 - 4.69, x2 + 4.69, 101.62, 103.48, 0.18, 0.225, iron5, SURF.grille);
-      for (const side3 of [-1, 1]) {
-        const u = x2 + side3 * 6.23;
+      for (const side4 of [-1, 1]) {
+        const u = x2 + side4 * 6.23;
         m.block(w, u - 1.02, u + 1.02, 102.17, 114.59, 0.165, 0.223, copper2, SURF.grille);
         m.block(w, u - 1.21, u + 1.21, 105.29, 105.64, 0.21, 0.67, cream2);
         m.block(w, u - 1.21, u + 1.21, 111.74, 112.09, 0.21, 0.67, cream2);
@@ -69255,21 +69267,21 @@ void main(){
     // Tubing, piping and webbing along an arbitrary centre line. Use
     // actual arc length so stitches never stretch on the outer corners.
     cord(path2, r, color, finish2 = F.grain, n6 = 6, guide = null, aspect2 = 1) {
-      const side3 = [], lift = [], run = [0], m = path2.length - 1;
+      const side4 = [], lift = [], run = [0], m = path2.length - 1;
       let up8 = guide;
       for (let j = 0; j <= m; j++) {
         const a = path2[j === 0 ? 0 : j - 1], b2 = path2[Math.min(m, j + 1)];
         const d = unit5(plus(b2, a, -1));
         if (!up8 || Math.abs(dot4(up8, d)) > 0.97) up8 = Math.abs(d[1]) < 0.85 ? Y2 : Z;
-        side3.push(unit5(cross6(up8, d)));
-        up8 = unit5(cross6(d, side3[j]));
+        side4.push(unit5(cross6(up8, d)));
+        up8 = unit5(cross6(d, side4[j]));
         lift.push(up8);
         if (j) run.push(run[j - 1] + Math.hypot(...plus(path2[j], a, -1)));
       }
       const index3 = (v2) => Math.round(v2 * m);
       this.patch(n6, m, (u, v2) => {
         const j = index3(v2), w = Array.isArray(r) ? r[j] : r;
-        return plus(plus(path2[j], side3[j], w * Math.cos(u * TAU5)), lift[j], aspect2 * w * Math.sin(u * TAU5));
+        return plus(plus(path2[j], side4[j], w * Math.cos(u * TAU5)), lift[j], aspect2 * w * Math.sin(u * TAU5));
       }, color, finish2, (u, v2) => [run[index3(v2)], u]);
     }
     seam(steps2, path2, c2 = P2.stitch, r = 115e-5) {
@@ -69333,9 +69345,9 @@ void main(){
       const joint = soft(sq2((y2 - 0.521) / 0.137) + sq2((front4 - 0.019) / 0.132));
       const rear3 = soft(sq2((y2 - 0.547) / 0.133) + sq2((z - 0.883) / 0.163));
       const corner3 = soft(sq2((w - 0.687) / 0.151) + sq2((y2 - 0.525) / 0.328));
-      const side3 = soft(sq2((w - 0.132) / 0.107) + sq2((y2 - 0.513) / 0.132) + sq2(tunnel2 / 0.149));
+      const side4 = soft(sq2((w - 0.132) / 0.107) + sq2((y2 - 0.513) / 0.132) + sq2(tunnel2 / 0.149));
       const rearEdge = soft(sq2((w - 0.162) / 0.071) + sq2(Math.max(0, 0.842 - z) / 0.22));
-      v2 *= (1 - 0.6 * joint) * (1 - 0.59 * rear3) * (1 - 0.423 * corner3) * (1 - 0.447 * side3) * (1 - 0.476 * rearEdge);
+      v2 *= (1 - 0.6 * joint) * (1 - 0.59 * rear3) * (1 - 0.423 * corner3) * (1 - 0.447 * side4) * (1 - 0.476 * rearEdge);
       if (z < -0.29) {
         const fascia3 = soft(sq2((z + 0.575) / 0.174) + sq2((y2 - 0.555) / 0.159));
         const glove2 = soft(sq2((y2 - 0.887) / 0.074) + sq2((z + 0.574) / 0.054));
@@ -69569,17 +69581,17 @@ void main(){
       const front4 = (u, v2, d = 0) => body3(0.75 + u, v2, d);
       b2.patch(8, 36, (u, v2) => front4(0.026 * (u - 0.5), v2, 55e-4), edge4, F.weave);
       b2.cord(line(38, (v2) => front4(0, v2, 76e-4)), 23e-4, 8812642, F.alloy, 6);
-      for (const side3 of [-1, 1]) {
-        b2.cord(line(32, (v2) => front4(side3 * 6e-3, v2, 7e-3)), 35e-4, jacket, F.weave, 5);
-        b2.seam(33, (v2) => front4(side3 * 0.0122, v2, 65e-4), 6845806, 91e-5);
+      for (const side4 of [-1, 1]) {
+        b2.cord(line(32, (v2) => front4(side4 * 6e-3, v2, 7e-3)), 35e-4, jacket, F.weave, 5);
+        b2.seam(33, (v2) => front4(side4 * 0.0122, v2, 65e-4), 6845806, 91e-5);
       }
       const yoke = (u, v2, z = 0) => front4(
         0.414 * (u - 0.5),
         0.773 + 0.089 * Math.abs(2 * u - 1) ** 1.21 + v2,
         z
       );
-      for (const side3 of [-1, 1]) {
-        const x2 = (k) => 0.5 + side3 * (0.034 + 0.446 * k);
+      for (const side4 of [-1, 1]) {
+        const x2 = (k) => 0.5 + side4 * (0.034 + 0.446 * k);
         b2.patch(26, 3, (u, v2) => yoke(x2(u), 0.03 * v2, 55e-4 - 4e-3 * v2), jacket, F.weave);
         b2.cord(line(26, (u) => yoke(x2(u), 0, 47e-4)), 193e-5, edge4, F.weave, 5);
         b2.seam(26, (u) => yoke(x2(u), 0.012, 55e-4), 6582377, 83e-5);
@@ -69676,15 +69688,15 @@ void main(){
     const reach3 = Math.min(0.7, Math.max(0, dt2) * 6.67);
     return previous === void 0 ? target2 : previous + Math.max(-reach3, Math.min(reach3, target2 - previous));
   }
-  function grip3(side3, theta) {
-    const q = side3 * theta;
+  function grip3(side4, theta) {
+    const q = side4 * theta;
     const u = step5(0.39, 1.625, q);
     const release2 = Math.sin(PI2 * u);
-    const a = side3 * (1.362 + q - 1.273 * u);
+    const a = side4 * (1.362 + q - 1.273 * u);
     const r = 0.176 + 7e-3 * release2, leap = 8e-3 * release2;
     const ca5 = Math.cos(a), sa5 = Math.sin(a), c2 = Math.cos(0.31), s31 = Math.sin(0.31);
     const radial2 = [sa5, ca5 * c2, -ca5 * s31];
-    const along4 = [side3 * ca5, -side3 * sa5 * c2, side3 * sa5 * s31];
+    const along4 = [side4 * ca5, -side4 * sa5 * c2, side4 * sa5 * s31];
     const into = [0, s31, c2];
     const centre3 = plus(plus([-0.31, 0.865, -0.522], radial2, r), into, leap);
     const palm2 = make(centre3, radial2, along4, into);
@@ -70809,18 +70821,18 @@ void main(){
   var MONITOR = [0.034, 0.849, -0.539];
   var sin2 = Math.sin(BACK.down);
   var cos2 = Math.cos(BACK.down);
-  function predicted(steer, distance, side3) {
+  function predicted(steer, distance, side4) {
     const curvature = Math.tan(steer) / 2.7;
     const a = curvature * distance, s31 = Math.sin(a), c2 = Math.cos(a);
-    const x2 = (Math.abs(a) < 1e-4 ? 0.5 * a * distance : (1 - c2) / curvature) + 2.3 * s31 + side3 * 0.95 * c2;
-    const z = (Math.abs(a) < 1e-4 ? distance : s31 / curvature) + 2.3 * c2 - side3 * 0.95 * s31 - BACK.tail;
+    const x2 = (Math.abs(a) < 1e-4 ? 0.5 * a * distance : (1 - c2) / curvature) + 2.3 * s31 + side4 * 0.95 * c2;
+    const z = (Math.abs(a) < 1e-4 ? distance : s31 / curvature) + 2.3 * c2 - side4 * 0.95 * s31 - BACK.tail;
     return [x2, z];
   }
   function parkingPixel(x2, z) {
     const d = (z * cos2 + BACK.lensHeight * sin2) * BACK.slope;
     const y2 = z * sin2 - BACK.lensHeight * cos2;
-    const half3 = BACK.height * 0.5;
-    return [BACK.width * 0.5 + half3 * x2 / d, half3 - half3 * y2 / d];
+    const half4 = BACK.height * 0.5;
+    return [BACK.width * 0.5 + half4 * x2 / d, half4 - half4 * y2 / d];
   }
   function parkingGuides(c2, steer) {
     c2.save();
@@ -71574,11 +71586,11 @@ void main(){
       (i) => i === 3 ? trim4 : rubber4
     );
     const fabric = [0.089, 0.084, 0.077], weave = [0.066, 0.061, 0.054];
-    for (const side3 of [-1, 1]) {
+    for (const side4 of [-1, 1]) {
       const pillar = (u, b2, z) => {
         const y2 = 0.86 + 0.71 * u;
         const x2 = 0.839 - 0.177 * (y2 - 0.96) - 0.033 * (y2 - 0.95) ** 2;
-        return [side3 * (x2 + b2), y2, -(0.965 - 1.105 * (y2 - 0.95) - 0.091 * x2 * x2 + z)];
+        return [side4 * (x2 + b2), y2, -(0.965 - 1.105 * (y2 - 0.95) - 0.091 * x2 * x2 + z)];
       };
       rail2(
         24,
@@ -71676,9 +71688,9 @@ void main(){
         }, thread);
       }
     }
-    for (const side3 of [-1, 1]) {
+    for (const side4 of [-1, 1]) {
       const jet = (u, b2, z) => {
-        const x2 = side3 * (0.051 + 0.669 * u);
+        const x2 = side4 * (0.051 + 0.669 * u);
         const f3 = 0.797 + 0.027 * mask3(x2) - 0.039 * u * u + b2 * (1 - 0.33 * (2 * u - 1) ** 8);
         return seat5(x2, f3, z);
       };
@@ -71720,7 +71732,7 @@ void main(){
       rail2(
         20,
         [[0.749, -3e-3], [0.76, 6e-3], [0.769, 9e-3], [0.772, 6e-3], [0.774, 4e-3], [0.788, 2e-3], [0.798, -0.032]],
-        (u, x2, z) => seat5(side3 * x2, edge8(x2) + u * (base3(x2) - edge8(x2)), z),
+        (u, x2, z) => seat5(side4 * x2, edge8(x2) + u * (base3(x2) - edge8(x2)), z),
         (i) => [pad, graphite, trim4, rubber4, dark6, pad, leather4][i]
       );
     }
@@ -71808,11 +71820,11 @@ void main(){
     };
     sheet2(192, 20, rim4, (u, v2) => scale3(leather4, (0.83 + 0.29 * Math.sin(tau14 * v2)) * (Math.abs(Math.cos(tau14 * u)) > 0.74 ? 1.32 : 0.81)), true);
     sheet2(8, 20, (u, v2) => rim4((u - 0.5) * 0.014, v2, 9e-4), [0.119, 0.049, 0.022], true);
-    for (const side3 of [-1, 1]) {
+    for (const side4 of [-1, 1]) {
       sheet2(
         4,
         20,
-        (u, v2) => rim4(side3 * 7e-3 + (u - 0.5) * 3e-3, v2, 5e-4 + 13e-4 * Math.sin(u * Math.PI)),
+        (u, v2) => rim4(side4 * 7e-3 + (u - 0.5) * 3e-3, v2, 5e-4 + 13e-4 * Math.sin(u * Math.PI)),
         (u, v2) => u === 0.5 ? thread : leather4,
         true
       );
@@ -71895,17 +71907,17 @@ void main(){
       const tx2 = (r.px[j + 1] - r.px[j]) / d, ty2 = (r.py[j + 1] - r.py[j]) / d;
       const x2 = r.px[j] + tx2 * (s31 - r.cum[j]), y2 = r.py[j] + ty2 * (s31 - r.cum[j]);
       if (!streetsPainted(st, x2, y2) || streetsPaving(st, x2, y2) > -1.43) continue;
-      for (const side3 of [-1, 1]) {
-        let half3 = 1.4;
-        while (half3 <= 14) {
-          const u = x2 + half3 * ty2 * side3, v2 = y2 - half3 * tx2 * side3;
+      for (const side4 of [-1, 1]) {
+        let half4 = 1.4;
+        while (half4 <= 14) {
+          const u = x2 + half4 * ty2 * side4, v2 = y2 - half4 * tx2 * side4;
           if (!streetsCovered(st, u, v2)) break;
           const edge8 = streetsPaving(st, u, v2);
           if (edge8 > -0.07) {
-            (side3 < 0 ? left2 : right2).push(half3 - edge8);
+            (side4 < 0 ? left2 : right2).push(half4 - edge8);
             break;
           }
-          half3 += Math.max(0.17, -edge8);
+          half4 += Math.max(0.17, -edge8);
         }
       }
     }
@@ -74150,9 +74162,9 @@ void main(){
         m.rod(p(0, 0.05, -0.026), p(0, 0.249, -0.033), 0.084, skin3, face2, 9, 1.23, true);
         m.rod(p(0, 0.198, -0.02), p(0, 0.292, -0.031), 0.109, hair4, cloth, 8, 0.742, true);
         if (k % 3 === 0) m.rod(p(0, 0.213, -0.081), p(0, 0.237, -0.08), 0.133, shirt, cloth, 8, 1, true);
-        for (const side3 of [-1, 1]) {
-          const elbow2 = [cx2 + side3 * 0.225, 5.681, z - 0.11], foot2 = cx2 + 0.111 * side3;
-          m.rod(p(side3 * 0.157, -0.049, 0), elbow2, 0.078, shirt, cloth, 6, 0.83);
+        for (const side4 of [-1, 1]) {
+          const elbow2 = [cx2 + side4 * 0.225, 5.681, z - 0.11], foot2 = cx2 + 0.111 * side4;
+          m.rod(p(side4 * 0.157, -0.049, 0), elbow2, 0.078, shirt, cloth, 6, 0.83);
           m.rod(elbow2, [foot2, 5.631, z - 0.376], 0.065, k % 3 ? skin3 : shirt, cloth, 6, 0.72, true);
           m.rod([foot2, 5.542, z], [foot2, 5.552, z - 0.432], 0.096, dark4, cloth, 6, 0.828, true);
           m.rod([foot2, 5.537, z - 0.416], [foot2, 5.111, z - 0.441], 0.076, navy4, cloth, 6, 0.751);
@@ -77545,6 +77557,333 @@ vec4 screenPixel(){
 `
   );
 
+  // src/valley_air.js
+  var clamp6 = (x2, lo3, hi3) => Math.max(lo3, Math.min(hi3, x2));
+  var wrap = (n6, k) => (n6 % k + k) % k;
+  var side3 = 321;
+  var half3 = 160;
+  var ValleyAir = class {
+    constructor() {
+      this.bytes = new Uint8Array(side3 * side3 * 4);
+      const f3 = this.texture = new an(this.bytes, side3, side3);
+      f3.wrapS = f3.wrapT = rn;
+      f3.magFilter = f3.minFilter = ye;
+      this.centre = new de();
+      this.anchor = new et();
+      this.ix = NaN;
+      this.iy = NaN;
+      this.version = 0;
+    }
+    locate(world, eye2) {
+      const x2 = eye2.x + L * 0.5, y2 = Math.atan2(-eye2.z, -eye2.y) * R;
+      const d = world.bg, period = world.bh;
+      const ax3 = x2 / d, ay2 = y2 / d;
+      const dy3 = ay2 - this.iy;
+      const b2 = ay2 - Math.round(dy3 / period) * period;
+      if (!Number.isFinite(this.ix) || Math.abs(ax3 - this.ix) > 27 || Math.abs(b2 - this.iy) > 27) {
+        this.ix = Math.round(ax3);
+        this.iy = Math.round(ay2);
+        this.fill(world);
+      }
+      const delta = ay2 - this.iy;
+      this.centre.set(
+        (ax3 - this.ix) / side3 + 0.5,
+        (delta - Math.round(delta / period) * period) / side3 + 0.5,
+        1 / (d * side3),
+        Math.hypot(eye2.y, eye2.z)
+      );
+      this.anchor.set(x2, y2 + Number(y2 < 0) * d * period);
+    }
+    fill(w) {
+      const { base: b2, bw: W6, bh: H3, bScale: scale3, hOff, bg: d, cover: c2, cw, ch, sdf: s31, sw, sh } = w;
+      const data = this.bytes, i0 = this.ix - half3, j02 = this.iy - half3;
+      const dx3 = cw / (W6 - 1), sx3 = sw / (W6 - 1);
+      const span9 = Math.max(3, Math.round(390 / d));
+      const inv = 1 / (4 * 61);
+      let k = 0;
+      for (let v2 = 0; v2 < side3; v2++) {
+        const j = wrap(j02 + v2, H3);
+        const row = j * W6, lo3 = wrap(j - span9, H3) * W6, hi3 = wrap(j + span9, H3) * W6;
+        const a = Math.floor(j * ch / H3) * cw, sl2 = Math.floor(j * sh / H3) * sw;
+        for (let u = 0; u < side3; u++) {
+          const i = clamp6(i0 + u, 0, W6 - 1), p = i + row;
+          const height2 = b2[p] * scale3 - hOff;
+          const bowl = (b2[row + Math.max(i - span9, 0)] + b2[row + Math.min(i + span9, W6 - 1)] + b2[lo3 + i] + b2[hi3 + i] - 4 * b2[p]) * scale3 * inv;
+          const cell7 = 4 * (a + Math.min(cw - 1, Math.floor(i * dx3)));
+          const wet = s31[sl2 + Math.min(sw - 1, Math.floor(i * sx3))];
+          const creek = clamp6(1 - (wet - 122) * (w.sdfRange / (127.5 * 244)), 0, 1);
+          const damp = 0.08 + 0.53 * creek + (c2 ? (0.55 * c2[cell7 + 3] + 0.21 * c2[cell7 + 1] - 0.07 * c2[cell7]) / 255 : 0);
+          const h = clamp6(Math.round((Math.max(0, height2) + 64) * 16), 0, 65535);
+          data[k++] = h >> 8;
+          data[k++] = h & 255;
+          data[k++] = Math.round(255 * clamp6(damp, 0, 1));
+          data[k++] = Math.round(255 * clamp6(0.19 + bowl, 0, 1));
+        }
+      }
+      this.version++;
+      this.texture.needsUpdate = true;
+    }
+  };
+
+  // src/day_air.js
+  var CLOUD_SHADE = (
+    /* glsl */
+    `
+uniform sampler2D beamMap;
+uniform vec4 beamCentre;
+uniform float lampX;
+// Project to the base of the curved cloud layer along the actual light
+// ray. Only direct light is screened. Retain cool skylight in shade.
+float cloudShadow(vec3 q) {
+  float r=length(q.yz);
+  if(r<28.78)return 0.;
+  float k=28.78/r;
+  vec2 uv=vec2(lampX+(q.x-lampX)*k-beamCentre.x,
+               k*dot(q.yz,vec2(-beamCentre.z,beamCentre.y)))/beamCentre.w;
+  return texture2D(beamMap,uv+.5).r*(1.-smoothstep(.36,.494,max(abs(uv.x),abs(uv.y))));
+}
+`
+  );
+  var MIST_FS = (
+    /* glsl */
+    `
+uniform mat3 toWorld;
+uniform vec3 eye;
+uniform vec2 sensor, extent;
+uniform float clockTime, wet, twilight;
+uniform sampler2D moisture;
+uniform vec4 origin;
+uniform vec2 anchor;
+uniform vec3 weather;
+uniform highp sampler3D eddies;
+uniform float windOn;
+uniform vec2 toLamp;
+${CLOUD_SHADE}
+#ifdef SHAFTS
+uniform highp sampler2DShadow lightDepth;
+uniform mat4 lightMatrix, wideMatrix;
+uniform float lightShare, lightOn, wideOn;
+#endif
+varying vec2 st;
+
+// In metres above the sea. The two bytes of elevation are an affine
+// encoding, so their interpolants give the height between grid points.
+float elevation(vec2 bytes) {
+  return dot(bytes,vec2(4080.,15.9375))-64.;
+}
+float ridge(vec2 uv, float h, float run) {
+  float rise=elevation(textureLod(moisture,uv+vec2(origin.z*run*toLamp.x,0.),0.).rg)-h;
+  return smoothstep(-6.-.017*run,7.+.025*run,rise-run*toLamp.y);
+}
+#ifdef SHAFTS
+// The atlas stores the near and far cascades side by side.
+float penumbra(mat4 m,vec3 point,float halfIndex,float amount,float base) {
+  vec3 p=(m*vec4(point,1.)).xyz;
+  vec3 edge=abs(p-.5);
+  float a=amount*(1.-smoothstep(.411,.493,max(edge.x,max(edge.y,edge.z))));
+  if(a<=.001) return base;
+  float share=texture(lightDepth,vec3(lightShare*(halfIndex+p.x),p.y,p.z));
+  return mix(base,share,a);
+}
+#endif
+
+// Orthogonal east, north and local vertical increments in the
+// camera's tangent frame. Follow the bend of the wall over a long ray.
+vec2 sampleAir(vec3 dir,vec3 local,float distanceM,float filterWidth) {
+  vec3 d=local*distanceM;
+  float r=origin.w-d.z;
+  float h=30000.-length(vec2(r,d.y));
+  vec2 arc=vec2(d.x,30000.*atan(d.y,r));
+  vec2 grid=origin.xy+arc*origin.z;
+  vec4 land=textureLod(moisture,grid,0.);
+  float z=h-elevation(land.rg);
+  // Diffuse mist near the land. Broaden the vertical profile of the
+  // smallest banks where the sample spans a large range of heights.
+  float layer=max(0.,z);
+  float blur=filterWidth*(abs(local.z)+.06+distanceM*.00002);
+  if(z>800.+blur || z< -60.-blur)return vec2(0.);
+  float low=exp2(-layer*.008);
+  float bottom=17.+min(35.,blur*.45);
+  float belt=exp2(-layer/bottom)*17./bottom;
+  float water=land.b, basin=land.a;
+  float pool=.11+1.32*water+1.94*max(0.,basin-.14);
+  float drift=1.;
+  if(windOn>.5 && z<185.) {
+    // Exactly 96 repetitions round the circumference. A camera
+    // crossing the seam sees the same banks on both sides.
+    vec2 wind=vec2(1.41,.38)*clockTime*(1.+.5*wet);
+    vec3 phase=vec3((anchor+arc-wind)*.00050929582,(h-.04*clockTime)*.0043);
+    vec4 f=textureLod(eddies,phase,0.);
+    float pocket=smoothstep(.31,.69,.77*f.r+.23*f.a);
+    drift=mix(1.,.105+1.969*pocket,1.-smoothstep(42.,184.,layer));
+  }
+  float thin=(.041+.084*wet)*exp2(-layer*.0038);
+  float mixed=(.072+.092*water+.035*weather.y+.27*wet)*low;
+  float ground=(.051+.836*weather.x+.14*twilight+.44*wet)*pool*belt*drift;
+  float depth=(thin+mixed+ground)*.001*weather.z;
+  depth*=smoothstep(-60.-blur,-6.,z);
+  vec3 q=dir*distanceM;
+  float beam=1.;
+  if(beamCentre.w>0.)beam-=.89*cloudShadow((eye+q)*.001);
+  if(toLamp.y<.53) {
+    float hill=max(ridge(grid,h,165.),max(ridge(grid,h,485.),ridge(grid,h,1070.)));
+    beam*=1.-.9*hill*(1.-smoothstep(.31,.53,toLamp.y));
+  }
+  #ifdef SHAFTS
+  if(distanceM<1100.){
+    float open=penumbra(wideMatrix,q,1.,wideOn,1.);
+    open=penumbra(lightMatrix,q,0.,lightOn,open);
+    beam*=open;
+  }
+  #endif
+  return vec2(depth,depth*beam);
+}
+vec2 slice(vec3 dir,vec3 local,float a,float b,float jitter) {
+  vec2 integral=vec2(0.);
+  float stride=(b-a)/float(MARCH);
+  for(int i=0;i<MARCH;i++){
+    float t=a+stride*(float(i)+jitter);
+    integral+=sampleAir(dir,local,t,stride);
+  }
+  return integral*stride;
+}
+void main(){
+  vec2 quadrant=floor(st*2.);
+  vec2 uv=st*2.-quadrant;
+  vec3 dir=normalize(toWorld*vec3(((uv+sensor)*2.-1.)*extent,-1.));
+  vec2 vertical=-eye.yz/origin.w;
+  vec3 local=vec3(dir.x,dot(dir.yz,vec2(vertical.y,-vertical.x)),dot(dir.yz,vertical));
+  vec3 ab=quadrant.y<.5 ? (quadrant.x<.5 ? vec3(0.,24.,64.) : vec3(64.,136.,296.)) :
+                           (quadrant.x<.5 ? vec3(296.,624.,1200.) : vec3(1200.,2600.,5600.));
+  // Adjacent rays sample complementary parts of a stratum. No frame
+  // counter, so the light stays quiet when time is paused.
+  float jitter=.5+.27*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
+  gl_FragColor=vec4(slice(dir,local,ab.x,ab.y,jitter),slice(dir,local,ab.y,ab.z,1.-jitter));
+}`
+  );
+  var GROUND_MIST = (
+    /* glsl */
+    `
+#ifdef VALLEY_AIR
+uniform sampler2D mist;
+uniform vec2 inset;
+uniform float mistOn;
+vec2 partOf(vec2 coord,vec2 unit) {
+  vec4 samplePair=texture2D(mist,coord);
+  vec2 f=clamp(unit,0.,1.);
+  return f.x*samplePair.rg+f.y*samplePair.ba;
+}
+vec3 surfaceAir(vec3 c,float range,float facing,vec3 tint) {
+  // Clamp separately inside each quadrant so samples cannot leak from
+  // across the image or from an interval kilometres away.
+  vec2 uv=clamp(st*.5,inset,.5-inset);
+  vec2 path=partOf(uv,(range-vec2(0.,24.))/vec2(24.,40.));
+  if(range>64.)path+=partOf(uv+vec2(.5,0.),(range-vec2(64.,136.))/vec2(72.,160.));
+  if(range>296.)path+=partOf(uv+vec2(0.,.5),(range-vec2(296.,624.))/vec2(328.,576.));
+  if(range>1200.)path+=partOf(uv+.5,(range-vec2(1200.,2600.))/vec2(1400.,3000.));
+  float visibility=1.-exp(-path.x);
+  float light=clamp(path.y/max(.00001,path.x),0.,1.);
+  // Keep the low layer out of contact with the eye and let the
+  // cylinder's atmosphere handle long paths above the layer.
+  float veil=visibility*smoothstep(4.,26.,range);
+  vec3 sky=mix(vec3(.125,.188,.28),vec3(.115,.13,.194),twilight);
+  sky=mix(sky,vec3(.19,.218,.255),wet);
+  float forward=pow(facing,7.);
+  float bloom=pow(facing,39.);
+  vec3 sun=tint*(.042+.115*forward+.27*bloom+twilight*(.043+.4*forward+.5*bloom));
+  vec3 scatter=sky+light*(sun+vec3(.041,.047,.054));
+  return mix(c,scatter/max(.35,exposure),veil);
+}
+#endif
+`
+  );
+  var AirVolume = class {
+    constructor(u, vertexShader, high) {
+      this.field = new ValleyAir();
+      this.stride = high ? 6 : 8;
+      const value = (v2) => ({ value: v2 });
+      Object.assign(u, {
+        moisture: value(this.field.texture),
+        origin: value(this.field.centre),
+        anchor: value(this.field.anchor),
+        eddies: value(null),
+        windOn: value(0),
+        wideMatrix: value(new Ht()),
+        wideOn: value(0),
+        toLamp: value(new et()),
+        weather: value(new C()),
+        mist: value(null),
+        inset: value(new et()),
+        mistOn: value(0)
+      });
+      this.u = u;
+      this.material = new Rn({
+        uniforms: u,
+        vertexShader,
+        fragmentShader: MIST_FS,
+        defines: { MARCH: high ? 6 : 4 },
+        depthTest: false,
+        depthWrite: false,
+        toneMapped: false
+      });
+    }
+    allocate(renderer, w, h) {
+      const u = this.u;
+      this.target?.dispose();
+      const x2 = 2 * Math.ceil(w / this.stride), y2 = 2 * Math.ceil(h / this.stride);
+      const rt = new je(x2, y2, {
+        type: Pn,
+        depthBuffer: false,
+        minFilter: ye,
+        magFilter: ye
+      });
+      renderer.setRenderTarget(rt);
+      const gl2 = renderer.getContext();
+      if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
+        renderer.setRenderTarget(null);
+        rt.dispose();
+        this.target = u.mist.value = null;
+        return false;
+      }
+      this.target = rt;
+      u.mist.value = rt.texture;
+      u.inset.value.set(0.5 / x2, 0.5 / y2);
+      return true;
+    }
+    prepare(world, clouds, terrain) {
+      const u = this.u, g = terrain?.game;
+      this.active = false;
+      u.mistOn.value = 0;
+      if (!this.target || !g?.world?.base) return false;
+      const eye2 = u.eye.value;
+      this.field.locate(g.world, eye2);
+      u.eddies.value = clouds?.U?.cloudField?.value || null;
+      u.windOn.value = u.eddies.value ? 1 : 0;
+      const hours = g.sky?.hours ?? 12;
+      const dawn = 1 - wg.smoothstep(hours, 6.7, 10.2);
+      const winter = world.uWinter?.value || 0;
+      u.weather.value.set(dawn * (1 - 0.49 * winter), 1 - winter, world.uHaze?.value ?? 1);
+      const lamp2 = world.uSunPos.value.x - eye2.x;
+      u.toLamp.value.set(lamp2, this.field.centre.w).normalize();
+      if (world.uShadowMat2) u.wideMatrix.value.copy(world.uShadowMat2.value);
+      u.wideOn.value = world.uShadowInfo2?.value.z || 0;
+      const m = this.material;
+      if (!!u.lightDepth.value !== !!m.defines.SHAFTS) {
+        if (u.lightDepth.value) m.defines.SHAFTS = 1;
+        else delete m.defines.SHAFTS;
+        m.needsUpdate = true;
+      }
+      this.active = true;
+      u.mistOn.value = 1;
+      return true;
+    }
+    dispose() {
+      this.target?.dispose();
+      this.field.texture.dispose();
+      this.material.dispose();
+    }
+  };
+
   // src/district_sun.js
   var CITY_FILTER = (
     /* glsl */
@@ -78760,19 +79099,8 @@ uniform vec3 viewLight, viewUp;
 ${DISTRICT_SHADE}
 varying vec2 st;
 
-uniform sampler2D beamMap;
-uniform vec4 beamCentre;
-uniform float lampX;
-// Project to the base of the curved cloud layer along the actual light
-// ray. Only direct light is screened. Retain cool skylight in shade.
-float cloudShadow(vec3 q) {
-  float r=length(q.yz);
-  if(r<28.78)return 0.;
-  float k=28.78/r;
-  vec2 uv=vec2(lampX+(q.x-lampX)*k-beamCentre.x,
-               k*dot(q.yz,vec2(-beamCentre.z,beamCentre.y)))/beamCentre.w;
-  return texture2D(beamMap,uv+.5).r*(1.-smoothstep(.36,.494,max(abs(uv.x),abs(uv.y))));
-}
+${CLOUD_SHADE}
+${GROUND_MIST}
 
 uniform sampler2D blockMap;
 uniform vec4 blockEye;
@@ -79155,8 +79483,24 @@ void main() {
   float hot=smoothstep(.22,.99,dot(blur,Y)*exposure);
   result+=max(blur-c,vec3(0.))*(.017+.077*hot+.017*wet);
   float facing=max(0.,dot(normalize(p),viewLight));
+  // Beyond the first blocks a window can be narrower than the
+  // spaces between pixels. Keep its luminance in proportion to the
+  // neighbouring roofs. Avoid touching the disc or the near water.
+  if(-p.z>1250. && facing<.99996) {
+    float farK=smoothstep(1250.,5200.,-p.z)*(1.-smoothstep(.9991,.99996,facing));
+    float area=dot(mix(mean,inner.rgb,.54),Y);
+    float limit=area*1.39+.021/exposure;
+    float over=max(0.,y-limit);
+    float fit=over/(1.+over/(.41*area+.052/exposure));
+    result*=1.-.89*farK*(over-fit)/max(.001,y);
+  }
   float path=min(length(p)/142.,1.);
   float lit=min(path,inner.a*.76+middle.a*.24);
+  #ifdef VALLEY_AIR
+  // A portion of the direct beam is now integrated in the shallow
+  // layer. Subtract that contribution from the near cascade.
+  lit*=1.-mistOn*(.185+.165*twilight);
+  #endif
   vec3 beamTint=sunTint*mix(vec3(1.),vec3(1.04,.719,.64),twilight);
   result+=beamTint*(1.-.81*cloudDim)*lit*(.006+.049*pow(facing,8.)+.115*pow(facing,65.))*(1.+.76*wet);
   // Angle, cloud cover and the intervening tree and building shadows
@@ -79183,6 +79527,11 @@ void main() {
   // far wall high overhead. Integrate only the part of the ray in
   // the lower few hundred metres and keep the previous weather cycle.
   float range=length(p);
+  #ifdef VALLEY_AIR
+  if(mistOn>.5)result=surfaceAir(result,range,facing,beamTint);
+  else
+  #endif
+  {
   float lowEye=1.-smoothstep(250.,870.,30000.-length(eye.yz));
   float rise=abs(dot(p,viewUp));
   float layer=lowEye*(1.-smoothstep(50.,480.,rise))*(1.-smoothstep(1900.,6100.,range));
@@ -79192,6 +79541,7 @@ void main() {
   haze=mix(haze,vec3(.36,.255,.39),twilight*.76);
   haze+=beamTint*pow(facing,12.)*(.105+.16*twilight);
   result=mix(result,haze/max(exposure,.36),veil*.79);
+  }
   // Retain the local contrast of textured surfaces at human scale.
   // Limiting the difference in stops avoids dark ringing next to sky.
   float nearWorld=smoothstep(1.35,3.4,range)*(1.-smoothstep(110.,370.,range));
@@ -79212,7 +79562,7 @@ void main() {
     #include <colorspace_fragment>
   #endif
 }`;
-  function daylightPass(renderer, high, temporal = false, indirect = true, detail = false) {
+  function daylightPass(renderer, high, temporal = false, indirect = true, detail = false, mist = false) {
     const gl2 = renderer.getContext();
     if (!gl2.getExtension("EXT_color_buffer_float") || !gl2.getExtension("OES_texture_float_linear")) return null;
     const samples2 = (fmt) => Array.from(gl2.getInternalformatParameter(gl2.RENDERBUFFER, fmt, gl2.SAMPLES) || []);
@@ -79265,6 +79615,7 @@ void main() {
       extent: { value: new et() },
       strength: { value: 0 }
     };
+    const volume = mist ? new AirVolume(U, vertex3, high) : null;
     let history = temporal ? frameHistory(U, detail) : null;
     const display = history && new Rn({
       uniforms: U,
@@ -79322,6 +79673,7 @@ void main() {
       light3?.dispose();
       if (range3) range3.dispose();
       history?.dispose();
+      volume?.dispose();
       failed = true;
       return false;
     }
@@ -79338,6 +79690,9 @@ void main() {
       get accumulating() {
         return !!history && !failed;
       },
+      get mist() {
+        return !!volume?.active && !failed;
+      },
       get indirect() {
         return !!light3 && !failed;
       },
@@ -79348,6 +79703,7 @@ void main() {
         U.uDistrictLamp = world.uDistrictLamp;
       },
       begin(strength, size2 = renderer.domElement) {
+        if (volume) volume.active = false;
         U.sensor.value.set(0, 0);
         const { width: w, height: h } = size2;
         U.enlarge.value = Math.max(0, Math.min(1, renderer.domElement.height / Math.max(1, h) - 1));
@@ -79383,6 +79739,7 @@ void main() {
             }
           }
           material.defines = history ? { ACCUMULATE: 1 } : {};
+          if (volume?.allocate(renderer, w, h)) material.defines.VALLEY_AIR = 1;
           if (history && detail) material.defines.PIXEL_GRID = 1;
           if (light3) material.defines.INDIRECT = 1;
           if (U.uDistrictMap) material.defines.DISTRICT_SUN = 1;
@@ -79489,6 +79846,11 @@ void main() {
           if (U.lightDepth.value) gather.defines.SHAFTS = 1;
           else delete gather.defines.SHAFTS;
           gather.needsUpdate = true;
+        }
+        if (volume?.prepare(world, clouds, terrain)) {
+          plane.material = volume.material;
+          renderer.setRenderTarget(volume.target);
+          renderer.render(scene, camera);
         }
         if (light3) {
           plane.material = bounce;
@@ -79613,10 +79975,10 @@ void main(){
       this.buffer = new Zh(new Float32Array(this.capacity * 16), 16, 1);
       this.buffer.setUsage(Zm);
       const vertices = [], wheels = [], tri = [];
-      for (const side3 of [-1, 1]) for (const z of [-1.4, 1.36]) for (let i = 0; i < (coarse2 ? 5 : 10); i++) {
+      for (const side4 of [-1, 1]) for (const z of [-1.4, 1.36]) for (let i = 0; i < (coarse2 ? 5 : 10); i++) {
         const k = vertices.length / 3;
         vertices.push(-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0);
-        for (let j = 0; j < 4; j++) wheels.push(side3, z, i);
+        for (let j = 0; j < 4; j++) wheels.push(side4, z, i);
         tri.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
       }
       const geo = new gl();
@@ -80253,6 +80615,58 @@ void main(){
     ] }
   ].map((s31) => ({ ...s31, scenic: true, coastal: true, eye: s31.angles[0].eye, angles: s31.angles.map((a) => ({ drive: s31.drive, road: s31.road, ...a })) }));
 
+  // src/weather_views.js
+  var weatherViews = [
+    { id: "mohawkdawn", name: "Dawn on the Mohawk Trail", label: "Charlemont", road: [62440.3, 158071.18, 327.19], hours: 6.65, season: 2, angles: [
+      { name: "Sunrise over the Deerfield Valley", eye: [61641, 158288, 95, 112, -7] },
+      { name: "Low sun through the maples", eye: [61885, 157644, 2, 90, 4] },
+      { name: "Route 2 in the early light", eye: [62437, 158081, 5.3, 140, -5] }
+    ] },
+    { id: "oxbowmist", name: "Mist at the Oxbow", label: "Northampton", road: [86862.58, 120428.2, 6.4], hours: 7.3, angles: [
+      { name: "I-91 through the morning mist", eye: [86861, 120663, 87, 179, -7] },
+      { name: "Morning on the riverbank", eye: [87e3, 120469, 9.45, 326, -4] },
+      { name: "First light on the floodplain", eye: [86662, 120022, 38, 74, -5] }
+    ] },
+    { id: "springrain", name: "Springfield after rain", label: "Springfield", road: [89862.68, 98445.89, 41.09], hours: 13.9, wet: true, angles: [
+      { name: "Rain clearing over Springfield", eye: [88541, 98002, 61, 69, -1] },
+      { name: "Wet streets at Court Square", eye: [89907, 98405, 37.2, 311, -2] },
+      { name: "At the steps of City Hall", eye: [89889, 98468, 2.5, 311, 12] }
+    ] },
+    { id: "quabbinsnow", name: "Quabbin in January", label: "Quabbin", road: [110960.35, 120266.79, 19.34], hours: 7.8, season: 4, angles: [
+      { name: "The woods in snow", eye: [111180, 120383, 121, 340, -13] },
+      { name: "Winter light on the reservoir", eye: [111180, 120383, 201, 2, -8] },
+      { name: "Quabbin Hill in January", eye: [111163, 120170, 2.75, 41, 14] }
+    ] },
+    { id: "webstergold", name: "Autumn on Webster Lake", label: "Webster", road: [150440.16, 90783.33, 337.29], hours: 7.88, season: 2, angles: [
+      { name: "Through the hills of Webster", eye: [150478, 90794, 48, 118, -6] },
+      { name: "Autumn on Webster Lake", eye: [150517, 90752, 6.2, 12, -3] }
+    ] },
+    { id: "millrain", name: "Rain in Lawrence", label: "Lawrence", road: [208295.14, 164738.04, 80.94], hours: 13.45, wet: true, shower: true, angles: [
+      { name: "The Merrimack in the rain", eye: [208304, 164966, 49, 187, -4] },
+      { name: "Shower at Ayer Mill", eye: [208362.57, 164687.68, 28.95, 333, 1] },
+      { name: "Wet pavement on Merrimack Street", eye: [208336, 164738, 1.95, 336, 14] }
+    ] },
+    { id: "tauntondawn", name: "Daybreak at Fall River", label: "Fall River", road: [208102.21, 53905.69, 280.53], hours: 6.6, angles: [
+      { name: "Battleship Cove at daybreak", eye: [207956, 54230, 14, 118, 1] },
+      { name: "Morning on the Taunton River", eye: [207920.68, 54259.91, 42, 123, -6] }
+    ] },
+    { id: "charlesdawn", name: "Sunrise on the Charles", label: "Back Bay", road: [214914.116, 125578.799, 251.49], hours: 6.85, angles: [
+      { name: "Dawn on the Charles", eye: [214190, 126150, 5.6, 80, 2] },
+      { name: "Looking toward the Back Bay", eye: [214500, 126560, 32, 144, -3] },
+      { name: "Early sun between the towers", eye: [214124, 125633, 97, 58, -13] }
+    ] },
+    { id: "harborsunset", name: "Boston at sunset", label: "Boston", road: [215754.3, 126413.3, 250], hours: 17.14, angles: [
+      { name: "Boston Harbor at sunset", eye: [217730, 126700, 46, 254, -6] },
+      { name: "Across the inner harbor", eye: [217466, 126786, 7, 285, 3] },
+      { name: "The mall on Commonwealth Avenue", eye: [214522, 125741, 2, 251, 4] }
+    ] },
+    { id: "chopsunset", name: "Evening at West Chop", label: "West Chop", road: [255161.13, 29383.85, 317.43], hours: 17.18, angles: [
+      { name: "West Chop in the evening", eye: [255219.15, 29411.6, 12, 248, -8.6] },
+      { name: "Last light on the lantern", eye: [255178.78, 29370.87, 9, 19, 0] },
+      { name: "The point from the sound", eye: [255270, 29532, 47, 215, -10] }
+    ] }
+  ].map((s31) => ({ ...s31, scenic: true, eye: s31.angles[0].eye }));
+
   // src/navy_visit.js
   var road4 = [216467, 128201, 53.3];
   var frigate = [
@@ -80297,6 +80711,11 @@ void main(){
   ];
 
   // src/visits.js
+  var scenicTours = /* @__PURE__ */ new Map([
+    ["state", { name: "Across Massachusetts", views: stateViews }],
+    ["lights", { name: "Lighthouses", views: coastViews }],
+    ["weather", { name: "Light and weather", views: weatherViews }]
+  ]);
   var webster = [148480, 92275.5, 57.65625];
   var beacon = [215754.3, 126413.3, 250];
   var square = [214914.116, 125578.799, 251.49];
@@ -80364,8 +80783,7 @@ void main(){
     { id: "ramp", name: "Interstate 190", road: [154722, 120261, 160], hours: 14 },
     { id: "clouds", name: "Across the cylinder", road: webster, eye: [148520, 92282, 1104, 311, 12], hours: 14 },
     { id: "night", name: "North Shore lights", road: beacon, eye: [214500, 124500, 420, 55, 6], hours: 21 },
-    ...stateViews,
-    ...coastViews
+    ...Array.from(scenicTours.values(), (tour) => tour.views).flat()
   ];
   function visitCamera(s31, aspect2 = 16 / 9) {
     const [mx2, my2, hdg] = s31.road;
@@ -81631,7 +82049,7 @@ void main(){
           host.firstElementChild.focus();
         };
         host.appendChild(change);
-        if (!this.visiting) for (const [id4, name] of [["state", "Across Massachusetts"], ["lights", "Lighthouses"]]) {
+        if (!this.visiting) for (const [id4, { name }] of scenicTours) {
           const tour = document.createElement("button");
           tour.textContent = name + " \u203A";
           tour.dataset.tour = id4;
@@ -81645,12 +82063,12 @@ void main(){
           host.appendChild(tour);
         }
         if (this.visiting) {
-          const across2 = this.visiting === "state" || this.visiting === "lights";
+          const across2 = scenicTours.get(this.visiting);
           if (across2) {
             this.pinButtons = /* @__PURE__ */ new Map();
             host.dataset.across = "state";
           }
-          const choices = this.visiting === "lights" ? coastViews : across2 ? stateViews : visits.filter((s31) => !s31.scenic);
+          const choices = across2?.views || visits.filter((s31) => !s31.scenic);
           for (const [i, s31] of choices.entries()) {
             const b2 = document.createElement("button");
             const title = across2 ? i + 1 + "  " + s31.name : s31.name;
@@ -81755,7 +82173,7 @@ void main(){
       };
       if (this.pinButtons) {
         if (!this.pins || this.pinW !== W6 || this.pinH !== H3 || this.pinScale !== dpr) {
-          this.pins = statePins(W6 / dpr, H3 / dpr, this.visiting === "lights" ? coastViews : stateViews);
+          this.pins = statePins(W6 / dpr, H3 / dpr, scenicTours.get(this.visiting).views);
           this.pinW = W6;
           this.pinH = H3;
           this.pinScale = dpr;
@@ -82164,7 +82582,7 @@ void main(){
       return m.geometry();
     }
     const left2 = Math.min(-w * 0.481, ...legs2.map((l) => l[0])), right2 = Math.max(w * 0.481, ...legs2.map((l) => l[0]));
-    const mid3 = h * 0.534, half3 = Math.min(0.629, h * 0.306);
+    const mid3 = h * 0.534, half4 = Math.min(0.629, h * 0.306);
     const A2 = -0.219, B2 = -0.827, D = tube ? -0.442 : (A2 + B2) * 0.5;
     for (const [u, ground] of legs2) {
       const lo3 = ground - base3;
@@ -82176,11 +82594,11 @@ void main(){
         beam(u, lo3 + 0.299, D, u, mid3 + 0.323, D, 0.238, zinc2, 14);
         beam(u, mid3 - 0.425, D, u, mid3 + 0.365, D, 0.269, iron6, 14);
       } else {
-        for (const d of [A2, B2]) beam(u, lo3 + 0.274, d, u, mid3 + half3 + 0.145, d, 0.098, zinc2, 10);
-        const n6 = Math.ceil((mid3 + half3 - lo3 - 0.312) / 1.255);
+        for (const d of [A2, B2]) beam(u, lo3 + 0.274, d, u, mid3 + half4 + 0.145, d, 0.098, zinc2, 10);
+        const n6 = Math.ceil((mid3 + half4 - lo3 - 0.312) / 1.255);
         for (let i = 0; i < n6; i++) {
-          const y3 = lo3 + 0.312 + (mid3 + half3 - lo3 - 0.312) * i / n6;
-          const z = lo3 + 0.312 + (mid3 + half3 - lo3 - 0.312) * (i + 1) / n6;
+          const y3 = lo3 + 0.312 + (mid3 + half4 - lo3 - 0.312) * i / n6;
+          const z = lo3 + 0.312 + (mid3 + half4 - lo3 - 0.312) * (i + 1) / n6;
           beam(u, y3, i % 2 ? B2 : A2, u, z, i % 2 ? A2 : B2, 0.038, channel);
           beam(u, z, A2, u, z, B2, 0.05, zinc2);
         }
@@ -82192,23 +82610,23 @@ void main(){
     } else {
       const n6 = Math.ceil((right2 - left2) / 1.57);
       for (const d of [A2, B2]) {
-        for (const z of [mid3 - half3, mid3 + half3]) beam(left2 - 0.157, z, d, right2 + 0.157, z, d, 0.069, zinc2, 8);
+        for (const z of [mid3 - half4, mid3 + half4]) beam(left2 - 0.157, z, d, right2 + 0.157, z, d, 0.069, zinc2, 8);
         for (let i = 0; i < n6; i++) {
           const x3 = left2 + (right2 - left2) * i / n6, y3 = left2 + (right2 - left2) * (i + 1) / n6;
-          const step6 = (i % 2 ? 1 : -1) * half3;
+          const step6 = (i % 2 ? 1 : -1) * half4;
           beam(x3, mid3 - step6, d, y3, mid3 + step6, d, 0.04, channel);
         }
       }
       for (let i = 0; i <= n6; i++) {
         const u = left2 + (right2 - left2) * i / n6;
-        for (const z of [mid3 - half3, mid3 + half3]) beam(u, z, A2, u, z, B2, 0.04, zinc2);
+        for (const z of [mid3 - half4, mid3 + half4]) beam(u, z, A2, u, z, B2, 0.04, zinc2);
       }
     }
     const count = Math.max(2, Math.ceil(w / 1.39));
     for (let j = 0; j < count; j++) {
       const u = w * (j / (count - 1) - 0.5) * 0.821;
       bar(u - 0.053, u + 0.053, 0.064, h - 0.086, tube ? -0.28 : -0.203, -0.074, iron6);
-      for (const z of [mid3 - half3, mid3 + half3])
+      for (const z of [mid3 - half4, mid3 + half4])
         bar(u - 0.132, u + 0.132, z - 0.048, z + 0.048, -0.212, -0.1, edge6);
     }
     return m.geometry();
@@ -82724,14 +83142,14 @@ void main(){
   ];
   function fallBlade(kind) {
     const pts = [0, -0.116, 0.04], indices = [];
-    for (const side3 of [1, -1]) {
+    for (const side4 of [1, -1]) {
       const outline3 = outlines[kind];
       for (let j = 0; j < outline3.length; j++) {
         const [x2, y2] = outline3[j];
-        const z = 0.024 + 0.096 * y2 * y2 + x2 * (0.155 + 0.057 * Math.sin(j * 2.43 + side3));
+        const z = 0.024 + 0.096 * y2 * y2 + x2 * (0.155 + 0.057 * Math.sin(j * 2.43 + side4));
         const n7 = pts.length / 3;
-        pts.push(x2 * side3 * (side3 > 0 ? 1 : 0.954), y2 + side3 * 0.073 * x2, z);
-        if (j) indices.push(0, side3 === 1 ? n7 - 1 : n7, side3 === 1 ? n7 : n7 - 1);
+        pts.push(x2 * side4 * (side4 > 0 ? 1 : 0.954), y2 + side4 * 0.073 * x2, z);
+        if (j) indices.push(0, side4 === 1 ? n7 - 1 : n7, side4 === 1 ? n7 : n7 - 1);
       }
     }
     const base3 = outlines[kind][0][1], n6 = pts.length / 3;
@@ -83081,11 +83499,11 @@ void main(){
       const x2 = b2.mx - c2.mx, y2 = b2.my - c2.my;
       if (Math.abs(x2) > 57 || Math.abs(y2) > 57) continue;
       const dot6 = b2.fx * fx3 + b2.fy * fy2, along4 = x2 * fx3 + y2 * fy2;
-      const side3 = x2 * fy2 - y2 * fx3, offset4 = x2 * b2.fy - y2 * b2.fx;
+      const side4 = x2 * fy2 - y2 * fx3, offset4 = x2 * b2.fy - y2 * b2.fx;
       const cosine = Math.abs(dot6), sine = Math.abs(b2.fx * fy2 - b2.fy * fx3);
-      const half3 = width3 * sine + length2 * cosine;
+      const half4 = width3 * sine + length2 * cosine;
       if (cosine > 0.74) {
-        const lateral = -(side3 + Math.sign(dot6) * offset4) * 0.5;
+        const lateral = -(side4 + Math.sign(dot6) * offset4) * 0.5;
         const distance = Math.abs(lateral);
         const ahead = dot6 > 0 ? along4 < 6.7 : along4 > -7.5;
         if (ahead && distance > 0.54 && distance < 4.25 && Math.abs(along4) < 40) {
@@ -83098,8 +83516,8 @@ void main(){
         if (dot6 < 0 && distance >= 1.78) continue;
       }
       if (along4 <= 0.1 || along4 > 18 + c2.v * 1.82) continue;
-      if (Math.abs(side3) > width3 * cosine + length2 * sine + 1.18 + 0.022 * along4) continue;
-      const gap3 = along4 - half3 - 4.22;
+      if (Math.abs(side4) > width3 * cosine + length2 * sine + 1.18 + 0.022 * along4) continue;
+      const gap3 = along4 - half4 - 4.22;
       vt = Math.min(vt, Math.max(0, gap3 / 1.65));
       if (dot6 > 0.65 && along4 > 6.5 && along4 < 16) {
         c2.waiting = true;
@@ -83362,7 +83780,7 @@ void main(){
 
   // src/bus_service.js
   var DAY2 = 86400;
-  var wrap = (t) => t - Math.round(t / DAY2) * DAY2;
+  var wrap2 = (t) => t - Math.round(t / DAY2) * DAY2;
   var HALF2 = 6.25;
   function lineLimit(c2, t, dt2) {
     let line6, gap3 = 165;
@@ -83403,12 +83821,12 @@ void main(){
   function obstacleLimit(c2, g, runs) {
     const look2 = 19 + c2.v * (1.7 + c2.v / 4.2);
     let limit4 = Infinity;
-    const ahead = (x2, y2, z, half3, width4, v2 = 0) => {
+    const ahead = (x2, y2, z, half4, width4, v2 = 0) => {
       const dx3 = x2 - c2.mx, dy3 = y2 - c2.my;
       if (Math.abs(dx3) > look2 || Math.abs(dy3) > look2 || Math.abs(z - c2.h) > 2.7) return;
       const along4 = dx3 * c2.fx + dy3 * c2.fy;
       if (along4 < 0.8 || along4 > look2 || Math.abs(dx3 * c2.fy - dy3 * c2.fx) > 1.3 + width4) return;
-      const gap3 = Math.max(0, along4 - HALF2 - half3 - 1.5);
+      const gap3 = Math.max(0, along4 - HALF2 - half4 - 1.5);
       limit4 = Math.min(limit4, Math.sqrt(v2 * v2 + 4.5 * gap3), gap3 / 1.3);
     };
     const pc2 = g.player?.car;
@@ -83462,8 +83880,8 @@ void main(){
     const x2 = look.x - c2.mx, y2 = look.y - c2.my;
     c2.steer = clamp2(Math.atan2(x2 * c2.fy - y2 * c2.fx, x2 * c2.fx + y2 * c2.fy) * 1.8, -0.59, 0.59);
     locationAt(c2.path, c2.s + Math.max(15, c2.v * 2.1), look);
-    const side3 = (look.x - c2.mx) * c2.fy - (look.y - c2.my) * c2.fx;
-    c2.indicator = c2.door || c2.next?.door && c2.next.s - c2.s < 14 ? 1 : Math.abs(side3) > 3 ? Math.sign(side3) : 0;
+    const side4 = (look.x - c2.mx) * c2.fy - (look.y - c2.my) * c2.fx;
+    c2.indicator = c2.door || c2.next?.door && c2.next.s - c2.s < 14 ? 1 : Math.abs(side4) > 3 ? Math.sign(side4) : 0;
   }
   function tooClose(c2, g, active) {
     const pc2 = g.player?.car;
@@ -83531,8 +83949,8 @@ void main(){
     }
     tick(dt2) {
       const sky = this.g.sky, now2 = sky.hours * 3600;
-      const jump2 = wrap(now2 - this.previous - (sky.running ? dt2 * sky.rate : 0));
-      if (this.tau === null || Math.abs(jump2) > 90 || !this.runs.length && Math.abs(wrap(now2 - this.tau)) > 2700) {
+      const jump2 = wrap2(now2 - this.previous - (sky.running ? dt2 * sky.rate : 0));
+      if (this.tau === null || Math.abs(jump2) > 90 || !this.runs.length && Math.abs(wrap2(now2 - this.tau)) > 2700) {
         this.seek();
         this.tau = (now2 % DAY2 + DAY2) % DAY2;
       } else this.tau = (this.tau + dt2) % DAY2;
@@ -83896,8 +84314,8 @@ void main(){
       for (const o of this.cars) {
         const dx3 = o.mx - c2.gx, dy3 = wrapD(o.my - c2.gy);
         if (Math.abs(dx3) > gap3 || Math.abs(dy3) > gap3 || Math.abs(o.h - c2.gz) > 4) continue;
-        const along4 = Math.abs(dx3 * c2.tx + dy3 * c2.ty), side3 = Math.abs(dx3 * c2.ty - dy3 * c2.tx);
-        if (along4 < 7 && side3 < 3 || side3 < 1.9 && o.tx * c2.tx + o.ty * c2.ty > 0.3) return;
+        const along4 = Math.abs(dx3 * c2.tx + dy3 * c2.ty), side4 = Math.abs(dx3 * c2.ty - dy3 * c2.tx);
+        if (along4 < 7 && side4 < 3 || side4 < 1.9 && o.tx * c2.tx + o.ty * c2.ty > 0.3) return;
       }
       const pc2 = this.game.player.car, pw = this.game.player;
       if (arrival) {
@@ -84249,7 +84667,7 @@ void main(){
       const buses = this.game.buses?.runs;
       if (buses?.length) this.resolve(pc2, buses, 6.25, 1.3, 10);
     }
-    resolve(pc2, vehicles, half3, width4, reach3) {
+    resolve(pc2, vehicles, half4, width4, reach3) {
       const HL = 2.3, HW2 = 0.95;
       for (const c2 of vehicles) {
         const dx3 = pc2.mx - c2.mx, dy3 = wrapD(pc2.my - c2.my);
@@ -84259,7 +84677,7 @@ void main(){
         let best = 1e9, bx2 = 0, by2 = 0;
         for (const [ax3, ay2] of axes3) {
           const ra2 = HL * Math.abs(af2[0] * ax3 + af2[1] * ay2) + HW2 * Math.abs(af2[1] * ax3 - af2[0] * ay2);
-          const rb = half3 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width4 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
+          const rb = half4 * Math.abs(bf[0] * ax3 + bf[1] * ay2) + width4 * Math.abs(bf[1] * ax3 - bf[0] * ay2);
           const sep = dx3 * ax3 + dy3 * ay2, ov2 = ra2 + rb - Math.abs(sep);
           if (ov2 <= 0) {
             best = -1;
@@ -84685,9 +85103,9 @@ void main(){
     out.beat = beat;
     return out;
   }
-  function bones(p, side3, data) {
+  function bones(p, side4, data) {
     const { beat, strength, bank } = p;
-    const trim4 = side3 * bank * 0.081;
+    const trim4 = side4 * bank * 0.081;
     const lift = 0.034 + trim4 + strength * (0.712 * sin4(beat) + 0.146);
     const drag2 = strength * Math.max(0, cos4(beat - 0.31));
     const hand2 = trim4 - 0.086 + strength * (0.898 * sin4(beat - 0.587) - 0.172 * drag2);
@@ -84727,19 +85145,19 @@ void main(){
     for (let k = 0; k < shape.count; k++) {
       const j = k * 3, d = start2 + j;
       let a = src[j], b2 = src[j + 1], c2 = src[j + 2], nx3 = N3[j], ny2 = N3[j + 1], nz = N3[j + 2];
-      const side3 = shape.joints[k];
-      if (side3) {
-        const m = side3 > 0 ? right : left;
+      const side4 = shape.joints[k];
+      if (side4) {
+        const m = side4 > 0 ? right : left;
         const t = Math.abs(a) - 0.038, u = Math.min(t, 0.296), v2 = clamp2(t - 0.296, 0, 0.171);
         const w = Math.max(0, t - 0.467);
         const i = t < 0.296 ? 0 : t < 0.467 ? 2 : 4;
         const dy3 = b2 - 0.029;
-        a = side3 * (0.038 + u * m[0] + v2 * m[2] + w * m[4] - dy3 * m[i + 1]);
+        a = side4 * (0.038 + u * m[0] + v2 * m[2] + w * m[4] - dy3 * m[i + 1]);
         b2 = 0.029 + u * m[1] + v2 * m[3] + w * m[5] + dy3 * m[i];
         c2 += m[6] * w * 0.277;
         const n6 = nx3;
-        nx3 = m[i] * nx3 - side3 * m[i + 1] * ny2;
-        ny2 = side3 * m[i + 1] * n6 + m[i] * ny2;
+        nx3 = m[i] * nx3 - side4 * m[i + 1] * ny2;
+        ny2 = side4 * m[i + 1] * n6 + m[i] * ny2;
       }
       position3[d] = ox2 + s31 * (a * A[0] + b2 * A[3] + c2 * A[6]);
       position3[d + 1] = oy2 + s31 * (a * A[1] + b2 * A[4] + c2 * A[7]);
@@ -85448,9 +85866,9 @@ void main(){
     const u = (d - dist[a]) / (dist[b2] - dist[a]);
     const delta = yaw[b2] - yaw[a], h = yaw[a] + u * Math.atan2(Math.sin(delta), Math.cos(delta));
     const merge = ease5(span9 - 60, span9, d);
-    const side3 = (leaving ? 1 : -1) * ease5(23, 110, d) * 3.7;
-    const x2 = mix7(path2[a][0], path2[b2][0], u) + Math.cos(h) * side3;
-    const y2 = mix7(path2[a][1], path2[b2][1], u) - Math.sin(h) * side3;
+    const side4 = (leaving ? 1 : -1) * ease5(23, 110, d) * 3.7;
+    const x2 = mix7(path2[a][0], path2[b2][0], u) + Math.cos(h) * side4;
+    const y2 = mix7(path2[a][1], path2[b2][1], u) - Math.sin(h) * side4;
     out.x = mix7(x2, out.x, merge);
     out.y = mix7(y2, out.y, merge);
     const bow = h + spin2 * Math.PI;
@@ -85703,10 +86121,10 @@ void main(){
     // over the last 140 m into each dock (to an eighth of its speed) and up again out of it, so its position follows the
     // speed it reports: distance run is the integral of that speed over time.
     ferryAt(f3, t, out) {
-      const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half3 = len2 / 2, E2 = 140, vmin = 0.12;
+      const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half4 = len2 / 2, E2 = 140, vmin = 0.12;
       const x02 = vmin * E2;
       const up8 = (x2) => x2 <= x02 ? x2 / (vmin * v2) : x2 <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x2 / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x2 - E2) / v2;
-      const Th = up8(half3), trip = 2 * Th, lapT = 2 * (trip + 45);
+      const Th = up8(half4), trip = 2 * Th, lapT = 2 * (trip + 45);
       let tt = ((t + f3.phase * lapT) % lapT + lapT) % lapT, back2 = false;
       if (tt > lapT / 2) {
         tt = lapT - tt;
@@ -85715,7 +86133,7 @@ void main(){
       const clock2 = f3.berth && portClock(f3.berth, t, f3.phase, trip);
       if (clock2) back2 = clock2.back;
       const tm2 = clock2 ? clock2.tm : tt - 22.5, moving = tm2 > 0 && tm2 < trip;
-      const T = (s32) => s32 <= half3 ? up8(s32) : trip - up8(len2 - s32);
+      const T = (s32) => s32 <= half4 ? up8(s32) : trip - up8(len2 - s32);
       let lo0 = 0, hi0 = len2;
       const want = clamp2(tm2, 0, trip);
       for (let i = 0; i < 26; i++) {
@@ -89386,19 +89804,19 @@ void main() {
     const corners2 = Array.from({ length: 8 }, (_, k) => [k & 1 ? 1 : -1, k & 2 ? 1 : -1, k & 4 ? 1 : -1]);
     let faces3 = [[0, 2, 3, 1], [4, 5, 7, 6], [0, 1, 5, 4], [2, 6, 7, 3], [1, 3, 7, 5], [0, 4, 6, 2]].map((face4) => face4.map((i) => corners2[i]));
     faces3 = cut2(faces3, [rnd() * 0.74 - 0.37, rnd() * 0.62 - 0.31, 1], 0.649 + 0.26 * rnd());
-    if (!small) for (const side3 of [-1, 1]) {
-      faces3 = cut2(faces3, [side3, rnd() * 0.62 - 0.31, 0.35 + rnd() * 0.44], 0.93 + rnd() * 0.43);
-      faces3 = cut2(faces3, [rnd() * 0.56 - 0.28, side3, 0.15 + rnd() * 0.76], 0.93 + rnd() * 0.27);
-      faces3 = cut2(faces3, [side3, 0, -1.28], 1.16 + rnd() * 0.77);
-      faces3 = cut2(faces3, [0, side3, -1.24], 1.24 + rnd() * 0.67);
+    if (!small) for (const side4 of [-1, 1]) {
+      faces3 = cut2(faces3, [side4, rnd() * 0.62 - 0.31, 0.35 + rnd() * 0.44], 0.93 + rnd() * 0.43);
+      faces3 = cut2(faces3, [rnd() * 0.56 - 0.28, side4, 0.15 + rnd() * 0.76], 0.93 + rnd() * 0.27);
+      faces3 = cut2(faces3, [side4, 0, -1.28], 1.16 + rnd() * 0.77);
+      faces3 = cut2(faces3, [0, side4, -1.24], 1.24 + rnd() * 0.67);
     }
     for (const i of [-1, 1]) for (const j of [-1, 1]) {
       faces3 = cut2(faces3, [i * (0.87 + 0.27 * rnd()), j * (0.72 + 0.55 * rnd()), rnd() * 0.42 - 0.21], 1.19 + 0.61 * rnd());
       if (!small) faces3 = cut2(faces3, [i * (0.58 + 0.67 * rnd()), j * (0.63 + 0.52 * rnd()), 0.84 + rnd() * 0.55], 1.17 + 0.99 * rnd());
     }
-    if (!small) for (const side3 of [-1, 1]) {
-      faces3 = cut2(faces3, [side3, 0, 0.64 + rnd() * 0.42], 1.13 + rnd() * 0.65);
-      faces3 = cut2(faces3, [0, side3, 1.19], 1.12 + rnd() * 0.76);
+    if (!small) for (const side4 of [-1, 1]) {
+      faces3 = cut2(faces3, [side4, 0, 0.64 + rnd() * 0.42], 1.13 + rnd() * 0.65);
+      faces3 = cut2(faces3, [0, side4, 1.19], 1.12 + rnd() * 0.76);
     }
     const points2 = [], tri = [], edges = [];
     for (const f3 of faces3) {
@@ -90261,8 +90679,8 @@ void main(){
       const w = tangent(a + i * tau13 / n6, ri2), t = ro2 - ri2;
       if (massive) {
         const outline3 = [[-0.2, -1.02], [0.14, -1.02], [t * 0.45, -0.62], [t * 0.59, -0.4], [t - 0.08, -0.27], [t - 0.08, 0], [-0.2, 0]];
-        const side3 = (x2) => outline3.map(([d, h]) => w.p(x2, z + h, d));
-        const l = side3(-0.17), r = side3(0.17);
+        const side4 = (x2) => outline3.map(([d, h]) => w.p(x2, z + h, d));
+        const l = side4(-0.17), r = side4(0.17);
         m.face(l, STONE4, tone);
         m.face(r, STONE4, tone);
         for (let j = 1; j < l.length; j++) m.face([l[j - 1], r[j - 1], r[j], l[j]], STONE4, tone);
@@ -90318,17 +90736,17 @@ void main(){
     m.oval(w.p(0.376, z + 0.97, 0.173), [0.052, 0.046, 0.052], 11570776, METAL2, 8, 4);
   }
   function gable(m, w, W6, z, bottom, pitch, back2, front4, wallColour, kind, roof2, trim4 = cream3) {
-    const half3 = W6 * 0.5, peak2 = z + pitch;
-    m.block(w, -half3, half3, bottom, z, back2, front4, wallColour, kind);
+    const half4 = W6 * 0.5, peak2 = z + pitch;
+    m.block(w, -half4, half4, bottom, z, back2, front4, wallColour, kind);
     for (const d of [front4, back2]) {
       m.face(
-        [w.p(-half3, z, d), w.p(half3, z, d), w.p(0, peak2, d)],
+        [w.p(-half4, z, d), w.p(half4, z, d), w.p(0, peak2, d)],
         kind,
         wallColour,
-        [[-half3, z], [half3, z], [0, peak2]]
+        [[-half4, z], [half4, z], [0, peak2]]
       );
     }
-    const e2 = half3 + 0.16, low = z - 0.16 * pitch / half3;
+    const e2 = half4 + 0.16, low = z - 0.16 * pitch / half4;
     for (const s31 of [-1, 1]) {
       const edge8 = w.p(s31 * e2, low, front4 + 0.21), top5 = w.p(0, peak2, front4 + 0.21);
       const p = [edge8, top5, w.p(0, peak2, back2 - 0.12), w.p(s31 * e2, low, back2 - 0.12)];
@@ -90337,7 +90755,7 @@ void main(){
       m.beam(edge8, top5, 0.079, trim4, METAL2, 4);
       m.beam(p[2], p[3], 0.079, trim4, METAL2, 4);
       m.beam(edge8, p[3], 0.081, trim4, METAL2, 4);
-      m.block(w, s31 * half3 - 0.055, s31 * half3 + 0.055, bottom, z, front4 - 0.02, front4 + 0.058, trim4, METAL2);
+      m.block(w, s31 * half4 - 0.055, s31 * half4 + 0.055, bottom, z, front4 - 0.02, front4 + 0.058, trim4, METAL2);
     }
     m.beam(w.p(0, peak2, front4 + 0.21), w.p(0, peak2, back2 - 0.13), 0.077, roof2, METAL2, 6);
   }
@@ -90412,9 +90830,9 @@ void main(){
     }
     m.block(w, -0.8, 0.8, -0.65, 0.102, length4 + 0.02, length4 + 0.46, stone2, STONE4);
     if (s31.gay) {
-      for (const side3 of [-1, 1]) {
-        const o = w.p(side3 * width4 * 0.5, 0, 1.92);
-        const f3 = tangent(a + side3 * pi3 / 2, 0), p = f3.p;
+      for (const side4 of [-1, 1]) {
+        const o = w.p(side4 * width4 * 0.5, 0, 1.92);
+        const f3 = tangent(a + side4 * pi3 / 2, 0), p = f3.p;
         f3.p = (x2, z, d = 0) => {
           const q = p(x2, z, d);
           return [q[0] + o[0], q[1] + o[1], z];
@@ -90423,9 +90841,9 @@ void main(){
       }
     }
     if (width4 > 3) {
-      for (const side3 of [-1, 1]) {
-        const back2 = w.p(side3 * width4 * 0.5, 0, length4 * 0.4);
-        const f3 = tangent(a + side3 * pi3 / 2, 0);
+      for (const side4 of [-1, 1]) {
+        const back2 = w.p(side4 * width4 * 0.5, 0, length4 * 0.4);
+        const f3 = tangent(a + side4 * pi3 / 2, 0);
         const p = f3.p;
         f3.p = (x2, z, d) => {
           const q = p(x2, z, d);
@@ -90446,10 +90864,10 @@ void main(){
     drum(m, n6, a, z, r * 1.006, sill3, r * 1.006, c2, PLATE3);
     flange(m, sill3 - 0.11, r * 1.044, 0.12, black9, n6, a, r * 0.96);
     for (let i = 0; i < n6; i++) {
-      const f3 = a + tau13 * i / n6, w = tangent(f3, r * Math.cos(pi3 / n6)), half3 = r * Math.sin(pi3 / n6);
-      m.beam(w.p(-half3, sill3 - 0.12, 0), w.p(-half3, head2 + 0.065, 0), 0.037, c2, METAL2, 5);
+      const f3 = a + tau13 * i / n6, w = tangent(f3, r * Math.cos(pi3 / n6)), half4 = r * Math.sin(pi3 / n6);
+      m.beam(w.p(-half4, sill3 - 0.12, 0), w.p(-half4, head2 + 0.065, 0), 0.037, c2, METAL2, 5);
       m.face(
-        [w.p(-half3, sill3, 0), w.p(half3, sill3, 0), w.p(half3, head2, 0), w.p(-half3, head2, 0)],
+        [w.p(-half4, sill3, 0), w.p(half4, sill3, 0), w.p(half4, head2, 0), w.p(-half4, head2, 0)],
         GLASS4,
         blue7,
         [[0, 0], [1, 0], [1, 1], [0, 1]],
@@ -90462,11 +90880,11 @@ void main(){
         m.panel(w, -0.112, 0.112, zc2 - 0.098, zc2 + 0.098, 0.045, SLAT, black9);
       }
       if (s31.capeann || s31.boston || s31.highland || s31.ledge) {
-        const left2 = w.p(-half3, sill3, 0.014), right2 = w.p(half3, head2, 0.014);
+        const left2 = w.p(-half4, sill3, 0.014), right2 = w.p(half4, head2, 0.014);
         m.beam(left2, right2, 0.015, c2, METAL2, 4);
-        m.beam(w.p(-half3, head2, 0.014), w.p(half3, sill3, 0.014), 0.015, c2, METAL2, 4);
+        m.beam(w.p(-half4, head2, 0.014), w.p(half4, sill3, 0.014), 0.015, c2, METAL2, 4);
       } else if (!s31.sister) {
-        m.beam(w.p(-half3, sill3 + (head2 - sill3) * 0.515, 0.016), w.p(half3, sill3 + (head2 - sill3) * 0.515, 0.016), 0.014, c2, METAL2, 4);
+        m.beam(w.p(-half4, sill3 + (head2 - sill3) * 0.515, 0.016), w.p(half4, sill3 + (head2 - sill3) * 0.515, 0.016), 0.014, c2, METAL2, 4);
       }
     }
     flange(m, head2, r * 1.094, eave - head2, black9, n6, a);
@@ -90546,23 +90964,23 @@ void main(){
       };
       return wall3;
     };
-    const side3 = (x2, d, sgn) => local(-x2, d, sgn * pi3 / 2);
+    const side4 = (x2, d, sgn) => local(-x2, d, sgn * pi3 / 2);
     gable(m, local(-0.28, 0), 5.56, 3.04, -2.9, 1.07, 1.51, 7.88, 13748152, SHAKE, 6840923);
     gable(m, local(-0.19, 0), 2.97, 2.69, -2.9, 0.79, 7.25, 12.5, paint5, WOOD2, slate);
     gable(m, local(0.11, 0), 8, 5.16, -3.1, 3.04, 11.97, 20.98, 12366241, SHAKE, 5459787);
     gable(m, local(-1.02, 0), 6.07, 3.21, -3.1, 2.48, 20.6, 26.14, 12366241, SHAKE, 5656652);
     for (const s31 of [-1, 1]) {
-      const shop = side3(0.28 + 2.78 * s31, 5.04, s31), hall2 = side3(0.19 + 1.485 * s31, 10.04, s31);
+      const shop = side4(0.28 + 2.78 * s31, 5.04, s31), hall2 = side4(0.19 + 1.485 * s31, 10.04, s31);
       sash(m, shop, -1.04, 0.9, 0.82, 1.44, cream3, true);
       sash(m, shop, 1, 0.9, 0.82, 1.44, cream3, true);
       if (s31 > 0) doorway2(m, hall2, 0, 0.16, 5855055);
       else sash(m, hall2, 0, 1.17, 0.59, 0.92, cream3, true);
-      const long2 = side3(-0.11 + s31 * 4, 16.46, s31);
+      const long2 = side4(-0.11 + s31 * 4, 16.46, s31);
       for (const x2 of [-2.71, 0, 2.71]) {
         sash(m, long2, x2, 0.94, 0.96, 1.56, cream3, true);
         sash(m, long2, x2, 3.42, 0.9, 1.19, cream3, true);
       }
-      const wing = side3(1.02 + 3.035 * s31, 23.91, s31);
+      const wing = side4(1.02 + 3.035 * s31, 23.91, s31);
       for (const x2 of [-1.14, 1.14]) sash(m, wing, x2, 0.88, 0.91, 1.46, cream3, true);
       for (const [h, z, dx3] of [[1.53, 0.92, 2.7], [1.29, 3.45, 2.7], [1.22, 5.62, 0.93]])
         sash(m, local(0.11, 11.97, pi3), dx3 * s31, z, 0.91, h, cream3, true);
@@ -90672,9 +91090,9 @@ void main(){
     else if (s31.scituate) {
       const w = tangent(a, 0);
       gable(m, w, 2.38, 2.49, -2, 0.66, 1.41, 8.4, paint5, WOOD2, slate);
-      for (const side3 of [-1, 1]) {
-        const r = w.p(1.19 * side3, 0, 4.41);
-        const f3 = tangent(a + side3 * pi3 / 2, 0), p = f3.p;
+      for (const side4 of [-1, 1]) {
+        const r = w.p(1.19 * side4, 0, 4.41);
+        const f3 = tangent(a + side4 * pi3 / 2, 0), p = f3.p;
         f3.p = (u, z2, d = 0) => {
           const t = p(u, z2, d);
           return [r[0] + t[0], r[1] + t[1], z2];
@@ -92092,12 +92510,12 @@ void main() {
         C02 = P5(fx3, fy2, fz2);
         K02 = [seed2 / 255, 1, 2 * off2];
         const rgb3 = fl & 2 ? RAIL_STEEL : STEEL2;
-        for (const side3 of [-1, 1]) {
-          const o = side3 * off2;
+        for (const side4 of [-1, 1]) {
+          const o = side4 * off2;
           for (let j = 0; j < m - 1; j++) {
             const a = (first + j) * 5, b2 = a + 5;
             const e2 = (k, h) => P5(tp2[k] + tp2[k + 4] * o, tp2[k + 1] - tp2[k + 3] * o, tp2[k + 2] + h);
-            const ym = (tp2[a + 1] + tp2[b2 + 1]) / 2, nx3 = tp2[a + 4] * side3, ny2 = -tp2[a + 3] * side3;
+            const ym = (tp2[a + 1] + tp2[b2 + 1]) / 2, nx3 = tp2[a + 4] * side4, ny2 = -tp2[a + 3] * side4;
             quad(e2(a, y0b), e2(b2, y0b), e2(b2, y1b), e2(a, y1b), D(ym, nx3, ny2, 0), rgb3);
             quad(e2(b2, y0b), e2(a, y0b), e2(a, y1b), e2(b2, y1b), D(ym, -nx3, -ny2, 0), rgb3);
           }
@@ -92656,13 +93074,13 @@ void main() {
         batch4.push(request);
       }
       const copy2 = ({ L: L2, k, s: s31 }, bmp) => {
-        const side3 = S / L2.n;
+        const side4 = S / L2.n;
         try {
           this.game.renderer.copyTextureToTexture(
             new Ae(bmp),
             t,
             null,
-            new C(s31 % L2.n * side3, Math.floor(s31 / L2.n) * side3, L2.i)
+            new C(s31 % L2.n * side4, Math.floor(s31 / L2.n) * side4, L2.i)
           );
           return true;
         } catch (err) {
@@ -94562,7 +94980,8 @@ void main() {
         qn2 === "high",
         params.get("temporal") !== "0",
         params.get("indirect") !== "0",
-        !this.software && params.get("subpixels") !== "0" && (navigator.deviceMemory || 8) >= 6
+        !this.software && params.get("subpixels") !== "0" && (navigator.deviceMemory || 8) >= 6,
+        !this.software && qn2 !== "fast" && params.get("mist") !== "0"
       );
       renderer.setClearColor(0, 1);
       const startScale = this.software || qn2 === "high" || params.get("res") ? this.quality.pr : qn2 === "fast" ? 0.8 : 1;
@@ -96289,7 +96708,7 @@ void main() {
         this.drawTris += weatherDraw + (berth?.triangles || 0) + (mirror2?.triangles || 0) + (this.carProbe?.triangles || 0) + (rear3?.tris || 0);
         if (post3) {
           this.dayPass.finish(cam, U, p.cabin, this.clouds, this.terrain, this.traffic);
-          const resolves = (this.dayPass.accumulating ? 3 : 2) + (saved ? 1 : 0) + (this.dayPass.indirect ? 1 : 0);
+          const resolves = (this.dayPass.accumulating ? 3 : 2) + (saved ? 1 : 0) + (this.dayPass.indirect ? 1 : 0) + (this.dayPass.mist ? 1 : 0);
           this.drawCalls += resolves;
           this.drawTris += resolves;
         }
