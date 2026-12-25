@@ -2707,9 +2707,9 @@
     }
     return done;
   }
-  function worksFloors(usable, record) {
-    if (!(record >= 2)) return 0;
-    if (usable >= 2.9 * record && usable <= 5.3 * record) return Math.min(record, 60);
+  function worksFloors(usable, record2) {
+    if (!(record2 >= 2)) return 0;
+    if (usable >= 2.9 * record2 && usable <= 5.3 * record2) return Math.min(record2, 60);
     return Math.max(1, Math.min(60, Math.round(usable / 4.1)));
   }
 
@@ -8298,6 +8298,64 @@
       if (Math.abs(c2 * dx + s2 * dy) < w && Math.abs(c2 * dy - s2 * dx) < d) return false;
     }
     return true;
+  }
+
+  // src/tree_survey.js
+  var notTree = 31;
+  var surveyTag = 827479123;
+  var surveyStride = 7;
+  var record = (v, p) => v.getUint16(p, true) + v.getUint8(p + 2) * 65536;
+  function readTreeSurvey(bytes2) {
+    if (!(bytes2 instanceof Uint8Array) || bytes2.length < 16 || bytes2.length > 4e6) return null;
+    const v = new DataView(bytes2.buffer, bytes2.byteOffset, bytes2.byteLength);
+    const n = v.getUint32(4, true), total = v.getUint32(8, true);
+    if (v.getUint32(0, true) !== surveyTag || !n || n > 28 * 16 || total < n || bytes2.length !== 16 + n * 12 + total * surveyStride || v.getUint32(12, true) !== checksum(bytes2.subarray(16))) return null;
+    const regions = /* @__PURE__ */ new Map();
+    let p = 16;
+    for (let i = 0; i < n; i++) {
+      if (p + 12 > bytes2.length) return null;
+      const key5 = v.getUint32(p, true), fingerprint = v.getUint32(p + 4, true), count = v.getUint32(p + 8, true);
+      p += 12;
+      if (key5 >= 28 * 16 || regions.has(key5) || !count || p + count * surveyStride > bytes2.length) return null;
+      const start = p;
+      let last = -1;
+      for (let j = 0; j < count; j++, p += surveyStride) {
+        const q = record(v, p), dx = v.getInt8(p + 3), dy = v.getInt8(p + 4), tag = bytes2[p + 5];
+        const kind = tag & 63, diam = bytes2[p + 6];
+        if (q <= last || dx * dx + dy * dy > 84 * 84 || diam > 204 || diam > 0 && diam < 10) return null;
+        if (kind === notTree) {
+          if (dx || dy || diam || tag !== notTree) return null;
+        } else if (kind > 21) return null;
+        last = q;
+      }
+      regions.set(key5, { v, start, last, end: p, fingerprint });
+    }
+    return p === bytes2.length ? regions : null;
+  }
+  function regionSurvey(survey4, rx, ry, bytes2, n) {
+    const rows2 = survey4?.get(ry * 28 + rx);
+    if (!rows2 || rows2.last >= n || rows2.fingerprint !== checksum(bytes2)) return null;
+    const { v, start, end } = rows2, sites = /* @__PURE__ */ new Map();
+    for (let p = start; p < end; p += surveyStride) {
+      const tag = v.getUint8(p + 5);
+      sites.set(record(v, p), {
+        dx: v.getInt8(p + 3) * 0.02,
+        dy: v.getInt8(p + 4) * 0.02,
+        kind: tag & 63,
+        base: tag >> 6,
+        diam: v.getUint8(p + 6)
+      });
+    }
+    return sites;
+  }
+  function streetStems(stems, perm) {
+    if (!stems?.size) return null;
+    const packed = [];
+    for (let i = 0; i < perm.length; i++) {
+      const s2 = stems.get(perm[i]);
+      if (s2) packed.push(i, s2.dx, s2.dy, s2.dh, s2.kind, s2.diam, s2.base);
+    }
+    return packed.length ? packed : null;
   }
 
   // src/green.js
@@ -16087,7 +16145,7 @@ uniform vec4 uApron[${capacity * 2}];
     return best;
   }
   var SILL_CLEARANCE = 0.1;
-  function stepLayouts(F, env, walls, lays, pieces2, steps2, cls, record) {
+  function stepLayouts(F, env, walls, lays, pieces2, steps2, cls, record2) {
     if (!F || !lays || !steps2.length || cls === CLS.ROW && !F.rowSash) return null;
     const tf = (X, Y) => {
       const dx = X - env.mx, dy = Y - env.my;
@@ -16098,7 +16156,7 @@ uniform vec4 uApron[${capacity * 2}];
     const tu = (R2[0] - L2[0]) / W, tv = (R2[1] - L2[1]) / W;
     const onFace = (u, v) => [(u - L2[0]) * tu + (v - L2[1]) * tv, (u - L2[0]) * tv - (v - L2[1]) * tu];
     const sash = F.rowSash ? 0.56 : 0.46, room = sash + 0.14, most = 0.102 * W + 0.08, limit2 = Math.min(4, W * 0.28) + 1e-7;
-    const sill = cls === 1 || cls === 2 ? 0.9 : sash > 0.5 ? 0.85 : 0.82, found = FOUND3[cls], storeys = F.storeys || record;
+    const sill = cls === 1 || cls === 2 ? 0.9 : sash > 0.5 ? 0.85 : 0.82, found = FOUND3[cls], storeys = F.storeys || record2;
     const back = [];
     steps2.forEach((st2, n) => {
       const [s0, d0] = onFace(st2.u0, st2.v0), [s1, d1] = onFace(st2.u1, st2.v1);
@@ -17402,16 +17460,16 @@ uniform vec4 uApron[${capacity * 2}];
     }
     return out;
   }
-  function wallStoreys(cls, eave2, record, rows2 = null) {
+  function wallStoreys(cls, eave2, record2, rows2 = null) {
     const guess = clamp2(Math.round((eave2 - FOUND3[cls] - 0.3) / FLOOR2[cls]), 1, 60);
     const home = isHome(cls);
-    if (cls === CLS.INDUS) return worksFloors(eave2 - FOUND3[cls], record) || guess;
+    if (cls === CLS.INDUS) return worksFloors(eave2 - FOUND3[cls], record2) || guess;
     if (!home && cls !== 6 && cls !== 7 && cls !== 10 && cls !== 11 && cls !== 13) return guess;
     const usable = eave2 - FOUND3[cls] - KNEE2[cls];
     const min = home ? cls === 14 ? 2.5 : 2.3 : cls === 6 ? 2.5 : 2.6;
     const max = home ? 3.9 : cls === 6 || cls === 11 ? 4.6 : cls === 13 ? 6 : 5.5;
     const seen = !rows2 ? 0 : rows2[2].length ? 3 : rows2[1].length ? 2 : rows2[0].length ? 1 : 0;
-    const wanted = Math.max(seen, record);
+    const wanted = Math.max(seen, record2);
     if (wanted >= 1 && wanted <= 63 && usable >= min * wanted && usable <= max * wanted) return wanted;
     if (seen > guess && usable >= min * seen && usable <= max * seen) return seen;
     return guess;
@@ -18220,13 +18278,13 @@ uniform vec4 uApron[${capacity * 2}];
       return edges2;
     };
     const ownStoreys = ({ u0, v0, u1, v1, len: len2, lay }, { um, vm, drop, tops, varies, soffit }) => {
-      const record = lay?.storeys || B[k + 9], lo2 = tops.lo;
-      let eave2 = soffit, lev = wallStoreys(cls, eave2, record, lay?.win);
+      const record2 = lay?.storeys || B[k + 9], lo2 = tops.lo;
+      let eave2 = soffit, lev = wallStoreys(cls, eave2, record2, lay?.win);
       if (drop && !varies && isHome(cls)) {
-        const supported2 = wallStoreys(cls, Math.max(lo2 - y0, 0.3), record, lay?.win);
+        const supported2 = wallStoreys(cls, Math.max(lo2 - y0, 0.3), record2, lay?.win);
         if (lev < supported2 && env.boxOccupied(um + (v1 - v0) * 0.6 / len2, vm - (u1 - u0) * 0.6 / len2))
           lev = supported2;
-        else if (lev < supported2 && supported2 === record && supported2 <= 3 && KNEE2[cls] > 0 && drop <= KNEE2[cls] && mat !== 3 && mat !== 4 && mat !== 7 && !plainRec && !beacon) {
+        else if (lev < supported2 && supported2 === record2 && supported2 <= 3 && KNEE2[cls] > 0 && drop <= KNEE2[cls] && mat !== 3 && mat !== 4 && mat !== 7 && !plainRec && !beacon) {
           const fh = (lo2 - y0 - FOUND3[cls] - KNEE2[cls]) / supported2;
           const head = cls === CLS.CAPE ? 2.1 : 2.22;
           if (fh >= 2.3 && FOUND3[cls] + (supported2 - 1) * fh + head + 0.1 <= eave2) {
@@ -32867,6 +32925,7 @@ ${ribbons}
   var landmarksReady = null;
   var useRoots = false;
   var rootsReady = null;
+  var streetSurvey = null;
   function cityRoots(key5, bytes2, n) {
     rootsReady ?? (rootsReady = fetch(vurl(anchorKey), { signal: AbortSignal.timeout(8e3) }).then((r) => r.ok ? r.arrayBuffer() : null).then((b) => b ? readAnchors(new Uint8Array(b)) : null).catch(() => null));
     return rootsReady.then((regions) => attachRoots(regions, key5, bytes2, n));
@@ -32884,6 +32943,7 @@ ${ribbons}
     setVersions(meta.versions);
     useRoots = !!meta.versions?.[anchorKey] && typeof AbortSignal !== "undefined" && !!AbortSignal.timeout;
     rootsReady = null;
+    streetSurvey = readTreeSurvey(m.treeSurvey);
     world = new World(meta, parts);
     world.mappedEntry = mappedEntry;
     world.walkJoin = walkJoin;
@@ -33201,6 +33261,7 @@ ${ribbons}
           if (magic !== 860181076 && magic !== 876958292) throw new Error("bad tree file");
           const T = dv.getUint32(4, true), n = dv.getUint32(8, true), cn = dv.getUint32(12, true), o1 = 16 + (T * T + 1) * 4, o2 = o1 + T * T + 3 & ~3, o3 = o2 + n * 4;
           reg.trees = { T, off: new Uint32Array(e.buffer.slice(e.byteOffset + 16, e.byteOffset + o1)), mode: e.subarray(o1, o1 + T * T), rec: e.subarray(o2, o3), kinds: magic === 876958292 };
+          if (streetSurvey) reg.trees.survey = regionSurvey(streetSurvey, rx, ry, e, n);
           if (useRoots && treeRegions.includes(rx + "_" + ry)) reg.trees.roots = await cityRoots(rx + "_" + ry, e, n);
           if (cn && e.length >= o3 + 2 * cn * cn) {
             reg.trees.cn = cn;
@@ -34077,7 +34138,7 @@ ${ribbons}
     if (lc) tr.push(lc.buffer);
     postMessage(res, tr);
   }
-  function plants(kind, s2, mx0, my0, reg, cx, cy, cz, out, order, under2, axes) {
+  function plants(kind, s2, mx0, my0, reg, cx, cy, cz, out, order, under2, axes, stems) {
     const p32 = new Float64Array(3);
     const bank = () => reg?.frenchRiver && world._nr.road === reg.frenchRiver && world._nr.reg === reg && world._nr.d < world._nr.hw + 2.5;
     const sp = kind === "trees" ? 8.5 : 30;
@@ -34243,6 +34304,25 @@ ${ribbons}
             cyl(x, y, rh, p32);
             const tip = cyl(topX, topY, rh + tall, []), height = SPECIES[sp2].H;
             axes.set(order.length, tip.map((a, i) => (a - p32[i]) / height));
+          }
+        }
+        const site3 = stems && !root && tr.survey?.get(q);
+        if (site3) {
+          const { kind: kind2, diam, base } = site3;
+          if (kind2 === notTree) {
+            stems.set(order.length, { kind: kind2, diam: 0, base: 0, dx: 0, dy: 0, dh: 0 });
+          } else {
+            const x = topX + site3.dx, y = topY + site3.dy, dx = x - mx, dy = y - my;
+            const lean = Math.hypot(dx, dy);
+            if (lean <= Math.min(0.17 * tall, 0.58 * crown3, 1.7, nn[q - q0] - 1.1) + 0.02) {
+              const rh = world.groundH(x, y, true), g = world.g;
+              const edge = world.nearestRoad(x, y), nr = world._nr;
+              const clear = nr.road >= 0 && nr.reg?.rCls[nr.road] >= 14 ? 1.65 : Math.max(0.56, diam * 5e-3 + 0.31);
+              const u = x - reg.x0, v = y - reg.y0;
+              if (!g.water && !g.glass && g.deck <= -1e8 && g.sdf > 0.75 && edge > clear && Math.abs(rh - h) < 0.53 && !bank() && !byBridge(x, y, rh, 7) && !overMouth(reg, x, y, rh) && !inWall(x, y, rh, crown3) && !inRightOfWay(reg, x, y) && (!reg.streets || !streetsCovered(reg.streets, u, v) || streetsPaving(reg.streets, u, v) > clear) && awayFromBuildings(near, x, y)) {
+                stems.set(order.length, { kind: kind2, diam, base, dx, dy, dh: rh - h });
+              }
+            }
           }
         }
         out.push(
@@ -34453,20 +34533,22 @@ ${ribbons}
     if (kind === "trees" || kind === "clumps" || kind === "under") {
       const order = [], under2 = [];
       const axes = kind === "trees" && reg?.trees?.roots?.size ? /* @__PURE__ */ new Map() : null;
-      plants(kind, s2, mx0, my0, reg, cx, cy, cz, out, order, under2, axes);
+      const stems = kind === "trees" && reg?.trees?.survey?.size ? /* @__PURE__ */ new Map() : null;
+      plants(kind, s2, mx0, my0, reg, cx, cy, cz, out, order, under2, axes, stems);
       const nT = order.length, perm = Array.from({ length: nT }, (_, i) => i).sort((a, b) => order[a] - order[b]);
       const arr2 = new Float32Array(nT * 9 + under2.length);
       for (let i = 0; i < nT; i++) for (let k = 0; k < 9; k++) arr2[i * 9 + k] = out[perm[i] * 9 + k];
       arr2.set(under2, nT * 9);
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, axes: stemAxes(axes, perm), center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 9 }, [arr2.buffer]);
+      postMessage({ type: "scatter", id: q.id, key: q.key, kind, axes: stemAxes(axes, perm), stems: streetStems(stems, perm), center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 9 }, [arr2.buffer]);
       return;
     }
     if (kind === "ftrees") {
       const order = [], s8 = ROOT / 256, n8 = Math.round(s2 / s8);
       const axes = reg?.trees?.roots?.size ? /* @__PURE__ */ new Map() : null;
+      const stems = reg?.trees?.survey?.size ? /* @__PURE__ */ new Map() : null;
       for (let b = 0; b < n8; b++) for (let a = 0; a < n8; a++) {
         const x0 = (ix * n8 + a) * s8, y0 = (iy * n8 + b) * s8;
-        plants("trees", s8, x0, y0, world.regionAt(x0 + s8 / 2, y0 + s8 / 2), cx, cy, cz, out, order, null, axes);
+        plants("trees", s8, x0, y0, world.regionAt(x0 + s8 / 2, y0 + s8 / 2), cx, cy, cz, out, order, null, axes, stems);
       }
       const nT = order.length, perm = Array.from({ length: nT }, (_, i) => i).sort((a, b) => order[a] - order[b]);
       const arr2 = new Float32Array(nT * 10);
@@ -34474,7 +34556,7 @@ ${ribbons}
         for (let k = 0; k < 9; k++) arr2[i * 10 + k] = out[perm[i] * 9 + k];
         arr2[i * 10 + 9] = order[perm[i]];
       }
-      postMessage({ type: "scatter", id: q.id, key: q.key, kind, axes: stemAxes(axes, perm), center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 10 }, [arr2.buffer]);
+      postMessage({ type: "scatter", id: q.id, key: q.key, kind, axes: stemAxes(axes, perm), stems: streetStems(stems, perm), center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 10 }, [arr2.buffer]);
       return;
     }
     if (kind === "decks") {
