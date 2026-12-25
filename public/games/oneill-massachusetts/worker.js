@@ -6082,11 +6082,11 @@
   }
   function highwayBed(reg, lx, ly, main, scratch) {
     const { px, py, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
-    const cell4 = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
-    const end = gstart[cell4 + 1], ids = scratch.ids, ds = scratch.ds, zs = scratch.zs;
+    const cell5 = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
+    const end = gstart[cell5 + 1], ids = scratch.ids, ds = scratch.ds, zs = scratch.zs;
     const caps = scratch.caps;
     let count = 0, lo2 = Infinity, hi2 = -Infinity;
-    for (let k = gstart[cell4]; k < end; k++) {
+    for (let k = gstart[cell5]; k < end; k++) {
       const j = gitems[k], i = segR[j];
       if (rCls[i] > 9 || rEnd[i] || rTun[i]) continue;
       const hw = rHw[i], dx = px[j + 1] - px[j], dy = py[j + 1] - py[j];
@@ -6143,9 +6143,9 @@
     const { px, py, pz, rHw, rCls, rEnd, rTun, rFlags, segR, gitems, gstart, gw } = reg;
     const i0 = main.road, edge = main.d - main.hw;
     if (main.side !== -1 || !(rFlags[i0] & 1) || main.hw < 3.4 || edge < -1.2 || edge > 1.6 || Math.abs(z - main.z) > 5e-3) return z;
-    const cell4 = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
+    const cell5 = Math.floor((ly + RM) / RCELL) * gw + Math.floor((lx + RM) / RCELL);
     let near = Infinity, other = z;
-    for (let k = gstart[cell4]; k < gstart[cell4 + 1]; k++) {
+    for (let k = gstart[cell5]; k < gstart[cell5 + 1]; k++) {
       const j = gitems[k], i = segR[j];
       if (i === i0 || rCls[i] !== rCls[i0] || rEnd[i] || rTun[i] || !(rFlags[i] & 1) || rHw[i] < 3.4) continue;
       const dx = px[j + 1] - px[j], dy = py[j + 1] - py[j];
@@ -11267,9 +11267,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const { x0, y0, gw, gstart, gitems, segR, rCls, rEnd, rFlags, px, py, cum, rStart, rCount } = reg;
     const beginX = mx0 - x0, beginY = my0 - y0;
     const endX = beginX + size, endY = beginY + size;
-    const cell4 = (x) => clamp2(Math.floor((x + RM) / RCELL), 0, gw - 1);
+    const cell5 = (x) => clamp2(Math.floor((x + RM) / RCELL), 0, gw - 1);
     const selected = /* @__PURE__ */ new Set();
-    for (let j = cell4(beginY); j <= cell4(endY); j++) for (let i = cell4(beginX); i <= cell4(endX); i++) {
+    for (let j = cell5(beginY); j <= cell5(endY); j++) for (let i = cell5(beginX); i <= cell5(endX); i++) {
       const a = j * gw + i;
       for (let n = gstart[a]; n < gstart[a + 1]; n++) {
         const q = gitems[n], r = segR[q];
@@ -17861,8 +17861,8 @@ uniform vec4 uApron[${capacity * 2}];
       const h = (i + nv - 1) % nv, ax2 = N3[h * 2], ay = N3[h * 2 + 1], bx = N3[i * 2], by = N3[i * 2 + 1], dt = 1 + ax2 * bx + ay * by;
       if (dt < 0.3) continue;
       const du = (ax2 + bx) / dt, dv = (ay + by) / dt;
-      const meets = (u, v) => Math.abs(roofAt(left.over, u, v) - roofAt(pc.over, u, v)) < 1e-3;
-      if (meets(u0, v0) && (pc.flat || meets(u0 + du * E[0], v0 + dv * E[0]))) joint[i] = [du, dv];
+      const meets2 = (u, v) => Math.abs(roofAt(left.over, u, v) - roofAt(pc.over, u, v)) < 1e-3;
+      if (meets2(u0, v0) && (pc.flat || meets2(u0 + du * E[0], v0 + dv * E[0]))) joint[i] = [du, dv];
     }
     for (const pc of pieces2) {
       const i = pc.i, j = (i + 1) % nv, ts = pc.ts, n = ts.length;
@@ -19592,6 +19592,132 @@ uniform vec4 uApron[${capacity * 2}];
     };
   }
 
+  // src/court_plan.js
+  var SOCCER = 2;
+  var FOOTBALL = 3;
+  var TENNIS = 4;
+  var BASKETBALL = 5;
+  var PICKLEBALL = 8;
+  function areaRect(f2, a) {
+    const r = f2.aRing[a], v0 = f2.rStart[r], n = f2.rCount[r];
+    if (n < 3) return null;
+    const P2 = [];
+    for (let k = 0; k < n; k++) P2.push([f2.ax[v0 + k], f2.ay[v0 + k]]);
+    P2.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+    const cr = (o2, p, q) => (p[0] - o2[0]) * (q[1] - o2[1]) - (p[1] - o2[1]) * (q[0] - o2[0]);
+    const lo2 = [], hi2 = [];
+    for (const p of P2) {
+      while (lo2.length >= 2 && cr(lo2[lo2.length - 2], lo2[lo2.length - 1], p) <= 0) lo2.pop();
+      lo2.push(p);
+    }
+    for (let k = P2.length - 1; k >= 0; k--) {
+      const p = P2[k];
+      while (hi2.length >= 2 && cr(hi2[hi2.length - 2], hi2[hi2.length - 1], p) <= 0) hi2.pop();
+      hi2.push(p);
+    }
+    const H = lo2.slice(0, -1).concat(hi2.slice(0, -1));
+    if (H.length < 3) return null;
+    let best = null;
+    for (let k = 0; k < H.length; k++) {
+      const p = H[k], q = H[(k + 1) % H.length];
+      let ux2 = q[0] - p[0], uy2 = q[1] - p[1];
+      const l = Math.hypot(ux2, uy2);
+      if (l < 1e-6) continue;
+      ux2 /= l;
+      uy2 /= l;
+      let a02 = 1e9, a12 = -1e9, b02 = 1e9, b12 = -1e9;
+      for (const h of H) {
+        const s2 = h[0] * ux2 + h[1] * uy2, t = -h[0] * uy2 + h[1] * ux2;
+        a02 = Math.min(a02, s2);
+        a12 = Math.max(a12, s2);
+        b02 = Math.min(b02, t);
+        b12 = Math.max(b12, t);
+      }
+      const area3 = (a12 - a02) * (b12 - b02);
+      if (!best || area3 < best[0]) best = [area3, ux2, uy2, a02, a12, b02, b12];
+    }
+    if (!best) return null;
+    let [, ux, uy, a0, a1, b0, b1] = best;
+    const sa = (a0 + a1) / 2, sb = (b0 + b1) / 2;
+    const cx = sa * ux - sb * uy, cy = sa * uy + sb * ux;
+    let L2 = a1 - a0, W = b1 - b0;
+    if (W > L2) {
+      [L2, W] = [W, L2];
+      [ux, uy] = [-uy, ux];
+    }
+    return [cx, cy, ux, uy, L2, W];
+  }
+  function fitsPaint(f2, a) {
+    const b = 4 * a;
+    return f2.aBox[b + 2] - f2.aBox[b] <= 250 && f2.aBox[b + 3] - f2.aBox[b + 1] <= 250;
+  }
+  function racquetGrid(sp, L2, W) {
+    const tn = sp === TENNIS, cl = tn ? 23.77 : 13.41, cw = tn ? 10.97 : 6.1, pitchL = tn ? 34 : 18.3, pitchW = tn ? 16.8 : 9.1;
+    const fit2 = (A, B) => {
+      const nl = Math.max(1, Math.round(A / pitchL)), nw = Math.max(1, Math.round(B / pitchW));
+      return [nl, nw, Math.abs(A / nl - pitchL) / pitchL + Math.abs(B / nw - pitchW) / pitchW + 0.05 * (nl - 1)];
+    };
+    const fa = fit2(L2, W), fb = fit2(W, L2), turn = fb[2] < fa[2];
+    const AL = turn ? W : L2, AW = turn ? L2 : W, nL = turn ? fb[0] : fa[0], nW = turn ? fb[1] : fa[1];
+    const sl = AL / nL, sw = AW / nW, k = Math.min(1, (sl - 0.4) / cl, (sw - 0.4) / cw);
+    if (k < 0.6) return null;
+    const hl = cl * k / 2, hw = cw * k / 2;
+    return { tn, turn, AL, AW, nL, nW, sl, sw, k, hl, hw };
+  }
+  function basketSize(L2, W) {
+    const full2 = L2 > 19;
+    const k = Math.min(1, (L2 - 0.6) / (full2 ? 28.65 : 14.3), (W - 0.6) / 15.24);
+    if (k < 0.45) return null;
+    const hl = (full2 ? 28.65 : 14.3) * k / 2, hw = 15.24 * k / 2;
+    return { full: full2, k, hl, hw };
+  }
+  function footballSize(L2, W) {
+    if (L2 < 60) return null;
+    const k = Math.min(1, (L2 - 1) / 109.73), hl = 109.73 * k / 2, hw = Math.min(W / 2 - 0.5, 24.38);
+    return { k, hl, hw };
+  }
+  function soccerSize(L2, W) {
+    if (L2 < 30) return null;
+    return { k: Math.min(1, L2 / 105, W / 68), hl: L2 / 2 - 0.5, hw: W / 2 - 0.5 };
+  }
+  function courtPlan(f2, a, x0, y0, measured2) {
+    if (f2.aKind[a] !== 0 || !fitsPaint(f2, a)) return [];
+    const sport = f2.aSub[a] & 15, material = f2.aSub[a] >> 4;
+    if (![SOCCER, FOOTBALL, TENNIS, BASKETBALL, PICKLEBALL].includes(sport)) return [];
+    const rect2 = measured2 || areaRect(f2, a);
+    if (!rect2) return [];
+    const [ox, oy, ux, uy, L2, W] = rect2, px = x0 + ox, py = y0 + oy;
+    if (!Number.isFinite(px + py)) return [];
+    if (sport === TENNIS || sport === PICKLEBALL) {
+      const r = racquetGrid(sport, L2, W);
+      if (!r) return [];
+      const out = [];
+      for (let i = 0; i < r.nL; i++) for (let j = 0; j < r.nW; j++) {
+        const p = -r.AL / 2 + (i + 0.5) * r.sl, q = -r.AW / 2 + (j + 0.5) * r.sw;
+        const u = r.turn ? q : p, v = r.turn ? p : q;
+        out.push({
+          x: px + ux * u - uy * v,
+          y: py + uy * u + ux * v,
+          dx: r.turn ? -uy : ux,
+          dy: r.turn ? ux : uy,
+          a,
+          sport,
+          material,
+          k: r.k,
+          hl: r.hl,
+          hw: r.hw,
+          len: r.sl,
+          width: r.sw,
+          slot: i * r.nW + j
+        });
+      }
+      return out;
+    }
+    const fit2 = sport === BASKETBALL ? basketSize(L2, W) : sport === FOOTBALL ? footballSize(L2, W) : soccerSize(L2, W);
+    if (!fit2) return [];
+    return [{ x: px, y: py, dx: ux, dy: uy, a, sport, material, ...fit2, len: L2, width: W, slot: 0 }];
+  }
+
   // src/garden_walk.js
   var gardenAngle = 0.343;
   var bridgeX = 215432.95;
@@ -19701,10 +19827,10 @@ uniform vec4 uApron[${capacity * 2}];
       const x = a[2], y = a[3], z = a[4], dx = b[2] - x, dy = b[3] - y, dz = b[4] - z;
       const length2 = Math.hypot(dx, dy);
       if (length2 < 1e-3) return false;
-      const cell4 = Math.floor((x + dx * 0.5) / 8) * 4096 + Math.floor((y + dy * 0.5) / 8);
+      const cell5 = Math.floor((x + dx * 0.5) / 8) * 4096 + Math.floor((y + dy * 0.5) / 8);
       const ranges = [];
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-        const list2 = this.grid.get(cell4 + i * 4096 + j);
+        const list2 = this.grid.get(cell5 + i * 4096 + j);
         if (!list2) continue;
         for (const v of list2) {
           if (v.run === run || v.look !== look || Math.abs(v.dx * dx + v.dy * dy) < 0.991 * length2 * v.length) continue;
@@ -19723,8 +19849,8 @@ uniform vec4 uApron[${capacity * 2}];
         through = Math.max(through, end);
         if (through >= 1 - 1e-6) return true;
       }
-      if (!this.grid.has(cell4)) this.grid.set(cell4, []);
-      this.grid.get(cell4).push({ x, y, z, dx, dy, dz, length: length2, look, run });
+      if (!this.grid.has(cell5)) this.grid.set(cell5, []);
+      this.grid.get(cell5).push({ x, y, z, dx, dy, dz, length: length2, look, run });
       return false;
     }
     place(p, q, t) {
@@ -20528,17 +20654,17 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
       dx /= L2;
       dy /= L2;
       const c2 = clamp2(Math.floor((ey + RM) / RCELL), 0, gw - 1) * gw + clamp2(Math.floor((ex + RM) / RCELL), 0, gw - 1);
-      let meets = false, goesOn = false;
+      let meets2 = false, goesOn = false;
       for (let k = gs[c2]; k < gs[c2 + 1]; k++) {
         const q = gi[k], rj = segR[q];
         if (rj === ri || reg.rCls[rj] > 13) continue;
         for (const pq of [q, q + 1]) {
           if (Math.hypot(px[pq] - ex, py[pq] - ey) > 0.5) continue;
-          meets = true;
+          meets2 = true;
           if (reg.rName[rj] === reg.rName[ri] && reg.rName[ri] > 0) goesOn = true;
         }
       }
-      if (!meets || goesOn) continue;
+      if (!meets2 || goesOn) continue;
       const back = Math.min(7, (cum[b] - cum[a]) * 0.4), hw = paintHw(reg, ri, cum[b] - cum[a] - back);
       for (const side of [1, -1]) {
         for (const c22 of [0.7, 1.2, 1.8]) {
@@ -22199,12 +22325,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
   var A_PLAYGROUND = 5;
   var A_SPACE = 6;
   var S_BASEBALL = 1;
-  var S_SOCCER = 2;
-  var S_FOOTBALL = 3;
-  var S_TENNIS = 4;
-  var S_BASKETBALL = 5;
   var S_RUNNING = 6;
-  var S_PICKLEBALL = 8;
   var S_VOLLEYBALL = 9;
   var S_GOLF = 10;
   var S_SKATE = 11;
@@ -22213,7 +22334,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
   function areaCode(kind, sub) {
     const sp = sub & 15, sf = sub >> 4, G = LC_GROUND;
     if (kind === A_PITCH || kind === A_TRACK) {
-      const court = kind === A_PITCH && (sp === S_TENNIS || sp === S_PICKLEBALL);
+      const court = kind === A_PITCH && (sp === TENNIS || sp === PICKLEBALL);
       if (sf === 1) return G.TURF;
       if (sf === 2) return G.ARTIFICIAL;
       if (sf === 3) return court ? G.COURT : G.ASPHALT;
@@ -22224,7 +22345,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
       if (sf === 8) return G.TRACK;
       if (kind === A_TRACK) return sp === 0 ? G.TRACK : 14;
       if (court) return G.COURT;
-      if (sp === S_BASKETBALL || sp === S_SKATE || sp === S_HOCKEY) return G.ASPHALT;
+      if (sp === BASKETBALL || sp === S_SKATE || sp === S_HOCKEY) return G.ASPHALT;
       if (sp === S_VOLLEYBALL) return 13;
       if (sp === S_GOLF) return G.GREEN;
       if (sp === S_RUNNING) return G.TRACK;
@@ -22286,56 +22407,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     }
     return [lc, lcN];
   }
-  function obb(f2, a) {
-    const r = f2.aRing[a], v0 = f2.rStart[r], n = f2.rCount[r];
-    if (n < 3) return null;
-    const P2 = [];
-    for (let k = 0; k < n; k++) P2.push([f2.ax[v0 + k], f2.ay[v0 + k]]);
-    P2.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    const cr = (o2, p, q) => (p[0] - o2[0]) * (q[1] - o2[1]) - (p[1] - o2[1]) * (q[0] - o2[0]);
-    const lo2 = [], hi2 = [];
-    for (const p of P2) {
-      while (lo2.length >= 2 && cr(lo2[lo2.length - 2], lo2[lo2.length - 1], p) <= 0) lo2.pop();
-      lo2.push(p);
-    }
-    for (let k = P2.length - 1; k >= 0; k--) {
-      const p = P2[k];
-      while (hi2.length >= 2 && cr(hi2[hi2.length - 2], hi2[hi2.length - 1], p) <= 0) hi2.pop();
-      hi2.push(p);
-    }
-    const H = lo2.slice(0, -1).concat(hi2.slice(0, -1));
-    if (H.length < 3) return null;
-    let best = null;
-    for (let k = 0; k < H.length; k++) {
-      const p = H[k], q = H[(k + 1) % H.length];
-      let ux2 = q[0] - p[0], uy2 = q[1] - p[1];
-      const l = Math.hypot(ux2, uy2);
-      if (l < 1e-6) continue;
-      ux2 /= l;
-      uy2 /= l;
-      let a02 = 1e9, a12 = -1e9, b02 = 1e9, b12 = -1e9;
-      for (const h of H) {
-        const s2 = h[0] * ux2 + h[1] * uy2, t = -h[0] * uy2 + h[1] * ux2;
-        a02 = Math.min(a02, s2);
-        a12 = Math.max(a12, s2);
-        b02 = Math.min(b02, t);
-        b12 = Math.max(b12, t);
-      }
-      const area3 = (a12 - a02) * (b12 - b02);
-      if (!best || area3 < best[0]) best = [area3, ux2, uy2, a02, a12, b02, b12];
-    }
-    if (!best) return null;
-    let [, ux, uy, a0, a1, b0, b1] = best;
-    const sa = (a0 + a1) / 2, sb = (b0 + b1) / 2;
-    const cx = sa * ux - sb * uy, cy = sa * uy + sb * ux;
-    let L2 = a1 - a0, W = b1 - b0;
-    if (W > L2) {
-      [L2, W] = [W, L2];
-      [ux, uy] = [-uy, ux];
-    }
-    return [cx, cy, ux, uy, L2, W];
-  }
-  function groundPaint(world2, reg, mx0, my0, s2, cx, cy, cz) {
+  function groundPaint(world2, reg, mx0, my0, s2, cx, cy, cz, court) {
     const f2 = reg.feat;
     if (!f2 || !f2.nA && !f2.st) return new Float32Array(0);
     const out = [], p32 = new Float64Array(3), u3 = new Float64Array(3), WHITE5 = [0.78, 0.78, 0.74];
@@ -22377,16 +22449,17 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     };
     for (let a = 0; a < f2.nA; a++) {
       const kind = f2.aKind[a], sp = f2.aSub[a] & 15;
-      const field = kind === A_PITCH && (sp === S_TENNIS || sp === S_PICKLEBALL || sp === S_SOCCER || sp === S_FOOTBALL || sp === S_BASKETBALL);
+      const field = kind === A_PITCH && (sp === TENNIS || sp === PICKLEBALL || sp === SOCCER || sp === FOOTBALL || sp === BASKETBALL);
       if (!field && kind !== A_SPACE) continue;
       const b = a * 4;
       if (f2.aBox[b + 2] < lx0 || f2.aBox[b] > lx0 + s2 || f2.aBox[b + 3] < ly0 || f2.aBox[b + 1] > ly0 + s2) continue;
-      if (f2.aBox[b + 2] - f2.aBox[b] > 250 || f2.aBox[b + 3] - f2.aBox[b + 1] > 250) continue;
+      if (!fitsPaint(f2, a)) continue;
       if (kind === A_SPACE && surveyPainted(reg, (f2.aBox[b] + f2.aBox[b + 2]) / 2, (f2.aBox[b + 1] + f2.aBox[b + 3]) / 2)) continue;
-      const o2 = obb(f2, a);
+      const o2 = areaRect(f2, a);
       if (!o2) continue;
       const [ocx, ocy, ux, uy, L2, W] = o2;
       if (ocx < lx0 || ocx >= lx0 + s2 || ocy < ly0 || ocy >= ly0 + s2) continue;
+      if (field && court) court(a, o2);
       const X = reg.x0 + ocx, Y = reg.y0 + ocy, vx = -uy, vy = ux;
       const at2 = (p, q) => [X + ux * p + vx * q, Y + uy * p + vy * q];
       const seg = (p0, q0, p1, q1, w) => {
@@ -22412,17 +22485,10 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
         seg(-L2 / 2, W / 2, L2 / 2, W / 2, 0.1);
         continue;
       }
-      if (sp === S_TENNIS || sp === S_PICKLEBALL) {
-        const tn = sp === S_TENNIS, cl = tn ? 23.77 : 13.41, cw = tn ? 10.97 : 6.1, pitchL = tn ? 34 : 18.3, pitchW = tn ? 16.8 : 9.1;
-        const fit2 = (A, B) => {
-          const nl = Math.max(1, Math.round(A / pitchL)), nw = Math.max(1, Math.round(B / pitchW));
-          return [nl, nw, Math.abs(A / nl - pitchL) / pitchL + Math.abs(B / nw - pitchW) / pitchW + 0.05 * (nl - 1)];
-        };
-        const fa = fit2(L2, W), fb = fit2(W, L2), turn = fb[2] < fa[2];
-        const AL = turn ? W : L2, AW = turn ? L2 : W, nL = turn ? fb[0] : fa[0], nW = turn ? fb[1] : fa[1];
-        const sl = AL / nL, sw = AW / nW, k = Math.min(1, (sl - 0.4) / cl, (sw - 0.4) / cw);
-        if (k < 0.6) continue;
-        const hl = cl * k / 2, hw = cw * k / 2;
+      if (sp === TENNIS || sp === PICKLEBALL) {
+        const grid3 = racquetGrid(sp, L2, W);
+        if (!grid3) continue;
+        const { tn, turn, AL, AW, nL, nW, sl, sw, k, hl, hw } = grid3;
         const seg0 = seg;
         const sg = turn ? (p0, q0, p1, q1, w) => seg0(q0, p0, q1, p1, w) : seg0;
         const rc = (p0, q0, p1, q1, w) => {
@@ -22433,7 +22499,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
         };
         for (let i = 0; i < nL; i++) for (let j = 0; j < nW; j++) {
           const pc = -AL / 2 + (i + 0.5) * sl, qc = -AW / 2 + (j + 0.5) * sw;
-          const seg2 = sg;
+          const seg2 = sg, start = out.length;
           rc(pc - hl, qc - hw, pc + hl, qc + hw, 0.07);
           if (tn) {
             const hs2 = 8.23 * k / 2, sv = 6.4 * k;
@@ -22450,13 +22516,13 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
             seg2(pc + kz, qc - hw, pc + kz, qc + hw, 0.05);
             seg2(pc - hl, qc, pc - kz, qc, 0.05);
             seg2(pc + kz, qc, pc + hl, qc, 0.05);
+            court?.paddle?.(a, i * nW + j, start, out.length);
           }
         }
-      } else if (sp === S_BASKETBALL) {
-        const full2 = L2 > 19;
-        const k = Math.min(1, (L2 - 0.6) / (full2 ? 28.65 : 14.3), (W - 0.6) / 15.24);
-        if (k < 0.45) continue;
-        const hl = (full2 ? 28.65 : 14.3) * k / 2, hw = 15.24 * k / 2;
+      } else if (sp === BASKETBALL) {
+        const size = basketSize(L2, W);
+        if (!size) continue;
+        const { full: full2, k, hl, hw } = size;
         rect2(-hl, -hw, hl, hw, 0.05);
         const ends = full2 ? [-1, 1] : [-1];
         if (full2) {
@@ -22477,9 +22543,10 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
           if (inw > 0) arc(hoop2, 0, r3, -tc, tc, 0.05);
           else arc(hoop2, 0, r3, Math.PI - tc, Math.PI + tc, 0.05);
         }
-      } else if (sp === S_SOCCER) {
-        const k = Math.min(1, L2 / 105, W / 68), hl = L2 / 2 - 0.5, hw = W / 2 - 0.5;
-        if (L2 < 30) continue;
+      } else if (sp === SOCCER) {
+        const size = soccerSize(L2, W);
+        if (!size) continue;
+        const { k, hl, hw } = size;
         rect2(-hl, -hw, hl, hw, 0.12);
         seg(0, -hw, 0, hw, 0.12);
         arc(0, 0, 9.15 * k, 0, 2 * Math.PI, 0.12);
@@ -22496,9 +22563,10 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
           else arc(spot, 0, r, Math.PI - t, Math.PI + t, 0.12);
           seg(spot - 0.11, 0, spot + 0.11, 0, 0.22);
         }
-      } else if (sp === S_FOOTBALL) {
-        if (L2 < 60) continue;
-        const k = Math.min(1, (L2 - 1) / 109.73), hl = 109.73 * k / 2, hw = Math.min(W / 2 - 0.5, 24.38);
+      } else if (sp === FOOTBALL) {
+        const size = footballSize(L2, W);
+        if (!size) continue;
+        const { k, hl, hw } = size;
         rect2(-hl, -hw, hl, hw, 0.12);
         const gl = 45.72 * k;
         for (let yd = -50; yd <= 50; yd += 5) seg(yd / 50 * gl, -hw, yd / 50 * gl, hw, 0.12);
@@ -23796,7 +23864,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
   }
   function frontWalks(world2, lc, K, E, gx0, gy0, W, M3, n) {
     const { e, nx: nx2, ny } = E, a0 = M3 - 1 - 3, G = n + 2 + 6, F = new Uint8Array(G * G);
-    let any = false, reach2 = -1, cell4 = -1;
+    let any = false, reach2 = -1, cell5 = -1;
     for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
       const k = (j + a0) * W + i + a0;
       if (lc[k] !== 1 || !(e[k] > -0.3 && e[k] < DEEP2) || K[k]) continue;
@@ -23815,8 +23883,8 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
       if (!far) continue;
       if (far < 100) {
         const c2 = Math.floor((gx0 + x) / 30) * 65536 + Math.floor((gy0 + y) / 30);
-        if (c2 !== cell4) {
-          cell4 = c2;
+        if (c2 !== cell5) {
+          cell5 = c2;
           reach2 = shopReach(world2.coreAt(gx0 + x, gy0 + y));
         }
         if (far > reach2) continue;
@@ -25255,20 +25323,20 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     out[3] = t;
     return true;
   }
-  function scan(reg, state, cx, cy, cell4) {
+  function scan(reg, state, cx, cy, cell5) {
     const { real, bCell, cells } = reg, w = RS4 / cells, x = cx * w, y = cy * w;
-    const stop = Math.min(real.n, bCell[cell4 + 1]), box = [0, 0, 0, 0];
-    for (let id = bCell[cell4]; id < stop; id++) {
+    const stop = Math.min(real.n, bCell[cell5 + 1]), box = [0, 0, 0, 0];
+    for (let id = bCell[cell5]; id < stop; id++) {
       if (!bounds(real, id, box)) continue;
       const l = box[0] - x, b = box[1] - y, r = box[2] - x, t = box[3] - y;
       state.side[id] = (l <= PAD ? 1 : 0) | (r >= w - PAD ? 2 : 0) | (b <= PAD ? 4 : 0) | (t >= w - PAD ? 8 : 0);
       const reach2 = 4;
       if (l - reach2 < -PAD || b - reach2 < -PAD || r + reach2 > w + PAD || t + reach2 > w + PAD) {
-        const wings = state.wings[cell4] || (state.wings[cell4] = []);
+        const wings = state.wings[cell5] || (state.wings[cell5] = []);
         wings.push([box[0] - reach2, box[1] - reach2, box[2] + reach2, box[3] + reach2]);
       }
     }
-    state.done[cell4] = 1;
+    state.done[cell5] = 1;
   }
   function overlapsWing(real, id, wings, box) {
     if (!bounds(real, id, box)) return false;
@@ -25291,11 +25359,11 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const x = cx + dx, y = cy + dy;
       if (!dx && !dy || x < 0 || y < 0 || x >= cells || y >= cells) continue;
-      const cell4 = y * cells + x;
-      if (!state.done[cell4]) scan(reg, state, x, y, cell4);
+      const cell5 = y * cells + x;
+      if (!state.done[cell5]) scan(reg, state, x, y, cell5);
       const mask = (dx < 0 ? 2 : dx > 0 ? 1 : 0) | (dy < 0 ? 8 : dy > 0 ? 4 : 0);
-      const stop = Math.min(real.n, bCell[cell4 + 1]);
-      for (let id = bCell[cell4]; id < stop; id++)
+      const stop = Math.min(real.n, bCell[cell5 + 1]);
+      for (let id = bCell[cell5]; id < stop; id++)
         if ((state.side[id] & mask) === mask || wings && overlapsWing(real, id, wings, box)) ids.push(id);
     }
     return state.ids[own] = ids.length ? Uint32Array.from(ids) : none;
@@ -25568,8 +25636,8 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     const { grid: g, pv } = st2.pave;
     const i = Math.floor((x - g.ox) / g.GC), j = Math.floor((y - g.oy) / g.GC);
     if (i < 0 || i >= g.NX || j < 0 || j >= g.NY) return false;
-    const cell4 = i + g.NX * j;
-    for (let k = g.start[cell4]; k < g.start[cell4 + 1]; k++) {
+    const cell5 = i + g.NX * j;
+    for (let k = g.start[cell5]; k < g.start[cell5 + 1]; k++) {
       const a = g.items[k], b = g.next[a], ax2 = pv[2 * a] - x, ay = pv[2 * a + 1] - y;
       const dx = (pv[2 * b] - pv[2 * a]) * 0.5, dy = (pv[2 * b + 1] - pv[2 * a + 1]) * 0.5;
       const mx = ax2 + dx, my = ay + dy;
@@ -26134,8 +26202,8 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
   function clearWall(x, y, polygon, clearance) {
     const { pts, n, rings } = polygon;
     let inside2 = false;
-    for (let cell4 = 0; cell4 < (rings ? rings.length - 1 : 1); cell4++) {
-      const k = rings ? rings[cell4] : 0, end = rings ? rings[cell4 + 1] : n;
+    for (let cell5 = 0; cell5 < (rings ? rings.length - 1 : 1); cell5++) {
+      const k = rings ? rings[cell5] : 0, end = rings ? rings[cell5 + 1] : n;
       for (let j = k, l = end - 1; j < end; l = j++) {
         const ax2 = pts[2 * j] - x, ay = pts[2 * j + 1] - y;
         const dx = pts[2 * l] - x - ax2, dy = pts[2 * l + 1] - y - ay;
@@ -26153,13 +26221,13 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     for (let j = b - 1; j <= b + 1; j++) for (let i = a - 1; i <= a + 1; i++) {
       if (i < 0 || j < 0 || i >= reg.cells || j >= reg.cells) continue;
       const key5 = i + reg.cells * j;
-      let cell4 = cells.get(key5);
-      if (!cell4) {
+      let cell5 = cells.get(key5);
+      if (!cell5) {
         const list3 = cellBuildings(reg, i, j);
-        cell4 = { list: list3, polys: [] };
-        cells.set(key5, cell4);
+        cell5 = { list: list3, polys: [] };
+        cells.set(key5, cell5);
       }
-      const { list: list2, polys } = cell4;
+      const { list: list2, polys } = cell5;
       if (!list2) continue;
       for (let k = 0; k < list2.length; k += 16) {
         const dx = list2[k] - x, dy = list2[k + 1] - y;
@@ -26658,7 +26726,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     }
     const st2 = kind === "cars" && reg.feat && reg.feat.st;
     if (st2) {
-      const cells = /* @__PURE__ */ new Map(), cell4 = (ci, cj) => {
+      const cells = /* @__PURE__ */ new Map(), cell5 = (ci, cj) => {
         const k = cj * 4096 + ci;
         if (!cells.has(k)) cells.set(k, cellBuildings(reg, ci, cj));
         return cells.get(k);
@@ -26672,7 +26740,7 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
         let homeA = 0, busyA = 0;
         if (reg.nBld) for (let cj = Math.floor((myl - 70 - reg.y0) / 368); cj <= Math.floor((myl + 70 - reg.y0) / 368); cj++)
           for (let ci = Math.floor((mxl - 70 - reg.x0) / 368); ci <= Math.floor((mxl + 70 - reg.x0) / 368); ci++) {
-            const d = cell4(ci, cj);
+            const d = cell5(ci, cj);
             if (d) for (let k = 0; k < d.length; k += 16) {
               if (Math.hypot(d[k] - mxl, d[k + 1] - myl) > 70) continue;
               const a = d[k + 2] * d[k + 3] * Math.max(1, d[k + 9]), c2 = d[k + 6];
@@ -26807,6 +26875,501 @@ vec3 flagWave(vec3 p, vec2 q, float t, float w, float f, inout vec3 n) {
     const st2 = reg.streets;
     return !!(st2 && st2.poles && streetsPainted(st2, mx - reg.x0, my - reg.y0));
   }
+
+  // src/court_hardware.js
+  function shapeStamp(f2, entries2) {
+    let s2 = f2.nA | 0;
+    const add = (n) => {
+      s2 = Math.imul(s2, 31) + (n | 0) | 0;
+    };
+    for (const [a] of entries2) {
+      if (a >= f2.nA || f2.aKind[a] !== 0 || f2.aRings[a] !== 1) return -1;
+      add(a);
+      add(f2.aSub[a]);
+      const r = f2.aRing[a], i = f2.rStart[r], n = f2.rCount[r];
+      add(n);
+      for (let j = i; j < i + n; j++) {
+        add(Math.round(f2.ax[j] * 10));
+        add(Math.round(f2.ay[j] * 10));
+      }
+    }
+    return s2 >>> 0;
+  }
+
+  // src/court_rows.js
+  var courtRows = {
+    20: [1511106500, "AAAA"],
+    24: [2899733725, "EgAAKAAAKQAAMAAAMwAANAAANQAANgAANwAAOAAAPAAAPQAAPgAA"],
+    25: [1752639662, "BAAARQAASwAATAAAUwAAVAAAcAAAsgAAugAAwQAAwgAAxQAA4AAA4AEA4gEA4wEA5AEA5QEA5gEA5wEA6AEA6QEA6wEA7AEA7QEA7wEA8QEA8gEA9AEA9QEA9gEA9wEA+AEA+QEADwIAEAIAEQIAEgIAEwIAFAIAFQIAFgIAFwIAGAIAGQIAHAIAKwIALAIALQIALgIALwIAMQIAMgIAMwIANAIANQIANgIANwIAOAIAOQIAOgIAOwIJPQIAPgIAPwIAQgIAQwIARAIARQIARgIA"],
+    26: [3031471434, "BwAACAAAFgIAWgIAWwIAXAIAXQIAYgIA"],
+    48: [3727917301, "BAAABQAABgAABwAADQAADgAAFQAAHAAAHgAAIAAAIQAAJAAAJwAAKgAAKwAAMgAAPAAAPQAAPgAAPwAAQAAAQQAAQgAAQwAARAAARQAA"],
+    49: [1085537420, "EQAAEgAAEwAAFQAAGgAAHAAAHQAAHgAAQAAAUgAAWAAAWwAAXgAAXwAAcgAAeAAAeQAAfwAAgwAAhAAAhQAAhgAAiwAAZgEAagEAcAEAcQEAcgEAcwEAdQEAdgEAdwEAeAEAeQEAegEAfQEA"],
+    50: [2662920188, "FwAAGQAAHAAAJQAALgAALwAAMQAASAAASQAASgAASwAAYgAAZwAAaAAAewAAfAAAfQAAgAAAJQEAKQEANgEAQQEAbwEAgQEAggEAigEAwwEAxAEAyAEAyQEAygEAywEAzAEAzQEAzgEAzwEA0AEA0QEA0gEA0wEA1AEA1QEA1gEA1wEA2AEA2QEA2gEA2wEA3AEA3QEA4gEA4wEA5AEA5gEA5wEA6AEA6QEA7AEA7QEA8AEA8QEA"],
+    53: [1811749186, "BwAACAAA"],
+    74: [3370006930, "SwAAWgAAYAAAYQAAYgAAYwAAZAAAZQAAZgAAZwAAaAAAaQAAagAAbgAA"],
+    76: [3171394731, "AQAA"],
+    77: [3934726379, "FAAAGgAAGwABJgAAJwAAKQAAKwAAMQAAMgAAOQAAOgAAOwAAPQAAYAAAZgAAbAAAdQAAdgAA4AAA8AAA+gEABQIACQIADAIAHgIAIwIAMgIAPAIAPQIAQAIAQgIAQwIARAIARQIARgIARwIASAIASQIASgIASwIATAIATQIAUAIAUQIAVAIAsgIAvgIAwQIAwgIAwwIAxAIAxQIAxgIAxwIAyQIAygIAywIAzAIAzQIAzgIAzwIA0AIA0QIA0gIA0wIA1AIA1QIA1gIA1wIA2QIA3AIA"],
+    101: [1762593069, "AAAA"],
+    102: [2431706596, "FQAAGAAAGQAAGgAAGwAAHAAAHQAAHgAAJQAAJwAAKwAAUwAAtAAAtQAAtgAAtwAAuQAAugAAuwAAvAAAvQAAvgAAvwAAwAAAwQAANgEANwEAOAEAOQEA"],
+    103: [3277505258, "BAAABwAACAAACQAAEwAAFAAAFQAAGAAAGgABHAAAHQABHwABIwAAJwAAKAAAKQAALAAAOQEAOgEAOwEAPAEAPQEAPgEAPwEAQAEAQQEARQEARgEARwEASAEASQEASgEASwEATAEBTQEBTgEATwEAUAEAVAEAVQEAVgEAVwEAWAEAXgEAXwEAZAEAZgEAZwEAcwEAdAEAfAEBfQEAfgEAfwEAgAEAgQEAgwEAuwEAvAEAvQEA8QEBGQIAHwIAKgIAKwIALAIALQIA"],
+    104: [1396072539, "AQAA"],
+    105: [932972651, "DQAADgAAEAAAGgAAGwAAIAAALgAAOQAARAAAUAAAUwAAWQAAZgAAdQAAdwAAegAAgQAAkQAAqQAASwEAdAEAqgEANAIANQIAOQIAYQIAYgIAuAIA+QIAFAMAWwMA5AMA5QMA6AMAIAQAIQQAZAQAZQQAeAQAeQQAfAQAfQQAfgQAfwQAgAQAgQQAggQAgwQAhAQAhgQAtAQAtQQAMAUAMQUAfwYAgwYFhQYFlwYApwYAqAYAqQYAqgYAqwYArAYArQYArgYArwYAsAYAsQYAsgYAuwYAvAYAvQYAvgYAvwYAwAYA"],
+    106: [2007909294, "EQAAEwAAMAAAMQAAMgAANgAATQAAUAAAUgAAWQAAZQAAZgAAZwAAaAAAaQAAagAAbwAAcQAAcgAAeAAAfAAAfQAAgAAApAAAqwAArQAArgAArwAAsQAAsgAAvgAA0AAA3QAA3wAA4QAA5QAA5gAA9AAA/AAA/wAAHgEAVwEAWQEA1gEAEwIAbwIAcAIAcQIAowIAhwMAjAMAEQQAEwQAJAQAJwQAZwUAEQYAFQYANgYANwYAVAYAYgYAYwYAZAYAjAYAjgYAkAYAkgYAkwYArwYAxAYAxQYAxgYAxwYAyAYAyQYAywYABAcABQcABgcABwcACAcACQcAZgcAbQcAdgcAnwcAogcAowcApAcArQcArgcAwgcADwgAEAgAEQgAFAgAMQgAMggAMwgANAgANQgANggANwgAOAgAOQgAxQkARAoAhwoAtQoAuAoAwwoACQsACwsAHAsALAsAMwsANAsANQsANgsANwsAOAsAOQsAOgsAOwsAPAsAPQsAPgsA"],
+    107: [3894046161, "DAAADgAADwAAEAAAGgAAGwAAHwAAIAAAIQAAIgAAJgAALgAAMgAAPQAAPgAAVwAAZAAA1wAA4QAABwEACgEAOAEAOQEAOgEAOwEAPAEAPQEAPgEAYQEAcQEAewEAhAEAlAEA9wEA+AEA+QEA+gEA+wEA/AEA"],
+    129: [4140659804, "BAAAIgAAJwAAKQAAKgAAKwAALgAALwAAMAAAMwAANAAANgAANwAAOAAAQwAQjQEAjgEAjwEAkAEAmAEAmQEAqgEArgEArwEAswEAtAEAtQEAtgEAtwEAuAEACwMADQMADgMADwMAEAMAEQMASwMAWwMAXAMAXQMAYQMAYgMAZQMAZgMAZwMAaAMA"],
+    130: [2979442948, "GgAAGwAAHAAAHQAAHgAA"],
+    131: [2056097724, "EgAAHAAAHQAAHgAAJQAAKgAALAAAMwAATAAAVwAAZgAAfgAAgAAAgQAAmAAAmQADzQAAzgAA0gAA0wAA1AAA1QAA1gAA1wAA4QAA4gAA4wAA5AAA5QAA8wAA9AAA9QAA9gAAAQIAQQQDQgQAQwQARAQATAQAUAQAUQQAUgQA"],
+    132: [704819934, "AwAADgAADwAAEQAAEgAAGwAAHgAAIQAAJAAAJwAALQAALgAAMQAAMgAANwAATgEAagIAbAIAcgIAcwIAdAIAdQIAdgIAeAIAjQIAjgIAkAIAkwIAlgIAlwIAmAIAmQIAmgIAmwIAnAIAnQIAnwIAogIAowIAtAIAtQIAtgIAvgIAvwIAwQIAHwMAIgMAIwMAJAMAJQMAJgMAJwMAKAMAKQMAKgMAKwMALAMALQMALgMA"],
+    133: [3792736867, "KQAALgAANwAAOAAAOgAAOwAARwAASAAASQAAUAAAUQAAngAAtgAAhgEAhwEArQEAwQEAigIAkAIAkQIAkwIAmAIAmQIAmwIAnAIAnQIAogIAowIApAIAdwMAigMBiwMAjAMAjQMAkQMAqAMAqgMAqwMArAMArQMArgMArwMAsAMA"],
+    134: [799307476, "CgAADQAADwAAIQAAJQAAJwAUKQAARAAAVwAAgQAA+gAA/AAAFgEAVwEAWAEAWQEAWwEAZQEAhgEAhwEAlAEAlQEAnQEAngEAoQEAogEAowEApAEApQEApgEApwEA3wEA4AEAigIAiwIAqgIAqwIArAIArQIArgIAxwIAzAIAzQIAzgIAzwIA0AIAFAMASgMAVwMAWAMAWQMAWgMAXQMAXgMAXwMAYAMAYQMAYgMA"],
+    135: [1384419705, "AgAAHQAAIAAAIgAANQAANwAAPAAAPQAASQAASgAASwAATAAATQAATgAATwAAXgAAXwAAYQAAhgAAigAAiwAAlAAAlwAAmgAA7QAAMAEAMQEAXAEAlQEAsgEAswEAtQEAzAEAzQEACQIAnQIAWwMAXAMAXQMAXgMAXwMAYAMAYQMAYgMAYwMAcAMAcQMAcgMAcwMAdAMAeAMAgQMATwUAXAUAawUAbAUAbQUAbgUAewUA"],
+    136: [3656696404, "HAAAHQAAJQAEJgAEOwAAPQAAhwAAiAAAiQAAigAAkgAAugAAxwAAzAAAzQAA5wAA6AAABwEAKQEANQEANgEANwEAQwEASgEAFwUAGAUAGQUAHAUAIwUAQQUAQgUASwUATAUATQUATgUATwUAUAUAUQUAUgUAUwUAVAUAVQUAVgUAVwUAWAUAWwUAXAUAXQUAXgUAXwUAYAUAYQUAYgUAYwUAZAUArQUA"],
+    137: [860483328, "TwAAbgAAbwAAcQAAcgAAfQAAfgAAgAAAhAAAigAAjwAA7gAAEgEAKgIALgIALwIAMAIAMQIAMgIAMwIANAIANQIAOgIAOwIA6wMAGQQAGgQAGwQAHAQAHQQAHgQAHwQAIAQAQQQAQgQAQwQARAQARQQARgQARwQASAQATgQAUgQAUwQAVAQAVQQAVgQAVwQAWAQAWQQAWwQAXAQAXQQAXgQAYgQAZAQAZQQAZgQAZwQAaAQAaQQAagQAawQAbAQAcQQA"],
+    138: [1163168670, "BQAABgAACwAADQAAEQAAEgAAEwAAFAAAFgAAFwAAGQAAJAAAcgAAiQAAjQAAjgAAuwAA7wAAXQEAXgEAXwEAYAEAYQEAYgEAYwEAZAEAZwEAaAEA"],
+    156: [3043516232, "CQAAEQAAEgAAogAAowAApAAApQAApgAApwAAqAAAqQAAfwIAgQIAggIAgwIAhAIAhQIF"],
+    157: [2247005926, "HQAAHgAAIwAAJwAAKAAAKQAAZAAAZQAAZgAAawAAbAAAcQAAcwAAdAAAdQAAeAAAfAAAfgAAfwAAhwAARAEARQEAZgEAZwEAaQEAagEAawEAegEAewEA"],
+    158: [452338849, "HAAAHQAALwAAMAAAMQAAMgAAMwAANAAANwAAOQAA"],
+    159: [3276392839, "BgAAnwAAoAAAoQAAogAAowAApwAA"],
+    160: [4204730603, "CQAAPAABPQAAPgAAPwAAUAAJ"],
+    161: [2387768713, "DwAAFQAAFgAAHQAAHwAAIgAAIwAAJAAAJwAAxAAAigEAZgIAZwIAaAIAaQIAagIAawIAbAIAbQIAbgIAbwIA"],
+    162: [2810407032, "CAAAHAACHQACIwADJwAAEgECFgEAFwEAGAEAGQEAGgEAGwEAHAEAHQEA"],
+    164: [3345304370, "BwAACAAAEQAAEgAAEwAAFQAAJQAAJgAA"],
+    165: [1435397768, "KgAALQAASAAASQAASgAAVwAAYgAAcgAAdQAAhQAAhgAAhwAAsgAA2wAA3AAA4gAA4wAA5AAA5QAAhwEAiAEAjQEAjgEAjwEAkAEAkQEAlAEAlQEAlgEAlwEAmAEAmQEAmgEAmwEAnAEAngEAnwEAoAEAoQEApAEApQEApgEApwEAqAEAqQEAqgEA"],
+    166: [2379288598, "CgAACwAADAAADQAAEQAAFQAAIAAAJAAAJgAAJwAAKQAAOAAAOgAAPQAAUAAAXAAAXwAAYAAAZQAAZwAAdAAAdQAAgAAAgQAAggAAiAAAkwAAlAAAqQAArwAA"],
+    184: [1994645541, "CwAADAAAEgAAEwAAFAAAFQAAFgAAFwAAGAAAGQAAGgAAGwAAIgAAKAAAKwAUNwABOAAB7QAA7gAA9QAA9gAA+wAA/AAA/QAA/wAJBQEABgEABwEACAEACQEACgEASAMATwMAUAMAVAMAVgMAegMAogMApwMArAMArQMArwMAtQMAtgMAggUAgwUAhAUAhQUAhgUAhwUAiAUAiQUAjgUAkQUAkgUAlQUElgUAlwUE"],
+    185: [1461293998, "DQAAEAAAEQAAFQAAFgAAHwAAIQAAIgAAJgAAKAAAKQAAKgAAKwAALAAALQAALgAALwAAMAAAMQAAMgAAMwAANAAANQAANgAANwAAOAAAOQAAOgAAOwAAPAAAPQAAdgEQdwEAhQEAmgEArQEA"],
+    186: [2887057325, "CgAAEQAAGQAAGgAAGwAArgAAtwAAuAAAuQAAugAAvAAAJAEAKQEAMwEANAEAIQIA6gIA6wIA7AIA7QIA7gIA7wIA8gIA8wIA9AIA9QIA9gIA9wIA+AIA+QIARAMA"],
+    187: [4076377595, "EgAAEwAAFQAAJQAAMwAErgAA2gEA2wEA"],
+    188: [1462667252, "JAAAJQAAJwAAKAAAKQAAKgAAKwAALAAALQAAMAAAMQAANgAANwAAOAAAOgAARQAARgAASwAATAAAAQEABQEABgEABwEACAEACgEADwEAEQEAEgEAIgEAIwEAJAEAJgEAJwEAtAEJtQEJtgEA"],
+    189: [517210855, "DQAADwAAGgAAHAAAiwAAmAAAnwAAoAAArAAArQAAsgAAtgAAuwAAvAAAvwAUjQEAkAEQkwEUmAEAyQMAygMA7wMAiQQAigQAiwQAjAQA5wUA6AUA7QUA7gUA7wUA8AUA8QUA9QUA9wUA+AUA+QUA/QUA/gUAAAYAAQYAAgYAAwYABAYABQYABgYABwYACAYAEwYJLgYALwYANAYANQYA"],
+    190: [2683551448, "BAAABQAABgAABwAA"],
+    193: [3306522943, "JAAAJwAAKAAAKQAAKgAAKwAASQAAUQAAVgAAXQABZwAAaQAAcQAAcwAAdQAAhAAAlgAAlwAAmAAApAAApQAApgAApwAAqAAAqQAArgAAsQAA"],
+    194: [3036702589, "BQAABgAEDQAADgAADwAAEAAA"],
+    199: [2471461593, "AwAA"],
+    200: [1719558735, "AwAA"],
+    202: [2751853581, "HwAAIwAAJAAA0AAA"],
+    203: [3912800009, "DAAAEQAAEgAAFQAAFwAEGQAAIwAANAAANQAENgAANwAAOAAEOgAAOwAEPAAEPQAEPgAEPwAEQAAEQQAEQwAERQAA2QAA8gAAfQIEgAIAHAMAHQMAHgMAHwMAIAMAIQMAJwMAPAMEPQMEPwMEvQMAvgMAwQMAbgQA"],
+    204: [2154714908, "FwAENAAA9gAE9wAE+AAE+QAEAQEEAgEEAwEEBAEEBQEEBgEEBwEECAEECQEECgEECwEEDAEEDQEEDgEEFAEAGQEA"],
+    206: [3110467649, "AwAABAAA"],
+    208: [76448728, "AgAABgAACAAJDgAAEAAAIQAAIwAAJgAAKAAALQABMAAAQAAAQwAARAAARQAARgAARwAASAAASQAASgAAWAAAWgAAWwAAXAABXQABYAAAYQAAtgAAtwAAuAAAuQAAugAAuwAAvAAAvQAAvgAAxwAA"],
+    210: [3908304192, "AgAAAwAAFAAAFwAAIAAAIQAAIgAAIwAAJAAA"],
+    211: [2652321090, "AQAAEAAAFAAAFQAAGwAAHAAAHQAAtgAAtwAAuAAAAQEABQEABgEACAEA"],
+    212: [3644332922, "FQAAGAAUGQAAGgAAGwAAHAAAIAAAKAAAKQAALAAALQAAMwAAQAAAgAAAgQAAggAAgwAAhQAAhgAAmQAAmgAAmwAAnAAAnQAAngAApgAEpwAAqAAErQAArgAAsgAAuwAAwAAAwQAAxgAAxwAAyQAAygAA0QAA0gAA7QAAPAMARwMASAMA"],
+    213: [3886544868, "BAAAFAAARQAQRgAARwAASAAASQAASgAASwAAVAAAVQAABQEABwEACAEACQEACgEACwEADAEADQEAEQEAEgEAEwEAFAEAFgEAFwEAGAEAGQEAGgEAGwEAHAEAHwEAIAEAKwEAMAEANAEASQEASgEAzAIA3QIA4QIA4gIA4wIA5AIA5QIA5gIA8QIA8wIA+AIA+QIA+gIA"],
+    214: [3518590596, "CQAACgAACwAAEwAAIAAAIwAAJAAAJQAAJwAAPAAAPQAAPgAAQQAARQAARwAASAAASQAASgAASwAATQAAUgAAVQAAaQAAbwAAcAAAjgAAkQAAkgAAkwAAlQAArwAEtQAAtgAAtwAAuAAAuQAAvAAAwAAAwQAAwgAAxQAAyAAJzgAAzwAA0AAA0QAA0gAA0wAA1AAA4AAA4QAA4gAA4wAA5AAA5QAA5gAAJAMAJgMAOAMAOQMAOgMAOwMAPAMAQgMAQwMARAMARQMARwMA"],
+    215: [3890576921, "CQAACgAAFQAAKAAAKgAAfQAAfgAAfwAAgAAAgQAApQACpgACqQACrQAArwAAsAAAswAAugAAuwAAxAAAxQAAzAAAzQAAzgAAzwAA0AAAxwEAyAEA"],
+    216: [3449131736, "JQAALAAAMwAAQAAARQAASAAAUwAAVAAAVQAAVgAAWgAAXAAAXQAAYAAAYQAAYgAEYwAAZQAAZgAAZwAAaAAAdAABfwAAgAAAgQAAigAAiwAAjAAAjQAAjgAAjwAAkAAAkQAAkgAAkwAAlAAAlQAAlgAAyQAAygAApwEAqAEAqwEArAEArQEArgEArwEAsAEAsQEAsgEAtQEA"],
+    217: [3197689247, "EAAEEQAAEgAAKwAALwAAMAAAVgAAVwAAWAAAWQAAWgAAWwAAXAAAXgAAdwAAeAAAeQAAegAAewAAfAAAfwAAHAEBHQEAHgEAHwEAIAEAIQEA"],
+    220: [3849347675, "awAAFwECKwEAOQEAOgEAOwEAPAEA"],
+    221: [2629483290, "DwAAEAAAEQAAEwAAGAAAJQAAJwAAYQAAcgAAcwAA"],
+    225: [372892628, "BwAACAAACgAADQAADgAADwAAEAAAEQAAEgAAEwAAFAAAFQAAFgAAFwAAGAAAGQAAGgAAHgAAHwAAIAAAIQAAIgAAIwAAKwAA"],
+    226: [1972968994, "CQAAFgAAKAAAKQAAKgAAKwAALAAALQAALgAA"],
+    227: [2052833645, "BgAACAAACwAADAAADQAADgAA"],
+    228: [1686868142, "AwAABAAABQAA"],
+    230: [1133164877, "BQAACAAACQACDAAAEAAAFQAUGAAAMQAANwAA+QAA+gAA+wAA/AAA/QAA/wAAOwEAmwEAogEApQEApgEApwEAqAEArAEArQEADgICEQIAKgIAKwIALAIALQIALgIAMAIAawIEbAIEbQIEbgIEbwIEcAIEewIAfwIAyQMAygMAywMAYAQAYQQAYgQAYwQA2gQA2wQA5gQE5wQE6AQE6QQE6gQE6wQE7AQE7QQE"],
+    231: [2900611929, "CAAACQAACgAACwAADAAADQAADgAAGQAAGgAAGwAAHAAAHQAALAAANgAAOgAAUwAAVgAAYQAAYwAAkgAAmAAAmgAEzAAE1gAA6AAA6QAA6gAA6wAA7gAA7wAA8AAA8gAA8wAA9AAAEAEEFAEDHAEAHQEAnQEAnwEA6AEA6QEA6gEA8wEAOQIAqAIAtQIA5QIA6QIA9AIARgMERwMESAMESQMESgMETQMAUwMAVAMAVQMAVgMAVwMAcwMAjgMAqwMA8wMA9AMA9QMA9gMA/gMADAQLDQQDHAQAHQQAHgQAHwQAIAQAIQQAIgQAIwQAJAQAJQQAJgQAJwQAKAQAKQQAKgQAuAQAugQJxAQAyAQAygQAywQAzAQAzwQA1AQA1QQA1gQA1wQA2AQA2QQA5QQBlwUDmAUAmQUAmgUAmwUAoAUArQUA8QUA9AUA9QUA/QUBBAYABwYACgYADAYAEAYAEQYAEwYAGwYAJAYAOQYARgYARwYAVAYAVQYAVgYAVwYAWAYAWQYAWgYAWwYAbAYAbQYAbgYAbwYAcAYAcQYAcgYAcwYAdAYAdQYAdgYAdwYAeAYAeQYAegYAewYAfAYAfQYAfgYAfwYAgwYAhAYAjgYAjwYAkAYAkQYAkgYAkwYAlAYAlQYAlgYArgYArwYAswYAywYA"],
+    232: [2600812400, "BQAABgAABwAADAAADwAAEgAGMAAAMQAGOgAAPwAAQAAARQAAVwAAWAAAWQAAXQAAXgAAZAAAZwAAaAAAaQAAbwAAcQAAcgAAcwAAdAAAdQAAdgAAdwAAeAAAegAAewAAfAAAfQAAiQAAigAAuAEBowIAqwIAuwMUvAMGvQMGvgMGvwMGwAMGwQMGwgMG9wQA+AQA+QQA+gQA+wQA/AQAAgUGAwUGBAUGBQUGBgUGBwUGEQUAGAUAHQUAIwUAJwUAKAUAKQUAKgUAKwUALAUALwUAMAUAMQUAMgUAMwUAOAUAPQUAPgUAPwUAQAUA"],
+    233: [3974717061, "AQAABwABEQAAFgAAFwAAGAAAKQAAKgAA"],
+    234: [2559309897, "DQAEDgAAEgAAHQAAHgAARQAAaAAAaQAAawAAbAAAbQAA"],
+    235: [204241437, "CAAACQAAHAAAIQAAKAAASgAAUAAAUQAA+gAA+wAAMAEAMQEAMgEAMwEANAEANQEAmgEJngEAnwEAoAEACwIADAIA"],
+    236: [2362863198, "AAAAAQAABwAAEwAEJAABQgAAQwAARAAASgAAbQABcQAAcgAAcwAAdAAAdQAA1QAA2wAA+gAAAQEEAgEEAwEECAEADwEAGgEAGwEAHgEAJAEAJQEAJwEAKAEAKQEA"],
+    237: [113826987, "DgAAVAEAXwEAZgEAZwEAbAEAbQEAbgEAbwEAcAEAcQEAdgEAdwEAfgEAfwEAjgEA"],
+    238: [375239513, "DQAADgAAOAAAOQAAOgAAOwAARAAARQAARgAARwAASAAATAAAUQAAVQAAhwAAjgEAkwEAlAEAmAEAoAEAoQEAogEAowEApAEApgEAqgEAqwEAsQEJvgEAvwEAwQEAxgEAxwEAyAEA3wEAEQIAKgIAKwIAOAIA"],
+    239: [4131883388, "EgAAEwAAHwAAIAAAIQAAMQAAOgAAOwAAhwAAiAAAiQAAswAA4gAA/wAABQEABgEABwEACwEAFAEAGQEEIAEAKgEAKwEALwEAMAEAMQEAMgEAMwEAPQEAPgEAQQEANgIJNwIJQwIARAIASgIASwIATAIATQIATgIATwIAUAIAUgIAUwIAVAIAVQIAWQIAWgIAWwIAXAIAXQIAXgIAawIAIQMAgQQBggQBgwQEhAQEhQQEhgQEhwQEiAQEiQQEiwQEjAQAjQQAqQQA"],
+    240: [3069002845, "BgAGCAAAKQAAPQAAPwAARQAARgAARwAASAAASQAASgAASwAATAAATQAAXQAAZQAAbAAAbQAAbgAAeQAAhwAAiAAAqAAAqQAAqgAAwwAAxAAAxQAAGgEAJAEAJQEBKwEAaQEAagEAdAEAdQEAewEAgAEApAQApQQApgQAqAQAqQQAqgQASQUASwUA"],
+    241: [3132591091, "EAAAHQAAJQAAJwACLQAALgAAOgAAOwAAQQAAQgAASgAATAAATgAATwAAUAAAUQAAVwAAWAAAWQAAWwAAYAAA8wAA+QAA+gAA+wAA/AAAAgEABwEACAEACQEA7QEA7gEA7wEA8AEA8QEAHQIAHgIAJQIANQIAUgIAUwIAVAIAVQIAVgIAZAIAZwIAaAIAaQIAagIAawIAbwIAcAIAhAIAhgIAnwIAwgIAxAIABAMAKQMBUAMAgAMAlQMAlgMAmAMAnAMAtgMCtwMCuAMCuQMCugMCuwMHvwMALgUAtAcAtQcAtgcAtwcAuAcAugcAuwcAvAcAvwcAwAcAnQgAGgkAGwkATQkATgkATwkAUQkAgAkAgQkAggkAgwkAhgkAhwkAiAkAiQkAigkAiwkAJQoAKwoAMAoAMQoA"],
+    242: [4073747970, "DQAADgAAEwAAJQAALAAAOgAASwAATAAATQAAWQAAawAAbAAAbQAAcAAAdAAAeAAAeQAAegAAewAAfAAAfwAAgQAAggAAgwAAiAAAkwAAlAAAswAAtAAAtgAAuQAA8QAABQEAJgEAJwEAKgEALQEANAEANgEATwEDXgEAXwEAYAEAfwEAgAEAhAEApwEAqAEAqQEAqgEAqwEANgIANwIAWAIAZQIAZgIAZwIAaAIA6AIB6QIBAQMAxQMA3wMA4AMA/wMAAAQAAQQAAgQAAwQADAQAHgQAQwQA"],
+    243: [1162042455, "aAAAawAAewAAfAAAfQAAhQAAmQAAmgAApQAA3QAA3gAA3wAA4AAAHwEAIgEQIwEQKAEAKQEALwEQmQEJtwEAuQEAugEAJQIAJgIAJwIAKAIAKQIAKgIALwIANAIANQIANgIAOAIAOQIAOgIAOwIAPAIAPQIAPgIASgIASwIATAIATQIATgIATwIAVgIAVwIAWAIAWQIAWgIAaQIAagIArwIA2wMA3AMA4gMA4wMA5AMA5QMA5gMA5wMA6AMA6QMA6gMA6wMA7AMA7QMA7gMA7wMA8AMA8QMA8gMA8wMA9AMA9QMA9gMA9wMA+AMA+QMA+gMA+wMA/AMACgQA"],
+    244: [1750993489, "EQAAMAAAMQAAMwAQNAAQNQAAOgAAPQAAPgAAPwAAQAAAQQAAQgAAQwAAuQAAugAAvQAAvgAAvwAAxgAAxwAAyAAAygAAzwAA1QAA1gAA3QAA3gAAhwEAiAEAjQEAlQEA"],
+    245: [2183464328, "CgAADAAADQAADgAAEgAAEwAA"],
+    248: [2824088951, "AgAAAwAAEAAANgAANwAAOAAAOQAAOgAAOwAAPAAA"],
+    253: [3457295946, "BAAABwAADAAADgAAEQAAEgAAFAAA"],
+    254: [3577557437, "GQABGwAAHAAALAAAPAAAPQAAQgAAUwAAVAAAVQAAVgAAVwAAWAAAWQAAWgABWwABXAABYwAAZAAAZQAAZgAAZwAA+AAA/AAA/QAAAQEAAgEAAwEABAEABQEABgEABwEACAEACQEACgEA"],
+    255: [2663625615, "AAAAAQAACwAAGQAAGgAAGwAAHAAAHQAAHgAAHwAAIAAAIQAAIgAAIwAAJAAAJQAAKQAA"],
+    256: [3342369765, "AQAAAgAABwAACgAACwAADAAADQAADgAADwAA"],
+    257: [891242701, "AgAA"],
+    258: [1271107169, "AQAAAgAAHgAAIwAAmgABoAAAoQAAogAAsQAAsgAA"],
+    259: [256537250, "DwAAEAAAGAAAIAAALgAAOQAARAAASwAATQAAUAAAWQAAXgAAXwAAYAAAYQAAYgAAYwAAmwAAnAAAnQAAngAAnwAAzAAAzQAA0wAAigEBlAEAmgEAmwEAnAEApAEApQEApgEApwEAqAEAqQEAqwEArgEArwEAtAEAtQEAzAEA1QEA2gEA2wEA5gEAfQIAvgIAHgMAxwMAyAMA+gMAOQQAfQQAfgQAgAQAhAQAzgQA0AQA0wQE1AQE1QQE1gQE1wQE2QQA2gQA4AQA4gQABwUACAUACQUACgUACwUANgUANwUAnAYA1wYA2gYA4AYA4gYB5gYA5wYA7AYA7QYA7gYA7wYA8AYA8QYA8gYA8wYA9AYA9QYA9gYA9wYA+AYA+QYA+gYA/QYEAgcAAwcABAcABQcABgcABwcACAcACQcACgcACwcADAcADQcADgcADwcAEAcAEQcAEgcAEwcA"],
+    260: [1065111877, "BAAABgAAEQAAGgAAGwAAHAAAHQAAJwAAKwAALgAALwAAMAAAMQAAMgAAQAAAQQAAQgAAQwAARAAASwAATAAAVQAA1AAA1wAA2AAA2QAA2gAAbwEAcAEAgAEAgQEAggEAgwEAhAEAmwEArwEAuQEAugEAWAIAWgIAWwIAYwIAZAIAZgIAZwIA"],
+    261: [1391616408, "AgAAGQAEHwAEKAAAKgAAMAAAOwAATwAAVgAJcAAA4AAA4QAA4gAA4wAA5AAA5QAA"],
+    262: [55128846, "BQAABgAADQAADgAADwAAEQAAJQAAKQAAKwAAMgAATgAATwAAUAAAUQAA"],
+    263: [655972611, "AgAABQAABgAALgAAMwAANQAAQgAAQwAARAAASgAATwAAUgAAYgAAdgAAiAAAiQAAjwAAkAAAlQAAmgACmwACnAACnQACngAC"],
+    264: [136488530, "IQAAJwAEQAAARgAAUAAAVQAAcAAAfAAEfQAAfwAAgAAAigABiwAAsAAAtQAEyAAAyQAAygAB0gAAwgEAwwEAxAEAxQEACgIECwIEDAIEDQIEDgIEDwIEHQIAIQIAIgIAIwIAJAIAKwIJLQIELgIELwIEMAIERQIATQIAZQIAuAIAuQIAugIAuwIAvAIAvQIAyAIAyQIAygIA"],
+    265: [2642515240, "FAAAFQAAFwAAGwAUJgAALgAARQAAXgAAXwAAZwAAaAAAawAAcAAAeQAAAAEACwEADAEAGQEAHgEAJwEAKAEALgEAMgEAOQEAPAEAQgEATgEATwEAUgEAYwEAZAEAZQEApAEA1wEAAAIABQIAMgMAOgMAeAMAsAMAzwMA6AMA6QMA8QMANQQAZQQAZgQAZwQAaAQAbAQAbQQAdgQAeAQAeQQAegQAewQAfAQAfgQAfwQAgAQAgQQAggQAgwQAhAQAhQQAhgQAhwQAiQQAigQAiwQAjAQAjgQAjwQAkAQAsAQAtwQAwgQAxQQA0gQA2gQJ3QQAVAUAVQUAmQUAxgUAMAYAMQYAYQYAnwYApAYBsgYAtwYAywYA8QYAGwcAPgcAQQcAQgcAvAcAyAcA4gcAcAgAqAgAqQgArQgAwggAwwgAxAgAxQgAxggAxwgAyAgA0AgA0QgA"],
+    266: [2869059678, "CwAWEwAAFQAAFwAAPQAAPgAAPwAAQAAARgAARwAA3wAA4AAA4QAA6wAA7AAAAgEAagEAzgEAKwIWWwIAbgIAbwIAcAIAcQIA"],
+    267: [270943259, "EwAAIAAAIQAAIgAALAAAMwAANgAAWAAAZwAAaAAAbgAAggAAhQAAhgAAiAAAiQAAigAAiwAAjAAAjQAAkQAAlQAAnwAAoAAAoQAAogAAowAApAAFpQAF1AAG3QAU3wAA4AAA6AABBQEACAEACgEADAEAJwEA0AEA0QEA3QEA5gEA6gEJ6wEA7AEA8AEA8QEA8gEA8wEA9AEA9QEA9gEA9wEA+AEA+QEA+gEAAwIJBAIJBQIJBgIJBwIACAIAHAIAHQIA"],
+    268: [2700026459, "BQAACQAAEAAAHAAAHQAAHgAAIAAAMQAAMgAAPwAAQwAARAAAUgAEWAAAWQAAWgAAZQAAbAAAbQAAbgAAbwAAcAAAuwAAvwAAwAAAwQAAwgAAzwAA0gAA0wAA1AAA1QAA3QAA3gAA3wAA4gAE4wAE5AAE5QAE5gAE6QAA6gAA6wAA8AAA+gAA+wAA/AAACwEADAEADQEADgEADwEAEAEAEQEAEgEAEwEAIQEAIgEAMQEASwEA"],
+    269: [3471242696, "AgAACwAUDQAHGQAAIQAGLQAALgAAPwAAQAAARgAAjAEAjwEAkAEAkQEEkgEAmwEAnAEAnQEAngEBowEArgEArwEAsAEAsQEAsgEAvQEAvwEAwwEAyQEAygEAywEA0wEA5QEA+QEAMQIAMwIAgAIAggIJgwIAhAIAhgIAhwIAiAIAiQIA0gIA1QIA2AIA3gIA3wIA4AIA4QIA5wIABwMACwMADAMADQMAEQMAEgMAEwMAFAMAFQMAFgMAFwMAGgMAHQMAHgMAHwMAzQMAzgMAzwMA0AMA0QMA0wMA1AMA1QMA1gMB2wMA3AME3QME3wMA4gMA4wMA5AMA5QMA5gMA5wMA6AMA6QMA6gMA6wMA7AMA7QMA7gMA7wMA8AMA9AMA9QMA9gMA9wMA+QMA+gMA+wMAHAQAHQQAHgQASAQAfQQAfgQAfwQAjAQAjQQAjgQAjwQAkAQAkQQAlAQAlQQAoAQApwQAqQQAqgQAsQQAPAUAPQUAQgUAQwUARAUASAUAUwUAXgUAXwUAYAUAYwUAZAUAZQUAaQUAagUAawUAcwUGhAUAhgUAhwUAiAUAkwUAlgUAlwUAmwUAngUAowUApAUAqQUH3AUA4gUAcwYAdAYA+gcA+wcAewgAmQgGmggGoAgGoQgGtAgEvwgAzwgA8ggE8wgE9AgE9QgA9ggA9wgA+AgA+QgA+ggAHgkAPgkAlQkApgkApwkA"],
+    270: [1947883746, "AAAAMwAAPwAAiwAAjwAEkwAAlAAAmQAApQAApgAApwAAqAAAqQAAqgAAuQAAxwAAyAAAyQAAygABywAAzAAAzQAAzwAA0AAA2gAA2wAA9QAA+QAA+wAA/AAA/QAAFwEAGAEAGQEAGgEAGwEAHQEAHgEAHwEAKAEALQEANgEAOwEAVwEAYAEAYQEAYwEAZAEAbAEAbQEAcwEAdAEAdQEA+wEAxQIAxgIAxwIAyAIAywIA3gIA3wIA4AIA4QIA4gIA4wIA7gIA7wIA8AIA8QIA8gIA8wIA8gMA9AMA9QMA9gMA9wMA+AMA+QMA+gMA+wMA/AMA/gMA/wMAAAQAAQQABAQABQQABwQACAQAEgQAOAQAOQQAPAQApwQAqAQAqQQAugQAuwQAvAQAvwQAwwQAxQQAxgQAzwQA5gQA5wQA6AQA6QQA6gQA6wQA8gQA8wQA9gQA9wQA+wQA/QQJ/gQB/wQBAQUAAgUAAwUABAUABQUACQUACgUACwUADAUADQUAEAUAEQUAEgUAEwUAFAUAFQUAHQUAHgUAHwUAIAUAIQUAPgUAQwUARAUARQUARgUARwUASAUASQUASgUA0AUA0QUA0gUA0wUAbAYAbQYAbwYAeAYAggYAmAYAnAYGtQYAuAYAuQYAugYAvgYAvwYAxAYAxwYAyAYA3QYA3wYA"],
+    271: [2768605667, "fQAAgAAAFAEAHwEANAEAWQEAiAEAiQEAigEAiwEAjAEAjQEAjgEAjwEAlQEAmgEAqAEAqQEArgEArwEAtAEAtQEAtgEAvgEAvwEAzAEAzwEA1AEA2wEECgIUCwIUEAIAFAIAFgIAFwIUGQIAHAIUHgIAHwIA4gMA4wMA5AMA5QMA5gMA+wMADwQAEAQAEQQAEgQAIQQAJQQAOQQATwQA7AQAWwUAegUAewUAfAUEfQUEfgUEfwUEWQYAWgYAWwYAYgYAaAYAcgYEjAYAjQYAjgYAjwYAkAYAkQYAkgYAkwYAlAYAlQYAlgYAlwYAmAYAmQYAmgYAmwYAnAYAnQYAngYAnwYAoAYAoQYAogYAowYApAYApQYApgYApwYAswYAtAYAtQYAtgYAtwYAuAYAuQYAugYAvwYAwAYAyAYA"],
+    272: [4256650908, "DgAADwAAEgAAEwAAGAAALQAAPQAARAAAYgAAYwAAZAAAcwAAdAAAdQAAdgAAdwAAegAAewAAfAAAggABgwAAhAAAmgAAmwAAnwAAoQAAowAApwAArwAAsAAAugAAvgAA1AAAZAIAbQIAcwIAdAIAdQIAdgIAdwIAeAIAeQIAegIAewIAfAIAfQIAfgIAfwIA"],
+    282: [700290928, "DwAAKAAANwAAOgAARgAAZQAAaAAAaQAAagAAcAAAeAAAhgAAhwAAiAAAiQAAjgAAjwAAkAAAkQAAkwAAlgAAlwAAmgABowAAqgAAqwAArAAArQAArgAAMgEAOwEAPAEAfgEAfwEAgAEAFAIAFQIAGQIAHwIAIQIAIgIAJQIAJgIALgIALwIAMAIAMQIAMgIA"],
+    283: [1281306755, "HAAAHQAANwAAOAAAOQAAOgAAOwAAPAAAPgAAPwAAQAAAQQAA"],
+    284: [1256071317, "BAAABgAABwAACAAACQAACgAACwAAEQAAFAAAFQAAFgAAFwAAGAAAHAAAIAAAIQAAJAAAJQAAJgAAKAAALAAALQAALgAALwAAMAAAMQAAMgAAMwAANgAAOAAAOgAAQgAASAADTQAATgAA"],
+    286: [2466755450, "BgAELAACuQAEugAEuwAEvAAEvQAEvgAAwAAC1gAA"],
+    287: [3601403920, "BgABQAADcQABcgACfAAAfgAAmQAA1wAAAwEBEAEAHAEAHQECTAEAgQEAlwEAmAEAmQEAmgEAmwEAnAEAnQEAngEAnwEAoAEAoQEAOwIAPAIAPQIAPgIAPwIAQAIAQgIJQwIJRAIA"],
+    288: [3832898860, "CwAAEAAUJAAALgAAbwADyQAAygAA5AAA9wAAGQEAGgEAGwEAHAEAMQEAMgEAMwEAZQEAeAEAeQEAegEAewEAfAEAfQEAfgEAfwEAgAEAgQEAggEAgwEAhAEAhQEAhgEApgEAqAEJ/AEACwIADAIADQIADgIADwIAEAIAEQIAEgIAEwIAFAIAFQIAFgIAFwIAGAIAGQIAGgIA"],
+    290: [3235720888, "AgAAAwAABwAACAAAEQAAGAAAGQAAGgAAGwAAHAAAWgAAWwAA"],
+    291: [3258546187, "BgAA"],
+    292: [1144743759, "BwAACwAADwAAGQAAIwAANgAASwAAYQADYgAAdAAAuAAAuQAAuwAAvAAAwAAAwQAAwgAAwwAAywAAzQAA6QAA6gAA6wAABgIABwIACAIACQIACgIADAIAEgIAEwIAGQIAGgIAHAIAIQIAIgIA"],
+    293: [2386662612, "BwAADAAAFgAAGgAAHAAALAAAPQAARQAARgAAUQAAUgAAUwAAVQAAWgAAXAAAaAAAaQAAdAAAgAAAhgAAhwAAiAAAiQAAigAAjAAAjQAAjgAAmAAAmQAA1QAA5QAA6AAA9QAA+wAABQQABgQABwQACAQACQQACgQACwQADQQADgQAEQQAEgQAFwQAPAQArwQAsgQAtgQAuQQAugQAuwQAvAQAVQUAXwUAYAUAYQUAYgUAZQUAZgUAkwUAlQUAlgUAlwUAmAUAmQUAmgUJmwUJnAUJnQUJngUJnwUJoAUJoQUJogUAowUApAUApQUApgUApwUAqAUAqQUArAUAsgUAuwUAwgUByAUByQUAzQUA0QUA0gUA8AUA+AUA+QUAFQYAFgYAIQYAQQYJiAYAlAYAuQYAzwYA0AYA0QYAEQcAHAcAhgcAjgcApAcApgcAqAcA2AcA9QcA9gcA9wcA+AcACwgEDAgEDQgEDggEDwgEEAgEEQgEEggEEwgESggASwgATAgAcAgAvQgAvggAyAgA1ggA1wgA2AgA2QgA2ggA6QgA9QgA9ggAgAkAgQkAggkAjgkAkAkAkwkA"],
+    294: [4075563104, "IwAAJgAAKwAAOwABPAABPQAAPgAASwAETAAAXAAAZwAAaAAAaQAAagAAawAAbAAAbQAAbgAAeQAAfQAAfwAAggAAhQAAjAABjQAAjgAAjwABmwAAoAACoQAAogACowACpAACpQACpwAAsQABsgAAtwAAuwAAywAAzAAAzQAA2QAA2gAA3AAB3QAB3gAB3wAB4AAB4wAA5AAA8gAA8wAA9AAA9gAC+AACuAEAwwEAxQEJyQEAygEAywEAzAEAzwEA0QEA0gEA0wEA1AEA1QEA1gEA1wEA+AEA+QEA/AEA/QEA/wEAGQIQIwIALgIAQAIAQQIARAIASwIATAIATQIAWQIBYQIAYgIAawICbgIAbwIAcAIAwQIAxAIAxQIAxgIAxwIAyAIAyQIAygIAywIA+wIA/AIALwMAPQMJUgMAWwMAXAMAYQMAYgMAYwMAZAMAZQMAZgMAaAMA0wMA1AMA1QMA1gMA1wMA2AMA2QMA2gMA2wMA6gMA"],
+    295: [2640886545, "JAAAJwAAKgAAMQAAMwAANQAAQgAAQwAARAAARQAARgAARwAAXgAAeQAAfgAAggAAgwAAhAAAhQAAhgAAhwAAiAAAjAAAmQAAngAAoQAAogAAowAApgAABQIABgIACAIACQIBCgIBCwIADAIAEAIAFQIAGwIAHAIAIAIAJQIAPQIAPgIARQIARgIESAIESQIESgIASwIATAIATQIATgIATwIAUAIAUQIAUgIAUwIAVAIAVQIAVgIAVwIAWAIAYwIACwMAKAMAKgMAKwMAOAMAOgMAOwMARgMARwMASAMASQMASgMASwMAuQMAugMAAAQAdgQAdwQAeAQAjAQAlQQAngQApwQAzQQA4wQA5AQA6QQA6gQA6wQA7AQA7QQA7gQA7wQA8AQA8QQA8gQA/AQAHgUJ"],
+    296: [4082494456, "CwAEHwAAVwAAWgAEWwAAvQAS3gAA3wAA4QAA5AAA5wAA6AAA6QAA6gAA7AAA7QAA7wAA9wAA+AAABAEACwEQHAEAHQEAIgEAJQEEJgEAJwEAKQEALgEANQEAOQEASAEAWgEAWwEAXAEAggEAgwEAkAEJkQEAlgEAtAEAtwEJuAEAvAECwQEAzQEAzgEAzwEA0AEAEAIAFwIAGAIAGQIAIQIAIwIAJAIAJQIALQMALwMANQMANgMAOgMAOwMAPAMAPQMAPgMAPwMAQgMEQwMERAMERQMERgMGRwMESAMEVQMEVgMEVwMEWAMEWQMEWgMEWwMEXAMEXgMAYgMAZgMAawMAlQMAlgMAlwMAmAMAmQMAmgMAmwMAnAMAnwMAWQQAWgQAZQQAZgQAZwQAaAQAaQQAagQAawQAbAQAcAQDcQQD2AQA2QQA2gQA2wQA3AQA3QQA3gQA4gQA5AQA5gQA5wQA6QQA6gQA6wQA7AQA7QQA7gQA9gQA+QQA/wQAAAUAAQUAAgUABQUABgUABwUACAUACQUACgUACwUADAUADQUADgUADwUAEAUAEQUAEgUAEwUAFAUAFwUAGAUAGQUAGgUAHAUAHwUAIwUA8ggA8wgA/ggACQkAHwkAIAkAIQkARAkARQkARgkARwkASAkASQkATAkJWwkAXQkAYQkAYgkAYwkAZAkAqgkArAkArQkAtQkAugkAxAkAxQkAxgkAzwkA0gkA"],
+    297: [3338915794, "BAAAFgAAHAAAHQAAIQAAOgAAVAAAVQAAXQAAZAAAZQAAZwAAaAAAcgAEcwAEdgAAeQAAegAAhAAAhQAAiQAAlAAAmQAAnQAQpgAAuQAUvQAAvwABwAAA4AAA4gAA7wAA8AAA8QAA+gAA+wAA/AAA/QAAAwEUBAEEBwEADwECGQEAIwEANgEA6AIA7gIA7wIA8AIA9wIA+AIABgMABwMAHQMAPQMAQwMARwMAUgMAVAMAWAMAWQMAXAMAYQMAZAMBaAMAaQMQbgMAiQMAkQMApgMAqAMAqQMAqgMAwQMAwgMA1AMA1QMAAwQAZgQAdAQBhgQUiAQAigQAmAQUmQQEmgQEmwQEoQQAogQApgQAsAQA6AQAAQUJJwUAKAUAKQUAKgUAMQUAMgUANgUAOQUAOgUAOwUAPAUAPQUAPgUAPwUAQAUAQQUAQgUAQwUASgUATAUATQUATgUATwUAUAUAUQUAVAUAVQUAVgUEVwUEWAUEWQUEWgUEWwUEXAUEXQUEXgUAXwUAYAUAYQUAYgUAYwUAZAUEZQUEZgUEZwUEaAUAaQUAagUAawUEbAUEbQUAbgUAbwUAcAUAcQUAcgUAcwUAdAUAdwUAggUAgwUAhAUAhQUAhgUAiwUBjQUAjgUAlgUAlwUQnAUAnQUAngUAqAUArQUAtAUAwQUAwwUAxAUAxQUAxgUAxwUAyAUAygUAoAYAqgYAqwYArAYArQYArwYAuAYADgcAEAcDEwcAFQcAFgcAHgcAHwcAKQcBXgcAXwcAYAcAYQcAYgcAZAcDawcAbAcAbQcAbgcAbwcAdwcDeAcEeQcEegcAewcAfAcAkQcAkgcAwAcBzAcAzQcA0AcA9gcA9wcAEAgAEggAEwgAFAgAFQgAFggAFwgAGAgAJQgAPggATAkATQkAZAkAawkGbgkBtwkAuAkAwQkJ1gkA+QkA+gkACQoACgoAiwoDAwsABAsABQsABgsBDgsADwsAhwsBzAsAzQsAIQwAIgwAIwwAJAwAJwwAKQwAKgwAKwwALAwALgwALwwAMAwARAwAUAwAiA0Ayw0EzA0EzQ0Ezg0Ezw0E0A0E0Q0E0g0E0w0E1A0E4g0A4w0A5A0A5Q0A5g0A6w0A7A0A+g0A+w0A/g0A/w0AAA4AAQ4ABA4ABQ4ABg4AIg4ANA4HPQ4APg4APw4AQA4AQQ4AQg4ATQ8ATg8ATw8Aeg8Aew8AfA8AfQ8Afw8AgA8Auw8QvA8AvQ8Avg8A7w8A8A8A8Q8A8g8A8w8A9A8A9w8AIhAAKRAAKhAALBAAMhAANhAAOBAAORAAOhAAOxAATxAAVBAAVRAAVhAAVxAAXBAAaRAJaxAAbBAAbRAAhxACiBAAMREANxEARBEARhEARxEJSBEJSREATBEATREAThEATxEAUBEAUREAUhEAUxEAVhEAVxEAWBEAYxEAZBEAZREAZhEAZxEAaBEAaREAahEAaxEAbBEAbREAbhEAchEAcxEAdBEAfREAgBEAgREAsREJtxEAuBEAuREAuhEAuxEAzxEA0BEA0REA0hEA3hEA3xEA8xEA9BEA+xEJARIAAhIAAxIABBIABRIABhIADhIJFhIAFxIAGBIAGRIAGhIAGxIAHBIAHRIAHhIAHxIAIBIAIRIAIhIAIxIAJBIAJhIAJxIAKBIAKRIAKhIAKxIALBIALRIALhIAMBIAMRIAMhIAMxIANBIANRIANhIANxIAOBIAOxIAPBIAPRIAPhIAPxIAQBIAQRIAQhIAQxIARBIARRIARhIARxIAShIASxIAThIATxIAURIAWRIBXBIAXhIAYxIJaRIAahIAaxIAbBIAbRIAbhIAbxIAcBIEcRIEchIAcxIAgRIAghIAhBIA"],
+    298: [3170465465, "AAAGMgAEPQAEPgAEQQAATwAGVAAAYgAEbwAAjwAHkQAHkwAGlQAAlgAAlwAAmAAAmQABngAApQAAqwAAtQAAuQAAxAAAxQABxgABzwAA6QAGEgEUIAEAIQEAIgEAIwEAJAEAMgEHMwEHNAEANgEAOwEAPwEAQAEAQwECUgEEVQEEXAEEXQEEXgEAdgEAhQEAhgEAkAEAkQEApQEEpgEEqwEArwEAsQEAswEAtQEB1QEA4gEA/QEACwIEMAIENgIAOAIAOQIAOgIAPAIAPQIAPwIBQgIARgIATgIEUAIEUQIEUgIEUwIEVAIEWwIAdgIEfwIUhAIEiAIEnAIAqAIAqQIAqwIEtAIA0AIA0wIA1AIA5AIA5QIA5gIA6AIA6wIA9QIEAAMAAQMACAMACgMEDQMAEwMAFAMQRAMESgMETQMEvgMAvwMAxwMA0gME0wME1AME1QME1gME1wME2AME2QME2gME2wME3AMA3QMA3gMA4AMACAQAKwQAMAQAMQQANgQANwQAbAQQkAQArAQArQQArgQArwQAsAQAsQQAsgQA2gQE2wQA3AQGAAUABQUADgUALAUGPwUHUAUGWQUEWgUEXgUUbwUA4AUE4QUEAwYAGgcAGwcAWAcAbQcB4QcA4wcA6wcA8QcA/gcA/wcAEAgJKAgBKQgJKggJKwgALwgAMAgAMQgBMggBPAgBQQgJQggBbQgLeggA/wgAAAkAAQkAAgkABgkABwkACAkACQkACgkACwkADAkANgkENwkEOwkWZgkAZwkAaAkAaQkAIAoAIQoAQgoAQwoCTwoEWwoAXAoAXQoAXgoNXwoJYwoAdwoAggoAgwoAiQoAsAsA7AsG7QsG7gsG7wsG8AsGHgwAHwwAIAwAIQwAJAwAJQwAJgwALQwALgwAMAwA"],
+    299: [2275248284, "CgAADwAAEAAAEQAAEgAAIAAAJAAAKQABKgABKwAALAAA"],
+    310: [780495698, "BgAACgAADAAAGAAAGQAAIAAAJgAAKwAALQAALgAANgAANwAAOgAAOwAAPQAAQwAARAAATQAATgAATwAA"],
+    311: [634647717, "DwAAEAAAFAAAFgAANQAAPQAAPgAAQQAAQgAAQwAARAAARQAARgAARwAASAAAUgADXgAAXwAAZQAAaQAAdgEAeQEAqgEAtAEAtQEAygEAzAEAzQEAzwEA2gEA2wEA3AEA3QEA4gEA4wEA7wEA8wEA9AEA9wEA+AEA+wEAAAIAAQIAAgIAAwIAJQIAJgIAGgMAHQMAHgMAIAMAIQMAIgMAIwMAJAMAJQMAJgMAJwMA"],
+    312: [385273431, "AgAAAwAAEAAAEQAAEgAAEwAAFAAAFQAAFwAAGAAAGQAAGgAAGwAAHAAAHQAAHgAAIAAAJQAAJgAAJwAAKAAAKQAAKgAAKwAALAAALQAALgAALwAAMQAAMgAA"],
+    313: [4012886982, "AQAABQAACgAADAAASwAA"],
+    314: [3202096624, "AwAADAAA"],
+    315: [595381955, "DgAAGgAAHQAAIAAAIQAAIwAAJgAALAAAYAAAnQAAngAAnwAAoAAAsAAAtQAA"],
+    316: [3146098157, "AQAAAwAUBwABDwABKQAANQAAPwAFQwANgwAAhAAAhgACkgAAkwAAlAAAlQAAlgAAlwAAmAAAmQAAmgAAmwAAnAAAnQAAngAAnwAAoAAAoQAAogAAowAAsgAAswAAtAAAuQACugACuwACvAACvQACywAA9wAE+AAEAgEAVgEBjQEAsQEF2g8A2w8A3A8A3Q8A"],
+    318: [3126893104, "AgAAAwAABAAA"],
+    319: [3581837577, "AAAADAAADQAAIgAAIwAAJAAAYQAAZgAA"],
+    320: [1164682758, "BAAADAABDgAAFAAAFQAAFgAAKwAALgAAOwAAPAAAPQAAPgAA"],
+    321: [3287681204, "DwAAEQAAEgAAEwAAFQAAFgAAHQAAZQAAlQAAEgEAJQEAJgEAJwEBMAEAMQEAMgEAMwEANAEAOQEAPgEAOwIBSwIA"],
+    322: [892814785, "BQAAEgAAFgAEKwAAOgAAOwAAPAAAPQAAPgAAPwAAQAAAQQAAQgAAQwAAqQAAwgAAxwAAyAAJzwAB2AAA2QAA2gAA3AAA8QAA8gAAhQIAhgIAygIAywIAzQIA6AIA6wIB"],
+    323: [1941163730, "DwAAOQAURAAARQABRwAESgAAbgAAggAAhAAAlAAAlQAAnAAAoQAAqQAAxgAAxwAA6gAJ/QAADAEADQEAEgEAFwEAYQEAfwEAhgEAhwEAiAEAiQEAYAIAYQIBYgIAZwIADQMAHgMAHwMAIAMAIQMAIwMBJAMBJgMAJwMAKAMAGAQAAQUAAgUAFgUAHQUARwUAXgUAXwUAYAUAYQUAZAUAZgUAZwUAbAUAbQUAbgUAbwUAcAUAcQUAcgUEcwUEdAUEdQUEdgUElQUAlgUA"],
+    324: [3648215183, "IgAAJgAAJwAALwAAOAAAQgAARAAARQAAUwAAWwAAXwAAYgAAaQAAcAAQcQAAcwAAkAAAkQAAkwAAmAAAmQAAoQAArAAAsQAAsgAAswAA6gAA9AAA+QAABQEABwEACAEACQEACgEACwEADAEADQEADgEADwEAFQEAFgEAGQEAHQEALwEARAEARgEASwEArAEAuAEC0wEA1AEA1QEA1gEA1wEAEwIAFAIAGgICHgIAIwIAKgIAKwIALAIALwIAQgIAWQIAZAIAegIAfQIAgAIAgwIAhAIAhgIAiAIAiQIAigIAjwIApAIApgIAqgIAqwIArQIArgIAuQIAuwIAvgIAvwIAwwIAxQIAyQIAygIA2wIA3AIA4AIA4QIA5wIA6AIA6QIA7AIA+QIABQMACAMACQMAHAMAJAMAMAMANAMAOAMAPAMAXwMAZgMAnAMAXwQAYAQAYQQArAQA2AQA2gQJ2wQA3AQE3gQA3wQA4AQA4QQAOAUAOQUA+wUAEAYAEQYAEgYAEwYAFAYAIwYAMAYAPQYAQwYARAYARQYARgYARwYASAYASQYASgYATAYATQYATgYATwYAUAYAYgYAYwYAZAYAZQYAZgYAZwYAbwYAcAYAcQYAcgYAcwYAdAYAdQYAdgYAdwYAeAYAeQYAegYAlAYAoAYA"],
+    325: [3460444123, "AgAAAwAACgAAHAAARgAAWwAAYgAAYwAAZAAAZQAJaQAAdQAEhwAAiAAAiQAUigAAjAAHlQAElgAEmAAEmQAEngAAoQAApAAArgAAsgAAtAAAwAAAwgAAxQAAxgABywAAzwAA0AAQ0QAA0gAQ0wAQ1AAA1QAA2wAA3AAA3gAA3wAA5QAA8wAA9gAA+gAA/QAACgEBDAEAEgEEKAEAMQEAOgEAPQEARAEAXQEAaQEUmwEAngEAqwEArQEA7QEA7gEA/gEUDgIAHwIAJQIAKwIAMAIARwIAbgIAbwIAcAIAcQIAcgIAdAIAdQIAdgIAgQIAmQIA6AIABAMAewMAfgMAiwMAkQMAlQMAnQMAngMAnwMAoAMAoQMAqQMArgMAzAMAzwMA0wMA1AMA1QMA5gMA6gMAFAQAFQQAFwQAJwQAMQQEMgQEMwQENAQENQQENgQENwQEOAQEOQQEOgQEOwQAPgQAQwQBYQQAYgQAaQQAdAQAdQQAegQAewQAfAQAfwQAgQQBggQAlgQA7wQA8AQA8QQA/AQA/QQABwUACgUACwUAFAUAGAUAGgUEJAUCKQUBNAUANQUAlgUDrgUErwUEsAUEsQUEsgUEvwUAwAUAwQUAwgUAwwUAxAUAxQUAygUA3QUA6QUA6gUA6wUA7AUA7QUASgYASwYAlQYAlgYAlwYAmAYAbAgA3AgADAkADQkAVgkAVwkAWAkAWQkAWgkAWwkAXAkAbAkAcAkAcQkAcgkAcwkAdAkAdQkAdgkAdwkAeAkAeQkAvQkA9AkA9gkA9wkARgoAZQoCcgoAdwoAfwoAlQoAvgoLxwoAyAoA1goA1woA3QoA5woA6AoA8goA8woA9AoA9QoA9goA9woA+goA/QoA/goA/woAAAsAAgsAAwsABAsACAsACgsACwsAEAsAEwsAFAsJFQsAFgsAFwsAGAsAGwsAHAsAHQsAHgsAIQsAIgsAIwsAJAsJJQsAJgsAJwsAKAsAKgsAKwsALAsALgsALwsAMAsAMQsAMgsAsQsAsgsAswsAxAsAxQsAxgsAxwsACAwAOgwAYAwAawwAqQwAqgwAqwwArQwAswwAtgwA6QwA6gwAIg0AQw0AcQ0Akw0Alg0JnA0J"],
+    326: [2617804005, "HQAAIQAAIgAEMAAAMgAANQAANgAANwAAQQAAQgAAUgAAVAAEgQAAgwAAhAAAhQAAlQACqAAA0AAA0wAA2AAA2QAA3QAU3gAA8QAA+QAA+gAAAAEAAQEAAgEABQEACQEAKQEAKgEALAEAQAEARgEAYQEAZQEAegEAfgEAhAEAhQEJhwEAqwEArwEAAgIAOgIAPgIAcAIAdwIAfgIAigIAjgIAlgIAnAIAnQIAoAIApAIApgIAqAIAuQIAugIAuwIAvAIA0AIA2QIA8AIAAQMADAMAUgMAUwMAVAMAWAMAWQMAaAMAbgMAhQMEjwMAkgMAlAMAoQMArAMArwMAsAMA7QMFIgQAPAQARwQESgQEeAQAmwQAoAQApAQA1wQA5AQA5gQA6gQA8gQA+AQC+QQA+gQA+wQAAQUAAgUAAwUABAUABQUAHAUBMQUENgUAQQUA1AYA6wYA5gcA8gcAawgAbAgAbQgATwkAUAkAUgkABQoACAoACgoAPQoAUwoA+AoA+QoA/QoAEQsAEgsBGQsAGgsAGwsAHAsAIQsAvQsAvgsAvwsAwAsACwwAXQwEXgwEXwwEYAwEYQwEYgwEYwwEZAwEZQwEZgwEZwwEaAwEewwJkAwAkQwAkgwAkwwAlAwAlQwAmgwAmwwAnAwAnQwAngwAnwwAoAwAoQwAogwAowwApAwApQwApgwApwwAqAwAqQwAqwwArAwAsQwEsgwEswwEtAwEtQwBtgwAtwwAuAwAuQwAugwAuwwAvQwJvgwAvwwAwAwAwQwAzgwAzwwA0AwA0QwA0gwA2AwA3QwA3wwA4AwA5AwA5QwA5gwA5wwA6AwA6QwA6gwA7AwA7QwA7gwA"],
+    327: [1508933313, "EwAAFQAAFgAAGAAAIAAAIgAAIwAAJAAAJQAAJgAALwAAUQAAVAAAVQAAVgAAVwAAaAAAawAAfwAAgAAAkwAAlQAAlgAAYAkAYgkAYwkAaAkAaQkAgwkAhAkAhQkAmwkAngkApAkApQkApgkApwkAqAkAqQkAqgkArQkArgkArwkAsAkAsQkAsgkAuQkAywkAzAkAzQkAzgkA1wkA2AkA2QkAtwoAxAoAxQoAxwoC"],
+    338: [303926796, "CwAAFwAAGAAA"],
+    339: [3313035118, "CAAANgAAOAAA"],
+    342: [2548635846, "AQAAAgAABgAJBwAJCAAADQAADwAA"],
+    343: [2347284457, "LwAAMwAANAAANQAANgAAOwAAPAAAPQAAPgAAQgAAUgAAUwAAVAAAVQAAVgAAVwAAWAAAWQAAWgAAWwAAXAAAXQAAYgAAYwAAiwAAjAAAjQAAjgAAjwAAkAAAkQAAkgAA"],
+    344: [4158481428, "AwAABQAAKQAALgABLwABNAAANQAANgAANwAAOQAAQAAAQQAAQgAA"],
+    345: [816326351, "AQAAAwAAEQAAJgAAJwAANQAANgAAPwAASwAATAAATQAA"],
+    346: [835158129, "AwAABAAACAAADAAAsAAAsQAA"],
+    347: [3257499840, "CgAAHwAAJAAAJQAALAAAhgAAlAAAlQAAlgAAlwAAmAAAmQAAmgAAmwAAnAAAnQAAngAApAAAHAMAXgMAXwMAewMA"],
+    348: [378869805, "BQAADAAADwAAlwAAmgAAogAAowAAOAIA"],
+    349: [3168167171, "DAAAZgAAbgAAbwAAcwAAdAAAuwAAvwAAzgAA4gAA/QAAAAEAAQEACQEAGAEAGQEAHgEAIwEAJAEAMQEAYwEAygEAywEAAAIAAQIAAgIAAwIASwIATAIATQIATgIAVgIAVwIAWAIAEQMASAQAqAQA7QQJ7gQA9wQA+AQAngUAnwUAoAUAoQUAogUAowUApAUApQUApgUApwUAqAUAqQUAqgUBqwUBdQYAdgYA"],
+    350: [2585428857, "MwAANAAAXQAAkQAAkwAAnAAAnQAAngAAtQAAtgAAtwAAuAAAuQAAvAAUxgAA6QAA7QAA8AAA8QAA8gAA+AAA+QAA+gAAAwEABgEABwEADQEAGQEAkgEAkwEAlAEAlQEAlwEAmAEAmQEA5QEJ5wEA6AEA6QEA8QEA8gEA8wEA9AEAtAIA0gIA0wIA1AIA1QIA1gIA1wIA4QIA6AIA"],
+    351: [852089012, "DgAAFwAAGAAAGgAAGwAEIAAENgAA6gAA7AAA8QAA8gAAAgEACwEADAEAGQEAGgEAHQEAIAEALgEAMQEAMgEAMwEANAEANQEAWAEApQEApgEApwEAqgEErAEAsQEAsgEAtgEA3gEA7wEAAQIAAgIABAIADAIAHAIAHQIAHgIAHwIAIAIAKwIAQQIARQIAFAMAyAMAygMAywMA4gMA4wMA5AMA5QMA5gMA5wMA6AMA6QMA6gMA6wMASQQASgQASwQAWQQAWgQAZAQAZQQAZgQAZwQAaAQAaQQAagQAawQAbAQAbQQAbgQAbwQAcAQAcQQAcgQAcwQAfQQAfgQAfwQAgAQAgQQAggQAgwQAhAQAhQQAhgQAhwQAiQQA"],
+    352: [1335719128, "PAACRAAARgAASQAASwAAUQAAcQAAfwAAgAAAuwAA2QAA5wAA6wAA7AAADAEADgEAFQEAHQEAHgEAHwEAJAEANwEAVAEAYgEAYwEAhAEAfgIAhQIAlQIAlgIAoAIAoQIAxwIA1wIA3QIA7QIAAQMACQMAfQMAfgMApwMAqAMAqQMArgMAsAMEswMAtAMAtQMAtgMAtwMAuAMAuQMAugMAuwMAvAMAvQMAvgMA+wMA/AMA/QMA/gMA/wMAAAQAAQQABgQACAQACQQACgQAFAQAFQQAKQQAKgQAKwQALAQALQQBLwQAMAQAMwQANAQANQQANwQA"],
+    353: [814131155, "AQAAHgAAQgAAQwAAUAAAYQAAYgAAewAAjAAAjQAAlgAAnQAAngAAnwABrQAArgAAsAAAxQAAzQAAzgAA0AAA4AAG4QAA4gAA6gAA7wAA8AAA8wAA9QAAWQEAagEAggEChAECmgEAmwEAqgEA5AEAOAIAZgIAaQIJfQIAnwIAoAIAowIAvAIAvQIAvgIAvwIAwgIAwwIAxgIAxwIA1AIA1QIA4QIA6gIABwMACAMArwMAsAMAyAMAzwMB1gMA2AMA2QMA2gMA3QME7AMA7wMA8wMA+AMA+QMA+gMA+wMA/AMA/wMAAAQAAgQACgQAEAQAGAQA7gQA7wQA8QQA8gQB8wQBSQUASgUATQUATgUATwUAUAUAUQUAUgUAVAUA1wUA2AUA9QUA9gUA9wUA+AUA+QUA+gUA+wUA/AUA/QUA/gUA/wUAAAYAAQYAAgYAAwYABAYAMAYAMQYAMgYAMwYANAYANQYANgYANwYAOAYAOQYAOgYAOwYAPAYAPQYAPgYAPwYAQQYAQgYAQwYARAYARwYASAYASQYASgYASwYATAYATQYATgYATwYEUAYEUwYAVQYAWAYAWQYAWgYAXQYBZQYA"],
+    354: [2348376330, "BAAABQAAEAAAQQAAQgAAWwAAXAAAXQAAXgAAZgAAZwAAaAAAcwAAiwAAjgAElwAAmwAAnAAAngAArgAEswAAvQAA1wAA2gAB7AADBQEEPAEAXgEAagEAggEA2QEA6gEAVwIAYgIAgAIBCAMACQMAGwMAHAMAHgMAHwMAIAMAIQMJJQMAJgMAJwMAKAMAFQQAGQQAGwQAIgQA1gQA1wQA2AQAswUEtAUEtQUEtgUEtwUEuAUEuQUEugUAuwUAvAUAvQUAvgUAvwUAwAUAwQUAwgUAxAUAxgUA7QUAewYAfQYAxAYAxQYAxgYAxwYAyAYA3AYA4AYA5AYA5wYA6gYA6wYA7AYA8AYA8QYABAcABQcAEgcAFgcAFwcAGAcAGgcA"],
+    355: [640454682, "FQAAGAAAGQAAJAAAJwAAKQAAKgAANgAAPgAAPwAARAAARwAASwAATAAATQAATgAATwAAVwAAWAAAWwAAXQAAYwAAagAAawAAbwAAdAAAnwAAqAAUsQAAxwAAyQAQygAAywAAzAAAzQAAzgAAzwAA2wAA+wAA/AAA/gAABwEAEAEAEgEAPgEAQQEASwEATAEATQEAVwEAWAEAWgEAXAEAYgEAZwEAagEAbQEAjgEAjwEAkAEAkQEAkgEAnAEAoAEAoQEAogEAowEApAEApQEApgEApwEAtAEAtQEAtgEAtwEAvgEBvwECwAECwQECzQEAYAMAYQMAYwMArgQAogUAowUApAUA4AUA4QUA4gUA4wUA5AUB7QUAPwcAQAcAQQcAQgcAQwcARAcARQcARgcARwcASAcASQcASgcASwcATAcATwcAUQcAVQcAVgcAVwcAWAcAWQcAWgcAXAcBkwcAlAcASwgATAgATQgATwgAWwgAZQgJZwgA+QgA+wgAAQkAAgkAAwkABAkABgkABwkACAkACQkACgkACwkADAkADQkADgkADwkAEAkAEQkAEgkAEwkA1AkA1QkA1gkA1wkB2gkA4QkA/QkQCAoACgoACwoADAoADQoAYgoBAAsABwsACAsACQsACgsACwsADAsADQsADgsADwsA"],
+    356: [3236814538, "CAAACgAACwAAFAAAFQAAFgAAGgAAHAAA6QAAIAECIQECIgECIwEAJwEAKAEAKQEAKgEAKwEALAEALQEALgEANwEGOwEAPAEAPQEAPgEAPwEAQAEAQQEAQgEAQwEARAEARQEARgEARwEASAEASQEASgEATQEATgEAUQEA"],
+    367: [1465363862, "HgAAWwACXAAC"],
+    368: [1220223271, "AAABAgABEQAAGwAAJAAAJQAAJgAAJwAAKAAAKQAAKwAAMQAAMgAAMwABOAAAOgAAOwAAQgAARQAASgAA"],
+    369: [2399275449, "DAAADQAA"],
+    370: [2560723607, "AwAABAAADgAADwAAGAAAGQAAGgAAGwAAJQAAJgAA"],
+    371: [4154015528, "BQAAFAAAJgAAMQAARAAARgAAZAABaQAAagAAawAAbAAAbQAAcAAAcQAAcgAAcwAAdAAAdgAABwEACwEA"],
+    372: [1922551632, "CgAADwAAFQAAFwAAQQAAQgAAQwAARAAARQAARwAASAAASQAASgAASwAAywAAzAAA5gAA6gAA6wAA7AAA7QAA"],
+    373: [3682005074, "AQAA"],
+    374: [1271169960, "JwAARQAASAAA"],
+    375: [1254361411, "AAAACAAACQAAFgAAHwAAOAAAQAAAQQAAQgAARAAApwAA"],
+    376: [2388282634, "AgAAAwAAHgAAHwAAJwAALwAAQAAA"],
+    377: [2941378204, "OQAAUgAAUwAAawAAbAAAbQAAbgAAbwAAcAAAcQAAcgAAcwAAdgAAeQAAewAAfAAAfQAAfgAAuwAA7AAADgEAKgEA"],
+    378: [3408732447, "GAAAGgAAKQAAOAAADQEAEAEAEQEAagEAjwEAkAEAkQEAkgEAlQEAlgEAmgEAmwEAnAEAoQEAogEApQEA"],
+    379: [2946778753, "GAAAJQAAMAAAMQAANQAANgAANwAAOAAAPgAAQgAAUQAAUgAAVAAAYgAAYwAAZQAAegAAewAAhAAAhQAAhgAAhwAAjAAAkAAAkQAAkgAAkwAAlAAAlQAAlgAAmgAAmwAAoAAApgAEpwAAvwAAwAAA6wAA7QAA7gAA7wAA8AAA8QAA9gAAWgEAWwEAXAEAXQEAXgEAYQEAYgEAZgEAsAEAsQEAsgEAswEAtAEAtgEAtwEAuAEAwAEAwQEAwgEAwwEAxAEAxQEAxgEA"],
+    380: [3327017140, "HAAAMAAASQAATgAATwAAUAAAVAAAVQAAVwAAWAAArAAArQAArgAArwAAsAAAsgAAvAAAvgAAvwAA9AAA9QAA9gAA9wAA+AAA+QAA/gAACAEACQEACgEADwEAEAEAEQEAEwEAHwEAIAEAJAEBJwEANwEAUgEAVAEAVwEAWAEAWQEAXQEAbQEAAwIABAIABgIABwIACQIACgIAIQIAJAIAJQIAJgIAMwIANAIANQIANgIAOwIAZwIAaAIEaQIEagIE+wIA/wIAAAMAAQMAAgMAAwMABAMABQMABgMArQMArwMAsgMAswMAuQMAugMAlAQAlQQAowQApAQApgQBpwQBqAQBuQQAugQAuwQAvAQAvQQAvgQAwAQAwQQAwgQAwwQAxAQAxQQBxgQBzwQA0AQA0QQA0gQA7wQA"],
+    381: [3286348178, "LAAAMAAAMgAAOAAAUwAAVgAAVwAAWQAAZgAAawAAewAAfAAAfQAAfgAAfwAAgAAAgQAAggAAgwAAhAAAhQAAjgAAkQAAkwAAlAAAlQAAlgAAlwAAmAAAmQAAmgAAngAWuQAAugAAuwAAxgAAyQAAzAAAzQAA0gAA0wAA2QAA2wAA3AAA3QAA3gAA3wAA4wAA6QAA6gAA8wAADQEADgEAEgEAUQEA4gEA5AEA/QEEEAIAFQIAFwIAGAIAGQIAHAIAKQIA3wIA5AIA6wIA7gIA9QIAwwMAxQMAxwMA1AMA3wMA4AMA4gMA4wMA5AMA5QMA5gMA5wMA6QMAkgQAkwQAlAQAlQQAlgQAsAQJxwQAyQQAywQA3AQA3wQA4AQA4QQA4gQA4wQA5AQA5QQA5gQA5wQA6AQA9AQA9QQA9gQA9wQA+AQA+QQA+gQA+wQA/AQA/QQA/gQA/wQAAAUACgUACwUADAUADQUADgUADwUAEwUAFQUAJgUAJwUAKAUAKQUAKgUAKwUALAUALQUAOAUAOQUAOwUAQAUAQQUAQgUAQwUARAUASQUASgUASwUATAUATQUATgUATwUAUAUAUgUAUwUA"],
+    382: [887574935, "BAAABQAABwAACAAAFwAAGAAAOAAAOQAAWwAAZgAAZwAAbAAAbQAAbgAAbwAAgAAAgQAAhQAAkQAAOQEAOgEAOwEAPAEAQwEARwEASAEASQEAWAEAWQEArAEArwEBuwEAvQEAvgEAvwEAwAEAwQEAwgEA"],
+    383: [1053897636, "CAAACgAAHAAAHwAAJgAAMQAAMgAANgAAOAAAPgAHSAAAXAAAXwAAYwAAZAAAbAAAbQAAbgAAbwAAcAAAdgAAewAAfAAAhwAAiwAUjwEAmQEApgEApwEAqAEAqQEAqgEAqwEArAEArQEArgEAswEAtQEAtgEAuAEGuQEHxgEAxwEAyQEAzgEA0AEG0QEG0wEA1AEA1QEA1gEA1wEA2AEA5gEAAQQAAgQAAwQABAQAJAQAKgQALgQANwQERQQATgQATwQAUAQAUQQEUgQEWAQAWQQA"],
+    384: [853349814, "DgAAHwAAJQAARwAASgAAgwAAhAAAhQAAiQAAigAAiwAAjAAAjQAAjgAAjwAAkAAA"],
+    385: [887625762, "IQAAIwAATAACUQAAUgAApwAAqwAArQAArgAArwAAsAAAUwEAVAEAVQEAVgEAVwEAYQEAYwEAZgEAZwEAaQEAagEAjgEAjwEAkQEA"],
+    395: [3659515687, "CAAACgAADgAADwAAFgAAFwAAGgAAJAAA1QAJ1gAB3QAB9wAA+AAA+QAA+gAA+wAA/AAA/QAA/gAA/wAAAAEAAQEAAgEAAwEABAEABQEABgEABwEA"],
+    397: [1689405937, "AgAABwAA"],
+    398: [3944258140, "AAAA"],
+    409: [3342188344, "FwAAGQAAJAAAJgAJJwAAKAAAKwAALQAALwAAMgAAMwAANgAAOwAAUgAAeAAAiwAAjgAAjwAAlgAArwAAsgAAswAAtQAAuQAAvAAAvwAAewEUfAEUlQEAtwIAuAIAuQIAugIAuwIAvAIAvQIAvgIAvwIAwAIAwQIAwgIAwwIAxAIAxQIAxgIAxwIByAIB"],
+    410: [1640809121, "HAAAHQAAHgAAHwAALQAAMAAAQQAASAAAVgAAVwAAXwAAYAAAZQAAaAAAaQAAagAAbAAAbgAAcAAAdAAAgQAAggAAgwAAhAAAswAAwgAEEQIAEgIAEwIAFAIAFQIAFgIAFwIAGAIAHgIAHwIAIAIAJAIBJwIAKwIALgIA0wIA1AIA1wIA2AIA2QIA2gIA2wIA3gIA3wIARQMARgMA5gMD6QMA6gMA8QMAAwQABAQABQQABgQACgQACwQADAQADQQADgQA"],
+    411: [950310834, "EAAAEQAUGgAAHQAAOAAAOgAAQwAARQAATQAAaQAAcgAAgAAEgQAFlAAClQACmAACmgACPgEAUwEAXQEArAECrwEAsAEA7AEA7QEA7gEA7wEA8AEA8QEAEwIAFAIAFQIAFgIAGQIAGgIAGwIAHAIA"],
+    438: [1893042434, "HAABHgAAIAAAIQAANAAANQAANgAANwAAOAAAOQABOgAAOwAA"],
+    439: [2437825996, "HgAAIQACJQACKwAGSQAAVQAAVgAAWwAAqQAAqwAAugAAuwAAvAAA6AAA9QAA+AAA+QAA+wAAAQEAAgEAAwEABAEAGwEAPQEAPgEAPwEAQAEAjQEAlgEAlwEAmAEAogEAowEA"]
+  };
+
+  // src/court_share.js
+  var cell3 = (a, i) => a * 65536 + i;
+  function meets(t, p) {
+    const x = p.x - t.x, y = p.y - t.y;
+    if (Math.abs(x) > 31 || Math.abs(y) > 31) return false;
+    const c2 = Math.abs(p.dx * t.dx + p.dy * t.dy), s2 = Math.abs(p.dx * t.dy - p.dy * t.dx);
+    for (const [a, b] of [[t, p], [p, t]]) {
+      if (Math.abs(x * a.dx + y * a.dy) > a.hl + c2 * b.hl + s2 * b.hw - 0.09 || Math.abs(y * a.dx - x * a.dy) > a.hw + s2 * b.hl + c2 * b.hw - 0.09) return false;
+    }
+    return true;
+  }
+  function sharedRacquet(f2, reg, allowed) {
+    if (!f2.aSub.some((s2, a) => (s2 & 15) === PICKLEBALL && f2.aKind[a] === 0)) return;
+    const courts2 = [], paddles = [];
+    for (let a = 0; a < f2.nA; a++) {
+      if (f2.aKind[a] !== 0) continue;
+      const s2 = f2.aSub[a] & 15;
+      if (s2 !== TENNIS && s2 !== PICKLEBALL) continue;
+      const list2 = s2 === TENNIS ? courts2 : paddles;
+      for (const q of courtPlan(f2, a, reg.x0, reg.y0)) {
+        if (q.len <= (s2 === TENNIS ? 41 : 23) && q.width <= (s2 === TENNIS ? 22 : 12)) list2.push(q);
+      }
+    }
+    const groups = /* @__PURE__ */ new Map(), lines = /* @__PURE__ */ new Set(), bases = /* @__PURE__ */ new Map();
+    for (const q of paddles) {
+      let close = null, best = Infinity;
+      for (const t of courts2) {
+        if (!meets(t, q)) continue;
+        const d = (q.x - t.x) ** 2 + (q.y - t.y) ** 2;
+        if (d < best) {
+          close = t;
+          best = d;
+        }
+      }
+      if (!close) continue;
+      if (!groups.has(close)) groups.set(close, []);
+      groups.get(close).push(q);
+    }
+    for (const [t, list2] of groups) {
+      const holder = allowed.has(t.a) ? t : list2.find((q) => allowed.has(q.a));
+      if (!holder || list2.length > 4) continue;
+      for (const q of list2) {
+        lines.add(cell3(q.a, q.slot));
+        if (allowed.has(q.a)) bases.set(cell3(q.a, q.slot), false);
+      }
+      bases.set(cell3(holder.a, holder.slot), { ...t, overlays: list2 });
+    }
+    if (lines.size) return { bases, lines };
+  }
+
+  // src/court_sites.js
+  function checkedCourts(f2, row) {
+    if (!row) return null;
+    const data = atob(row[1]);
+    if (data.length % 3) return null;
+    const flags = /* @__PURE__ */ new Map();
+    for (let i = 0; i < data.length; i += 3)
+      flags.set(data.charCodeAt(i) + data.charCodeAt(i + 1) * 256, data.charCodeAt(i + 2));
+    return shapeStamp(f2, flags) === row[0] ? flags : null;
+  }
+  var cache2 = /* @__PURE__ */ new WeakMap();
+  function collectCourts(world2, reg, out) {
+    const f2 = reg?.feat;
+    if (!f2?.nA) return;
+    if (!cache2.has(f2)) {
+      const items2 = checkedCourts(f2, courtRows[regionKey(reg.rx, reg.ry)]);
+      cache2.set(f2, items2 ? { items: items2, shared: sharedRacquet(f2, reg, items2) } : null);
+    }
+    const data = cache2.get(f2);
+    if (!data) return;
+    const { items, shared } = data;
+    const take = (a, rect2) => {
+      const flags = items.get(a);
+      if (flags === void 0) return;
+      for (const q of courtPlan(f2, a, reg.x0, reg.y0, rect2)) {
+        q.flags = flags;
+        const paint2 = shared?.bases.get(cell3(a, q.slot));
+        if (paint2 !== void 0) q.paint = paint2;
+        q.g = world2.groundH(q.x, q.y, true);
+        if (Number.isFinite(q.g) && !world2.g.water) out.push(q);
+      }
+    };
+    if (shared) take.paddle = (a, i, lo2, hi2) => {
+      if (shared.lines.has(cell3(a, i))) (take.accents ?? (take.accents = [])).push(lo2, hi2);
+    };
+    return take;
+  }
+
+  // src/running_plan.js
+  function ovalStamp(f2, a) {
+    if (a >= f2.nA || f2.aRings[a] !== 2) return -1;
+    let m = f2.nA | 0;
+    const add = (n) => {
+      m = Math.imul(31, m) + (n | 0) | 0;
+    };
+    add(f2.aKind[a]);
+    add(f2.aSub[a]);
+    add(a);
+    for (let r = f2.aRing[a]; r < f2.aRing[a] + 2; r++) {
+      const i = f2.rStart[r], end = i + f2.rCount[r];
+      add(end - i);
+      for (let j = i; j < end; j++) {
+        add(Math.round(10 * f2.ax[j]));
+        add(Math.round(10 * f2.ay[j]));
+      }
+    }
+    return m >>> 0;
+  }
+  function trackPlan(reg, row) {
+    const [a, stamp, x, y, angle2, h, r, lanes, width, g, tagged] = row;
+    const f2 = reg.feat;
+    if (!f2 || ovalStamp(f2, a) !== stamp) return;
+    return {
+      a,
+      x: x + reg.x0,
+      y: y + reg.y0,
+      dx: Math.cos(angle2),
+      dy: Math.sin(angle2),
+      h,
+      r,
+      lanes,
+      width,
+      g,
+      tagged,
+      mat: f2.aSub[a] >> 4
+    };
+  }
+  function runningMask(reg, q) {
+    const f2 = reg.feat, edges2 = [];
+    const ox = q.x - reg.x0, oy = q.y - reg.y0;
+    let X = 0, Y = 0;
+    for (let r = f2.aRing[q.a]; r < f2.aRing[q.a] + 2; r++) {
+      const p = f2.rStart[r], n = f2.rCount[r];
+      let prev;
+      for (let i = 0; i <= n; i++) {
+        const j = p + i % n, x = f2.ax[j] - ox, y = f2.ay[j] - oy;
+        const u = x * q.dx + y * q.dy, v = y * q.dx - x * q.dy;
+        if (prev && (u !== prev[0] || v !== prev[1])) edges2.push([...prev, u, v]);
+        prev = [u, v];
+        X = Math.max(X, Math.abs(u));
+        Y = Math.max(Y, Math.abs(v));
+      }
+    }
+    const w = 8 * Math.ceil(X + 3), h = 8 * Math.ceil(Y + 3);
+    if (!w || w > 1040 || !h || h > 640) return;
+    const mask = new Uint8Array(w * h), cross2 = [];
+    for (let j = 0; j < h; j++) {
+      const y = (j + 0.5 - h * 0.5) * 0.25;
+      cross2.length = 0;
+      for (const [a, b, c2, d] of edges2) {
+        if (b > y !== d > y) cross2.push(a + (y - b) * (c2 - a) / (d - b));
+      }
+      cross2.sort((a, b) => a - b);
+      for (let i = 1; i < cross2.length; i += 2) {
+        const col = (x) => Math.ceil(4 * x + w * 0.5 - 0.5) + j * w;
+        mask.fill(255, col(cross2[i - 1]), col(cross2[i]));
+      }
+    }
+    for (const [a, b, c2, d] of edges2) {
+      const x = a * 4 + w * 0.5 - 0.5, y = b * 4 + h * 0.5 - 0.5, dx = (c2 - a) * 4, dy = (d - b) * 4;
+      const inv = 1 / (dx * dx + dy * dy);
+      const n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 16));
+      for (let k = 0; k < n; k++) {
+        const x0 = x + dx * k / n, y0 = y + dy * k / n, x1 = x0 + dx / n, y1 = y0 + dy / n;
+        const left = Math.floor(Math.min(x0, x1)) - 8, right = Math.ceil(Math.max(x0, x1)) + 8;
+        const bot = Math.floor(Math.min(y0, y1)) - 8, top = Math.ceil(Math.max(y0, y1)) + 8;
+        for (let j = bot; j <= top; j++) for (let i = left; i <= right; i++) {
+          const px = i - x, py = j - y, t = Math.min(1, Math.max(0, (px * dx + py * dy) * inv));
+          const u = px - t * dx, v = py - t * dy, d2 = u * u + v * v;
+          if (d2 >= 64) continue;
+          const weight3 = Math.min(127, Math.floor(16 * Math.sqrt(d2)));
+          const index4 = j * w + i, s2 = mask[index4];
+          mask[index4] = s2 < 128 ? Math.max(s2, 127 - weight3) : Math.min(s2, 128 + weight3);
+        }
+      }
+    }
+    return { nx: w, ny: h, mask };
+  }
+  function trackTile(reg, rows2, mx, my, side) {
+    if (!rows2 || !reg?.feat) return;
+    let ovals;
+    for (const row of rows2) {
+      const x = reg.x0 + row[2], y = reg.y0 + row[3];
+      if (x < mx || x >= mx + side || y < my || y >= my + side) continue;
+      const q = trackPlan(reg, row);
+      if (!q) continue;
+      const shape2 = runningMask(reg, q);
+      if (shape2) (ovals ?? (ovals = [])).push({ ...q, ...shape2 });
+    }
+    return ovals;
+  }
+
+  // src/running_rows.js
+  var runningRows = {
+    102: [[179, 899527629, 11366.574, 6173.448, -1.3332452, 37.88, 39.473, 6, 1.0261, 16.8, 0]],
+    103: [[311, 147559859, 2368.313, 11422.822, 0.1580754, 51.806, 30.285, 5, 1.1487, 26.269, 0], [312, 1145021648, 2121.508, 11519.642, -1.897191, 42.031, 36.649, 8, 1.0206, 30.9, 0], [357, 254867495, 838.021, 10215.189, -1.253163, 50.02, 31.631, 6, 1.0315, 38.458, 0]],
+    105: [[1674, 3991819581, 6985.965, 5982.535, 0.8636786, 49.974, 31.341, 6, 1.1134, 18.506, 0]],
+    106: [[2859, 839404519, 3544.031, 8854.957, 1.5715717, 44.643, 34.915, 6, 1.0976, 18.593, 0]],
+    129: [[383, 286342408, 9572.929, 2998.257, -1.8242629, 42.102, 36.107, 6, 1.1937, 44.396, 1], [410, 2978272857, 11100.826, 6269.322, -1.7891185, 49.356, 32.53, 5, 1.1559, 55.899, 0]],
+    133: [[945, 3870465515, 11480.638, 3014.721, -0.4092999, 50.299, 31.339, 6, 1.0731, 40.836, 0]],
+    135: [[133, 1210325681, 7431.522, 1936.821, -2.3004759, 49, 31.713, 6, 1.146, 14, 0]],
+    137: [[566, 391707723, 3858.462, 8333.485, 2.2885411, 46.215, 34.764, 6, 1.0137, 15.497, 0]],
+    156: [[10, 3073048265, 5174.602, 9384.234, -2.7939363, 50.029, 31.221, 6, 1.1194, 16.947, 0]],
+    157: [[11, 2429020531, 4461.485, 385.778, -1.26654, 49.204, 31.666, 6, 1.1369, 12.255, 0], [136, 3309106596, 11554.249, 9976.879, 1.4211735, 39.142, 37.9, 5, 1.0145, 12.133, 0]],
+    158: [[54, 1766544206, 10787.611, 4615.514, -1.1072607, 49.133, 31.771, 6, 1.0436, 30.496, 0]],
+    186: [[834, 2554160473, 3845.421, 5187.842, 1.1510966, 49.809, 31.572, 6, 1.0651, 6.9, 0]],
+    188: [[288, 3909804745, 7436.875, 10486.045, 1.7091778, 49.896, 31.465, 6, 1.081, 43.7, 0]],
+    189: [[978, 713358388, 2848.781, 10286.847, 1.1620151, 49.581, 31.7, 8, 1.0641, 25, 0], [1516, 445909403, 6072.726, 3203.026, -0.7674689, 50.114, 31.538, 8, 1.079, 64.3, 0]],
+    194: [[4, 1186165055, 913.057, 1792.695, -1.4152531, 48.593, 32.016, 6, 1.1532, 20.1, 0]],
+    203: [[57, 942723855, 9972.565, 10952.675, -1.4607066, 49.934, 31.437, 6, 1.0755, 53.647, 1]],
+    204: [[10, 2784524468, 1187.545, 11279.79, -1.4502221, 42.507, 36.039, 6, 1.1157, 67.5, 0]],
+    208: [[7, 2206281745, 3214.834, 9027.774, 1.443317, 41.69, 36.629, 8, 1.1343, 169.4, 0], [15, 2103852628, 3957.3, 10010.472, 1.5647276, 44.291, 35.154, 6, 1.1437, 202.7, 0]],
+    211: [[179, 1095143316, 130.647, 7715.183, -1.277268, 48.137, 32.644, 6, 1.0848, 70.1, 0]],
+    212: [[159, 2920344053, 8655.317, 162.798, -3.0758058, 47.841, 32.941, 6, 1.0509, 41.018, 1], [841, 1113040566, 7154.971, 2126.445, -1.3460515, 48.714, 32.319, 6, 1.0628, 76.499, 1]],
+    213: [[717, 233539917, 277.7, 10526.186, -1.3578384, 41.57, 36.894, 8, 1.1057, 77.9, 0]],
+    214: [[174, 1352937047, 2649.1, 5177.416, -1.8866495, 47.467, 33.154, 6, 1.0396, 22.5, 0], [186, 3017474438, 8063.643, 6378.362, 0.1658497, 50.064, 31.575, 6, 1.0399, 21.3, 0], [222, 1475209624, 10170.02, 3124.699, -2.4632188, 48.327, 32.457, 8, 1.22, 30.1, 0], [859, 1066703584, 103.218, 10136.58, 1.7813264, 49.783, 31.699, 6, 1.0391, 56.89, 0]],
+    215: [[130, 396454197, 1221.828, 7262.627, 2.3452525, 51.076, 30.47, 6, 1.0351, 15.6, 0]],
+    216: [[425, 3754835378, 2408.626, 10527.613, 1.001857, 42.041, 36.492, 6, 1.0582, 39.9, 0], [426, 2593979517, 3731.394, 5945.688, 2.0172831, 42.185, 36.445, 8, 1.0653, 24.38, 0]],
+    217: [[19, 1320111002, 628.619, 10246.282, 3.0468227, 43.183, 36.001, 6, 1.1513, 8.7, 0]],
+    225: [[9, 803920616, 10042.964, 7088.94, 1.4270563, 50.286, 31.175, 4, 1.1548, 247.7, 1]],
+    230: [[520, 2768143473, 5735.215, 149.372, -1.7075387, 45.349, 34.404, 7, 1.0556, 71.06, 0]],
+    231: [[200, 640712218, 10122.174, 4506.218, -1.0941035, 49.91, 31.347, 8, 1.218, 60.497, 0], [201, 449725940, 10137.619, 6230.067, 0.3911894, 41.954, 36.216, 8, 1.1105, 62.919, 0], [202, 3295456501, 10680.319, 7456.935, 1.5940833, 49.546, 31.341, 8, 1.0752, 64.3, 0], [758, 1873513348, 8008.183, 9402, -0.4416365, 50.188, 31.032, 7, 1.0201, 47.59, 0], [1527, 4054349199, 3041.29, 6517.139, -1.7904163, 45.161, 34.721, 6, 1.0546, 64.8, 0], [1666, 3717433757, 2716.774, 6917.079, -2.7058114, 49.643, 31.795, 6, 1.0443, 66.685, 1]],
+    233: [[131, 1033857975, 6241.659, 5213.214, -1.3576715, 46.47, 33.643, 6, 1.0831, 134.792, 0]],
+    235: [[504, 1161732118, 8823.886, 1634.424, -2.0136577, 49.563, 32.29, 6, 1.0218, 170.99, 0]],
+    236: [[298, 2793440039, 1017.515, 7362.963, -1.7593889, 49.482, 32.626, 5, 1.0729, 296.686, 0]],
+    237: [[350, 450896693, 9696.964, 152.349, 2.0383938, 50.121, 31.087, 6, 1.1558, 137.7, 0]],
+    238: [[413, 1500735738, 2624.468, 4330.463, 0.6827536, 42.348, 36.33, 6, 1.0861, 95.199, 0]],
+    239: [[541, 2114871690, 5636.669, 704.089, 1.3246759, 49.785, 31.734, 6, 1.0531, 97.8, 0]],
+    241: [[36, 3350300305, 8825.204, 10962.324, -1.4046287, 48.287, 32.122, 7, 1.0984, 41.391, 0], [882, 450270793, 6256.184, 4997.668, -1.3689901, 49.888, 31.523, 6, 1.0896, 79, 0], [921, 1482740744, 7320.375, 4445.264, 0.4319508, 48.536, 32.325, 7, 1.0671, 85.458, 0]],
+    242: [[135, 2639725397, 5471.744, 10415.725, 0.1964907, 42.064, 36.543, 6, 1.0805, 60.7, 0]],
+    243: [[603, 961822193, 5236.267, 442.956, -1.0947478, 49.636, 31.635, 6, 1.1604, 35.46, 0]],
+    244: [[182, 4013902392, 7115.649, 4933.908, 2.1299294, 42.499, 36.243, 8, 1.0564, 33.7, 0]],
+    254: [[65, 3735700568, 5712.064, 10011.639, -1.6114786, 48.877, 32.111, 6, 1.1081, 267.773, 0]],
+    259: [[1585, 1553514998, 9317.587, 10141.102, -1.7554081, 42.22, 36.44, 8, 1.0593, 69.3, 0]],
+    260: [[36, 294109132, 10673.309, 10402.379, -3.01452, 47.554, 32.998, 6, 1.1491, 145.5, 0], [82, 3961960078, 10261.865, 10640.319, -1.3918806, 52.417, 32.268, 5, 1.1351, 145.539, 0]],
+    261: [[20, 626976279, 4503.489, 1514.324, 0.4749865, 49.813, 31.436, 8, 1.0598, 128.9, 0], [57, 1080008828, 11024.258, 8953.124, -0.2109331, 49.759, 31.5, 6, 1.0194, 145.3, 0]],
+    262: [[86, 3661218859, 5176.314, 5147.149, 2.8941124, 50.18, 31.088, 7, 1.0699, 190.2, 0]],
+    264: [[26, 2813725288, 10144.942, 10486.297, 1.0547071, 48.866, 32.055, 8, 1.0945, 170.8, 0], [564, 810039647, 5366.568, 8787.232, -0.1310159, 49.728, 31.856, 6, 1.0914, 305, 0]],
+    265: [[395, 287837099, 150.111, 9902.458, -0.1377624, 47.213, 32.914, 7, 1.1322, 148.783, 0], [424, 554617531, 2613.464, 8079.539, -1.6577394, 49.398, 31.01, 8, 1.0211, 179.9, 0], [1170, 3407953488, 4900.34, 2888.939, -1.1404665, 44.919, 34.606, 6, 1.1064, 135.969, 0]],
+    266: [[30, 3903493367, 5523.747, 9842.608, -0.7547937, 50.232, 31.398, 6, 1.0884, 94.2, 0]],
+    267: [[230, 4091402965, 8206.327, 3462.024, 1.5964216, 50.069, 31.172, 7, 1.002, 80.4, 0], [292, 3949938574, 1497.385, 4917.63, 1.8804936, 49.978, 31.589, 6, 1.054, 160.1, 1]],
+    268: [[182, 2176262957, 5998.068, 5044.758, -1.3578217, 48.219, 32.212, 6, 1.1072, 70.4, 0]],
+    269: [[69, 3999359919, 7355.123, 11618.838, 0.3506162, 50.257, 31.067, 6, 1.1075, 34.8, 0], [429, 3238663169, 3111.46, 2043.543, 1.4723061, 50.808, 31.349, 5, 1.1561, 76.8, 0], [439, 2921171342, 2535.525, 11116.215, 0.169682, 37.6, 39.427, 8, 1.0507, 36.494, 0], [1009, 156306896, 4719.937, 9320.276, -1.7958768, 42.192, 36.437, 8, 1.0563, 34.2, 0], [1010, 2338286554, 4941.294, 4568.774, -1.603384, 51.35, 30.726, 6, 1.0416, 47.7, 1], [1011, 3345374756, 2933.097, 4878.208, -1.9144827, 32.827, 42.42, 6, 1.0736, 71.8, 1]],
+    270: [[716, 4211308037, 539.01, 1163.974, 0.2717229, 49.95, 31.302, 6, 1.1609, 50.6, 1], [1021, 2229482791, 3256.688, 9460.09, 2.1833127, 50.081, 31.436, 6, 1.1054, 10.1, 0]],
+    271: [[1635, 2268347498, 6602.731, 1342.381, 2.0746808, 49.486, 31.421, 8, 1.0538, 40.4, 0]],
+    286: [[191, 3876618903, 4588.847, 3228.453, -1.6729407, 46.223, 33.901, 8, 1.0639, 167, 0]],
+    287: [[10, 569447221, 3298.917, 4550.385, -1.4699994, 43.449, 35.623, 8, 1.1779, 44.3, 0]],
+    288: [[34, 1158082795, 2115.02, 11628.468, 0.2008424, 46.428, 33.431, 6, 1.22, 88.695, 1]],
+    292: [[239, 2496850995, 7733.434, 7789.243, -2.2832675, 49.958, 31.303, 6, 1.1367, 264.582, 0]],
+    293: [[63, 155062502, 6619.099, 2373.592, 1.5704032, 50.267, 31.19, 7, 1.0364, 170.1, 0], [2289, 3986127238, 3270.698, 1948.737, 3.0626998, 49.973, 31.377, 6, 1.0749, 203.8, 0]],
+    294: [[99, 1383950088, 5841.66, 5252.545, -0.405158, 48.206, 32.404, 6, 1.0459, 90.067, 0], [461, 33301473, 6370.865, 8113.735, -0.2363342, 39.095, 38.186, 5, 1.1687, 103.3, 0], [472, 1878552430, 11040.505, 8730.469, -0.04748, 46.495, 33.784, 4, 1.0222, 123.9, 0], [596, 2037750139, 8345.23, 11041.136, 1.4477265, 40.281, 37.725, 6, 1.0832, 68.4, 1]],
+    295: [[1174, 2051704124, 9436.537, 1445.128, -1.4620389, 49.576, 31.395, 6, 1.0598, 48.8, 1]],
+    296: [[524, 3748507093, 9428.719, 2405.795, 0.3550281, 43.441, 35.524, 6, 1.22, 37.6, 1], [2319, 322398803, 7469.856, 8091.905, 2.0974867, 38.446, 38.617, 8, 1.0635, 72.3, 1], [2345, 2323271003, 7790.314, 6734.219, -1.8215717, 42.313, 36.334, 6, 1.0542, 66.3, 0]],
+    297: [[167, 3415963818, 2710.517, 11400.467, -1.0089432, 37.247, 39.464, 8, 1.1532, 13.4, 0], [219, 1378489629, 10312.194, 9504.534, -0.6222528, 42.173, 36.382, 8, 1.2147, 2.757, 0], [1839, 914323207, 11152.096, 4982.22, -1.5465257, 45.432, 34.306, 6, 1.083, 12.5, 1], [4588, 2777531219, 1069.69, 11349.402, -0.019547, 37.971, 39.232, 6, 1.0988, 13.492, 0]],
+    298: [[691, 1369734170, 4208.329, 11234.742, -0.512187, 50.272, 31.25, 6, 1.0901, 3.695, 0], [993, 2508491080, 1079.405, 8695.819, 0.4296577, 47.73, 32.97, 8, 1.1301, 3.093, 1], [1817, 577812957, 5551.011, 4048.657, 1.9555401, 48.762, 32.288, 8, 1.0556, 6, 0], [2072, 2345030486, 1969.521, 5851.022, -0.5239111, 50.141, 31.384, 8, 1.0878, 5.993, 1], [2099, 1546619071, 4994.591, 4901.517, -1.6352891, 48.574, 32.179, 8, 1.202, 2.8, 1]],
+    311: [[516, 416806314, 10010.285, 10718.707, 1.5223488, 49.704, 31.71, 6, 1.0392, 356, 0]],
+    315: [[17, 1138171095, 6352.552, 11386.692, -1.6909745, 46.608, 33.283, 7, 1.0747, 63.98, 0]],
+    316: [[34, 3959489275, 342.333, 91.391, -1.5690649, 37.61, 39.152, 8, 1.22, 45.9, 0]],
+    318: [[16, 102930080, 11568.09, 1948.175, -0.9344281, 47.173, 33.421, 6, 1.0475, 272.883, 0]],
+    321: [[309, 3771651093, 9926.214, 2736.92, 1.9462305, 49.882, 31.582, 8, 1.0786, 112.6, 0]],
+    323: [[805, 2744735208, 7490.694, 3999.352, -0.3706976, 49.778, 31.803, 6, 1.1202, 64.798, 0], [1414, 3834549607, 11318.047, 1574.445, 2.0589406, 49.239, 31.971, 6, 1.0846, 43.2, 0]],
+    324: [[1182, 2542242312, 9696.741, 8479.071, 0.0573115, 51.804, 30.413, 6, 1.1281, 38.5, 1], [1630, 1904400137, 3729.247, 7649.112, 0.9018664, 47.131, 33.214, 6, 1.0631, 39.801, 0]],
+    325: [[206, 1243345976, 9647.124, 409.668, 1.5570753, 50.036, 31.446, 6, 1.113, 10.207, 0], [362, 1257200940, 7571.453, 3741.764, 2.6432022, 49.747, 31.309, 6, 1.107, 16.302, 0], [466, 2312399176, 11136.344, 1957.348, -2.4860345, 39.952, 37.556, 8, 1.1317, 8.98, 1]],
+    326: [[2810, 396251638, 7186.579, 8377.596, 2.5831694, 41.853, 36.275, 7, 1.0094, 9.599, 0]],
+    343: [[101, 3271754979, 7531.233, 6367.741, 1.7526384, 49.608, 31.558, 6, 1.0929, 100.799, 0]],
+    344: [[58, 390546370, 316.906, 11041.358, -1.5886702, 49.599, 31.549, 6, 1.0844, 99.6, 0]],
+    349: [[101, 1553446530, 4153.874, 9326.183, -0.0775297, 50.025, 31.364, 6, 1.0849, 112.228, 0]],
+    350: [[406, 4204273669, 8753.641, 8102.28, -1.2475362, 49.128, 31.577, 6, 1.1498, 109.6, 0], [693, 3952820248, 8269.169, 4159.741, -1.3587288, 41.373, 36.584, 7, 1.0854, 88.9, 0]],
+    351: [[425, 1781881671, 6136.912, 9341.551, 1.6152872, 48.588, 32.402, 5, 1.1317, 68.1, 0]],
+    353: [[120, 101964939, 7418.516, 7020.555, -2.0559404, 48.761, 32.282, 6, 1.1194, 26.8, 0], [138, 209471011, 5869.314, 1189.333, 2.0776593, 42.764, 35.445, 7, 1.0532, 42.8, 0], [149, 3575787508, 4750.97, 909.364, -1.2379325, 50.106, 31.684, 6, 1.0893, 53, 0]],
+    354: [[153, 1594104419, 5302.057, 513.046, -2.7714135, 49.34, 32.61, 5, 1.0412, 34.695, 0], [1758, 1643944838, 2155.633, 9137.451, -2.9929034, 44.875, 34.78, 6, 1.0414, 21.6, 0]],
+    355: [[208, 2450085545, 6907.793, 7991.023, 2.8692713, 49.881, 31.508, 6, 1.0682, 5.8, 0], [405, 4082506728, 878.642, 10295.369, 1.6935271, 48.086, 32.613, 7, 0.9941, 23.6, 0], [2897, 3970081794, 2932.721, 10257.375, 1.6599958, 42.121, 36.553, 6, 1.0373, 13.6, 0]],
+    367: [[236, 3795967464, 1834.596, 9564.703, -1.9089404, 42.005, 36.054, 8, 1.0851, 294.123, 0]],
+    368: [[3, 2418481912, 2183.903, 9203.691, 1.3771703, 51.682, 31.088, 6, 1.1487, 274.487, 0]],
+    370: [[17, 2051320364, 6088.604, 2650.471, -0.3063076, 49.796, 31.497, 8, 1.1363, 162.383, 0]],
+    372: [[4, 3543055475, 5005.907, 10240.659, -0.7584341, 46.812, 33.226, 8, 1.0621, 108.6, 0], [70, 2256191657, 5196.165, 7901.739, 1.5693331, 38.266, 38.842, 8, 1.0786, 122.6, 0], [231, 3887989148, 1887.772, 154.23, -0.9310323, 44.877, 34.86, 6, 1.1503, 104.4, 0]],
+    376: [[5, 3989591063, 3649.734, 834.161, 2.4002088, 50.041, 30.709, 7, 1.0577, 268.1, 0]],
+    378: [[344, 3570570413, 8795.53, 1964.092, 0.4545599, 50.147, 32.145, 6, 1.1128, 101.7, 0]],
+    379: [[143, 2246850824, 6918.954, 988.322, 0.8734108, 50.008, 31.221, 6, 1.1202, 61.5, 0], [174, 1285470476, 156.612, 6016.831, 0.7771906, 45.232, 34.241, 8, 1.1089, 74.454, 0], [359, 2736375074, 10841.536, 11140.754, -0.9835735, 50.123, 31.175, 4, 1.0647, 45.8, 0]],
+    381: [[534, 2068207726, 8592.009, 8080.436, -1.1248328, 44.21, 35.284, 5, 1.0535, 11.2, 1], [1281, 1474591666, 10862.544, 7596.454, 2.4498474, 42.159, 36.435, 8, 1.1586, 72.2, 0], [1316, 740755845, 8689.447, 10174.892, -1.2706523, 49.994, 31.421, 6, 1.1155, 18.6, 0]],
+    382: [[164, 1388399935, 11212.347, 3376.732, -1.2085089, 48.888, 31.499, 7, 1.1189, 13, 0]],
+    383: [[7, 2520387261, 9770.612, 3429.068, -0.4059667, 48.976, 31.859, 6, 1.1278, 14.453, 0], [1111, 402186941, 9138.9, 10109.249, -0.6469015, 49.776, 31.554, 6, 1.0666, 9.2, 0]],
+    385: [[354, 1966718276, 5698.673, 6291.146, 0.9876039, 50.505, 30.498, 6, 1.032, 23.397, 0]],
+    395: [[225, 3221141933, 5038.123, 1623.735, -0.1894909, 39.81, 37.927, 8, 1.0432, 203.5, 0]],
+    410: [[430, 3151644423, 246.259, 8963.099, 2.4087926, 50.41, 31.262, 7, 1.0745, 39.17, 1], [1033, 2600554807, 7578.192, 8612.475, 2.5447646, 42.565, 36.398, 8, 1.0483, 10.1, 1]],
+    411: [[234, 1623170317, 3815.569, 4758.448, 2.6099838, 42.504, 36.182, 6, 1.0747, 6.7, 1]],
+    439: [[323, 4157197896, 1530.603, 4647.941, -1.6892726, 48.795, 32.018, 7, 1.1066, 41.776, 0]]
+  };
 
   // src/spans.js
   var D = { SLAB: 1, GIRDER: 2, DECK_TRUSS: 3, TRUSS: 4, DECK_ARCH: 5, ARCH: 6, SUSPENSION: 7, STAYED: 8, LIFT: 9, BASCULE: 10, SWING: 11, FRAME: 12 };
@@ -29446,7 +30009,7 @@ ${stationOrigins}
     }
     return q;
   }
-  function obb2(p) {
+  function obb(p) {
     let best = null;
     for (let i = 0, n = p.length; i < n; i++) {
       const a = p[i], b = p[(i + 1) % n];
@@ -29533,7 +30096,7 @@ ${stationOrigins}
   }
   function roofPlanes(q, p, zE, rh) {
     if (q.r === ROOF6.FLAT || rh < 0.05) return [[0, 0, zE]];
-    const o2 = obb2(p);
+    const o2 = obb(p);
     if (!o2) return [[0, 0, zE]];
     let { cx, cy, ux, uy, hl, hw } = o2;
     if (q.ro === 1 && (q.r === ROOF6.GABLED || q.r === ROOF6.HIPPED)) {
@@ -30847,9 +31410,9 @@ ${stationOrigins}
       if (span3 < 0.48 || span3 > 2) continue;
       const a = x + (ax2 + bx) / 3, b = y + (ay + by) / 3;
       if (Math.abs(a) > range || Math.abs(b) > range) continue;
-      const cell4 = Math.floor(a / 1.83) + 128 * Math.floor(b / 1.83);
-      if (bucket.has(cell4)) continue;
-      bucket.add(cell4);
+      const cell5 = Math.floor(a / 1.83) + 128 * Math.floor(b / 1.83);
+      if (bucket.has(cell5)) continue;
+      bucket.add(cell5);
       candidates.push([a, b, tx / span3, ty / span3, kind]);
     }
     if (!n || !candidates.length) return null;
@@ -30881,17 +31444,17 @@ ${stationOrigins}
   }
 
   // src/walk_join.js
-  var cache2 = /* @__PURE__ */ new WeakMap();
+  var cache3 = /* @__PURE__ */ new WeakMap();
   var pavement = /* @__PURE__ */ new WeakMap();
   var raised = /* @__PURE__ */ new WeakMap();
   var span2 = RS4 / 64;
   var steps = Math.round(span2 / 4) * 4;
-  var cell3 = span2 / steps;
+  var cell4 = span2 / steps;
   var pad = 2.8;
   var overlap = 0.064;
   function surveyTile(st2, id) {
-    let recent = cache2.get(st2);
-    if (!recent) cache2.set(st2, recent = /* @__PURE__ */ new Map());
+    let recent = cache3.get(st2);
+    if (!recent) cache3.set(st2, recent = /* @__PURE__ */ new Map());
     let table2 = recent.get(id);
     if (table2) return table2;
     table2 = /* @__PURE__ */ new Map();
@@ -30947,14 +31510,14 @@ ${stationOrigins}
     const vertex = (i2, j2) => {
       const key5 = tx * (steps + 1) + i2 + 524288 * (ty * (steps + 1) + j2);
       if (points.has(key5)) return points.get(key5);
-      const a2 = X + i2 * cell3, b2 = Y + j2 * cell3, p = info(world2, a2, b2, {});
+      const a2 = X + i2 * cell4, b2 = Y + j2 * cell4, p = info(world2, a2, b2, {});
       p.x = a2;
       p.y = b2;
       if (!r?.nRoads || r.streets && streetsCovered(r.streets, a2 - r.x0, b2 - r.y0) || p.k && p.ue > -2 && p.ue < 6 && inIsland(a2, b2)) p.k = 0;
       points.set(key5, p);
       return p;
     };
-    const u = (x - X) / cell3, v = (y - Y) / cell3, i = Math.floor(u), j = Math.floor(v), fx = u - i, fy = v - j;
+    const u = (x - X) / cell4, v = (y - Y) / cell4, i = Math.floor(u), j = Math.floor(v), fx = u - i, fy = v - j;
     const a = vertex(i, j), b = vertex(i + 1, j + 1);
     const c2 = fx > fy ? vertex(i + 1, j) : vertex(i, j + 1);
     return { a, b, c: c2, fx, fy };
@@ -30968,7 +31531,7 @@ ${stationOrigins}
       const at2 = (a2, b2, c3) => a2 + s2 * (b2 - a2) + t * (c3 - a2);
       const da = a.ue - a.w1, db = b.ue - b.w1, dc = c2.ue - c2.w1;
       const g = at2(da, db, dc);
-      const slope = (fx > fy ? u * (dc - da) + v * (db - dc) : u * (db - dc) + v * (dc - da)) / cell3;
+      const slope = (fx > fy ? u * (dc - da) + v * (db - dc) : u * (db - dc) + v * (dc - da)) / cell4;
       if (slope > -0.45) return;
       if (Math.abs(g) < 2e-5) {
         const width = at2(a.w1, b.w1, c2.w1);
@@ -30996,7 +31559,7 @@ ${stationOrigins}
     if (d > w(a.w1, b.w1, c2.w1) - 6e-3 || d < w(a.w0, b.w0, c2.w0) + 0.095) return;
     const h = (p) => p.h ?? (p.h = world2.groundH(p.x, p.y, true));
     const A = h(a), B = h(b), C3 = h(c2);
-    if (Math.hypot(A - C3, B - C3) > 0.397 * cell3) return;
+    if (Math.hypot(A - C3, B - C3) > 0.397 * cell4) return;
     return w(A, B, C3) + 0.15;
   }
   function surveyTop(world2, reg, { t, a, b, i, j }) {
@@ -32811,7 +33374,7 @@ ${ribbons}
       for (let cx = Math.floor(x0 / WCELL); cx <= Math.floor((x0 + size) / WCELL); cx++) if (W.cells.has(cy * 65536 + cx)) return true;
     return false;
   }
-  function morphTargets(N3, G, cell4, hs2, pos, nor, sea, across2, hasAcross, my0, off2, hOut, cgs) {
+  function morphTargets(N3, G, cell5, hs2, pos, nor, sea, across2, hasAcross, my0, off2, hOut, cgs) {
     const N1 = N3 + 1, nv = N1 * N1 + 4 * N1;
     const mor = new Float32Array(nv * 6), morN = new Int8Array(nv * 6);
     if (sea || N3 % 4) {
@@ -32830,7 +33393,7 @@ ${ribbons}
         const inG = (ii, jj) => ii >= -1 && ii <= N3 + 1 && jj >= -1 && jj <= N3 + 1;
         const l = hasAcross && inG(i - st2, j) && across2(o2, o2 - st2), r = hasAcross && inG(i + st2, j) && across2(o2, o2 + st2);
         const d = hasAcross && inG(i, j - st2) && across2(o2, o2 - st2 * G), u = hasAcross && inG(i, j + st2) && across2(o2, o2 + st2 * G);
-        const w = st2 * cell4;
+        const w = st2 * cell5;
         const dx = l && r ? 0 : l ? (hr - h0) / w : r ? (h0 - hl) / w : (hr - hl) / (2 * w);
         const dy = d && u ? 0 : d ? (hu - h0) / w : u ? (h0 - hd) / w : (hu - hd) / (2 * w);
         const il2 = 1 / Math.hypot(dx, dy, 1), q = (J * M3 + I) * 3;
@@ -32844,7 +33407,7 @@ ${ribbons}
     for (let j = 0; j <= N3; j++) for (let i = 0; i <= N3; i++) {
       const v = j * N1 + i;
       const oy = off2 ? off2[((j + 1) * G + i + 1) * 2 + 1] : 0;
-      const th = (my0 + j * cell4 + oy) / R, c2 = Math.cos(th), sn3 = Math.sin(th);
+      const th = (my0 + j * cell5 + oy) / R, c2 = Math.cos(th), sn3 = Math.sin(th);
       for (let t = 0; t < 2; t++) {
         const st2 = t ? 4 : 2, M3 = N3 / st2 + 1, C3 = cn[t];
         const I = Math.min(Math.floor(i / st2), N3 / st2 - 1), J = Math.min(Math.floor(j / st2), N3 / st2 - 1);
@@ -32931,28 +33494,28 @@ ${ribbons}
       }
     }
     if (sea) N3 = Math.max(4, Math.min(N3, Math.ceil(s2 / 190)));
-    const cell4 = s2 / N3, G = N3 + 3;
-    const walls = !sea && cell4 <= 50 && wallsNear(mx0 - cell4, my0 - cell4, s2 + 2 * cell4);
-    const carve = cell4 <= 50 && (hasRoads || walls);
-    world.rimFlat = clamp2(cell4 * 1.3, RIM_FLAT, 12);
-    world.blocks(carve && cell4 <= 12 ? 8 * cell4 : 0, true);
-    const dams = !sea && cell4 <= 12 && world.damsNear(mx0 - cell4, my0 - cell4, s2 + 2 * cell4);
-    const quayGrid = cell4 <= 12 && wharfArea(mx0, my0, s2);
+    const cell5 = s2 / N3, G = N3 + 3;
+    const walls = !sea && cell5 <= 50 && wallsNear(mx0 - cell5, my0 - cell5, s2 + 2 * cell5);
+    const carve = cell5 <= 50 && (hasRoads || walls);
+    world.rimFlat = clamp2(cell5 * 1.3, RIM_FLAT, 12);
+    world.blocks(carve && cell5 <= 12 ? 8 * cell5 : 0, true);
+    const dams = !sea && cell5 <= 12 && world.damsNear(mx0 - cell5, my0 - cell5, s2 + 2 * cell5);
+    const quayGrid = cell5 <= 12 && wharfArea(mx0, my0, s2);
     let off2 = null, wside = null;
-    if ((walls || dams) && cell4 <= 12) {
+    if ((walls || dams) && cell5 <= 12) {
       off2 = new Float32Array(G * G * 2);
       wside = new Float32Array(G * G * 4);
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
-        const mx = mx0 + (i - 1) * cell4, my = my0 + (j - 1) * cell4, o2 = (j * G + i) * 4;
+        const mx = mx0 + (i - 1) * cell5, my = my0 + (j - 1) * cell5, o2 = (j * G + i) * 4;
         const wl = walls ? world._wallNear(mx, my, true) : null;
-        if (wl && !wl.end && wl.d <= 2 * cell4 && wl.top - wl.foot >= 0.4) {
+        if (wl && !wl.end && wl.d <= 2 * cell5 && wl.top - wl.foot >= 0.4) {
           wside[o2] = wl.sd || -1e-3;
           wside[o2 + 1] = wl.nx;
           wside[o2 + 2] = wl.ny;
           wside[o2 + 3] = 1;
           continue;
         }
-        const ds = dams ? world._damStep(mx, my, 2 * cell4) : null;
+        const ds = dams ? world._damStep(mx, my, 2 * cell5) : null;
         if (ds) {
           wside[o2] = ds.sd || -1e-3;
           wside[o2 + 1] = ds.nx;
@@ -32963,11 +33526,11 @@ ${ribbons}
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
         const o2 = j * G + i;
         if (!wside[o2 * 4 + 3]) continue;
-        if (quayGrid && terminal(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4)) continue;
+        if (quayGrid && terminal(mx0 + (i - 1) * cell5, my0 + (j - 1) * cell5)) continue;
         let across3 = false;
         for (let b = -1; b <= 1 && !across3; b++) for (let a = -1; a <= 1; a++) {
           const jj = j + b, ii = i + a;
-          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && crossesWall(wside, o2, jj * G + ii, a * cell4, b * cell4)) {
+          if ((a || b) && jj >= 0 && jj < G && ii >= 0 && ii < G && crossesWall(wside, o2, jj * G + ii, a * cell5, b * cell5)) {
             across3 = true;
             break;
           }
@@ -32980,7 +33543,7 @@ ${ribbons}
     }
     let rs = null;
     const wallOff = off2 ? off2.slice() : null;
-    if (carve && hasRoads && cell4 <= 25) {
+    if (carve && hasRoads && cell5 <= 25) {
       off2 = off2 || new Float32Array(G * G * 2);
       rs = new Int8Array(G * G);
       const re = new Float32Array(G * G), rnx = new Float32Array(G * G), rny = new Float32Array(G * G);
@@ -32988,8 +33551,8 @@ ${ribbons}
         const o2 = j * G + i;
         re[o2] = NaN;
         if (off2[o2 * 2] || off2[o2 * 2 + 1]) continue;
-        if (quayGrid && wside && wside[o2 * 4 + 3] && terminal(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4)) continue;
-        const e = world.nearestRoad(mx0 + (i - 1) * cell4, my0 + (j - 1) * cell4), nr = world._nr;
+        if (quayGrid && wside && wside[o2 * 4 + 3] && terminal(mx0 + (i - 1) * cell5, my0 + (j - 1) * cell5)) continue;
+        const e = world.nearestRoad(mx0 + (i - 1) * cell5, my0 + (j - 1) * cell5), nr = world._nr;
         if (!(e < 40) || nr.road < 0 || nr.reg.rCls[nr.road] >= 18) continue;
         re[o2] = e - 0.6;
         rnx[o2] = nr.side * nr.ty;
@@ -32998,7 +33561,7 @@ ${ribbons}
       }
       for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) {
         const o2 = j * G + i, e = re[o2];
-        if (!(Math.abs(e) < 0.71 * cell4)) continue;
+        if (!(Math.abs(e) < 0.71 * cell5)) continue;
         let across3 = false;
         for (let b = -1; b <= 1 && !across3; b++) for (let a = -1; a <= 1; a++) {
           const jj = j + b, ii = i + a, q2 = jj * G + ii;
@@ -33016,10 +33579,10 @@ ${ribbons}
     const hs2 = new Float32Array(G * G);
     let hmin = 1e9, hmax = -1e9;
     for (let j = 0; j < G; j++) {
-      const my = my0 + (j - 1) * cell4;
+      const my = my0 + (j - 1) * cell5;
       for (let i = 0; i < G; i++) {
         const o2 = j * G + i;
-        const h = sea ? 0 : off2 ? world.groundH(mx0 + (i - 1) * cell4 + off2[o2 * 2], my + off2[o2 * 2 + 1], carve, !realBuildings) : world.groundH(mx0 + (i - 1) * cell4, my, carve, !realBuildings);
+        const h = sea ? 0 : off2 ? world.groundH(mx0 + (i - 1) * cell5 + off2[o2 * 2], my + off2[o2 * 2 + 1], carve, !realBuildings) : world.groundH(mx0 + (i - 1) * cell5, my, carve, !realBuildings);
         hs2[o2] = h;
         if (h < hmin) hmin = h;
         if (h > hmax) hmax = h;
@@ -33048,23 +33611,23 @@ ${ribbons}
       if (pz < bz0) bz0 = pz;
       if (pz > bz1) bz1 = pz;
     };
-    const skirt = cell4 * 0.4 + 1.5;
+    const skirt = cell5 * 0.4 + 1.5;
     let v = 0;
     const N1 = N3 + 1;
     const nrm = new Float32Array(N1 * N1 * 3);
-    const across2 = (o2, p) => wside && wside[o2 * 4 + 3] && crossesWall(wside, o2, p, (p % G - o2 % G) * cell4, (Math.floor(p / G) - Math.floor(o2 / G)) * cell4) || rs && rs[o2] && rs[p] && rs[o2] !== rs[p];
+    const across2 = (o2, p) => wside && wside[o2 * 4 + 3] && crossesWall(wside, o2, p, (p % G - o2 % G) * cell5, (Math.floor(p / G) - Math.floor(o2 / G)) * cell5) || rs && rs[o2] && rs[p] && rs[o2] !== rs[p];
     for (let j = 0; j <= N3; j++) {
-      const my = my0 + j * cell4;
+      const my = my0 + j * cell5;
       for (let i = 0; i <= N3; i++) {
         const o2 = (j + 1) * G + i + 1;
         let dx, dy;
         if (!wside && !rs) {
-          dx = (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell4);
-          dy = (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell4);
+          dx = (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell5);
+          dy = (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell5);
         } else {
           const l = across2(o2, o2 - 1), r = across2(o2, o2 + 1), d = across2(o2, o2 - G), u = across2(o2, o2 + G);
-          dx = l && r ? 0 : l ? (hs2[o2 + 1] - hs2[o2]) / cell4 : r ? (hs2[o2] - hs2[o2 - 1]) / cell4 : (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell4);
-          dy = d && u ? 0 : d ? (hs2[o2 + G] - hs2[o2]) / cell4 : u ? (hs2[o2] - hs2[o2 - G]) / cell4 : (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell4);
+          dx = l && r ? 0 : l ? (hs2[o2 + 1] - hs2[o2]) / cell5 : r ? (hs2[o2] - hs2[o2 - 1]) / cell5 : (hs2[o2 + 1] - hs2[o2 - 1]) / (2 * cell5);
+          dy = d && u ? 0 : d ? (hs2[o2 + G] - hs2[o2]) / cell5 : u ? (hs2[o2] - hs2[o2 - G]) / cell5 : (hs2[o2 + G] - hs2[o2 - G]) / (2 * cell5);
         }
         const il = 1 / Math.hypot(dx, dy, 1);
         const k = (j * N1 + i) * 3;
@@ -33072,13 +33635,13 @@ ${ribbons}
         nrm[k + 1] = -dy * il;
         nrm[k + 2] = il;
         const ox = off2 ? off2[o2 * 2] : 0, oy = off2 ? off2[o2 * 2 + 1] : 0;
-        put2(v++, mx0 + i * cell4 + ox, my + oy, hs2[o2], nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+        put2(v++, mx0 + i * cell5 + ox, my + oy, hs2[o2], nrm[k], nrm[k + 1], nrm[k + 2], i * cell5 + ox, j * cell5 + oy);
       }
     }
     const edge = (i, j) => {
       const o2 = (j + 1) * G + i + 1, k = (j * N1 + i) * 3;
       const ox = off2 ? off2[o2 * 2] : 0, oy = off2 ? off2[o2 * 2 + 1] : 0;
-      put2(v++, mx0 + i * cell4 + ox, my0 + j * cell4 + oy, hs2[o2] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell4 + ox, j * cell4 + oy);
+      put2(v++, mx0 + i * cell5 + ox, my0 + j * cell5 + oy, hs2[o2] - skirt, nrm[k], nrm[k + 1], nrm[k + 2], i * cell5 + ox, j * cell5 + oy);
     };
     for (let i = 0; i <= N3; i++) edge(i, 0);
     for (let i = 0; i <= N3; i++) edge(i, N3);
@@ -33089,14 +33652,14 @@ ${ribbons}
       const k = j * 4096 + i;
       let h = outH.get(k);
       if (h === void 0) {
-        h = world.groundH(mx0 + i * cell4, my0 + j * cell4, carve, !realBuildings);
+        h = world.groundH(mx0 + i * cell5, my0 + j * cell5, carve, !realBuildings);
         outH.set(k, h);
       }
       return h;
     };
     const coarseGrid = (st2) => {
       if (sea || N3 % 4) return null;
-      const cc = st2 * cell4, warp = carve && hasRoads && cc <= 25, wl = cc <= 12 ? wallOff : null;
+      const cc = st2 * cell5, warp = carve && hasRoads && cc <= 25, wl = cc <= 12 ? wallOff : null;
       if (!warp && !rs && !(wallOff && !wl)) return null;
       const M3 = N3 / st2, W = M3 + 5, ox = new Float32Array(W * W), oy = new Float32Array(W * W), hh = new Float32Array(W * W), sd = new Int8Array(W * W);
       const re = new Float32Array(W * W).fill(NaN), rnx = new Float32Array(W * W), rny = new Float32Array(W * W);
@@ -33165,7 +33728,7 @@ ${ribbons}
       }
       return { cp, nrm: nrm2 };
     };
-    const { mor, morN } = morphTargets(N3, G, cell4, hs2, pos, nor, sea, across2, wside || rs, my0, off2, hOut, [coarseGrid(2), coarseGrid(4)]);
+    const { mor, morN } = morphTargets(N3, G, cell5, hs2, pos, nor, sea, across2, wside || rs, my0, off2, hOut, [coarseGrid(2), coarseGrid(4)]);
     const bcx = (bx0 + bx1) / 2, bcy = (by0 + by1) / 2, bcz = (bz0 + bz1) / 2;
     const brad = Math.hypot(bx1 - bx0, by1 - by0, bz1 - bz0) / 2;
     let road = null, roadK = null;
@@ -33518,7 +34081,7 @@ ${ribbons}
     const p32 = new Float64Array(3);
     const bank = () => reg?.frenchRiver && world._nr.road === reg.frenchRiver && world._nr.reg === reg && world._nr.d < world._nr.hw + 2.5;
     const sp = kind === "trees" ? 8.5 : 30;
-    const n = Math.round(s2 / sp), cell4 = s2 / n;
+    const n = Math.round(s2 / sp), cell5 = s2 / n;
     const cs3 = RS4 / 32;
     const near = (kind === "trees" || kind === "under") && realBuildings && reg && reg.nBld ? cellBuildings(reg, Math.floor((mx0 + s2 / 2 - reg.x0) / cs3), Math.floor((my0 + s2 / 2 - reg.y0) / cs3)) : null;
     const tr = kind === "trees" && reg && reg.trees ? reg.trees : null;
@@ -33546,9 +34109,9 @@ ${ribbons}
       return w.d < 0.55 || h < w.top - 0.35 && w.d < Math.min(4.25, radius2 + 0.35);
     };
     if (kind !== "under") for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const gi = Math.round(mx0 / cell4) + i, gj = Math.round(my0 / cell4) + j;
+      const gi = Math.round(mx0 / cell5) + i, gj = Math.round(my0 / cell5) + j;
       const r1 = hash2(gi * 3 + 1, gj * 3 + 7), r2 = hash2(gi * 5 + 11, gj * 5 + 3), r3 = hash2(gi * 7 + 5, gj * 7 + 13), r4 = hash2(gi + 91, gj + 17);
-      const mx = mx0 + (i + 0.15 + 0.7 * r1) * cell4, my = my0 + (j + 0.15 + 0.7 * r2) * cell4;
+      const mx = mx0 + (i + 0.15 + 0.7 * r1) * cell5, my = my0 + (j + 0.15 + 0.7 * r2) * cell5;
       let forest = world.coverBilinear(mx, my, 1), tall = 0;
       const dev = world.coverBilinear(mx, my, 0), seen = canopy(mx, my);
       if (seen) {
@@ -33627,14 +34190,14 @@ ${ribbons}
       }
     }
     if (tI >= 0) {
-      const q0 = tr.off[tI], q1 = tr.off[tI + 1], nn = new Float32Array(q1 - q0).fill(99), cell5 = 8, gw = Math.ceil(s2 / cell5) + 1, grid3 = /* @__PURE__ */ new Map();
+      const q0 = tr.off[tI], q1 = tr.off[tI + 1], nn = new Float32Array(q1 - q0).fill(99), cell6 = 8, gw = Math.ceil(s2 / cell6) + 1, grid3 = /* @__PURE__ */ new Map();
       for (let q = q0; q < q1; q++) {
-        const k = Math.floor((tr.rec[q * 4 + 1] + 0.5) * s2 / 256 / cell5) * gw + Math.floor((tr.rec[q * 4] + 0.5) * s2 / 256 / cell5);
+        const k = Math.floor((tr.rec[q * 4 + 1] + 0.5) * s2 / 256 / cell6) * gw + Math.floor((tr.rec[q * 4] + 0.5) * s2 / 256 / cell6);
         if (!grid3.has(k)) grid3.set(k, []);
         grid3.get(k).push(q);
       }
       for (let q = q0; q < q1; q++) {
-        const x = (tr.rec[q * 4] + 0.5) * s2 / 256, y = (tr.rec[q * 4 + 1] + 0.5) * s2 / 256, ci = Math.floor(x / cell5), cj = Math.floor(y / cell5);
+        const x = (tr.rec[q * 4] + 0.5) * s2 / 256, y = (tr.rec[q * 4 + 1] + 0.5) * s2 / 256, ci = Math.floor(x / cell6), cj = Math.floor(y / cell6);
         let best = 99;
         for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
           const L2 = grid3.get((cj + dj) * gw + ci + di);
@@ -33725,6 +34288,10 @@ ${ribbons}
     if (data.length && (stride >= 9 || kind === "wires" || kind === "pwires")) {
       msg.sphere = streetSphere(data, stride === 6 ? 3 : stride);
     }
+    if (msg.ovals) {
+      postMessage(msg, [data.buffer, ...msg.ovals.map((q) => q.mask.buffer)]);
+      return;
+    }
     if (data.parking) {
       msg.parking = data.parking;
       postMessage(msg, [data.buffer, msg.parking.buffer]);
@@ -33796,21 +34363,24 @@ ${ribbons}
     }
     if (kind === "signs" || kind === "paint" || kind === "gpaint" || kind === "rails" || kind === "power" || kind === "pwires") {
       const fn = kind === "signs" ? signItems : kind === "paint" ? paintTris : kind === "gpaint" ? groundPaint : kind === "rails" ? railTris : kind === "power" ? powerItems : powerWires;
-      const arr2 = reg ? fn(world, reg, mx0, my0, s2, cx, cy, cz, kind === "rails" && lcPacks.size ? lcAt : void 0) : new Float32Array(0);
+      const courts2 = kind === "gpaint" ? [] : null;
+      const ovals = courts2 && reg ? trackTile(reg, runningRows[regionKey(reg.rx, reg.ry)], mx0, my0, s2) : void 0;
+      const extra = courts2 ? collectCourts(world, reg, courts2) : kind === "rails" && lcPacks.size ? lcAt : void 0;
+      const arr2 = reg ? fn(world, reg, mx0, my0, s2, cx, cy, cz, extra) : new Float32Array(0);
       const stride = kind === "signs" ? 7 : kind === "paint" || kind === "gpaint" || kind === "rails" ? 9 : kind === "power" ? 5 : 6;
       const center2 = [cx, cy, cz];
       const curb = kind === "signs" ? curbFit(world, reg, arr2, center2) : null;
       const data = kind === "gpaint" ? railPaving(world, reg, mx0, my0, s2, center2, arr2) : arr2;
-      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: center2, my: my0 + s2 / 2, data, stride, curb });
+      sendStreet({ type: "scatter", id: q.id, key: q.key, kind, center: center2, my: my0 + s2 / 2, data, stride, curb, courts: courts2?.length ? courts2 : void 0, accents: extra?.accents, ovals });
       return;
     }
     if (kind === "grass") {
-      const f2 = reg && reg.fld, cell5 = s2 / Math.round(s2 / 0.8);
-      const n2 = Math.round(s2 / cell5);
+      const f2 = reg && reg.fld, cell6 = s2 / Math.round(s2 / 0.8);
+      const n2 = Math.round(s2 / cell6);
       for (let j = 0; j < n2; j++) for (let i = 0; i < n2; i++) {
-        const gi = Math.round(mx0 / cell5) + i, gj = Math.round(my0 / cell5) + j;
+        const gi = Math.round(mx0 / cell6) + i, gj = Math.round(my0 / cell6) + j;
         const u1 = hash2(gi * 7 + 3, gj * 5 + 11), u2 = hash2(gi * 3 + 17, gj * 11 + 2), u3 = hash2(gi * 13 + 5, gj * 7 + 23);
-        const mx = mx0 + (i + u1) * cell5, my = my0 + (j + u2) * cell5;
+        const mx = mx0 + (i + u1) * cell6, my = my0 + (j + u2) * cell6;
         const lcv = lcAt(mx, my);
         if ((lcv < 3 || lcv > 5) && lcv !== 12 && lcv !== 14) continue;
         let type = lcv === 5 ? 0 : 1;
@@ -33914,17 +34484,17 @@ ${ribbons}
       return;
     }
     if (kind === "houses") {
-      const cell5 = streetCell(reg, ix, iy);
-      const t = cell5 ? buildHouseTile(
+      const cell6 = streetCell(reg, ix, iy);
+      const t = cell6 ? buildHouseTile(
         world,
-        cell5.list,
-        cell5.sel,
+        cell6.list,
+        cell6.sel,
         cx,
         cy,
         cz,
         (my0 + s2 / 2) / R,
         reg,
-        adjacentPlans(reg, cell5.cx, cell5.cy),
+        adjacentPlans(reg, cell6.cx, cell6.cy),
         cornerWalks(world, reg, mx0, my0, s2)
       ) : null;
       const msg = { type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, house: t, data: new Float32Array(0), stride: 1 };
@@ -33939,11 +34509,11 @@ ${ribbons}
       postMessage({ type: "scatter", id: q.id, key: q.key, kind, center: [cx, cy, cz], my: my0 + s2 / 2, data: arr2, stride: 24 }, [arr2.buffer]);
       return;
     }
-    const sp = 27, n = Math.round(s2 / sp), cell4 = s2 / n;
+    const sp = 27, n = Math.round(s2 / sp), cell5 = s2 / n;
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-      const gi = Math.round(mx0 / cell4) + i, gj = Math.round(my0 / cell4) + j;
+      const gi = Math.round(mx0 / cell5) + i, gj = Math.round(my0 / cell5) + j;
       const r1 = hash2(gi * 3 + 2, gj * 3 + 9), r2 = hash2(gi * 5 + 4, gj * 5 + 1), r3 = hash2(gi * 7 + 8, gj * 7 + 3), r4 = hash2(gi + 41, gj + 77), r5 = hash2(gi + 5, gj + 141);
-      const mx = mx0 + (i + 0.25 + 0.5 * r1) * cell4, my = my0 + (j + 0.25 + 0.5 * r2) * cell4;
+      const mx = mx0 + (i + 0.25 + 0.5 * r1) * cell5, my = my0 + (j + 0.25 + 0.5 * r2) * cell5;
       const dev = world.coverBilinear(mx, my, 0);
       const p = clamp2((dev - 0.1) * 1.2, 0, 0.9);
       if (r3 > p) continue;
