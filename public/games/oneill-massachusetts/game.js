@@ -14529,15 +14529,15 @@ void main() {
         return nt === null ? vt : 1;
       }
       let U = n6;
-      function Ee(T, N4) {
-        return e2.getContext(T, N4);
+      function Ee(T, N5) {
+        return e2.getContext(T, N5);
       }
       let Qt, fe, ft2, Se, Bt, Vt, w, M2, B2, it, K, ot, pt, Z2, J2, ht, P5, $4, q, ut, rt, lt, Nt;
       try {
         let T = { alpha: true, depth: i, stencil: r, antialias: o, premultipliedAlpha: l, preserveDrawingBuffer: c2, powerPreference: h, failIfMajorPerformanceCaveat: d };
         if ("setAttribute" in e2 && e2.setAttribute("data-engine", `three.js r${"187"}`), e2.addEventListener("webglcontextlost", Ut, false), e2.addEventListener("webglcontextrestored", Zt, false), e2.addEventListener("webglcontextcreationerror", yt, false), U === null) {
-          let N4 = "webgl2";
-          if (U = Ee(N4, T), U === null) throw Ee(N4) ? new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.") : new Error("THREE.WebGLRenderer: Error creating WebGL context.");
+          let N5 = "webgl2";
+          if (U = Ee(N5, T), U === null) throw Ee(N5) ? new Error("THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.") : new Error("THREE.WebGLRenderer: Error creating WebGL context.");
         }
         Jt();
       } catch (T) {
@@ -14564,23 +14564,23 @@ void main() {
         T !== void 0 && (vt = T, this.setSize(wt, Ft, false));
       }, this.getSize = function(T) {
         return T.set(wt, Ft);
-      }, this.setSize = function(T, N4, V7 = true) {
+      }, this.setSize = function(T, N5, V9 = true) {
         if (st.isPresenting) {
           _t("WebGLRenderer: Can't change size while VR device is presenting.");
           return;
         }
-        wt = T, Ft = N4, e2.width = Math.floor(T * vt), e2.height = Math.floor(N4 * vt), V7 === true && (e2.style.width = T + "px", e2.style.height = N4 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N4);
+        wt = T, Ft = N5, e2.width = Math.floor(T * vt), e2.height = Math.floor(N5 * vt), V9 === true && (e2.style.width = T + "px", e2.style.height = N5 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N5);
       }, this.getDrawingBufferSize = function(T) {
         return T.set(wt * vt, Ft * vt).floor();
-      }, this.setDrawingBufferSize = function(T, N4, V7) {
-        wt = T, Ft = N4, vt = V7, e2.width = Math.floor(T * V7), e2.height = Math.floor(N4 * V7), this.setViewport(0, 0, T, N4);
+      }, this.setDrawingBufferSize = function(T, N5, V9) {
+        wt = T, Ft = N5, vt = V9, e2.width = Math.floor(T * V9), e2.height = Math.floor(N5 * V9), this.setViewport(0, 0, T, N5);
       }, this.setEffects = function(T) {
         if (_ === cn) {
           Dt("WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.");
           return;
         }
         if (T) {
-          for (let N4 = 0; N4 < T.length; N4++) if (T[N4].isOutputPass === true) {
+          for (let N5 = 0; N5 < T.length; N5++) if (T[N5].isOutputPass === true) {
             _t("WebGLRenderer: OutputPass is not needed in setEffects(). Tone mapping and color space conversion are applied automatically.");
             break;
           }
@@ -14590,12 +14590,12 @@ void main() {
         return T.copy(tt);
       }, this.getViewport = function(T) {
         return T.copy(kt);
-      }, this.setViewport = function(T, N4, V7, O) {
-        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N4, V7, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
+      }, this.setViewport = function(T, N5, V9, O) {
+        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N5, V9, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
       }, this.getScissor = function(T) {
         return T.copy(Kt);
-      }, this.setScissor = function(T, N4, V7, O) {
-        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N4, V7, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
+      }, this.setScissor = function(T, N5, V9, O) {
+        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N5, V9, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
       }, this.getScissorTest = function() {
         return jt;
       }, this.setScissorTest = function(T) {
@@ -14612,7 +14612,7 @@ void main() {
         return P5.getClearAlpha();
       }, this.setClearAlpha = function() {
         P5.setClearAlpha(...arguments);
-      }, this.clear = function(T = true, N4 = true, V7 = true) {
+      }, this.clear = function(T = true, N5 = true, V9 = true) {
         let O = 0;
         if (T) {
           let z = false;
@@ -14625,7 +14625,7 @@ void main() {
             Rt ? (v2[0] = Pt, v2[1] = Xt, v2[2] = ie, v2[3] = Mt, U.clearBufferuiv(U.COLOR, 0, v2)) : (S2[0] = Pt, S2[1] = Xt, S2[2] = ie, S2[3] = Mt, U.clearBufferiv(U.COLOR, 0, S2));
           } else O |= U.COLOR_BUFFER_BIT;
         }
-        N4 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V7 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
+        N5 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V9 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
       }, this.clearColor = function() {
         this.clear(true, false, false);
       }, this.clearDepth = function() {
@@ -14642,39 +14642,39 @@ void main() {
       }
       function Zt() {
         xr("WebGLRenderer: Context Restored."), L2 = false;
-        let T = Se.autoReset, N4 = ht.enabled, V7 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
-        Jt(), Se.autoReset = T, ht.enabled = N4, ht.autoUpdate = V7, ht.needsUpdate = O, ht.type = z;
+        let T = Se.autoReset, N5 = ht.enabled, V9 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
+        Jt(), Se.autoReset = T, ht.enabled = N5, ht.autoUpdate = V9, ht.needsUpdate = O, ht.type = z;
       }
       function yt(T) {
         Dt("WebGLRenderer: A WebGL context could not be created. Reason: ", T.statusMessage);
       }
       function he(T) {
-        let N4 = T.target;
-        N4.removeEventListener("dispose", he), Ne(N4);
+        let N5 = T.target;
+        N5.removeEventListener("dispose", he), Ne(N5);
       }
       function Ne(T) {
         li(T), Bt.remove(T);
       }
       function li(T) {
-        let N4 = Bt.get(T).programs;
-        N4 !== void 0 && (N4.forEach(function(V7) {
-          K.releaseProgram(V7);
+        let N5 = Bt.get(T).programs;
+        N5 !== void 0 && (N5.forEach(function(V9) {
+          K.releaseProgram(V9);
         }), T.isShaderMaterial && K.releaseShaderCache(T));
       }
-      this.renderBufferDirect = function(T, N4, V7, O, z, mt) {
-        N4 === null && (N4 = te);
-        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt2 = dm(T, N4, V7, O, z);
+      this.renderBufferDirect = function(T, N5, V9, O, z, mt) {
+        N5 === null && (N5 = te);
+        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt2 = dm(T, N5, V9, O, z);
         ft2.setMaterial(O, Rt);
-        let Mt = V7.index, Pt = 1;
+        let Mt = V9.index, Pt = 1;
         if (O.wireframe === true) {
-          if (Mt = B2.getWireframeAttribute(V7), Mt === void 0) return;
+          if (Mt = B2.getWireframeAttribute(V9), Mt === void 0) return;
           Pt = 2;
         }
-        let Xt = V7.drawRange, ie = V7.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
+        let Xt = V9.drawRange, ie = V9.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
         mt !== null && (Ct = Math.max(Ct, mt.start * Pt), se = Math.min(se, (mt.start + mt.count) * Pt)), Mt !== null ? (Ct = Math.max(Ct, 0), se = Math.min(se, Mt.count)) : ie != null && (Ct = Math.max(Ct, 0), se = Math.min(se, ie.count));
         let we = se - Ct;
         if (we < 0 || we === 1 / 0) return;
-        lt.setup(z, O, dt2, V7, Mt);
+        lt.setup(z, O, dt2, V9, Mt);
         let ge, pe = q;
         if (Mt !== null && (ge = M2.get(Mt), pe = ut, pe.setIndex(ge)), z.isMesh) O.wireframe === true ? (ft2.setLineWidth(O.wireframeLinewidth * ae()), pe.setMode(U.LINES)) : pe.setMode(U.TRIANGLES);
         else if (z.isLine) {
@@ -14687,32 +14687,32 @@ void main() {
           for (let He = 0; He < $e; He++) Ai.setValue(U, "_gl_DrawID", He), pe.render(Ve[He] / oe, It[He]);
         }
         else if (z.isInstancedMesh) pe.renderInstances(Ct, we, z.count);
-        else if (V7.isInstancedBufferGeometry) {
-          let Ve = V7._maxInstanceCount !== void 0 ? V7._maxInstanceCount : 1 / 0, It = Math.min(V7.instanceCount, Ve);
+        else if (V9.isInstancedBufferGeometry) {
+          let Ve = V9._maxInstanceCount !== void 0 ? V9._maxInstanceCount : 1 / 0, It = Math.min(V9.instanceCount, Ve);
           pe.renderInstances(Ct, we, It);
         } else pe.render(Ct, we);
       };
-      function ad(T, N4, V7, O) {
-        F2 !== null && T.isNodeMaterial && F2.setObject(O, T), at5 === true && J2.setState(T, V7, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N4, O), T.side = Mi, T.needsUpdate = true, Js(T, N4, O), T.side = Bn) : Js(T, N4, O);
+      function ad(T, N5, V9, O) {
+        F2 !== null && T.isNodeMaterial && F2.setObject(O, T), at5 === true && J2.setState(T, V9, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N5, O), T.side = Mi, T.needsUpdate = true, Js(T, N5, O), T.side = Bn) : Js(T, N5, O);
       }
-      this.compile = function(T, N4, V7 = null) {
-        V7 === null && (V7 = T), F2 !== null && F2.renderStart(T, N4, V7), A2 = Z2.get(V7), A2.init(N4), b2.push(A2), V7.traverseVisible(function(z) {
-          z.isLight && z.layers.test(N4.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
-        }), T !== V7 && T.traverseVisible(function(z) {
-          z.isLight && z.layers.test(N4.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
-        }), A2.setupLights(), F2 !== null && F2.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), at5 === true && J2.setGlobalState(this.clippingPlanes, N4), F2 !== null && ht.render(A2.state.shadowsArray, V7, N4);
+      this.compile = function(T, N5, V9 = null) {
+        V9 === null && (V9 = T), F2 !== null && F2.renderStart(T, N5, V9), A2 = Z2.get(V9), A2.init(N5), b2.push(A2), V9.traverseVisible(function(z) {
+          z.isLight && z.layers.test(N5.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
+        }), T !== V9 && T.traverseVisible(function(z) {
+          z.isLight && z.layers.test(N5.layers) && (A2.pushLight(z), z.castShadow && A2.pushShadow(z));
+        }), A2.setupLights(), F2 !== null && F2.updateLights(A2.state.lightsArray), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), at5 === true && J2.setGlobalState(this.clippingPlanes, N5), F2 !== null && ht.render(A2.state.shadowsArray, V9, N5);
         let O = /* @__PURE__ */ new Set();
         return T.traverse(function(z) {
           if (!(z.isMesh || z.isPoints || z.isLine || z.isSprite)) return;
           let mt = z.material;
           if (mt) if (Array.isArray(mt)) for (let Rt = 0; Rt < mt.length; Rt++) {
             let dt2 = mt[Rt];
-            ad(dt2, V7, N4, z), O.add(dt2);
+            ad(dt2, V9, N5, z), O.add(dt2);
           }
-          else ad(mt, V7, N4, z), O.add(mt);
+          else ad(mt, V9, N5, z), O.add(mt);
         }), A2 = b2.pop(), F2 !== null && F2.renderEnd(), O;
-      }, this.compileAsync = function(T, N4, V7 = null) {
-        let O = this.compile(T, N4, V7);
+      }, this.compileAsync = function(T, N5, V9 = null) {
+        let O = this.compile(T, N5, V9);
         return new Promise((z) => {
           function mt() {
             if (O.forEach(function(Rt) {
@@ -14740,24 +14740,24 @@ void main() {
       let Ti = new jp();
       Ti.setAnimationLoop(hm), typeof self < "u" && Ti.setContext(self), this.setAnimationLoop = function(T) {
         gc = T, st.setAnimationLoop(T), T === null ? Ti.stop() : Ti.start();
-      }, st.addEventListener("sessionstart", od), st.addEventListener("sessionend", ld), this.render = function(T, N4) {
-        if (N4 !== void 0 && N4.isCamera !== true) {
+      }, st.addEventListener("sessionstart", od), st.addEventListener("sessionend", ld), this.render = function(T, N5) {
+        if (N5 !== void 0 && N5.isCamera !== true) {
           Dt("WebGLRenderer.render: camera is not an instance of THREE.Camera.");
           return;
         }
         if (L2 === true) return;
-        F2 !== null && F2.renderStart(T, N4);
-        let V7 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V7) && I.begin(R2, nt);
-        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N4.parent === null && N4.matrixWorldAutoUpdate === true && N4.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N4), N4 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N4, nt), A2 = Z2.get(T, b2.length), A2.init(N4), A2.state.textureUnits = Vt.getTextureUnits(), b2.push(A2), gt.multiplyMatrices(N4.projectionMatrix, N4.matrixWorldInverse), N4.isArrayCamera ? ct.setFromArrayCamera(N4) : j.setFromProjectionMatrix(gt, dn, N4.reversedDepth), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x2.length), E2.init(), x2.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
+        F2 !== null && F2.renderStart(T, N5);
+        let V9 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V9) && I.begin(R2, nt);
+        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N5.parent === null && N5.matrixWorldAutoUpdate === true && N5.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N5), N5 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N5, nt), A2 = Z2.get(T, b2.length), A2.init(N5), A2.state.textureUnits = Vt.getTextureUnits(), b2.push(A2), gt.multiplyMatrices(N5.projectionMatrix, N5.matrixWorldInverse), N5.isArrayCamera ? ct.setFromArrayCamera(N5) : j.setFromProjectionMatrix(gt, dn, N5.reversedDepth), Tt = this.localClippingEnabled, at5 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x2.length), E2.init(), x2.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
           let Rt = R2.xr.getDepthSensingMesh();
-          Rt !== null && _c(Rt, N4, -1 / 0, R2.sortObjects);
+          Rt !== null && _c(Rt, N5, -1 / 0, R2.sortObjects);
         }
-        _c(T, N4, 0, R2.sortObjects), E2.finish(), F2 !== null && F2.updateLights(A2.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P5.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at5 === true && J2.beginShadows();
+        _c(T, N5, 0, R2.sortObjects), E2.finish(), F2 !== null && F2.updateLights(A2.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P5.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at5 === true && J2.beginShadows();
         let z = A2.state.shadowsArray;
-        if (ht.render(z, T, N4), at5 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
+        if (ht.render(z, T, N5), at5 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
           let Rt = E2.opaque, dt2 = E2.transmissive;
-          if (A2.setupLights(), N4.isArrayCamera) {
-            let Mt = N4.cameras;
+          if (A2.setupLights(), N5.isArrayCamera) {
+            let Mt = N5.cameras;
             if (dt2.length > 0) for (let Pt = 0, Xt = Mt.length; Pt < Xt; Pt++) {
               let ie = Mt[Pt];
               hd(Rt, dt2, T, ie);
@@ -14767,46 +14767,46 @@ void main() {
               let ie = Mt[Pt];
               cd(E2, T, ie, ie.viewport);
             }
-          } else dt2.length > 0 && hd(Rt, dt2, T, N4), ne && P5.render(T), cd(E2, T, N4);
+          } else dt2.length > 0 && hd(Rt, dt2, T, N5), ne && P5.render(T), cd(E2, T, N5);
         }
-        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N4), lt.resetDefaultState(), W6 = -1, Q = null, b2.pop(), b2.length > 0 ? (A2 = b2[b2.length - 1], Vt.setTextureUnits(A2.state.textureUnits), at5 === true && J2.setGlobalState(R2.clippingPlanes, A2.state.camera)) : A2 = null, x2.pop(), x2.length > 0 ? E2 = x2[x2.length - 1] : E2 = null, F2 !== null && F2.renderEnd();
+        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N5), lt.resetDefaultState(), W6 = -1, Q = null, b2.pop(), b2.length > 0 ? (A2 = b2[b2.length - 1], Vt.setTextureUnits(A2.state.textureUnits), at5 === true && J2.setGlobalState(R2.clippingPlanes, A2.state.camera)) : A2 = null, x2.pop(), x2.length > 0 ? E2 = x2[x2.length - 1] : E2 = null, F2 !== null && F2.renderEnd();
       };
-      function _c(T, N4, V7, O) {
+      function _c(T, N5, V9, O) {
         if (T.visible === false) return;
-        if (T.layers.test(N4.layers)) {
-          if (T.isGroup) V7 = T.renderOrder;
-          else if (T.isLOD) T.autoUpdate === true && T.update(N4);
+        if (T.layers.test(N5.layers)) {
+          if (T.isGroup) V9 = T.renderOrder;
+          else if (T.isLOD) T.autoUpdate === true && T.update(N5);
           else if (T.isLight) A2.pushLight(T), T.castShadow && A2.pushShadow(T);
           else if (T.isSprite) {
-            let Rt = N4.isArrayCamera ? ct : j;
+            let Rt = N5.isArrayCamera ? ct : j;
             if (!T.frustumCulled || T.intersectsFrustum(Rt)) {
               O && Lt.setFromMatrixPosition(T.matrixWorld).applyMatrix4(gt);
               let dt2 = it.update(T), Mt = T.material;
-              Mt.visible && E2.push(T, dt2, Mt, V7, Lt.z, null, N4);
+              Mt.visible && E2.push(T, dt2, Mt, V9, Lt.z, null, N5);
             }
           } else if (T.isMesh || T.isLine || T.isPoints) {
-            let Rt = N4.isArrayCamera ? ct : j;
+            let Rt = N5.isArrayCamera ? ct : j;
             if (!T.frustumCulled || T.intersectsFrustum(Rt)) {
               let dt2 = it.update(T), Mt = T.material;
               if (O && (T.boundingSphere !== void 0 ? (T.boundingSphere === null && T.computeBoundingSphere(), Lt.copy(T.boundingSphere.center)) : (dt2.boundingSphere === null && dt2.computeBoundingSphere(), Lt.copy(dt2.boundingSphere.center)), Lt.applyMatrix4(T.matrixWorld).applyMatrix4(gt)), Array.isArray(Mt)) {
                 let Pt = dt2.groups;
                 for (let Xt = 0, ie = Pt.length; Xt < ie; Xt++) {
                   let Ct = Pt[Xt], se = Mt[Ct.materialIndex];
-                  se && se.visible && E2.push(T, dt2, se, V7, Lt.z, Ct, N4);
+                  se && se.visible && E2.push(T, dt2, se, V9, Lt.z, Ct, N5);
                 }
-              } else Mt.visible && E2.push(T, dt2, Mt, V7, Lt.z, null, N4);
+              } else Mt.visible && E2.push(T, dt2, Mt, V9, Lt.z, null, N5);
             }
           }
         }
         let mt = T.children;
-        for (let Rt = 0, dt2 = mt.length; Rt < dt2; Rt++) _c(mt[Rt], N4, V7, O);
+        for (let Rt = 0, dt2 = mt.length; Rt < dt2; Rt++) _c(mt[Rt], N5, V9, O);
       }
-      function cd(T, N4, V7, O) {
+      function cd(T, N5, V9, O) {
         let { opaque: z, transmissive: mt, transparent: Rt } = T;
-        A2.setupLightsView(V7), at5 === true && J2.setGlobalState(R2.clippingPlanes, V7), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N4, V7), mt.length > 0 && fa(mt, N4, V7), Rt.length > 0 && fa(Rt, N4, V7), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
+        A2.setupLightsView(V9), at5 === true && J2.setGlobalState(R2.clippingPlanes, V9), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N5, V9), mt.length > 0 && fa(mt, N5, V9), Rt.length > 0 && fa(Rt, N5, V9), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
       }
-      function hd(T, N4, V7, O) {
-        if ((V7.isScene === true ? V7.overrideMaterial : null) !== null) return;
+      function hd(T, N5, V9, O) {
+        if ((V9.isScene === true ? V9.overrideMaterial : null) !== null) return;
         if (A2.state.transmissionRenderTarget[O.id] === void 0) {
           let Ct = Qt.has("EXT_color_buffer_half_float") || Qt.has("EXT_color_buffer_float");
           A2.state.transmissionRenderTarget[O.id] = new je(1, 1, { generateMipmaps: true, type: Ct ? Pn : cn, minFilter: In, samples: Math.max(4, fe.samples), stencilBuffer: r, resolveDepthBuffer: false, resolveStencilBuffer: false, storeMultisampledDepthBuffer: false, storeMultisampledStencilBuffer: false, colorSpace: ee.workingColorSpace });
@@ -14814,71 +14814,71 @@ void main() {
         let mt = A2.state.transmissionRenderTarget[O.id], Rt = O.viewport || tt;
         mt.setSize(Rt.z * R2.transmissionResolutionScale, Rt.w * R2.transmissionResolutionScale);
         let dt2 = R2.getRenderTarget(), Mt = R2.getActiveCubeFace(), Pt = R2.getActiveMipmapLevel();
-        R2.setRenderTarget(mt), R2.getClearColor(Y5), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P5.render(V7);
+        R2.setRenderTarget(mt), R2.getClearColor(Y5), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P5.render(V9);
         let Xt = R2.toneMapping;
         R2.toneMapping = zn;
         let ie = O.viewport;
-        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at5 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V7, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
+        if (O.viewport !== void 0 && (O.viewport = void 0), A2.setupLightsView(O), at5 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V9, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
           let Ct = false;
-          for (let se = 0, we = N4.length; se < we; se++) {
-            let ge = N4[se], { object: pe, geometry: Ve, material: It, group: $e } = ge;
+          for (let se = 0, we = N5.length; se < we; se++) {
+            let ge = N5[se], { object: pe, geometry: Ve, material: It, group: $e } = ge;
             if (It.side === Bn && pe.layers.test(O.layers)) {
               let oe = It.side;
-              It.side = tn, It.needsUpdate = true, ud(pe, V7, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
+              It.side = tn, It.needsUpdate = true, ud(pe, V9, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
             }
           }
           Ct === true && (Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt));
         }
         R2.setRenderTarget(dt2, Mt, Pt), R2.setClearColor(Y5, xt), ie !== void 0 && (O.viewport = ie), R2.toneMapping = Xt;
       }
-      function fa(T, N4, V7) {
-        let O = N4.isScene === true ? N4.overrideMaterial : null;
+      function fa(T, N5, V9) {
+        let O = N5.isScene === true ? N5.overrideMaterial : null;
         for (let z = 0, mt = T.length; z < mt; z++) {
           let Rt = T[z], { object: dt2, geometry: Mt, group: Pt } = Rt, Xt = Rt.material;
-          Xt.allowOverride === true && O !== null && (Xt = O), dt2.layers.test(V7.layers) && ud(dt2, N4, V7, Mt, Xt, Pt);
+          Xt.allowOverride === true && O !== null && (Xt = O), dt2.layers.test(V9.layers) && ud(dt2, N5, V9, Mt, Xt, Pt);
         }
       }
-      function ud(T, N4, V7, O, z, mt) {
-        F2 !== null && z.isNodeMaterial && F2.setObject(T, z), T.onBeforeRender(R2, N4, V7, O, z, mt), T.modelViewMatrix.multiplyMatrices(V7.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N4, V7, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V7, N4, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V7, N4, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V7, N4, O, z, T, mt), T.onAfterRender(R2, N4, V7, O, z, mt);
+      function ud(T, N5, V9, O, z, mt) {
+        F2 !== null && z.isNodeMaterial && F2.setObject(T, z), T.onBeforeRender(R2, N5, V9, O, z, mt), T.modelViewMatrix.multiplyMatrices(V9.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N5, V9, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V9, N5, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V9, N5, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V9, N5, O, z, T, mt), T.onAfterRender(R2, N5, V9, O, z, mt);
       }
       function dd(T) {
-        let N4 = 0;
-        for (let V7 of T) V7.texture !== null && N4++;
-        return N4;
+        let N5 = 0;
+        for (let V9 of T) V9.texture !== null && N5++;
+        return N5;
       }
-      function Js(T, N4, V7) {
-        N4.isScene !== true && (N4 = te);
-        let O = Bt.get(T), z = A2.state.lights, mt = A2.state.shadowsArray, Rt = z.state.version, dt2 = K.getParameters(T, z.state, mt, N4, V7, A2.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt2), Pt = O.programs;
-        O.environment = T.isMeshStandardMaterial || T.isMeshLambertMaterial || T.isMeshPhongMaterial ? N4.environment : null, O.fog = N4.fog;
+      function Js(T, N5, V9) {
+        N5.isScene !== true && (N5 = te);
+        let O = Bt.get(T), z = A2.state.lights, mt = A2.state.shadowsArray, Rt = z.state.version, dt2 = K.getParameters(T, z.state, mt, N5, V9, A2.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt2), Pt = O.programs;
+        O.environment = T.isMeshStandardMaterial || T.isMeshLambertMaterial || T.isMeshPhongMaterial ? N5.environment : null, O.fog = N5.fog;
         let Xt = T.isMeshStandardMaterial || T.isMeshLambertMaterial && !T.envMap || T.isMeshPhongMaterial && !T.envMap;
-        O.envMap = w.get(T.envMap || O.environment, Xt), O.envMapRotation = O.environment !== null && T.envMap === null ? N4.environmentRotation : T.envMapRotation, Pt === void 0 && (T.addEventListener("dispose", he), Pt = /* @__PURE__ */ new Map(), O.programs = Pt, O.programVariants = /* @__PURE__ */ new Map());
+        O.envMap = w.get(T.envMap || O.environment, Xt), O.envMapRotation = O.environment !== null && T.envMap === null ? N5.environmentRotation : T.envMapRotation, Pt === void 0 && (T.addEventListener("dispose", he), Pt = /* @__PURE__ */ new Map(), O.programs = Pt, O.programVariants = /* @__PURE__ */ new Map());
         let ie = Pt.get(Mt);
         if (ie !== void 0) {
           if (O.currentProgram === ie && O.lightsStateVersion === Rt) return pd(T, dt2), ie;
-        } else dt2.uniforms = K.getUniforms(T), F2 !== null && T.isNodeMaterial && F2.build(T, V7, dt2), T.onBeforeCompile(dt2, R2), ie = K.acquireProgram(dt2, Mt), Pt.set(Mt, ie), O.uniforms = dt2.uniforms;
+        } else dt2.uniforms = K.getUniforms(T), F2 !== null && T.isNodeMaterial && F2.build(T, V9, dt2), T.onBeforeCompile(dt2, R2), ie = K.acquireProgram(dt2, Mt), Pt.set(Mt, ie), O.uniforms = dt2.uniforms;
         let Ct = O.uniforms;
         return (!T.isShaderMaterial && !T.isRawShaderMaterial || T.clipping === true) && (Ct.clippingPlanes = J2.uniform), pd(T, dt2), O.needsLights = pm(T), O.lightsStateVersion = Rt, O.needsLights && (Ct.ambientLightColor.value = z.state.ambient, Ct.lightProbe.value = z.state.probe, Ct.sunLights.value = z.state.sun, Ct.sunLightShadows.value = z.state.sunShadow, Ct.directionalLights.value = z.state.directional, Ct.directionalLightShadows.value = z.state.directionalShadow, Ct.spotLights.value = z.state.spot, Ct.spotLightShadows.value = z.state.spotShadow, Ct.rectAreaLights.value = z.state.rectArea, Ct.ltc_1.value = z.state.rectAreaLTC1, Ct.ltc_2.value = z.state.rectAreaLTC2, Ct.pointLights.value = z.state.point, Ct.pointLightShadows.value = z.state.pointShadow, Ct.hemisphereLights.value = z.state.hemi, Ct.sunShadowMatrix.value = z.state.sunShadowMatrix, Ct.sunShadowCascade.value = z.state.sunShadowCascade, Ct.directionalShadowMatrix.value = z.state.directionalShadowMatrix, Ct.spotLightMatrix.value = z.state.spotLightMatrix, Ct.spotLightMap.value = z.state.spotLightMap, Ct.pointShadowMatrix.value = z.state.pointShadowMatrix), O.numLightProbeGrids = dd(A2.state.lightProbeGridArray), O.currentProgram = ie, O.uniformsList = null, ie;
       }
-      function um(T, N4, V7, O, z) {
+      function um(T, N5, V9, O, z) {
         let mt = Bt.get(T), Rt = mt.currentProgram.id + "," + O + "," + z, dt2 = mt.programVariants.get(Rt);
-        return dt2 === void 0 ? (dt2 = Js(T, N4, V7), mt.programVariants.set(Rt, dt2)) : (mt.currentProgram = dt2, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt2;
+        return dt2 === void 0 ? (dt2 = Js(T, N5, V9), mt.programVariants.set(Rt, dt2)) : (mt.currentProgram = dt2, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt2;
       }
       function fd(T) {
         if (T.uniformsList === null) {
-          let N4 = T.currentProgram.getUniforms();
-          T.uniformsList = Ys.seqWithValue(N4.seq, T.uniforms);
+          let N5 = T.currentProgram.getUniforms();
+          T.uniformsList = Ys.seqWithValue(N5.seq, T.uniforms);
         }
         return T.uniformsList;
       }
-      function pd(T, N4) {
-        let V7 = Bt.get(T);
-        V7.outputColorSpace = N4.outputColorSpace, V7.batching = N4.batching, V7.batchingColor = N4.batchingColor, V7.instancing = N4.instancing, V7.instancingColor = N4.instancingColor, V7.instancingMorph = N4.instancingMorph, V7.skinning = N4.skinning, V7.morphTargets = N4.morphTargets, V7.morphNormals = N4.morphNormals, V7.morphColors = N4.morphColors, V7.morphTargetsCount = N4.morphTargetsCount, V7.numClippingPlanes = N4.numClippingPlanes, V7.numIntersection = N4.numClipIntersection, V7.vertexAlphas = N4.vertexAlphas, V7.vertexTangents = N4.vertexTangents, V7.toneMapping = N4.toneMapping;
+      function pd(T, N5) {
+        let V9 = Bt.get(T);
+        V9.outputColorSpace = N5.outputColorSpace, V9.batching = N5.batching, V9.batchingColor = N5.batchingColor, V9.instancing = N5.instancing, V9.instancingColor = N5.instancingColor, V9.instancingMorph = N5.instancingMorph, V9.skinning = N5.skinning, V9.morphTargets = N5.morphTargets, V9.morphNormals = N5.morphNormals, V9.morphColors = N5.morphColors, V9.morphTargetsCount = N5.morphTargetsCount, V9.numClippingPlanes = N5.numClippingPlanes, V9.numIntersection = N5.numClipIntersection, V9.vertexAlphas = N5.vertexAlphas, V9.vertexTangents = N5.vertexTangents, V9.toneMapping = N5.toneMapping;
       }
-      function dm(T, N4, V7, O, z) {
-        N4.isScene !== true && (N4 = te), Vt.resetTextureUnits();
-        let mt = N4.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N4.environment : null, dt2 = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V7.attributes.color && V7.attributes.color.itemSize === 4, ie = !!V7.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V7.morphAttributes.position, se = !!V7.morphAttributes.normal, we = !!V7.morphAttributes.color, ge = zn;
+      function dm(T, N5, V9, O, z) {
+        N5.isScene !== true && (N5 = te), Vt.resetTextureUnits();
+        let mt = N5.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N5.environment : null, dt2 = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V9.attributes.color && V9.attributes.color.itemSize === 4, ie = !!V9.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V9.morphAttributes.position, se = !!V9.morphAttributes.normal, we = !!V9.morphAttributes.color, ge = zn;
         O.toneMapped && (nt === null || nt.isXRRenderTarget === true) && (ge = R2.toneMapping);
-        let pe = V7.morphAttributes.position || V7.morphAttributes.normal || V7.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A2.state.lights;
+        let pe = V9.morphAttributes.position || V9.morphAttributes.normal || V9.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A2.state.lights;
         if (at5 === true && (Tt === true || T !== Q)) {
           let xe = T === Q && O.id === W6;
           J2.setState(O, T, xe);
@@ -14886,7 +14886,7 @@ void main() {
         let oe = false, Ai = false;
         O.version === It.__version ? It.needsLights && It.lightsStateVersion !== $e.state.version || z.isBatchedMesh && It.batching === false || !z.isBatchedMesh && It.batching === true || z.isBatchedMesh && It.batchingColor === true && z._colorsTexture === null || z.isBatchedMesh && It.batchingColor === false && z._colorsTexture !== null || z.isInstancedMesh && It.instancing === false || !z.isInstancedMesh && It.instancing === true || z.isSkinnedMesh && It.skinning === false || !z.isSkinnedMesh && It.skinning === true || z.isInstancedMesh && It.instancingColor === true && z.instanceColor === null || z.isInstancedMesh && It.instancingColor === false && z.instanceColor !== null || z.isInstancedMesh && It.instancingMorph === true && z.morphTexture === null || z.isInstancedMesh && It.instancingMorph === false && z.morphTexture !== null || It.envMap !== Pt || O.fog === true && It.fog !== mt || It.numClippingPlanes !== void 0 && (It.numClippingPlanes !== J2.numPlanes || It.numIntersection !== J2.numIntersection) || It.vertexAlphas !== Xt || It.vertexTangents !== ie || It.morphTargets !== Ct || It.morphNormals !== se || It.morphColors !== we || It.morphTargetsCount !== Ve || It.numLightProbeGrids !== dd(A2.state.lightProbeGridArray) ? oe = true : (It.outputColorSpace !== dt2 || It.toneMapping !== ge) && (Ai = true) : (oe = true, It.__version = O.version);
         let He = It.currentProgram;
-        (oe === true || Ai === true) && (He = Ai === true ? um(O, N4, z, dt2, ge) : Js(O, N4, z), F2 && O.isNodeMaterial && F2.onUpdateProgram(O, He, It));
+        (oe === true || Ai === true) && (He = Ai === true ? um(O, N5, z, dt2, ge) : Js(O, N5, z), F2 && O.isNodeMaterial && F2.onUpdateProgram(O, He, It));
         let pa = false, ci = false, Ei = false, re = He.getUniforms(), ze = It.uniforms;
         if (ft2.useProgram(He.program) && (pa = true, ci = true, Ei = true), O.id !== W6 && (W6 = O.id, ci = true), pa || Q !== T) {
           ft2.buffers.depth.getReversed() && T.reversedDepth !== true && (T._reversedDepth = true, T.updateProjectionMatrix()), re.setValue(U, "projectionMatrix", T.projectionMatrix), re.setValue(U, "viewMatrix", T.matrixWorldInverse);
@@ -14899,8 +14899,8 @@ void main() {
           xe && (xe.boneTexture === null && xe.computeBoneTexture(), re.setValue(U, "boneTexture", xe.boneTexture, Vt));
         }
         z.isBatchedMesh && (re.setOptional(U, z, "batchingTexture"), re.setValue(U, "batchingTexture", z._matricesTexture, Vt), re.setOptional(U, z, "batchingIdTexture"), re.setValue(U, "batchingIdTexture", z._indirectTexture, Vt), re.setOptional(U, z, "batchingColorTexture"), z._colorsTexture !== null && re.setValue(U, "batchingColorTexture", z._colorsTexture, Vt));
-        let yn = V7.morphAttributes;
-        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V7, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N4.environment !== null && (ze.envMapIntensity.value = N4.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
+        let yn = V9.morphAttributes;
+        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V9, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N5.environment !== null && (ze.envMapIntensity.value = N5.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
           if (re.setValue(U, "toneMappingExposure", R2.toneMappingExposure), It.needsLights && fm(ze, Ei), mt && O.fog === true && ot.refreshFogUniforms(ze, mt), ot.refreshMaterialUniforms(ze, O, vt, Ft, A2.state.transmissionRenderTarget[T.id]), It.needsLights && It.numLightProbeGrids > 0) {
             let xe = y2, Ue = 0;
             for (let Vn of A2.state.lightProbeGridArray) Vn.texture !== null && (xe.textures[Ue] = Vn.texture, xe.min[Ue] = Vn.boundingBox.min, xe.max[Ue] = Vn.boundingBox.max, xe.resolution[Ue] = Vn.resolution, Ue++);
@@ -14918,8 +14918,8 @@ void main() {
         }
         return He;
       }
-      function fm(T, N4) {
-        T.ambientLightColor.needsUpdate = N4, T.lightProbe.needsUpdate = N4, T.sunLights.needsUpdate = N4, T.sunLightShadows.needsUpdate = N4, T.directionalLights.needsUpdate = N4, T.directionalLightShadows.needsUpdate = N4, T.pointLights.needsUpdate = N4, T.pointLightShadows.needsUpdate = N4, T.spotLights.needsUpdate = N4, T.spotLightShadows.needsUpdate = N4, T.rectAreaLights.needsUpdate = N4, T.hemisphereLights.needsUpdate = N4;
+      function fm(T, N5) {
+        T.ambientLightColor.needsUpdate = N5, T.lightProbe.needsUpdate = N5, T.sunLights.needsUpdate = N5, T.sunLightShadows.needsUpdate = N5, T.directionalLights.needsUpdate = N5, T.directionalLightShadows.needsUpdate = N5, T.pointLights.needsUpdate = N5, T.pointLightShadows.needsUpdate = N5, T.spotLights.needsUpdate = N5, T.spotLightShadows.needsUpdate = N5, T.rectAreaLights.needsUpdate = N5, T.hemisphereLights.needsUpdate = N5;
       }
       function pm(T) {
         return T.isMeshLambertMaterial || T.isMeshToonMaterial || T.isMeshPhongMaterial || T.isMeshStandardMaterial || T.isShadowMaterial || T.isShaderMaterial && T.lights === true;
@@ -14930,14 +14930,14 @@ void main() {
         return G;
       }, this.getRenderTarget = function() {
         return nt;
-      }, this.setRenderTargetTextures = function(T, N4, V7) {
+      }, this.setRenderTargetTextures = function(T, N5, V9) {
         let O = Bt.get(T);
-        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N4, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V7, O.__hasExternalTextures = true;
-      }, this.setRenderTargetFramebuffer = function(T, N4) {
-        let V7 = Bt.get(T);
-        V7.__webglFramebuffer = N4, V7.__useDefaultFramebuffer = N4 === void 0;
-      }, this.setRenderTarget = function(T, N4 = 0, V7 = 0) {
-        nt = T, X5 = N4, G = V7;
+        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N5, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V9, O.__hasExternalTextures = true;
+      }, this.setRenderTargetFramebuffer = function(T, N5) {
+        let V9 = Bt.get(T);
+        V9.__webglFramebuffer = N5, V9.__useDefaultFramebuffer = N5 === void 0;
+      }, this.setRenderTarget = function(T, N5 = 0, V9 = 0) {
+        nt = T, X5 = N5, G = V9;
         let O = null, z = false, mt = false;
         if (T) {
           let dt2 = Bt.get(T);
@@ -14956,28 +14956,28 @@ void main() {
           let Mt = T.texture;
           (Mt.isData3DTexture || Mt.isDataArrayTexture || Mt.isCompressedArrayTexture) && (mt = true);
           let Pt = Bt.get(T).__webglFramebuffer;
-          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N4]) ? O = Pt[N4][V7] : O = Pt[N4], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V7] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
+          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N5]) ? O = Pt[N5][V9] : O = Pt[N5], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V9] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
         } else tt.copy(kt).multiplyScalar(vt).floor(), Et.copy(Kt).multiplyScalar(vt).floor(), zt = jt;
-        if (V7 !== 0 && (O = H3), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
+        if (V9 !== 0 && (O = H3), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
           let dt2 = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N4, dt2.__webglTexture, V7);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N5, dt2.__webglTexture, V9);
         } else if (mt) {
-          let dt2 = N4;
+          let dt2 = N5;
           for (let Mt = 0; Mt < T.textures.length; Mt++) {
             let Pt = Bt.get(T.textures[Mt]);
-            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V7, dt2);
+            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V9, dt2);
           }
-        } else if (T !== null && V7 !== 0) {
+        } else if (T !== null && V9 !== 0) {
           let dt2 = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt2.__webglTexture, V7);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt2.__webglTexture, V9);
         }
         W6 = -1;
       };
       function md(T) {
-        let N4 = Bt.get(T);
-        return (N4.__readFormat !== T.format || N4.__readType !== T.type) && (N4.__readFormat = T.format, N4.__readType = T.type, N4.__formatReadable = fe.textureFormatReadable(T.format), N4.__typeReadable = fe.textureTypeReadable(T.type)), N4;
+        let N5 = Bt.get(T);
+        return (N5.__readFormat !== T.format || N5.__readType !== T.type) && (N5.__readFormat = T.format, N5.__readType = T.type, N5.__formatReadable = fe.textureFormatReadable(T.format), N5.__typeReadable = fe.textureTypeReadable(T.type)), N5;
       }
-      this.readRenderTargetPixels = function(T, N4, V7, O, z, mt, Rt, dt2 = 0) {
+      this.readRenderTargetPixels = function(T, N5, V9, O, z, mt, Rt, dt2 = 0) {
         if (!(T && T.isWebGLRenderTarget)) {
           Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
           return;
@@ -14997,16 +14997,16 @@ void main() {
               Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");
               return;
             }
-            N4 >= 0 && N4 <= T.width - O && V7 >= 0 && V7 <= T.height - z && U.readPixels(N4, V7, O, z, rt.convert(Xt), rt.convert(ie), mt);
+            N5 >= 0 && N5 <= T.width - O && V9 >= 0 && V9 <= T.height - z && U.readPixels(N5, V9, O, z, rt.convert(Xt), rt.convert(ie), mt);
           } finally {
             let Pt = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
             ft2.bindFramebuffer(U.FRAMEBUFFER, Pt);
           }
         }
-      }, this.readRenderTargetPixelsAsync = async function(T, N4, V7, O, z, mt, Rt, dt2 = 0) {
+      }, this.readRenderTargetPixelsAsync = async function(T, N5, V9, O, z, mt, Rt, dt2 = 0) {
         if (!(T && T.isWebGLRenderTarget)) throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
         let Mt = Bt.get(T).__webglFramebuffer;
-        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N4 >= 0 && N4 <= T.width - O && V7 >= 0 && V7 <= T.height - z) {
+        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N5 >= 0 && N5 <= T.width - O && V9 >= 0 && V9 <= T.height - z) {
           ft2.bindFramebuffer(U.FRAMEBUFFER, Mt);
           let Pt = T.textures[dt2], Xt = Pt.format, ie = Pt.type;
           T.textures.length > 1 && U.readBuffer(U.COLOR_ATTACHMENT0 + dt2);
@@ -15014,40 +15014,40 @@ void main() {
           if (Ct.__formatReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");
           if (Ct.__typeReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");
           let se = U.createBuffer();
-          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N4, V7, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
+          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N5, V9, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
           let we = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
           ft2.bindFramebuffer(U.FRAMEBUFFER, we);
           let ge = U.fenceSync(U.SYNC_GPU_COMMANDS_COMPLETE, 0);
           return U.flush(), await _p(U, ge, 4), U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.getBufferSubData(U.PIXEL_PACK_BUFFER, 0, mt), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), U.deleteBuffer(se), U.deleteSync(ge), mt;
         } else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.");
-      }, this.copyFramebufferToTexture = function(T, N4 = null, V7 = 0) {
-        let O = Math.pow(2, -V7), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N4 !== null ? N4.x : 0, dt2 = N4 !== null ? N4.y : 0;
-        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V7, 0, 0, Rt, dt2, z, mt), ft2.unbindTexture();
-      }, this.copyTextureToTexture = function(T, N4, V7 = null, O = null, z = 0, mt = 0) {
+      }, this.copyFramebufferToTexture = function(T, N5 = null, V9 = 0) {
+        let O = Math.pow(2, -V9), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N5 !== null ? N5.x : 0, dt2 = N5 !== null ? N5.y : 0;
+        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V9, 0, 0, Rt, dt2, z, mt), ft2.unbindTexture();
+      }, this.copyTextureToTexture = function(T, N5, V9 = null, O = null, z = 0, mt = 0) {
         let Rt, dt2, Mt, Pt, Xt, ie, Ct, se, we, ge = T.isCompressedTexture ? T.mipmaps[mt] : T.image;
-        if (V7 !== null) Rt = V7.max.x - V7.min.x, dt2 = V7.max.y - V7.min.y, Mt = V7.isBox3 ? V7.max.z - V7.min.z : 1, Pt = V7.min.x, Xt = V7.min.y, ie = V7.isBox3 ? V7.min.z : 0;
+        if (V9 !== null) Rt = V9.max.x - V9.min.x, dt2 = V9.max.y - V9.min.y, Mt = V9.isBox3 ? V9.max.z - V9.min.z : 1, Pt = V9.min.x, Xt = V9.min.y, ie = V9.isBox3 ? V9.min.z : 0;
         else {
           let re = Math.pow(2, -z);
           Rt = Math.floor(ge.width * re), dt2 = Math.floor(ge.height * re), T.isDataArrayTexture ? Mt = ge.depth : T.isData3DTexture ? Mt = Math.floor(ge.depth * re) : Mt = 1, Pt = 0, Xt = 0, ie = 0;
         }
         O !== null ? (Ct = O.x, se = O.y, we = O.z) : (Ct = 0, se = 0, we = 0);
-        let pe = rt.convert(N4.format), Ve = rt.convert(N4.type), It;
-        N4.isData3DTexture ? (Vt.setTexture3D(N4, 0), It = U.TEXTURE_3D) : N4.isDataArrayTexture || N4.isCompressedArrayTexture ? (Vt.setTexture2DArray(N4, 0), It = U.TEXTURE_2D_ARRAY) : (Vt.setTexture2D(N4, 0), It = U.TEXTURE_2D), ft2.activeTexture(U.TEXTURE0), ft2.pixelStorei(U.UNPACK_FLIP_Y_WEBGL, N4.flipY), ft2.pixelStorei(U.UNPACK_PREMULTIPLY_ALPHA_WEBGL, N4.premultiplyAlpha), ft2.pixelStorei(U.UNPACK_ALIGNMENT, N4.unpackAlignment);
+        let pe = rt.convert(N5.format), Ve = rt.convert(N5.type), It;
+        N5.isData3DTexture ? (Vt.setTexture3D(N5, 0), It = U.TEXTURE_3D) : N5.isDataArrayTexture || N5.isCompressedArrayTexture ? (Vt.setTexture2DArray(N5, 0), It = U.TEXTURE_2D_ARRAY) : (Vt.setTexture2D(N5, 0), It = U.TEXTURE_2D), ft2.activeTexture(U.TEXTURE0), ft2.pixelStorei(U.UNPACK_FLIP_Y_WEBGL, N5.flipY), ft2.pixelStorei(U.UNPACK_PREMULTIPLY_ALPHA_WEBGL, N5.premultiplyAlpha), ft2.pixelStorei(U.UNPACK_ALIGNMENT, N5.unpackAlignment);
         let $e = ft2.getParameter(U.UNPACK_ROW_LENGTH), oe = ft2.getParameter(U.UNPACK_IMAGE_HEIGHT), Ai = ft2.getParameter(U.UNPACK_SKIP_PIXELS), He = ft2.getParameter(U.UNPACK_SKIP_ROWS), pa = ft2.getParameter(U.UNPACK_SKIP_IMAGES);
         ft2.pixelStorei(U.UNPACK_ROW_LENGTH, ge.width), ft2.pixelStorei(U.UNPACK_IMAGE_HEIGHT, ge.height), ft2.pixelStorei(U.UNPACK_SKIP_PIXELS, Pt), ft2.pixelStorei(U.UNPACK_SKIP_ROWS, Xt), ft2.pixelStorei(U.UNPACK_SKIP_IMAGES, ie);
-        let ci = T.isDataArrayTexture || T.isData3DTexture, Ei = N4.isDataArrayTexture || N4.isData3DTexture;
+        let ci = T.isDataArrayTexture || T.isData3DTexture, Ei = N5.isDataArrayTexture || N5.isData3DTexture;
         if (T.isDepthTexture) {
-          let re = Bt.get(T), ze = Bt.get(N4), yn = Bt.get(re.__renderTarget), xe = Bt.get(ze.__renderTarget);
+          let re = Bt.get(T), ze = Bt.get(N5), yn = Bt.get(re.__renderTarget), xe = Bt.get(ze.__renderTarget);
           ft2.bindFramebuffer(U.READ_FRAMEBUFFER, yn.__webglFramebuffer), ft2.bindFramebuffer(U.DRAW_FRAMEBUFFER, xe.__webglFramebuffer);
-          for (let Ue = 0; Ue < Mt; Ue++) ci && (U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, Bt.get(T).__webglTexture, z, ie + Ue), U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, Bt.get(N4).__webglTexture, mt, we + Ue)), U.blitFramebuffer(Pt, Xt, Pt + Rt, Xt + dt2, Ct, se, Ct + Rt, se + dt2, U.DEPTH_BUFFER_BIT, U.NEAREST);
+          for (let Ue = 0; Ue < Mt; Ue++) ci && (U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, Bt.get(T).__webglTexture, z, ie + Ue), U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, Bt.get(N5).__webglTexture, mt, we + Ue)), U.blitFramebuffer(Pt, Xt, Pt + Rt, Xt + dt2, Ct, se, Ct + Rt, se + dt2, U.DEPTH_BUFFER_BIT, U.NEAREST);
           ft2.bindFramebuffer(U.READ_FRAMEBUFFER, null), ft2.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
         } else if (z !== 0 || T.isRenderTargetTexture || Bt.has(T)) {
-          let re = Bt.get(T), ze = Bt.get(N4);
+          let re = Bt.get(T), ze = Bt.get(N5);
           ft2.bindFramebuffer(U.READ_FRAMEBUFFER, D), ft2.bindFramebuffer(U.DRAW_FRAMEBUFFER, k);
           for (let yn = 0; yn < Mt; yn++) ci ? U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, re.__webglTexture, z, ie + yn) : U.framebufferTexture2D(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, re.__webglTexture, z), Ei ? U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, ze.__webglTexture, mt, we + yn) : U.framebufferTexture2D(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, ze.__webglTexture, mt), z !== 0 ? U.blitFramebuffer(Pt, Xt, Pt + Rt, Xt + dt2, Ct, se, Ct + Rt, se + dt2, U.COLOR_BUFFER_BIT, U.NEAREST) : Ei ? U.copyTexSubImage3D(It, mt, Ct, se, we + yn, Pt, Xt, Rt, dt2) : U.copyTexSubImage2D(It, mt, Ct, se, Pt, Xt, Rt, dt2);
           ft2.bindFramebuffer(U.READ_FRAMEBUFFER, null), ft2.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
-        } else Ei ? T.isDataTexture || T.isData3DTexture ? U.texSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, Ve, ge.data) : N4.isCompressedArrayTexture ? U.compressedTexSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, ge.data) : U.texSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, Ve, ge) : T.isDataTexture ? U.texSubImage2D(U.TEXTURE_2D, mt, Ct, se, Rt, dt2, pe, Ve, ge.data) : T.isCompressedTexture ? U.compressedTexSubImage2D(U.TEXTURE_2D, mt, Ct, se, ge.width, ge.height, pe, ge.data) : U.texSubImage2D(U.TEXTURE_2D, mt, Ct, se, Rt, dt2, pe, Ve, ge);
-        ft2.pixelStorei(U.UNPACK_ROW_LENGTH, $e), ft2.pixelStorei(U.UNPACK_IMAGE_HEIGHT, oe), ft2.pixelStorei(U.UNPACK_SKIP_PIXELS, Ai), ft2.pixelStorei(U.UNPACK_SKIP_ROWS, He), ft2.pixelStorei(U.UNPACK_SKIP_IMAGES, pa), mt === 0 && N4.generateMipmaps === true && N4.mipmapsAutoUpdate === true && U.generateMipmap(It), ft2.unbindTexture();
+        } else Ei ? T.isDataTexture || T.isData3DTexture ? U.texSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, Ve, ge.data) : N5.isCompressedArrayTexture ? U.compressedTexSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, ge.data) : U.texSubImage3D(It, mt, Ct, se, we, Rt, dt2, Mt, pe, Ve, ge) : T.isDataTexture ? U.texSubImage2D(U.TEXTURE_2D, mt, Ct, se, Rt, dt2, pe, Ve, ge.data) : T.isCompressedTexture ? U.compressedTexSubImage2D(U.TEXTURE_2D, mt, Ct, se, ge.width, ge.height, pe, ge.data) : U.texSubImage2D(U.TEXTURE_2D, mt, Ct, se, Rt, dt2, pe, Ve, ge);
+        ft2.pixelStorei(U.UNPACK_ROW_LENGTH, $e), ft2.pixelStorei(U.UNPACK_IMAGE_HEIGHT, oe), ft2.pixelStorei(U.UNPACK_SKIP_PIXELS, Ai), ft2.pixelStorei(U.UNPACK_SKIP_ROWS, He), ft2.pixelStorei(U.UNPACK_SKIP_IMAGES, pa), mt === 0 && N5.generateMipmaps === true && N5.mipmapsAutoUpdate === true && U.generateMipmap(It), ft2.unbindTexture();
       }, this.initRenderTarget = function(T) {
         Bt.get(T).__webglFramebuffer === void 0 && Vt.setupRenderTarget(T);
       }, this.initTexture = function(T) {
@@ -17608,9 +17608,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const s31 = atob(code2);
     let i = -1;
     for (let k = 0; k < s31.length; ) {
-      let b2 = s31.charCodeAt(k++), step6 = b2;
-      while (b2 === 255) step6 += b2 = s31.charCodeAt(k++);
-      i += step6 + 1;
+      let b2 = s31.charCodeAt(k++), step7 = b2;
+      while (b2 === 255) step7 += b2 = s31.charCodeAt(k++);
+      i += step7 + 1;
       const d = s31.charCodeAt(k++);
       each2(i, (d > 127 ? d - 256 : d) / 2);
     }
@@ -17882,11 +17882,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     return null;
   }
-  function fittedWall(target2, foot2, wall3, rise, step6) {
-    let h = Math.round((target2.eave - foot2) * 20), pitch = Math.round(target2.rise * 20 / step6);
+  function fittedWall(target2, foot2, wall3, rise, step7) {
+    let h = Math.round((target2.eave - foot2) * 20), pitch = Math.round(target2.rise * 20 / step7);
     if (h < 6) {
       h = Math.max(6, Math.min(wall3, Math.round(target2.eave * 20)));
-      pitch = Math.max(0, Math.min(pitch, rise + Math.floor((wall3 - h) / step6)));
+      pitch = Math.max(0, Math.min(pitch, rise + Math.floor((wall3 - h) / step7)));
     }
     return [h, pitch];
   }
@@ -18127,9 +18127,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       else if (look2.belt === 2 && (fl > first || !q.shop) && fl > 0) add7(mid4, span10, base3 - 0.13, base3 + 0.09, 0.07, 9, stone3);
     }
     if (!q.cornice || look2.top !== 0 && !q.wood) return;
-    const step6 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step6);
+    const step7 = bw > 1.7 ? bw / 2 : bw, n6 = Math.round(q.len / step7);
     for (let i = 0; i <= n6; i++) {
-      const x2 = Math.min(Math.max(i * step6, 0.12), q.len - 0.12);
+      const x2 = Math.min(Math.max(i * step7, 0.12), q.len - 0.12);
       if (x2 - 0.08 < q.lo || x2 + 0.08 > q.hi) continue;
       add7(x2, 0.13, q.top - 0.56 * k, q.top - 0.35 * k, 0.4 * k, 10, metal5);
       add7(x2, 0.13, q.top - 0.8 * k, q.top - 0.56 * k, 0.17 * k, 10, metal5);
@@ -18458,14 +18458,14 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return r >= 0 && least(r) === w ? r : -1;
     };
     const start2 = new Int32Array(nRoads), count = new Int32Array(nRoads);
-    let cap5 = Math.ceil(px3.length * 1.8) + 64, N4 = 0, added = 0;
+    let cap5 = Math.ceil(px3.length * 1.8) + 64, N5 = 0, added = 0;
     let X5 = new Float32Array(cap5), Y5 = new Float32Array(cap5), Z2 = new Float32Array(cap5), C3 = new Float32Array(cap5), D = new Float32Array(cap5), S2 = new Int32Array(cap5), A2 = new Float32Array(cap5), B2 = new Float32Array(cap5);
     for (let i = 0; i < nRoads; i++) {
       const a = rStart[i], n6 = rCount[i], z = a + n6 - 1;
-      start2[i] = N4;
+      start2[i] = N5;
       count[i] = 0;
       if (!n6) continue;
-      if (N4 + n6 + 20 > cap5) {
+      if (N5 + n6 + 20 > cap5) {
         cap5 = Math.ceil(cap5 * 1.5) + n6 + 20;
         X5 = longer(X5, cap5);
         Y5 = longer(Y5, cap5);
@@ -18478,22 +18478,22 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       if (!can[i]) {
         for (let q = a; q <= z; q++) {
-          X5[N4] = px3[q];
-          Y5[N4] = py2[q];
-          Z2[N4] = pz[q];
-          C3[N4] = cum[q];
-          S2[N4++] = i;
+          X5[N5] = px3[q];
+          Y5[N5] = py2[q];
+          Z2[N5] = pz[q];
+          C3[N5] = cum[q];
+          S2[N5++] = i;
         }
         count[i] = n6;
         continue;
       }
-      let vx2 = px3[a + 1] - px3[a], vy2 = py2[a + 1] - py2[a], V7 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
-      if (V7 >= 0.05) {
-        vx2 /= V7;
-        vy2 /= V7;
+      let vx2 = px3[a + 1] - px3[a], vy2 = py2[a + 1] - py2[a], V9 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
+      if (V9 >= 0.05) {
+        vx2 /= V9;
+        vy2 /= V9;
       }
       for (let q = a; q < z; q++) {
-        if (N4 + z - q + 20 > cap5) {
+        if (N5 + z - q + 20 > cap5) {
           cap5 = Math.ceil(cap5 * 1.5) + 20;
           X5 = longer(X5, cap5);
           Y5 = longer(Y5, cap5);
@@ -18504,19 +18504,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           A2 = longer(A2, cap5);
           B2 = longer(B2, cap5);
         }
-        const x02 = px3[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V7;
-        X5[N4] = x02;
-        Y5[N4] = y02;
-        Z2[N4] = z02;
-        C3[N4] = c02;
-        S2[N4++] = i;
+        const x02 = px3[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V9;
+        X5[N5] = x02;
+        Y5[N5] = y02;
+        Z2[N5] = z02;
+        C3[N5] = c02;
+        S2[N5++] = i;
         if (q + 1 < z) {
           vx2 = px3[q + 2] - px3[q + 1];
           vy2 = py2[q + 2] - py2[q + 1];
-          V7 = Math.sqrt(vx2 * vx2 + vy2 * vy2);
-          if (V7 >= 0.05) {
-            vx2 /= V7;
-            vy2 /= V7;
+          V9 = Math.sqrt(vx2 * vx2 + vy2 * vy2);
+          if (V9 >= 0.05) {
+            vx2 /= V9;
+            vy2 /= V9;
           }
         }
         if (L2 < 0.05) {
@@ -18538,17 +18538,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
             after = ul[r];
             t1 = can[r >> 1] ? leaves(cx2, cy2, L2, ux2[r], uy2[r], after, cx2, cy2) : (cx2 * uy2[r] - cy2 * ux2[r]) / (cx2 * ux2[r] + cy2 * uy2[r]);
           }
-        } else if (V7 >= 0.05 && cx2 * vx2 + cy2 * vy2 > CORNER) {
-          after = V7;
-          t1 = leaves(cx2, cy2, L2, vx2, vy2, V7, cx2, cy2);
-          then2 = leaves(cx2, cy2, L2, vx2, vy2, V7, vx2, vy2);
+        } else if (V9 >= 0.05 && cx2 * vx2 + cy2 * vy2 > CORNER) {
+          after = V9;
+          t1 = leaves(cx2, cy2, L2, vx2, vy2, V9, cx2, cy2);
+          then2 = leaves(cx2, cy2, L2, vx2, vy2, V9, vx2, vy2);
         }
         const t02 = g02, was = before, s0 = Math.abs(t02), s1 = Math.abs(t1);
         g02 = then2;
         before = L2;
         if (L2 < 3.2 || s0 + s1 < STEP2 && L2 * (s0 + s1) * 4 / 27 < BOW) {
-          A2[N4 - 1] = t02;
-          B2[N4 - 1] = t1;
+          A2[N5 - 1] = t02;
+          B2[N5 - 1] = t1;
           continue;
         }
         const D02 = s0 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, was)) : 0, D1 = s1 > 6e-3 ? Math.min(L2, 1.5 * Math.max(3, after)) : 0, half4 = L2 / 2, whole = D02 + D1 > L2;
@@ -18591,40 +18591,40 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
             _s2 = D1 ? t1 : 0;
           }
           const k = (_y2 - oy2) / (x2 - ox2);
-          A2[N4 - 1] = (os2 - k) / (1 + os2 * k);
-          B2[N4 - 1] = (_s2 - k) / (1 + _s2 * k);
+          A2[N5 - 1] = (os2 - k) / (1 + os2 * k);
+          B2[N5 - 1] = (_s2 - k) / (1 + _s2 * k);
           if (j === nx2) break;
-          X5[N4] = x02 + cx2 * x2 - cy2 * _y2;
-          Y5[N4] = y02 + cy2 * x2 + cx2 * _y2;
-          Z2[N4] = z02 + dz * x2 / L2;
-          C3[N4] = c02 + dc2 * x2 / L2;
-          D[N4] = -_y2;
-          S2[N4++] = i;
+          X5[N5] = x02 + cx2 * x2 - cy2 * _y2;
+          Y5[N5] = y02 + cy2 * x2 + cx2 * _y2;
+          Z2[N5] = z02 + dz * x2 / L2;
+          C3[N5] = c02 + dc2 * x2 / L2;
+          D[N5] = -_y2;
+          S2[N5++] = i;
           added++;
           ox2 = x2;
           oy2 = _y2;
           os2 = _s2;
         }
       }
-      X5[N4] = px3[z];
-      Y5[N4] = py2[z];
-      Z2[N4] = pz[z];
-      C3[N4] = cum[z];
-      S2[N4++] = i;
-      count[i] = N4 - start2[i];
+      X5[N5] = px3[z];
+      Y5[N5] = py2[z];
+      Z2[N5] = pz[z];
+      C3[N5] = cum[z];
+      S2[N5++] = i;
+      count[i] = N5 - start2[i];
     }
     if (reg.apronDecks) reg.apronDecks = reg.apronDecks.map((q) => start2[segR[q]] + q - rStart[segR[q]]);
-    reg.px = X5.slice(0, N4);
-    reg.py = Y5.slice(0, N4);
-    reg.pz = Z2.slice(0, N4);
-    reg.cum = C3.slice(0, N4);
-    reg.segR = S2.slice(0, N4);
-    reg.pd = D.slice(0, N4);
-    reg.ta = A2.slice(0, N4);
-    reg.tb = B2.slice(0, N4);
+    reg.px = X5.slice(0, N5);
+    reg.py = Y5.slice(0, N5);
+    reg.pz = Z2.slice(0, N5);
+    reg.cum = C3.slice(0, N5);
+    reg.segR = S2.slice(0, N5);
+    reg.pd = D.slice(0, N5);
+    reg.ta = A2.slice(0, N5);
+    reg.tb = B2.slice(0, N5);
     rStart.set(start2);
     rCount.set(count);
-    reg.nPts = N4;
+    reg.nPts = N5;
     reg.curved = added;
   }
   function curveShift(reg, ri2, s31) {
@@ -18841,27 +18841,27 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const ch = ct === 0 ? 1 : ct === 2 ? 3 : ct === 4 ? 2 : ct === 6 ? 4 : 0;
     if (!ch || bits !== 8 && bits !== 16) throw new Error("unsupported PNG layout");
-    const bpp = ch * bits / 8, stride6 = w * bpp;
+    const bpp = ch * bits / 8, stride7 = w * bpp;
     const stream2 = new Blob(idat).stream().pipeThrough(new DecompressionStream("deflate"));
     const raw = new Uint8Array(await new Response(stream2).arrayBuffer());
-    if (raw.length < (stride6 + 1) * h) throw new Error("truncated PNG data");
-    const out = new Uint8Array(stride6 * h);
+    if (raw.length < (stride7 + 1) * h) throw new Error("truncated PNG data");
+    const out = new Uint8Array(stride7 * h);
     for (let y2 = 0; y2 < h; y2++) {
-      const f3 = raw[y2 * (stride6 + 1)], ri2 = y2 * (stride6 + 1) + 1, oi2 = y2 * stride6, pi4 = oi2 - stride6;
-      if (f3 === 0) out.set(raw.subarray(ri2, ri2 + stride6), oi2);
+      const f3 = raw[y2 * (stride7 + 1)], ri2 = y2 * (stride7 + 1) + 1, oi2 = y2 * stride7, pi4 = oi2 - stride7;
+      if (f3 === 0) out.set(raw.subarray(ri2, ri2 + stride7), oi2);
       else if (f3 === 1) {
         for (let x2 = 0; x2 < bpp; x2++) out[oi2 + x2] = raw[ri2 + x2];
-        for (let x2 = bpp; x2 < stride6; x2++) out[oi2 + x2] = raw[ri2 + x2] + out[oi2 + x2 - bpp] & 255;
+        for (let x2 = bpp; x2 < stride7; x2++) out[oi2 + x2] = raw[ri2 + x2] + out[oi2 + x2 - bpp] & 255;
       } else if (f3 === 2) {
-        if (y2 === 0) out.set(raw.subarray(ri2, ri2 + stride6), oi2);
-        else for (let x2 = 0; x2 < stride6; x2++) out[oi2 + x2] = raw[ri2 + x2] + out[pi4 + x2] & 255;
+        if (y2 === 0) out.set(raw.subarray(ri2, ri2 + stride7), oi2);
+        else for (let x2 = 0; x2 < stride7; x2++) out[oi2 + x2] = raw[ri2 + x2] + out[pi4 + x2] & 255;
       } else if (f3 === 3) {
-        for (let x2 = 0; x2 < stride6; x2++) {
+        for (let x2 = 0; x2 < stride7; x2++) {
           const a = x2 >= bpp ? out[oi2 + x2 - bpp] : 0, b2 = y2 > 0 ? out[pi4 + x2] : 0;
           out[oi2 + x2] = raw[ri2 + x2] + (a + b2 >> 1) & 255;
         }
       } else if (f3 === 4) {
-        for (let x2 = 0; x2 < stride6; x2++) {
+        for (let x2 = 0; x2 < stride7; x2++) {
           const a = x2 >= bpp ? out[oi2 + x2 - bpp] : 0, b2 = y2 > 0 ? out[pi4 + x2] : 0, c2 = x2 >= bpp && y2 > 0 ? out[pi4 + x2 - bpp] : 0;
           const pp2 = a + b2 - c2, pa = Math.abs(pp2 - a), pb = Math.abs(pp2 - b2), pc2 = Math.abs(pp2 - c2);
           out[oi2 + x2] = raw[ri2 + x2] + (pa <= pb && pa <= pc2 ? a : pb <= pc2 ? b2 : c2) & 255;
@@ -19255,12 +19255,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const rT = reach3(wT, sg, i, PORTAL_IN, true), rG = reach3(wG, sg, g, PORTAL_OUT, false);
         if (!rT || !rG) continue;
         const [eT, zT, nT] = rT, [eG, zG, nG] = rG;
-        const line6 = (u) => zG + (zT - zG) * (u + eG) / (eT + eG), dz0 = line6(0) - z02;
-        for (let k = 1; k <= nT; k++) pz[wT[2 * k]] = line6(wT[2 * k + 1]);
-        for (let k = 1; k <= nG; k++) pz[wG[2 * k]] = line6(-wG[2 * k + 1]);
+        const line7 = (u) => zG + (zT - zG) * (u + eG) / (eT + eG), dz0 = line7(0) - z02;
+        for (let k = 1; k <= nT; k++) pz[wT[2 * k]] = line7(wT[2 * k + 1]);
+        for (let k = 1; k <= nG; k++) pz[wG[2 * k]] = line7(-wG[2 * k + 1]);
         for (const [r, re] of ends) {
           if (r === i || r === g) {
-            pz[re ? rStart[r] + rCount[r] - 1 : rStart[r]] = line6(0);
+            pz[re ? rStart[r] + rCount[r] - 1 : rStart[r]] = line7(0);
             continue;
           }
           const L2 = cum[rStart[r] + rCount[r] - 1] - cum[rStart[r]], E2 = Math.min(PORTAL_REF, L2), w = walk2(r, re, E2);
@@ -19421,10 +19421,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const t = Math.max(0, Math.min(1, ((x2 - px3[pi4]) * sx3 + (y2 - py2[pi4]) * sy3) / l2));
           const d = Math.hypot(x2 - px3[pi4] - sx3 * t, y2 - py2[pi4] - sy3 * t);
           if (d >= bd2) continue;
-          const step6 = pz[pi4] + (pz[pi4 + 1] - pz[pi4]) * t - pz[q];
-          if (Math.abs(step6) < 0.1 || Math.abs(step6) >= 2) continue;
+          const step7 = pz[pi4] + (pz[pi4 + 1] - pz[pi4]) * t - pz[q];
+          if (Math.abs(step7) < 0.1 || Math.abs(step7) >= 2) continue;
           bd2 = d;
-          dz = step6;
+          dz = step7;
         }
         if (!dz) continue;
         for (let k = a; k <= b2; k++) {
@@ -19478,8 +19478,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o.b = 0;
     const m = SHOULDERS && reg ? SHOULDERS.get(reg.ry * RNX + reg.rx) : null, S2 = m ? m.get(ri2) : void 0;
     if (!S2 || reg.rFlags[ri2] & 8) return o;
-    const N4 = laneCounts(reg), st = N4[ri2 * 4];
-    const n6 = st === 1 ? N4[ri2 * 4 + 1] + N4[ri2 * 4 + 2] + N4[ri2 * 4 + 3] : st === 2 ? N4[ri2 * 4 + 1] : reg.rFlags[ri2] & 1 ? 1 : 2;
+    const N5 = laneCounts(reg), st = N5[ri2 * 4];
+    const n6 = st === 1 ? N5[ri2 * 4 + 1] + N5[ri2 * 4 + 2] + N5[ri2 * 4 + 3] : st === 2 ? N5[ri2 * 4 + 1] : reg.rFlags[ri2] & 1 ? 1 : 2;
     const tw = S2[0] / 10;
     if (!(n6 > 0) || tw > 4.6 * n6) return o;
     const sum = 2 * hw - Math.max(tw, st === 1 || st === 2 ? n6 * (reg.rCls[ri2] <= 3 ? 3.35 : 2.75) : 0);
@@ -19490,29 +19490,29 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return o;
   }
   var _shJ = { r: 0, l: 0, b: 0 };
-  function plainShoulder(N4, ri2, hw) {
-    if (N4[ri2 * 4] === 2) return clamp2(hw - N4[ri2 * 4 + 1] * 1.75, 0.25, 3);
-    const n6 = N4[ri2 * 4 + 1] + N4[ri2 * 4 + 2] + N4[ri2 * 4 + 3];
+  function plainShoulder(N5, ri2, hw) {
+    if (N5[ri2 * 4] === 2) return clamp2(hw - N5[ri2 * 4 + 1] * 1.75, 0.25, 3);
+    const n6 = N5[ri2 * 4 + 1] + N5[ri2 * 4 + 2] + N5[ri2 * 4 + 3];
     return clamp2(hw - n6 * Math.min(3.5, (2 * hw - 0.5) / Math.max(n6, 1)) / 2, 0.25, 3);
   }
-  function freeShoulder(reg, ri2, N4) {
+  function freeShoulder(reg, ri2, N5) {
     const p = ri2 * 4, xs2 = xsOf(reg, ri2);
-    return !(xs2 && (xs2[1] || xs2[4])) && 2 * reg.rHw[ri2] >= 0.5 + 2.4 * (N4[p + 1] + N4[p + 2] + N4[p + 3]);
+    return !(xs2 && (xs2[1] || xs2[4])) && 2 * reg.rHw[ri2] >= 0.5 + 2.4 * (N5[p + 1] + N5[p + 2] + N5[p + 3]);
   }
   function shouldersAt(reg, ri2, s31, hw, o) {
     shoulderOf(reg, ri2, hw, o);
-    const N4 = laneCounts(reg), st = N4[ri2 * 4];
+    const N5 = laneCounts(reg), st = N5[ri2 * 4];
     if (st !== 1 && st !== 2) return o;
     if (!reg.endWay) endHw(reg);
     const W6 = reg.endWay, a = reg.rStart[ri2], L2 = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
     let known = o.b > 0, r02 = o.r, l02 = o.l;
     for (let e2 = 0; e2 < 2; e2++) {
       const rj = W6[ri2 * 2 + e2], d = e2 ? L2 - s31 : s31;
-      if (rj < 0 || d >= T || N4[rj * 4] !== st) continue;
+      if (rj < 0 || d >= T || N5[rj * 4] !== st) continue;
       const same = e2 !== joinEnd(reg, ri2, e2, rj);
       if (st === 2 && !same) continue;
       const cl = reg.rCls[ri2];
-      const taper2 = st === 1 && cl === reg.rCls[rj] && !(cl < 10 && cl & 1) && !((reg.rFlags[ri2] | reg.rFlags[rj]) & 14) && !reg.endPast?.[ri2 * 2 + e2] && Math.abs(reg.rHw[ri2] - reg.rHw[rj]) > 0.15 && freeShoulder(reg, ri2, N4) && freeShoulder(reg, rj, N4);
+      const taper2 = st === 1 && cl === reg.rCls[rj] && !(cl < 10 && cl & 1) && !((reg.rFlags[ri2] | reg.rFlags[rj]) & 14) && !reg.endPast?.[ri2 * 2 + e2] && Math.abs(reg.rHw[ri2] - reg.rHw[rj]) > 0.15 && freeShoulder(reg, ri2, N5) && freeShoulder(reg, rj, N5);
       const hw0 = taper2 ? reg.rHw[ri2] : hw, hw1 = taper2 ? reg.rHw[rj] : hw;
       if (taper2) {
         shoulderOf(reg, ri2, hw0, o);
@@ -19522,10 +19522,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       shoulderOf(reg, rj, hw1, _shJ);
       if (!known && !_shJ.b) continue;
-      const pj = _shJ.b ? 0 : plainShoulder(N4, rj, hw1), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
+      const pj = _shJ.b ? 0 : plainShoulder(N5, rj, hw1), r1 = _shJ.b ? same ? _shJ.r : _shJ.l : pj, l1 = _shJ.b ? same ? _shJ.l : _shJ.r : pj;
       if (!known) {
         known = true;
-        r02 = l02 = o.r = o.l = plainShoulder(N4, ri2, hw0);
+        r02 = l02 = o.r = o.l = plainShoulder(N5, ri2, hw0);
       }
       const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri2, rj, e2);
       o.r += (r1 - r02) * w;
@@ -19802,7 +19802,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     if (P5.mids) return P5.mids;
     if (P5.hwMed === void 0) P5.hwMed = medianHalf(P5);
     const s0 = P5[0][0], len2 = P5[P5.length - 1][0] - s0, n6 = Math.max(2, Math.round(len2 / MID) + 1), d = len2 / (n6 - 1);
-    const N4 = laneCounts(reg), st = N4[ri2 * 4], nF = N4[ri2 * 4 + 1], nB = N4[ri2 * 4 + 2], c2 = N4[ri2 * 4 + 3], xs2 = xsOf(reg, ri2), hw = P5.hwMed;
+    const N5 = laneCounts(reg), st = N5[ri2 * 4], nF = N5[ri2 * 4 + 1], nB = N5[ri2 * 4 + 2], c2 = N5[ri2 * 4 + 3], xs2 = xsOf(reg, ri2), hw = P5.hwMed;
     const rZ = xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, lZ = xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0;
     let toL = Math.min(hw, 2.9), toR = toL;
     if (st === 1 || st === 2) {
@@ -19891,7 +19891,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return Math.hypot(px3[b2] - px3[q], py2[b2] - py2[q]) < Math.hypot(px3[a] - px3[q], py2[a] - py2[q]) ? 1 : 0;
   }
   function paintLanesDir(reg, ri2, s31, o) {
-    const N4 = laneCounts(reg), f02 = N4[ri2 * 4 + 1], b02 = N4[ri2 * 4 + 2], c02 = N4[ri2 * 4 + 3], w = laneEase(reg, ri2, s31, _le)[3];
+    const N5 = laneCounts(reg), f02 = N5[ri2 * 4 + 1], b02 = N5[ri2 * 4 + 2], c02 = N5[ri2 * 4 + 3], w = laneEase(reg, ri2, s31, _le)[3];
     o[0] = f02 + (_le[0] - f02) * w;
     o[1] = b02 + (_le[1] - b02) * w;
     o[2] = c02 + (_le[2] - c02) * w;
@@ -19899,16 +19899,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   var _le = [0, 0, 0, 0];
   function laneEase(reg, ri2, s31, o) {
-    const N4 = laneCounts(reg), st = N4[ri2 * 4], f02 = o[0] = N4[ri2 * 4 + 1], b02 = o[1] = N4[ri2 * 4 + 2], c02 = o[2] = N4[ri2 * 4 + 3];
+    const N5 = laneCounts(reg), st = N5[ri2 * 4], f02 = o[0] = N5[ri2 * 4 + 1], b02 = o[1] = N5[ri2 * 4 + 2], c02 = o[2] = N5[ri2 * 4 + 3];
     o[3] = 0;
     if (st !== 1 && st !== 2) return o;
     if (!reg.endWay) endHw(reg);
     const W6 = reg.endWay, a = reg.rStart[ri2], L2 = reg.cum[a + reg.rCount[ri2] - 1] - reg.cum[a], T = Math.min(40, 0.45 * L2);
     for (let e2 = 0; e2 < 2; e2++) {
       const rj = W6[ri2 * 2 + e2], d = e2 ? L2 - s31 : s31;
-      if (rj < 0 || d >= T || N4[rj * 4] !== st) continue;
+      if (rj < 0 || d >= T || N5[rj * 4] !== st) continue;
       const same = e2 !== joinEnd(reg, ri2, e2, rj);
-      const fj = N4[rj * 4 + (same ? 1 : 2)], bj = N4[rj * 4 + (same ? 2 : 1)], cj = N4[rj * 4 + 3];
+      const fj = N5[rj * 4 + (same ? 1 : 2)], bj = N5[rj * 4 + (same ? 2 : 1)], cj = N5[rj * 4 + 3];
       if (st === 2 && !same) continue;
       if (fj === f02 && bj === b02 && cj === c02) continue;
       const w = (1 - smoothstep(0, T, d)) * joinShare(reg, ri2, rj, e2);
@@ -19956,7 +19956,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var _lc = [0, 0, 0];
   var _shA = { r: 0, l: 0, b: 0 };
   function lanesAt(reg, ri2, s31, o) {
-    const N4 = laneCounts(reg), st = N4[ri2 * 4], xs2 = xsOf(reg, ri2);
+    const N5 = laneCounts(reg), st = N5[ri2 * 4], xs2 = xsOf(reg, ri2);
     paintLanesDir(reg, ri2, s31, _lc);
     const hw = paintHw(reg, ri2, s31);
     const rZ = xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, lZ = xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0;
@@ -20163,7 +20163,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function joinShare(reg, ri2, rj, e2) {
     if (!reg.rEnd[ri2] !== !reg.rEnd[rj]) return reg.rEnd[ri2] ? 0 : 1;
     if (!reg.endPast || !reg.endPast[ri2 * 2 + e2]) return 0.5;
-    const N4 = laneCounts(reg), a = N4[ri2 * 4 + 1] + N4[ri2 * 4 + 2] + N4[ri2 * 4 + 3], b2 = N4[rj * 4 + 1] + N4[rj * 4 + 2] + N4[rj * 4 + 3];
+    const N5 = laneCounts(reg), a = N5[ri2 * 4 + 1] + N5[ri2 * 4 + 2] + N5[ri2 * 4 + 3], b2 = N5[rj * 4 + 1] + N5[rj * 4 + 2] + N5[rj * 4 + 3];
     const d = a !== b2 ? a - b2 : Math.abs(reg.rHw[ri2] - reg.rHw[rj]) > 0.15 ? reg.rHw[ri2] - reg.rHw[rj] : 0;
     return d > 0 ? 1 : d < 0 ? 0 : 0.5;
   }
@@ -20438,18 +20438,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
     }
-    const ramp3 = find(1, 8, 216696.75, 126944.05, 1.35, 216664.2, 126980.1, 4.25);
-    if (ramp3 >= 0 && matches(ramp3 + 1, 216678.9, 126949, 2.25)) {
+    const ramp4 = find(1, 8, 216696.75, 126944.05, 1.35, 216664.2, 126980.1, 4.25);
+    if (ramp4 >= 0 && matches(ramp4 + 1, 216678.9, 126949, 2.25)) {
       const branch2 = find(1, 7, 216687.3, 126946.6, 4.9, 216643.6, 126925.15, 3.95);
       const paired = branch2 >= 0 && matches(branch2 + 1, 216676.65, 126944.62, 4.8) && matches(branch2 + 2, 216666, 126942.65, 4.55);
       if (branch2 >= 0) {
-        const z = project4(branch2, ramp3), end2 = branch2 + 6;
+        const z = project4(branch2, ramp4), end2 = branch2 + 6;
         for (let q = branch2; q < end2; q++) pz[q] = mix(z, pz[end2], (cum[q] - cum[branch2]) / (cum[end2] - cum[branch2]));
       }
       const north10 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
       const cross8 = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
-      if (north10 >= 0 && cross8 >= 0 && matches(ramp3 + 2, 216674.45, 126951.05, 2.5) && matches(ramp3 + 6, 216661.55, 126972.95, 3.85) && matches(cross8 + 8, 216672.7, 126973.95, 5.65) && matches(cross8 + 9, 216645.18, 126993.82, 6.4) && matches(north10 + 1, 216674, 126998.65, 5.3)) {
-        const a = ramp3 + 1, b2 = ramp3 + 7, z = project4(b2, cross8 + 8);
+      if (north10 >= 0 && cross8 >= 0 && matches(ramp4 + 2, 216674.45, 126951.05, 2.5) && matches(ramp4 + 6, 216661.55, 126972.95, 3.85) && matches(cross8 + 8, 216672.7, 126973.95, 5.65) && matches(cross8 + 9, 216645.18, 126993.82, 6.4) && matches(north10 + 1, 216674, 126998.65, 5.3)) {
+        const a = ramp4 + 1, b2 = ramp4 + 7, z = project4(b2, cross8 + 8);
         const run = cum[b2] - cum[b2 - 1];
         const grade = (pz[cross8 + 9] - pz[cross8 + 8]) / (cum[cross8 + 9] - cum[cross8 + 8]);
         const crest = z - 0.5 * (pz[b2] - pz[b2 - 1] + grade * run);
@@ -20457,7 +20457,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         pz[b2] = z;
         if (paired) {
           const start2 = branch2 + 1, end2 = branch2 + 6;
-          const rise = 0.5 * (pz[ramp3 + 2] - project4(ramp3 + 2, start2));
+          const rise = 0.5 * (pz[ramp4 + 2] - project4(ramp4 + 2, start2));
           for (let q = start2; q < end2; q++) pz[q] += rise * (cum[end2] - cum[q]) / (cum[end2] - cum[start2]);
         }
         const turn2 = [0];
@@ -20467,8 +20467,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           turn2.push(d > 0.01 ? (ux2 * vy2 - uy2 * vx2) / d : 0);
         }
         turn2.push(0);
-        reg.rampBend = { start: ramp3, turn: turn2 };
-        reg.joinedBeds = [ramp3, north10];
+        reg.rampBend = { start: ramp4, turn: turn2 };
+        reg.joinedBeds = [ramp4, north10];
         pz[north10] = pz[b2];
         reg.rampContinuation = north10;
       }
@@ -21240,10 +21240,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       return null;
     }
     // drop the regions used longest ago
-    trimRegions(keep) {
-      if (this.regions.size <= keep) return;
+    trimRegions(keep2) {
+      if (this.regions.size <= keep2) return;
       const all2 = [...this.regions.entries()].sort((a, b2) => a[1].used - b2[1].used);
-      for (let i = 0; i < all2.length - keep; i++) this.regions.delete(all2[i][0]);
+      for (let i = 0; i < all2.length - keep2; i++) this.regions.delete(all2[i][0]);
     }
     // Nearest road on the ground to (mx,my) within ~60 m (bridge decks are not counted: see nearestDeck).  Result in
     // this._nr; returns edge distance (centre distance - half width).
@@ -22245,28 +22245,28 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // within 0.45 m), so a road passing under a bridge never jumps up onto it.
     // keep ({ reg, road }): the deck the car is on.  While that deck is under it within reach, the car stays on it, so
     // where two decks overlap at a merge (one up to 1.7 m over the other) it is not lifted onto the one it is not on.
-    driveH(mx2, my2, href, from, keep) {
+    driveH(mx2, my2, href, from, keep2) {
       const h = this.groundH(mx2, my2), g = this.g;
       g.onTunnel = false;
       const reach3 = from === void 0 || from === "deck" ? 1.7 : 0.45;
-      if (keep && from === "deck" && keep.reg && keep.road >= 0) {
-        const z = this.onWayZ(keep.reg, keep.road, mx2, my2);
+      if (keep2 && from === "deck" && keep2.reg && keep2.road >= 0) {
+        const z = this.onWayZ(keep2.reg, keep2.road, mx2, my2);
         if (z !== null && Math.abs(z - href) < reach3 && z > h) {
           g.onDeck = true;
           g.water = false;
           g.deck = z;
-          g.deckRoad = keep.road;
-          g.deckReg = keep.reg;
+          g.deckRoad = keep2.road;
+          g.deckReg = keep2.reg;
           return z;
         }
       }
-      if (keep && from === "tunnel" && keep.reg && keep.road >= 0 && keep.reg.rTun && keep.reg.rTun[keep.road]) {
-        const z = this.onTunZ(keep.reg, keep.road, mx2, my2);
+      if (keep2 && from === "tunnel" && keep2.reg && keep2.road >= 0 && keep2.reg.rTun && keep2.reg.rTun[keep2.road]) {
+        const z = this.onTunZ(keep2.reg, keep2.road, mx2, my2);
         if (z !== null && Math.abs(z - href) < 1.2) {
           g.onTunnel = true;
           g.water = false;
-          g.road = keep.road;
-          g.reg = keep.reg;
+          g.road = keep2.road;
+          g.reg = keep2.reg;
           g.edge = this._tz.edge;
           return z;
         }
@@ -22447,9 +22447,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       this.part = [];
       this.idx = [];
     }
-    vertex(P5, N4, colour, part) {
+    vertex(P5, N5, colour, part) {
       this.p.push(P5.x, P5.y, P5.z);
-      this.n.push(N4.x, N4.y, N4.z);
+      this.n.push(N5.x, N5.y, N5.z);
       this.col.push(...colour);
       this.part.push(part);
       return this.part.length - 1;
@@ -22464,12 +22464,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         let id4 = ids2.get(key5);
         if (id4 === void 0) {
           const x2 = qx2 * R2.x, z = qz * R2.z, P5 = V(C3.x + c2 * x2 + s31 * z, C3.y + qy2 * R2.y, C3.z - s31 * x2 + c2 * z);
-          const nx3 = qx2 / R2.x, ny2 = qy2 / R2.y, nz = qz / R2.z, N4 = V(c2 * nx3 + s31 * nz, ny2, -s31 * nx3 + c2 * nz).normalize();
+          const nx3 = qx2 / R2.x, ny2 = qy2 / R2.y, nz = qz / R2.z, N5 = V(c2 * nx3 + s31 * nz, ny2, -s31 * nx3 + c2 * nz).normalize();
           const ripple = Math.sin(qx2 * 7.3 + qz * 4.9 + qy2 * 5.7 + C3.x * 3.6 + C3.z);
           const k = 1 + ripple * (part === 2 ? 0.1 : 0.081);
           P5.sub(C3).multiplyScalar(k).add(C3);
           const shade2 = tint * (0.86 + 0.19 * qy2 + 0.074 * ripple);
-          id4 = this.vertex(P5, N4, colour.map((v2) => v2 * shade2), part);
+          id4 = this.vertex(P5, N5, colour.map((v2) => v2 * shade2), part);
           ids2.set(key5, id4);
           (this.unit || (this.unit = []))[id4] = [qx2, qy2, qz];
         }
@@ -22481,10 +22481,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const ring = [];
       for (let i = 0; i < sides3; i++) {
         const theta = i * TAU / sides3, x2 = Math.cos(theta), z = Math.sin(theta);
-        const N4 = V(x2, (ra2 - rb) / (b2 - a), z).normalize();
+        const N5 = V(x2, (ra2 - rb) / (b2 - a), z).normalize();
         ring.push([
-          this.vertex(V(x2 * ra2, a, z * ra2), N4, [0.07, 0.052, 0.036], 2),
-          this.vertex(V(x2 * rb, b2, z * rb), N4, [0.07, 0.052, 0.036], 2)
+          this.vertex(V(x2 * ra2, a, z * ra2), N5, [0.07, 0.052, 0.036], 2),
+          this.vertex(V(x2 * rb, b2, z * rb), N5, [0.07, 0.052, 0.036], 2)
         ]);
       }
       for (let i = 0; i < sides3; i++) {
@@ -22532,18 +22532,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       for (let i = start2; i < this.idx.length; i += 3) {
         const [a, b2, c2] = this.idx.slice(i, i + 3), A2 = V(...this.p.slice(a * 3, a * 3 + 3));
-        const U = V(...this.p.slice(b2 * 3, b2 * 3 + 3)).sub(A2), W6 = V(...this.p.slice(c2 * 3, c2 * 3 + 3)).sub(A2), N4 = U.cross(W6);
+        const U = V(...this.p.slice(b2 * 3, b2 * 3 + 3)).sub(A2), W6 = V(...this.p.slice(c2 * 3, c2 * 3 + 3)).sub(A2), N5 = U.cross(W6);
         for (const id4 of [a, b2, c2]) {
-          this.n[id4 * 3] += N4.x;
-          this.n[id4 * 3 + 1] += N4.y;
-          this.n[id4 * 3 + 2] += N4.z;
+          this.n[id4 * 3] += N5.x;
+          this.n[id4 * 3 + 1] += N5.y;
+          this.n[id4 * 3 + 2] += N5.z;
         }
       }
       for (let i = first; i < this.part.length; i++) {
-        const N4 = V(...this.n.slice(i * 3, i * 3 + 3)).normalize();
-        this.n[i * 3] = N4.x;
-        this.n[i * 3 + 1] = N4.y;
-        this.n[i * 3 + 2] = N4.z;
+        const N5 = V(...this.n.slice(i * 3, i * 3 + 3)).normalize();
+        this.n[i * 3] = N5.x;
+        this.n[i * 3 + 1] = N5.y;
+        this.n[i * 3 + 2] = N5.z;
       }
     }
     fit(part, height2, radius5, exactRadius = true) {
@@ -22558,10 +22558,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         this.p[j] *= sx3;
         this.p[j + 1] *= sy3;
         this.p[j + 2] *= sx3;
-        const N4 = V(this.n[j] / sx3, this.n[j + 1] / sy3, this.n[j + 2] / sx3).normalize();
-        this.n[j] = N4.x;
-        this.n[j + 1] = N4.y;
-        this.n[j + 2] = N4.z;
+        const N5 = V(this.n[j] / sx3, this.n[j + 1] / sy3, this.n[j + 2] / sx3).normalize();
+        this.n[j] = N5.x;
+        this.n[j + 1] = N5.y;
+        this.n[j + 2] = N5.z;
       }
     }
     geometry() {
@@ -22611,10 +22611,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       p2[i * 3] = cx2 * r;
       p2[i * 3 + 1] = y02 + (y1 - y02) * t;
       p2[i * 3 + 2] = cz * r;
-      const N4 = h > 1e-6 ? V(cx2, rb / (y1 - y02), cz).normalize() : V(0, qy2 > 0 ? 1 : -1, 0);
-      n2a[i * 3] = N4.x;
-      n2a[i * 3 + 1] = N4.y;
-      n2a[i * 3 + 2] = N4.z;
+      const N5 = h > 1e-6 ? V(cx2, rb / (y1 - y02), cz).normalize() : V(0, qy2 > 0 ? 1 : -1, 0);
+      n2a[i * 3] = N5.x;
+      n2a[i * 3 + 1] = N5.y;
+      n2a[i * 3 + 2] = N5.z;
       const shade2 = 0.74 + 0.23 * (p2[i * 3 + 1] - 3.3) / 11.1;
       c2[i * 3] = 0.022 * shade2;
       c2[i * 3 + 1] = 0.052 * shade2;
@@ -22628,7 +22628,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var FOLD = [900, 1300];
   var foldSpan = (g, d) => d < FOLD[1] ? Infinity : g.userData.stay;
   function fold(g, unit8) {
-    const P5 = g.attributes.position.array, N4 = g.attributes.normal.array, n6 = P5.length / 3, F2 = new Float32Array(P5), M2 = new Float32Array(N4), pair = new Int32Array(n6).fill(-1);
+    const P5 = g.attributes.position.array, N5 = g.attributes.normal.array, n6 = P5.length / 3, F2 = new Float32Array(P5), M2 = new Float32Array(N5), pair = new Int32Array(n6).fill(-1);
     for (let a = 0; a < n6; ) {
       const small = Math.abs(unit8[a][0]) > 0.99 || Math.abs(unit8[a][1]) > 0.99 || Math.abs(unit8[a][2]) > 0.99, z = a + (small ? 6 : 12);
       if (!small) {
@@ -22640,7 +22640,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let i = a; i < z; i++) {
           const short = unit8[i].findIndex((v2) => Math.abs(Math.abs(v2) - 0.5257) < 0.01), want = unit8[i].map((v2, k) => k === short ? -v2 : v2);
           for (let j2 = a; j2 < z; j2++) if (want.every((v2, k) => Math.abs(v2 - unit8[j2][k]) < 0.01)) pair[i] = j2;
-          const j = pair[i], u = [0, 1, 2].map((k) => N4[i * 3 + k] + N4[j * 3 + k]), l = Math.hypot(...u);
+          const j = pair[i], u = [0, 1, 2].map((k) => N5[i * 3 + k] + N5[j * 3 + k]), l = Math.hypot(...u);
           for (let k = 0; k < 3; k++) {
             F2[i * 3 + k] = c2[k] + 1.3 * ((P5[i * 3 + k] + P5[j * 3 + k]) / 2 - c2[k]);
             M2[i * 3 + k] = u[k] / l;
@@ -22701,9 +22701,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const y2 = 1 - 1.86 * (i + 0.5) / n6, a = i * 2.39996 + 0.5 * r(), q = Math.sqrt(Math.max(0, 1 - y2 * y2));
       const bay2 = 1 + 0.13 * Math.sin(2.2 * a + 1.3 * y2 * 3 + 0.7) + 0.07 * Math.sin(5.1 * a - 2 * y2);
       const d = V2(q * Math.cos(a), y2, q * Math.sin(a)), deep = (i % 3 === 2 ? 0.5 : 0.8) * bay2 * (0.94 + 0.12 * r());
-      const C3 = V2(d.x * e2.x, d.y * e2.y, d.z * e2.z).multiplyScalar(deep).add(c2), N4 = V2(d.x / e2.x, d.y / e2.y, d.z / e2.z).normalize();
-      const U = N4.clone().multiplyScalar(0.62).addScaledVector(UP, 0.42).add(V2(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(0.8)).normalize();
-      out.push({ C: C3, U, N: N4, turn: (r() * 2 - 1) * 0.95, z: size3 * (0.84 + 0.32 * r()), shade: (0.82 + 0.22 * y2) * (i % 3 === 2 ? 0.84 : 1.03) * (0.92 + 0.16 * r()) });
+      const C3 = V2(d.x * e2.x, d.y * e2.y, d.z * e2.z).multiplyScalar(deep).add(c2), N5 = V2(d.x / e2.x, d.y / e2.y, d.z / e2.z).normalize();
+      const U = N5.clone().multiplyScalar(0.62).addScaledVector(UP, 0.42).add(V2(r() - 0.5, r() - 0.5, r() - 0.5).multiplyScalar(0.8)).normalize();
+      out.push({ C: C3, U, N: N5, turn: (r() * 2 - 1) * 0.95, z: size3 * (0.84 + 0.32 * r()), shade: (0.82 + 0.22 * y2) * (i % 3 === 2 ? 0.84 : 1.03) * (0.92 + 0.16 * r()) });
     }
     return out;
   }
@@ -22743,8 +22743,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         P5.z *= S2.R / far;
       }
       P5.y = Math.min(P5.y, S2.H);
-      const N4 = b2.N.clone().addScaledVector(side4, 1.25 * x2).addScaledVector(b2.U, 0.8 * (t - 0.42)).normalize(), l = b2.shade * (0.9 + 0.17 * t);
-      out.push({ P: P5, N: N4, c: S2.col.map((v2) => v2 * l), u: x2 > 0 ? 0.996 : 4e-3, v: 4e-3 + 0.99 * t });
+      const N5 = b2.N.clone().addScaledVector(side4, 1.25 * x2).addScaledVector(b2.U, 0.8 * (t - 0.42)).normalize(), l = b2.shade * (0.9 + 0.17 * t);
+      out.push({ P: P5, N: N5, c: S2.col.map((v2) => v2 * l), u: x2 > 0 ? 0.996 : 4e-3, v: 4e-3 + 0.99 * t });
     }
     out.face = packFace(F2);
     return out;
@@ -22860,8 +22860,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (a.aPart.array[j] !== 2) continue;
       if (!seen.has(j)) {
         seen.set(j, rows6.length);
-        const at5 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3)), P5 = at5("position"), N4 = at5("normal"), c2 = at5("aCol");
-        rows6.push({ P: P5, N: N4, c: c2, part: 2, uv: [-1, -1], P2: P5, N2: N4, c2 });
+        const at5 = (n6) => Array.from(a[n6].array.slice(j * 3, j * 3 + 3)), P5 = at5("position"), N5 = at5("normal"), c2 = at5("aCol");
+        rows6.push({ P: P5, N: N5, c: c2, part: 2, uv: [-1, -1], P2: P5, N2: N5, c2 });
       }
       idx.push(seen.get(j));
     }
@@ -22877,8 +22877,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const at5 = rows6.length, bark = [0.07, 0.052, 0.036];
     for (let i = 0; i < 3; i++) for (const [y2, w] of [[-0.4, 0.4], [6.4, 0.18]]) {
-      const t = i * 2.0944, P5 = [Math.cos(t) * w, y2, Math.sin(t) * w], N4 = [Math.cos(t), 0, Math.sin(t)];
-      rows6.push({ P: P5, N: N4, c: bark, part: 2, uv: [-1, -1], P2: P5, N2: N4, c2: bark });
+      const t = i * 2.0944, P5 = [Math.cos(t) * w, y2, Math.sin(t) * w], N5 = [Math.cos(t), 0, Math.sin(t)];
+      rows6.push({ P: P5, N: N5, c: bark, part: 2, uv: [-1, -1], P2: P5, N2: N5, c2: bark });
     }
     for (let i = 0; i < 3; i++) {
       const p = at5 + 2 * i, q = at5 + 2 * ((i + 1) % 3);
@@ -23258,10 +23258,10 @@ float leafGrain(vec2 q, float seed, float many) {
     };
     take(stem);
     const p = [], o = [], n6 = [], c2 = [], uv2 = [], w = [], heart = [], idx = [], map3 = /* @__PURE__ */ new Map();
-    const vert2 = (P5, O, N4, col, u, v2, a, b2) => {
+    const vert2 = (P5, O, N5, col, u, v2, a, b2) => {
       p.push(P5.x, P5.y, P5.z);
       o.push(O.x, O.y, O.z);
-      n6.push(N4.x, N4.y, N4.z);
+      n6.push(N5.x, N5.y, N5.z);
       c2.push(col[0], col[1], col[2]);
       uv2.push(u, v2);
       w.push(a, b2);
@@ -23334,10 +23334,10 @@ float leafGrain(vec2 q, float seed, float many) {
           C3.z *= lim / out;
         }
         C3.y = Math.min(C3.y, S2.H - 0.36 * z);
-        const N4 = lerp4(nor, s31, t).normalize().multiplyScalar(0.78).addScaledVector(Ff2, 0.22 + 0.9 * depth2 / h).addScaledVector(F2, 0.24).normalize();
+        const N5 = lerp4(nor, s31, t).normalize().multiplyScalar(0.78).addScaledVector(Ff2, 0.22 + 0.9 * depth2 / h).addScaledVector(F2, 0.24).normalize();
         const base3 = lerp4(col, s31, t), warm2 = 0.55 * tint + 0.9 * (r() - 0.5);
         const lum = (0.86 + 0.28 * r()) * (1 + 0.9 * clamp3(depth2 / h, -0.2, 0.2));
-        twigs.push({ C: C3, U, F: F2, N: N4, z, kind: bough2 ? 2 : r() < 0.5 ? 0 : 1, flip: r() < 0.5, col: [base3.x * lum * (1 + 0.075 * warm2), base3.y * lum * (1 + 0.02 * warm2), base3.z * lum * (1 - 0.1 * warm2)], reach: Math.hypot(C3.x / S2.R, (C3.y - S2.H * 0.6) / (S2.H * 0.4), C3.z / S2.R) });
+        twigs.push({ C: C3, U, F: F2, N: N5, z, kind: bough2 ? 2 : r() < 0.5 ? 0 : 1, flip: r() < 0.5, col: [base3.x * lum * (1 + 0.075 * warm2), base3.y * lum * (1 + 0.02 * warm2), base3.z * lum * (1 - 0.1 * warm2)], reach: Math.hypot(C3.x / S2.R, (C3.y - S2.H * 0.6) / (S2.H * 0.4), C3.z / S2.R) });
       }
     }
     const loose = sp !== SHRUB && !bough2 && looseTwigs(twigs);
@@ -23358,17 +23358,18 @@ float leafGrain(vec2 q, float seed, float many) {
       for (let k = 0; k < 4; k++) {
         const t = k >> 1, x2 = (k & 1) - 0.5;
         const O = side4.clone().multiplyScalar(x2 * q.z * 0.96).addScaledVector(q.U, q.z * t);
-        const N4 = q.N.clone().addScaledVector(side4, x2 * (bough2 ? 1.25 : 0.62)).addScaledVector(q.U, (t - 0.45) * (bough2 ? 0.8 : 0.34)).normalize();
+        const N5 = q.N.clone().addScaledVector(side4, x2 * (bough2 ? 1.25 : 0.62)).addScaledVector(q.U, (t - 0.45) * (bough2 ? 0.8 : 0.34)).normalize();
         const X5 = foot2.x + O.x, Z2 = foot2.z + O.z, far = Math.hypot(X5, Z2);
         if (far > S2.R) {
           O.x = X5 * S2.R / far - foot2.x;
           O.z = Z2 * S2.R / far - foot2.z;
         }
         if (foot2.y + O.y > S2.H) O.y = S2.H - foot2.y;
-        const sway = Math.pow(Math.max(foot2.y + O.y, 0) / S2.H, 1.5), light3 = 0.9 + 0.17 * t;
+        const pivotY = sp === SHRUB ? foot2.y + O.y : q.C.y;
+        const sway = Math.pow(Math.max(pivotY, 0) / S2.H, 1.5), light3 = 0.9 + 0.17 * t;
         let su = x2 > 0 ? 0.996 : 4e-3;
         if (q.flip) su = 1 - su;
-        ids2.push(vert2(foot2, O, N4, q.col.map((v2, i) => v2 * gain[i] * light3), (sp % 4 + su) / 4, ((sp >> 2) + 2 * q.kind + 4e-3 + 0.99 * t) / 6, sway, t));
+        ids2.push(vert2(foot2, O, N5, q.col.map((v2, i) => v2 * gain[i] * light3), (sp % 4 + su) / 4, ((sp >> 2) + 2 * q.kind + 4e-3 + 0.99 * t) / 6, sway, t));
       }
       idx.push(ids2[0], ids2[1], ids2[3], ids2[0], ids2[3], ids2[2]);
       const m = [0, 1, 2].map((k) => ids2.reduce((s31, i) => s31 + o[i * 3 + k], 0) / 4), f3 = packFace(q.F);
@@ -23699,10 +23700,10 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     if (startup && url.includes("?h=")) startup.set(url, blob);
     return data;
   }
-  async function loadLayers(names, read2) {
+  async function loadLayers(names2, read2) {
     let next = 0, failure;
     async function lane4() {
-      while (!failure && next < names.length) {
+      while (!failure && next < names2.length) {
         try {
           await read2(next++);
         } catch (err) {
@@ -23789,14 +23790,14 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     const m = (p4) => Math.cos(p4) / Math.sqrt(1 - E2 * Math.sin(p4) ** 2);
     const t = (p4) => Math.tan(Math.PI / 4 - p4 / 2) / ((1 - E3 * Math.sin(p4)) / (1 + E3 * Math.sin(p4))) ** (E3 / 2);
     const p1 = (41 + 43 / 60) * rad, p2 = (42 + 41 / 60) * rad, p02 = 41 * rad, l02 = -71.5 * rad;
-    const N4 = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N4 * t(p1) ** N4), R02 = A2 * Fc2 * t(p02) ** N4;
-    const x2 = e2 - 2e5, y2 = R02 - (n6 - 75e4), r = Math.sign(N4) * Math.hypot(x2, y2), tt = (r / (A2 * Fc2)) ** (1 / N4);
+    const N5 = (Math.log(m(p1)) - Math.log(m(p2))) / (Math.log(t(p1)) - Math.log(t(p2))), Fc2 = m(p1) / (N5 * t(p1) ** N5), R02 = A2 * Fc2 * t(p02) ** N5;
+    const x2 = e2 - 2e5, y2 = R02 - (n6 - 75e4), r = Math.sign(N5) * Math.hypot(x2, y2), tt = (r / (A2 * Fc2)) ** (1 / N5);
     let p = Math.PI / 2 - 2 * Math.atan(tt);
     for (let k = 0; k < 8; k++) {
       const sp = Math.sin(p);
       p = Math.PI / 2 - 2 * Math.atan(tt * ((1 - E3 * sp) / (1 + E3 * sp)) ** (E3 / 2));
     }
-    return [(Math.atan2(x2, y2) / N4 + l02) / rad, p / rad];
+    return [(Math.atan2(x2, y2) / N5 + l02) / rad, p / rad];
   }
 
   // src/lot_banks.js
@@ -23879,7 +23880,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
       for (let j = 0; j <= 32; j++) {
         const pitch = 10.65 + 0.1 * j;
         let first = 0, last = 0, u = 0, v2 = 0, k = 0, k2 = 0, vk = 0, weight3 = 0;
-        const line6 = [];
+        const line7 = [];
         for (const q of near2) {
           const dy3 = q.y - p.y, h = Math.round(dy3 / pitch), error = Math.abs(h * pitch - dy3);
           if (error > 1.86) continue;
@@ -23891,26 +23892,26 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
           u += q.x;
           vk += q.y * h;
           weight3 += q.weight - 0.063 * error;
-          line6.push({ q, h });
+          line7.push({ q, h });
         }
-        const m = line6.length, n6 = last - first + 1;
+        const m = line7.length, n6 = last - first + 1;
         if (m < 4 || m < 0.625 * n6 || n6 < 4 || n6 > 21) continue;
-        const step6 = (vk * m - v2 * k) / (k2 * m - k * k);
-        if (step6 < 10.56 || step6 > 13.95) continue;
-        const x2 = u / m, y2 = (v2 - step6 * k) / m;
+        const step7 = (vk * m - v2 * k) / (k2 * m - k * k);
+        if (step7 < 10.56 || step7 > 13.95) continue;
+        const x2 = u / m, y2 = (v2 - step7 * k) / m;
         let adjacent = 0, err = 0, bad2 = false;
-        line6.sort((a, b2) => a.h - b2.h);
+        line7.sort((a, b2) => a.h - b2.h);
         for (let i = 0; i < m; i++) {
-          const { q, h } = line6[i];
-          if (i && h - line6[i - 1].h === 1) adjacent++;
-          if (i && h - line6[i - 1].h > 3) bad2 = true;
-          const dx3 = Math.abs(q.x - x2), dy3 = Math.abs(q.y - y2 - step6 * h);
+          const { q, h } = line7[i];
+          if (i && h - line7[i - 1].h === 1) adjacent++;
+          if (i && h - line7[i - 1].h > 3) bad2 = true;
+          const dx3 = Math.abs(q.x - x2), dy3 = Math.abs(q.y - y2 - step7 * h);
           if (dx3 > 3.9 || dy3 > 2.05) bad2 = true;
           err += dx3 * 0.14 + dy3 * 0.29;
         }
         if (bad2 || adjacent < 2 || err > m * 0.47) continue;
-        const score = weight3 + 0.26 * m - 0.13 * (n6 - m) - 0.11 * Math.abs(12.3 - step6) - 0.24 * err;
-        if (!chosen || chosen.score < score) chosen = { line: line6, x: x2, y: y2 + step6 * (first - 0.5), n: n6, step: step6, score };
+        const score = weight3 + 0.26 * m - 0.13 * (n6 - m) - 0.11 * Math.abs(12.3 - step7) - 0.24 * err;
+        if (!chosen || chosen.score < score) chosen = { line: line7, x: x2, y: y2 + step7 * (first - 0.5), n: n6, step: step7, score };
       }
       if (chosen) rows6.push(chosen);
     }
@@ -24113,14 +24114,14 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
   }
   function evidence(y2, x2, z, dx3, dy3) {
     const tones = [];
-    let dark6 = 0, light3 = 0, normal4 = 0, front4 = 0, back2 = 0;
+    let dark6 = 0, light3 = 0, normal5 = 0, front4 = 0, back2 = 0;
     for (let j = -9; j <= 9; j++) for (let i = -3; i <= 3; i++) {
       const u = Math.round(x2 + dx3 * j - dy3 * i), v2 = Math.round(z + dy3 * j + dx3 * i);
       if (u < 0 || u > 255 || v2 < 0 || v2 > 255) continue;
       const a = y2[u + 256 * v2];
       if (a < 110) dark6++;
       if (a > 181) light3++;
-      if (a >= 115 && a <= 174) normal4++;
+      if (a >= 115 && a <= 174) normal5++;
       if (a < 116 || a > 180) {
         if (j > 0) front4++;
         else if (j < 0) back2++;
@@ -24131,11 +24132,11 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     tones.sort((a, b2) => a - b2);
     const n6 = tones.length, lo3 = tones[n6 >> 3], hi3 = tones[n6 - (n6 >> 3) - 1], mid4 = tones[n6 >> 1];
     const car2 = hi3 - lo3 >= 36 && (dark6 > 27 || light3 > 30 && hi3 > 218) && front4 >= 9 && back2 >= 9;
-    return { mid: mid4, lo: lo3, hi: hi3, car: car2, paving: normal4 > n6 * 0.65, tone: light3 > 35 ? 2 : mid4 < 100 ? 0 : 1 };
+    return { mid: mid4, lo: lo3, hi: hi3, car: car2, paving: normal5 > n6 * 0.65, tone: light3 > 35 ? 2 : mid4 < 100 ? 0 : 1 };
   }
   function rowAt(y2, r, push2) {
     const { x: x2, y: z, dx: dx3, dy: dy3, pitch, n: n6 } = r, depth2 = Math.min(25, Math.max(21, r.length));
-    const line6 = [];
+    const line7 = [];
     let count = 0, cars = 0, solid = 0, strong = 0;
     for (let i = 0; i < n6; i++) {
       const u = x2 + dx3 * push2 - dy3 * (i + 0.5) * pitch, v2 = z + dy3 * push2 + dx3 * (i + 0.5) * pitch;
@@ -24148,11 +24149,11 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         }
         if (q.paving) solid++;
       }
-      line6.push(q);
+      line7.push(q);
     }
     if (push2 && (cars < Math.max(3, 0.29 * count) || strong < Math.max(3, 0.24 * count) || count < n6 * 0.63)) return;
     if (!push2 && (count < 3 || cars + solid < count * 0.62)) return;
-    const free = line6.filter((s31) => s31?.paving && !s31.car && s31.hi - s31.lo < 28).map((s31) => s31.mid);
+    const free = line7.filter((s31) => s31?.paving && !s31.car && s31.hi - s31.lo < 28).map((s31) => s31.mid);
     return {
       x: x2 + dx3 * push2,
       y: z + dy3 * push2,
@@ -24161,7 +24162,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
       depth: depth2,
       pitch,
       n: n6,
-      line: line6,
+      line: line7,
       cars,
       solid,
       surface: free.length ? median(free) : null,
@@ -24227,7 +24228,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
   }
   function bareParking(p, rows6) {
     for (const row of rows6) {
-      const { x: x2, y: y2, dx: dx3, dy: dy3, pitch, depth: depth2, n: n6, line: line6 } = row;
+      const { x: x2, y: y2, dx: dx3, dy: dy3, pitch, depth: depth2, n: n6, line: line7 } = row;
       const half4 = depth2 * 0.5, rise = n6 * pitch, base3 = row.surface || 137;
       const midX = x2 - dy3 * rise * 0.5, midY = y2 + dx3 * rise * 0.5;
       const w = Math.abs(half4 * dx3) + Math.abs(0.5 * rise * dy3) + 2;
@@ -24236,7 +24237,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         for (let u = Math.max(0, Math.floor(midX - w)); u <= Math.min(255, midX + w); u++) {
           const a = (u - x2) * dx3 + (v2 - y2) * dy3, b2 = (v2 - y2) * dx3 - (u - x2) * dy3;
           const k = Math.min(n6 - 1, Math.max(0, Math.floor(b2 / pitch)));
-          const t = line6[k];
+          const t = line7[k];
           if (!t || !t.car && !t.paving) continue;
           const coverage = Math.min(1, (half4 + 1.5 - Math.abs(a)) * 0.32, (b2 + 1) * 0.45, (rise - b2 + 1) * 0.45);
           if (coverage <= 0) continue;
@@ -24327,13 +24328,13 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
           if (dim < 76 || flank2 > 184 || flank2 - dim > 32) continue;
           const ridge = Math.min(v2, y2[i - d] + 8, y2[i + d] + 8);
           if (ridge - flank2 < 16) continue;
-          const line6 = Math.min(ridge, (y2[i - 2 * d] + y2[i + 2 * d]) * 0.5 + 16);
+          const line7 = Math.min(ridge, (y2[i - 2 * d] + y2[i + 2 * d]) * 0.5 + 16);
           const a2 = inner[k];
           if (Math.min(y2[i - a2], y2[i + a2]) < 76 || Math.min(y2[i - d - w], y2[i + d - w], y2[i - d + w], y2[i + d + w]) < 68) continue;
           const l = (y2[i - d - w] + y2[i + d - w]) * 0.5, r = (y2[i - d + w] + y2[i + d + w]) * 0.5;
           if (Math.min(l, r) < 81 || Math.abs(l - r) > 27 || Math.max(l, r) > 183) continue;
           const wide = Math.max(l, r);
-          paint6 = Math.max(paint6, line6 - Math.max(flank2, wide) - 14);
+          paint6 = Math.max(paint6, line7 - Math.max(flank2, wide) - 14);
         }
       }
       const green3 = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
@@ -24424,15 +24425,15 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
         u.uSurveyB.value.set((bx2 - b2) / 50, (by2 - b2) / 50, b2 - top5);
         u.uRoofRing.value.set(a / 4 - far.left, b2 / 4 - far.top, far.left % 4, far.top % 4);
       }
-      const step6 = Math.min(0.12, (now2 - this.last) / 1100);
+      const step7 = Math.min(0.12, (now2 - this.last) / 1100);
       this.last = now2;
       for (const s31 of this.slots) if (s31.ready) {
         const f3 = u.uSurveyOk.value;
-        f3[s31.k] = Math.min(1, f3[s31.k] + step6);
+        f3[s31.k] = Math.min(1, f3[s31.k] + step7);
       }
       for (const s31 of this.roofs) if (s31.ready) {
         const f3 = u.uRoofOk.value;
-        f3[s31.k] = Math.min(1, f3[s31.k] + step6);
+        f3[s31.k] = Math.min(1, f3[s31.k] + step7);
       }
       if (now2 < this.next || now2 < this.retry || this.busy >= 3 || g.paused) return;
       const available = (s31) => !s31.ready && !s31.busy && (!s31.retry || s31.retry < now2);
@@ -27499,10 +27500,10 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
   var mix2 = (a, b2, t) => a + (b2 - a) * t;
   function carMesh(variant = 0, detail = 0) {
     const S2 = SPEC[variant], W6 = S2.wheel;
-    const P5 = [], N4 = [], M2 = [];
+    const P5 = [], N5 = [], M2 = [];
     const tri = (a, b2, c2, na2, nb, nc2, m) => {
       P5.push(a[0], a[1], a[2], b2[0], b2[1], b2[2], c2[0], c2[1], c2[2]);
-      N4.push(na2[0], na2[1], na2[2], nb[0], nb[1], nb[2], nc2[0], nc2[1], nc2[2]);
+      N5.push(na2[0], na2[1], na2[2], nb[0], nb[1], nb[2], nc2[0], nc2[1], nc2[2]);
       M2.push(m, m, m);
     };
     const flat = (pts, want, m) => {
@@ -27700,14 +27701,14 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
         flat([[xi2, yc2, zc2], i0, i1], [-sx3, 0, 0], CM.TYRE);
       }
     }
-    return { pos: new Float32Array(P5), nor: new Float32Array(N4), mat: new Uint8Array(M2), n: M2.length, len: st[ns2 - 1] - st[0], wheel: W6, wheelStart, plates };
+    return { pos: new Float32Array(P5), nor: new Float32Array(N5), mat: new Uint8Array(M2), n: M2.length, len: st[ns2 - 1] - st[0], wheel: W6, wheelStart, plates };
   }
   function carFarMesh(variant = 0) {
     const S2 = SPEC[variant], W6 = S2.wheel;
-    const P5 = [], N4 = [], M2 = [];
+    const P5 = [], N5 = [], M2 = [];
     const tri = (a, b2, c2, na2, nb, nc2, m) => {
       P5.push(a[0], a[1], a[2], b2[0], b2[1], b2[2], c2[0], c2[1], c2[2]);
-      N4.push(na2[0], na2[1], na2[2], nb[0], nb[1], nb[2], nc2[0], nc2[1], nc2[2]);
+      N5.push(na2[0], na2[1], na2[2], nb[0], nb[1], nb[2], nc2[0], nc2[1], nc2[2]);
       M2.push(m, m, m);
     };
     const flat = (pts, want, m) => {
@@ -27827,8 +27828,8 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
       flat(o, [sx3, 0, 0], CM.TYRE);
       flat(hb, [sx3, 0, 0], CM.HUB);
     }
-    for (let i = 0; i < P5.length; i++) P5[i] -= 0.02 * N4[i];
-    return { pos: new Float32Array(P5), nor: new Float32Array(N4), mat: new Uint8Array(M2), n: M2.length };
+    for (let i = 0; i < P5.length; i++) P5[i] -= 0.02 * N5[i];
+    return { pos: new Float32Array(P5), nor: new Float32Array(N5), mat: new Uint8Array(M2), n: M2.length };
   }
   function plateUV(m, i) {
     const x2 = m.pos[i * 3], y2 = m.pos[i * 3 + 1], z = m.pos[i * 3 + 2];
@@ -28791,23 +28792,23 @@ float roadTraffic(vec3 pos) {
       mat.push(finish2, finish2, finish2);
     }
     function surface2(n6, m, at5, face4, finish2) {
-      const S2 = n6 + 1, G = [], N4 = [];
+      const S2 = n6 + 1, G = [], N5 = [];
       for (let j = 0; j <= m; j++) for (let i = 0; i <= n6; i++) G.push(at5(i / n6, j / m, i, j));
       for (let j = 0; j <= m; j++) for (let i = 0; i <= n6; i++) {
         const k = i + j * S2;
         const u = diff(G[k + (i < n6 ? 1 : 0)], G[k - (i ? 1 : 0)]);
         const v2 = diff(G[k + (j < m ? S2 : 0)], G[k - (j ? S2 : 0)]);
         const out = typeof face4 === "function" ? face4(i / n6, j / m, G[k]) : face4;
-        let normal4 = unit(cross(u, v2));
-        if (dot(normal4, normal4) < 0.99) normal4 = unit(out);
-        if (dot(normal4, out) < 0) normal4 = normal4.map((x2) => -x2);
-        N4.push(normal4);
+        let normal5 = unit(cross(u, v2));
+        if (dot(normal5, normal5) < 0.99) normal5 = unit(out);
+        if (dot(normal5, out) < 0) normal5 = normal5.map((x2) => -x2);
+        N5.push(normal5);
         if (i && j) {
           const f3 = typeof finish2 === "function" ? finish2((i - 0.5) / n6, (j - 0.5) / m, i - 1, j - 1) : finish2;
           if (f3 < 0) continue;
           const a = k - S2 - 1, b2 = k - S2, c2 = k, d = k - 1;
-          emit(G[a], G[b2], G[c2], N4[a], N4[b2], N4[c2], f3);
-          emit(G[a], G[c2], G[d], N4[a], N4[c2], N4[d], f3);
+          emit(G[a], G[b2], G[c2], N5[a], N5[b2], N5[c2], f3);
+          emit(G[a], G[c2], G[d], N5[a], N5[c2], N5[d], f3);
         }
       }
     }
@@ -30577,8 +30578,8 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
           const dz = z + side4 * w * v2 + u * lean * (up8 - 0.35);
           const scale3 = Math.min(1, 16.99 / Math.hypot(dx3, dz));
           pos.push(dx3 * scale3, up8 ? h : -1.85, dz * scale3);
-          const N4 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side4 * u, up8 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side4 * v2).normalize();
-          nor.push(...N4.toArray());
+          const N5 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side4 * u, up8 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side4 * v2).normalize();
+          nor.push(...N5.toArray());
           part.push(2);
           const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up8;
           col.push(0.042 * gain, 0.084 * gain, 0.023 * gain);
@@ -30616,7 +30617,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     }) };
   }
   function treeOutline() {
-    const P5 = [], Q = [], N4 = [], leaf2 = [], uv2 = [], A2 = [], ix2 = [];
+    const P5 = [], Q = [], N5 = [], leaf2 = [], uv2 = [], A2 = [], ix2 = [];
     for (let i = 0; i < 2; i++) {
       const a = Math.PI * i / 2 + 0.37, u = Math.cos(a), v2 = Math.sin(a);
       for (let j = 0; j < 4; j++) {
@@ -30625,7 +30626,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         const dx3 = u * x2 - v2 * off, dz = v2 * x2 + u * off, d = Math.hypot(dx3, dz);
         P5.push(3.9 * dx3 / d, y2 ? 12.8 : -0.31, 3.9 * dz / d);
         Q.push(2.9 * dx3 / d, y2 ? 14.4 : -0.31, 2.9 * dz / d);
-        N4.push(...new C(0.73 * dx3, y2 ? 1.05 : -0.37, 0.73 * dz).normalize().toArray());
+        N5.push(...new C(0.73 * dx3, y2 ? 1.05 : -0.37, 0.73 * dz).normalize().toArray());
         leaf2.push(0.041, 0.08, 0.022);
         uv2.push(x2 > 0 ? 0.992 : 8e-3, y2 ? 0.992 : 8e-3, 0);
         A2.push(u, 0, v2);
@@ -30634,7 +30635,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       ix2.push(k, k + 2, k + 1, k + 1, k + 2, k + 3);
     }
     const g = new Yt();
-    for (const [name, src] of Object.entries({ position: P5, aPos2: Q, normal: N4, aCol: leaf2, aFold: uv2, aFoldN: A2 })) {
+    for (const [name, src] of Object.entries({ position: P5, aPos2: Q, normal: N5, aCol: leaf2, aFold: uv2, aFoldN: A2 })) {
       g.setAttribute(name, new At(src, 3));
     }
     g.setAttribute("aNor2", g.attributes.normal);
@@ -30816,10 +30817,10 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         for (let k = 0; k < 4; k++) {
           const right2 = k & 1, up8 = k >> 1, sgn = right2 ? 1 : -1;
           const off = (up8 ? end2 : root).clone().sub(root).addScaledVector(side4, sgn * (up8 ? topWidth : bottomWidth));
-          const normal4 = dir.clone().addScaledVector(top5, 0.62).addScaledVector(side4, sgn * 0.45).normalize();
+          const normal5 = dir.clone().addScaledVector(top5, 0.62).addScaledVector(side4, sgn * 0.45).normalize();
           attributes.position.push(...root.toArray());
           attributes.aOff.push(...off.toArray());
-          attributes.normal.push(...normal4.toArray());
+          attributes.normal.push(...normal5.toArray());
           attributes.aCol.push(1, 1, 1);
           attributes.aWind.push(wind2.getX(b2), up8 ? 0.84 : wind2.getY(b2));
           attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up8 ? 0.994 : 2e-3) / 2);
@@ -30872,7 +30873,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
   var radial = (a, r, h) => V4(Math.cos(a) * r, h, Math.sin(a) * r);
   function winterGeometry() {
     const g = plainLeafGeometry(true);
-    const { position: P5, normal: N4, aTuv: uv2 } = g.attributes;
+    const { position: P5, normal: N5, aTuv: uv2 } = g.attributes;
     const put = (b2, i, v2) => b2.setXYZ(i, v2.x, v2.y, v2.z);
     let trunk3 = 0;
     while (trunk3 < uv2.count && uv2.getX(trunk3) > -0.5) trunk3++;
@@ -30889,11 +30890,11 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       const at5 = first + 4 * (1 + j);
       for (let k = 0; k < 3; k++) {
         const n6 = tangent2.clone().applyAxisAngle(axis, k * 2 * Math.PI / 3);
-        put(N4, at5 + k, n6);
+        put(N5, at5 + k, n6);
         put(P5, at5 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
       }
       put(P5, at5 + 3, tip);
-      put(N4, at5 + 3, axis);
+      put(N5, at5 + 3, axis);
       for (let k = 0; k < 3; k++) {
         const start2 = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
         const az2 = theta + [-0.779, 0.641, 0.08][k] + 0.151 * Math.sin(3.41 * j + 0.51);
@@ -30913,7 +30914,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       const axis = end2.clone().sub(start2).normalize();
       const side4 = axis.clone().cross(V4(0, 1, 0)).normalize();
       side4.applyAxisAngle(axis, 1.24 * Math.sin(1.923 * i + 0.383));
-      const normal4 = V4(end2.x, 0.8, end2.z).normalize();
+      const normal5 = V4(end2.x, 0.8, end2.z).normalize();
       const half4 = 1.09 + 0.448 * (1 + Math.sin(i * 6.74)) * 0.5;
       for (let k = 0; k < 4; k++) {
         const j = i * 4 + k;
@@ -30925,7 +30926,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
           p.y = Math.min(12.8, p.y);
         }
         put(P5, j, p);
-        put(N4, j, normal4);
+        put(N5, j, normal5);
         uv2.setZ(j, i);
       }
     }
@@ -31051,9 +31052,9 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     t.rootSerial = ++serial;
     return t.rootPoints = points2;
   }
-  function stamp(dst, n6, step6, ox2, oy2, pts) {
+  function stamp(dst, n6, step7, ox2, oy2, pts) {
     for (let j = 0; j < pts.length; j += 3) {
-      const x2 = (pts[j] + ox2) / step6 - 0.5, y2 = (pts[j + 1] + oy2) / step6 - 0.5;
+      const x2 = (pts[j] + ox2) / step7 - 0.5, y2 = (pts[j + 1] + oy2) / step7 - 0.5;
       if (x2 < -2 || y2 < -2 || x2 > n6 + 1 || y2 > n6 + 1) continue;
       const sx3 = Math.round(x2 * 32), sy3 = Math.round(y2 * 32);
       const band6 = pts[j + 2];
@@ -32679,14 +32680,14 @@ const vec3 W_ACCENT[16] = vec3[16](
       for (let k = 0; k < 4; k++) {
         const t = k >> 1, x2 = (k & 1) - 0.5;
         const offset4 = side4.clone().multiplyScalar(w * x2).addScaledVector(forward, h * (t - 0.045));
-        const normal4 = forward.clone().multiplyScalar(0.62).addScaledVector(side4, x2 * 0.66).addScaledVector(upper3, 0.25).addScaledVector(up2, 0.48).normalize();
+        const normal5 = forward.clone().multiplyScalar(0.62).addScaledVector(side4, x2 * 0.66).addScaledVector(upper3, 0.25).addScaledVector(up2, 0.48).normalize();
         const col = (0.58 + 0.49 * t) * (0.83 + 0.26 * random());
         let u = x2 > 0 ? 0.996 : 4e-3;
         if (flip) u = 1 - u;
         b2.leaf.push(b2.vert(
           base3,
           offset4,
-          normal4,
+          normal5,
           [col * (0.94 + 0.13 * t), col, col * (1.07 - 0.12 * t)],
           (b2.sp - 4 + u) * 0.25,
           2e-3 + 0.495 * t,
@@ -32781,11 +32782,11 @@ const vec3 W_ACCENT[16] = vec3[16](
     lp.y+=branchK*(.17*curl+.12*tilt-.088*hemlock*span);
     if(aTuv.x>=0.) {
       float roll=sin(aInst.x*6.28+dot(position,vec3(1.76,1.05,-.93)));
-      float reach=length(aOff);
-      float feather=aWind.y*reach;
+      float reach=length(armOffset);
+      float feather=armTip*reach;
       float mantle=hemlock*.24+pitch*.136+.094;
-      offset.y+=spring*mantle*(.85*roll*feather+dot(aOff.xz,other));
-      offset.xz+=spring*(.19+.12*pitch)*vec2(-aOff.z,aOff.x)*roll;
+      offset.y+=spring*mantle*(.85*roll*feather+dot(armOffset.xz,other));
+      offset.xz+=spring*(.19+.12*pitch)*vec2(-armOffset.z,armOffset.x)*roll;
       // Low hemlock skirts can brush the ground. Stop the flat cards
       // from cutting into the earth when a crown is broad for its height.
       if(hemlock>.5) {
@@ -32924,7 +32925,7 @@ const vec3 W_ACCENT[16] = vec3[16](
     return v2 === 0 ? clamped : v2 === 3 ? -1 : v2 - 1;
   }
   function copy(into, from, dx3, dy3) {
-    const { data } = from.lcTex.image, stride6 = data.length / (n3 * n3);
+    const { data } = from.lcTex.image, stride7 = data.length / (n3 * n3);
     const rim4 = into.lawnRim;
     let changed = false;
     const x02 = dx3 < 0 ? -1 : dx3 * n3, y02 = dy3 < 0 ? -1 : dy3 * n3;
@@ -32932,7 +32933,7 @@ const vec3 W_ACCENT[16] = vec3[16](
     for (let y2 = y02; y2 < y1; y2++) {
       for (let x2 = x02; x2 < x1; x2++) {
         const k = slot(x2, y2), p = k >> 4, b2 = 2 * (k & 15);
-        const v2 = lawnPart(data[((y2 - dy3 * n3) * n3 + (x2 - dx3 * n3)) * stride6]);
+        const v2 = lawnPart(data[((y2 - dy3 * n3) * n3 + (x2 - dx3 * n3)) * stride7]);
         const word2 = rim4[p] & ~(3 << b2) | (v2 < 0 ? 3 : v2 + 1) << b2;
         if (word2 !== rim4[p]) {
           rim4[p] = word2;
@@ -40509,6 +40510,9 @@ attribute vec2 aWind;      // how high in the tree (it sways), how far out along
 attribute vec4 aInst;      // tint, conifer, species + 1, understory
 uniform vec2 uLod;
 #if defined(LOD_FINE) || defined(LOD_LEAFY)
+#ifdef LOD_FINE
+uniform float uShootEdge;
+#endif
 uniform vec2 uFine;        // where the finest twigs give way to the leafy ones (leafage.js)
 #endif
 uniform float uWind;       // the wind (1 a usual breeze; sky.js: more after rain)
@@ -40517,7 +40521,7 @@ ${VEG_VS}
 #endif
 #if (defined(LOD_BOUGH) || defined(LOD_FINE) || defined(LOD_LEAFY)) && !defined(TREE_DEPTH)
 #define TURNS 1
-#define OPEN_LEAST .42      // (open to the eye by 40 degrees at the least: at 29 a near bough's leaves were drawn out to twice their width)
+#define OPEN_LEAST .52      // Keep even a turning twig 46 degrees open.
 attribute vec4 aHeart;     // a twig's or a bough's middle from its foot, and which way its card faces (leafage.js)
 varying float vTurn;
 ${OPEN_BOUGH}
@@ -40579,14 +40583,28 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
   float g = min(sqrt(sc3.x * sc3.y), 1.25 * min(sc3.x, sc3.y));
   // Shape and animate a spray from its join to the actual branch.
   // The colour and depth passes share this transform, including gusts.
-  vec3 offset=aOff;
+  // Growth bends the stem carrying the whole twig. Turn the leaves
+  // after it moves, about the new centre. A wind sample still lifts
+  // the tips, independently of the static shape of the tree.
+  vec3 armOffset=aOff;
+  float armTip=aWind.y;
   #ifdef TURNS
     vTurn=1.;
     if(aTuv.x>-.5) {
-      vec3 seen=((modelMatrix*(instanceMatrix*vec4(position+aHeart.xyz,1.))).xyz*mat3(modelMatrix))*mat3(instanceMatrix)/sc3;
-      offset=aHeart.xyz+openBough(aOff-aHeart.xyz,normalize(boughFace(aHeart.w)),seen);
+      armOffset=aHeart.xyz;
+      armTip=.68;
+      #ifdef LOD_FINE
+        // Branching shoots occupy the same anchors in the nearest
+        // crowns. Let the flat foliage recede between them.
+        if(uShootEdge>0. && aInst.z<7.5) {
+          vec3 anchor=position+aHeart.xyz*(g/sc3);
+          vec3 pivot=(modelMatrix*instanceMatrix*vec4(anchor,1.)).xyz;
+          veg.x*=mix(.13,1.,smoothstep(uShootEdge-5.5,uShootEdge-1.9,length(pivot)));
+        }
+      #endif
     }
   #endif
+  vec3 offset=armOffset;
   // Sprays move on screen. Their mean pose casts the daylight shadow:
   // a leaf crossing a single depth texel otherwise blinks on the ground.
   float windScale = 1.;
@@ -40613,17 +40631,17 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
       if(aTuv.x>-.5){
         float phase=6.283185*aInst.x+dot(position,vec3(.56,.7,1.18));
         float twig=sin(phase);
-        float tip=aWind.y*aWind.y;
+        float tip=armTip*armTip;
         float k=daylightTree*(1.-smoothstep(.79,1.,aWind.x));
         // Fill out the sides of broadleaf crowns, keep the leader at
         // its measured height and let the end of each bough hang down.
         // Interleaved shoots vary in width, sweep and droop. Laminae
         // keep their local UVs as they turn toward the light.
         offset.xz*=1.+k*(.174+.16*broad+.105*twig);
-        offset.y-=tip*k*length(aOff)*(.14+.196*broad+.13*twig);
-        offset.y+=k*(.196*curl+.122*twig)*dot(aOff.xz,vec2(.64,.77));
+        offset.y-=tip*k*length(armOffset)*(.14+.196*broad+.13*twig);
+        offset.y+=k*(.196*curl+.122*twig)*dot(armOffset.xz,vec2(.64,.77));
         float roll=sin(phase+uTime*(1.84+.34*twig))*k*tip*.083*uWind*windScale;
-        offset.xz+=vec2(-aOff.z,aOff.x)*roll;
+        offset.xz+=vec2(-armOffset.z,armOffset.x)*roll;
       } else {
         // The foot flares in ridges where the trunk joins the roots.
         float root=1.-smoothstep(.025,.75,lp.y);
@@ -40631,6 +40649,14 @@ bool treeVertex(out vec4 tp, out vec3 sc3, out vec2 veg) {
         offset.xz*=1.+daylightTree*(root*(.34+.23*flute)+.032+.074*seed);
       }
       ${PINE_GROWTH}
+    }
+  #endif
+  #ifdef TURNS
+    if (aTuv.x>-.5) {
+      vec3 middle=lp+offset*(g/sc3);
+      vec3 seen=((modelMatrix*(instanceMatrix*vec4(middle,1.))).xyz*mat3(modelMatrix))*mat3(instanceMatrix)/sc3;
+      vec3 span=openBough(aOff-aHeart.xyz,normalize(boughFace(aHeart.w)),seen);
+      offset+=span;
     }
   #endif
   tp = instanceMatrix * vec4(lp + offset * (g / sc3), 1.0);
@@ -42128,19 +42154,19 @@ void main(){
   };
 
   // src/tile_bounds.js
-  function streetSphere(data, stride6) {
+  function streetSphere(data, stride7) {
     let x2 = 0, y2 = 0, z = 0;
-    for (let i = 0; i < data.length; i += stride6) {
+    for (let i = 0; i < data.length; i += stride7) {
       x2 += data[i];
       y2 += data[i + 1];
       z += data[i + 2];
     }
-    const scale3 = stride6 / data.length;
+    const scale3 = stride7 / data.length;
     x2 *= scale3;
     y2 *= scale3;
     z *= scale3;
     let r2 = 0;
-    for (let i = 0; i < data.length; i += stride6) {
+    for (let i = 0; i < data.length; i += stride7) {
       r2 = Math.max(r2, (data[i] - x2) ** 2 + (data[i + 1] - y2) ** 2 + (data[i + 2] - z) ** 2);
     }
     return [x2, y2, z, Math.sqrt(r2)];
@@ -43296,8 +43322,8 @@ void main(){
     const [u, z] = gardenAxes(x2, y2);
     return Math.abs(u) < apron - 0.15 && Math.abs(z) > clearance(u) && Math.abs(z) < railZ + 0.32 && Math.abs(ref - bridgeHeight(u)) < 0.78;
   }
-  function walkHeight(w, x2, y2, ref, from, keep) {
-    const base3 = w.driveH(x2, y2, ref, from, keep);
+  function walkHeight(w, x2, y2, ref, from, keep2) {
+    const base3 = w.driveH(x2, y2, ref, from, keep2);
     if (Math.abs(x2 - bridgeX) > 29 || Math.abs(y2 - bridgeY) > 14) return base3;
     const [u, z] = gardenAxes(x2, y2);
     if (Math.abs(u) > apron || Math.abs(z) > clearance(u)) return base3;
@@ -43953,12 +43979,12 @@ void main(){
     for (let v2 = 1; v2 < n6; v2++) cum[v2] = cum[v2 - 1] + Math.hypot(f3.bx[a02 + v2] - f3.bx[a02 + v2 - 1], f3.by[a02 + v2] - f3.by[a02 + v2 - 1]);
     const L2 = cum[n6 - 1];
     if (L2 < 0.5) return null;
-    const step6 = B_STEP[kind], S2 = [], SV = [];
+    const step7 = B_STEP[kind], S2 = [], SV = [];
     for (let v2 = 0; v2 < n6; v2++) {
       S2.push(cum[v2]);
       SV.push(v2);
-      if (v2 < n6 - 1) for (let k = Math.ceil((cum[v2] + 0.3 * step6) / step6); k * step6 < cum[v2 + 1] - 0.3 * step6; k++) {
-        S2.push(k * step6);
+      if (v2 < n6 - 1) for (let k = Math.ceil((cum[v2] + 0.3 * step7) / step7); k * step7 < cum[v2 + 1] - 0.3 * step7; k++) {
+        S2.push(k * step7);
         SV.push(v2);
       }
     }
@@ -44110,14 +44136,14 @@ void main(){
     const u16 = (o, n6) => new Uint16Array(buf.slice(base3 + (o - off), base3 + (o - off) + n6 * 2));
     const nv2 = dv2.getUint32(q, true), nt = dv2.getUint32(q + 4, true);
     q += 8;
-    const V7 = u16(q, nv2 * 2);
+    const V9 = u16(q, nv2 * 2);
     q += nv2 * 4;
     const T = u16(q, nt * 3);
     q += nt * 6;
     const C3 = st.e.slice(q, q + nt);
     q += nt;
     q = q + 3 & ~3;
-    if (onlyTops) return { V: V7, T, C: C3 };
+    if (onlyTops) return { V: V9, T, C: C3 };
     const lines2 = [];
     const nl = dv2.getUint32(q, true);
     q += 4;
@@ -44147,7 +44173,7 @@ void main(){
       pts.push([dv2.getUint16(q, true), dv2.getUint16(q + 2, true), dv2.getUint8(q + 4)]);
       q += 8;
     }
-    return { V: V7, T, C: C3, lines: lines2, rings, pts };
+    return { V: V9, T, C: C3, lines: lines2, rings, pts };
   }
 
   // src/curb_fit.js
@@ -44158,12 +44184,12 @@ void main(){
     var _a8;
     const d = decodeTile(st, id4, true), cells = [];
     if (!d) return cells;
-    const { V: V7, T, C: C3 } = d;
+    const { V: V9, T, C: C3 } = d;
     for (let k = 0; k < C3.length; k++) {
       const c2 = C3[k];
       if (raised2 ? c2 >= 64 : c2 !== 1 && c2 !== 2 && c2 !== 3 && c2 !== 6) continue;
       const i = 2 * T[k * 3], j = 2 * T[k * 3 + 1], l = 2 * T[k * 3 + 2];
-      const x2 = V7[i] * step2, y2 = V7[i + 1] * step2, a = V7[j] * step2, b2 = V7[j + 1] * step2, u = V7[l] * step2, v2 = V7[l + 1] * step2;
+      const x2 = V9[i] * step2, y2 = V9[i + 1] * step2, a = V9[j] * step2, b2 = V9[j + 1] * step2, u = V9[l] * step2, v2 = V9[l + 1] * step2;
       const det = (a - x2) * (v2 - y2) - (u - x2) * (b2 - y2);
       if (Math.abs(det) < 1e-6) continue;
       const tri = [x2, y2, a, b2, u, v2, (v2 - y2) / det, (x2 - u) / det, (y2 - b2) / det, (a - x2) / det];
@@ -44282,11 +44308,11 @@ void main(){
     for (const i of list2) {
       const X5 = a.getX(i) - east10, U = a.getX(i + 1) - east10, W6 = a.getX(i + 2) - east10;
       if (Math.min(X5, U, W6) > 1e-4 || Math.max(X5, U, W6) < -1e-4) continue;
-      const Y5 = north10(i), V7 = north10(i + 1), Z2 = north10(i + 2);
-      if (Math.min(Y5, V7, Z2) > 1e-4 || Math.max(Y5, V7, Z2) < -1e-4) continue;
-      const d = (U - X5) * (Z2 - Y5) - (W6 - X5) * (V7 - Y5);
+      const Y5 = north10(i), V9 = north10(i + 1), Z2 = north10(i + 2);
+      if (Math.min(Y5, V9, Z2) > 1e-4 || Math.max(Y5, V9, Z2) < -1e-4) continue;
+      const d = (U - X5) * (Z2 - Y5) - (W6 - X5) * (V9 - Y5);
       if (Math.abs(d) < 1e-7) continue;
-      const u = (W6 * Y5 - X5 * Z2) / d, v2 = (X5 * V7 - U * Y5) / d;
+      const u = (W6 * Y5 - X5 * Z2) / d, v2 = (X5 * V9 - U * Y5) / d;
       if (u < -1e-5 || v2 < -1e-5 || u + v2 > 1.00001) continue;
       const h = (1 - u - v2) * height2(i) + u * height2(i + 1) + v2 * height2(i + 2);
       if (h > top5 && h < base3 + 0.64) top5 = h;
@@ -45273,7 +45299,7 @@ void main(){
   };
 
   // src/site_mesh.js
-  function readModels(data, names, offset4) {
+  function readModels(data, names2, offset4) {
     const head2 = new DataView(data);
     const models3 = /* @__PURE__ */ new Map();
     const take = (type3, n6) => {
@@ -45281,7 +45307,7 @@ void main(){
       offset4 += a.byteLength;
       return a;
     };
-    for (const name of names) {
+    for (const name of names2) {
       if (offset4 + 24 > data.byteLength) return;
       const n6 = head2.getUint32(offset4, true), m = head2.getUint32(offset4 + 4, true);
       offset4 += 8;
@@ -45847,8 +45873,8 @@ void main(){
       const w = Math.min(132, Math.max(ry2 * 2.06, number.length * ry2 * 1.26));
       box(g, ink2, 80 - w * 0.5, cy2 - ry2, w, ry2 * 2, ry2);
       text(g, number, paper3, 80, cy2 + 1, ry2 * 1.71, w * 0.788, 800);
-      const pieces3 = lines(head2), step6 = Math.min(n6 === 1 ? 32 : pieces3.length === 1 ? 24 : 20, h * 0.427 / pieces3.length);
-      pieces3.forEach((v2, j) => text(g, v2, ink2, 80, y2 + h * (n6 === 1 ? 0.701 : 0.755) + (j - (pieces3.length - 1) * 0.5) * step6, step6, 149));
+      const pieces3 = lines(head2), step7 = Math.min(n6 === 1 ? 32 : pieces3.length === 1 ? 24 : 20, h * 0.427 / pieces3.length);
+      pieces3.forEach((v2, j) => text(g, v2, ink2, 80, y2 + h * (n6 === 1 ? 0.701 : 0.755) + (j - (pieces3.length - 1) * 0.5) * step7, step7, 149));
     }
     if (total > 4) {
       box(g, ink2, 1, 308, 158, 53);
@@ -46284,7 +46310,7 @@ void main(){
 
   // src/bus_stops.js
   function decodeStops(packet) {
-    const { version, regions: regions2, names, lines: lines2 } = packet;
+    const { version, regions: regions2, names: names2, lines: lines2 } = packet;
     if (version !== 1) return;
     const out = /* @__PURE__ */ new Map();
     for (const [key5, [hash5, stops]] of Object.entries(regions2)) {
@@ -46293,7 +46319,7 @@ void main(){
       const rows6 = /* @__PURE__ */ new Map();
       for (const [id4, code2, roof2, street, ...pairs] of stops) {
         const services = pairs.map((i) => lines2[i]);
-        rows6.set(id4, { code: code2, roof: roof2, street: names[street], services });
+        rows6.set(id4, { code: code2, roof: roof2, street: names2[street], services });
       }
       out.set(key5, rows6);
     }
@@ -46938,10 +46964,10 @@ void main(){
         const p = at5(j, i);
         const tangent2 = minus(at5(j, i + 1), at5(j, i - 1));
         const longitudinal = minus(at5(Math.min(rings.length - 1, j + 1), i), at5(Math.max(0, j - 1), i));
-        const normal4 = unit2(cross2(longitudinal, tangent2));
+        const normal5 = unit2(cross2(longitudinal, tangent2));
         const depth2 = rings[j][5] ?? 1;
         const lift = (p[2] - rings[j][2]) * tilt;
-        this.vertex([p[0], p[1] + lift, p[2]], unit2([normal4[0], normal4[1], normal4[2] - tilt * normal4[1]]), id4, depth2);
+        this.vertex([p[0], p[1] + lift, p[2]], unit2([normal5[0], normal5[1], normal5[2] - tilt * normal5[1]]), id4, depth2);
       }
       this.link(start2, n6, rings.length);
     }
@@ -47776,7 +47802,7 @@ void main(){
   var fbm32 = (x2, y2) => vnoise(x2, y2) * 0.57 + vnoise(x2 * 2.13 + 17.3, y2 * 2.13 + 17.3) * 0.29 + vnoise(x2 * 4.31 + 5.1, y2 * 4.31 + 5.1) * 0.14;
   var worn = (s31, a) => s31 > -9e3 && fbm32(s31 * 0.9 + 11, a * 0.9 + 11) + 0.26 * Math.max(0, 1 - a / 0.22) > 0.72;
   function plantStrips(c2, walks3, ix2, iy2, level3, avoid, sod, world) {
-    const cols2 = 40, x02 = ix2 * edge2, y02 = iy2 * edge2, step6 = edge2 / cols2, taken = new Uint8Array(cols2 * cols2), P5 = new Float64Array(9), U = new Float64Array(6);
+    const cols2 = 40, x02 = ix2 * edge2, y02 = iy2 * edge2, step7 = edge2 / cols2, taken = new Uint8Array(cols2 * cols2), P5 = new Float64Array(9), U = new Float64Array(6);
     for (const t of walks3) {
       const list2 = strips2(t).get(iy2 * 32768 + ix2);
       if (!list2) continue;
@@ -47793,12 +47819,12 @@ void main(){
         }
         const bx2 = U[2] - U[0], by2 = U[3] - U[1], dx3 = U[4] - U[0], dy3 = U[5] - U[1], det = bx2 * dy3 - by2 * dx3;
         if (Math.abs(det) < 1e-4) continue;
-        const i0 = Math.max(0, Math.floor(Math.min(U[0], U[2], U[4]) / step6)), i1 = Math.min(cols2 - 1, Math.floor(Math.max(U[0], U[2], U[4]) / step6));
-        const j02 = Math.max(0, Math.floor(Math.min(U[1], U[3], U[5]) / step6)), j1 = Math.min(cols2 - 1, Math.floor(Math.max(U[1], U[3], U[5]) / step6));
+        const i0 = Math.max(0, Math.floor(Math.min(U[0], U[2], U[4]) / step7)), i1 = Math.min(cols2 - 1, Math.floor(Math.max(U[0], U[2], U[4]) / step7));
+        const j02 = Math.max(0, Math.floor(Math.min(U[1], U[3], U[5]) / step7)), j1 = Math.min(cols2 - 1, Math.floor(Math.max(U[1], U[3], U[5]) / step7));
         for (let j = j02; j <= j1; j++) for (let i = i0; i <= i1; i++) {
           const a = ix2 * cols2 + i, b2 = iy2 * cols2 + j;
           if (taken[j * cols2 + i]) continue;
-          const x2 = (i + 0.2 + 0.6 * hash2(a + 4, b2 - 8)) * step6 - U[0], y2 = (j + 0.2 + 0.6 * hash2(a + 32, b2 + 64)) * step6 - U[1];
+          const x2 = (i + 0.2 + 0.6 * hash2(a + 4, b2 - 8)) * step7 - U[0], y2 = (j + 0.2 + 0.6 * hash2(a + 32, b2 + 64)) * step7 - U[1];
           const u = (x2 * dy3 - y2 * dx3) / det, v2 = (bx2 * y2 - by2 * x2) / det, w = 1 - u - v2;
           if (u < 0 || v2 < 0 || w < 0) continue;
           taken[j * cols2 + i] = 1;
@@ -47835,25 +47861,25 @@ void main(){
       for (const a of from) if (Math.hypot(a[0] - x02 - edge2 / 2, a[1] - y02 - edge2 / 2) < Math.hypot(a[4] + 2.3, a[5]) + edge2 * 0.71) to2.push(a);
     }
     const root = [], plant2 = [], grade = [], tone = [];
-    const step6 = edge2 / cols;
+    const step7 = edge2 / cols;
     for (let j = 0; j < cols; j++) for (let i = 0; i < cols; i++) {
       const near2 = avoid.bits[j * cols + i];
       const a = ix2 * cols + i, b2 = iy2 * cols + j;
       const seed2 = hash2(a + 732, b2 - 37), pick = hash2(71 - a, b2 * 23 + 87);
-      const mid4 = at5(Math.floor((ox2 + (i + 0.5) * step6) * w / span6), Math.floor((oy2 + (j + 0.5) * step6) * w / span6)), play = lawn2(mid4) || grazed(mid4) || mid4 === 1 ? 0.52 : 0.86;
-      let x2 = ox2 + (i + 0.5 + play * (hash2(a + 4, b2 - 8) - 0.5)) * step6;
-      let y2 = oy2 + (j + 0.5 + play * (hash2(a + 32, b2 + 64) - 0.5)) * step6;
+      const mid4 = at5(Math.floor((ox2 + (i + 0.5) * step7) * w / span6), Math.floor((oy2 + (j + 0.5) * step7) * w / span6)), play = lawn2(mid4) || grazed(mid4) || mid4 === 1 ? 0.52 : 0.86;
+      let x2 = ox2 + (i + 0.5 + play * (hash2(a + 4, b2 - 8) - 0.5)) * step7;
+      let y2 = oy2 + (j + 0.5 + play * (hash2(a + 32, b2 + 64) - 0.5)) * step7;
       if (near2) {
         let k = 0;
         for (; k < 5 && !lawnMay(avoid, x2 - ox2, y2 - oy2); k++) {
-          x2 = ox2 + (i + hash2(a * 3 + k * 17, b2 * 5 + 11)) * step6;
-          y2 = oy2 + (j + hash2(a * 5 + 7, b2 * 3 - k * 13)) * step6;
+          x2 = ox2 + (i + hash2(a * 3 + k * 17, b2 * 5 + 11)) * step7;
+          y2 = oy2 + (j + hash2(a * 5 + 7, b2 * 3 - k * 13)) * step7;
         }
         if (k === 5) continue;
       }
       let hard = pavedShare(c2, x2, y2, span6);
       if (!near2 && hard > LOT && hard < 0.93) for (let k = 0; k < 4; k++) {
-        const u2 = ox2 + (i + hash2(a * 3 + k * 17, b2 * 5 + 11)) * step6, v2 = oy2 + (j + hash2(a * 5 + 7, b2 * 3 - k * 13)) * step6, s31 = pavedShare(c2, u2, v2, span6);
+        const u2 = ox2 + (i + hash2(a * 3 + k * 17, b2 * 5 + 11)) * step7, v2 = oy2 + (j + hash2(a * 5 + 7, b2 * 3 - k * 13)) * step7, s31 = pavedShare(c2, u2, v2, span6);
         if (s31 >= 0 && s31 < LOT) {
           x2 = u2;
           y2 = v2;
@@ -48413,9 +48439,9 @@ void main(){
   var supported3 = (v2) => v2 >= 112 && v2 < 128 || v2 >= 208 && v2 < 224 || v2 >= 240;
   function rowCodes(image) {
     const { data, width: w } = image;
-    const stride6 = data.length / (w * w);
+    const stride7 = data.length / (w * w);
     let codes = null;
-    for (let i = 0; i < data.length; i += stride6) {
+    for (let i = 0; i < data.length; i += stride7) {
       const c2 = data[i];
       if (!supported3(c2)) continue;
       if (!codes) codes = /* @__PURE__ */ new Set();
@@ -48432,16 +48458,16 @@ void main(){
     for (const code2 of codes) {
       const angle4 = (code2 & 15) * Math.PI / 16, dx3 = Math.cos(angle4), dy3 = Math.sin(angle4);
       const vine = code2 >> 4 === 13;
-      const step6 = vine ? 3 : 0.91, length4 = vine ? 0.71 : 0.48;
+      const step7 = vine ? 3 : 0.91, length4 = vine ? 0.71 : 0.48;
       const u02 = -dy3 * xm + dx3 * ym, v02 = dx3 * xm + dy3 * ym;
       const reach3 = size3 * 0.5 * (Math.abs(dx3) + Math.abs(dy3)) + 0.55;
-      const k1 = Math.floor((u02 + reach3) / step6), j1 = Math.floor((v02 + reach3) / length4);
-      for (let k = Math.ceil((u02 - reach3) / step6); k <= k1; k++) {
+      const k1 = Math.floor((u02 + reach3) / step7), j1 = Math.floor((v02 + reach3) / length4);
+      for (let k = Math.ceil((u02 - reach3) / step7); k <= k1; k++) {
         const off = hash2(k * 17 + 9, 843);
         for (let j = Math.floor((v02 - reach3) / length4) - 1; j <= j1; j++) {
           const seed2 = hash2(k * 7 + 51, j * 5 + 11);
           if (seed2 < 0.023) continue;
-          const u = k * step6 + 0.083 * (hash2(j + 51, k * 3) - 0.5);
+          const u = k * step7 + 0.083 * (hash2(j + 51, k * 3) - 0.5);
           const v2 = (j + off + 0.34 * (hash2(k * 11 - 13, j + 107) - 0.5)) * length4;
           const mx2 = v2 * dx3 - u * dy3, my2 = v2 * dy3 + u * dx3;
           if (mx2 < x02 || my2 < y02 || mx2 >= x02 + size3 || my2 >= y02 + size3) continue;
@@ -48935,11 +48961,11 @@ void main() {
   function gardenGeometry(style) {
     let s31 = 7911 + style * 651;
     const next = () => (s31 = Math.imul(1664525, s31) + 1013904223 >>> 0) / 4294967296;
-    const P5 = [], N4 = [], C3 = [], I = [];
+    const P5 = [], N5 = [], C3 = [], I = [];
     function vertex4(p, n6, part, dye3, u = 0, v2 = 0) {
       const id4 = P5.length / 3;
       P5.push(...p);
-      N4.push(...n6);
+      N5.push(...n6);
       C3.push(part, dye3, u, v2);
       return id4;
     }
@@ -49068,7 +49094,7 @@ void main() {
     }
     const g = new Yt();
     g.setAttribute("position", new At(P5, 3));
-    g.setAttribute("normal", new At(N4, 3));
+    g.setAttribute("normal", new At(N5, 3));
     g.setAttribute("aGarden", new At(C3, 4));
     g.setIndex(I);
     return g;
@@ -49298,10 +49324,10 @@ void main(){
   var fenceVariant = (look2, row) => Math.floor(Math.floor(row) * 0.6180339 % 1 * VARIANTS[look2]);
   function fenceGeometry(look2, variant, level3) {
     const p = [], o = [], n6 = [], s31 = [], ix2 = [];
-    const vert2 = (k, x2, z, a, b2, N4, u, v2) => {
+    const vert2 = (k, x2, z, a, b2, N5, u, v2) => {
       p.push(k, x2, z);
       o.push(a, b2, k < 0 ? 1 : 0);
-      n6.push(...N4);
+      n6.push(...N5);
       s31.push(u, v2, k);
       return p.length / 3 - 1;
     };
@@ -49316,15 +49342,15 @@ void main(){
       for (let i = 0; i < m; i++) {
         const [xa2, aa2, ba2] = out[i], [xb, ab, bb] = out[(i + 1) % m];
         if (aa2 === ab && ba2 === bb && ba2 < 0.2 && aa2 === 0) continue;
-        const dx3 = xb - xa2, dy3 = aa2 !== ab ? 1 : bb - ba2, l = Math.hypot(dx3, dy3) || 1, sgn = aa2 > ab ? -1 : 1, N4 = [aa2 !== ab ? sgn : dy3 / l, aa2 !== ab ? 0 : -dx3 / l, 0];
-        const q = [vert2(k, xa2, z1, aa2, ba2, N4, 0.01, 0), vert2(k, xa2, z02, aa2, ba2, N4, -0.01, 0), vert2(k, xb, z02, ab, bb, N4, -0.01, 0), vert2(k, xb, z1, ab, bb, N4, 0.01, 0)];
+        const dx3 = xb - xa2, dy3 = aa2 !== ab ? 1 : bb - ba2, l = Math.hypot(dx3, dy3) || 1, sgn = aa2 > ab ? -1 : 1, N5 = [aa2 !== ab ? sgn : dy3 / l, aa2 !== ab ? 0 : -dx3 / l, 0];
+        const q = [vert2(k, xa2, z1, aa2, ba2, N5, 0.01, 0), vert2(k, xa2, z02, aa2, ba2, N5, -0.01, 0), vert2(k, xb, z02, ab, bb, N5, -0.01, 0), vert2(k, xb, z1, ab, bb, N5, 0.01, 0)];
         ix2.push(q[0], q[1], q[2], q[0], q[2], q[3]);
       }
     };
     const rail2 = (a, b02, b1, z02, z1) => {
-      for (const [N4, c2] of [[[0, 0, 1], [[b02, z1], [b1, z1]]], [[0, 0, -1], [[b1, z02], [b02, z02]]], [[0, 1, 0], [[b1, z1], [b1, z02]]], [[0, -1, 0], [[b02, z02], [b02, z1]]]]) {
+      for (const [N5, c2] of [[[0, 0, 1], [[b02, z1], [b1, z1]]], [[0, 0, -1], [[b1, z02], [b02, z02]]], [[0, 1, 0], [[b1, z1], [b1, z02]]], [[0, -1, 0], [[b02, z02], [b02, z1]]]]) {
         const w = Math.hypot(c2[1][0] - c2[0][0], c2[1][1] - c2[0][1]);
-        const q = [vert2(-1, 0, c2[0][1], a, c2[0][0], N4, 0, 0), vert2(-1, 1, c2[0][1], a, c2[0][0], N4, 0, 0), vert2(-1, 1, c2[1][1], a, c2[1][0], N4, w, 0), vert2(-1, 0, c2[1][1], a, c2[1][0], N4, w, 0)];
+        const q = [vert2(-1, 0, c2[0][1], a, c2[0][0], N5, 0, 0), vert2(-1, 1, c2[0][1], a, c2[0][0], N5, 0, 0), vert2(-1, 1, c2[1][1], a, c2[1][0], N5, w, 0), vert2(-1, 0, c2[1][1], a, c2[1][0], N5, w, 0)];
         ix2.push(q[0], q[1], q[2], q[0], q[2], q[3]);
       }
     };
@@ -49561,7 +49587,7 @@ void main() {
     return out;
   }
   function wallGeometry(look2, variant, level3) {
-    const p = [], o = [], n6 = [], s31 = [], ix2 = [], N4 = level3 ? 2 : 4;
+    const p = [], o = [], n6 = [], s31 = [], ix2 = [], N5 = level3 ? 2 : 4;
     const push2 = (c2, off, nor, seed2, shade2, kind) => {
       p.push(...c2);
       o.push(...off);
@@ -49574,7 +49600,7 @@ void main() {
     for (let k = 0; k < 3; k++) ix2.push(C3[0][k], C3[1][k], C3[1][k + 1], C3[0][k], C3[1][k + 1], C3[0][k + 1]);
     for (const S2 of stonesOf(look2, variant)) {
       if (S2.kind && level3) continue;
-      const old = look2 === TUMBLED, shape = stoneShape(rng4(S2.key), old ? 7 : 10, old ? 0.98 : 1.16, old ? 1.36 : 1.6), size3 = [S2.a, S2.b, S2.c], n0 = S2.kind ? 2 : Math.max(S2.a, S2.b, S2.c) < 0.17 ? Math.min(3, N4) : N4;
+      const old = look2 === TUMBLED, shape = stoneShape(rng4(S2.key), old ? 7 : 10, old ? 0.98 : 1.16, old ? 1.36 : 1.6), size3 = [S2.a, S2.b, S2.c], n0 = S2.kind ? 2 : Math.max(S2.a, S2.b, S2.c) < 0.17 ? Math.min(3, N5) : N5;
       for (let f3 = 0; f3 < 6; f3++) {
         const ax3 = f3 >> 1, sg = f3 & 1 ? 1 : -1, bx2 = (ax3 + 1) % 3, cx2 = (ax3 + 2) % 3, grid3 = [];
         for (let j = 0; j <= n0; j++) for (let i = 0; i <= n0; i++) {
@@ -50942,26 +50968,26 @@ void main(){
     const src = day?.matrix || mesh.instanceMatrix.array;
     const data = day?.inst || mesh.geometry.attributes.aInst.array;
     const length4 = day?.count ?? n6;
-    const keep = [];
+    const keep2 = [];
     for (let j = 0; j < length4; j++) {
       const [x2, y2] = position(tile2, src, j * 16);
-      if (!onApron(x2, y2)) keep.push(j);
+      if (!onApron(x2, y2)) keep2.push(j);
     }
-    if (keep.length === length4) return;
+    if (keep2.length === length4) return;
     if (!tile2.parking) {
       const full2 = { matrix: src.slice(), inst: data.slice(), count: n6 };
       tile2.parking = { active: false, day: full2, night: full2 };
     }
     const matrix3 = new Float32Array(src.length), inst = new Float32Array(data.length);
-    for (let k = 0; k < keep.length; k++) {
-      const j = keep[k];
+    for (let k = 0; k < keep2.length; k++) {
+      const j = keep2[k];
       matrix3.set(src.subarray(16 * j, 16 * j + 16), 16 * k);
       inst.set(data.subarray(4 * j, 4 * j + 4), 4 * k);
     }
-    tile2.parking.pier = { matrix: matrix3, inst, count: keep.length };
+    tile2.parking.pier = { matrix: matrix3, inst, count: keep2.length };
   }
-  function pierPaint({ kind, center: center2, my: my2, data, stride: stride6 }) {
-    if (kind !== "gpaint" || stride6 !== 9 || Math.abs(center2[0] + L * 0.5 - 217124) > 224 || Math.abs(my2 - 126769) > 218 || data.length % 54) return;
+  function pierPaint({ kind, center: center2, my: my2, data, stride: stride7 }) {
+    if (kind !== "gpaint" || stride7 !== 9 || Math.abs(center2[0] + L * 0.5 - 217124) > 224 || Math.abs(my2 - 126769) > 218 || data.length % 54) return;
     const point4 = center2.slice(), visible2 = [], covered = [];
     function hits(i) {
       for (let k = 0; k < 3; k++) point4[k] = center2[k] + data[i + k];
@@ -51333,9 +51359,9 @@ void main(){
   var flag = 1 << historicSites.length + copleySites.findIndex(([id4]) => id4 === 23);
   var [west3, north3] = copleyPlan(470, 177);
   var [east4, south4] = copleyPlan(574, 196);
-  function oldFountain({ kind, center: center2, my: my2, data, stride: stride6 }) {
-    if (kind !== "rails" || stride6 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
-    const keep = [], well = [], origin5 = center2.slice();
+  function oldFountain({ kind, center: center2, my: my2, data, stride: stride7 }) {
+    if (kind !== "rails" || stride7 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
+    const keep2 = [], well = [], origin5 = center2.slice();
     for (let i = 0; i < data.length; i += 27) {
       const tint = data[i + 6];
       const body3 = tint === -129.5, iron8 = tint === -576.5 || tint === -577.5 || Math.abs(tint - 0.025) < 1e-3;
@@ -51347,10 +51373,10 @@ void main(){
         remove = u > west3 && u < east4 && v2 > south4 && v2 < north3 && z > 2.65 && z < 4.31;
       }
       const j = i / 9;
-      (remove ? well : keep).push(j, j + 1, j + 2);
+      (remove ? well : keep2).push(j, j + 1, j + 2);
     }
     if (!well.length) return;
-    return { index: keep.concat(well), length: keep.length };
+    return { index: keep2.concat(well), length: keep2.length };
   }
   function retainingCount(range3, mask3) {
     return mask3 & flag ? range3.length : Infinity;
@@ -51447,10 +51473,10 @@ void main(){
       this.leaf = [];
       this.fans = [];
     }
-    vert(A2, O, N4, col, u, v2, fl) {
+    vert(A2, O, N5, col, u, v2, fl) {
       this.p.push(A2.x, A2.y, A2.z);
       this.o.push(O.x, O.y, O.z);
-      this.n.push(N4.x, N4.y, N4.z);
+      this.n.push(N5.x, N5.y, N5.z);
       this.c.push(col[0], col[1], col[2]);
       this.uv.push(u, v2);
       this.w.push(Math.pow(Math.max(A2.y + O.y, 0) / this.S.H, 1.5), fl);
@@ -51543,13 +51569,13 @@ void main(){
         for (let side4 = 0; side4 < 2; side4++) {
           const O = V5().addScaledVector(U, h * t - back2).addScaledVector(S2, (side4 - 0.5) * w).addScaledVector(F2, h * off);
           const P5 = V5().copy(base3).add(O), cn2 = crown3.normal(P5);
-          const N4 = V5().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side4 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
+          const N5 = V5().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side4 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
           const a = ao2 * (0.36 + 0.64 * smooth5(0.2, 1, crown3.e(P5))) * (0.8 + 0.2 * smooth5(-1, 1, (P5.y - crown3.C.y) / (crown3.ry || (crown3.y1 - crown3.y0) / 2)));
           let su = side4 ? 0.996 : 4e-3;
           if (flip) su = 1 - su;
           const flush = (t - 0.5) * 0.64 + (outer2 - 0.5) * 0.53 + bud * 0.23;
           const lum = a * (0.85 + t * 0.28 + bud * 0.092);
-          row.push(this.vert(base3, O, N4, [lum * (1 + 0.23 * flush), lum * (1 + 0.072 * flush), lum * (1 - 0.21 * flush)], (cx2 + su) / 4, (1 - cy2) / 2 + (4e-3 + 0.99 * t) / 2, t));
+          row.push(this.vert(base3, O, N5, [lum * (1 + 0.23 * flush), lum * (1 + 0.072 * flush), lum * (1 - 0.21 * flush)], (cx2 + su) / 4, (1 - cy2) / 2 + (4e-3 + 0.99 * t) / 2, t));
           this.leaf.push(row[row.length - 1]);
         }
         ids2.push(row);
@@ -51566,9 +51592,9 @@ void main(){
         for (const fan of this.fans) this.drawFan(fan);
       } else {
         const fans = fine2.fans, budget = [88, 78, 64, 82, 98, 83, 64][this.sp];
-        const count = Math.min(budget, fans.length), stride6 = fans.length / count;
-        const scale3 = Math.max(1, 0.9 * Math.sqrt(stride6));
-        for (let i = 0; i < count; i++) this.drawFan(fans[Math.floor((i + 0.5) * stride6)], scale3);
+        const count = Math.min(budget, fans.length), stride7 = fans.length / count;
+        const scale3 = Math.max(1, 0.9 * Math.sqrt(stride7));
+        for (let i = 0; i < count; i++) this.drawFan(fans[Math.floor((i + 0.5) * stride7)], scale3);
       }
       const { H: H3, R: R2, leaf: leaf2 } = this.S, k = [1, 1];
       let n6 = this.p.length / 3;
@@ -51936,10 +51962,10 @@ void main(){
       const at5 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half4 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
       const slip = [0.06, -0.08, -0.05, 0.09][k], up8 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half4 + slip, N4 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        const r = at5 + over * t * t, u = (sx3 * 2 - 1) * half4 + slip, N5 = V5(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
         p.push(out.x * r + side4.x * u, t * up8, out.z * r + side4.z * u);
         o.push(0, 0, 0);
-        n6.push(N4.x, N4.y, N4.z);
+        n6.push(N5.x, N5.y, N5.z);
         c2.push(ao2, ao2, ao2);
         uv2.push(sx3, t);
         w.push(Math.pow(t, 1.5), t);
@@ -51963,10 +51989,10 @@ void main(){
       const side4 = k ? -1 : 1, a = side4 * 0.06, ca5 = Math.cos(a), sa5 = Math.sin(a), base3 = p.length / 3;
       for (const [sx3, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
         const lx2 = (sx3 - 0.5) * 1.8, x2 = lx2 * ca5, z = side4 * 0.07 - lx2 * sa5;
-        const N4 = V5(0, 0.71 * 5.06, side4 * 0.71), ao2 = 0.5 + 0.5 * t;
+        const N5 = V5(0, 0.71 * 5.06, side4 * 0.71), ao2 = 0.5 + 0.5 * t;
         p.push(x2, t, z);
         o.push(0, 0, 0);
-        n6.push(N4.x, N4.y, N4.z);
+        n6.push(N5.x, N5.y, N5.z);
         c2.push(ao2 * gain[0], ao2 * gain[1], ao2 * gain[2]);
         uv2.push(sx3 + 0.5 * k, t);
         w.push(Math.pow(t, 1.5), 0.5 * t);
@@ -51995,6 +52021,873 @@ void main(){
     }
     return { hi: hi3, mid: mid4 };
   }
+
+  // src/crown_view.js
+  var CrownView = class {
+    constructor() {
+      this.rotation = new ke();
+      this.view = new Ht();
+      this.local = new Ht();
+      this.version = 0;
+    }
+    update(camera) {
+      const p = camera.projectionMatrix.elements;
+      const q = camera.quaternion;
+      if (this.version && this.fx === p[0] && this.fy === p[5] && this.ox === p[8] && this.oy === p[9] && Math.abs(q.dot(this.rotation)) >= 0.9995) return this;
+      this.rotation.copy(q);
+      this.view.copy(camera.matrixWorldInverse);
+      this.fx = p[0];
+      this.fy = p[5];
+      this.ox = p[8];
+      this.oy = p[9];
+      this.hx = Math.hypot(p[0], 1 + Math.abs(p[8]));
+      this.hy = Math.hypot(p[5], 1 + Math.abs(p[9]));
+      ++this.version;
+      return this;
+    }
+    tile(basis) {
+      this.local.multiplyMatrices(this.view, basis);
+    }
+    includes(src, p, species, dx3, dy3, dz) {
+      const ax3 = src[p + 4], ay2 = src[p + 5], az2 = src[p + 6];
+      const h = species.H * 0.5;
+      dx3 += ax3 * h;
+      dy3 += ay2 * h;
+      dz += az2 * h;
+      const sy22 = ax3 * ax3 + ay2 * ay2 + az2 * az2;
+      const x2 = src[p], y2 = src[p + 1], z = src[p + 2];
+      const u = src[p + 8], v2 = src[p + 9], w = src[p + 10];
+      const sx22 = Math.max(x2 * x2 + y2 * y2 + z * z, u * u + v2 * v2 + w * w);
+      const span10 = 1.35 * species.R;
+      const radius5 = Math.sqrt(sy22 * h * h + sx22 * span10 * span10) + 3.1 * Math.sqrt(Math.max(sx22, sy22));
+      const r = radius5 + 4.5 + 0.075 * Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz);
+      const m = this.local.elements;
+      const Z2 = m[2] * dx3 + m[6] * dy3 + m[10] * dz;
+      if (Z2 > r) return false;
+      const X5 = m[0] * dx3 + m[4] * dy3 + m[8] * dz;
+      if (Math.abs(this.fx * X5 + this.ox * Z2) + Z2 > r * this.hx) return false;
+      const Y5 = m[1] * dx3 + m[5] * dy3 + m[9] * dz;
+      return Math.abs(this.fy * Y5 + this.oy * Z2) + Z2 <= r * this.hy;
+    }
+  };
+
+  // src/fall_blades.js
+  var outlines = [
+    [
+      [0, -0.32],
+      [0.22, -0.38],
+      [0.196, -0.265],
+      [0.377, -0.232],
+      [0.289, -0.107],
+      [0.493, 0.106],
+      [0.414, 0.099],
+      [0.446, 0.226],
+      [0.312, 0.193],
+      [0.282, 0.27],
+      [0.135, 0.167],
+      [0.164, 0.414],
+      [0.083, 0.37],
+      [0, 0.587]
+    ],
+    [
+      [0, -0.41],
+      [0.116, -0.394],
+      [0.183, -0.284],
+      [0.114, -0.193],
+      [0.231, -0.163],
+      [0.246, -0.075],
+      [0.122, -0.043],
+      [0.246, 0.036],
+      [0.27, 0.171],
+      [0.154, 0.142],
+      [0.212, 0.291],
+      [0.143, 0.343],
+      [0.095, 0.328],
+      [0.089, 0.44],
+      [0, 0.534]
+    ],
+    [
+      [0, -0.32],
+      [0.196, -0.27],
+      [0.296, -0.214],
+      [0.356, -0.074],
+      [0.331, 0.028],
+      [0.358, 0.065],
+      [0.287, 0.122],
+      [0.312, 0.183],
+      [0.241, 0.207],
+      [0.244, 0.26],
+      [0.124, 0.337],
+      [0.11, 0.404],
+      [0, 0.563]
+    ],
+    [[0, -0.34], [0.124, -0.302], [0.254, -0.184], [0.314, -0.061], [0.31, 0.09], [0.245, 0.237], [0.146, 0.328], [0, 0.55]]
+  ];
+  function fallBlade(kind) {
+    const pts = [0, -0.116, 0.04], indices = [];
+    for (const side4 of [1, -1]) {
+      const outline3 = outlines[kind];
+      for (let j = 0; j < outline3.length; j++) {
+        const [x2, y2] = outline3[j];
+        const z = 0.024 + 0.096 * y2 * y2 + x2 * (0.155 + 0.057 * Math.sin(j * 2.43 + side4));
+        const n7 = pts.length / 3;
+        pts.push(x2 * side4 * (side4 > 0 ? 1 : 0.954), y2 + side4 * 0.073 * x2, z);
+        if (j) indices.push(0, side4 === 1 ? n7 - 1 : n7, side4 === 1 ? n7 : n7 - 1);
+      }
+    }
+    const base3 = outlines[kind][0][1], n6 = pts.length / 3;
+    pts.push(-0.012, base3 + 0.027, 0.033, 0.012, base3 + 0.027, 0.033, 0.028, base3 - 0.22, 5e-3, 0.043, base3 - 0.22, 5e-3);
+    indices.push(n6, n6 + 2, n6 + 1, n6 + 1, n6 + 2, n6 + 3);
+    const g = new gl();
+    g.setAttribute("position", new At(pts, 3));
+    g.setIndex(indices);
+    g.computeVertexNormals();
+    return g;
+  }
+  var VS6 = (
+    /* glsl */
+    `
+attribute vec4 origin,across,along;
+varying vec3 vPos,vNormal,vBlade;
+varying vec2 vSeed;
+void main(){
+  vec3 N=normalize(cross(across.xyz,along.xyz));
+  mat3 axis=mat3(across.xyz,along.xyz,N);
+  vPos=origin.xyz+axis*position*origin.w;
+  vNormal=axis*normal;
+  vBlade=position;
+  vSeed=vec2(across.w,along.w);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vPos,1.);
+}`
+  );
+  var FS6 = (
+    /* glsl */
+    `
+precision highp float;
+${ATMOS}
+${SHADOW}
+${AUTUMN}
+varying vec3 vPos,vNormal,vBlade;
+varying vec2 vSeed;
+void main(){
+  vec3 P=uCam+vPos,N=normalize(vNormal),V=-normalize(vPos);
+  vec3 L=normalize(uSunPos-P),up=vec3(0.,-normalize(P.yz));
+  float sd;
+  vec3 sun=uSunCol*sunTrans(P,L,sd);
+  float sky=sunShadowFast(vPos,N,L);
+  vec3 alb=autumnPeak(LEAF,vSeed.x);
+  float dry=smoothstep(.64,1.,uAutumn)*(.76-.42*abs(vSeed.y));
+  alb=mix(alb,vec3(.119,.057,.016),dry*fract(vSeed.x*5.72));
+  float mid=abs(vBlade.x);
+  float px=max(.001,fwidth(vBlade.x));
+  float rib=1.-smoothstep(.004,.008+px,mid);
+  float seam=abs(fract((vBlade.y-1.03*mid)*6.7)-.5);
+  float veins=1.-smoothstep(.018,.025+px*6.7,seam);
+  vec3 warm=vec3(.215,.132,.032);
+  float mottled=.85+.31*fract(13.*vSeed.x)+.19*vBlade.y;
+  alb=mix(alb*mottled,warm,(rib*.64+veins*.31)*(1.-smoothstep(.016,.089,px)));
+  float lit=abs(dot(N,L));
+  vec3 diffuse=sun*sky*(.31+.94*lit)+ambient(N,up)*1.41;
+  float scatter=max(dot(-V,L),0.);
+  float flutter=abs(vSeed.y);
+  vec3 col=alb*1.55*(diffuse+sun*sky*scatter*scatter*flutter*vec3(.65,.41,.18));
+  col*=.63+.37*max(flutter,smoothstep(.023,.10,vBlade.z));
+  gl_FragColor=vec4(col,flutter>.05?1.75:1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  var FallBatch = class {
+    constructor(game2, kind, cap5) {
+      const g = fallBlade(kind);
+      const data = this.data = new Zh(new Float32Array(cap5 * 12), 12);
+      data.setUsage(Zm);
+      for (const [i, key5] of ["origin", "across", "along"].entries())
+        g.setAttribute(key5, new Wi(data, 4, i * 4));
+      g.instanceCount = 0;
+      const mat = new Rn({
+        vertexShader: VS6,
+        fragmentShader: FS6,
+        side: Bn,
+        defines: { ...game2.terrain.defines, LEAF: kind },
+        uniforms: game2.U
+      });
+      const mesh = this.mesh = new Ce(g, mat);
+      mesh.visible = false;
+      mesh.frustumCulled = false;
+      mesh.matrixAutoUpdate = false;
+      game2.scene.add(mesh);
+    }
+    finish(n6) {
+      this.mesh.visible = n6 > 0;
+      this.mesh.geometry.instanceCount = n6;
+      if (!n6) return;
+      this.data.clearUpdateRanges();
+      this.data.addUpdateRange(0, n6 * 12);
+      this.data.needsUpdate = true;
+    }
+  };
+
+  // src/blade_atlas.js
+  var N4 = 128;
+  var clamp5 = (x2) => Math.max(0, Math.min(1, x2));
+  var line = (a, w, aa2) => clamp5(0.5 + (w - Math.abs(a)) / aa2);
+  function needles(data, s31) {
+    let seed2 = 1439 + 217 * s31;
+    const rand = () => ((seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
+    const start2 = s31 * N4 * N4 * 4;
+    const comb = s31 === 5, pitch = s31 === 6;
+    const wide = comb ? 0.89 : pitch ? 1 : 0.96, reach3 = comb ? 0.89 : pitch ? 0.82 : 0.72;
+    const axis = (y2) => 0.5 + 0.035 * Math.sin(y2 * 3.55) * y2;
+    function stroke(x2, y2, X5, Y5, r, light3, bend2) {
+      const x02 = x2 * N4, y02 = y2 * N4, dx3 = (X5 - x2) * N4, dy3 = (Y5 - y2) * N4;
+      const length4 = Math.hypot(dx3, dy3);
+      if (length4 < 0.5) return;
+      for (let k = 0; k <= Math.ceil(length4 * 1.3); k++) {
+        const t = Math.min(1, k / (length4 * 1.3));
+        const u = x02 + dx3 * t + bend2 * (t - t * t), v2 = y02 + dy3 * t;
+        const weight3 = r * (1 - 0.85 * t * t * t);
+        const a = Math.max(2, Math.floor(u - weight3 - 1)), b2 = Math.min(N4 - 3, Math.ceil(u + weight3));
+        const c2 = Math.max(2, Math.floor(v2 - weight3 - 1)), e2 = Math.min(N4 - 3, Math.ceil(v2 + weight3));
+        for (let j = c2; j <= e2; j++) for (let i = a; i <= b2; i++) {
+          const h = i + 0.5 - u, l = j + 0.5 - v2;
+          const mask3 = clamp5(weight3 + 0.55 - Math.sqrt(h * h + l * l));
+          if (mask3 <= 0) continue;
+          const p = start2 + 4 * (j * N4 + i);
+          if (mask3 >= 0.5 || mask3 * 255 >= data[p + 3]) {
+            data[p] = 255 * clamp5(light3 + 0.23 * t - 0.085 * h);
+            data[p + 1] = 255 * clamp5(0.08 + 0.22 * t);
+            data[p + 2] = 255 * clamp5(0.52 + 0.32 * h);
+          }
+          data[p + 3] = Math.max(data[p + 3], mask3 * 255);
+        }
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      const y2 = 0.015 + (reach3 - 0.015) * i / 8, end2 = 0.015 + (reach3 - 0.015) * (i + 1) / 8;
+      stroke(axis(y2), y2, axis(end2), end2, 1.8 - 0.13 * i, 0.37, 0);
+    }
+    const count = comb ? 28 : pitch ? 19 : 16;
+    for (let i = 0; i < count; i++) {
+      for (const sign of [-1, 1]) {
+        const y2 = 0.058 + (reach3 - 0.147) * (i + 0.72 * rand()) / count;
+        const span10 = wide * (0.62 + 0.38 * Math.sin(i / count * 2.7)) * (1 - 0.43 * (i / count) ** 3);
+        const ribs = comb ? 1 : pitch ? 3 : 5;
+        const tilt = comb ? 0.4 + 0.45 * rand() : 0.23 + rand() * 0.76;
+        for (let j = 0; j < ribs; j++) {
+          const a = comb ? tilt : tilt + 0.51 * (rand() - 0.45);
+          const length4 = span10 * (comb ? 0.28 + 0.11 * rand() : pitch ? 0.26 + 0.21 * rand() : 0.25 + 0.32 * rand());
+          const x2 = axis(y2);
+          const tipX = x2 + Math.sin(a) * length4 * sign;
+          const tipY = Math.min(0.98, y2 + Math.cos(a) * length4);
+          stroke(
+            x2,
+            y2,
+            tipX,
+            tipY,
+            comb ? 1.16 : pitch ? 0.92 : 0.68,
+            0.3 + 0.48 * rand(),
+            sign * (comb ? 1.8 : 7.5) * (rand() - 0.12)
+          );
+        }
+      }
+    }
+  }
+  function blades() {
+    const data = new Uint8Array(N4 * N4 * 4 * 8), aa2 = 1.2 / N4;
+    for (let s31 = 0; s31 < outlines.length; s31++) {
+      const curve4 = outlines[s31];
+      for (let y2 = 0; y2 < N4; y2++) {
+        const v2 = (y2 + 0.5) * aa2 - 0.59;
+        const cross8 = [];
+        for (let j = 1; j < curve4.length; j++) {
+          const [x02, y02] = curve4[j - 1], [x1, y1] = curve4[j];
+          if (y02 > v2 !== y1 > v2) cross8.push(x02 + (x1 - x02) * (v2 - y02) / (y1 - y02));
+        }
+        cross8.sort((a, b2) => a - b2);
+        for (let x2 = 0; x2 < N4; x2++) {
+          const u = (x2 + 0.5) * aa2 - 0.6, width4 = Math.abs(u);
+          const grain = width4 * (1 + 0.03 * Math.sign(u));
+          const rim4 = grain + 55e-4 * Math.sin(144 * v2 + 11 * u) * clamp5(12 * grain);
+          let mask3 = 0;
+          for (let j = 0; j < cross8.length; j += 2) {
+            const b2 = cross8[cross8.length - 1 - j];
+            const a = cross8[cross8.length - 2 - j] ?? 0;
+            mask3 = Math.max(mask3, clamp5(0.5 + (b2 - rim4) / aa2) * clamp5(0.5 + (rim4 - a) / aa2));
+          }
+          if (cross8.length % 2 && width4 < aa2 * 1.2) mask3 = 1;
+          const rib = line(u, 0.01 - 9e-3 * v2, aa2), shaft3 = curve4[0][1];
+          if (v2 < shaft3 + 0.02 && y2 > 1) mask3 = Math.max(mask3, line(u, 0.012, aa2));
+          const f3 = v2 - 1.12 * grain - 0.055 * Math.sign(u) * grain;
+          const vein = line(f3 - Math.round(6.7 * f3) / 6.7, 36e-4, aa2) * clamp5(1.2 - width4 * 2.1) * clamp5((v2 - shaft3) * 14);
+          const network = Math.max(rib, vein);
+          const ridge = 0.5 + 0.41 * Math.sin(f3 * 42.1) * clamp5(6 * width4) + 0.085 * Math.sin(158 * f3 + 53 * u);
+          const flecks = 0.11 * Math.sin(37.2 * v2 + 23 * u) * Math.sin(66 * u - 26.8 * v2) + 0.04 * Math.sin(317 * u + 419 * v2);
+          const k = ((s31 * N4 + y2) * N4 + x2) * 4;
+          data[k] = 255 * clamp5(0.62 + 0.2 * v2 + 0.108 * ridge + flecks);
+          data[k + 1] = 255 * network;
+          data[k + 2] = 255 * clamp5(ridge);
+          data[k + 3] = 255 * mask3;
+        }
+      }
+    }
+    for (let i = 4; i <= 6; i++) needles(data, i);
+    const tex = new an(data, N4, N4 * 8);
+    tex.colorSpace = oi;
+    tex.generateMipmaps = true;
+    tex.minFilter = In;
+    tex.magFilter = ye;
+    tex.anisotropy = 2;
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  // src/green_shoots.js
+  var V6 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
+  var mix5 = (a, b2, k) => a.clone().lerp(b2, k);
+  var normal2 = (d, axis) => V6().crossVectors(d, axis).normalize();
+  function greenShoot() {
+    const position3 = [], n6 = [], uv2 = [], index3 = [], feel = [], hinges = [];
+    let seed2 = 127721, leaves2 = 0;
+    const rand = () => ((seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
+    function vertex4(p, N5, x2, y2, b2, phase, free, base3) {
+      hinges.push(base3.x, base3.y, base3.z);
+      position3.push(p.x, p.y, p.z);
+      n6.push(N5.x, N5.y, N5.z);
+      uv2.push(x2, y2);
+      feel.push(b2, phase, free);
+      return position3.length / 3 - 1;
+    }
+    function join2(a, b2, c2, d) {
+      index3.push(a, b2, c2, c2, b2, d);
+    }
+    function stick(a, b2, r, s31) {
+      const along4 = b2.clone().sub(a).normalize(), wide = normal2(along4, V6(0.19, 0.36, 1));
+      for (const axis of [wide, normal2(wide, along4)]) {
+        const N5 = normal2(axis, along4), i = position3.length / 3;
+        for (const end2 of [0, 1]) for (const side4 of [-1, 1]) {
+          const p = (end2 ? b2 : a).clone().addScaledVector(axis, side4 * (end2 ? s31 : r));
+          vertex4(p, N5, -1, end2, 0.62 + 0.25 * end2, 0, 0, end2 ? b2 : a);
+        }
+        join2(i, i + 1, i + 2, i + 3);
+      }
+    }
+    function leaf2(a, d, len2, shade2) {
+      const along4 = d.normalize();
+      const side4 = normal2(along4, V6(0.28 - rand() * 0.56, 0.17 + rand(), 0.38 + rand()));
+      side4.applyAxisAngle(along4, 1.61 * (rand() - 0.5));
+      const F2 = normal2(side4, along4);
+      const phase = rand(), curl = 0.07 + 0.16 * rand(), i = position3.length / 3;
+      const base3 = shade2 * (0.77 + 0.5 * rand());
+      for (let row = 0; row < 2; row++) for (let j = -1; j <= 1; j++) {
+        const q = a.clone().addScaledVector(along4, len2 * row).addScaledVector(side4, 0.5 * len2 * j).addScaledVector(F2, Math.abs(j) * len2 * curl);
+        const N5 = F2.clone().addScaledVector(side4, -j * 2 * curl).normalize();
+        vertex4(q, N5, 0.5 + j * 0.5, row, base3, phase, row, a);
+      }
+      join2(i, i + 1, i + 3, i + 4);
+      join2(i + 1, i + 2, i + 4, i + 5);
+      leaves2++;
+    }
+    const spine = [V6(0, -0.56, 0), V6(0.02, -0.28, 0.03), V6(-0.018, 0, 0), V6(0.012, 0.25, -0.023), V6(-0.02, 0.42, 0)];
+    for (let j = 0; j < 2; j++) for (const plane of [0, 1]) {
+      const i = position3.length / 3;
+      for (let k = j; k <= j + 1; k++) for (const sign of [-1, 1]) {
+        const e2 = k * 0.5, curve4 = k === 1 ? 0.024 : 0;
+        const r = (6e-3 + 26e-4 * e2) * sign;
+        const q = V6(curve4 + (plane ? r : 0), -0.56, plane ? 0 : r);
+        vertex4(q, V6(plane ? 0 : 1, 0, plane ? 1 : 0), -2, e2, 0.88, 0, 0, V6(curve4, -0.56, 0));
+      }
+      join2(i, i + 1, i + 2, i + 3);
+    }
+    for (let j = 0; j < 4; j++) stick(spine[j], spine[j + 1], 7e-3 - 145e-5 * j, 575e-5 - 14e-4 * j);
+    for (let j = 0; j < 7; j++) {
+      const t = 0.52 + j * 0.423, q = Math.floor(t);
+      const A2 = mix5(spine[q], spine[q + 1], t - q);
+      const angle4 = 1.29 * j + 0.34 * rand(), reach3 = 0.298 + 0.04 * rand() - 0.029 * Math.abs(j - 2);
+      for (const sign of [-1, 1]) {
+        const dir = V6(sign * Math.cos(angle4), 0.58 + 0.59 * rand(), sign * Math.sin(angle4));
+        const sideways = normal2(dir, V6(0, 1, 0));
+        const B2 = A2.clone().addScaledVector(dir, reach3);
+        const elbow2 = mix5(A2, B2, 0.57).addScaledVector(sideways, 0.049 * (rand() - 0.5));
+        stick(A2, elbow2, 39e-4, 29e-4);
+        stick(elbow2, B2, 29e-4, 15e-4);
+        for (let k = 0; k < 4; k++) {
+          const attach2 = k < 2 ? mix5(A2, elbow2, 0.71 + 0.22 * k) : mix5(elbow2, B2, 0.61 + 0.35 * (k - 2));
+          const d = dir.clone().multiplyScalar(0.51 + 0.47 * rand()).addScaledVector(sideways, (k % 2 ? -1 : 1) * (0.53 + 0.53 * rand()));
+          d.y += 0.61 * (rand() - 0.62);
+          leaf2(attach2, d, 0.146 + 0.063 * rand(), 0.81 + 0.18 * (k / 3) + 0.08 * j / 6);
+        }
+        leaf2(B2, dir, 0.166 + 0.052 * rand(), 1.12);
+      }
+    }
+    const g = new gl();
+    for (const [name, array, size3] of [["position", position3, 3], ["normal", n6, 3], ["uv", uv2, 2], ["aBlade", feel, 3], ["aHinge", hinges, 3]])
+      g.setAttribute(name, new At(array, size3));
+    g.setIndex(index3);
+    g.userData.leaves = leaves2;
+    return g;
+  }
+  var SHOOT_VS = (
+    /* glsl */
+    `
+${ATMOS}
+${AUTUMN}
+uniform float uWind;
+uniform float uShootEdge;
+attribute vec3 aBlade, aHinge;
+attribute vec4 aPivot, aAcross, aAlong, aEnvelope, aTone;
+attribute vec4 aSocket, aShift;
+varying vec3 vStem, vNormal, vPigment, vCanopy;
+varying vec2 vLeaf;
+varying vec3 vLight, vToLamp;
+varying vec2 vFine;
+void main(){
+  vec3 centre=(modelMatrix*vec4(aPivot.xyz,1.)).xyz;
+  float distanceToEye=length(centre);
+  float blend=1.-smoothstep(uShootEdge-3.8,uShootEdge-.44,distanceToEye);
+  float tree=aTone.w, phase=6.283185*tree, sway=aAcross.w;
+  vec3 x=aAcross.xyz, y=aAlong.xyz, z=normalize(cross(x,y))*length(x);
+  vec3 side=normalize(x),axis=normalize(y),facing=normalize(z);
+  float tremor=sin((4.6+3.2*aBlade.y)*uTime+29.*aAlong.w+41.2*aBlade.y);
+  float flutter=tremor*.056*aBlade.z*uWind;
+  // Grow from each attachment across the handoff. Fading the full
+  // triangle with alpha-to-coverage gave the canopy a screen pattern.
+  float bud=fract(2.83*aAlong.w+1.46*aBlade.y);
+  float width=uv.x<0.?smoothstep(.025,.46,blend):smoothstep(.28*bud,.78+.22*bud,blend);
+  float near=smoothstep(1.10,2.04,distanceToEye);
+  width*=near;
+  vec3 local=mix(aHinge,position,width);
+  vec3 delta=x*local.x+y*local.y+z*local.z;
+  delta+=facing*flutter*.165*width;
+  float joinWeight=uv.x< -1.5?uv.y:0.;
+  delta+=aShift.xyz+joinWeight*(aSocket.xyz-aShift.xyz+y*.56);
+  sway=mix(sway,aSocket.w,joinWeight);
+  float gust=(.60+.40*sin(.23*uTime+aShift.w))*uWind;
+  float wave=(.70*sin(1.07*uTime+phase)+.30*sin(2.3*uTime+2.1*phase))*sway*gust;
+  vec3 absolute=uCam+centre;
+  vec3 up=vec3(0.,-normalize(absolute.yz));
+  vec3 breeze=vec3(.83,.55*up.z,-.55*up.y);
+  float twig=sin(uTime*3.67+13.*aAlong.w)*.018*gust;
+  vStem=centre+delta+breeze*(wave+twig*(position.y+.56));
+  vec3 blade=side*normal.x+axis*(normal.y-flutter)+facing*normal.z;
+  vNormal=normalize(blade);
+  vCanopy=aEnvelope.xyz;
+  int kind=int(aPivot.w+.5);
+  vec2 a=vec2(0.);
+  if(uAutumn>0.&&kind<4)a=autumnStage(kind,fract(tree*13.37+.21),RC-length(absolute.yz));
+  float tint=bud;
+  vec3 ripe=autumnPeak(kind,fract(tree*29.71+.67));
+  ripe*=mix(vec3(.96,.69,.57),vec3(1.14,1.45,1.13),tint);
+  vec3 green=aTone.rgb*mix(vec3(.84,.90,1.14),vec3(1.19,1.12,.81),tint);
+  vPigment=uv.x<0.?vec3(.10,.055,.026):mix(green,ripe*aEnvelope.w,a.x)*aBlade.x;
+  vLeaf=vec2(uv.x,(uv.y+float(kind))*.125);
+  float age=uv.x<0.?1.:step(.27*a.y,tint);
+  vFine=vec2(age*step(.01,width),uv.x<0.?0.:1.);
+  float sd;vLight=uSunCol*sunTrans(absolute,vToLamp,sd);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vStem,1.);
+}
+`
+  );
+  var SHOOT_FS = (
+    /* glsl */
+    `
+precision highp float;
+${ATMOS}
+${SHADOW}
+uniform sampler2D uBlades;
+varying vec3 vStem, vNormal, vPigment, vCanopy;
+varying vec2 vLeaf;
+varying vec3 vLight, vToLamp;
+varying vec2 vFine;
+void main(){
+  vec4 leaf=texture2D(uBlades,vLeaf);
+  bool needles=vLeaf.y>=.5;
+  float alpha=leaf.a;
+  float cut=needles?mix(.42,.305,smoothstep(3.,15.,length(vStem))):.414;
+  float coverage=clamp((alpha-cut)/max(.14,fwidth(alpha))+.5,0.,1.);
+  bool blade=vFine.y>.5;
+  float mask=vFine.x*(blade?coverage:1.)*step(.87,length(vStem));
+  if(mask<=.015)discard;
+  vec3 N=normalize(vNormal),C=normalize(vCanopy);
+  vec3 V=-normalize(vStem),L=normalize(vToLamp);
+  if(dot(N,V)<0.)N=-N;
+  vec3 up=vec3(0.,-normalize(uCam.yz+vStem.yz));
+  float lat=clamp(dot(C,up)*.5+.5,0.,1.);
+  vec3 sight=normalize(N*.56+C*.68);
+  float shade=sunShadowFast(vStem,C,L);
+  float direct=max(dot(sight,L)*.68+.32,0.);
+  float back=clamp(dot(-L,V),0.,1.);
+  float face=dot(N,L);
+  float gloss=pow(max(0.,dot(N,normalize(V+L))),27.);
+  vec3 pigment=vPigment;
+  if(blade){
+    pigment*=.53+.65*leaf.r+.08*leaf.b;
+    if(needles)pigment*=vec3(.88,1.04,1.08)*(.86+.30*leaf.r);
+    pigment+=pigment*leaf.g*vec3(.46,.31,.14);
+  }
+  float transmit=blade?(.25+.82*back*back)*(.44+.56*max(-face,0.))*(1.-.39*leaf.g):0.;
+  if(needles)transmit*=.57;
+  vec3 through=transmit*vec3(1.13,1.12,.58);
+  vec3 indirect=ambient(sight,up)*mix(vec3(.70,.84,1.03),vec3(1.13,1.14,.92),lat);
+  vec3 colour=1.55*pigment*(indirect+vLight*((.12+.88*shade)*direct+through*(.17+.83*shade)));
+  if(blade){
+    // Open sky still reaches the lower half of a thin crown. A
+    // rear-lit leaf glows warmly even across a filtered shadow.
+    vec3 lift=mix(pigment,sqrt(pigment*vec3(.064,.088,.038)),.42);
+    float sky=.72+.44*lat;
+    colour+=lift*(uAmbIrr*1.22+vLight*vec3(.073,.088,.046))*sky*(1.-shade*.77);
+    colour+=pigment*vLight*vec3(.89,1.07,.47)*(.16+.58*back*back)*(.19+.81*shade);
+    colour+=vLight*shade*gloss*.016;
+    colour*=1.+.14*(leaf.b-.45)+.12*leaf.g;
+  }else{
+    colour+=pigment*(uAmbIrr*.65+vLight*.046);
+  }
+  gl_FragColor=vec4(colour,mask);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+
+  // src/shoot_batch.js
+  var stride4 = 28;
+  var step3 = 0.25;
+  var travel = 0.72;
+  var names = ["aPivot", "aAcross", "aAlong", "aEnvelope", "aTone", "aSocket", "aShift"];
+  var keep = (n6, a, b2) => Math.min(b2, Math.max(a, n6));
+  var V7 = () => new C();
+  function centreLines(g) {
+    const p = g.attributes.position, ix2 = g.index.array, n6 = g.userData.woodVerts;
+    const map3 = /* @__PURE__ */ new Map(), points2 = [], ids2 = [], lines2 = [], edges = /* @__PURE__ */ new Set();
+    for (let i = 0; i < n6; i++) {
+      const v2 = V7().fromBufferAttribute(p, i);
+      const key5 = v2.x + "," + v2.y + "," + v2.z;
+      if (!map3.has(key5)) {
+        map3.set(key5, points2.length);
+        points2.push(v2);
+      }
+      ids2.push(map3.get(key5));
+    }
+    for (let i = 0; i < ix2.length; i += 3) {
+      if (ix2[i] >= n6) continue;
+      for (let k = 0; k < 3; k++) {
+        const p02 = ids2[ix2[i + k]], p1 = ids2[ix2[i + (k + 1) % 3]];
+        const a = Math.min(p02, p1), b2 = Math.max(p02, p1), id4 = a * points2.length + b2;
+        if (a === b2 || edges.has(id4)) continue;
+        edges.add(id4);
+        const root = points2[a], end2 = points2[b2], span10 = end2.clone().sub(root);
+        if (span10.lengthSq() < 1e-6 || Math.max(root.y, end2.y) < 1.5) continue;
+        lines2.push({ root, end: end2, span: span10, scale: 1 / span10.lengthSq() });
+      }
+    }
+    return lines2;
+  }
+  function graft(lines2, x2, y2, z) {
+    let best = Infinity, joint;
+    for (const e2 of lines2) {
+      const dx3 = x2 - e2.root.x, dy3 = y2 - e2.root.y, dz = z - e2.root.z;
+      const t = keep((dx3 * e2.span.x + dy3 * e2.span.y + dz * e2.span.z) * e2.scale, 0, 1);
+      const d = (dx3 - t * e2.span.x) ** 2 + (dy3 - t * e2.span.y) ** 2 + (dz - t * e2.span.z) ** 2;
+      if (d < best) {
+        best = d;
+        joint = { line: e2, t };
+      }
+    }
+    return joint;
+  }
+  function ramp(a, b2, x2) {
+    const t = keep((x2 - a) / (b2 - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  function bendWood(out, p, seed2, sway, day, sp = 0) {
+    const broad2 = sp < 4 ? 1 : 0;
+    const { x: x2, y: y2, z } = p;
+    const f3 = seed2 * 37.169 % 1;
+    const curl = Math.sin(x2 * 0.884 * (0.78 + 0.36 * f3) + z * 0.468 * (0.78 + 0.36 * f3) + 9.73 * seed2 + 0.57 * y2);
+    const spring = day * ramp(0.08, 1.66, y2) * (1 - ramp(0.64, 0.98, sway));
+    const r = Math.sqrt(x2 * x2 + z * z), lean = 0.125 * spring * Math.min(r + 0.3, 3.2);
+    const stretch = 1 + spring * (0.014 + (0.061 + 0.079 * curl) * broad2);
+    out.x = (x2 - z * 0.084 * curl * spring + lean * (f3 - 0.5)) * stretch;
+    out.z = (z + x2 * 0.084 * curl * spring + lean * (seed2 - 0.5)) * stretch;
+    out.y = y2 - spring * Math.min(1, 0.47 * y2) * (0.012 + 0.11 * broad2 + 0.18 * (seed2 - 0.48) + 0.112 * curl) * Math.min(Math.sqrt(out.x * out.x + out.z * out.z), 4);
+    if (!broad2) {
+      const pitch = sp === 6 ? 1 : 0, hem = sp === 5 ? 1 : 0;
+      const gx3 = (127.21 * seed2 + 0.19) % 1 - 0.5, gz2 = (79.13 * seed2 + 0.19) % 1 - 0.5;
+      const L2 = Math.sqrt(2e-3 + gx3 * gx3 + gz2 * gz2), u = gx3 / L2, v2 = gz2 / L2;
+      const a = pitch ? 2.72 : hem ? 3.91 : 5.64, b2 = pitch ? 7.29 : hem ? 10.27 : 14.62, c2 = pitch ? 10.34 : hem ? 14.51 : 20.61;
+      const low = Math.min(y2 / a, 1), high = keep((y2 - a) / (b2 - a), 0, 1), peak2 = keep((y2 - b2) / (c2 - b2), 0, 1);
+      const along4 = (low - high) * (0.87 + 0.21 * gx3) - 0.57 * (high - peak2) + 0.31 * peak2;
+      const cross8 = (f3 - 0.5) * 1.61 * (high - peak2);
+      const limb = ramp(0.05, 1.59, r - (0.08 + 0.018 * y2 + pitch * (0.11 + 0.066 * y2))) * spring;
+      const k = (0.172 + 0.221 * pitch - 0.085 * hem) * (0.68 + 0.58 * (87.7 * seed2 % 1)) * day * (1 - 0.67 * limb);
+      out.x += k * (u * along4 - v2 * cross8);
+      out.z += k * (v2 * along4 + u * cross8);
+      out.y += limb * (0.17 * curl + 0.12 * (x2 * u + z * v2) - 0.088 * hem * r);
+    }
+    return out;
+  }
+  function shootSites(g, sp) {
+    const { aHeart: h, aWind: w, position: p, aOff: o, aCol: c2, normal: n6 } = g.attributes;
+    const start2 = g.userData.woodVerts, list2 = [], lines2 = centreLines(g);
+    const mean = [0.63, 0.79, 0.39, 0.67, 0.5, 0.53, 0.32][sp], rgb3 = SPECIES[sp].leaf;
+    const side4 = V7(), axis = V7(), envelope = V7(), temp = V7();
+    for (let i = start2; i < p.count; i += 4) {
+      side4.fromBufferAttribute(o, i + 1).sub(temp.fromBufferAttribute(o, i));
+      axis.fromBufferAttribute(h, i).multiplyScalar(2);
+      if (side4.lengthSq() < 3e-3 || axis.lengthSq() < 3e-3) continue;
+      const size3 = axis.length();
+      axis.normalize();
+      side4.addScaledVector(axis, -side4.dot(axis));
+      if (side4.lengthSq() < 1e-3) continue;
+      side4.normalize();
+      envelope.set(0, 0, 0);
+      for (let j = i; j < i + 4; j++) envelope.add(temp.fromBufferAttribute(n6, j));
+      envelope.normalize();
+      const gain = keep(c2.getY(i) / (0.9 * mean), 0.29, 1.92);
+      list2.push({
+        x: p.getX(i),
+        y: p.getY(i),
+        z: p.getZ(i),
+        socket: graft(lines2, p.getX(i), p.getY(i), p.getZ(i)),
+        u: h.getX(i),
+        v: h.getY(i),
+        w: h.getZ(i),
+        side: side4.clone(),
+        axis: axis.clone(),
+        envelope: envelope.clone(),
+        size: size3,
+        sway: w.getX(i),
+        gain,
+        colour: rgb3.map((a) => a * gain)
+      });
+    }
+    return list2;
+  }
+  var BranchFrame = class {
+    constructor() {
+      this.M = new Ht();
+      this.basis = new Wt();
+      this.point = V7();
+      this.root = V7();
+      this.end = V7();
+      this.shift = V7();
+    }
+    set(m, k, sp, list2) {
+      this.type = sp;
+      this.sites = list2;
+      this.seed = m.geometry.attributes.aInst.getX(k);
+      const M2 = this.M.fromArray(m.instanceMatrix.array, k * 16);
+      this.phase = M2.elements[12] * 0.011 + M2.elements[14] * 7e-3;
+      M2.premultiply(m.matrixWorld);
+      const b2 = M2.elements;
+      const x2 = Math.hypot(b2[0], b2[1], b2[2]), y2 = Math.hypot(b2[4], b2[5], b2[6]), z = Math.hypot(b2[8], b2[9], b2[10]);
+      if (Math.min(x2, y2, z) < 0.01) return false;
+      const g = this.g = Math.min(Math.sqrt(x2 * y2), 1.25 * Math.min(x2, y2));
+      this.mx = g / x2;
+      this.my = g / y2;
+      this.mz = g / z;
+      this.height = y2;
+      this.basis.set(b2[0] / x2, b2[4] / y2, b2[8] / z, b2[1] / x2, b2[5] / y2, b2[9] / z, b2[2] / x2, b2[6] / y2, b2[10] / z);
+      return true;
+    }
+    location(a) {
+      return this.point.set(a.x + a.u * this.mx, a.y + a.v * this.my, a.z + a.w * this.mz).applyMatrix4(this.M);
+    }
+    write(a, index3, out, offset4, day) {
+      const p = this.location(a);
+      const frame4 = this.basis, scale3 = a.size * keep(this.g, 0.74, 1.33);
+      out[offset4] = p.x;
+      out[offset4 + 1] = p.y;
+      out[offset4 + 2] = p.z;
+      out[offset4 + 3] = this.type;
+      const { line: { root, end: end2 }, t } = a.socket, H3 = SPECIES[this.type].H;
+      const s0 = Math.pow(Math.max(0, root.y) / H3, 1.5), s1 = Math.pow(Math.max(0, end2.y) / H3, 1.5);
+      bendWood(this.root, root, this.seed, s0, day, this.type);
+      bendWood(this.end, end2, this.seed, s1, day, this.type);
+      this.root.lerp(this.end, t).applyMatrix4(this.M).sub(p).toArray(out, offset4 + 20);
+      out[offset4 + 23] = (s0 + (s1 - s0) * t) * this.height * 0.1;
+      bendWood(this.shift, a, this.seed, a.sway, day, this.type);
+      this.shift.x += a.u * this.mx;
+      this.shift.y += a.v * this.my;
+      this.shift.z += a.w * this.mz;
+      this.shift.applyMatrix4(this.M).sub(p).toArray(out, offset4 + 24);
+      out[offset4 + 27] = this.phase;
+      p.copy(a.side).applyMatrix3(frame4).multiplyScalar(scale3).toArray(out, offset4 + 4);
+      out[offset4 + 7] = a.sway * this.height * 0.1;
+      p.copy(a.axis).applyMatrix3(frame4).multiplyScalar(scale3).toArray(out, offset4 + 8);
+      out[offset4 + 11] = (index3 * 0.61803399 + this.seed) % 1;
+      p.copy(a.envelope).applyMatrix3(frame4).toArray(out, offset4 + 12);
+      out[offset4 + 15] = a.gain;
+      out[offset4 + 16] = a.colour[0];
+      out[offset4 + 17] = a.colour[1];
+      out[offset4 + 18] = a.colour[2];
+      out[offset4 + 19] = this.seed;
+    }
+  };
+  var ShootBatch = class {
+    constructor(t) {
+      const tier = t.game.qualityName;
+      this.limit = tier === "high" ? 1620 : tier === "med" ? 1024 : 460;
+      this.radius = tier === "high" ? 29 : tier === "med" ? 24 : 16;
+      this.edge = t.leafMat.fine.uniforms.uShootEdge;
+      this.terrain = t;
+      this.origin = V7();
+      this.rotation = new ke();
+      this.frames = [];
+      this.sites = [];
+      this.sources = [];
+      this.versions = [];
+      this.counts = [];
+      this.bins = Array.from({ length: Math.ceil((this.radius + travel) / step3) }, () => []);
+    }
+    setup() {
+      const t = this.terrain;
+      const g = greenShoot();
+      const data = this.data = new Zh(new Float32Array(this.limit * stride4), stride4);
+      data.setUsage(Zm);
+      for (let i = 0; i < names.length; i++) g.setAttribute(names[i], new Wi(data, 4, i * 4));
+      g.instanceCount = 0;
+      const mat = new Rn({
+        vertexShader: SHOOT_VS,
+        fragmentShader: SHOOT_FS,
+        defines: t.defines,
+        side: Bn,
+        alphaToCoverage: true,
+        uniforms: { ...t.U, uBlades: { value: blades() }, uShootEdge: this.edge }
+      });
+      const m = this.mesh = new Ce(g, mat);
+      m.frustumCulled = false;
+      m.matrixAutoUpdate = false;
+      m.visible = false;
+      t.scene.add(m);
+    }
+    clear() {
+      this.edge.value = 0;
+      this.valid = false;
+      this.sources.length = 0;
+      if (this.mesh) {
+        this.mesh.visible = false;
+        this.mesh.geometry.instanceCount = 0;
+      }
+    }
+    // A stationary camera can still acquire or lose entire groves as the
+    // worker finishes. An instance buffer also shrinks without a write
+    // when its visible trees are a prefix of the previous set.
+    sameTrees(tiles) {
+      const { sources: sources2, versions, counts } = this;
+      let n6 = 0, same = true;
+      for (const tile2 of tiles) {
+        if (!tile2.near || !tile2.nm || tile2.kind !== "trees") continue;
+        for (const m of tile2.nm) {
+          const { lod, species, want } = m.userData;
+          if (lod !== "fine" || !want || species > 6 || !m.count) continue;
+          const v2 = m.instanceMatrix.version;
+          if (sources2[n6] !== m || versions[n6] !== v2 || counts[n6] !== m.count) {
+            sources2[n6] = m;
+            versions[n6] = v2;
+            counts[n6] = m.count;
+            same = false;
+          }
+          n6++;
+        }
+      }
+      if (sources2.length !== n6) {
+        sources2.length = n6;
+        same = false;
+      }
+      return same;
+    }
+    easeReach() {
+      const goal = this.goal, edge8 = this.edge;
+      edge8.value = Math.abs(goal - edge8.value) < 0.03 ? goal : Math.min(goal + 0.8, edge8.value + 0.18 * (goal - edge8.value));
+    }
+    fill(tiles, camC) {
+      var _a8;
+      const t = this.terrain, g = t.game, camera = g.camera;
+      if (!g.twigsReady || t.U.uSunCol.value.x <= 0.06 || t.U.uWinter.value > 0.01 || g.player?.camInTunnel || !camera?.isPerspectiveCamera) {
+        if (this.valid) this.clear();
+        return;
+      }
+      const o = this.origin, dx3 = o.x - camC[0], dy3 = o.y - camC[1], dz = o.z - camC[2];
+      const lens3 = camera.projectionMatrix.elements;
+      const light3 = ramp(0.06, 0.22, t.U.uSunCol.value.x);
+      if (this.sameTrees(tiles) && this.valid && dx3 * dx3 + dy3 * dy3 + dz * dz < travel * travel && this.ox === lens3[8] && this.oy === lens3[9] && Math.abs(light3 - this.day) < 0.012 && this.stop === t.relocated && this.fx === lens3[0] && this.fy === lens3[5] && Math.abs(this.rotation.dot(camera.quaternion)) > 0.9996 && t.frame - this.at < 24) {
+        this.easeReach();
+        if (this.mesh) {
+          this.mesh.matrix.makeTranslation(dx3, dy3, dz);
+          this.mesh.matrixWorld.copy(this.mesh.matrix);
+        }
+        return;
+      }
+      const carry = this.valid && this.stop === t.relocated && dx3 * dx3 + dy3 * dy3 + dz * dz < 9 && Math.abs(this.rotation.dot(camera.quaternion)) > 0.97;
+      this.valid = true;
+      o.fromArray(camC);
+      this.rotation.copy(camera.quaternion);
+      this.stop = t.relocated;
+      this.at = t.frame;
+      this.day = light3;
+      const ox2 = this.ox = lens3[8], oy2 = this.oy = lens3[9];
+      const fx3 = this.fx = lens3[0], fy2 = this.fy = lens3[5];
+      const c2 = camera.matrixWorldInverse.elements;
+      const px3 = Math.hypot(1 + Math.abs(ox2), fx3), py2 = Math.hypot(1 + Math.abs(oy2), fy2);
+      const { frames, bins: bins2 } = this;
+      let count = 0;
+      for (const bin2 of bins2) bin2.length = 0;
+      const max2 = bins2.length * step3;
+      for (const m of this.sources) {
+        const sp = m.userData.species;
+        const list2 = (_a8 = this.sites)[sp] ?? (_a8[sp] = shootSites(t.leafGeos.fine[sp], sp));
+        const species = SPECIES[sp];
+        for (let k = 0; k < m.count; k++) {
+          const f3 = frames[count] ?? (frames[count] = new BranchFrame());
+          if (!f3.set(m, k, sp, list2)) continue;
+          const b2 = f3.M.elements, half4 = 0.5 * species.H;
+          const xc2 = b2[12] + half4 * b2[4], yc2 = b2[13] + half4 * b2[5], zc2 = b2[14] + half4 * b2[6];
+          const bound2 = max2 + half4 * f3.height + (species.R + 1.7) * f3.g / f3.mx;
+          if (xc2 * xc2 + yc2 * yc2 + zc2 * zc2 > bound2 * bound2) continue;
+          const key5 = count++ * 4096;
+          for (let i = 0; i < list2.length; i++) {
+            const { x: x2, y: y2, z } = f3.location(list2[i]);
+            const d2 = x2 * x2 + y2 * y2 + z * z;
+            if (d2 >= max2 * max2) continue;
+            const Z2 = c2[2] * x2 + c2[6] * y2 + c2[10] * z;
+            const d = Math.sqrt(d2), slack = 2.7 + 0.067 * d;
+            if (Z2 > slack || Math.abs(fx3 * (c2[0] * x2 + c2[4] * y2 + c2[8] * z) + ox2 * Z2) + Z2 > slack * px3 || Math.abs(fy2 * (c2[1] * x2 + c2[5] * y2 + c2[9] * z) + oy2 * Z2) + Z2 > slack * py2) continue;
+            bins2[Math.floor(d / step3)].push(key5 + i);
+          }
+        }
+      }
+      let n6 = 0, end2 = 0;
+      while (end2 < bins2.length && n6 + bins2[end2].length <= this.limit) n6 += bins2[end2++].length;
+      const range3 = Math.min(this.radius, end2 * step3 - travel);
+      this.goal = n6 && range3 > 2 ? range3 : 0;
+      if (!carry || !this.edge.value || !this.goal) this.edge.value = this.goal;
+      else this.easeReach();
+      if (!this.edge.value) {
+        if (this.mesh) {
+          this.mesh.visible = false;
+          this.mesh.geometry.instanceCount = 0;
+        }
+        return;
+      }
+      if (!this.mesh) this.setup();
+      const { data, mesh } = this;
+      let j = 0;
+      for (let k = 0; k < end2; k++) for (const packed2 of bins2[k]) {
+        const f3 = frames[packed2 >> 12], i = packed2 & 4095;
+        f3.write(f3.sites[i], i, data.array, j++ * stride4, light3);
+      }
+      mesh.matrix.identity();
+      mesh.matrixWorld.identity();
+      mesh.geometry.instanceCount = n6;
+      data.clearUpdateRanges();
+      data.addUpdateRange(0, n6 * stride4);
+      data.needsUpdate = true;
+    }
+    passVisibility(near2) {
+      if (this.mesh) this.mesh.visible = near2 && this.mesh.geometry.instanceCount > 0;
+    }
+  };
 
   // src/facade_instances.js
   var FOUND2 = [0.5, 0.45, 0.35, 0.6, 0.1, 0.2, 0.4, 0.2, 0.15, 0.6, 0.5, 0.3, 0, 0.15, 0.7, 0.6];
@@ -52699,24 +53592,24 @@ void main() {
     return Math.hypot(ex2, Math.max(0, dy3 - RS5 / 2));
   }
   function farGeometry(src) {
-    const P5 = src.attributes.position, N4 = src.attributes.normal, A2 = src.attributes.aPart, I = src.index;
+    const P5 = src.attributes.position, N5 = src.attributes.normal, A2 = src.attributes.aPart, I = src.index;
     const pos = [], nor = [], prt = [], idx = [], seen = /* @__PURE__ */ new Map();
     const vert2 = (i) => {
-      const key5 = [P5.getX(i), P5.getY(i), P5.getZ(i), N4.getX(i), N4.getY(i), N4.getZ(i), A2.getX(i)].map((v2) => v2.toFixed(4)).join(",");
+      const key5 = [P5.getX(i), P5.getY(i), P5.getZ(i), N5.getX(i), N5.getY(i), N5.getZ(i), A2.getX(i)].map((v2) => v2.toFixed(4)).join(",");
       let j = seen.get(key5);
       if (j === void 0) {
         j = pos.length / 3;
         seen.set(key5, j);
         pos.push(P5.getX(i), P5.getY(i), P5.getZ(i));
-        nor.push(N4.getX(i), N4.getY(i), N4.getZ(i));
+        nor.push(N5.getX(i), N5.getY(i), N5.getZ(i));
         prt.push(A2.getX(i));
       }
       return j;
     };
     for (let t = 0; t < I.count; t += 3) {
       const a = I.getX(t), b2 = I.getX(t + 1), c2 = I.getX(t + 2);
-      if (A2.getX(a) > 1.5 && Math.abs(N4.getY(a)) > 0.5) continue;
-      if (A2.getX(a) > 1.5 && (N4.getX(a) < 0 || N4.getZ(a) < 0)) continue;
+      if (A2.getX(a) > 1.5 && Math.abs(N5.getY(a)) > 0.5) continue;
+      if (A2.getX(a) > 1.5 && (N5.getX(a) < 0 || N5.getZ(a) < 0)) continue;
       idx.push(vert2(a), vert2(b2), vert2(c2));
     }
     const g = new Yt();
@@ -52922,8 +53815,8 @@ void main() {
     build(r, c2, split) {
       this.serial++;
       const B2 = r.B, X5 = r.X, x02 = r.rx * RS5 - PAD, y02 = r.ry * RS5 - PAD, nC = CLASS_UP.length, sz = CH / split;
-      const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step6 = CH / sectors;
-      const cell7 = (x2) => Math.min(sectors - 1, Math.max(0, Math.floor(x2 / step6)));
+      const sectors = split * (c2.n > 2300 * split * split ? 2 : 1), step7 = CH / sectors;
+      const cell7 = (x2) => Math.min(sectors - 1, Math.max(0, Math.floor(x2 / step7)));
       const q = new Uint8Array(c2.n), k = new Uint8Array(c2.n), cnt = new Uint32Array(sectors * sectors * nC);
       const cx0 = r.rx * RS5 + (c2.ci & 3) * CH, cy0 = r.ry * RS5 + (c2.ci >> 2) * CH;
       let j = 0;
@@ -53086,11 +53979,11 @@ void main() {
   var lattice = ROOT / 16;
   var hullRows = Array.from({ length: NY * 16 + 1 }, (_, i) => cyl(0, i * lattice, 0, new Float64Array(3)));
   function coarseDistance(level3, ix2, iy2, eye2) {
-    const stride6 = 4 >> level3;
+    const stride7 = 4 >> level3;
     let dx3 = Infinity, rho2 = Infinity;
     for (let k = 0; k < 5; k++) {
-      const x2 = (ix2 * 4 + k) * stride6 * lattice - L / 2;
-      const row = hullRows[(iy2 * 4 + k) * stride6];
+      const x2 = (ix2 * 4 + k) * stride7 * lattice - L / 2;
+      const row = hullRows[(iy2 * 4 + k) * stride7];
       const y2 = row[1] - eye2[1], z = row[2] - eye2[2];
       dx3 = Math.min(dx3, Math.abs(x2 - eye2[0]));
       rho2 = Math.min(rho2, y2 * y2 + z * z);
@@ -53158,22 +54051,22 @@ void main() {
     index3.needsUpdate = true;
   }
   var LAMP_H = { 9: 8.6, 11: 4.82, 12: 4.82, 13: 4.82, 14: 4.4, 15: 5.38 };
-  function gridIndex(N4) {
-    const N1 = N4 + 1, base3 = N1 * N1, idx = [];
-    for (let j = 0; j < N4; j++) for (let i = 0; i < N4; i++) {
+  function gridIndex(N5) {
+    const N1 = N5 + 1, base3 = N1 * N1, idx = [];
+    for (let j = 0; j < N5; j++) for (let i = 0; i < N5; i++) {
       const a = j * N1 + i, b2 = a + 1, c2 = a + N1, d = c2 + 1;
       idx.push(a, b2, c2, b2, d, c2);
     }
     const strip = (edgeAt2, skirtAt) => {
-      for (let k = 0; k < N4; k++) {
+      for (let k = 0; k < N5; k++) {
         const a = edgeAt2(k), b2 = edgeAt2(k + 1), c2 = skirtAt(k), d = skirtAt(k + 1);
         idx.push(a, b2, c2, b2, d, c2, a, c2, b2, b2, c2, d);
       }
     };
     strip((k) => k, (k) => base3 + k);
-    strip((k) => N4 * N1 + k, (k) => base3 + N1 + k);
+    strip((k) => N5 * N1 + k, (k) => base3 + N1 + k);
     strip((k) => k * N1, (k) => base3 + 2 * N1 + k);
-    strip((k) => k * N1 + N4, (k) => base3 + 3 * N1 + k);
+    strip((k) => k * N1 + N5, (k) => base3 + 3 * N1 + k);
     return new me(new Uint16Array(idx), 1);
   }
   var SIGN_ABBR = {
@@ -54132,11 +55025,11 @@ void main() {
     keyOf(level3, ix2, iy2) {
       return level3 <= 8 ? level3 * 4194304 + iy2 * 2048 + ix2 : level3 + "/" + ix2 + "/" + iy2;
     }
-    index(N4) {
-      let a = this.indexCache.get(N4);
+    index(N5) {
+      let a = this.indexCache.get(N5);
       if (!a) {
-        a = gridIndex(N4);
-        this.indexCache.set(N4, a);
+        a = gridIndex(N5);
+        this.indexCache.set(N5, a);
       }
       return a;
     }
@@ -54796,7 +55689,7 @@ void main() {
         const CC = [[-1, 0, 0], [0.03, 0.045, 0.06], [0.02, 0.02, 0.022], [0.015, 0.015, 0.017], [0.36, 0.37, 0.39], [-2, 0, 0], [-3, 0, 0], [0.55, 0.55, 0.52], [0.035, 0.035, 0.038]];
         const one = (variant, far, style = -1) => {
           const m = style >= 0 ? fleetCar(style) : far ? carFarMesh(variant) : roadCar(variant);
-          const at5 = /* @__PURE__ */ new Map(), P5 = [], N4 = [], c2 = [], idx = new Uint16Array(m.n);
+          const at5 = /* @__PURE__ */ new Map(), P5 = [], N5 = [], c2 = [], idx = new Uint16Array(m.n);
           let lens3 = 0;
           for (let i = 0; i < m.n; i++) {
             let cc2 = m.mat[i] === CM.PLATE ? plateUV(m, i) : CC[m.mat[i]];
@@ -54810,14 +55703,14 @@ void main() {
               j = P5.length / 3;
               at5.set(k, j);
               P5.push(m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2]);
-              N4.push(m.nor[i * 3], m.nor[i * 3 + 1], m.nor[i * 3 + 2]);
+              N5.push(m.nor[i * 3], m.nor[i * 3 + 1], m.nor[i * 3 + 2]);
               c2.push(cc2[0], cc2[1], cc2[2]);
             }
             idx[i] = j;
           }
           const g = new Yt();
           g.setAttribute("position", new me(new Float32Array(P5), 3));
-          g.setAttribute("normal", new me(new Float32Array(N4), 3));
+          g.setAttribute("normal", new me(new Float32Array(N5), 3));
           g.setAttribute("aCol", new me(new Float32Array(c2), 3));
           g.setIndex(new me(idx, 1));
           if (style >= 0) orderPanes(g, m);
@@ -55533,6 +56426,9 @@ void main() {
           this.leafMat.bough = tw("LOD_BOUGH");
           this.shrubMat = tw("LOD_HI", { UNDER: 1 });
           this.U.uFine.value.set(f3 * 0.78, f3);
+          this.leafMat.fine.uniforms.uShootEdge = { value: 0 };
+          if (this.game.shootDetail && !this.game.touch && !this.game.software)
+            this.shoots = new ShootBatch(this);
         }
         this.underMat = new Rn({ vertexShader: TREE_VS, fragmentShader: TREE_FS, defines: Object.assign({ LOD_HI: 1, UNDER: 1 }, this.defines), side: Bn, uniforms: Object.assign({}, this.U), alphaToCoverage: true });
         this.U.uVegBand.value.set(this.leafR - 80, this.leafR - 30, q.treeR, 0);
@@ -55601,7 +56497,7 @@ void main() {
     // of its highway guide signs (feat.js exitSigns), bigger and with no border.  The names come with the page (main.js
     // names); a tile made before they arrive keeps blank blades.
     nameAtlas(list2) {
-      const W6 = 256, H3 = 40, n6 = list2.length, names = this.game.names;
+      const W6 = 256, H3 = 40, n6 = list2.length, names2 = this.game.names;
       const cv2 = document.createElement("canvas");
       cv2.width = W6;
       cv2.height = H3 * n6;
@@ -55617,7 +56513,7 @@ void main() {
         const r = list2[k];
         if (!r.big) g.strokeRect(4, H3 * k + 4, W6 - 8, H3 - 8);
         g.font = "bold " + (r.big ? 31 : 27) + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
-        const txt = r.text !== void 0 ? r.text : names ? signText(names[r.name] || "") : "";
+        const txt = r.text !== void 0 ? r.text : names2 ? signText(names2[r.name] || "") : "";
         if (!txt) continue;
         const sx3 = r.wide || 1, w = g.measureText(txt).width * sx3, maxW = W6 - 22;
         g.save();
@@ -55721,6 +56617,7 @@ void main() {
         this.prepareBlocks(g.northVisit, q.bldR);
       const vis = this.visScatter;
       vis.length = 0;
+      const twigView = g.twigsReady && this.U.uSunCol.value.x > 0.06 && g.camera?.isPerspectiveCamera ? (this.crownView ?? (this.crownView = new CrownView())).update(g.camera) : null;
       const snowy = !!this.lush?.trees && this.U.uWinter.value > 0.5 && this.U.uSunCol.value.x > 0.06;
       if (snowy && !this.forkRequest) requestWinter(this);
       if (!this.woodRequest && this.lush?.clumps && this.U.uSunCol.value.x > 0.06 && (this.game.compactBoughs ? this.game.boughsReady : this.game.twigsReady)) requestWood(this);
@@ -55840,7 +56737,7 @@ void main() {
               if (near2) {
                 const hi3 = t.d - t.rad < this.U.uLod.value.y + 14;
                 this._cam.set(camC[0] - t.center[0], camC[1] - t.center[1], camC[2] - t.center[2]).applyMatrix4(this._inv.copy(t.basis).transpose());
-                this.nearFill(t, this._cam);
+                this.nearFill(t, this._cam, twigView);
                 const day = this.U.uSunCol.value.x > 0.06, fine2 = day && !!this.game.twigsReady;
                 for (const m of t.nm) {
                   m.geometry.setDrawRange(0, day ? Infinity : m.userData.nightIndexCount);
@@ -55874,6 +56771,7 @@ void main() {
           }
         }
       }
+      this.shoots?.fill(vis, camC);
       if (this.drivewayFleet) this.drivewayFleet.fill(vis, this.U.uSunCol.value.x > 0.06);
       if (this.gardens) this.gardens.fill(vis);
       this.drystone?.fill(vis);
@@ -55955,6 +56853,7 @@ void main() {
     // The frame is drawn in two depth ranges that overlap between the split and nearFar.  A tile of trees or buildings
     // lying wholly inside the near range is left out of the far pass, so it is drawn once and not twice.
     passVisibility(nearPass, nearFar) {
+      this.shoots?.passVisibility(nearPass);
       this.game?.roadCabins?.passVisibility(nearPass);
       this.hardware?.passVisibility(nearPass);
       this.lanterns?.passVisibility(nearPass);
@@ -56078,10 +56977,15 @@ void main() {
     // TREE_POS tests distance to the origin, including for shadow
     // casters. Keep all of each fade plus 4 m of camera travel and 1 m
     // for rounding. The unsplit shadow path has no outer mid cutoff.
-    nearFill(t, cam) {
+    nearFill(t, cam, view = null) {
       const lod = this.U.uLod.value, band6 = this.U.uVegBand.value, split = this.game.shadowSplit !== false;
-      if (t.fillAt && t.fillSplit === split && t.fillLo === lod.x && t.fillHi === lod.y && t.fillStart === band6.x && t.fillEnd === band6.y && t.fillAt.distanceToSquared(cam) < 16) return;
-      t.fillAt = (t.fillAt || new C()).copy(cam);
+      const turn2 = view?.version || 0;
+      const same = t.fillAt && t.fillSplit === split && t.fillLo === lod.x && t.fillHi === lod.y && t.fillStart === band6.x && t.fillEnd === band6.y && t.fillAt.distanceToSquared(cam) < 16;
+      if (same && t.fillTurn === turn2) return;
+      if (same) cam = t.fillAt;
+      else t.fillAt = (t.fillAt || new C()).copy(cam);
+      t.fillTurn = turn2;
+      if (view) view.tile(t.basis);
       t.fillSplit = split;
       t.fillLo = lod.x;
       t.fillHi = lod.y;
@@ -56090,17 +56994,21 @@ void main() {
       const src = t.mesh.instanceMatrix.array, inst = t.inst, order = this._order || (this._order = []);
       for (const m of t.nm) {
         const { list: list2, drawn, lod: level3 } = m.userData, hi3 = level3 !== "mid" && level3 !== "bough", fine2 = level3 === "fine", leafy = level3 === "leafy", near2 = fine2 || leafy ? this.U.uFine.value : null;
+        const colour = near2 || level3 === "bough";
+        if (same && !colour) continue;
+        const trim4 = view && colour;
         order.length = 0;
         for (let j = 0; j < list2.length; j++) {
           const i = list2[j], p = i * 16;
           const dx3 = src[p + 12] - cam.x, dy3 = src[p + 13] - cam.y, dz = src[p + 14] - cam.z, d2 = dx3 * dx3 + dy3 * dy3 + dz * dz;
           const f3 = inst[i * 4] * 7.77 + 0.31, h = f3 - Math.floor(f3), wrap3 = h < 1e-3 || h > 0.999;
           const inner = lod.x + h * (lod.y - lod.x);
-          const turn2 = near2 ? near2.x + h * (near2.y - near2.x) : 0;
-          const outer2 = fine2 ? (wrap3 ? near2.y : turn2) + 13 : hi3 ? (wrap3 ? lod.y : inner) + 15 : (wrap3 ? band6.y : band6.x + h * (band6.y - band6.x)) + 29;
-          if (leafy && d2 < Math.max(0, (wrap3 ? near2.x : turn2) - 13) ** 2) continue;
+          const turn3 = near2 ? near2.x + h * (near2.y - near2.x) : 0;
+          const outer2 = fine2 ? (wrap3 ? near2.y : turn3) + 13 : hi3 ? (wrap3 ? lod.y : inner) + 15 : (wrap3 ? band6.y : band6.x + h * (band6.y - band6.x)) + 29;
+          if (leafy && d2 < Math.max(0, (wrap3 ? near2.x : turn3) - 13) ** 2) continue;
           if ((hi3 || split) && d2 > outer2 * outer2) continue;
           if (!hi3 && d2 < Math.max(0, (wrap3 ? lod.x : inner) - 15) ** 2) continue;
+          if (trim4 && !view.includes(src, p, SPECIES[m.userData.species], dx3, dy3, dz)) continue;
           order.push(hi3 ? Math.floor(d2) * t.n + i : i);
         }
         if (hi3) order.sort((a, b2) => a - b2);
@@ -58285,9 +59193,9 @@ vec3 clockFace(vec2 p,float footprint){
       c2.textAlign = "left";
       c2.textBaseline = "alphabetic";
       const m = c2.measureText("H"), w = [...text3].map((ch) => c2.measureText(ch).width);
-      const step6 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing4;
+      const step7 = w.reduce((a, b2) => a + b2, 0) + (w.length - 1) * spacing4;
       c2.translate(x2, 140 * row + 69 + height2 * 0.5);
-      c2.scale(width4 / step6, height2 / m.actualBoundingBoxAscent);
+      c2.scale(width4 / step7, height2 / m.actualBoundingBoxAscent);
       for (const [i, ch] of [...text3].entries()) {
         c2.fillText(ch, 0, 0);
         c2.translate(w[i] + spacing4, 0);
@@ -58627,7 +59535,7 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
     return panels.map(([i, j, pixels], slot3) => {
       const w = wall2(site3.corners[i], site3.corners[j]);
       const tangent2 = vec2().set(w.tx, 0, 0).addScaledVector(north10, w.ty);
-      const normal4 = vec2().crossVectors(tangent2, up8);
+      const normal5 = vec2().crossVectors(tangent2, up8);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
       const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north10, cy2).addScaledVector(up8, centreZ);
       const span10 = w.w + 1.4;
@@ -58640,7 +59548,7 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       const box4 = new Be();
       for (const a of [-1, 1]) for (const b2 of [-1, 1])
         box4.expandByPoint(origin5.clone().addScaledVector(half4, a).addScaledVector(size3, b2));
-      return { tangent: tangent2, normal: normal4, up: up8, origin: origin5, span: span10, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
+      return { tangent: tangent2, normal: normal5, up: up8, origin: origin5, span: span10, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
     });
   }
   function glassProjection(matrix3, face4, centre3, d) {
@@ -58709,8 +59617,8 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       let changed = false;
       try {
         for (const face4 of this.facets) {
-          const { normal: normal4, origin: origin5, slot: slot3 } = face4;
-          const d = -normal4.dot(centre3) - normal4.dot(origin5);
+          const { normal: normal5, origin: origin5, slot: slot3 } = face4;
+          const d = -normal5.dot(centre3) - normal5.dot(origin5);
           if (d < 1.2 || !this.frustum.intersectsBox(this.bounds.copy(face4.box).translate(centre3))) continue;
           weight3.setComponent(slot3, smoothstep(1.2, 4, d) * strength);
           if (face4.last >= 0 && t >= face4.last && t - face4.last < 0.38 && Math.abs(hr2 - face4.hour) < 0.011 && face4.season === season && face4.eye.distanceToSquared(centre3) < (0.024 + d * 52e-5) ** 2) continue;
@@ -58728,7 +59636,7 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
           const cam = this.camera, rt = this.target;
           glassProjection(cam.projectionMatrix, face4, centre3, d);
           cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-          this.virtual.copy(normal4).multiplyScalar(-2 * d);
+          this.virtual.copy(normal5).multiplyScalar(-2 * d);
           rt.viewport.set(face4.offset * this.scale, 0, face4.pixels * this.scale, rt.height);
           rt.scissor.copy(rt.viewport);
           r.setRenderTarget(rt);
@@ -60473,8 +61381,8 @@ void main(){
       for (let j = 0; j < n6; j++) {
         const p = page + 12 * (start2 + j);
         const u = x2(p), v2 = y2(p), dx3 = x2(p + 4) - u, dy3 = y2(p + 4) - v2;
-        const walk2 = dec(data[p + 9]), line6 = dec(data[p + 8]);
-        const r = (halfWidths[walk2] || (line6 === 4 ? 0.574 : 0.18)) + 0.088;
+        const walk2 = dec(data[p + 9]), line7 = dec(data[p + 8]);
+        const r = (halfWidths[walk2] || (line7 === 4 ? 0.574 : 0.18)) + 0.088;
         list2.push({ x: u, y: v2, dx: dx3, dy: dy3, inv: 1 / Math.max(1e-5, dx3 * dx3 + dy3 * dy3), radius2: r * r });
       }
       grid3.set(i / 4, list2);
@@ -60719,7 +61627,7 @@ void main(){
       c2.fillStyle = color;
       c2.fillText(s31, x3, y2, width4);
     };
-    const line6 = (p, col, width4 = 1.2) => {
+    const line7 = (p, col, width4 = 1.2) => {
       c2.strokeStyle = col;
       c2.lineWidth = width4;
       c2.beginPath();
@@ -60749,13 +61657,13 @@ void main(){
       fill2(81, 131, 266, 5, white3);
       for (let x3 = 99; x3 < 343; x3 += 16) fill2(x3, 129, 7, 8, navy3);
       for (const [x3, h] of [[123, 62], [212, 51], [308, 59]]) {
-        line6([[x3 - 5, h], [x3, 129]], navy3, 3.3);
-        for (let i = 1; i < 4; i++) line6([[x3 - 13 - 8 * i, h + 15 * i], [x3 + 8 + 8 * i, h + 15 * i]], navy3, 3.4);
-        for (const t of [-1, 1]) line6([[x3 + 41 * t, 124], [x3 - 5, h], [x3 + 18 * t, 124]], navy3);
+        line7([[x3 - 5, h], [x3, 129]], navy3, 3.3);
+        for (let i = 1; i < 4; i++) line7([[x3 - 13 - 8 * i, h + 15 * i], [x3 + 8 + 8 * i, h + 15 * i]], navy3, 3.4);
+        for (const t of [-1, 1]) line7([[x3 + 41 * t, 124], [x3 - 5, h], [x3 + 18 * t, 124]], navy3);
       }
-      line6([[124, 62], [307, 59], [412, 106], [349, 124]], navy3);
-      line6([[124, 69], [307, 67], [398, 110], [367, 119]], navy3);
-      line6([[353, 124], [414, 106]], navy3, 3.1);
+      line7([[124, 62], [307, 59], [412, 106], [349, 124]], navy3);
+      line7([[124, 69], [307, 67], [398, 110], [367, 119]], navy3);
+      line7([[353, 124], [414, 106]], navy3, 3.1);
       shape([[124, 64], [87, 61], [86, 78], [123, 81]], red3);
     } else {
       fill2(116, 111, 227, 14, blue4);
@@ -60765,10 +61673,10 @@ void main(){
       fill2(269, 93, 32, 12, blue4);
       for (const [x3, y2, d] of [[48, 112, -1], [91, 106, -1], [341, 104, 1], [385, 100, 1]]) {
         fill2(x3, y2, 24, 14, blue4);
-        line6([[x3 + 13, y2 + 6], [x3 + 13 + 32 * d, y2 - 5]], navy3, 4.3);
+        line7([[x3 + 13, y2 + 6], [x3 + 13 + 32 * d, y2 - 5]], navy3, 4.3);
       }
-      line6([[250, 107], [261, 61], [268, 105], [250, 107]], navy3, 4);
-      line6([[38, 114], [261, 61], [391, 99]], navy3);
+      line7([[250, 107], [261, 61], [268, 105], [250, 107]], navy3, 4);
+      line7([[38, 114], [261, 61], [391, 99]], navy3);
       fill2(249, 57, 23, 8, blue4);
       fill2(239, 77, 44, 4, blue4);
       text3("793", "bold 14px Arial,sans-serif", 455, 124, cream);
@@ -61515,12 +62423,12 @@ void main(){
     c2.textAlign = "center";
     c2.textBaseline = "middle";
     c2.scale(scale3, scale3);
-    for (const [i, [span10, line6, font]] of rows4.entries()) {
+    for (const [i, [span10, line7, font]] of rows4.entries()) {
       c2.save();
       c2.font = "bold 81px " + (font || "Georgia");
       c2.translate(span10 * 0.5, rowHeight * (i + 0.544));
-      c2.scale((span10 - 24) / c2.measureText(line6).width, 1);
-      c2.fillText(line6, 0, 0);
+      c2.scale((span10 - 24) / c2.measureText(line7).width, 1);
+      c2.fillText(line7, 0, 0);
       c2.restore();
     }
     const src = c2.getImageData(0, 0, w, h).data, ink6 = new Uint8Array(w * h);
@@ -62950,12 +63858,12 @@ void main(){
   var scoreCard = panels2.length;
   function parkPrint() {
     const page2 = document.createElement("canvas");
-    const N4 = 2048;
-    page2.width = page2.height = N4;
+    const N5 = 2048;
+    page2.width = page2.height = N5;
     const c2 = page2.getContext("2d", { alpha: false });
     const board3 = "#23614e", tan = "#faedcb", white9 = "#fcfaf0", navy5 = "#122841", red7 = "#c12c39";
     c2.fillStyle = board3;
-    c2.fillRect(0, 0, N4, N4);
+    c2.fillRect(0, 0, N5, N5);
     const box4 = (x2, y2, w, h, col) => {
       c2.fillStyle = col;
       c2.fillRect(x2, y2, w, h);
@@ -63007,10 +63915,10 @@ void main(){
             box4(x2 - 22, 62 + 71 * j, 44, 62, (i + j) % 3 === 0 ? "#225547" : "#1e5142");
             box4(x2 - 4, 64 + 71 * j, 8, 2, "#889974");
             if (live) {
-              const line6 = j ? after ? "0120001  480" : "012000   370" : "1000200  361";
-              if (line6[i] !== " ") {
-                text3(line6[i], x2 + 1, 100 + 71 * j, 52, 39, "#153e37");
-                text3(line6[i], x2, 98 + 71 * j, 52, 39, i === 9 ? tan : white9);
+              const line7 = j ? after ? "0120001  480" : "012000   370" : "1000200  361";
+              if (line7[i] !== " ") {
+                text3(line7[i], x2 + 1, 100 + 71 * j, 52, 39, "#153e37");
+                text3(line7[i], x2, 98 + 71 * j, 52, 39, i === 9 ? tan : white9);
               }
             }
           }
@@ -63164,7 +64072,7 @@ void main(){
     const tex = new vh(page2);
     tex.colorSpace = sn;
     tex.anisotropy = 4;
-    return { uPrint: { value: tex }, uGameDay: { value: new de() }, uPanel: { value: parkCards.map(([x2, y2, w, h]) => new de((x2 + 1.1) / N4, 1 - (y2 + h - 1.1) / N4, (w - 2.2) / N4, (h - 2.2) / N4)) } };
+    return { uPrint: { value: tex }, uGameDay: { value: new de() }, uPanel: { value: parkCards.map(([x2, y2, w, h]) => new de((x2 + 1.1) / N5, 1 - (y2 + h - 1.1) / N5, (w - 2.2) / N5, (h - 2.2) / N5)) } };
   }
 
   // src/park_finish.js
@@ -63489,13 +64397,13 @@ void main(){
   var sides = [0, 0.068, 0.128, 0.18, 0.247, 0.32, 0.399, 0.482, 0.558, 0.631, 0.713, 0.791, 0.874, 0.943, 0.985, 1];
   var coarse = [0, 0.169, 0.405, 0.633, 0.873, 1];
   var bell = (u, v2 = 0) => Math.exp(-u * u - v2 * v2);
-  var clamp5 = (a) => Math.max(0, Math.min(1, a));
+  var clamp6 = (a) => Math.max(0, Math.min(1, a));
   var lerp = (a, b2, k) => a + (b2 - a) * k;
   var tau10 = Math.PI * 2;
   function section2(y2) {
     let i = 1;
     while (i < skull.length - 1 && skull[i][0] < y2) i++;
-    const a = skull[i - 1], b2 = skull[i], k = clamp5((y2 - a[0]) / (b2[0] - a[0]));
+    const a = skull[i - 1], b2 = skull[i], k = clamp6((y2 - a[0]) / (b2[0] - a[0]));
     return [y2, lerp(a[1], b2[1], k), lerp(a[2], b2[2], k), lerp(a[3], b2[3], k), lerp(a[4], b2[4], k)];
   }
   function faceSurface(x2, row, k) {
@@ -63508,7 +64416,7 @@ void main(){
     const a = k === 2 ? 0.83 : k === 1 ? 0.92 : 1;
     const nose2 = a * (12 * bell(u / 9, (y2 - 9) / 24) + 18 * bell(u / 10, (y2 + 6) / 8.4) + 10.4 * bell((u - 11) / 6, (y2 + 10) / 5.7) + 6.9 * bell(u / 4, (y2 + 13) / 4) + 1.6 * bell((u - 4) / 2, (y2 + 22) / 8));
     const gum = 3.2 * bell(u / 18, (y2 + 33) / 15) - 1.9 * bell((u - 24) / 5, (y2 + 30) / 14);
-    return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket2 + nose2 + jaw) * clamp5((1 - r) * 6);
+    return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket2 + nose2 + jaw) * clamp6((1 - r) * 6);
   }
   function patch(t, h, m, wrap3 = false) {
     let start2 = -1;
@@ -63634,12 +64542,12 @@ void main(){
     const pos = (a, r, extra2 = 0) => {
       a = Math.atan2(Math.sin(a), Math.cos(a));
       const s31 = Math.sin(a), c2 = Math.cos(a), f3 = Math.acos(c2);
-      const y02 = 80 + 9 * bell((f3 - 0.57) / 0.3) + (short ? 6 : gathered ? 7 : 1) + (gathered ? -12 * bell((a - 0.31) / 0.52) : short ? 5 * s31 : 0) - 34 * clamp5((f3 - 0.68) * 3.3) - 36 * clamp5((f3 - 1) * 1.68) - 34 * bell((f3 - 1.297) / 0.113) + 27 * bell((f3 - 1.57) / 0.216) - 58 * clamp5((f3 - 1.718) * 1.41) + 1.14 * Math.sin(13 * a) + 1.23 * Math.cos(24 * a);
+      const y02 = 80 + 9 * bell((f3 - 0.57) / 0.3) + (short ? 6 : gathered ? 7 : 1) + (gathered ? -12 * bell((a - 0.31) / 0.52) : short ? 5 * s31 : 0) - 34 * clamp6((f3 - 0.68) * 3.3) - 36 * clamp6((f3 - 1) * 1.68) - 34 * bell((f3 - 1.297) / 0.113) + 27 * bell((f3 - 1.57) / 0.216) - 58 * clamp6((f3 - 1.718) * 1.41) + 1.14 * Math.sin(13 * a) + 1.23 * Math.cos(24 * a);
       const y2 = lerp(y02, 145, Math.sin(1.563 * r));
       const row = section2(y2), [, w, z, , b2] = row;
       const wisp = Math.cos(13 * a + 8 * r) + 0.68 * Math.sin(25 * a - 12 * r) + 0.36 * Math.cos(35 * a + 11 * r);
       const volume = (curl ? 27 : short ? 12 : gathered ? 8 : 4.45) * (1 + (curl ? 0.147 : 0.088) * wisp);
-      const off = 1.7 + clamp5(r * 13) * volume + extra2;
+      const off = 1.7 + clamp6(r * 13) * volume + extra2;
       const x2 = w * s31, z02 = c2 < 0 ? z + (z - b2) * c2 : faceSurface(x2, row, k);
       const swept = short ? -12 * Math.sin(r * 1.7) * (0.53 + 0.47 * c2) : 0;
       const scale3 = Math.cos(1.56 * r);
@@ -63653,11 +64561,11 @@ void main(){
       loft(ring);
     }
     if (t.near && (curl || gathered || short)) {
-      const N4 = curl ? 44 : 26;
-      for (let j = 0; j < N4; j++) {
-        const a = (j / N4 - 0.5) * tau10, lock = patch(t, h, M2.hair), drift = gathered ? Math.sign(a) * 0.36 : curl ? 0.129 : -0.24;
+      const N5 = curl ? 44 : 26;
+      for (let j = 0; j < N5; j++) {
+        const a = (j / N5 - 0.5) * tau10, lock = patch(t, h, M2.hair), drift = gathered ? Math.sign(a) * 0.36 : curl ? 0.129 : -0.24;
         for (const r of [0, 0.18, 0.49, 0.78, 1]) {
-          const line6 = [];
+          const line7 = [];
           const f3 = (gathered ? 0.089 : 0.033) + 0.761 * r;
           for (const side4 of [-1, 0, 1]) {
             const b2 = a + drift * r + side4 * (0.041 + 0.061 * Math.sin(3.14 * r));
@@ -63667,9 +64575,9 @@ void main(){
               if (curl) p[0] += 6.7 * Math.sin(j * 2.92);
             }
             if (curl) p[1] += (side4 === 0 ? 4 : -1.5) * Math.cos(a * 11 + 8 * r);
-            line6.push(p);
+            line7.push(p);
           }
-          lock(line6);
+          lock(line7);
         }
       }
     }
@@ -63953,12 +64861,12 @@ void main(){
       this.index = [];
       this.aux = [];
     }
-    vertex(x2, y2, z, bone, material, mix8) {
+    vertex(x2, y2, z, bone, material, mix9) {
       const i = this.xyz.length / 3;
       this.xyz.push(x2, y2, z);
-      if (mix8) {
-        this.skin.push(bone, mix8[0], mix8[1], material);
-        this.aux.push(x2 + (mix8[2] || 0), y2 + (mix8[3] || 0), z + (mix8[4] || 0));
+      if (mix9) {
+        this.skin.push(bone, mix9[0], mix9[1], material);
+        this.aux.push(x2 + (mix9[2] || 0), y2 + (mix9[3] || 0), z + (mix9[4] || 0));
       } else {
         this.skin.push(bone, bone, 0, material);
         this.aux.push(x2, y2, z);
@@ -63969,11 +64877,11 @@ void main(){
     loft(bone, material, rows6, n6 = 10, soft3 = 1) {
       const start2 = this.xyz.length / 3;
       n6 = this.near ? n6 : Math.min(n6, 6);
-      for (const [y2, rx2, rz, z = 0, x2 = 0, mix8] of rows6) {
+      for (const [y2, rx2, rz, z = 0, x2 = 0, mix9] of rows6) {
         for (let j = 0; j < n6; j++) {
           const a = j * 2 * Math.PI / n6, s31 = Math.sin(a), c2 = Math.cos(a);
           const ease7 = (v2) => soft3 === 1 ? v2 : Math.sign(v2) * Math.pow(Math.abs(v2), soft3);
-          this.vertex(x2 + rx2 * ease7(s31), y2, z + rz * ease7(c2), bone, material, mix8);
+          this.vertex(x2 + rx2 * ease7(s31), y2, z + rz * ease7(c2), bone, material, mix9);
         }
       }
       for (let k = 1; k < rows6.length; k++) for (let i = 0; i < n6; i++) {
@@ -63981,8 +64889,8 @@ void main(){
         this.index.push(a, b2, a + n6, a + n6, b2, b2 + n6);
       }
       for (let j = 0; j <= 1; j++) {
-        const [y2, , , z = 0, x2 = 0, mix8] = rows6[j * (rows6.length - 1)];
-        const middle = this.vertex(x2, y2, z, bone, material, mix8);
+        const [y2, , , z = 0, x2 = 0, mix9] = rows6[j * (rows6.length - 1)];
+        const middle = this.vertex(x2, y2, z, bone, material, mix9);
         const r = start2 + j * n6 * (rows6.length - 1);
         for (let i = 0; i < n6; i++) {
           const a = r + i, b2 = r + (i + 1) % n6;
@@ -64330,8 +65238,8 @@ void main(){
     }
     if (t.near) {
       if (k === 0 || coat2) {
-        const tape = shell2.slice(1, -1).map(([y2, , rz, z, , mix8]) => {
-          return [y2, 88e-4, 24e-4, z + rz + 6e-4, 0, mix8];
+        const tape = shell2.slice(1, -1).map(([y2, , rz, z, , mix9]) => {
+          return [y2, 88e-4, 24e-4, z + rz + 6e-4, 0, mix9];
         });
         t.loft(j, M.shade, tape, 6, 0.61);
         const pin = tape.find((row) => row[0] === 0.342)[3] + 2e-3;
@@ -64406,7 +65314,7 @@ void main(){
   // src/street_routes.js
   var collisionKinds = /* @__PURE__ */ new Set(["cars", "signs", "trees", "poles", "houses"]);
   var gap = 0.43;
-  var stride4 = 0.4;
+  var stride5 = 0.4;
   var Footway = class {
     constructor(c2, paths) {
       this.c = c2;
@@ -64417,7 +65325,7 @@ void main(){
       this.lines = [];
       this.changed = true;
       for (let j = 0; j < paths.length; ) {
-        const x2 = paths[j++], y2 = paths[j++], dx3 = paths[j++] / stride4, dy3 = paths[j++] / stride4;
+        const x2 = paths[j++], y2 = paths[j++], dx3 = paths[j++] / stride5, dy3 = paths[j++] / stride5;
         const last = paths[j++], kind = paths[j++], heights = paths.subarray(j, j + last + 1);
         j += last + 1;
         const a = Math.round(8 * (c2[0] + x2)), b2 = Math.round(8 * (c2[2] + y2));
@@ -64459,21 +65367,21 @@ void main(){
       if (this.changed) this.finish();
     }
     obstacle(x2, y2, h, radius5) {
-      for (const line6 of this.lines) {
-        const { dx: dx3, dy: dy3, z0: z02, z1 } = line6;
+      for (const line7 of this.lines) {
+        const { dx: dx3, dy: dy3, z0: z02, z1 } = line7;
         if (h < z02 - 3.5 || h > z1 + 2) continue;
-        const a = x2 - line6.x, b2 = y2 - line6.y, side4 = a * dy3 - b2 * dx3;
+        const a = x2 - line7.x, b2 = y2 - line7.y, side4 = a * dy3 - b2 * dx3;
         if (Math.abs(side4) >= radius5) continue;
         const d = a * dx3 + b2 * dy3, r = Math.sqrt(radius5 * radius5 - side4 * side4);
-        this.block(line6, d - r, d + r, h - 1, h + 3.5);
+        this.block(line7, d - r, d + r, h - 1, h + 3.5);
       }
     }
-    block(line6, begin, end2, lo3, hi3) {
-      const j02 = Math.max(0, Math.floor(begin / stride4)), j1 = Math.min(line6.last, Math.ceil(end2 / stride4));
+    block(line7, begin, end2, lo3, hi3) {
+      const j02 = Math.max(0, Math.floor(begin / stride5)), j1 = Math.min(line7.last, Math.ceil(end2 / stride5));
       for (let j = j02; j <= j1; j++) {
-        const y2 = line6.heights[j];
-        if (lo3 < y2 + 2.01 && hi3 > y2 + 0.063 && !line6.blocked[j]) {
-          line6.blocked[j] = 1;
+        const y2 = line7.heights[j];
+        if (lo3 < y2 + 2.01 && hi3 > y2 + 0.063 && !line7.blocked[j]) {
+          line7.blocked[j] = 1;
           this.changed = true;
         }
       }
@@ -64492,7 +65400,7 @@ void main(){
         if (yl > 94 || yh < -94) continue;
         for (const l of this.lines) {
           const { dx: dx3, dy: dy3, last } = l;
-          const ox2 = x2 - l.x, oy2 = y2 - l.y, len2 = last * stride4;
+          const ox2 = x2 - l.x, oy2 = y2 - l.y, len2 = last * stride5;
           if (Math.min(0, dx3 * len2) > ox2 + max2.x + gap || Math.max(0, dx3 * len2) < ox2 + min.x - gap || l.y + Math.min(0, dy3 * len2) > yh + gap || l.y + Math.max(0, dy3 * len2) < yl - gap) continue;
           const low = l.z0 + 0.06, high = l.z1 + 2.03;
           for (let j = span10.start; j < span10.end; j += 3) {
@@ -64517,10 +65425,10 @@ void main(){
         let start2 = 0;
         for (let j = 0; j <= l.last + 1; j++) {
           if (j <= l.last && !l.blocked[j]) continue;
-          const metres = (j - 1 - start2) * stride4;
+          const metres = (j - 1 - start2) * stride5;
           if (metres >= 12.4) {
             const seed2 = hash2(Math.round(l.seed * 1073741824), start2);
-            runs.push({ line: l, way: this, seed: seed2, begin: start2 * stride4 + 0.48, length: metres - 0.96 });
+            runs.push({ line: l, way: this, seed: seed2, begin: start2 * stride5 + 0.48, length: metres - 0.96 });
           }
           start2 = j + 1;
         }
@@ -64531,7 +65439,7 @@ void main(){
   };
   function altitude(route2, d) {
     const h = route2.line.heights;
-    const t = Math.min(h.length - 1, Math.max(0, (route2.begin + d) / stride4));
+    const t = Math.min(h.length - 1, Math.max(0, (route2.begin + d) / stride5));
     const i = Math.min(h.length - 2, Math.floor(t));
     return h[i] + (h[i + 1] - h[i]) * (t - i);
   }
@@ -64554,9 +65462,9 @@ void main(){
       [32.2, -8, 28.349, 19.37]
     ];
     for (const [x02, y02, x1, y1] of walks3) {
-      const a = x1 - x02, b2 = y1 - y02, d = Math.hypot(a, b2), n6 = Math.floor(d / stride4);
+      const a = x1 - x02, b2 = y1 - y02, d = Math.hypot(a, b2), n6 = Math.floor(d / stride5);
       let ok = true;
-      const row = [x02, y02, a * stride4 / d, b2 * stride4 / d, n6, 6];
+      const row = [x02, y02, a * stride5 / d, b2 * stride5 / d, n6, 6];
       for (let k = 0; k <= n6; k++) {
         const u = x02 + row[2] * k, v2 = y02 + row[3] * k;
         const h = world.groundH(x2 + u, y2 + v2, true);
@@ -64570,8 +65478,8 @@ void main(){
     }
     return new Footway(c2, new Float32Array(data));
   }
-  function curveFrame(line6, distance, out) {
-    const a = line6.curve;
+  function curveFrame(line7, distance, out) {
+    const a = line7.curve;
     const u = Math.max(0, Math.min(distance * 10, a.length / 4 - 1));
     const i = Math.min(a.length / 4 - 2, Math.floor(u)), k = 4 * i, t = u - i;
     const dx3 = a[k + 2] + t * (a[k + 6] - a[k + 2]), dy3 = a[k + 3] + t * (a[k + 7] - a[k + 3]);
@@ -64629,8 +65537,8 @@ void main(){
         heights.push(z + (dy3 * t) ** 2 / (2 * R));
       }
       const way3 = { c: cyl(wharfX + x2, wharfY + y2, 0, []), co: Math.cos((wharfY + y2) / R), sn: Math.sin((wharfY + y2) / R) };
-      const line6 = { x: 0, y: 0, dx: dx3 / d, dy: dy3 / d, heights, baseX: x2, baseY: y2 };
-      const route2 = { way: way3, line: line6, length: length4, begin: 0, kind, seed: hash2(51269, id4 + 54), ...options };
+      const line7 = { x: 0, y: 0, dx: dx3 / d, dy: dy3 / d, heights, baseX: x2, baseY: y2 };
+      const route2 = { way: way3, line: line7, length: length4, begin: 0, kind, seed: hash2(51269, id4 + 54), ...options };
       routes.push(route2);
       return route2;
     }
@@ -64822,7 +65730,7 @@ void main(){
     const s31 = t / spacing2, i = Math.floor(s31), a = band6[2 * i + j], b2 = band6[2 * i + j + 2] || 0;
     return a + (b2 - a) * (s31 - i);
   }
-  function passOnWharf(track, time, step6, game2) {
+  function passOnWharf(track, time, step7, game2) {
     const a = track.passing, { route: route2 } = track;
     const walk2 = game2?.player?.mode === "walk" && game2.northVisit?.wharf && game2.player.walk;
     const floor2 = walk2 && game2.northVisit.floor;
@@ -64840,7 +65748,7 @@ void main(){
     }
     const { baseX, baseY, dx: dx3, dy: dy3 } = route2.line;
     const x2 = walk2.mx - wharfX - baseX, y2 = walk2.my - wharfY - baseY;
-    const t = step6.at, along4 = dx3 * x2 + dy3 * y2 - t, cross8 = dx3 * y2 - dy3 * x2;
+    const t = step7.at, along4 = dx3 * x2 + dy3 * y2 - t, cross8 = dx3 * y2 - dy3 * x2;
     const gap3 = Math.abs(along4);
     if (gap3 > 6.6 || Math.abs(cross8) > 3) {
       if (!a.offset && !a.turn) {
@@ -64853,15 +65761,15 @@ void main(){
       const meet = clamp2(t + 0.5 * along4, 0, route2.length);
       const r = width2(band6, meet, 0) + cross8;
       const l = width2(band6, meet, 1) - cross8;
-      a.side = r + 0.144 * step6.sign >= l ? -1 : 1;
+      a.side = r + 0.144 * step7.sign >= l ? -1 : 1;
     }
     const available = width2(band6, t, a.side > 0 ? 1 : 0);
-    const reach3 = 1 - smoothstep(1.273, step6.sign * along4 > 0 ? 5.8 : 4.41, gap3);
+    const reach3 = 1 - smoothstep(1.273, step7.sign * along4 > 0 ? 5.8 : 4.41, gap3);
     const aim2 = a.side * Math.min(available, reach3 * clamp2(0.923 + cross8 * a.side, 0, 0.89));
-    const velocity = Math.min(0.97, track.speed * 0.61) * step6.pace;
+    const velocity = Math.min(0.97, track.speed * 0.61) * step7.pace;
     const shift = clamp2((aim2 - a.offset) * (1 - Math.exp(-dt2 * 5.75)), -dt2 * velocity, dt2 * velocity);
     const offset4 = clamp2(a.offset + shift, -available, available);
-    const angle4 = dt2 > 0 ? Math.atan((offset4 - a.offset) * step6.sign / (dt2 * track.speed)) : 0;
+    const angle4 = dt2 > 0 ? Math.atan((offset4 - a.offset) * step7.sign / (dt2 * track.speed)) : 0;
     a.turn += (clamp2(angle4, -0.537, 0.537) - a.turn) * (1 - Math.exp(-dt2 * 6.1));
     a.offset = Math.abs(offset4) < 1e-4 ? 0 : offset4;
     if (gap3 > 4.41 && !a.offset && Math.abs(a.turn) < 5e-3) {
@@ -64948,15 +65856,15 @@ void main(){
     let ds2 = 0, dx3 = 0, dy3 = 0, a = 0, b2 = 0, c2 = 0, u = 0, j = 0;
     const ix2 = [];
     for (let i = 0; i < n6; i++) {
-      const word2 = d[i] | d[i + n6] << 8, step6 = word2 & 16383;
-      dx3 = ((d[i + 2 * n6] | d[i + 3 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dx3 * step6 / ds2) : 0);
-      dy3 = ((d[i + 4 * n6] | d[i + 5 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dy3 * step6 / ds2) : 0);
+      const word2 = d[i] | d[i + n6] << 8, step7 = word2 & 16383;
+      dx3 = ((d[i + 2 * n6] | d[i + 3 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dx3 * step7 / ds2) : 0);
+      dy3 = ((d[i + 4 * n6] | d[i + 5 * n6] << 8) << 16 >> 16) + (ds2 ? Math.trunc(dy3 * step7 / ds2) : 0);
       c2 += (d[i + 6 * n6] | d[i + 7 * n6] << 8) << 16 >> 16;
-      u += step6;
+      u += step7;
       a += dx3;
       b2 += dy3;
-      ds2 = step6;
-      if (i && !step6) throw Error("Stationary bus sample");
+      ds2 = step7;
+      if (i && !step7) throw Error("Stationary bus sample");
       s31[i] = u / 100;
       x2[i] = a / 100;
       y2[i] = b2 / 100;
@@ -64971,7 +65879,7 @@ void main(){
         ix2.push(i);
         j++;
       }
-      clear[i] = level3[i] && i && level3[i - 1] ? Math.min(50, clear[i - 1] + step6 / 100) : 0;
+      clear[i] = level3[i] && i && level3[i - 1] ? Math.min(50, clear[i - 1] + step7 / 100) : 0;
     }
     if (j !== p.stops.length) throw Error("Missing bus timing mark");
     for (let i = n6 - 1; i >= 0; i--) {
@@ -64990,14 +65898,14 @@ void main(){
     }
     return a;
   }
-  var mix5 = (a, i, t) => a[i] + (a[i + 1] - a[i]) * t;
+  var mix6 = (a, i, t) => a[i] + (a[i + 1] - a[i]) * t;
   function locationAt(path2, s31, out) {
     const i = segment(path2.s, s31), t = clamp2((s31 - path2.s[i]) / (path2.s[i + 1] - path2.s[i]), 0, 1);
-    out.x = path2.x0 + mix5(path2.x, i, t);
-    out.y = path2.y0 + mix5(path2.y, i, t);
-    out.z = mix5(path2.z, i, t);
+    out.x = path2.x0 + mix6(path2.x, i, t);
+    out.y = path2.y0 + mix6(path2.y, i, t);
+    out.z = mix6(path2.z, i, t);
     out.level = t < 0.5 ? path2.level[i] : path2.level[i + 1];
-    out.clear = mix5(path2.clear, i, t);
+    out.clear = mix6(path2.clear, i, t);
     return out;
   }
   var front2 = {};
@@ -65091,12 +65999,12 @@ void main(){
     if (length4 < 2.3 || length4 > 5.39) return;
     const n6 = Math.ceil(length4 / 0.4);
     const a = (fx3 - x2) / length4, b2 = (fy2 - y2) / length4;
-    const step6 = p.h + DOOR * p.grade;
+    const step7 = p.h + DOOR * p.grade;
     const row = [x2 - p.mx, y2 - p.my, 0.4 * a, 0.4 * b2, n6, 7];
     for (let i = 0; i <= n6; i++) {
       const s31 = i * 0.4, tx2 = x2 + s31 * a, ty2 = y2 + s31 * b2;
       const h = world.groundH(tx2, ty2);
-      if (world.g.water || Math.abs(h - step6) > 0.38) return;
+      if (world.g.water || Math.abs(h - step7) > 0.38) return;
       const r = world.regionAt(tx2, ty2);
       if (!r?.nRoads || r.partial) return;
       const st = r.streets;
@@ -65106,7 +66014,7 @@ void main(){
       const curb = survey4 ? 0.122 : 0.13;
       const rise = h + curb * smoothstep(-0.02, 0.13, edge8);
       const boarding = smoothstep(length4 - 1.08, length4 - 0.428, s31);
-      row.push(rise + boarding * (step6 + lowered - rise));
+      row.push(rise + boarding * (step7 + lowered - rise));
     }
     return { row, length: length4, end: end2 };
   }
@@ -65129,15 +66037,15 @@ void main(){
     const way3 = new Footway(cyl(p.mx, p.my, 0, []), new Float32Array(data));
     way3.check(tiles);
     for (let k = 0; k < options.length; k++) {
-      const line6 = way3.lines[k];
-      if (line6.blocked.some(Boolean)) continue;
+      const line7 = way3.lines[k];
+      if (line7.blocked.some(Boolean)) continue;
       const { length: length4, end: end2 } = options[k];
       const seed2 = hash2(Number.parseInt(bus.trip.entry[0], 10) || 0, stop2.i + 128);
       const lookX = -p.fx * 0.851 - p.fy * 0.526, lookY = -p.fy * 0.851 + p.fx * 0.526;
-      const yaw = Math.atan2(line6.dx * lookY - line6.dy * lookX, line6.dx * lookX + line6.dy * lookY);
-      const turn2 = Math.atan2(line6.dx * p.fx + line6.dy * p.fy, -line6.dx * p.fy + line6.dy * p.fx);
+      const yaw = Math.atan2(line7.dx * lookY - line7.dy * lookX, line7.dx * lookX + line7.dy * lookY);
+      const turn2 = Math.atan2(line7.dx * p.fx + line7.dy * p.fy, -line7.dx * p.fy + line7.dy * p.fx);
       return {
-        line: line6,
+        line: line7,
         way: way3,
         begin: 0,
         seed: seed2,
@@ -65148,11 +66056,11 @@ void main(){
   }
   function boardStep(track, o) {
     const { route: route2 } = track, { length: length4, ride } = route2;
-    const ramp3 = 0.55, duration3 = Math.min(4.42, length4 / 1.23 + ramp3);
+    const ramp4 = 0.55, duration3 = Math.min(4.42, length4 / 1.23 + ramp4);
     const t = clamp2(ride.dt - 0.93, 0, duration3);
-    const u = Math.min(t, duration3 - t), v2 = clamp2(u / ramp3, 0, 1);
-    const area2 = u > ramp3 ? u - ramp3 * 0.5 : ramp3 * v2 * v2 * v2 * (1 - 0.5 * v2);
-    const d = length4 * area2 / (duration3 - ramp3);
+    const u = Math.min(t, duration3 - t), v2 = clamp2(u / ramp4, 0, 1);
+    const area2 = u > ramp4 ? u - ramp4 * 0.5 : ramp4 * v2 * v2 * v2 * (1 - 0.5 * v2);
+    const d = length4 * area2 / (duration3 - ramp4);
     o.at = t < duration3 * 0.5 ? d : length4 - d;
     o.sign = 1;
     const left2 = ride.stop.depart - ride.stop.arrive - ride.dt;
@@ -65163,18 +66071,18 @@ void main(){
     return o;
   }
   function attach(route2, bus) {
-    const { line: line6, ride, way: way3, length: length4 } = route2;
+    const { line: line7, ride, way: way3, length: length4 } = route2;
     const { fx: fx3, fy: fy2, mx: mx2, my: my2, h, grade, kneel } = bus;
     const end2 = ride.end;
     cyl(mx2, my2, 0, way3.c);
     const len2 = Math.hypot(way3.c[1], way3.c[2]);
     way3.sn = -way3.c[2] / len2;
     way3.co = -way3.c[1] / len2;
-    line6.dx = -fy2;
-    line6.dy = fx3;
-    line6.x = dx2(bus, INSIDE, end2) + length4 * fy2;
-    line6.y = dy2(bus, INSIDE, end2) - length4 * fx3;
-    line6.heights.fill(h + end2 * grade + 0.356 - kneel * (0.061 + 0.032 * INSIDE));
+    line7.dx = -fy2;
+    line7.dy = fx3;
+    line7.x = dx2(bus, INSIDE, end2) + length4 * fy2;
+    line7.y = dy2(bus, INSIDE, end2) - length4 * fx3;
+    line7.heights.fill(h + end2 * grade + 0.356 - kneel * (0.061 + 0.032 * INSIDE));
     ride.locked = true;
   }
   function boardingActors(game2, cam, make2, output) {
@@ -65222,16 +66130,16 @@ void main(){
   var tau12 = 2 * Math.PI;
   var footBase = 0.084;
   var ease3 = (t) => t * t * (3 - 2 * t);
-  function travel(track, time, o = {}) {
+  function travel2(track, time, o = {}) {
     const { route: route2, speed, offset: offset4, wait } = track;
-    const size3 = route2.length, ramp3 = 0.71;
-    const moving = size3 / speed + ramp3, leg3 = moving + wait;
+    const size3 = route2.length, ramp4 = 0.71;
+    const moving = size3 / speed + ramp4, leg3 = moving + wait;
     const clock2 = time + offset4;
     const t = clock2 % leg3, back2 = (Math.floor(clock2 / leg3) & 1) !== 0;
     const rest = t - moving;
     const u = Math.min(t, moving - t);
-    const s31 = clamp2(u / ramp3, 0, 1);
-    const margin2 = u > ramp3 ? u - 0.5 * ramp3 : ramp3 * s31 * s31 * s31 * (1 - 0.5 * s31);
+    const s31 = clamp2(u / ramp4, 0, 1);
+    const margin2 = u > ramp4 ? u - 0.5 * ramp4 : ramp4 * s31 * s31 * s31 * (1 - 0.5 * s31);
     const done = t > moving * 0.5 ? size3 - margin2 * speed : margin2 * speed;
     o.at = back2 ? size3 - done : done;
     const turn2 = smoothstep(0.27 * wait, wait - 0.23, rest);
@@ -65289,7 +66197,7 @@ void main(){
     }
     position(track, time, cam, game2) {
       const { route: route2, height: height2 } = track;
-      const { line: line6, way: way3, begin } = route2;
+      const { line: line7, way: way3, begin } = route2;
       if (route2.kind === "stand") {
         const s31 = this.step;
         s31.at = 0;
@@ -65304,12 +66212,12 @@ void main(){
         this.step.yaw = 0;
         this.step.sign = 1;
       } else if (route2.ride) boardStep(track, this.step);
-      else travel(track, time, this.step);
+      else travel2(track, time, this.step);
       const { at: at5 } = this.step;
       let yaw = this.step.yaw;
       const { co: co3, sn: sn4, c: c2 } = way3;
-      const q = line6.curve ? curveFrame(line6, begin + at5, this.step) : line6;
-      const d = line6.curve ? 0 : begin + at5;
+      const q = line7.curve ? curveFrame(line7, begin + at5, this.step) : line7;
+      const d = line7.curve ? 0 : begin + at5;
       let x2 = q.x + q.dx * d, y2 = q.y + q.dy * d, z = altitude(route2, at5);
       if (track.passing) {
         passOnWharf(track, time, this.step, game2);
@@ -65560,7 +66468,7 @@ void main(){
   var [east6, north5] = pradoAxis;
   var origin2 = cyl(east6, north5, 0, []);
   var way2 = { c: origin2, co: Math.cos(north5 / R), sn: Math.sin(north5 / R) };
-  var step3 = 0.1;
+  var step4 = 0.1;
   function passage(world, knots, side4, offset4) {
     const strip = [], heights = [];
     let previous, station = 0, target2 = 0;
@@ -65578,7 +66486,7 @@ void main(){
           heights.push(h + r * r / (2 * R));
         }
         strip.push(q, r);
-        target2 += step3;
+        target2 += step4;
       }
       station += d;
       previous = [x2, y2];
@@ -65598,7 +66506,7 @@ void main(){
       const dx3 = strip[hi3] - strip[lo3], dy3 = strip[hi3 + 1] - strip[lo3 + 1], d = Math.hypot(dx3, dy3);
       curve4.set([strip[2 * i], strip[2 * i + 1], dx3 / d, dy3 / d], 4 * i);
     }
-    return { curve: curve4, heights: new Float32Array(heights), last: max2 * step3 };
+    return { curve: curve4, heights: new Float32Array(heights), last: max2 * step4 };
   }
   function pradoRoutes(world) {
     const axis = [
@@ -65619,11 +66527,11 @@ void main(){
       [43.73, 0.87, 0]
     ];
     const routes = [];
-    function add7(line6, id4, count) {
-      if (!line6) return;
+    function add7(line7, id4, count) {
+      if (!line7) return;
       for (let i = 0; i < count; i++) {
-        const begin = 0.52 + i * line6.last / count, length4 = line6.last / count - 1.04;
-        routes.push({ way: way2, line: line6, begin, length: length4, seed: hash2(id4 + 15317, i + 257) });
+        const begin = 0.52 + i * line7.last / count, length4 = line7.last / count - 1.04;
+        routes.push({ way: way2, line: line7, begin, length: length4, seed: hash2(id4 + 15317, i + 257) });
       }
     }
     for (const side4 of [-1, 1]) {
@@ -65643,12 +66551,12 @@ void main(){
         const [x2, y2] = xy2(t, 0.022), z = seats2[table3];
         const facing = locations.length === 2 ? 1 - 2 * seat5 : 0;
         const yaw = a - t / r + Math.PI + 0.29 * facing;
-        const line6 = { x: 0, y: 0, dx: Math.cos(yaw), dy: Math.sin(yaw), heights: [z, z] };
+        const line7 = { x: 0, y: 0, dx: Math.cos(yaw), dy: Math.sin(yaw), heights: [z, z] };
         const way3 = { c: cyl(x2, y2, 0, []), co: Math.cos(y2 / R), sn: Math.sin(y2 / R) };
         const chair2 = { table: table3, seat: seat5, bench: true, facing };
         routes.push({
           way: way3,
-          line: line6,
+          line: line7,
           begin: 0,
           length: 0,
           seed: hash2(table3 + 4103, seat5 + 309),
@@ -65700,11 +66608,11 @@ void main(){
     [348, 340, 399, 353]
   ];
   function copleyPaths(world) {
-    const [x2, y2] = parkXY(517, 297), data = [], stride6 = 0.4;
+    const [x2, y2] = parkXY(517, 297), data = [], stride7 = 0.4;
     for (const [x02, y02, x1, y1] of crosses) {
       const [u, v2] = parkXY(x02, y02), [a, b2] = parkXY(x1, y1);
-      const d = Math.hypot(a - u, b2 - v2), n6 = Math.floor(d / stride6);
-      const row = [u - x2, v2 - y2, (a - u) * stride6 / d, (b2 - v2) * stride6 / d, n6, 6];
+      const d = Math.hypot(a - u, b2 - v2), n6 = Math.floor(d / stride7);
+      const row = [u - x2, v2 - y2, (a - u) * stride7 / d, (b2 - v2) * stride7 / d, n6, 6];
       for (let k = 0; k <= n6; k++) {
         const cx2 = u + row[2] * k, cy2 = v2 + row[3] * k;
         const h = world.groundH(cx2, cy2, true);
@@ -65720,20 +66628,20 @@ void main(){
     return chairs.filter((q) => q.seat < counts[q.table]).map((q) => {
       const [x2, y2] = parkXY(q.x, q.y), [a, b2] = parkXY(...tables3[q.table]);
       const d = Math.hypot(a - x2, b2 - y2);
-      const line6 = { x: 0, y: 0, dx: (a - x2) / d, dy: (b2 - y2) / d, heights: [deck3, deck3] };
+      const line7 = { x: 0, y: 0, dx: (a - x2) / d, dy: (b2 - y2) / d, heights: [deck3, deck3] };
       const way3 = { c: cyl(x2, y2, 0, []), co: Math.cos(y2 / R), sn: Math.sin(y2 / R) };
-      return { length: 0, seed: hash2(q.table + 60321, q.seat + 1701), line: line6, way: way3, begin: 0, chair: q, group: counts[q.table] };
+      return { length: 0, seed: hash2(q.table + 60321, q.seat + 1701), line: line7, way: way3, begin: 0, chair: q, group: counts[q.table] };
     });
   }
   function terraceConflict(route2) {
     if (route2.gardenConflict !== void 0) return route2.gardenConflict;
-    const { line: line6, way: way3, begin, length: length4 } = route2;
+    const { line: line7, way: way3, begin, length: length4 } = route2;
     route2.gardenConflict = false;
     if (!way3.c || Math.abs(way3.c[0] + L * 0.5 - 214905) > 224) return false;
     const [x2, y2] = uncyl(way3.c, []);
     if (Math.abs(y2 - 125634) > 205) return false;
     for (let d = begin; d <= begin + length4 + 0.01; d += 0.335) {
-      const [a, b2] = parkFrame(x2 + line6.x + line6.dx * d, y2 + line6.y + line6.dy * d);
+      const [a, b2] = parkFrame(x2 + line7.x + line7.dx * d, y2 + line7.y + line7.dy * d);
       const u = 722 + a / 0.26, v2 = 333 - b2 / 0.26;
       const fountain = u >= 468 && u <= 589 && v2 > 176 && v2 < 245;
       const seats2 = u > 275 && u < 451 && v2 >= 174 && v2 < 202 || u > 594 && u < 653 && v2 > 165 && v2 < 180;
@@ -66167,7 +67075,7 @@ void main(){
     const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width4 = 0.88 + 0.276 * rand();
     const speed = (1.04 + 0.46 * rand()) * (variant === 2 ? 1.154 : 1);
     const wait = 1.884 + rand() * 2.958;
-    const stride6 = Math.min(1.49, 1.027 + 0.276 * speed) * height2;
+    const stride7 = Math.min(1.49, 1.027 + 0.276 * speed) * height2;
     const palette = colours(variant, rand);
     return {
       route: route2,
@@ -66177,7 +67085,7 @@ void main(){
       width: width4,
       speed,
       wait,
-      stride: stride6,
+      stride: stride7,
       offset: (0.04 + 0.83 * rand()) * (route2.length / speed + wait) * 2,
       start: rand(),
       palette,
@@ -66194,10 +67102,10 @@ void main(){
   function populate(way3, season, wet, density, square2 = false) {
     const out = [];
     for (const route2 of way3.runs) {
-      const { seed: seed2, length: length4, line: line6 } = route2;
-      const coverage = 0.26 + 0.46 * density + (length4 > 30 ? 0.153 : 0) + (line6.kind === 6 ? 0.15 : 0);
+      const { seed: seed2, length: length4, line: line7 } = route2;
+      const coverage = 0.26 + 0.46 * density + (length4 > 30 ? 0.153 : 0) + (line7.kind === 6 ? 0.15 : 0);
       if (!square2 && seed2 > coverage * (wet ? 0.717 : 1)) continue;
-      if (!square2 && (length4 < 10 || length4 < 16 && line6.kind === 2 && seed2 > 0.365)) continue;
+      if (!square2 && (length4 < 10 || length4 < 16 && line7.kind === 2 && seed2 > 0.365)) continue;
       if (square2 && length4 > 29 && seed2 > 0.43) {
         const d = (length4 - 2.14) / 2;
         for (const sign of [0, 1]) out.push(newWalker({
@@ -66820,10 +67728,10 @@ void main(){
   }
   function followFlight(t, site3, fly) {
     const { end: end2 } = drive2();
-    const ramp3 = ready(t, 0.284) + 0.038 * smoothstep(1.626, 3.72, t);
+    const ramp4 = ready(t, 0.284) + 0.038 * smoothstep(1.626, 3.72, t);
     const stop2 = end2 - 0.104;
-    const drift = stop2 - ramp3;
-    const lag = drift < 0.246 ? stop2 - ready(drift + 0.246, 0.492) : ramp3;
+    const drift = stop2 - ramp4;
+    const lag = drift < 0.246 ? stop2 - ready(drift + 0.246, 0.492) : ramp4;
     ballAt(lag, eye);
     const u = clamp2(lag / end2, 0, 1);
     const turn2 = smoothstep(0.08, 0.879, u);
@@ -67249,9 +68157,9 @@ void main(){
       c2.translate(-7.9, -6);
       for (const number of String(value)) {
         c2.beginPath();
-        for (const line6 of digits[number]) {
-          c2.moveTo(line6[0], line6[1]);
-          for (let k = 2; k < line6.length; k += 2) c2.lineTo(line6[k], line6[k + 1]);
+        for (const line7 of digits[number]) {
+          c2.moveTo(line7[0], line7[1]);
+          for (let k = 2; k < line7.length; k += 2) c2.lineTo(line7[k], line7[k + 1]);
           c2.closePath();
         }
         c2.lineJoin = "round";
@@ -67437,9 +68345,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var barrel = 0.646;
   var impact = new C(...hit);
   var hitAxis = new C(-0.629, -0.112, 0.088).normalize();
-  var normal2 = ballAt(1e-3, vector2()).add(ballAt(-1e-3, vector2())).addScaledVector(impact, -2);
-  normal2.addScaledVector(hitAxis, -normal2.dot(hitAxis)).normalize();
-  var handle = impact.clone().addScaledVector(normal2, -(0.0368 + 0.03354)).addScaledVector(hitAxis, -barrel);
+  var normal3 = ballAt(1e-3, vector2()).add(ballAt(-1e-3, vector2())).addScaledVector(impact, -2);
+  normal3.addScaledVector(hitAxis, -normal3.dot(hitAxis)).normalize();
+  var handle = impact.clone().addScaledVector(normal3, -(0.0368 + 0.03354)).addScaledVector(hitAxis, -barrel);
   var swingYaw = Math.atan2(hitAxis.x, hitAxis.z);
   var swingLift = Math.asin(hitAxis.y);
   var gripPath = [
@@ -67660,20 +68568,20 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       }
     }
     hitter(t) {
-      const travel2 = runBases(t, this.run);
+      const travel3 = runBases(t, this.run);
       const scale3 = this.scale, twist = ease4(-0.264, 0.134, t);
       const wait = 1 - ease4(-0.83, -0.51, t), load = clock(t, -0.88, -0.266, -0.222, 0.052);
-      const stride6 = ease4(-0.386, -0.097, t);
+      const stride7 = ease4(-0.386, -0.097, t);
       const pickup = t - retrieve;
       const crouch = clock(pickup, -0.308, 0.49, 0.584, 1.375);
       const kneel = ease4(-0.631, 4e-3, pickup);
       const lift = ease4(0.536, 1.405, pickup);
       const restart = ease4(1.334, 2.874, pickup);
       const reset = 1 - restart;
-      const running3 = smoothstep(0, travel2.back ? 1.829 : 4.27, travel2.speed);
+      const running3 = smoothstep(0, travel3.back ? 1.829 : 4.27, travel3.speed);
       const transit = ease4(0.571, 1.403, t) * reset;
-      const strideLength = travel2.back ? 1.479 : runStride;
-      const theta = travel2.cycles * 2 * pi2;
+      const strideLength = travel3.back ? 1.479 : runStride;
+      const theta = travel3.cycles * 2 * pi2;
       swing(t, this.grip, this.barrel);
       if (lift) {
         this.grip.lerp(this.v.set(1.369, 1.131, 0.138), lift);
@@ -67687,47 +68595,47 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         }
       }
       const startYaw = -1.49 - 0.164 * load + 0.892 * twist * reset;
-      const runYaw = arc(travel2.yaw, 1.492, kneel);
+      const runYaw = arc(travel3.yaw, 1.492, kneel);
       const yaw = arc(startYaw, runYaw, transit);
       const balance = Math.cos(2 * (theta - pi2 * contact));
       const x2 = blend(0.832 - 0.036 * twist, 0.832, restart);
       const z = blend(0.134 - 0.13 * load + 0.131 * twist, 0.134, restart);
       const idle2 = 0.874 + 0.039 * wait - 0.019 * load + 0.031 * twist;
-      const trot = travel2.back ? 0.887 - 0.021 * balance * running3 : 0.874 - 0.034 * balance * running3;
+      const trot = travel3.back ? 0.887 - 0.021 * balance * running3 : 0.874 - 0.034 * balance * running3;
       this.hip.set(
-        blend(x2, travel2.x, transit),
+        blend(x2, travel3.x, transit),
         blend(blend(idle2, 0.913, restart), trot - 0.462 * crouch, transit),
-        blend(z, travel2.z, transit)
+        blend(z, travel3.z, transit)
       );
       for (let j = 0; j < 2; j++) {
         const side4 = j ? 1 : -1;
         const foot2 = this.feet[j];
-        const z02 = j ? 0.413 + 0.215 * stride6 * reset : -0.181;
+        const z02 = j ? 0.413 + 0.215 * stride7 * reset : -0.181;
         const offset4 = j ? 0.099 * clock(t, -0.626, -0.374, -0.347, -0.154) : 0;
         const pitch = j ? 0 : 0.676 * clock(t, -0.151, 0.084, 0.648, 1.22);
         const ankle = 0.084 * scale3 + 0.015;
         foot2.set(0.833 + (j ? 0.043 : -0.023) - pitch * 0.057, ankle + offset4 + pitch * 0.103, z02);
-        this.bearing[j] = j ? -1.287 + 0.388 * stride6 * reset : -1.638 + twist * reset * 1.238;
+        this.bearing[j] = j ? -1.287 + 0.388 * stride7 * reset : -1.638 + twist * reset * 1.238;
         this.pitch[j] = pitch;
         if (transit) {
-          const p = (travel2.cycles + 0.5 * j) % 1, hold2 = travel2.back ? 0.483 : contact;
+          const p = (travel3.cycles + 0.5 * j) % 1, hold2 = travel3.back ? 0.483 : contact;
           const flight2 = clamp2((p - hold2) / (1 - hold2), 0, 1);
           const up8 = Math.sin(flight2 * pi2);
-          const height2 = up8 * (travel2.back ? 0.112 : 0.251 + 0.054 * Math.cos(pi2 * flight2));
+          const height2 = up8 * (travel3.back ? 0.112 : 0.251 + 0.054 * Math.cos(pi2 * flight2));
           const phase = (0.5 * hold2 - p + flight2 * flight2 * (3 - 2 * flight2 - 0.366 * (1 - flight2) ** 2)) * strideLength;
-          const u = clamp2((travel2.m + running3 * phase) / travel2.distance, 0, 1);
-          const q = travel2.path.getPointAt(u, this.stepPoint);
-          const f3 = travel2.path.getTangentAt(u, this.stepAim);
+          const u = clamp2((travel3.m + running3 * phase) / travel3.distance, 0, 1);
+          const q = travel3.path.getPointAt(u, this.stepPoint);
+          const f3 = travel3.path.getTangentAt(u, this.stepAim);
           const angle5 = arc(Math.atan2(f3.x, f3.z), 1.492, kneel);
           q.x += side4 * (0.104 + 0.106 * kneel) * Math.cos(angle5);
           q.z -= side4 * (0.104 + 0.106 * kneel) * Math.sin(angle5);
-          q.y = ankle + height2 * running3 + baseLift(u * travel2.distance);
+          q.y = ankle + height2 * running3 + baseLift(u * travel3.distance);
           const turn2 = j ? ease4(1.288, 2.16, pickup) : ease4(1.935, 2.934, pickup);
           const weight3 = ease4(0.571, 1.403, t) * (1 - turn2);
           foot2.lerp(q, weight3);
           if (turn2 > 0) foot2.y += 0.118 * Math.sin(turn2 * pi2);
           this.bearing[j] = arc(this.bearing[j], angle5 + side4 * (0.045 + 0.139 * kneel), weight3);
-          this.pitch[j] = blend(pitch, running3 * up8 * (travel2.back ? 0.456 : 0.737 + 0.486 * Math.cos(flight2 * pi2)), weight3);
+          this.pitch[j] = blend(pitch, running3 * up8 * (travel3.back ? 0.456 : 0.737 + 0.486 * Math.cos(flight2 * pi2)), weight3);
         }
       }
       const crossed = Math.sin(theta + 0.42) * running3;
@@ -67768,7 +68676,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     pitcher(t) {
       const wind2 = clock(t, -2.057, -1.13, -1.084, -0.596);
       const push2 = clock(t, -1.036, -0.44, 0.829, 1.897);
-      const step6 = clock(t, -1.131, -0.44, 0.74, 1.89);
+      const step7 = clock(t, -1.131, -0.44, 0.74, 1.89);
       const follow = clock(t, -pitchTime - 0.071, -0.108, 0.048, 1.082);
       const rest = ease4(1.12, 2.947, t) * (1 - ease4(23, 25, t));
       const twist = clock(t, -1.636, -0.863, -0.578, -0.353);
@@ -67777,7 +68685,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const z = 18.43 - 0.846 * push2 - 0.27 * follow;
       const a = 0.084 * this.scale + 0.294;
       this.hip.set(x2, 1.265 - 0.168 * push2 - 0.108 * follow, z);
-      this.feet[1].set(-0.221 + 0.158 * wind2, a + 0.737 * wind2 - 0.091 * step6, 18.21 - 1.053 * step6);
+      this.feet[1].set(-0.221 + 0.158 * wind2, a + 0.737 * wind2 - 0.091 * step7, 18.21 - 1.053 * step7);
       this.feet[0].set(
         0.163 + 0.294 * follow,
         a + 0.142 * push2 + 0.646 * follow,
@@ -68284,9 +69192,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var bayPitch = [3.17, 3.05, 4.11, 4.78];
   function cityBatch(group, material) {
     const { n: n6, x: x2, y: y2 } = group;
-    const position3 = new Float32Array(n6 * 3), normal4 = new Int8Array(n6 * 3), tints = new Uint8Array(n6 * 3);
+    const position3 = new Float32Array(n6 * 3), normal5 = new Int8Array(n6 * 3), tints = new Uint8Array(n6 * 3);
     const style = new Float32Array(n6 * 4), uv2 = new Float32Array(n6 * 2);
-    const a = new C(), b2 = new C(), c2 = new C(), u = new C(), v2 = new C(), N4 = new C();
+    const a = new C(), b2 = new C(), c2 = new C(), u = new C(), v2 = new C(), N5 = new C();
     const points2 = [a, b2, c2];
     let k = 0;
     for (const { record: s31, v: src, index: index3 } of group.list) {
@@ -68297,11 +69205,11 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const pitch = Math.max(2.9, Math.min(4.61, h / s31.levels));
       for (let i = 0; i < index3.length; i += 3) {
         for (let j = 0; j < 3; j++) points2[j].fromArray(src, 3 * index3[i + j]).multiplyScalar(0.01);
-        N4.crossVectors(u.subVectors(b2, a), v2.subVectors(c2, a)).normalize();
-        const top5 = Math.abs(N4.z) > 0.468;
+        N5.crossVectors(u.subVectors(b2, a), v2.subVectors(c2, a)).normalize();
+        const top5 = Math.abs(N5.z) > 0.468;
         const tint = top5 ? roof2 : wall3;
-        const theta = Math.round(Math.atan2(N4.y, N4.x) * 180 / Math.PI) * Math.PI / 180;
-        const front4 = hub && Math.abs(N4.x * co2 + N4.y * si2) < 0.65;
+        const theta = Math.round(Math.atan2(N5.y, N5.x) * 180 / Math.PI) * Math.PI / 180;
+        const front4 = hub && Math.abs(N5.x * co2 + N5.y * si2) < 0.65;
         const ax3 = hub ? front4 ? co2 : -si2 : -Math.sin(theta), ay2 = hub ? front4 ? si2 : co2 : Math.cos(theta);
         const surface2 = top5 ? 20 : hub ? hubWall(a, b2, c2) : kind;
         const spacing4 = surface2 >= 28 ? bayPitch[surface2 - 28] : pitch;
@@ -68311,9 +69219,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           position3[t] = p.x + s31.x - x2;
           position3[t + 1] = R - (R - p.z) * r;
           position3[t + 2] = -(R - p.z) * q;
-          normal4[t] = Math.round(127 * N4.x);
-          normal4[t + 1] = Math.round(127 * (N4.z * r + N4.y * q));
-          normal4[t + 2] = Math.round(127 * (N4.z * q - N4.y * r));
+          normal5[t] = Math.round(127 * N5.x);
+          normal5[t + 1] = Math.round(127 * (N5.z * r + N5.y * q));
+          normal5[t + 2] = Math.round(127 * (N5.z * q - N5.y * r));
           tints[t] = Math.round(255 * tint.r);
           tints[t + 1] = Math.round(255 * tint.g);
           tints[t + 2] = Math.round(255 * tint.b);
@@ -68329,7 +69237,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     }
     const g = new Yt();
     g.setAttribute("position", new me(position3, 3));
-    g.setAttribute("normal", new me(normal4, 3, true));
+    g.setAttribute("normal", new me(normal5, 3, true));
     g.setAttribute("aTint", new me(tints, 3, true));
     g.setAttribute("uv", new me(uv2, 2));
     g.setAttribute("aStyle", new me(style, 4));
@@ -68610,7 +69518,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     m.skirt(b2, z - thick * 0.45, z + thick * 0.45, tint, SURF.metal);
     m.skirt(b2, z + thick * 0.45, z + thick * 0.62, tint, SURF.metal, plan3);
   }
-  function step4(m, plan3, z02, z1, k = SURF.dalton) {
+  function step5(m, plan3, z02, z1, k = SURF.dalton) {
     m.volume(plan3, z02, z1, pewter, k, plan3, deck);
     band2(m, plan3, z1 - 0.41, 1.009, gasket, 0.28);
     band2(m, plan3, z1 - 0.074, 1.015, silver, 0.126);
@@ -68661,22 +69569,22 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     const m = new CityModel(site2, 4);
     plinth(m);
     m.slot = 1;
-    step4(m, office, 17.5, 88.77);
+    step5(m, office, 17.5, 88.77);
     fins(m, office, 17.56, 88.69);
-    step4(m, ledge, 88.75, 92.71);
-    step4(m, step1, 92.7, 101.32);
-    step4(m, step22, 101.31, 107.68);
-    step4(m, top4, 107.67, 113.76, SURF.louvre);
+    step5(m, ledge, 88.75, 92.71);
+    step5(m, step1, 92.7, 101.32);
+    step5(m, step22, 101.31, 107.68);
+    step5(m, top4, 107.67, 113.76, SURF.louvre);
     for (let i = 1; i <= 3; i++) band2(m, office, 17.51 + i * 15.832, 1.005, pewter, 0.107);
     for (const [a, b2] of map2([[-7, 8.1], [-4.1, -7.5], [8.6, 3.7], [-4.5, 9.6]]))
       m.beam([a, b2, 113.69], [a, b2, 116.59], 0.105, silver, SURF.metal, 5, 0.043);
     penthouse(m, -4.3, -2.3, 5.8, 6.8, 113.75, 1.28);
     penthouse(m, 2.7, 6, 8, 3.5, 113.75, 1.14);
     m.slot = 2;
-    step4(m, hotel, 17.5, 42.97);
+    step5(m, hotel, 17.5, 42.97);
     fins(m, hotel, 17.51, 42.92);
-    step4(m, hotelWest, 42.96, 47.73, SURF.louvre);
-    step4(m, hotelEast, 42.96, 47.73, SURF.louvre);
+    step5(m, hotelWest, 42.96, 47.73, SURF.louvre);
+    step5(m, hotelEast, 42.96, 47.73, SURF.louvre);
     m.volume(atrium, 42.97, 44.72, pewter, SURF.metal, scale(atrium, 0.86), silver);
     const skylight = scale(atrium, 0.865);
     m.cap(skylight, 44.742, "#588395", SURF.pane);
@@ -68831,15 +69739,15 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var black4 = "#1a2328";
   var pale2 = "#d3d2ca";
   function broadcast(m, x2, y2, z, top5, r, major) {
-    const N4 = major ? 4 : 3, n6 = major ? 7 : 4;
-    let ring = circle(N4, r, x2, y2, 0.21);
+    const N5 = major ? 4 : 3, n6 = major ? 7 : 4;
+    let ring = circle(N5, r, x2, y2, 0.21);
     const t = major ? 0.72 : 0.44;
     for (let j = 0; j < n6; j++) {
       const a = j / n6, b2 = (j + 1) / n6;
       const lo3 = z + (top5 - z) * a * t, hi3 = z + (top5 - z) * b2 * t;
-      const next = circle(N4, r * (1 - 0.766 * b2), x2, y2, 0.21);
-      for (let i = 0; i < N4; i++) {
-        const k = (i + 1) % N4;
+      const next = circle(N5, r * (1 - 0.766 * b2), x2, y2, 0.21);
+      for (let i = 0; i < N5; i++) {
+        const k = (i + 1) % N5;
         m.beam([...ring[i], lo3], [...next[i], hi3], major ? 0.146 : 0.073, pale2, SURF.metal, 5);
         m.beam([...ring[i], lo3], [...next[k], hi3], major ? 0.075 : 0.053, steel3, SURF.metal, 4);
         if (major) m.beam([...ring[k], lo3], [...next[i], hi3], 0.079, al2, SURF.metal, 4);
@@ -70221,12 +71129,12 @@ void main(){
   var TAU5 = 2 * PI2;
   var lerp2 = (a, b2, v2) => a + (b2 - a) * v2;
   var bell2 = (x2) => Math.exp(-x2 * x2);
-  var step5 = (a, b2, x2) => {
+  var step6 = (a, b2, x2) => {
     const t = Math.max(0, Math.min(1, (x2 - a) / (b2 - a)));
     return t * t * (3 - 2 * t);
   };
   var plus = (a, b2, s31 = 1) => [a[0] + s31 * b2[0], a[1] + s31 * b2[1], a[2] + s31 * b2[2]];
-  var mix6 = (a, b2, s31) => [lerp2(a[0], b2[0], s31), lerp2(a[1], b2[1], s31), lerp2(a[2], b2[2], s31)];
+  var mix7 = (a, b2, s31) => [lerp2(a[0], b2[0], s31), lerp2(a[1], b2[1], s31), lerp2(a[2], b2[2], s31)];
   var dot4 = (a, b2) => a[0] * b2[0] + a[1] * b2[1] + a[2] * b2[2];
   var cross6 = (a, b2) => [a[1] * b2[2] - a[2] * b2[1], a[2] * b2[0] - a[0] * b2[2], a[0] * b2[1] - a[1] * b2[0]];
   var unit5 = (a) => {
@@ -70239,11 +71147,11 @@ void main(){
   var polar2 = (x2, y2, r, a, z) => [x2 + r * Math.sin(a), y2 + r * Math.cos(a), z];
   var rgb2 = (c2) => [(c2 >> 16 & 255) / 255, (c2 >> 8 & 255) / 255, (c2 & 255) / 255];
   var dye2 = (c2, w) => rgb2(c2).map((x2) => w * x2);
-  function transform(p, U = X, V7 = Y2, W6 = Z) {
+  function transform(p, U = X, V9 = Y2, W6 = Z) {
     return (x2, y2, z) => [
-      p[0] + x2 * U[0] + y2 * V7[0] + z * W6[0],
-      p[1] + x2 * U[1] + y2 * V7[1] + z * W6[1],
-      p[2] + x2 * U[2] + y2 * V7[2] + z * W6[2]
+      p[0] + x2 * U[0] + y2 * V9[0] + z * W6[0],
+      p[1] + x2 * U[1] + y2 * V9[1] + z * W6[1],
+      p[2] + x2 * U[2] + y2 * V9[2] + z * W6[2]
     ];
   }
   function rounded(u, w, h, r = 0, k = 3) {
@@ -70449,7 +71357,7 @@ void main(){
   var glove = 2827298;
   var seam = 8481366;
   var stitch = 10187337;
-  var line = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
+  var line2 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   function soft2(b2, p, d, c2, finish2 = F.hide, n6 = 16) {
     b2.patch(n6, 8, (u, v2) => {
       const a = TAU5 * u, t = (v2 - 0.5) * PI2;
@@ -70458,7 +71366,7 @@ void main(){
   }
   function hand(b2) {
     const palm2 = (u, v2, z = 0) => {
-      const a = TAU5 * u, t = step5(0.61, 1, v2);
+      const a = TAU5 * u, t = step6(0.61, 1, v2);
       const w = 0.044 + 3e-3 * Math.sin(PI2 * v2) - 9e-3 * t;
       const l = 0.021 + 8e-3 * Math.sin(PI2 * v2) + 4e-3 * t;
       const x2 = 0.021 + 0.019 * v2 + 7e-3 * Math.sin(PI2 * v2);
@@ -70473,14 +71381,14 @@ void main(){
         const a = TAU5 * u, s31 = lerp2(1.12, -2.524 + 0.166 * t, v2);
         const pad = 0.0283 + 6e-3 * bell2((v2 - 0.072) / 0.17);
         const x2 = Math.cos(s31), z = Math.sin(s31);
-        const tip = 1 - 0.74 * step5(0.907, 1, v2);
+        const tip = 1 - 0.74 * step6(0.907, 1, v2);
         const f3 = (r * tip + d) * (1 + 0.094 * bell2((v2 - 0.298) / 0.127) + 0.05 * bell2((v2 - 0.681) / 0.093));
-        return [x2 * (pad + f3 * Math.cos(a)) + 0.012 * step5(0.247, 0, v2), at5 + 5e-3 * step5(0.61, 0, v2) + f3 * Math.sin(a), z * (pad + f3 * Math.cos(a))];
+        return [x2 * (pad + f3 * Math.cos(a)) + 0.012 * step6(0.247, 0, v2), at5 + 5e-3 * step6(0.61, 0, v2) + f3 * Math.sin(a), z * (pad + f3 * Math.cos(a))];
       };
       b2.patch(10, 15, ring, (u, v2) => dye2(i === 0 ? leather3 : glove, 1 + 0.112 * Math.cos(TAU5 * u)), F.hide);
-      b2.cord(line(11, (k) => ring(0.162, k * 0.87, 7e-4)), 76e-5, seam, F.hide, 4);
+      b2.cord(line2(11, (k) => ring(0.162, k * 0.87, 7e-4)), 76e-5, seam, F.hide, 4);
       soft2(b2, [0.036, at5 + 5e-3, 0.027], [0.014, 0.011, 0.015], leather3, F.hide, 10);
-      for (const v2 of [0.269, 0.517]) b2.cord(line(6, (u) => ring((u - 0.5) * 0.43, v2, 8e-4)), 78e-5, 1645083, F.hide, 4);
+      for (const v2 of [0.269, 0.517]) b2.cord(line2(6, (u) => ring((u - 0.5) * 0.43, v2, 8e-4)), 78e-5, 1645083, F.hide, 4);
     }
     b2.cord([
       [0.022, -9e-3, 0.053],
@@ -70496,7 +71404,7 @@ void main(){
     for (const v2 of [0.789, 0.93]) b2.seam(22, (u) => palm2(u, v2, 47e-4), seam, 81e-5);
     for (let j = 0; j < 3; j++) {
       const v2 = 0.39 + 0.096 * j;
-      b2.cord(line(6, (u) => palm2((u - 0.5) * 0.219, v2 + 0.028 * Math.sin(PI2 * u), 13e-4)), 135e-5, leather3, F.hide, 4);
+      b2.cord(line2(6, (u) => palm2((u - 0.5) * 0.219, v2 + 0.028 * Math.sin(PI2 * u), 13e-4)), 135e-5, leather3, F.hide, 4);
     }
   }
   function upper2(b2, s31) {
@@ -70504,20 +71412,20 @@ void main(){
       const a = u * TAU5, x2 = Math.cos(a), y2 = Math.sin(a), outward = -s31 * x2;
       const cap5 = Math.max(0, 1 - 5 * v2);
       const t = 1.25 * v2 - 0.25;
-      const back2 = 1 - step5(0, 0.46, v2);
+      const back2 = 1 - step6(0, 0.46, v2);
       const crest = bell2((v2 - 0.266) / 0.176);
       const rolled = Math.sqrt(1 - cap5 * cap5);
       const gather = 46e-4 * bell2((t - 0.826) / 0.211) * Math.cos(49 * t + 2.61 * y2) + 37e-4 * bell2((t - 0.286) / 0.256) * Math.cos(34 * t - 2.35 * x2 * y2) + 26e-4 * bell2((t - 0.053) / 0.203) * Math.sin(25 * t + 3.195 * y2);
-      const r = 0.067 + 45e-4 * crest - 7e-3 * step5(0.3, 1, t) + gather + lift;
+      const r = 0.067 + 45e-4 * crest - 7e-3 * step6(0.3, 1, t) + gather + lift;
       const z = t * 0.31 + 0.014 * back2 * y2 * rolled + 0.019 * crest * outward + 0.019 * cap5;
       return [x2 * rolled * r + s31 * (0.012 * back2 + 0.027 * cap5), y2 * rolled * (r + 0.012 * back2) + 9e-3 * back2, z];
     };
     const cut3 = (u) => 0.173 - 0.091 * s31 * Math.cos(TAU5 * u) + 0.029 * Math.sin(2 * TAU5 * u);
     b2.patch(28, 42, panel, (u, v2) => {
       const a = TAU5 * u, fold2 = v2 - cut3(u);
-      return dye2(jacket, (1 + 0.049 * Math.cos(4 * a + v2) + 0.051 * Math.sin(2 * a - 3 * v2)) * (0.949 + 0.051 * step5(0.173, 0.31, v2) - 0.19 * bell2(fold2 / 0.023) + 0.053 * bell2((fold2 - 0.032) / 0.012)));
+      return dye2(jacket, (1 + 0.049 * Math.cos(4 * a + v2) + 0.051 * Math.sin(2 * a - 3 * v2)) * (0.949 + 0.051 * step6(0.173, 0.31, v2) - 0.19 * bell2(fold2 / 0.023) + 0.053 * bell2((fold2 - 0.032) / 0.012)));
     }, F.weave);
-    b2.cord(line(48, (u) => panel(u, cut3(u), 11e-4)), 24e-4, edge4, F.weave, 6);
+    b2.cord(line2(48, (u) => panel(u, cut3(u), 11e-4)), 24e-4, edge4, F.weave, 6);
     for (const d of [-0.012, 0.013])
       b2.seam(48, (u) => panel(u, cut3(u) + d, 15e-4), 5726810, 76e-5);
     for (const k of [0, 1]) {
@@ -70526,7 +71434,7 @@ void main(){
         const u = (k ? 1 - a : a) + o;
         return panel(u, lerp2(cut3(u), 0.99, f3), 134e-5);
       };
-      b2.cord(line(28, (f3) => path2(f3, 0)), 23e-4, edge4, F.weave, 5);
+      b2.cord(line2(28, (f3) => path2(f3, 0)), 23e-4, edge4, F.weave, 5);
       b2.seam(28, (f3) => path2(f3, 0.012), 6451047, 76e-5);
     }
     soft2(b2, [0, 0, 0.305], [0.061, 0.063, 0.063], jacket, F.weave);
@@ -70543,7 +71451,7 @@ void main(){
     };
     b2.patch(18, 24, point4, (u, v2) => dye2(jacket, 1 + 0.067 * Math.cos(TAU5 * u + 0.62)), F.weave);
     const a = s31 > 0 ? 0.29 : 0.71;
-    b2.cord(line(24, (v2) => point4(a, v2, 13e-4)), 22e-4, edge4, F.weave, 5);
+    b2.cord(line2(24, (v2) => point4(a, v2, 13e-4)), 22e-4, edge4, F.weave, 5);
     b2.seam(24, (v2) => point4(a + 0.017, v2, 12e-4), 6713450, 83e-5);
     b2.turn(0, 0, [
       [0.038, 0.203],
@@ -70585,11 +71493,11 @@ void main(){
     const long2 = (v2) => Math.min(1, n6 * v2 / d);
     b2.patch(24, n6, (u, v2) => path2(u, long2(v2), 0, arc3(v2)), (u, v2) => {
       const k = long2(v2);
-      const wear = shin ? 0 : 0.105 * bell2((k - 0.946) / 0.195) * step5(-0.45, 1, Math.sin(TAU5 * u));
+      const wear = shin ? 0 : 0.105 * bell2((k - 0.946) / 0.195) * step6(-0.45, 1, Math.sin(TAU5 * u));
       return dye2(denim, 0.858 + 0.116 * Math.sin(PI2 * k) + wear - 0.033 * arc3(v2));
     }, F.denim, (u, v2) => [u * (shin ? 0.413 : 0.532), long2(v2) * len2 + 0.112 * arc3(v2)]);
     for (const a of [0, 0.5]) {
-      b2.cord(line(d, (v2) => path2(a, v2, 1e-3)), 2e-3, indigo, F.weave, 5);
+      b2.cord(line2(d, (v2) => path2(a, v2, 1e-3)), 2e-3, indigo, F.weave, 5);
       b2.seam(d, (v2) => path2(a + 0.012, v2, 16e-4), stitch, 7e-4);
       b2.seam(d, (v2) => path2(a - 0.012, v2, 12e-4), indigo, 81e-5);
     }
@@ -70597,8 +71505,8 @@ void main(){
   }
   function shoe3(b2) {
     const toe = (u, v2, t = 0) => {
-      const a = u * TAU5, front4 = step5(0.63, 1, v2);
-      const r = 0.035 + 0.017 * step5(0.15, 0.53, v2) - 0.033 * front4 + 3e-3 * bell2((v2 - 0.12) / 0.069);
+      const a = u * TAU5, front4 = step6(0.63, 1, v2);
+      const r = 0.035 + 0.017 * step6(0.15, 0.53, v2) - 0.033 * front4 + 3e-3 * bell2((v2 - 0.12) / 0.069);
       return [
         (r + t) * Math.cos(a),
         -0.021 + (Math.sin(a) * 0.041 + 3e-3) * (1 - 0.41 * front4) + 0.015 * front4,
@@ -70608,7 +71516,7 @@ void main(){
     b2.patch(20, 12, toe, 5652532, F.hide);
     soft2(b2, [0, 0.01, 0.053], [0.045, 0.042, 0.09], 5849911);
     b2.cord(
-      line(26, (u) => [0.044 * Math.sin(TAU5 * u), -0.049, 0.053 + 0.113 * Math.cos(TAU5 * u)]),
+      line2(26, (u) => [0.044 * Math.sin(TAU5 * u), -0.049, 0.053 + 0.113 * Math.cos(TAU5 * u)]),
       0.011,
       4665635,
       F.hide,
@@ -70624,10 +71532,10 @@ void main(){
   function webbing(b2, points2, up8) {
     const path2 = [points2[0]], n6 = points2.length - 1;
     for (let i = 1; i < n6; i++) {
-      const p = points2[i], a = mix6(p, points2[i - 1], 0.34), z = mix6(p, points2[i + 1], 0.34);
+      const p = points2[i], a = mix7(p, points2[i - 1], 0.34), z = mix7(p, points2[i + 1], 0.34);
       for (let j = 0; j <= 6; j++) {
         const u = j / 6;
-        path2.push(mix6(mix6(a, p, u), mix6(p, z, u), u));
+        path2.push(mix7(mix7(a, p, u), mix7(p, z, u), u));
       }
     }
     path2.push(points2[n6]);
@@ -70637,7 +71545,7 @@ void main(){
     soft2(b2, [-0.353, 0.613, -0.054], [0.188, 0.089, 0.141], denim, F.weave, 22);
     const body3 = (u, v2, d = 0) => {
       const a = TAU5 * u;
-      const w = 0.189 + 0.031 * v2 - 0.031 * step5(0.86, 1, v2);
+      const w = 0.189 + 0.031 * v2 - 0.031 * step6(0.86, 1, v2);
       const r = 0.154 - 0.066 * v2 + 48e-4 * bell2((v2 - 0.76) / 0.27);
       const lapel = 21e-4 * Math.cos(56 * v2 + 4 * Math.cos(a)) * bell2((v2 - 0.31) / 0.29);
       return [
@@ -70650,9 +71558,9 @@ void main(){
       b2.patch(48, 29, body3, (u, v2) => dye2(jacket, (0.78 + 0.19 * v2) * (0.997 - 0.039 * Math.cos(u * 23 + v2))), F.weave);
       const front4 = (u, v2, d = 0) => body3(0.75 + u, v2, d);
       b2.patch(8, 36, (u, v2) => front4(0.026 * (u - 0.5), v2, 55e-4), edge4, F.weave);
-      b2.cord(line(38, (v2) => front4(0, v2, 76e-4)), 23e-4, 8812642, F.alloy, 6);
+      b2.cord(line2(38, (v2) => front4(0, v2, 76e-4)), 23e-4, 8812642, F.alloy, 6);
       for (const side4 of [-1, 1]) {
-        b2.cord(line(32, (v2) => front4(side4 * 6e-3, v2, 7e-3)), 35e-4, jacket, F.weave, 5);
+        b2.cord(line2(32, (v2) => front4(side4 * 6e-3, v2, 7e-3)), 35e-4, jacket, F.weave, 5);
         b2.seam(33, (v2) => front4(side4 * 0.0122, v2, 65e-4), 6845806, 91e-5);
       }
       const yoke = (u, v2, z = 0) => front4(
@@ -70663,12 +71571,12 @@ void main(){
       for (const side4 of [-1, 1]) {
         const x2 = (k) => 0.5 + side4 * (0.034 + 0.446 * k);
         b2.patch(26, 3, (u, v2) => yoke(x2(u), 0.03 * v2, 55e-4 - 4e-3 * v2), jacket, F.weave);
-        b2.cord(line(26, (u) => yoke(x2(u), 0, 47e-4)), 193e-5, edge4, F.weave, 5);
+        b2.cord(line2(26, (u) => yoke(x2(u), 0, 47e-4)), 193e-5, edge4, F.weave, 5);
         b2.seam(26, (u) => yoke(x2(u), 0.012, 55e-4), 6582377, 83e-5);
       }
       const pocket = (u, v2 = 0, d = 0) => front4(0.045 + 0.108 * u, 0.666 + 0.084 * u + v2, d);
       b2.patch(24, 5, (u, v2) => pocket(u, 0.031 * (v2 - 0.5), 7e-3), edge4, F.weave);
-      b2.cord(line(24, (u) => pocket(u, 0, 75e-4)), 234e-5, 8682350, F.knurl, 6);
+      b2.cord(line2(24, (u) => pocket(u, 0, 75e-4)), 234e-5, 8682350, F.knurl, 6);
       b2.seam(24, (u) => pocket(u, -0.014, 8e-3), 6714219, 8e-4);
       const slider = pocket(0.097, 4e-3, 0.01);
       b2.block(slider, [0.011, 0.014, 7e-3], P2.nick, F.alloy, 2e-3, 1e-3, 2);
@@ -70696,7 +71604,7 @@ void main(){
     const neck2 = (u, v2, d = 0) => {
       const a = TAU5 * u, bottom = body3(u, 1), h = 0.148 * v2;
       const r = 0.074 + 9e-3 * Math.sin(9 * v2) + d;
-      const k = step5(0, 0.42, v2);
+      const k = step6(0, 0.42, v2);
       return [
         lerp2(bottom[0], -0.36 + r * Math.cos(a), k),
         1.047 + h,
@@ -70705,9 +71613,9 @@ void main(){
     };
     b2.move(29, () => {
       b2.patch(48, 14, neck2, (u, v2) => dye2(v2 < 0.33 ? jacket : edge4, 1 + 0.061 * Math.cos(u * TAU5 * 48)), F.weave);
-      b2.cord(line(32, (u) => neck2(u, 0.336, 6e-4)), 5e-3, edge4, F.weave, 6);
-      b2.cord(line(32, (u) => neck2(u, 0.402, 6e-4)), 21e-4, jacket, F.weave, 5);
-      b2.patch(48, 2, (u, v2) => mix6([-0.36, 1.195, 0.031], neck2(u, 1), v2), edge4, F.weave);
+      b2.cord(line2(32, (u) => neck2(u, 0.336, 6e-4)), 5e-3, edge4, F.weave, 6);
+      b2.cord(line2(32, (u) => neck2(u, 0.402, 6e-4)), 21e-4, jacket, F.weave, 5);
+      b2.patch(48, 2, (u, v2) => mix7([-0.36, 1.195, 0.031], neck2(u, 1), v2), edge4, F.weave);
     });
     b2.block([-0.115, 0.606, 0.03], [0.039, 0.047, 0.015], P2.tyre, F.black, 6e-3);
     b2.block([-0.115, 0.584, 0.03], [0.029, 0.018, 4e-3], P2.brushed, F.alloy, 2e-3);
@@ -70760,7 +71668,7 @@ void main(){
   }
   function grip3(side4, theta) {
     const q = side4 * theta;
-    const u = step5(0.39, 1.625, q);
+    const u = step6(0.39, 1.625, q);
     const release2 = Math.sin(PI2 * u);
     const a = side4 * (1.362 + q - 1.273 * u);
     const r = 0.176 + 7e-3 * release2, leap = 8e-3 * release2;
@@ -70815,18 +71723,18 @@ void main(){
       this.hold = Math.max(0, this.hold - dt2);
     }
     get hand() {
-      return step5(0, 1, this.reach);
+      return step6(0, 1, this.reach);
     }
     get lever() {
-      return step5(0, 1, this.track);
+      return step6(0, 1, this.track);
     }
   };
   function shifter(current, t, reverse) {
     const arch3 = Math.sin(PI2 * t);
     const target2 = [-7e-3, 0.691, -0.277 - 0.047 * reverse];
-    const p = plus(mix6(current.palm.p, target2, t), [0.043, 0.073, 0.081], arch3);
-    const into = unit5(mix6(current.palm.z, [-0.414, 0.222, 0.883], t));
-    const radial2 = unit5(cross6(into, mix6(current.palm.y, [-0.13, -1, 0.059], t)));
+    const p = plus(mix7(current.palm.p, target2, t), [0.043, 0.073, 0.081], arch3);
+    const into = unit5(mix7(current.palm.z, [-0.414, 0.222, 0.883], t));
+    const radial2 = unit5(cross6(into, mix7(current.palm.y, [-0.13, -1, 0.059], t)));
     const along4 = cross6(radial2, into);
     const palm2 = make(p, radial2, along4, into);
     const wrist = plus(plus(plus(p, radial2, 0.039), along4, 0.036), into, 0.092);
@@ -70836,7 +71744,7 @@ void main(){
     const m = [];
     const top5 = [eye2[0] - 0.211 * Math.sin(yaw), eye2[1] - 0.035, eye2[2] + 0.211 * Math.cos(yaw)];
     const head2 = plus(top5, [-0.36, 1.198, 0.031], -1);
-    const turn2 = Math.sin(yaw) * (1 - step5(0.21, 0.94, -Math.cos(yaw)));
+    const turn2 = Math.sin(yaw) * (1 - step6(0.21, 0.94, -Math.cos(yaw)));
     const lean = [head2[0] * 0.552 + 0.032 * turn2, head2[1] * 0.37, head2[2] * 0.613];
     for (const s31 of [-1, 1]) {
       const start2 = grip3(s31, steering);
@@ -70845,7 +71753,7 @@ void main(){
       let shoulder2 = plus([-0.348 + s31 * 0.201, 0.974, 8e-3 + 0.062 * turn2 * s31], lean, 0.94);
       const reach3 = plus(wrist, shoulder2, -1);
       shoulder2 = plus(shoulder2, unit5(reach3), Math.max(0, Math.hypot(...reach3) - 0.573));
-      const mid4 = elbow(shoulder2, wrist, mix6([0.412 * s31, -1, 0.219], [0.37, -0.73, 0.86], reachShift));
+      const mid4 = elbow(shoulder2, wrist, mix7([0.412 * s31, -1, 0.219], [0.37, -0.73, 0.86], reachShift));
       m.push(
         palm2,
         byLimbs(shoulder2, mid4, [0, 0, 1], 0.31),
@@ -70853,11 +71761,11 @@ void main(){
       );
     }
     for (const s31 of [-1, 1]) {
-      const move = s31 > 0 ? step5(0.02, 0.64, brake) : 0;
+      const move = s31 > 0 ? step6(0.02, 0.64, brake) : 0;
       const push2 = s31 < 0 ? 0 : Math.max(brake, power2);
       const hip = [-0.353 + 0.098 * s31, 0.601, -0.022];
       const knee = [-0.353 + 0.129 * s31 - move * 0.048, 0.633 - 0.013 * push2, -0.437 - 0.021 * push2];
-      const ball = s31 < 0 ? soleContact(0, 0) : mix6(soleContact(2, power2), soleContact(1, brake), move);
+      const ball = s31 < 0 ? soleContact(0, 0) : mix7(soleContact(2, power2), soleContact(1, brake), move);
       const heel = 0.349 + 0.027 * 4 * move * (1 - move);
       const toe = s31 < 0 ? -0.181 : lerp2(0.157, -0.23, move);
       const pitch = Math.asin((ball[1] - 0.349) / Math.hypot(0.145, 0.049)) + Math.atan2(0.049, 0.145);
@@ -70875,7 +71783,7 @@ void main(){
   }
 
   // src/cabin_seats.js
-  var line2 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
+  var line3 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   var arch2 = (u) => Math.sin(PI2 * u);
   function headrest(b2, x2, y2, z, w, h, depth2, lower2) {
     const socket2 = z + (w > 0.26 ? 4e-3 : -0.014);
@@ -70914,7 +71822,7 @@ void main(){
     }, F.hide);
     for (const s31 of [-1, 1]) {
       const at5 = 0.5 + s31 * seam2;
-      b2.cord(line2(sides3, (u) => ring(u, at5, 18e-4)), 23e-4, P2.piping, F.hide, 6);
+      b2.cord(line3(sides3, (u) => ring(u, at5, 18e-4)), 23e-4, P2.piping, F.hide, 6);
       b2.seam(sides3, (u) => ring(u, at5 - 0.034 * s31, 18e-4), P2.stitch, 87e-5);
     }
   }
@@ -70930,8 +71838,8 @@ void main(){
       b2.block([s31 * 0.266, 0.429, -0.117], [0.014, 0.026, 0.088], P2.nick, F.alloy, 6e-3, 6e-3);
       b2.block([s31 * 0.263, 0.455, -0.034], [0.019, 0.055, 0.023], P2.nick, F.alloy, 8e-3, 5e-3);
       const cushion = (u, v2, t = 0) => {
-        const a = 2 * u - 1, q = Math.abs(a), front4 = step5(0.1, 0, v2);
-        const w = 0.259 - 0.021 * front4 - 0.023 * step5(0.73, 1, v2);
+        const a = 2 * u - 1, q = Math.abs(a), front4 = step6(0.1, 0, v2);
+        const w = 0.259 - 0.021 * front4 - 0.023 * step6(0.73, 1, v2);
         const y2 = 0.527 + 0.025 * Math.cos(PI2 * v2) - 0.056 * front4 + 0.018 * a * a + 0.046 * bell2((q - 0.78) / 0.16) - 0.035 * q ** 12 - 9e-3 * bell2((q - 0.56) / 0.044) - 9e-3 * bell2((v2 - 0.215) / 0.023) - 4e-3 * bell2((v2 - 0.637) / 0.026) + t;
         return [a * w, y2, -0.405 + 0.538 * v2 + 0.021 * a * a];
       };
@@ -70941,7 +71849,7 @@ void main(){
         cushion,
         (u, v2) => dye2(
           Math.abs(u - 0.5) < 0.28 ? P2.hide : P2.saddle,
-          0.74 + 0.22 * arch2(v2) + 0.052 * step5(0.37, 0.17, v2)
+          0.74 + 0.22 * arch2(v2) + 0.052 * step6(0.37, 0.17, v2)
         ),
         F.seat,
         (u, v2) => [(u - 0.5) * 0.521, 0.538 * v2]
@@ -70957,20 +71865,20 @@ void main(){
         }, P2.saddle, F.hide);
         for (const r of [12 / 22, 20 / 22]) {
           const at5 = 0.5 + (a - 0.5) * r;
-          b2.cord(line2(28, (v2) => cushion(at5, v2, 8e-4)), 27e-4, P2.piping, F.hide, 5);
+          b2.cord(line3(28, (v2) => cushion(at5, v2, 8e-4)), 27e-4, P2.piping, F.hide, 5);
           b2.seam(28, (v2) => cushion(at5 + (a - 0.5) * 0.025, v2, 16e-4));
         }
       }
       const back2 = (u, v2, t = 0) => {
-        const a = 2 * u - 1, q = Math.abs(a), top5 = step5(0.757, 1, v2);
-        const w = 0.245 + 0.017 * arch2(v2) - 0.016 * v2 - 0.037 * step5(0.835, 1, v2);
+        const a = 2 * u - 1, q = Math.abs(a), top5 = step6(0.757, 1, v2);
+        const w = 0.245 + 0.017 * arch2(v2) - 0.016 * v2 - 0.037 * step6(0.835, 1, v2);
         const roll = bell2((q - 0.808) / 0.181);
         const z = 0.051 + 0.137 * v2 - 0.052 * bell2((v2 - 0.26) / 0.26) + 0.043 * top5 + (-0.081 * roll + 0.021 * q ** 11 + 0.012 * bell2((q - 0.548) / 0.053)) * (1 - 0.926 * top5) + 7e-3 * bell2((v2 - 0.746) / 0.022) + 4e-3 * bell2((v2 - 0.389) / 0.023) - 0.012 * arch2(u) * arch2(v2) + t;
         return [a * w, 0.448 + 0.621 * v2 - 0.041 * top5 * q ** 2.47, z];
       };
       b2.patch(48, 38, back2, (u, v2) => {
         const q = Math.abs(u - 0.5) * 2;
-        const shade2 = 0.624 + 0.356 * step5(0, 0.224, v2) - 0.07 * bell2((v2 - 0.75) / 0.051) + 0.057 * bell2((q - 0.8) / 0.132) - 0.08 * bell2((q - 0.55) / 0.058);
+        const shade2 = 0.624 + 0.356 * step6(0, 0.224, v2) - 0.07 * bell2((v2 - 0.75) / 0.051) + 0.057 * bell2((q - 0.8) / 0.132) - 0.08 * bell2((q - 0.55) / 0.058);
         return dye2(q <= 0.548 ? P2.hide : P2.saddle, shade2);
       }, F.seat, (u, v2) => [(u - 0.5) * 0.524, 0.635 * v2]);
       const turn2 = (u, v2, t) => {
@@ -70978,7 +71886,7 @@ void main(){
         const a = 2 * u - 1, q = Math.abs(a);
         const roll = 0.021 * arch2(t);
         return [
-          x3 + a * (roll * (1 - 0.38 * step5(0.82, 1, v2)) - 0.017 * t * t),
+          x3 + a * (roll * (1 - 0.38 * step6(0.82, 1, v2)) - 0.017 * t * t),
           y2 + (2 * v2 - 1) * roll * (1 - 0.49 * q ** 4),
           lerp2(z, 0.194 + 0.119 * v2 + 0.023 * arch2(u) * arch2(v2) - 0.022 * q ** 5, t)
         ];
@@ -70987,15 +71895,15 @@ void main(){
         const dir = 2 * a - 1;
         b2.patch(38, 10, (u, v2) => turn2(a, u, v2), P2.saddle, F.hide);
         b2.patch(48, 10, (u, v2) => turn2(u, a, v2), P2.saddle, F.hide);
-        b2.cord(line2(38, (u) => turn2(a, u, 0.48)), 25e-4, P2.piping, F.hide, 5);
+        b2.cord(line3(38, (u) => turn2(a, u, 0.48)), 25e-4, P2.piping, F.hide, 5);
         for (const r of [13 / 24, 22 / 24]) {
           const at5 = 0.5 + (a - 0.5) * r;
-          b2.cord(line2(38, (v2) => back2(at5, v2, -15e-4)), 26e-4, P2.piping, F.hide, 5);
+          b2.cord(line3(38, (v2) => back2(at5, v2, -15e-4)), 26e-4, P2.piping, F.hide, 5);
           b2.seam(38, (v2) => back2(at5 + 0.017 * dir, v2, -17e-4));
         }
       }
       b2.patch(48, 38, (u, v2) => turn2(u, v2, 1), P2.bolster, F.hide);
-      b2.cord(line2(48, (u) => turn2(u, 1, 0.48)), 25e-4, P2.piping, F.hide, 5);
+      b2.cord(line3(48, (u) => turn2(u, 1, 0.48)), 25e-4, P2.piping, F.hide, 5);
       b2.block([0, 0.724, 0.257], [0.372, 0.25, 0.073], P2.piping, F.hide, 0.036, 0.017);
       b2.seam(24, (u) => [0.33 * (u - 0.5), 0.834, 0.294]);
       headrest(b2, 0, 1.211, 0.249, 0.273, 0.209, 0.145, 1.074);
@@ -71011,15 +71919,15 @@ void main(){
       const x2 = s31 * 0.445, w = s31 ? 0.57 : 0.322;
       const base3 = (u, v2, h = 0) => {
         const a = 2 * u - 1;
-        return [x2 + w * (u - 0.5), 0.541 + 0.037 * arch2(v2) - 0.043 * v2 - 0.057 * step5(0.139, 0, v2) + 0.041 * bell2((Math.abs(a) - 0.757) / 0.185) - 0.017 * a ** 12 + h, 0.536 + 0.568 * v2];
+        return [x2 + w * (u - 0.5), 0.541 + 0.037 * arch2(v2) - 0.043 * v2 - 0.057 * step6(0.139, 0, v2) + 0.041 * bell2((Math.abs(a) - 0.757) / 0.185) - 0.017 * a ** 12 + h, 0.536 + 0.568 * v2];
       };
       const back2 = (u, v2, d = 0) => {
-        const a = 2 * u - 1, fall = step5(0.84, 1, v2);
+        const a = 2 * u - 1, fall = step6(0.84, 1, v2);
         return [x2 + w * (u - 0.5), 0.502 + 0.548 * v2 - 0.017 * a * a * fall, 0.89 + 0.248 * v2 - 0.036 * arch2(v2) - 0.054 * bell2((Math.abs(a) - 0.75) / 0.214) + 0.029 * fall + 9e-3 * bell2((v2 - 0.702) / 0.029) + 0.011 * bell2((Math.abs(a) - 0.55) / 0.055) + d];
       };
       const color = (u, v2) => dye2(
         s31 && Math.abs(u - 0.5) < 0.27 ? P2.hide : P2.saddle,
-        0.74 + 0.23 * arch2(v2) + 0.06 * step5(0.22, 0.04, Math.abs(u - 0.5))
+        0.74 + 0.23 * arch2(v2) + 0.06 * step6(0.22, 0.04, Math.abs(u - 0.5))
       );
       b2.patch(30, 16, base3, color, F.seat, (u, v2) => [w * (u - 0.5), 0.566 * v2]);
       b2.patch(30, 25, back2, color, F.seat, (u, v2) => [w * (u - 0.5), 0.579 * v2]);
@@ -71037,7 +71945,7 @@ void main(){
           return [x3, y2, lerp2(z, 1.264, v2)];
         }, P2.piping, F.hide);
         const k = a ? 0.776 : 0.224;
-        b2.cord(line2(22, (v2) => back2(k, v2, -2e-3)), 3e-3, P2.piping, F.hide, 5);
+        b2.cord(line3(22, (v2) => back2(k, v2, -2e-3)), 3e-3, P2.piping, F.hide, 5);
         b2.seam(22, (v2) => back2(k + (a ? 0.019 : -0.019), v2, -2e-3));
         b2.seam(16, (v2) => base3(k, v2, 2e-3));
       }
@@ -71064,7 +71972,7 @@ void main(){
   }
 
   // src/cabin_shell.js
-  var line3 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
+  var line4 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   var crown2 = (x2, z) => 1.556 - 0.033 * (z - 0.16) ** 2 - 0.031 * (z - 0.16) ** 4 - 0.066 * (x2 / 0.782) ** 4;
   var sill2 = (z) => 0.933 + 0.038 * z - 0.021 * bell2((z + 0.215) / 0.502);
   var arc2 = (x2, v2) => [x2 * (0.662 + 0.081 * v2), 1.516 - 0.535 * v2 - 0.059 * x2 * x2, 0.941 + 0.737 * v2 - 0.104 * x2 * x2];
@@ -71132,7 +72040,7 @@ void main(){
         (i) => [P2.void, P2.ebony, P2.taupe, P2.velour, P2.stone, P2.stone, P2.stone, P2.velour, P2.coal][i],
         F.weave
       );
-      b2.cord(line3(22, (u) => aPost(u, -0.048, 0.071)), 3e-3, P2.taupe, F.weave, 5);
+      b2.cord(line4(22, (u) => aPost(u, -0.048, 0.071)), 3e-3, P2.taupe, F.weave, 5);
       const pillar = (u, x2, z) => {
         const h = 0.791 + 0.759 * u;
         return [s31 * (pane2(post2(h), h) + x2), h, post2(h) + z];
@@ -71168,9 +72076,9 @@ void main(){
         const [x2, y2, z] = rear2(s31, 1, u);
         return [x2 + 0.035 * s31 * v2, y2 - v2 * 0.187, z + 0.062 * v2];
       }, P2.taupe, F.weave);
-      b2.cord(line3(20, (v2) => rear2(s31, v2, 0)), 0.022, P2.tyre, F.grain, 8);
-      b2.cord(line3(20, (v2) => rear2(s31, v2, 1)), 0.023, P2.ebony, F.grain, 8);
-      b2.cord(line3(12, (v2) => {
+      b2.cord(line4(20, (v2) => rear2(s31, v2, 0)), 0.022, P2.tyre, F.grain, 8);
+      b2.cord(line4(20, (v2) => rear2(s31, v2, 1)), 0.023, P2.ebony, F.grain, 8);
+      b2.cord(line4(12, (v2) => {
         const h = 0.921 + 0.474 * v2, z = 1.008 - 0.129 * v2;
         return [s31 * pane2(z, h), h, z];
       }), 0.014, P2.ebony, F.grain, 7);
@@ -71194,7 +72102,7 @@ void main(){
         b2.block([-0.047, 0.895, 0.057], [0.024, 0.039, 5e-3], P2.brushed, F.alloy, 4e-3);
       });
     }
-    for (const v2 of [0, 1]) b2.cord(line3(36, (u) => arc2(u * 2 - 1, v2)), 0.019, P2.tyre, F.black, 8);
+    for (const v2 of [0, 1]) b2.cord(line4(36, (u) => arc2(u * 2 - 1, v2)), 0.019, P2.tyre, F.black, 8);
   }
   function parcelShelf(b2) {
     b2.patch(30, 5, (u, v2) => {
@@ -71311,7 +72219,7 @@ void main(){
   }
 
   // src/cabin_doors.js
-  var line4 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
+  var line5 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   function latch(b2, x2, y2) {
     b2.block([x2, y2, 0.048], [0.221, 0.081, 0.029], P2.void, F.black, 0.034, 0.01, 4);
     b2.block([x2 + 5e-3, y2, 0.061], [0.201, 0.065, 0.014], P2.piping, F.piano, 0.03, 6e-3, 4);
@@ -71471,7 +72379,7 @@ void main(){
         ];
       };
       b2.patch(22, 6, inset2, (u, v2) => dye2(P2.saddle, 0.71 + 0.32 * Math.sin(PI2 * v2)), F.hide);
-      b2.cord(line4(28, (u) => inset2(u, 0.067, 2e-3)), 4e-3, P2.piping, F.hide, 6);
+      b2.cord(line5(28, (u) => inset2(u, 0.067, 2e-3)), 4e-3, P2.piping, F.hide, 6);
       b2.seam(30, (u) => inset2(u, 0.111, 2e-3));
       b2.seam(30, (u) => inset2(u, 0.144, 2e-3));
       const ax3 = front4 ? 0.096 : -0.038, ay2 = front4 ? 0.606 : 0.634;
@@ -71947,7 +72855,7 @@ void main(){
     c2.fillStyle = color;
     c2.fillRect(x2, y2, w, h);
   }
-  function line5(c2, points2, width4, color, closed = false) {
+  function line6(c2, points2, width4, color, closed = false) {
     c2.beginPath();
     for (let i = 0; i < points2.length; i += 2) c2.lineTo(points2[i], points2[i + 1]);
     if (closed) c2.closePath();
@@ -71975,9 +72883,9 @@ void main(){
       const a = (2 * i / marks - 1) * 2.1642, n6 = speed ? i * 2 : i / 5;
       const numbered = i % (speed ? 10 : 5) === 0, mid4 = i % 5 === 0;
       const col = !speed && n6 >= 6.4 ? "#ff553a" : white4;
-      line5(c2, [...at5(a, 148), ...at5(a, numbered ? 126 : mid4 ? 131 : 138)], numbered ? 4 : mid4 ? 3 : 2, col);
+      line6(c2, [...at5(a, 148), ...at5(a, numbered ? 126 : mid4 ? 131 : 138)], numbered ? 4 : mid4 ? 3 : 2, col);
       if (numbered) text2(c2, ...at5(a, 105), n6, 25, col, 50);
-      if (i < marks && n6 >= 6.4 && !speed) line5(c2, [...at5(a, 150), ...at5(a + 4.3284 / marks, 150)], 6, "#ff3927");
+      if (i < marks && n6 >= 6.4 && !speed) line6(c2, [...at5(a, 150), ...at5(a + 4.3284 / marks, 150)], 6, "#ff3927");
     }
     if (!speed) text2(c2, x2, y2 - 54, "RPM", 19, white4);
     if (!speed) text2(c2, x2, y2 - 32, "\xD7 1000", 13, grey2);
@@ -72003,7 +72911,7 @@ void main(){
     dial3(c2, 480, true);
     text2(c2, 689, 37, "VOL", 29);
     text2(c2, 777, 37, "SET", 28);
-    line5(c2, [879, 11, 910, 62, 848, 62], 9, "#ff4a29", true);
+    line6(c2, [879, 11, 910, 62, 848, 62], 9, "#ff4a29", true);
     for (const [i, label2] of ["\u2212", "+", "FM", "\u2261", "\u2197", "\u21E5"].entries())
       text2(c2, 670 + i * 44, 105, label2, 27);
     for (const [i, label2] of ["AUTO", "SYNC"].entries())
@@ -72013,7 +72921,7 @@ void main(){
       text2(c2, 965, 40 + 70 * i, label2, 41, white4, 47);
     text2(c2, 70, 378, "70\xB0", 57, orange);
     text2(c2, 190, 378, "70\xB0", 57, orange);
-    line5(c2, [127, 354, 127, 404], 2, "#785448");
+    line6(c2, [127, 354, 127, 404], 2, "#785448");
     for (const [i, label2] of ["A/C", "\u21BA", "\u2212", "+", "OFF"].entries())
       text2(c2, 308 + i * 70, 365, label2, 28, white4, 61);
     return texture;
@@ -72079,7 +72987,7 @@ void main(){
       text2(c2, 31.5, 154, "LIMIT", 11, ink5, 35, 700);
       text2(c2, 31.5, 176, limit5, 29, ink5, 33, 700);
     }
-    line5(c2, [149, 110, 165, 148, 149, 143, 133, 148], 5, ink5, true);
+    line6(c2, [149, 110, 165, 148, 149, 143, 133, 148], 5, ink5, true);
     c2.fillStyle = white4;
     c2.fill();
     c2.translate(30, 69);
@@ -72088,7 +72996,7 @@ void main(){
     c2.fillStyle = ink5;
     c2.fill();
     c2.rotate(-hdg);
-    line5(c2, [0, -25, -6, -12, 6, -12], 2, ink5, true);
+    line6(c2, [0, -25, -6, -12, 6, -12], 2, ink5, true);
     c2.fillStyle = "#ff7248";
     c2.fill();
     c2.rotate(hdg);
@@ -72139,8 +73047,8 @@ void main(){
         text2(c2, 12, 20, "MAP", 22, orange, 76, 700, "left");
         text2(c2, 240, 19, station || "MASSACHUSETTS", 19, grey2, 196, 500);
         text2(c2, 464, 20, time + (hh < 12 ? " AM" : " PM"), 22, white4, 119, 600, "right");
-        line5(c2, [6, 37, 470, 37], 2, "#334047");
-        line5(c2, [297, 45, 297, 195], 2, "#3b4549");
+        line6(c2, [6, 37, 470, 37], 2, "#334047");
+        line6(c2, [297, 45, 297, 195], 2, "#3b4549");
         text2(c2, 386, 73, dir, 42, orange);
         text2(c2, 386, 116, "TRIP", 17, grey2);
         text2(c2, 386, 148, trip + " mi", 30, white4, 157);
@@ -72150,7 +73058,7 @@ void main(){
       }
       text2(c2, 560, 51, mph, 87, white4, 135, 600);
       text2(c2, 560, 104, "MPH", 25, grey2);
-      line5(c2, [498, 124, 622, 124], 3, "#70472d");
+      line6(c2, [498, 124, 622, 124], 3, "#70472d");
       box2(c2, 503, 133, 32, 32, reverse ? orange : white4);
       text2(c2, 519, 150, reverse ? "R" : "D", 28, ink5);
       text2(c2, 580, 151, car2.braking ? "BRAKE" : dir, 20, car2.braking ? "#ff6949" : grey2, 70);
@@ -73105,7 +74013,7 @@ void main(){
       const tx2 = (x1 - x02) / len2, ty2 = (y1 - y02) / len2, nx3 = -ty2, ny2 = tx2, o = nx3 * x02 + ny2 * y02;
       const out = [[nx3, ny2, -(o + hw)], [-nx3, -ny2, o - hw], [-tx2, -ty2, tx2 * x02 + ty2 * y02], [tx2, ty2, -(tx2 * x1 + ty2 * y1)]];
       const next = [];
-      const keep = (R2) => {
+      const keep2 = (R2) => {
         if (R2.length < 6) return;
         let a = 0, per = 0;
         for (let i = 0, n6 = R2.length / 2; i < n6; i++) {
@@ -73132,7 +74040,7 @@ void main(){
         }
         let rest = Q;
         for (const h of out) {
-          keep(clip2(rest, h[0], h[1], h[2]));
+          keep2(clip2(rest, h[0], h[1], h[2]));
           rest = clip2(rest, -h[0], -h[1], -h[2]);
           if (rest.length < 6) break;
         }
@@ -73749,13 +74657,13 @@ void main(){
       if (floor2) return floor2.step(k, mx2, my2);
       mx2 = clamp2(mx2, 250, L - 250);
       my2 = wrapY(my2);
-      const keep = (from === "deck" || from === "tunnel") && k.wayReg ? this._wkeep || (this._wkeep = { reg: null, road: -1 }) : void 0;
-      if (keep) {
-        keep.reg = k.wayReg;
-        keep.road = k.wayRoad;
+      const keep2 = (from === "deck" || from === "tunnel") && k.wayReg ? this._wkeep || (this._wkeep = { reg: null, road: -1 }) : void 0;
+      if (keep2) {
+        keep2.reg = k.wayReg;
+        keep2.road = k.wayRoad;
       }
       if (gardenRail(mx2, my2, k.h)) return false;
-      const z = walkHeight(w, mx2, my2, k.h, from, keep), g = w.g;
+      const z = walkHeight(w, mx2, my2, k.h, from, keep2), g = w.g;
       const onDeck = g.onDeck, onTun = g.onTunnel, water3 = g.water;
       const deckRoad = g.deckRoad, deckReg = g.deckReg, tRoad = g.road, tReg = g.reg;
       if (!onDeck && !onTun && water3) return false;
@@ -74008,12 +74916,12 @@ void main(){
       }
       if (this.mode === "drive") {
         const from0 = c2.deck ? "deck" : c2.tun ? "tunnel" : "ground";
-        const keep = (c2.deck || c2.tun) && c2.wayReg ? this._keep || (this._keep = { reg: null, road: -1 }) : void 0;
-        if (keep) {
-          keep.reg = c2.wayReg;
-          keep.road = c2.wayRoad;
+        const keep2 = (c2.deck || c2.tun) && c2.wayReg ? this._keep || (this._keep = { reg: null, road: -1 }) : void 0;
+        if (keep2) {
+          keep2.reg = c2.wayReg;
+          keep2.road = c2.wayRoad;
         }
-        const gh = w.driveH(c2.mx, c2.my, c2.h, from0, keep), g = w.g;
+        const gh = w.driveH(c2.mx, c2.my, c2.h, from0, keep2), g = w.g;
         c2.deck = g.onDeck;
         c2.tun = g.onTunnel;
         c2.water = g.water;
@@ -74024,8 +74932,8 @@ void main(){
         const ld = this.load;
         if (ld) vmax = Math.min(vmax, ld.vmax);
         const sx3 = Math.sin(c2.hdg), sy3 = Math.cos(c2.hdg);
-        const ha2 = w.driveH(c2.mx + sx3 * 2.2, c2.my + sy3 * 2.2, c2.h, from0, keep), hb = w.driveH(c2.mx - sx3 * 2.2, c2.my - sy3 * 2.2, c2.h, from0, keep);
-        const hl = w.driveH(c2.mx - sy3 * 0.9, c2.my + sx3 * 0.9, c2.h, from0, keep), hr2 = w.driveH(c2.mx + sy3 * 0.9, c2.my - sx3 * 0.9, c2.h, from0, keep);
+        const ha2 = w.driveH(c2.mx + sx3 * 2.2, c2.my + sy3 * 2.2, c2.h, from0, keep2), hb = w.driveH(c2.mx - sx3 * 2.2, c2.my - sy3 * 2.2, c2.h, from0, keep2);
+        const hl = w.driveH(c2.mx - sy3 * 0.9, c2.my + sx3 * 0.9, c2.h, from0, keep2), hr2 = w.driveH(c2.mx + sy3 * 0.9, c2.my - sx3 * 0.9, c2.h, from0, keep2);
         const highway = c2.road >= 0 && c2.reg && c2.reg.rCls[c2.road] <= 3;
         const slope = highway ? highwaySlope(ha2, gh, hb, 2.2, 0.185) : (ha2 - hb) / 4.4;
         const cross8 = highway ? highwaySlope(hl, gh, hr2, 0.9, 0.12) : (hl - hr2) / 1.8;
@@ -74933,9 +75841,9 @@ void main(){
     tri(a, b2, c2, colour, kind = 0, na2, nb, nc2) {
       const cr2 = cross7(diff2(b2, a), diff2(c2, a));
       if (dot5(cr2, cr2) < 1e-16) return;
-      const N4 = na2 || unit6(cr2);
+      const N5 = na2 || unit6(cr2);
       this.positions.push(...a, ...b2, ...c2);
-      this.normals.push(...N4, ...nb || N4, ...nc2 || N4);
+      this.normals.push(...N5, ...nb || N5, ...nc2 || N5);
       for (let i = 0; i < 3; i++) {
         this.tint.push(...colour);
         this.detail.push(kind);
@@ -74959,17 +75867,17 @@ void main(){
       const u = unit6(diff2(b2, a)), v2 = unit6(cross7(u, Math.abs(u[1]) < 0.84 ? Y3 : X2)), w = cross7(u, v2);
       let s31 = v2, p = add5(a, s31, r), q = add5(b2, s31, r * taper2);
       for (let i = 1; i <= n6; i++) {
-        const t = TAU6 * i / n6, normal4 = add5(v2.map((x2) => x2 * Math.cos(t)), w, Math.sin(t));
-        const j = add5(a, normal4, r), l = add5(b2, normal4, r * taper2);
-        this.tri(p, j, l, col, k, s31, normal4, normal4);
-        this.tri(l, q, p, col, k, normal4, s31, s31);
+        const t = TAU6 * i / n6, normal5 = add5(v2.map((x2) => x2 * Math.cos(t)), w, Math.sin(t));
+        const j = add5(a, normal5, r), l = add5(b2, normal5, r * taper2);
+        this.tri(p, j, l, col, k, s31, normal5, normal5);
+        this.tri(l, q, p, col, k, normal5, s31, s31);
         if (ends) {
           this.tri(a, j, p, col, k);
           this.tri(b2, q, l, col, k);
         }
         p = j;
         q = l;
-        s31 = normal4;
+        s31 = normal5;
       }
     }
     span(a, b2, h, steps3, sub2 = true) {
@@ -78628,7 +79536,7 @@ vec4 screenPixel(){
   );
 
   // src/valley_air.js
-  var clamp6 = (x2, lo3, hi3) => Math.max(lo3, Math.min(hi3, x2));
+  var clamp7 = (x2, lo3, hi3) => Math.max(lo3, Math.min(hi3, x2));
   var wrap = (n6, k) => (n6 % k + k) % k;
   var side3 = 321;
   var half3 = 160;
@@ -78676,18 +79584,18 @@ vec4 screenPixel(){
         const row = j * W6, lo3 = wrap(j - span10, H3) * W6, hi3 = wrap(j + span10, H3) * W6;
         const a = Math.floor(j * ch / H3) * cw, sl2 = Math.floor(j * sh / H3) * sw;
         for (let u = 0; u < side3; u++) {
-          const i = clamp6(i0 + u, 0, W6 - 1), p = i + row;
+          const i = clamp7(i0 + u, 0, W6 - 1), p = i + row;
           const height2 = b2[p] * scale3 - hOff;
           const bowl = (b2[row + Math.max(i - span10, 0)] + b2[row + Math.min(i + span10, W6 - 1)] + b2[lo3 + i] + b2[hi3 + i] - 4 * b2[p]) * scale3 * inv;
           const cell7 = 4 * (a + Math.min(cw - 1, Math.floor(i * dx3)));
           const wet = s31[sl2 + Math.min(sw - 1, Math.floor(i * sx3))];
-          const creek = clamp6(1 - (wet - 122) * (w.sdfRange / (127.5 * 244)), 0, 1);
+          const creek = clamp7(1 - (wet - 122) * (w.sdfRange / (127.5 * 244)), 0, 1);
           const damp = 0.08 + 0.53 * creek + (c2 ? (0.55 * c2[cell7 + 3] + 0.21 * c2[cell7 + 1] - 0.07 * c2[cell7]) / 255 : 0);
-          const h = clamp6(Math.round((Math.max(0, height2) + 64) * 16), 0, 65535);
+          const h = clamp7(Math.round((Math.max(0, height2) + 64) * 16), 0, 65535);
           data[k++] = h >> 8;
           data[k++] = h & 255;
-          data[k++] = Math.round(255 * clamp6(damp, 0, 1));
-          data[k++] = Math.round(255 * clamp6(0.19 + bowl, 0, 1));
+          data[k++] = Math.round(255 * clamp7(damp, 0, 1));
+          data[k++] = Math.round(255 * clamp7(0.19 + bowl, 0, 1));
         }
       }
       this.version++;
@@ -79460,19 +80368,19 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
   }
   var sin3 = 1.105 / Math.hypot(1, 1.105);
   var cos3 = sin3 / 1.105;
-  function ramp(t) {
+  function ramp2(t) {
     return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
   }
   var Wipers = class {
     constructor(geometry) {
-      const { position: position3, normal: normal4 } = geometry.attributes;
+      const { position: position3, normal: normal5 } = geometry.attributes;
       this.pos = position3;
-      this.norm = normal4;
+      this.norm = normal5;
       this.parts = geometry.userData.wipers;
       this.first = this.parts[0].first;
       this.last = this.parts[1].end;
       this.rest = position3.array.slice(this.first * 3, this.last * 3);
-      this.up = normal4.array.slice(this.first * 3, this.last * 3);
+      this.up = normal5.array.slice(this.first * 3, this.last * 3);
       this.previous = -1;
       this.section = new Float32Array(3 * (this.last - this.first));
       for (const { first, stem, fixed: fixed3, stud, end: end2, pivot, start: start2, length: length4 } of this.parts) {
@@ -79487,7 +80395,7 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
           const h = arm ? y2 - 0.998 + 0.056 * x2 * x2 + 0.026 * u - 4e-3 * lift : y2 - 0.975 + 0.048 * x2 * x2 - 0.013 * lift;
           this.section[k] = cos3 * h + sin3 * b2 - 392e-5;
           this.section[k + 1] = sin3 * h - cos3 * b2 + (arm ? 0.025 - 0.015 * u + 0.013 * lift : 768e-5 + 23e-5 * lift);
-          this.section[k + 2] = arm ? ramp((pivot - x2) / 0.043) : 1;
+          this.section[k + 2] = arm ? ramp2((pivot - x2) / 0.043) : 1;
         }
       }
     }
@@ -81249,7 +82157,7 @@ void main(){
     geo.setAttribute("aDrop", new vi(new Float32Array(points2), 4));
     return geo;
   }
-  var ramp2 = (a, b2, x2) => {
+  var ramp3 = (a, b2, x2) => {
     const t = Math.max(0, Math.min(1, (x2 - a) / (b2 - a)));
     return t * t * (3 - 2 * t);
   };
@@ -81258,10 +82166,10 @@ void main(){
     const p = g.player;
     if (p.mode === "drive" && p.car.tun || p.mode === "walk" && p.walk.tun) return 0;
     const [x2, y2, h] = p.camMap;
-    const day = ramp2(0.07, 0.16, g.U.uSunCol.value.x);
+    const day = ramp3(0.07, 0.16, g.U.uSunCol.value.x);
     if (!day || h >= 1700) return 0;
     if (g.world.nearestDeck(x2, y2) < 0.12 && g.world._nd.z > h + 0.21) return 0;
-    return day * (1 - ramp2(1060, 1700, h));
+    return day * (1 - ramp3(1060, 1700, h));
   }
   var BEAD_VS = (
     /* glsl */
@@ -81322,14 +82230,14 @@ void main(){
   );
   function onGlass(cabin, uniforms) {
     const g = new gl(), spots = [], passes = [];
-    const blades = cabin.geometry.userData.wipers;
+    const blades2 = cabin.geometry.userData.wipers;
     let state = 17139;
     const next = () => ((state = Math.imul(state, 1664525) + 1013904223 >>> 0) >>> 8) / 16777216;
     for (let j = 0; j < 42; j++) for (let i = 0; i < 79; i++) {
       const x2 = (i + next() - 39.5) / 50, h = (j + 0.61 + next()) / 75, y2 = h * 1.49 + 0.07 * x2 * x2;
       if (Math.abs(x2) > 0.783 - 0.177 * h - 0.033 * h * h) continue;
       spots.push(x2, y2, next(), next());
-      for (const [k, b2] of blades.entries()) {
+      for (const [k, b2] of blades2.entries()) {
         const a = Math.atan2(y2 - SILL, b2.pivot - x2), r = Math.hypot(y2 - SILL, b2.pivot - x2);
         const hit2 = a >= 0 && a <= SWEEP[k] && r < b2.pivot - b2.start && r > b2.pivot - b2.start - b2.length;
         passes.push(hit2 ? Math.acos(1 - 2 * a / SWEEP[k]) * ACTIVE / (Math.PI * 2) : -1);
@@ -81513,9 +82421,9 @@ void main(){
     for (const [i, site3] of stops.entries()) {
       const a = W6 * site3.eye[0] / L, b2 = H3 * (1 - site3.eye[1] / C2);
       let x2 = clamp2(a, gap3, W6 - gap3), y2 = clamp2(b2, gap3, H3 - gap3);
-      for (let step6 = 0; step6 < 48; step6++) {
+      for (let step7 = 0; step7 < 48; step7++) {
         if (pins.every((p) => Math.hypot(x2 - p.x, y2 - p.y) >= 2 * r + 2)) break;
-        const d = (1 + (step6 >> 3)) * (r + 0.35), dir = step6 * Math.PI / 4;
+        const d = (1 + (step7 >> 3)) * (r + 0.35), dir = step7 * Math.PI / 4;
         x2 = clamp2(a + d * Math.cos(dir), gap3, W6 - gap3);
         y2 = clamp2(b2 + d * Math.sin(dir), gap3, H3 - gap3);
       }
@@ -81984,12 +82892,12 @@ void main(){
   function key2(s31) {
     return s31.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’\.]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/borough\b/g, "boro").replace(/\bstreet\b/g, "st").replace(/\bavenue\b/g, "ave").replace(/\bdrive\b/g, "dr").replace(/\broad\b/g, "rd").replace(/\blane\b/g, "ln").replace(/\bboulevard\b/g, "blvd");
   }
-  function readAtlas(buf, towns, names) {
+  function readAtlas(buf, towns, names2) {
     const v2 = new DataView(buf), count = (buf.byteLength - 8) / 13;
     if (!Number.isInteger(count) || count < towns.length || v2.getUint32(0) !== 1296126769 || v2.getUint32(4, true) !== towns.length) throw Error("Street index version");
-    const tKey = towns.map((t) => key2(t.n)), nKey = names.map((n6) => n6 ? key2(n6) : "");
+    const tKey = towns.map((t) => key2(t.n)), nKey = names2.map((n6) => n6 ? key2(n6) : "");
     function point4(i) {
-      const j = 8 + 13 * i, t = v2.getUint16(j, true), street = names[v2.getUint16(j + 2, true)];
+      const j = 8 + 13 * i, t = v2.getUint16(j, true), street = names2[v2.getUint16(j + 2, true)];
       return {
         n: i < towns.length ? towns[t].n : street + ", " + towns[t].n,
         x: v2.getUint32(j + 4, true) / 10,
@@ -82026,9 +82934,9 @@ void main(){
     const r = await fetch(url);
     if (!r.ok) throw Error("Street index " + r.status);
     const buf = await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-    const names = await getNames();
-    if (!names) throw Error("Waiting for street names");
-    return readAtlas(buf, towns, names);
+    const names2 = await getNames();
+    if (!names2) throw Error("Waiting for street names");
+    return readAtlas(buf, towns, names2);
   }
 
   // src/ui.js
@@ -83381,15 +84289,15 @@ void main(){
     }
     return rects;
   }
-  function box3(c2, w, h, color, line6, r = 0.057, sw = 0.022) {
+  function box3(c2, w, h, color, line7, r = 0.057, sw = 0.022) {
     c2.fillStyle = color;
     c2.beginPath();
     c2.roundRect(0, 0, w, h, r * Math.min(w, h));
     c2.fill();
-    if (!line6) return;
+    if (!line7) return;
     const b2 = Math.min(w, h) * sw, t = b2 * 1.39;
     c2.lineWidth = b2;
-    c2.strokeStyle = line6;
+    c2.strokeStyle = line7;
     c2.beginPath();
     c2.roundRect(t, t, w - 2 * t, h - 2 * t, Math.max(0.4, r * Math.min(w, h) - t));
     c2.stroke();
@@ -83513,7 +84421,7 @@ void main(){
     } else arrow(c2, w * 0.5, h * 0.5, Math.min(w * 0.69, h * (key5 === "ahead" ? 0.722 : 0.91)), a, ink6);
   }
   function freeway(c2, w, h, info) {
-    const [, turn2, distance, refs, names] = info;
+    const [, turn2, distance, refs, names2] = info;
     box3(c2, w, h, green, white6, 0.057, 0.018);
     const column2 = turn2 ? w * 0.813 : w, mid4 = column2 * 0.5;
     if (turn2 < 0) c2.translate(w - column2, 0);
@@ -83532,9 +84440,9 @@ void main(){
       }
     }
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
-    const step6 = (y1 - y02) / names.length;
-    for (const [i, name] of names.entries())
-      type2(c2, name, mid4, y02 + step6 * (i + 0.5), Math.min(h * 0.342, step6 * 0.983), column2 * 0.882, white6, 590);
+    const step7 = (y1 - y02) / names2.length;
+    for (const [i, name] of names2.entries())
+      type2(c2, name, mid4, y02 + step7 * (i + 0.5), Math.min(h * 0.342, step7 * 0.983), column2 * 0.882, white6, 590);
     if (distance) type2(c2, distance, mid4, 0.84 * h, 0.146 * h, 0.806 * column2);
     if (turn2) arrow(c2, turn2 < 0 ? -0.074 * w : 0.077 * w + column2, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn2 * Math.PI / 4, white6);
   }
@@ -83735,8 +84643,8 @@ void main(){
         for (const z of [mid4 - half4, mid4 + half4]) beam(left2 - 0.157, z, d, right2 + 0.157, z, d, 0.069, zinc2, 8);
         for (let i = 0; i < n6; i++) {
           const x3 = left2 + (right2 - left2) * i / n6, y3 = left2 + (right2 - left2) * (i + 1) / n6;
-          const step6 = (i % 2 ? 1 : -1) * half4;
-          beam(x3, mid4 - step6, d, y3, mid4 + step6, d, 0.04, channel);
+          const step7 = (i % 2 ? 1 : -1) * half4;
+          beam(x3, mid4 - step7, d, y3, mid4 + step7, d, 0.04, channel);
         }
       }
       for (let i = 0; i <= n6; i++) {
@@ -84003,14 +84911,14 @@ void main(){
           this.z = z;
           this.queue.length = 0;
           const next = guideCandidates(this.bins, x2, y2);
-          const keep = /* @__PURE__ */ new Set();
+          const keep2 = /* @__PURE__ */ new Set();
           for (const [r, d] of next) {
             if (d + (r[6] - z) ** 2 > (reach(r) + 44) ** 2) continue;
-            if (keep.size >= 58) break;
-            keep.add(r);
+            if (keep2.size >= 58) break;
+            keep2.add(r);
             if (!this.active.has(r)) this.queue.push(r);
           }
-          for (const [r, item] of this.active) if (!keep.has(r)) this.retire(r, item);
+          for (const [r, item] of this.active) if (!keep2.has(r)) this.retire(r, item);
         }
         for (let i = 0; i < 3 && this.queue.length; i++) this.add(this.queue.shift());
         for (const { mesh, p } of this.active.values()) {
@@ -84132,15 +85040,15 @@ void main(){
   var size2 = ROOT / 256;
   var rows5 = NY * 256;
   var spacing3 = 4;
-  var stride5 = 13;
+  var stride6 = 13;
   var key3 = (x2, y2) => Math.floor(x2 / spacing3) + 256 * Math.floor(y2 / spacing3);
   function index(t) {
     const a = t.mesh.geometry.attributes.position.data;
     const grid3 = /* @__PURE__ */ new Map(), c2 = t.center, len2 = Math.hypot(c2[1], c2[2]);
     const co3 = -c2[1] / len2, sn4 = -c2[2] / len2;
     const v2 = a.array;
-    if (a.stride !== stride5) return null;
-    for (let k = 0; k < v2.length; k += 3 * stride5) {
+    if (a.stride !== stride6) return null;
+    for (let k = 0; k < v2.length; k += 3 * stride6) {
       if (co3 * v2[k + 4] + sn4 * v2[k + 5] < 0.6) continue;
       const x02 = v2[k], x1 = v2[k + 13], x2 = v2[k + 26];
       const y02 = sn4 * v2[k + 1] - co3 * v2[k + 2], y1 = sn4 * v2[k + 14] - co3 * v2[k + 15], y2 = sn4 * v2[k + 27] - co3 * v2[k + 28];
@@ -84210,170 +85118,13 @@ void main(){
     return point4;
   }
 
-  // src/fall_blades.js
-  var outlines = [
-    [
-      [0, -0.32],
-      [0.22, -0.38],
-      [0.196, -0.265],
-      [0.377, -0.232],
-      [0.289, -0.107],
-      [0.493, 0.106],
-      [0.414, 0.099],
-      [0.446, 0.226],
-      [0.312, 0.193],
-      [0.282, 0.27],
-      [0.135, 0.167],
-      [0.164, 0.414],
-      [0.083, 0.37],
-      [0, 0.587]
-    ],
-    [
-      [0, -0.41],
-      [0.116, -0.394],
-      [0.183, -0.284],
-      [0.114, -0.193],
-      [0.231, -0.163],
-      [0.246, -0.075],
-      [0.122, -0.043],
-      [0.246, 0.036],
-      [0.27, 0.171],
-      [0.154, 0.142],
-      [0.212, 0.291],
-      [0.143, 0.343],
-      [0.095, 0.328],
-      [0.089, 0.44],
-      [0, 0.534]
-    ],
-    [
-      [0, -0.32],
-      [0.196, -0.27],
-      [0.296, -0.214],
-      [0.356, -0.074],
-      [0.331, 0.028],
-      [0.358, 0.065],
-      [0.287, 0.122],
-      [0.312, 0.183],
-      [0.241, 0.207],
-      [0.244, 0.26],
-      [0.124, 0.337],
-      [0.11, 0.404],
-      [0, 0.563]
-    ],
-    [[0, -0.34], [0.124, -0.302], [0.254, -0.184], [0.314, -0.061], [0.31, 0.09], [0.245, 0.237], [0.146, 0.328], [0, 0.55]]
-  ];
-  function fallBlade(kind) {
-    const pts = [0, -0.116, 0.04], indices = [];
-    for (const side4 of [1, -1]) {
-      const outline3 = outlines[kind];
-      for (let j = 0; j < outline3.length; j++) {
-        const [x2, y2] = outline3[j];
-        const z = 0.024 + 0.096 * y2 * y2 + x2 * (0.155 + 0.057 * Math.sin(j * 2.43 + side4));
-        const n7 = pts.length / 3;
-        pts.push(x2 * side4 * (side4 > 0 ? 1 : 0.954), y2 + side4 * 0.073 * x2, z);
-        if (j) indices.push(0, side4 === 1 ? n7 - 1 : n7, side4 === 1 ? n7 : n7 - 1);
-      }
-    }
-    const base3 = outlines[kind][0][1], n6 = pts.length / 3;
-    pts.push(-0.012, base3 + 0.027, 0.033, 0.012, base3 + 0.027, 0.033, 0.028, base3 - 0.22, 5e-3, 0.043, base3 - 0.22, 5e-3);
-    indices.push(n6, n6 + 2, n6 + 1, n6 + 1, n6 + 2, n6 + 3);
-    const g = new gl();
-    g.setAttribute("position", new At(pts, 3));
-    g.setIndex(indices);
-    g.computeVertexNormals();
-    return g;
-  }
-  var VS6 = (
-    /* glsl */
-    `
-attribute vec4 origin,across,along;
-varying vec3 vPos,vNormal,vBlade;
-varying vec2 vSeed;
-void main(){
-  vec3 N=normalize(cross(across.xyz,along.xyz));
-  mat3 axis=mat3(across.xyz,along.xyz,N);
-  vPos=origin.xyz+axis*position*origin.w;
-  vNormal=axis*normal;
-  vBlade=position;
-  vSeed=vec2(across.w,along.w);
-  gl_Position=projectionMatrix*viewMatrix*vec4(vPos,1.);
-}`
-  );
-  var FS6 = (
-    /* glsl */
-    `
-precision highp float;
-${ATMOS}
-${SHADOW}
-${AUTUMN}
-varying vec3 vPos,vNormal,vBlade;
-varying vec2 vSeed;
-void main(){
-  vec3 P=uCam+vPos,N=normalize(vNormal),V=-normalize(vPos);
-  vec3 L=normalize(uSunPos-P),up=vec3(0.,-normalize(P.yz));
-  float sd;
-  vec3 sun=uSunCol*sunTrans(P,L,sd);
-  float sky=sunShadowFast(vPos,N,L);
-  vec3 alb=autumnPeak(LEAF,vSeed.x);
-  float dry=smoothstep(.64,1.,uAutumn)*(.76-.42*abs(vSeed.y));
-  alb=mix(alb,vec3(.119,.057,.016),dry*fract(vSeed.x*5.72));
-  float mid=abs(vBlade.x);
-  float px=max(.001,fwidth(vBlade.x));
-  float rib=1.-smoothstep(.004,.008+px,mid);
-  float seam=abs(fract((vBlade.y-1.03*mid)*6.7)-.5);
-  float veins=1.-smoothstep(.018,.025+px*6.7,seam);
-  vec3 warm=vec3(.215,.132,.032);
-  float mottled=.85+.31*fract(13.*vSeed.x)+.19*vBlade.y;
-  alb=mix(alb*mottled,warm,(rib*.64+veins*.31)*(1.-smoothstep(.016,.089,px)));
-  float lit=abs(dot(N,L));
-  vec3 diffuse=sun*sky*(.31+.94*lit)+ambient(N,up)*1.41;
-  float scatter=max(dot(-V,L),0.);
-  float flutter=abs(vSeed.y);
-  vec3 col=alb*1.55*(diffuse+sun*sky*scatter*scatter*flutter*vec3(.65,.41,.18));
-  col*=.63+.37*max(flutter,smoothstep(.023,.10,vBlade.z));
-  gl_FragColor=vec4(col,flutter>.05?1.75:1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}`
-  );
-  var FallBatch = class {
-    constructor(game2, kind, cap5) {
-      const g = fallBlade(kind);
-      const data = this.data = new Zh(new Float32Array(cap5 * 12), 12);
-      data.setUsage(Zm);
-      for (const [i, key5] of ["origin", "across", "along"].entries())
-        g.setAttribute(key5, new Wi(data, 4, i * 4));
-      g.instanceCount = 0;
-      const mat = new Rn({
-        vertexShader: VS6,
-        fragmentShader: FS6,
-        side: Bn,
-        defines: { ...game2.terrain.defines, LEAF: kind },
-        uniforms: game2.U
-      });
-      const mesh = this.mesh = new Ce(g, mat);
-      mesh.visible = false;
-      mesh.frustumCulled = false;
-      mesh.matrixAutoUpdate = false;
-      game2.scene.add(mesh);
-    }
-    finish(n6) {
-      this.mesh.visible = n6 > 0;
-      this.mesh.geometry.instanceCount = n6;
-      if (!n6) return;
-      this.data.clearUpdateRanges();
-      this.data.addUpdateRange(0, n6 * 12);
-      this.data.needsUpdate = true;
-    }
-  };
-
   // src/fall_leaves.js
   var TAU7 = 2 * Math.PI;
   var edge7 = ROOT / 1024;
   var span9 = ROOT / 256;
   var FLY2 = 42;
   var REST = 16;
-  var V6 = () => new C();
+  var V8 = () => new C();
   function seed(r, k) {
     return hash2(r * 1e7 | 0, k * 2371 + 9);
   }
@@ -84393,25 +85144,25 @@ void main(){
     const n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
     const w = new Array(6);
     if (!rootAt(p, u, n6, x2 - i * edge7, y2 - j * edge7, edge7, w)) return null;
-    const pos = V6().fromArray(w).add(V6().fromArray(t.center));
-    const up8 = V6().set(0, -pos.y, -pos.z).normalize(), normal4 = V6().fromArray(w, 3).normalize();
-    if (normal4.dot(up8) < 0) normal4.negate();
-    if (normal4.dot(up8) < 0.74 || R - Math.hypot(pos.y, pos.z) < 0.32) return null;
-    return { pos, normal: normal4, up: up8 };
+    const pos = V8().fromArray(w).add(V8().fromArray(t.center));
+    const up8 = V8().set(0, -pos.y, -pos.z).normalize(), normal5 = V8().fromArray(w, 3).normalize();
+    if (normal5.dot(up8) < 0) normal5.negate();
+    if (normal5.dot(up8) < 0.74 || R - Math.hypot(pos.y, pos.z) < 0.32) return null;
+    return { pos, normal: normal5, up: up8 };
   }
-  var normal3 = V6();
-  var W3 = V6();
-  var T02 = V6();
-  var B = V6();
-  var P3 = V6();
-  var E = V6();
-  var wind = V6();
+  var normal4 = V8();
+  var W3 = V8();
+  var T02 = V8();
+  var B = V8();
+  var P3 = V8();
+  var E = V8();
+  var wind = V8();
   function pose2(leaf2, time, cam, data, j, gain = 1, breeze = 1) {
     const { land, source, r, size: size3 } = leaf2;
     const a = r * TAU7;
     let air = 0, tilt = 0, rock = 0, spin2 = 0;
     P3.copy(land.pos);
-    normal3.copy(land.normal);
+    normal4.copy(land.normal);
     if (source) {
       const age = (time + leaf2.phase) % leaf2.period;
       const t = Math.min(age / leaf2.duration, 1);
@@ -84422,7 +85173,7 @@ void main(){
         const h = remain * leaf2.height;
         const wave = age * (4.1 + 1.72 * r) + a;
         air = smoothstep(0, 0.26, h);
-        normal3.lerp(land.up, air).normalize();
+        normal4.lerp(land.up, air).normalize();
         P3.lerp(source, remain);
         const swing2 = air * Math.sin(Math.PI * f3) ** 0.63;
         const w = breeze * swing2 * (0.77 + 0.23 * Math.cos(0.97 * age + a));
@@ -84444,11 +85195,11 @@ void main(){
       }
     }
     const yaw = a + spin2;
-    E.set(1, 0, 0).addScaledVector(normal3, -normal3.x).normalize();
-    W3.crossVectors(normal3, E);
+    E.set(1, 0, 0).addScaledVector(normal4, -normal4.x).normalize();
+    W3.crossVectors(normal4, E);
     T02.copy(E).multiplyScalar(Math.cos(yaw)).addScaledVector(W3, Math.sin(yaw));
-    B.crossVectors(normal3, T02);
-    T02.multiplyScalar(Math.cos(tilt)).addScaledVector(normal3, Math.sin(tilt));
+    B.crossVectors(normal4, T02);
+    T02.multiplyScalar(Math.cos(tilt)).addScaledVector(normal4, Math.sin(tilt));
     W3.crossVectors(T02, B);
     B.multiplyScalar(Math.cos(rock)).addScaledVector(W3, Math.sin(rock));
     P3.addScaledVector(land.normal, 27e-4);
@@ -84468,7 +85219,7 @@ void main(){
     for (let i = 0; i < p.count; i++) {
       if (uv2.getX(i) < 0 || p.getY(i) < 1.2) continue;
       if (i > 0 && p.getX(i - 1) === p.getX(i) && p.getY(i - 1) === p.getY(i) && p.getZ(i - 1) === p.getZ(i)) continue;
-      a.push(V6().fromBufferAttribute(p, i));
+      a.push(V8().fromBufferAttribute(p, i));
     }
     return a;
   }
@@ -84485,7 +85236,7 @@ void main(){
       for (let a = Math.floor((x2 - reach3) / span9); a <= Math.floor((x2 + reach3) / span9); a++) {
         const key5 = "trees/" + a + "/" + (b2 + rows6) % rows6, t = trees.get(key5);
         if (!t?.show || !t.nTrees || !t.mesh) continue;
-        const origin5 = V6().fromArray(t.center);
+        const origin5 = V8().fromArray(t.center);
         for (let i = 0; i < t.nTrees; i++) {
           const sp = t.inst[4 * i + 2] - 1, r = t.inst[4 * i];
           if (sp < 0 || sp > 3 || t.inst[4 * i + 1] > 0.5 || t.inst[4 * i + 3] > 0.5) continue;
@@ -84556,7 +85307,7 @@ void main(){
       this.next = 0;
       this.drifting = 0;
       this.total = 0;
-      this.origin = V6();
+      this.origin = V8();
     }
     passVisibility(near2) {
       for (const [i, batch5] of this.batches.entries()) batch5.mesh.visible = near2 && this.counts[i] > 0;
@@ -84670,11 +85421,11 @@ void main(){
         ny2 = ay2 * sign;
       }
     }
-    const step6 = min + 0.012;
-    c2.mx += nx3 * step6;
-    c2.my += ny2 * step6;
-    c2.ox += nx3 * step6;
-    c2.oy += ny2 * step6;
+    const step7 = min + 0.012;
+    c2.mx += nx3 * step7;
+    c2.my += ny2 * step7;
+    c2.ox += nx3 * step7;
+    c2.oy += ny2 * step7;
     const into = -(fx3 * nx3 + fy2 * ny2);
     if (into > 0.26) {
       c2.v *= 1 - Math.min(1, into * 1.15);
@@ -84712,13 +85463,13 @@ void main(){
   }
   function trafficLane(reg, ri2, dir, pick, sides3, day) {
     const hw = reg.rHw[ri2], fl = reg.rFlags[ri2], lanes = reg.rLanes[ri2];
-    const N4 = laneCounts(reg), st = N4[ri2 * 4];
+    const N5 = laneCounts(reg), st = N5[ri2 * 4];
     if (st === 2 || st === 1 && !(fl & 1)) {
       const xs2 = xsOf(reg, ri2);
       const sh = shoulderOf(reg, ri2, hw, _shT);
-      const G = laneGeom(st, N4[ri2 * 4 + 1], N4[ri2 * 4 + 2], N4[ri2 * 4 + 3], hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, _lg, sh.r, sh.l);
-      if (st === 2) return G.le + G.w * (Math.floor(pick * Math.max(1, Math.round(N4[ri2 * 4 + 1]))) + 0.5);
-      const n7 = Math.max(1, Math.round(N4[ri2 * 4 + (dir > 0 ? 1 : 2)]));
+      const G = laneGeom(st, N5[ri2 * 4 + 1], N5[ri2 * 4 + 2], N5[ri2 * 4 + 3], hw, xs2 ? bikeZone(bikeByte(xs2[1], xs2[2], xs2[3])) : 0, xs2 ? bikeZone(bikeByte(xs2[4], xs2[5], xs2[6])) : 0, _lg, sh.r, sh.l);
+      if (st === 2) return G.le + G.w * (Math.floor(pick * Math.max(1, Math.round(N5[ri2 * 4 + 1]))) + 0.5);
+      const n7 = Math.max(1, Math.round(N5[ri2 * 4 + (dir > 0 ? 1 : 2)]));
       let off2 = (dir > 0 ? G.cR : -G.cL) + G.w * (Math.floor(pick * n7) + 0.5);
       if (sides3 & (dir > 0 ? 1 : 2)) off2 = Math.max(0.75, Math.min(off2, hw - 2.65));
       return off2;
@@ -84785,12 +85536,12 @@ void main(){
     const cls = reg.rCls[ri2], hw = reg.rHw[ri2], fl = reg.rFlags[ri2];
     if (!(cls >= 10 && cls <= 12 || cls === 4 || cls === 6 || cls === 8) || hw < 3.4 || fl & 14) return 0;
     let bits = (fl & 1 ? hw >= 3.5 : hw >= 4) ? 3 : poleSide(reg, ri2) < 0 ? 1 : 2;
-    const N4 = laneCounts(reg), st = N4[ri2 * 4];
+    const N5 = laneCounts(reg), st = N5[ri2 * 4];
     if (st === 1 || st === 2) {
       const sh = shoulderOf(reg, ri2, hw, _shP);
-      const G = laneGeom(st, N4[ri2 * 4 + 1], N4[ri2 * 4 + 2], N4[ri2 * 4 + 3], hw, 0, 0, _lgP, sh.r, sh.l);
-      const rR = st === 2 ? hw - (G.le + N4[ri2 * 4 + 1] * G.w) : hw - (G.cR + N4[ri2 * 4 + 1] * G.w);
-      const rL = st === 2 ? hw + G.le : hw + (G.cL - N4[ri2 * 4 + 2] * G.w);
+      const G = laneGeom(st, N5[ri2 * 4 + 1], N5[ri2 * 4 + 2], N5[ri2 * 4 + 3], hw, 0, 0, _lgP, sh.r, sh.l);
+      const rR = st === 2 ? hw - (G.le + N5[ri2 * 4 + 1] * G.w) : hw - (G.cR + N5[ri2 * 4 + 1] * G.w);
+      const rL = st === 2 ? hw + G.le : hw + (G.cL - N5[ri2 * 4 + 2] * G.w);
       if (rR < 2) bits &= 2;
       if (rL < 2) bits &= 1;
     } else if (cls === 4) bits = 0;
@@ -84826,7 +85577,7 @@ void main(){
       if (f3.apFoot[j] || !f3.apFace[j]) continue;
       const t = f3.apH[j], fx3 = Math.cos(t), fy2 = Math.sin(t);
       const back2 = stopSetback(w, f3, i, x2, y2, j) + 1.05;
-      let best = Infinity, line6;
+      let best = Infinity, line7;
       for (const [ri2, s31, tx2, ty2, d] of ways) {
         if (r.rCls[ri2] < 2 || r.rCls[ri2] > 12 || r.rFlags[ri2] & 78) continue;
         const first = r.rStart[ri2], last = first + r.rCount[ri2] - 1;
@@ -84841,12 +85592,12 @@ void main(){
         const score = d + 9 * (1 - dot6);
         if (score >= best) continue;
         best = score;
-        line6 = { ri: ri2, dir, bar, node: s31, i, j, phase: f3.kind[i] === SIGNAL2 ? Math.fround(signalPhase(r, i, t)) : null };
+        line7 = { ri: ri2, dir, bar, node: s31, i, j, phase: f3.kind[i] === SIGNAL2 ? Math.fround(signalPhase(r, i, t)) : null };
       }
-      if (!line6) continue;
-      if (!roads.has(line6.ri)) roads.set(line6.ri, []);
-      const list2 = roads.get(line6.ri);
-      if (!list2.some((o) => o.dir === line6.dir && Math.abs(o.bar - line6.bar) < 2.6)) list2.push(line6);
+      if (!line7) continue;
+      if (!roads.has(line7.ri)) roads.set(line7.ri, []);
+      const list2 = roads.get(line7.ri);
+      if (!list2.some((o) => o.dir === line7.dir && Math.abs(o.bar - line7.bar) < 2.6)) list2.push(line7);
     }
   }
   function linesNear(w, r, ri2, x2, y2) {
@@ -84863,9 +85614,9 @@ void main(){
     }
     return roads.get(ri2);
   }
-  function aspect(line6, seconds) {
-    if (line6.phase === null) return "stop";
-    const cycle = Math.fround(Math.fround(Math.fround(seconds) / 70) + line6.phase) % 1;
+  function aspect(line7, seconds) {
+    if (line7.phase === null) return "stop";
+    const cycle = Math.fround(Math.fround(Math.fround(seconds) / 70) + line7.phase) % 1;
     return cycle < Math.fround(0.44) ? "green" : cycle < 0.5 ? "yellow" : "red";
   }
   function lineSpeed(w, c2, time, dt2, initial = false) {
@@ -84880,29 +85631,29 @@ void main(){
       c2.lines = linesNear(w, r, c2.ri, c2.cx, c2.cy);
     }
     const lines2 = c2.lines;
-    let line6, d = 112;
+    let line7, d = 112;
     if (lines2) for (const a of lines2) {
       if (a.dir !== c2.dir || c2.released === a) continue;
       const gap3 = (a.bar - c2.s) * c2.dir - 3;
       if (gap3 >= -0.15 && gap3 < d) {
-        line6 = a;
+        line7 = a;
         d = gap3;
       }
     }
-    if (line6 !== c2.approach) {
-      c2.approach = line6;
+    if (line7 !== c2.approach) {
+      c2.approach = line7;
       c2.rest = 0;
     }
-    if (!line6) return Infinity;
-    const light3 = aspect(line6, time);
+    if (!line7) return Infinity;
+    const light3 = aspect(line7, time);
     if (light3 === "green") return Infinity;
     if (light3 === "yellow" && !initial && c2.v > 1 && d < c2.v * (0.35 + c2.v / 6.4)) {
-      c2.released = line6;
+      c2.released = line7;
       return Infinity;
     }
     if (d < 0.16 && c2.v < 0.34) {
       if (light3 === "stop" && (c2.rest += dt2) >= 1.1 + c2.hash * 0.65) {
-        c2.released = line6;
+        c2.released = line7;
         return Infinity;
       }
       c2.waiting = true;
@@ -84917,30 +85668,30 @@ void main(){
   var wrap2 = (t) => t - Math.round(t / DAY2) * DAY2;
   var HALF2 = 6.25;
   function lineLimit(c2, t, dt2) {
-    let line6, gap3 = 165;
+    let line7, gap3 = 165;
     for (const bar of c2.trip.p.bars) {
       const d = bar.s - c2.s - HALF2 - 0.65;
       if (d < -0.07 || bar === c2.cleared) continue;
       if (d < gap3) {
         gap3 = d;
-        line6 = bar;
+        line7 = bar;
       }
       break;
     }
-    if (c2.bar !== line6) {
-      c2.bar = line6;
+    if (c2.bar !== line7) {
+      c2.bar = line7;
       c2.rest = 0;
     }
-    if (!line6) return Infinity;
-    const light3 = aspect(line6, t);
+    if (!line7) return Infinity;
+    const light3 = aspect(line7, t);
     if (light3 === "green") return Infinity;
     if (light3 === "yellow" && c2.v > 1 && gap3 < c2.v * (0.38 + c2.v / 4.9)) {
-      c2.cleared = line6;
+      c2.cleared = line7;
       return Infinity;
     }
     if (gap3 < 0.11 && c2.v < 0.29) {
       if (light3 === "stop" && (c2.rest += dt2) > 1.53) {
-        c2.cleared = line6;
+        c2.cleared = line7;
         return Infinity;
       }
       return 0;
@@ -86052,11 +86803,11 @@ void main(){
   var gold2 = [0.973, 0.55, 0.042];
   var rose = [0.518, 0.209, 0.168];
   function gullShape(near2 = true) {
-    const vertices = [], normal4 = [], tint = [], index3 = [], span10 = [];
+    const vertices = [], normal5 = [], tint = [], index3 = [], span10 = [];
     const vertex4 = (p, n6, c2, j = 0) => {
       const i = vertices.length / 3, k = 1 / (Math.hypot(...n6) || 1);
       vertices.push(...p);
-      normal4.push(n6[0] * k, n6[1] * k, n6[2] * k);
+      normal5.push(n6[0] * k, n6[1] * k, n6[2] * k);
       tint.push(...c2);
       span10.push(j);
       return i;
@@ -86198,7 +86949,7 @@ void main(){
     }
     return {
       p: new Float32Array(vertices),
-      n: new Float32Array(normal4),
+      n: new Float32Array(normal5),
       tint: new Float32Array(tint),
       joints: new Int8Array(span10),
       tri: new Uint16Array(index3),
@@ -86259,7 +87010,7 @@ void main(){
   var up6 = [];
   var origin4 = [];
   var A = new Float32Array(9);
-  function poseGull(p, shape, cam, position3, normal4, start2 = 0) {
+  function poseGull(p, shape, cam, position3, normal5, start2 = 0) {
     const { x: x2, y: y2, z, h, pitch, bank } = p;
     cyl(x2, y2, z, origin4);
     frame(y2, e, north7, up6);
@@ -86275,10 +87026,10 @@ void main(){
     bones(p, 1, right);
     bones(p, -1, left);
     const s31 = p.scale;
-    const src = shape.p, N4 = shape.n;
+    const src = shape.p, N5 = shape.n;
     for (let k = 0; k < shape.count; k++) {
       const j = k * 3, d = start2 + j;
-      let a = src[j], b2 = src[j + 1], c2 = src[j + 2], nx3 = N4[j], ny2 = N4[j + 1], nz = N4[j + 2];
+      let a = src[j], b2 = src[j + 1], c2 = src[j + 2], nx3 = N5[j], ny2 = N5[j + 1], nz = N5[j + 2];
       const side4 = shape.joints[k];
       if (side4) {
         const m = side4 > 0 ? right : left;
@@ -86296,9 +87047,9 @@ void main(){
       position3[d] = ox2 + s31 * (a * A[0] + b2 * A[3] + c2 * A[6]);
       position3[d + 1] = oy2 + s31 * (a * A[1] + b2 * A[4] + c2 * A[7]);
       position3[d + 2] = oz + s31 * (a * A[2] + b2 * A[5] + c2 * A[8]);
-      normal4[d] = nx3 * A[0] + ny2 * A[3] + nz * A[6];
-      normal4[d + 1] = nx3 * A[1] + ny2 * A[4] + nz * A[7];
-      normal4[d + 2] = nx3 * A[2] + ny2 * A[5] + nz * A[8];
+      normal5[d] = nx3 * A[0] + ny2 * A[3] + nz * A[6];
+      normal5[d + 1] = nx3 * A[1] + ny2 * A[4] + nz * A[7];
+      normal5[d + 2] = nx3 * A[2] + ny2 * A[5] + nz * A[8];
     }
   }
   function batch3(game2, fine2, material) {
@@ -86841,7 +87592,7 @@ void main(){
     [49.1, [6256, 6720, 2938, 6298]],
     [42.6, [3711, 5040, 933]]
   ]);
-  var mix7 = (a, b2, t) => a + (b2 - a) * t;
+  var mix8 = (a, b2, t) => a + (b2 - a) * t;
   function ease5(a, b2, v2) {
     const t = Math.max(0, Math.min(1, (v2 - a) / (b2 - a)));
     return t * t * (3 - 2 * t);
@@ -86870,7 +87621,7 @@ void main(){
       const join2 = 318;
       const t = (join2 - along4(k - 1)) / Math.max(1e-6, along4(k) - along4(k - 1));
       const a = p[at5(k - 1)], b2 = p[at5(k)];
-      knots.push([mix7(a[0], b2[0], t), mix7(a[1], b2[1], t)]);
+      knots.push([mix8(a[0], b2[0], t), mix8(a[1], b2[1], t)]);
       const path2 = [knots[0]], dist = [0];
       let span10 = 0;
       for (let i = 1; i < knots.length - 1; i++) {
@@ -86878,11 +87629,11 @@ void main(){
         const left2 = length3(a2, b3), right2 = length3(b3, c2);
         if (left2 < 0.2 || right2 < 0.2) continue;
         const n6 = Math.min(23, 0.44 * left2, 0.44 * right2);
-        const u = b3.map((q, j) => mix7(q, a2[j], n6 / left2));
-        const v2 = b3.map((q, j) => mix7(q, c2[j], n6 / right2));
+        const u = b3.map((q, j) => mix8(q, a2[j], n6 / left2));
+        const v2 = b3.map((q, j) => mix8(q, c2[j], n6 / right2));
         for (let j = 0; j <= 12; j++) {
           const s31 = j / 12;
-          add7(b3.map((q, k2) => mix7(mix7(u[k2], q, s31), mix7(q, v2[k2], s31), s31)));
+          add7(b3.map((q, k2) => mix8(mix8(u[k2], q, s31), mix8(q, v2[k2], s31), s31)));
         }
       }
       add7(knots[knots.length - 1]);
@@ -87001,10 +87752,10 @@ void main(){
     const delta = yaw[b2] - yaw[a], h = yaw[a] + u * Math.atan2(Math.sin(delta), Math.cos(delta));
     const merge = ease5(span10 - 60, span10, d);
     const side4 = (leaving ? 1 : -1) * ease5(23, 110, d) * 3.7;
-    const x2 = mix7(path2[a][0], path2[b2][0], u) + Math.cos(h) * side4;
-    const y2 = mix7(path2[a][1], path2[b2][1], u) - Math.sin(h) * side4;
-    out.x = mix7(x2, out.x, merge);
-    out.y = mix7(y2, out.y, merge);
+    const x2 = mix8(path2[a][0], path2[b2][0], u) + Math.cos(h) * side4;
+    const y2 = mix8(path2[a][1], path2[b2][1], u) - Math.sin(h) * side4;
+    out.x = mix8(x2, out.x, merge);
+    out.y = mix8(y2, out.y, merge);
     const bow = h + spin2 * Math.PI;
     const e2 = out.h - bow;
     out.h = bow + merge * Math.atan2(Math.sin(e2), Math.cos(e2));
@@ -87073,19 +87824,19 @@ void main(){
     }
     // A hull: len long, beam wide, deck `free` above the water, drawing `draft`.  fine: how sharp the bow is (0 a barge).
     hull(len2, beam, free, draft, col, deck3, fine2 = 1, sheer = 0.25) {
-      const N4 = 9, R2 = [];
-      for (let i = 0; i <= N4; i++) {
-        const t = i / N4, z = -len2 / 2 + len2 * t;
+      const N5 = 9, R2 = [];
+      for (let i = 0; i <= N5; i++) {
+        const t = i / N5, z = -len2 / 2 + len2 * t;
         const b2 = beam / 2 * (fine2 ? Math.min(1, Math.pow(Math.max(t, 0.012) / 0.34, 0.62)) : 1) * (1 - 0.14 * Math.max(0, (t - 0.82) / 0.18));
         const d = free * (1 + sheer * (1 - t) * (1 - t) * 2 * (fine2 ? 1 : 0.2));
         R2.push([[0, -draft, z], [b2 * 0.72, -draft * 0.75, z], [b2, d * 0.25, z], [b2, d, z]]);
       }
-      for (let i = 0; i < N4; i++) for (const sx3 of [1, -1]) {
+      for (let i = 0; i < N5; i++) for (const sx3 of [1, -1]) {
         const A2 = R2[i].map((q) => [q[0] * sx3, q[1], q[2]]), B2 = R2[i + 1].map((q) => [q[0] * sx3, q[1], q[2]]);
         for (let k = 0; k < 3; k++) this.flat([A2[k], A2[k + 1], B2[k + 1], B2[k]], [sx3, k === 0 ? -1 : 0.2, 0], k === 2 ? col : k === 1 ? col : DARK3);
         this.flat([[0, A2[3][1], A2[3][2]], A2[3], B2[3], [0, B2[3][1], B2[3][2]]], [0, 1, 0], deck3);
       }
-      const S2 = R2[N4], F2 = R2[0];
+      const S2 = R2[N5], F2 = R2[0];
       this.flat([[-F2[3][0], F2[3][1], F2[3][2]], [F2[3][0], F2[3][1], F2[3][2]], [F2[2][0], F2[2][1], F2[2][2]], [F2[1][0], F2[1][1], F2[1][2]], [0, F2[0][1], F2[0][2]], [-F2[1][0], F2[1][1], F2[1][2]], [-F2[2][0], F2[2][1], F2[2][2]]], [0, 0, -1], col);
       this.flat([[-S2[3][0], S2[3][1], S2[3][2]], [S2[3][0], S2[3][1], S2[3][2]], [S2[2][0], S2[2][1], S2[2][2]], [S2[1][0], S2[1][1], S2[1][2]], [0, S2[0][1], S2[0][2]], [-S2[1][0], S2[1][1], S2[1][2]], [-S2[2][0], S2[2][1], S2[2][2]]], [0, 0, 1], col);
       return free;
@@ -87228,7 +87979,7 @@ void main(){
         for (let i = 1; i < p.length; i++) cum.push(cum[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
         const len2 = cum[cum.length - 1], kind = this.kinds[r.kind] ? r.kind : len2 > 9e3 ? "ferry" : "launch", n6 = r.n ? clamp2(r.n, 1, 3) : clamp2(Math.round(len2 / 16e3), 1, 3);
         if (!r.nrm) {
-          const N4 = r.nrm = new Float64Array(p.length * 2);
+          const N5 = r.nrm = new Float64Array(p.length * 2);
           for (let i = 0; i < p.length; i++) {
             let nx3 = 0, ny2 = 0;
             for (const [a, b2] of [[i - 1, i], [i, i + 1]]) {
@@ -87238,8 +87989,8 @@ void main(){
               ny2 -= dx3 / l2;
             }
             const l = Math.hypot(nx3, ny2) || 1;
-            N4[i * 2] = nx3 / l;
-            N4[i * 2 + 1] = ny2 / l;
+            N5[i * 2] = nx3 / l;
+            N5[i * 2 + 1] = ny2 / l;
           }
         }
         for (let k = 0; k < n6; k++) this.ferries.push({ r, p, cum, len: len2, kind, boat: k, phase: (k + 0.37 * this.ferries.length) / n6, hash: this.ferries.length * 0.6180339 % 1, hdg: 0, set: false });
@@ -87288,10 +88039,10 @@ void main(){
       out.distance = back2 ? len2 - s31 : s31;
       out.v = moving ? v2 * clamp2(Math.min(s31, len2 - s31) / E2, vmin, 1) : 0;
       out.h = Math.atan2((b2[0] - a[0]) * (back2 ? -1 : 1), (b2[1] - a[1]) * (back2 ? -1 : 1));
-      const keep = f3.kind === "ferry" ? 16 : 8, room = -this.game.world.sdfAt(out.x, out.y) - (f3.kind === "ferry" ? 11 : 6);
-      const off = Math.min(keep * clamp2(0.35 + 0.65 * Math.min(s31, len2 - s31) / E2, 0, 1), Math.max(0, room)) * (back2 ? -1 : 1);
-      const N4 = f3.r.nrm;
-      let nx3 = N4[lo3 * 2] + (N4[hi3 * 2] - N4[lo3 * 2]) * u, ny2 = N4[lo3 * 2 + 1] + (N4[hi3 * 2 + 1] - N4[lo3 * 2 + 1]) * u;
+      const keep2 = f3.kind === "ferry" ? 16 : 8, room = -this.game.world.sdfAt(out.x, out.y) - (f3.kind === "ferry" ? 11 : 6);
+      const off = Math.min(keep2 * clamp2(0.35 + 0.65 * Math.min(s31, len2 - s31) / E2, 0, 1), Math.max(0, room)) * (back2 ? -1 : 1);
+      const N5 = f3.r.nrm;
+      let nx3 = N5[lo3 * 2] + (N5[hi3 * 2] - N5[lo3 * 2]) * u, ny2 = N5[lo3 * 2 + 1] + (N5[hi3 * 2 + 1] - N5[lo3 * 2 + 1]) * u;
       const nl = Math.hypot(nx3, ny2) || 1;
       out.x += nx3 / nl * off;
       out.y += ny2 / nl * off;
@@ -88094,11 +88845,11 @@ void main(){
     g.textAlign = "center";
     g.textBaseline = "middle";
     for (let i = 0; i < HEADS3.length; i++) {
-      const line6 = HEADS3[i].toUpperCase();
+      const line7 = HEADS3[i].toUpperCase();
       g.save();
       g.translate(256, i * 32 + 17);
-      g.scale(Math.min(1.81, 465 / g.measureText(line6).width), 1);
-      g.fillText(line6, 0, 0);
+      g.scale(Math.min(1.81, 465 / g.measureText(line7).width), 1);
+      g.fillText(line7, 0, 0);
       g.restore();
     }
     g.fillText("MBTA", 256, 48 * 32 + 17);
@@ -88106,8 +88857,8 @@ void main(){
     g.font = "bold 29px Helvetica, Arial, sans-serif";
     for (let j = 0; j < 10; j++) g.fillText("" + j, 25.6 + 51.2 * j, 50 * 32 + 17);
     g.font = "bold 26px Arial, Helvetica, sans-serif";
-    for (const [i, line6] of ["PRIORITY SEATING", "WATCH YOUR STEP"].entries())
-      g.fillText(line6, 256, (51 + i) * 32 + 17);
+    for (const [i, line7] of ["PRIORITY SEATING", "WATCH YOUR STEP"].entries())
+      g.fillText(line7, 256, (51 + i) * 32 + 17);
     const tex = new vh(c2);
     tex.minFilter = In;
     tex.flipY = false;
@@ -88440,7 +89191,7 @@ void main(){
   var DAY3 = 86400;
   var REACH4 = 3500;
   var RIM = 12;
-  var motion = (line6, type3) => type3 === 2 ? [36, 0.45] : line6 === "Mattapan" ? [15.6, 0.9] : type3 === 0 ? [22.4, 1] : [24.6, 1];
+  var motion = (line7, type3) => type3 === 2 ? [36, 0.45] : line7 === "Mattapan" ? [15.6, 0.9] : type3 === 0 ? [22.4, 1] : [24.6, 1];
   var STEEL = [0.4, 0.41, 0.42];
   var DOORS = [0.33, 0.34, 0.35];
   var GLASS3 = [0.022, 0.03, 0.04];
@@ -88659,17 +89410,17 @@ void main(){
     }
     return out;
   }
-  function consist(line6, type3, dir) {
+  function consist(line7, type3, dir) {
     if (type3 === 2) {
       const mid4 = Array.from({ length: 5 }, () => ["coach", false, 1]);
       return dir === 0 ? [["loco", false, 0], ...mid4, ["cab", true, 1]] : [["cab", false, 0], ...mid4, ["loco", true, 1]];
     }
-    if (line6 === "Mattapan") return [["pcc", false, 0]];
-    if (line6.startsWith("Green")) {
+    if (line7 === "Mattapan") return [["pcc", false, 0]];
+    if (line7.startsWith("Green")) {
       const car2 = (g) => [["lrvCab", false, g], ["lrvMid", false, 0], ["lrvCab", true, 0]];
       return [...car2(0), ...car2(0.8)];
     }
-    const m = line6 === "Red" ? "red" : line6 === "Orange" ? "orange" : "blue";
+    const m = line7 === "Red" ? "red" : line7 === "Orange" ? "orange" : "blue";
     return Array.from({ length: 6 }, (_, i) => [m, (i & 1) === 1, i ? 0.9 : 0]);
   }
   var Trains = class {
@@ -88709,11 +89460,11 @@ void main(){
         return { x: x2, y: y2, z, cum, code: code2, len: cum[n6 - 1], hid, ends: Float64Array.from(ends).sort(), box: [x02, x1, y02, y1] };
       });
       this.pats = data.pats.map(([pi4, li, dir, ss2, arr, dep]) => {
-        const line6 = this.lines[li], type3 = line6.startsWith("CR-") || line6 === "CapeFlyer" ? 2 : line6.startsWith("Green") || line6 === "Mattapan" ? 0 : 1;
-        const cars = consist(line6, type3, dir);
+        const line7 = this.lines[li], type3 = line7.startsWith("CR-") || line7 === "CapeFlyer" ? 2 : line7.startsWith("Green") || line7 === "Mattapan" ? 0 : 1;
+        const cars = consist(line7, type3, dir);
         let tl = 0;
         for (const [m, , gap3] of cars) tl += gap3 + MODEL_LEN[m];
-        return { path: this.paths[pi4], s: ss2.map((v2) => v2 / 10), arr, dep, cars, len: tl, acc: motion(line6, type3)[1] };
+        return { path: this.paths[pi4], s: ss2.map((v2) => v2 / 10), arr, dep, cars, len: tl, acc: motion(line7, type3)[1] };
       });
       const T = data.trips, nT = T.length / 2;
       this.tPat = new Int32Array(nT);
@@ -90570,12 +91321,12 @@ void main() {
             cutB = 2500 + 12500 * smooth7(16, 42, B2[0]);
           }
         } else {
-          const N4 = this.amFloor(), snr = A2[0] - N4;
+          const N5 = this.amFloor(), snr = A2[0] - N5;
           sigA = smooth7(-10, 12, snr);
           noise = (1 - smooth7(-2, 30, snr)) * 0.75 + 0.04;
           cutA = 2200 + 2600 * smooth7(0, 30, snr);
           if (B2) {
-            sigB = Math.pow(10, (B2[0] - A2[0]) / 20) * smooth7(-10, 12, B2[0] - N4);
+            sigB = Math.pow(10, (B2[0] - A2[0]) / 20) * smooth7(-10, 12, B2[0] - N5);
             cutB = cutA;
           }
         }
@@ -90919,9 +91670,9 @@ void main() {
       if (kept.length > 2) next.push(kept);
     }
     if (section5.length >= 3) {
-      const normal4 = new C(...n6).normalize();
-      const u = new C(Math.abs(normal4.x) < 0.8 ? 1 : 0, Math.abs(normal4.x) < 0.8 ? 0 : 1, 0).cross(normal4).normalize();
-      const v2 = normal4.clone().cross(u);
+      const normal5 = new C(...n6).normalize();
+      const u = new C(Math.abs(normal5.x) < 0.8 ? 1 : 0, Math.abs(normal5.x) < 0.8 ? 0 : 1, 0).cross(normal5).normalize();
+      const v2 = normal5.clone().cross(u);
       const centroid = new C();
       for (const p of section5) centroid.add(new C(...p));
       centroid.divideScalar(section5.length);
@@ -91296,8 +92047,8 @@ void main(){
       const ax3 = xy2[id4 * 4], ay2 = xy2[id4 * 4 + 1], dx3 = xy2[id4 * 4 + 2], dy3 = xy2[id4 * 4 + 3];
       const len2 = Math.hypot(dx3, dy3), tx2 = dx3 / len2, ty2 = dy3 / len2;
       const rnd = stream(Math.imul(5358647, id4 + 1) + (detail ? 137 : 0));
-      const stride6 = k === 1 ? detail ? 0.85 : 2.69 : k === 2 ? detail ? 0.81 : 1.13 : 1.06;
-      const n6 = Math.floor(len2 / stride6 + rnd());
+      const stride7 = k === 1 ? detail ? 0.85 : 2.69 : k === 2 ? detail ? 0.81 : 1.13 : 1.06;
+      const n6 = Math.floor(len2 / stride7 + rnd());
       const centre3 = axes2(world, ax3 + dx3 * 0.5, ay2 + dy3 * 0.5, tx2, ty2);
       if (!centre3 && len2 < 10) continue;
       for (let j = 0; j < n6; j++) {
@@ -91613,23 +92364,23 @@ void main(){
     // Rasterise a 34 m strip of influence on the tile's own vertices.
     // The vertex's position includes any displacement onto a nearby wall.
     // Matching vertices, including skirts, see exactly the same segments.
-    weights(x02, y02, size3, N4, loc) {
+    weights(x02, y02, size3, N5, loc) {
       if (x02 + size3 < 187400 || x02 > 310800 || y02 + size3 < 3100 || y02 > 183900) return null;
-      const stride6 = N4 + 1, n6 = stride6 * stride6, step6 = size3 / N4;
+      const stride7 = N5 + 1, n6 = stride7 * stride7, step7 = size3 / N5;
       let ds2 = null, nonzero = false;
-      const pad = reach2 + 2 * step6;
+      const pad = reach2 + 2 * step7;
       this.each(x02 - pad, y02 - pad, x02 + size3 + pad, y02 + size3 + pad, (id4, k, x2, y2, dx3, dy3) => {
         x2 -= x02;
         y2 -= y02;
-        const xa2 = Math.max(0, Math.ceil((x2 + Math.min(0, dx3) - pad) / step6));
-        const xb = Math.min(N4, Math.floor((x2 + Math.max(0, dx3) + pad) / step6));
-        const ya2 = Math.max(0, Math.ceil((y2 + Math.min(0, dy3) - pad) / step6));
-        const yb = Math.min(N4, Math.floor((y2 + Math.max(0, dy3) + pad) / step6));
+        const xa2 = Math.max(0, Math.ceil((x2 + Math.min(0, dx3) - pad) / step7));
+        const xb = Math.min(N5, Math.floor((x2 + Math.max(0, dx3) + pad) / step7));
+        const ya2 = Math.max(0, Math.ceil((y2 + Math.min(0, dy3) - pad) / step7));
+        const yb = Math.min(N5, Math.floor((y2 + Math.max(0, dy3) + pad) / step7));
         const inv = 1 / (dx3 * dx3 + dy3 * dy3);
         if (!ds2) ds2 = new Float32Array(n6 * 5).fill(reach2 * reach2);
         for (let j = ya2; j <= yb; j++) {
-          const stop2 = j * stride6 + xb;
-          for (let i = j * stride6 + xa2; i <= stop2; i++) {
+          const stop2 = j * stride7 + xb;
+          for (let i = j * stride7 + xa2; i <= stop2; i++) {
             const u = loc[i * 2] - x2, v2 = loc[i * 2 + 1] - y2;
             const t = Math.max(0, Math.min(1, (u * dx3 + v2 * dy3) * inv));
             const a = u - t * dx3, b2 = v2 - t * dy3, d2 = a * a + b2 * b2;
@@ -91656,11 +92407,11 @@ void main(){
         }
       }
       const copy2 = (a, b2) => out.copyWithin(a * 4, b2 * 4, b2 * 4 + 4);
-      for (let q = 0; q <= N4; q++) {
+      for (let q = 0; q <= N5; q++) {
         copy2(n6 + q, q);
-        copy2(n6 + stride6 + q, N4 * stride6 + q);
-        copy2(n6 + 2 * stride6 + q, q * stride6);
-        copy2(n6 + 3 * stride6 + q, q * stride6 + N4);
+        copy2(n6 + stride7 + q, N5 * stride7 + q);
+        copy2(n6 + 2 * stride7 + q, q * stride7);
+        copy2(n6 + 3 * stride7 + q, q * stride7 + N5);
       }
       return out;
     }
@@ -91704,12 +92455,12 @@ void main(){
       this.day = day;
       this.budget = day && this.shore ? 1.6 : 0;
     }
-    classify(c2, N4) {
+    classify(c2, N5) {
       if (this.budget <= 0 || c2.strand || c2.level < 6 || c2.sea || c2.hmin > 42) return;
       const start2 = performance.now();
       const { geometry: g, material: m } = c2.mesh;
       const corner3 = m.uniforms.uMap0.value;
-      const bytes2 = this.shore.weights(corner3.x, corner3.y, m.uniforms.uSize.value, N4, g.attributes.aLoc.array);
+      const bytes2 = this.shore.weights(corner3.x, corner3.y, m.uniforms.uSize.value, N5, g.attributes.aLoc.array);
       if (bytes2) g.setAttribute("aStrand", new me(bytes2, 4, true));
       c2.strand = true;
       this.budget -= performance.now() - start2;
@@ -91764,10 +92515,10 @@ void main(){
     return p;
   }
   function drum(m, n6, a, z02, r02, z1, r1, tint, kind = METAL2, shade2 = 1, smooth8 = n6 > 16) {
-    const step6 = tau13 / n6, r = Math.max(1e-3, r02, r1), span10 = step6 * r;
+    const step7 = tau13 / n6, r = Math.max(1e-3, r02, r1), span10 = step7 * r;
     const slope = Math.atan2(r02 - r1, z1 - z02), s31 = Math.sin(slope), c2 = Math.cos(slope);
     for (let i = 0; i < n6; i++) {
-      const u = a + (i - 0.5) * step6, v2 = u + step6, start2 = m.normal.length;
+      const u = a + (i - 0.5) * step7, v2 = u + step7, start2 = m.normal.length;
       m.face(
         [point3(u, r02, z02), point3(v2, r02, z02), point3(v2, r1, z1), point3(u, r1, z1)],
         kind,
@@ -92849,7 +93600,7 @@ void main() {
         tw.body = { at: T[tw.body].at, n: T[tw.body].pos.length };
         tw.glass = tw.glass >= 0 ? { at: Gl2[tw.glass].at, n: Gl2[tw.glass].pos.length } : null;
       }
-      const N4 = lights.length, pos = new Float32Array(N4 * 3), size3 = new Float32Array(N4 * 2);
+      const N5 = lights.length, pos = new Float32Array(N5 * 3), size3 = new Float32Array(N5 * 2);
       lights.forEach((L2, i) => {
         pos.set(L2.pos, i * 3);
         size3[i * 2] = L2.kind === 2 ? 10 + L2.rng * 0.9 : L2.kind === 1 ? 6 : 4;
@@ -92858,7 +93609,7 @@ void main() {
       const pg2 = new Yt();
       pg2.setAttribute("position", new me(pos, 3));
       pg2.setAttribute("aSize", new me(size3, 2));
-      this.colArr = new Float32Array(N4 * 3);
+      this.colArr = new Float32Array(N5 * 3);
       pg2.setAttribute("aCol", new me(this.colArr, 3).setUsage(Zm));
       this.PU = { uScale: { value: 1e3 }, uMinPx: { value: 4 } };
       const pts = new Ro(pg2, new Rn({ vertexShader: PT_VS2, fragmentShader: PT_FS2, uniforms: this.PU, transparent: true, depthWrite: false, depthTest: true, blending: yu, toneMapped: false }));
@@ -93034,11 +93785,11 @@ void main() {
   var TURN2 = 0.078;
   var DEPTH = 32;
   function skyIndices(src, pitched) {
-    const { normal: N4, aPart: A2 } = src.attributes, I = src.index, ix2 = [];
+    const { normal: N5, aPart: A2 } = src.attributes, I = src.index, ix2 = [];
     for (let i = 0; i < I.count; i += 3) {
       const a = I.getX(i);
       if (A2.getX(a) > 1.5) {
-        if (N4.getX(a) < 0 || N4.getY(a) < 0 || N4.getZ(a) < 0) continue;
+        if (N5.getX(a) < 0 || N5.getY(a) < 0 || N5.getZ(a) < 0) continue;
       } else if (!pitched) continue;
       ix2.push(a, I.getX(i + 1), I.getX(i + 2));
     }
@@ -93295,7 +94046,7 @@ void main() {
       this.matH1 = q.skyNear ? mat(1, true) : null;
       this.matH2 = mat(2, true);
       const Cc2 = new Float64Array(3), P5 = new Float64Array(3);
-      const M2 = new Ht(), V7 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C();
+      const M2 = new Ht(), V9 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C();
       const Y5 = new C(0, 1, 0), X5 = new C(1, 0, 0);
       const groups = /* @__PURE__ */ new Map();
       const group = (band6, rx2, ry2, sub2, hid) => {
@@ -93347,8 +94098,8 @@ void main() {
           const seed2 = dv2.getUint8(ob + 6), cls = dv2.getUint8(ob + 7), clad = dv2.getUint8(ob + 8), reach3 = dv2.getUint8(ob + 9) / 255;
           const rc2 = dv2.getUint16(ob + 10, true), far = dv2.getUint16(ob + 12, true) * 4, wc2 = BS2 === 18 ? dv2.getUint16(ob + 16, true) : 0;
           cyl(bx2, by2, bz, P5);
-          V7.set(P5[0] - Cc2[0], P5[1] - Cc2[1], P5[2] - Cc2[2]).applyMatrix4(inv);
-          const cenX = V7.x, cenY = V7.y, cenZ = V7.z;
+          V9.set(P5[0] - Cc2[0], P5[1] - Cc2[1], P5[2] - Cc2[2]).applyMatrix4(inv);
+          const cenX = V9.x, cenY = V9.y, cenZ = V9.z;
           const historic = G.hid ? historicCentre(bx2, by2) : -1;
           const scaleReach = historic >= 0 ? -2 - historic : (G.hid ? 1 : reach3) * (towerOrigin(bx2, by2) ? -1 : 1);
           Qx2.setFromAxisAngle(X5, by2 / R - thc);
@@ -93358,12 +94109,12 @@ void main() {
             const yaw = dv2.getUint16(ox2 + 6, true) / 65535 * 2 * Math.PI;
             const W6 = dv2.getUint16(ox2 + 8, true) / 20, D = dv2.getUint16(ox2 + 10, true) / 20, H3 = dv2.getUint16(ox2 + 12, true) / 20, rise = dv2.getUint8(ox2 + 14) / 4;
             cyl(mx2, my2, mz, P5);
-            V7.set(P5[0] - Cc2[0], P5[1] - Cc2[1], P5[2] - Cc2[2]).applyMatrix4(inv);
+            V9.set(P5[0] - Cc2[0], P5[1] - Cc2[1], P5[2] - Cc2[2]).applyMatrix4(inv);
             Q.setFromAxisAngle(Y5, yaw).premultiply(Qx2);
             S2.set(W6, Math.max(H3, 0.3), D);
-            M2.compose(V7, Q, S2);
+            M2.compose(V9, Q, S2);
             mesh.setMatrixAt(k, M2);
-            radii[k] = bounds.add(V7.x, V7.y, V7.z, cenX - V7.x, cenY - V7.y, cenZ - V7.z, W6, D, S2.y + rise);
+            radii[k] = bounds.add(V9.x, V9.y, V9.z, cenX - V9.x, cenY - V9.y, cenZ - V9.z, W6, D, S2.y + rise);
             inst[k * 4] = seed2;
             inst[k * 4 + 1] = rise;
             inst[k * 4 + 2] = clad;
@@ -93570,10 +94321,10 @@ void main() {
         return [e2, c2 * dy3 + sn4 * dz, -sn4 * dy3 + c2 * dz];
       };
       let C02 = null, K02 = null;
-      const quad = (a, b2, c22, d, N4, rgb3, O) => {
+      const quad = (a, b2, c22, d, N5, rgb3, O) => {
         const ux2 = b2[0] - a[0], uy2 = b2[1] - a[1], uz = b2[2] - a[2], vx2 = c22[0] - a[0], vy2 = c22[1] - a[1], vz = c22[2] - a[2];
         let o = O || [Z3, Z3, Z3, Z3];
-        if ((uy2 * vz - uz * vy2) * N4[0] + (uz * vx2 - ux2 * vz) * N4[1] + (ux2 * vy2 - uy2 * vx2) * N4[2] < 0) {
+        if ((uy2 * vz - uz * vy2) * N5[0] + (uz * vx2 - ux2 * vz) * N5[1] + (ux2 * vy2 - uy2 * vx2) * N5[2] < 0) {
           const t = b2;
           b2 = d;
           d = t;
@@ -93582,7 +94333,7 @@ void main() {
         const i = pos.length / 3;
         [a, b2, c22, d].forEach((v2, k) => {
           pos.push(v2[0], v2[1], v2[2]);
-          nor.push(N4[0], N4[1], N4[2]);
+          nor.push(N5[0], N5[1], N5[2]);
           col.push(rgb3[0], rgb3[1], rgb3[2]);
           cen.push(C02[0], C02[1], C02[2]);
           kk.push(K02[0], K02[1], K02[2]);
@@ -93912,7 +94663,7 @@ void main() {
       this.at = [cm2[0], cm2[1]];
       cyl(cm2[0], cm2[1], 0, this.O);
       const O = this.O, P5 = new Float64Array(3);
-      const M2 = new Ht(), V7 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C(), H3 = new C();
+      const M2 = new Ht(), V9 = new C(), Q = new ke(), Qx2 = new ke(), S2 = new C(), H3 = new C();
       const X5 = new C(1, 0, 0), Y5 = new C(0, 1, 0);
       const fill2 = {};
       for (const p in this.meshes) fill2[p] = 0;
@@ -93928,20 +94679,20 @@ void main() {
         const m = this.meshes[part];
         if (!m) continue;
         cyl(r.x, r.y, r.z, P5);
-        V7.set(P5[0] - O[0], P5[1] - O[1], P5[2] - O[2]);
+        V9.set(P5[0] - O[0], P5[1] - O[1], P5[2] - O[2]);
         Qx2.setFromAxisAngle(X5, r.y / R);
         Q.setFromAxisAngle(Y5, turbine ? WIND : r.seed / 255 * 2 * Math.PI).premultiply(Qx2);
         const k = r.hub / BUILT[r.kind];
         if (r.kind === K_GUYED) S2.set(Math.pow(k, 0.3), k, Math.pow(k, 0.3));
         else if (r.rad) S2.set(r.rad, k, r.rad);
         else S2.set(k, k, k);
-        M2.compose(V7, Q, S2);
+        M2.compose(V9, Q, S2);
         const i = fill2[part]++;
         m.setMatrixAt(i, M2);
         m.geometry.attributes.aInst.array[i * 4] = r.seed / 255;
         for (let q = 0; q < 3; q++) m.geometry.attributes.aInst.array[i * 4 + 1 + q] = r.rgb ? r.rgb[q] : 0;
         if (turbine && this.rotor) {
-          H3.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q).add(V7);
+          H3.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q).add(V9);
           const rr2 = Math.max(r.rotor / 2, 2);
           S2.set(rr2, rr2, rr2);
           M2.compose(H3, Q, S2);
@@ -95323,18 +96074,18 @@ void main() {
       if (el.classList.contains("hidden")) return;
       const p = this.g.player, c2 = p.here(), at5 = this.navAt;
       const nav = el.querySelector(".s-nav");
-      let line6 = "";
-      if (this.step && this.step.k === "timed") line6 = Math.floor(this.timer / 60) + ":" + String(Math.floor(this.timer % 60)).padStart(2, "0") + " left";
-      if (this.step && this.step.k === "order") line6 = this.s.opened.length + " of 4 valves open";
+      let line7 = "";
+      if (this.step && this.step.k === "timed") line7 = Math.floor(this.timer / 60) + ":" + String(Math.floor(this.timer % 60)).padStart(2, "0") + " left";
+      if (this.step && this.step.k === "order") line7 = this.s.opened.length + " of 4 valves open";
       if (at5) {
         const dx3 = at5[0] - c2.mx, dy3 = dyw(c2.my, at5[1]), d = Math.hypot(dx3, dy3), b2 = Math.atan2(dx3, dy3);
         const mi2 = d / MILE, ds2 = mi2 < 0.1 ? "here" : (mi2 < 10 ? mi2.toFixed(1) : Math.round(mi2)) + " mi " + COMPASS[Math.round((b2 / DEG % 360 + 360) % 360 / 45) % 8];
         el.querySelector(".s-arrow").style.transform = "rotate(" + (b2 - c2.hdg).toFixed(3) + "rad)";
         el.querySelector(".s-arrow").style.visibility = mi2 < 0.1 ? "hidden" : "visible";
-        line6 = (this.step.name ? this.step.name + " \xB7 " : "") + ds2 + (line6 ? "  \xB7  " + line6 : "");
+        line7 = (this.step.name ? this.step.name + " \xB7 " : "") + ds2 + (line7 ? "  \xB7  " + line7 : "");
       } else el.querySelector(".s-arrow").style.visibility = "hidden";
-      nav.querySelector(".s-dist").textContent = line6;
-      nav.style.display = line6 ? "" : "none";
+      nav.querySelector(".s-dist").textContent = line7;
+      nav.style.display = line7 ? "" : "none";
     }
     near(at5, r) {
       const c2 = this.g.player.here();
@@ -95917,18 +96668,18 @@ void main() {
       });
     }
     newBeam() {
-      const g = this.g, N4 = 64, aT = new Float32Array((N4 + 1) * 4), idx = [];
-      for (let i = 0; i <= N4; i++) {
-        const t = Math.pow(i / N4, 2.2);
+      const g = this.g, N5 = 64, aT = new Float32Array((N5 + 1) * 4), idx = [];
+      for (let i = 0; i <= N5; i++) {
+        const t = Math.pow(i / N5, 2.2);
         aT.set([t, -1, t, 1], i * 4);
-        if (i < N4) {
+        if (i < N5) {
           const a = i * 2;
           idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
         }
       }
       const geo = new Yt();
       geo.setAttribute("aT", new me(aT, 2));
-      geo.setAttribute("position", new me(new Float32Array((N4 + 1) * 6), 3));
+      geo.setAttribute("position", new me(new Float32Array((N5 + 1) * 6), 3));
       geo.setIndex(idx);
       geo.boundingSphere = new Ie(new C(), 1e9);
       const mat = new Rn({
@@ -96491,6 +97242,7 @@ void main() {
     constructor() {
       this.driverBody = params.get("hands") !== "0";
       this.porchDetail = params.get("porches") !== "0";
+      this.shootDetail = params.get("shoots") !== "0";
       this.leafage = params.get("leafage") !== "0";
       this.stones = params.get("stones") !== "0";
       this.maskFirst = params.get("mask") !== "0";
@@ -97334,13 +98086,13 @@ void main() {
     // texture array.  A one-texel stand-in (each set's mean colour) is in place at once; the images follow in the background.
     loadMaterials() {
       prepareMasonry(this, params.get("masonry") !== "0");
-      const names = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
+      const names2 = ["clapboard", "shingles", "asphalt", "concrete", "granite", "foundation", "cedar", "brick"];
       const mean = [[0.884, 0.884, 0.884], [0.059, 0.059, 0.06], [0.128, 0.128, 0.129], [0.387, 0.383, 0.37], [0.268, 0.263, 0.253], [0.295, 0.289, 0.274], [0.827, 0.823, 0.815], [0.517, 0.5, 0.483]];
       this.U.uFloor = { value: new et() };
       this.needFloor = !this.software && !this.touch && !navigator.connection?.saveData && this.quality.matSize === 1024 && params.get("floor") !== "0";
       this.U.uGround = { value: new C() };
       this.needGround = !this.software && !this.touch && !navigator.connection?.saveData && this.quality.matSize === 1024 && params.get("plates") !== "0";
-      this.floorLayer = names.length + (this.ortho ? 3 : 0);
+      this.floorLayer = names2.length + (this.ortho ? 3 : 0);
       this.groundLayer = this.floorLayer + (this.needFloor ? 1 : 0);
       const layers = this.groundLayer + (this.needGround ? 4 : 0);
       const mk = (data, S3) => {
@@ -97372,9 +98124,9 @@ void main() {
         cv2.width = cv2.height = S2;
         const ctx = cv2.getContext("2d", { willReadFrequently: true });
         const data = new Uint8Array(S2 * S2 * 4 * layers);
-        await loadLayers(names, async (i) => {
-          const res = await fetchRetry(vurl("data/mat/" + names[i] + ".webp"));
-          if (!res.ok) throw new Error(names[i] + " " + res.status);
+        await loadLayers(names2, async (i) => {
+          const res = await fetchRetry(vurl("data/mat/" + names2[i] + ".webp"));
+          if (!res.ok) throw new Error(names2[i] + " " + res.status);
           const bmp = await createImageBitmap(await res.blob(), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
           ctx.clearRect(0, 0, S2, S2);
           ctx.drawImage(bmp, 0, 0, S2, S2);
