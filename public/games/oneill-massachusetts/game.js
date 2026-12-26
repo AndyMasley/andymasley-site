@@ -1681,8 +1681,8 @@
       return this.multiplyMatrices(t, this);
     }
     multiplyMatrices(t, e2) {
-      let n6 = t.elements, i = e2.elements, r = this.elements, a2 = n6[0], o = n6[4], l = n6[8], c3 = n6[12], h = n6[1], d2 = n6[5], u = n6[9], f3 = n6[13], p = n6[2], _ = n6[6], m2 = n6[10], g = n6[14], v2 = n6[3], S2 = n6[7], y2 = n6[11], E2 = n6[15], A3 = i[0], x2 = i[4], b3 = i[8], I = i[12], R2 = i[1], L2 = i[5], F3 = i[9], H2 = i[13], D = i[2], k = i[6], X6 = i[10], G = i[14], nt = i[3], W5 = i[7], Q2 = i[11], tt = i[15];
-      return r[0] = a2 * A3 + o * R2 + l * D + c3 * nt, r[4] = a2 * x2 + o * L2 + l * k + c3 * W5, r[8] = a2 * b3 + o * F3 + l * X6 + c3 * Q2, r[12] = a2 * I + o * H2 + l * G + c3 * tt, r[1] = h * A3 + d2 * R2 + u * D + f3 * nt, r[5] = h * x2 + d2 * L2 + u * k + f3 * W5, r[9] = h * b3 + d2 * F3 + u * X6 + f3 * Q2, r[13] = h * I + d2 * H2 + u * G + f3 * tt, r[2] = p * A3 + _ * R2 + m2 * D + g * nt, r[6] = p * x2 + _ * L2 + m2 * k + g * W5, r[10] = p * b3 + _ * F3 + m2 * X6 + g * Q2, r[14] = p * I + _ * H2 + m2 * G + g * tt, r[3] = v2 * A3 + S2 * R2 + y2 * D + E2 * nt, r[7] = v2 * x2 + S2 * L2 + y2 * k + E2 * W5, r[11] = v2 * b3 + S2 * F3 + y2 * X6 + E2 * Q2, r[15] = v2 * I + S2 * H2 + y2 * G + E2 * tt, this;
+      let n6 = t.elements, i = e2.elements, r = this.elements, a2 = n6[0], o = n6[4], l = n6[8], c3 = n6[12], h = n6[1], d2 = n6[5], u = n6[9], f3 = n6[13], p = n6[2], _ = n6[6], m2 = n6[10], g = n6[14], v2 = n6[3], S2 = n6[7], y2 = n6[11], E2 = n6[15], A3 = i[0], x2 = i[4], b3 = i[8], I = i[12], R2 = i[1], L2 = i[5], F3 = i[9], H3 = i[13], D = i[2], k = i[6], X6 = i[10], G = i[14], nt = i[3], W6 = i[7], Q2 = i[11], tt = i[15];
+      return r[0] = a2 * A3 + o * R2 + l * D + c3 * nt, r[4] = a2 * x2 + o * L2 + l * k + c3 * W6, r[8] = a2 * b3 + o * F3 + l * X6 + c3 * Q2, r[12] = a2 * I + o * H3 + l * G + c3 * tt, r[1] = h * A3 + d2 * R2 + u * D + f3 * nt, r[5] = h * x2 + d2 * L2 + u * k + f3 * W6, r[9] = h * b3 + d2 * F3 + u * X6 + f3 * Q2, r[13] = h * I + d2 * H3 + u * G + f3 * tt, r[2] = p * A3 + _ * R2 + m2 * D + g * nt, r[6] = p * x2 + _ * L2 + m2 * k + g * W6, r[10] = p * b3 + _ * F3 + m2 * X6 + g * Q2, r[14] = p * I + _ * H3 + m2 * G + g * tt, r[3] = v2 * A3 + S2 * R2 + y2 * D + E2 * nt, r[7] = v2 * x2 + S2 * L2 + y2 * k + E2 * W6, r[11] = v2 * b3 + S2 * F3 + y2 * X6 + E2 * Q2, r[15] = v2 * I + S2 * H3 + y2 * G + E2 * tt, this;
     }
     multiplyScalar(t) {
       let e2 = this.elements;
@@ -1705,10 +1705,10 @@
       return t.isVector3 ? (i[12] = t.x, i[13] = t.y, i[14] = t.z) : (i[12] = t, i[13] = e2, i[14] = n6), this;
     }
     invert() {
-      let t = this.elements, e2 = t[0], n6 = t[1], i = t[2], r = t[3], a2 = t[4], o = t[5], l = t[6], c3 = t[7], h = t[8], d2 = t[9], u = t[10], f3 = t[11], p = t[12], _ = t[13], m2 = t[14], g = t[15], v2 = e2 * o - n6 * a2, S2 = e2 * l - i * a2, y2 = e2 * c3 - r * a2, E2 = n6 * l - i * o, A3 = n6 * c3 - r * o, x2 = i * c3 - r * l, b3 = h * _ - d2 * p, I = h * m2 - u * p, R2 = h * g - f3 * p, L2 = d2 * m2 - u * _, F3 = d2 * g - f3 * _, H2 = u * g - f3 * m2, D = v2 * H2 - S2 * F3 + y2 * L2 + E2 * R2 - A3 * I + x2 * b3;
+      let t = this.elements, e2 = t[0], n6 = t[1], i = t[2], r = t[3], a2 = t[4], o = t[5], l = t[6], c3 = t[7], h = t[8], d2 = t[9], u = t[10], f3 = t[11], p = t[12], _ = t[13], m2 = t[14], g = t[15], v2 = e2 * o - n6 * a2, S2 = e2 * l - i * a2, y2 = e2 * c3 - r * a2, E2 = n6 * l - i * o, A3 = n6 * c3 - r * o, x2 = i * c3 - r * l, b3 = h * _ - d2 * p, I = h * m2 - u * p, R2 = h * g - f3 * p, L2 = d2 * m2 - u * _, F3 = d2 * g - f3 * _, H3 = u * g - f3 * m2, D = v2 * H3 - S2 * F3 + y2 * L2 + E2 * R2 - A3 * I + x2 * b3;
       if (D === 0) return this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       let k = 1 / D;
-      return t[0] = (o * H2 - l * F3 + c3 * L2) * k, t[1] = (i * F3 - n6 * H2 - r * L2) * k, t[2] = (_ * x2 - m2 * A3 + g * E2) * k, t[3] = (u * A3 - d2 * x2 - f3 * E2) * k, t[4] = (l * R2 - a2 * H2 - c3 * I) * k, t[5] = (e2 * H2 - i * R2 + r * I) * k, t[6] = (m2 * y2 - p * x2 - g * S2) * k, t[7] = (h * x2 - u * y2 + f3 * S2) * k, t[8] = (a2 * F3 - o * R2 + c3 * b3) * k, t[9] = (n6 * R2 - e2 * F3 - r * b3) * k, t[10] = (p * A3 - _ * y2 + g * v2) * k, t[11] = (d2 * y2 - h * A3 - f3 * v2) * k, t[12] = (o * I - a2 * L2 - l * b3) * k, t[13] = (e2 * L2 - n6 * I + i * b3) * k, t[14] = (_ * S2 - p * E2 - m2 * v2) * k, t[15] = (h * E2 - d2 * S2 + u * v2) * k, this;
+      return t[0] = (o * H3 - l * F3 + c3 * L2) * k, t[1] = (i * F3 - n6 * H3 - r * L2) * k, t[2] = (_ * x2 - m2 * A3 + g * E2) * k, t[3] = (u * A3 - d2 * x2 - f3 * E2) * k, t[4] = (l * R2 - a2 * H3 - c3 * I) * k, t[5] = (e2 * H3 - i * R2 + r * I) * k, t[6] = (m2 * y2 - p * x2 - g * S2) * k, t[7] = (h * x2 - u * y2 + f3 * S2) * k, t[8] = (a2 * F3 - o * R2 + c3 * b3) * k, t[9] = (n6 * R2 - e2 * F3 - r * b3) * k, t[10] = (p * A3 - _ * y2 + g * v2) * k, t[11] = (d2 * y2 - h * A3 - f3 * v2) * k, t[12] = (o * I - a2 * L2 - l * b3) * k, t[13] = (e2 * L2 - n6 * I + i * b3) * k, t[14] = (_ * S2 - p * E2 - m2 * v2) * k, t[15] = (h * E2 - d2 * S2 + u * v2) * k, this;
     }
     scale(t) {
       let e2 = this.elements, n6 = t.x, i = t.y, r = t.z;
@@ -3091,8 +3091,8 @@
       let S2 = this.groups;
       S2.length === 0 && (S2 = [{ start: 0, count: t.count }]);
       for (let I = 0, R2 = S2.length; I < R2; ++I) {
-        let L2 = S2[I], F3 = L2.start, H2 = L2.count;
-        for (let D = F3, k = F3 + H2; D < k; D += 3) v2(t.getX(D + 0), t.getX(D + 1), t.getX(D + 2));
+        let L2 = S2[I], F3 = L2.start, H3 = L2.count;
+        for (let D = F3, k = F3 + H3; D < k; D += 3) v2(t.getX(D + 0), t.getX(D + 1), t.getX(D + 2));
       }
       let y2 = new C(), E2 = new C(), A3 = new C(), x2 = new C();
       function b3(I) {
@@ -3623,9 +3623,9 @@
       return this.intersectBox(t, Yn) !== null;
     }
     intersectTriangle(t, e2, n6, i, r) {
-      let a2 = this.origin, o = this.direction, l = o.x, c3 = o.y, h = o.z, d2 = t.x - a2.x, u = t.y - a2.y, f3 = t.z - a2.z, p = e2.x - a2.x, _ = e2.y - a2.y, m2 = e2.z - a2.z, g = n6.x - a2.x, v2 = n6.y - a2.y, S2 = n6.z - a2.z, y2 = Math.abs(l), E2 = Math.abs(c3), A3 = Math.abs(h), x2, b3, I, R2, L2, F3, H2, D, k, X6, G, nt;
-      if (y2 >= E2 && y2 >= A3 ? (I = l, F3 = d2, k = p, nt = g, l >= 0 ? (x2 = c3, b3 = h, R2 = u, L2 = f3, H2 = _, D = m2, X6 = v2, G = S2) : (x2 = h, b3 = c3, R2 = f3, L2 = u, H2 = m2, D = _, X6 = S2, G = v2)) : E2 >= A3 ? (I = c3, F3 = u, k = _, nt = v2, c3 >= 0 ? (x2 = h, b3 = l, R2 = f3, L2 = d2, H2 = m2, D = p, X6 = S2, G = g) : (x2 = l, b3 = h, R2 = d2, L2 = f3, H2 = p, D = m2, X6 = g, G = S2)) : (I = h, F3 = f3, k = m2, nt = S2, h >= 0 ? (x2 = l, b3 = c3, R2 = d2, L2 = u, H2 = p, D = _, X6 = g, G = v2) : (x2 = c3, b3 = l, R2 = u, L2 = d2, H2 = _, D = p, X6 = v2, G = g)), I === 0) return null;
-      let W5 = x2 / I, Q2 = b3 / I, tt = 1 / I, Et = R2 - W5 * F3, zt = L2 - Q2 * F3, Y6 = H2 - W5 * k, xt = D - Q2 * k, wt = X6 - W5 * nt, Ft = G - Q2 * nt, vt = wt * xt - Ft * Y6, Ot = Et * Ft - zt * wt, _e = Y6 * zt - xt * Et;
+      let a2 = this.origin, o = this.direction, l = o.x, c3 = o.y, h = o.z, d2 = t.x - a2.x, u = t.y - a2.y, f3 = t.z - a2.z, p = e2.x - a2.x, _ = e2.y - a2.y, m2 = e2.z - a2.z, g = n6.x - a2.x, v2 = n6.y - a2.y, S2 = n6.z - a2.z, y2 = Math.abs(l), E2 = Math.abs(c3), A3 = Math.abs(h), x2, b3, I, R2, L2, F3, H3, D, k, X6, G, nt;
+      if (y2 >= E2 && y2 >= A3 ? (I = l, F3 = d2, k = p, nt = g, l >= 0 ? (x2 = c3, b3 = h, R2 = u, L2 = f3, H3 = _, D = m2, X6 = v2, G = S2) : (x2 = h, b3 = c3, R2 = f3, L2 = u, H3 = m2, D = _, X6 = S2, G = v2)) : E2 >= A3 ? (I = c3, F3 = u, k = _, nt = v2, c3 >= 0 ? (x2 = h, b3 = l, R2 = f3, L2 = d2, H3 = m2, D = p, X6 = S2, G = g) : (x2 = l, b3 = h, R2 = d2, L2 = f3, H3 = p, D = m2, X6 = g, G = S2)) : (I = h, F3 = f3, k = m2, nt = S2, h >= 0 ? (x2 = l, b3 = c3, R2 = d2, L2 = u, H3 = p, D = _, X6 = g, G = v2) : (x2 = c3, b3 = l, R2 = u, L2 = d2, H3 = _, D = p, X6 = v2, G = g)), I === 0) return null;
+      let W6 = x2 / I, Q2 = b3 / I, tt = 1 / I, Et = R2 - W6 * F3, zt = L2 - Q2 * F3, Y6 = H3 - W6 * k, xt = D - Q2 * k, wt = X6 - W6 * nt, Ft = G - Q2 * nt, vt = wt * xt - Ft * Y6, Ot = Et * Ft - zt * wt, _e = Y6 * zt - xt * Et;
       if (i) {
         if (vt < 0 || Ot < 0 || _e < 0) return null;
       } else if ((vt < 0 || Ot < 0 || _e < 0) && (vt > 0 || Ot > 0 || _e > 0)) return null;
@@ -4202,12 +4202,12 @@
       let l = [], c3 = [], h = [], d2 = [], u = 0, f3 = 0;
       p("z", "y", "x", -1, -1, n6, e2, t, a2, r, 0), p("z", "y", "x", 1, -1, n6, e2, -t, a2, r, 1), p("x", "z", "y", 1, 1, t, n6, e2, i, a2, 2), p("x", "z", "y", 1, -1, t, n6, -e2, i, a2, 3), p("x", "y", "z", 1, -1, t, e2, n6, i, r, 4), p("x", "y", "z", -1, -1, t, e2, -n6, i, r, 5), this.setIndex(l), this.setAttribute("position", new At(c3, 3)), this.setAttribute("normal", new At(h, 3)), this.setAttribute("uv", new At(d2, 2));
       function p(_, m2, g, v2, S2, y2, E2, A3, x2, b3, I) {
-        let R2 = y2 / x2, L2 = E2 / b3, F3 = y2 / 2, H2 = E2 / 2, D = A3 / 2, k = x2 + 1, X6 = b3 + 1, G = 0, nt = 0, W5 = new C();
+        let R2 = y2 / x2, L2 = E2 / b3, F3 = y2 / 2, H3 = E2 / 2, D = A3 / 2, k = x2 + 1, X6 = b3 + 1, G = 0, nt = 0, W6 = new C();
         for (let Q2 = 0; Q2 < X6; Q2++) {
-          let tt = Q2 * L2 - H2;
+          let tt = Q2 * L2 - H3;
           for (let Et = 0; Et < k; Et++) {
             let zt = Et * R2 - F3;
-            W5[_] = zt * v2, W5[m2] = tt * S2, W5[g] = D, c3.push(W5.x, W5.y, W5.z), W5[_] = 0, W5[m2] = 0, W5[g] = A3 > 0 ? 1 : -1, h.push(W5.x, W5.y, W5.z), d2.push(Et / x2), d2.push(1 - Q2 / b3), G += 1;
+            W6[_] = zt * v2, W6[m2] = tt * S2, W6[g] = D, c3.push(W6.x, W6.y, W6.z), W6[_] = 0, W6[m2] = 0, W6[g] = A3 > 0 ? 1 : -1, h.push(W6.x, W6.y, W6.z), d2.push(Et / x2), d2.push(1 - Q2 / b3), G += 1;
           }
         }
         for (let Q2 = 0; Q2 < b3; Q2++) for (let tt = 0; tt < x2; tt++) {
@@ -4243,14 +4243,14 @@
         let x2 = Math.max(0, Math.min(1, S2 / f3)), b3 = 0;
         v2 === 0 ? b3 = 0.5 / i : v2 === p && (b3 = -0.5 / i);
         for (let I = 0; I <= i; I++) {
-          let R2 = I / i, L2 = R2 * Math.PI * 2, F3 = Math.sin(L2), H2 = Math.cos(L2);
-          g.x = -E2 * H2, g.y = y2, g.z = E2 * F3, o.push(g.x, g.y, g.z), m2.set(-E2 * H2, A3, E2 * F3), m2.normalize(), l.push(m2.x, m2.y, m2.z), c3.push(R2 + b3, x2);
+          let R2 = I / i, L2 = R2 * Math.PI * 2, F3 = Math.sin(L2), H3 = Math.cos(L2);
+          g.x = -E2 * H3, g.y = y2, g.z = E2 * F3, o.push(g.x, g.y, g.z), m2.set(-E2 * H3, A3, E2 * F3), m2.normalize(), l.push(m2.x, m2.y, m2.z), c3.push(R2 + b3, x2);
         }
         if (v2 > 0) {
           let I = (v2 - 1) * _;
           for (let R2 = 0; R2 < i; R2++) {
-            let L2 = I + R2, F3 = I + R2 + 1, H2 = v2 * _ + R2, D = v2 * _ + R2 + 1;
-            a2.push(L2, F3, H2), a2.push(F3, D, H2);
+            let L2 = I + R2, F3 = I + R2 + 1, H3 = v2 * _ + R2, D = v2 * _ + R2 + 1;
+            a2.push(L2, F3, H3), a2.push(F3, D, H3);
           }
         }
       }
@@ -4294,14 +4294,14 @@
         for (let b3 = 0; b3 <= r; b3++) {
           let I = [], R2 = b3 / r, L2 = R2 * (e2 - t) + t;
           for (let F3 = 0; F3 <= i; F3++) {
-            let H2 = F3 / i, D = H2 * l + o, k = Math.sin(D), X6 = Math.cos(D);
-            E2.x = L2 * k, E2.y = -R2 * n6 + m2, E2.z = L2 * X6, d2.push(E2.x, E2.y, E2.z), y2.set(k, x2, X6).normalize(), u.push(y2.x, y2.y, y2.z), f3.push(H2, 1 - R2), I.push(p++);
+            let H3 = F3 / i, D = H3 * l + o, k = Math.sin(D), X6 = Math.cos(D);
+            E2.x = L2 * k, E2.y = -R2 * n6 + m2, E2.z = L2 * X6, d2.push(E2.x, E2.y, E2.z), y2.set(k, x2, X6).normalize(), u.push(y2.x, y2.y, y2.z), f3.push(H3, 1 - R2), I.push(p++);
           }
           _.push(I);
         }
         for (let b3 = 0; b3 < i; b3++) for (let I = 0; I < r; I++) {
-          let R2 = _[I][b3], L2 = _[I + 1][b3], F3 = _[I + 1][b3 + 1], H2 = _[I][b3 + 1];
-          (t > 0 || I !== 0) && (h.push(R2, L2, H2), A3 += 3), (e2 > 0 || I !== r - 1) && (h.push(L2, F3, H2), A3 += 3);
+          let R2 = _[I][b3], L2 = _[I + 1][b3], F3 = _[I + 1][b3 + 1], H3 = _[I][b3 + 1];
+          (t > 0 || I !== 0) && (h.push(R2, L2, H3), A3 += 3), (e2 > 0 || I !== r - 1) && (h.push(L2, F3, H3), A3 += 3);
         }
         c3.addGroup(g, A3, 0), g += A3;
       }
@@ -4314,8 +4314,8 @@
           x2.x = I * X6, x2.y = m2 * R2, x2.z = I * k, d2.push(x2.x, x2.y, x2.z), u.push(0, R2, 0), A3.x = k * 0.5 + 0.5, A3.y = X6 * 0.5 * R2 + 0.5, f3.push(A3.x, A3.y), p++;
         }
         for (let F3 = 0; F3 < i; F3++) {
-          let H2 = E2 + F3, D = L2 + F3;
-          y2 === true ? h.push(D, D + 1, H2) : h.push(D + 1, D, H2), b3 += 3;
+          let H3 = E2 + F3, D = L2 + F3;
+          y2 === true ? h.push(D, D + 1, H3) : h.push(D + 1, D, H3), b3 += 3;
         }
         c3.addGroup(g, b3, y2 === true ? 1 : 2), g += b3;
       }
@@ -5315,14 +5315,14 @@
         if (!En.isClockWise(R2)) {
           R2 = R2.reverse();
           for (let j = 0, ct = L2.length; j < ct; j++) {
-            let at6 = L2[j];
-            En.isClockWise(at6) && (L2[j] = at6.reverse());
+            let at8 = L2[j];
+            En.isClockWise(at8) && (L2[j] = at8.reverse());
           }
         }
-        function H2(j) {
-          let at6 = 10000000000000001e-36, Tt = j[0];
+        function H3(j) {
+          let at8 = 10000000000000001e-36, Tt = j[0];
           for (let gt = 1; gt <= j.length; gt++) {
-            let qt = gt % j.length, Lt = j[qt], te = Lt.x - Tt.x, ne = Lt.y - Tt.y, ae = te * te + ne * ne, U = Math.max(Math.abs(Lt.x), Math.abs(Lt.y), Math.abs(Tt.x), Math.abs(Tt.y)), Ee = at6 * U * U;
+            let qt = gt % j.length, Lt = j[qt], te = Lt.x - Tt.x, ne = Lt.y - Tt.y, ae = te * te + ne * ne, U = Math.max(Math.abs(Lt.x), Math.abs(Lt.y), Math.abs(Tt.x), Math.abs(Tt.y)), Ee = at8 * U * U;
             if (ae <= Ee) {
               j.splice(qt, 1), gt--;
               continue;
@@ -5330,20 +5330,20 @@
             Tt = Lt;
           }
         }
-        H2(R2), L2.forEach(H2);
+        H3(R2), L2.forEach(H3);
         let D = L2.length, k = R2;
         for (let j = 0; j < D; j++) {
           let ct = L2[j];
           R2 = R2.concat(ct);
         }
-        function X6(j, ct, at6) {
-          return ct || Dt("ExtrudeGeometry: vec does not exist"), j.clone().addScaledVector(ct, at6);
+        function X6(j, ct, at8) {
+          return ct || Dt("ExtrudeGeometry: vec does not exist"), j.clone().addScaledVector(ct, at8);
         }
         let G = R2.length;
-        function nt(j, ct, at6) {
-          let Tt, gt, qt, Lt = j.x - ct.x, te = j.y - ct.y, ne = at6.x - j.x, ae = at6.y - j.y, U = Lt * Lt + te * te, Ee = Lt * ae - te * ne;
+        function nt(j, ct, at8) {
+          let Tt, gt, qt, Lt = j.x - ct.x, te = j.y - ct.y, ne = at8.x - j.x, ae = at8.y - j.y, U = Lt * Lt + te * te, Ee = Lt * ae - te * ne;
           if (Math.abs(Ee) > Number.EPSILON) {
-            let Qt = Math.sqrt(U), fe = Math.sqrt(ne * ne + ae * ae), ft2 = ct.x - te / Qt, Se = ct.y + Lt / Qt, Bt = at6.x - ae / fe, Vt = at6.y + ne / fe, w = ((Bt - ft2) * ae - (Vt - Se) * ne) / (Lt * ae - te * ne);
+            let Qt = Math.sqrt(U), fe = Math.sqrt(ne * ne + ae * ae), ft2 = ct.x - te / Qt, Se = ct.y + Lt / Qt, Bt = at8.x - ae / fe, Vt = at8.y + ne / fe, w = ((Bt - ft2) * ae - (Vt - Se) * ne) / (Lt * ae - te * ne);
             Tt = ft2 + Lt * w - j.x, gt = Se + te * w - j.y;
             let M4 = Tt * Tt + gt * gt;
             if (M4 <= 2) return new et(Tt, gt);
@@ -5354,23 +5354,23 @@
           }
           return new et(Tt / qt, gt / qt);
         }
-        let W5 = [];
-        for (let j = 0, ct = k.length, at6 = ct - 1, Tt = j + 1; j < ct; j++, at6++, Tt++) at6 === ct && (at6 = 0), Tt === ct && (Tt = 0), W5[j] = nt(k[j], k[at6], k[Tt]);
-        let Q2 = [], tt, Et = W5.concat();
+        let W6 = [];
+        for (let j = 0, ct = k.length, at8 = ct - 1, Tt = j + 1; j < ct; j++, at8++, Tt++) at8 === ct && (at8 = 0), Tt === ct && (Tt = 0), W6[j] = nt(k[j], k[at8], k[Tt]);
+        let Q2 = [], tt, Et = W6.concat();
         for (let j = 0, ct = D; j < ct; j++) {
-          let at6 = L2[j];
+          let at8 = L2[j];
           tt = [];
-          for (let Tt = 0, gt = at6.length, qt = gt - 1, Lt = Tt + 1; Tt < gt; Tt++, qt++, Lt++) qt === gt && (qt = 0), Lt === gt && (Lt = 0), tt[Tt] = nt(at6[Tt], at6[qt], at6[Lt]);
+          for (let Tt = 0, gt = at8.length, qt = gt - 1, Lt = Tt + 1; Tt < gt; Tt++, qt++, Lt++) qt === gt && (qt = 0), Lt === gt && (Lt = 0), tt[Tt] = nt(at8[Tt], at8[qt], at8[Lt]);
           Q2.push(tt), Et = Et.concat(tt);
         }
         let zt;
         if (m2 === 0) zt = En.triangulateShape(k, L2);
         else {
           let j = [], ct = [];
-          for (let at6 = 0; at6 < m2; at6++) {
-            let Tt = at6 / m2, gt = f3 * Math.cos(Tt * Math.PI / 2), qt = p * Math.sin(Tt * Math.PI / 2) + _;
+          for (let at8 = 0; at8 < m2; at8++) {
+            let Tt = at8 / m2, gt = f3 * Math.cos(Tt * Math.PI / 2), qt = p * Math.sin(Tt * Math.PI / 2) + _;
             for (let Lt = 0, te = k.length; Lt < te; Lt++) {
-              let ne = X6(k[Lt], W5[Lt], qt);
+              let ne = X6(k[Lt], W6[Lt], qt);
               Ot(ne.x, ne.y, -gt), Tt === 0 && j.push(ne);
             }
             for (let Lt = 0, te = D; Lt < te; Lt++) {
@@ -5392,21 +5392,21 @@
           y2 ? (x2.copy(E2.normals[0]).multiplyScalar(ct.x), A3.copy(E2.binormals[0]).multiplyScalar(ct.y), b3.copy(S2[0]).add(x2).add(A3), Ot(b3.x, b3.y, b3.z)) : Ot(ct.x, ct.y, 0);
         }
         for (let j = 1; j <= h; j++) for (let ct = 0; ct < G; ct++) {
-          let at6 = u ? X6(R2[ct], Et[ct], xt) : R2[ct];
-          y2 ? (x2.copy(E2.normals[j]).multiplyScalar(at6.x), A3.copy(E2.binormals[j]).multiplyScalar(at6.y), b3.copy(S2[j]).add(x2).add(A3), Ot(b3.x, b3.y, b3.z)) : Ot(at6.x, at6.y, d2 / h * j);
+          let at8 = u ? X6(R2[ct], Et[ct], xt) : R2[ct];
+          y2 ? (x2.copy(E2.normals[j]).multiplyScalar(at8.x), A3.copy(E2.binormals[j]).multiplyScalar(at8.y), b3.copy(S2[j]).add(x2).add(A3), Ot(b3.x, b3.y, b3.z)) : Ot(at8.x, at8.y, d2 / h * j);
         }
         for (let j = m2 - 1; j >= 0; j--) {
-          let ct = j / m2, at6 = f3 * Math.cos(ct * Math.PI / 2), Tt = p * Math.sin(ct * Math.PI / 2) + _;
+          let ct = j / m2, at8 = f3 * Math.cos(ct * Math.PI / 2), Tt = p * Math.sin(ct * Math.PI / 2) + _;
           for (let gt = 0, qt = k.length; gt < qt; gt++) {
-            let Lt = X6(k[gt], W5[gt], Tt);
-            Ot(Lt.x, Lt.y, d2 + at6);
+            let Lt = X6(k[gt], W6[gt], Tt);
+            Ot(Lt.x, Lt.y, d2 + at8);
           }
           for (let gt = 0, qt = L2.length; gt < qt; gt++) {
             let Lt = L2[gt];
             tt = Q2[gt];
             for (let te = 0, ne = Lt.length; te < ne; te++) {
               let ae = X6(Lt[te], tt[te], Tt);
-              y2 ? Ot(ae.x, ae.y + S2[h - 1].y, S2[h - 1].x + at6) : Ot(ae.x, ae.y, d2 + at6);
+              y2 ? Ot(ae.x, ae.y + S2[h - 1].y, S2[h - 1].x + at8) : Ot(ae.x, ae.y, d2 + at8);
             }
           }
         }
@@ -5414,24 +5414,24 @@
         function wt() {
           let j = i.length / 3;
           if (u) {
-            let ct = 0, at6 = G * ct;
+            let ct = 0, at8 = G * ct;
             for (let Tt = 0; Tt < Y6; Tt++) {
               let gt = zt[Tt];
-              _e(gt[2] + at6, gt[1] + at6, gt[0] + at6);
+              _e(gt[2] + at8, gt[1] + at8, gt[0] + at8);
             }
-            ct = h + m2 * 2, at6 = G * ct;
+            ct = h + m2 * 2, at8 = G * ct;
             for (let Tt = 0; Tt < Y6; Tt++) {
               let gt = zt[Tt];
-              _e(gt[0] + at6, gt[1] + at6, gt[2] + at6);
+              _e(gt[0] + at8, gt[1] + at8, gt[2] + at8);
             }
           } else {
             for (let ct = 0; ct < Y6; ct++) {
-              let at6 = zt[ct];
-              _e(at6[2], at6[1], at6[0]);
+              let at8 = zt[ct];
+              _e(at8[2], at8[1], at8[0]);
             }
             for (let ct = 0; ct < Y6; ct++) {
-              let at6 = zt[ct];
-              _e(at6[0] + G * h, at6[1] + G * h, at6[2] + G * h);
+              let at8 = zt[ct];
+              _e(at8[0] + G * h, at8[1] + G * h, at8[2] + G * h);
             }
           }
           n6.addGroup(j, i.length / 3 - j, 0);
@@ -5439,16 +5439,16 @@
         function Ft() {
           let j = i.length / 3, ct = 0;
           vt(k, ct), ct += k.length;
-          for (let at6 = 0, Tt = L2.length; at6 < Tt; at6++) {
-            let gt = L2[at6];
+          for (let at8 = 0, Tt = L2.length; at8 < Tt; at8++) {
+            let gt = L2[at8];
             vt(gt, ct), ct += gt.length;
           }
           n6.addGroup(j, i.length / 3 - j, 1);
         }
         function vt(j, ct) {
-          let at6 = j.length;
-          for (; --at6 >= 0; ) {
-            let Tt = at6, gt = at6 - 1;
+          let at8 = j.length;
+          for (; --at8 >= 0; ) {
+            let Tt = at8, gt = at8 - 1;
             gt < 0 && (gt = j.length - 1);
             for (let qt = 0, Lt = h + m2 * 2; qt < Lt; qt++) {
               let te = G * qt, ne = G * (qt + 1), ae = ct + Tt + te, U = ct + gt + te, Ee = ct + gt + ne, Qt = ct + Tt + ne;
@@ -5456,16 +5456,16 @@
             }
           }
         }
-        function Ot(j, ct, at6) {
-          l.push(j), l.push(ct), l.push(at6);
+        function Ot(j, ct, at8) {
+          l.push(j), l.push(ct), l.push(at8);
         }
-        function _e(j, ct, at6) {
-          Kt(j), Kt(ct), Kt(at6);
+        function _e(j, ct, at8) {
+          Kt(j), Kt(ct), Kt(at8);
           let Tt = i.length / 3, gt = v2.generateTopUV(n6, i, Tt - 3, Tt - 2, Tt - 1);
           jt(gt[0]), jt(gt[1]), jt(gt[2]);
         }
-        function kt(j, ct, at6, Tt) {
-          Kt(j), Kt(ct), Kt(Tt), Kt(ct), Kt(at6), Kt(Tt);
+        function kt(j, ct, at8, Tt) {
+          Kt(j), Kt(ct), Kt(Tt), Kt(ct), Kt(at8), Kt(Tt);
           let gt = i.length / 3, qt = v2.generateSideWallUV(n6, i, gt - 6, gt - 3, gt - 2, gt - 1);
           jt(qt[0]), jt(qt[1]), jt(qt[3]), jt(qt[1]), jt(qt[2]), jt(qt[3]);
         }
@@ -11127,9 +11127,9 @@ void main() {
   }
   function Vv(s31, t) {
     let e2 = s31.getParameter(s31.MAX_VERTEX_ATTRIBS), n6 = {}, i = u(null), r = i, a2 = false;
-    function o(L2, F3, H2, D, k) {
-      let X6 = false, G = d2(L2, D, H2, F3);
-      r !== G && (r = G, c3(r.object)), X6 = f3(L2, D, H2, k), X6 && p(L2, D, H2, k), k !== null && t.update(k, s31.ELEMENT_ARRAY_BUFFER), (X6 || a2) && (a2 = false, y2(L2, F3, H2, D), k !== null && s31.bindBuffer(s31.ELEMENT_ARRAY_BUFFER, t.get(k).buffer));
+    function o(L2, F3, H3, D, k) {
+      let X6 = false, G = d2(L2, D, H3, F3);
+      r !== G && (r = G, c3(r.object)), X6 = f3(L2, D, H3, k), X6 && p(L2, D, H3, k), k !== null && t.update(k, s31.ELEMENT_ARRAY_BUFFER), (X6 || a2) && (a2 = false, y2(L2, F3, H3, D), k !== null && s31.bindBuffer(s31.ELEMENT_ARRAY_BUFFER, t.get(k).buffer));
     }
     function l() {
       return s31.createVertexArray();
@@ -11140,64 +11140,64 @@ void main() {
     function h(L2) {
       return s31.deleteVertexArray(L2);
     }
-    function d2(L2, F3, H2, D) {
+    function d2(L2, F3, H3, D) {
       let k = D.wireframe === true, X6 = n6[F3.id];
       X6 === void 0 && (X6 = {}, n6[F3.id] = X6);
       let G = L2.isInstancedMesh === true ? L2.id : 0, nt = X6[G];
       nt === void 0 && (nt = {}, X6[G] = nt);
-      let W5 = nt[H2.id];
-      W5 === void 0 && (W5 = {}, nt[H2.id] = W5);
-      let Q2 = W5[k];
-      return Q2 === void 0 && (Q2 = u(l()), W5[k] = Q2), Q2;
+      let W6 = nt[H3.id];
+      W6 === void 0 && (W6 = {}, nt[H3.id] = W6);
+      let Q2 = W6[k];
+      return Q2 === void 0 && (Q2 = u(l()), W6[k] = Q2), Q2;
     }
     function u(L2) {
-      let F3 = [], H2 = [], D = [];
-      for (let k = 0; k < e2; k++) F3[k] = 0, H2[k] = 0, D[k] = 0;
-      return { geometry: null, program: null, wireframe: false, newAttributes: F3, enabledAttributes: H2, attributeDivisors: D, object: L2, attributes: {}, index: null };
+      let F3 = [], H3 = [], D = [];
+      for (let k = 0; k < e2; k++) F3[k] = 0, H3[k] = 0, D[k] = 0;
+      return { geometry: null, program: null, wireframe: false, newAttributes: F3, enabledAttributes: H3, attributeDivisors: D, object: L2, attributes: {}, index: null };
     }
-    function f3(L2, F3, H2, D) {
-      let k = r.attributes, X6 = F3.attributes, G = 0, nt = H2.getAttributes();
-      for (let W5 in nt) if (nt[W5].location >= 0) {
-        let tt = k[W5], Et = X6[W5];
-        if (Et === void 0 && (W5 === "instanceMatrix" && L2.instanceMatrix && (Et = L2.instanceMatrix), W5 === "instanceColor" && L2.instanceColor && (Et = L2.instanceColor)), tt === void 0 || tt.attribute !== Et || Et && tt.data !== Et.data) return true;
+    function f3(L2, F3, H3, D) {
+      let k = r.attributes, X6 = F3.attributes, G = 0, nt = H3.getAttributes();
+      for (let W6 in nt) if (nt[W6].location >= 0) {
+        let tt = k[W6], Et = X6[W6];
+        if (Et === void 0 && (W6 === "instanceMatrix" && L2.instanceMatrix && (Et = L2.instanceMatrix), W6 === "instanceColor" && L2.instanceColor && (Et = L2.instanceColor)), tt === void 0 || tt.attribute !== Et || Et && tt.data !== Et.data) return true;
         G++;
       }
       return r.attributesNum !== G || r.index !== D;
     }
-    function p(L2, F3, H2, D) {
-      let k = {}, X6 = F3.attributes, G = 0, nt = H2.getAttributes();
-      for (let W5 in nt) if (nt[W5].location >= 0) {
-        let tt = X6[W5];
-        tt === void 0 && (W5 === "instanceMatrix" && L2.instanceMatrix && (tt = L2.instanceMatrix), W5 === "instanceColor" && L2.instanceColor && (tt = L2.instanceColor));
+    function p(L2, F3, H3, D) {
+      let k = {}, X6 = F3.attributes, G = 0, nt = H3.getAttributes();
+      for (let W6 in nt) if (nt[W6].location >= 0) {
+        let tt = X6[W6];
+        tt === void 0 && (W6 === "instanceMatrix" && L2.instanceMatrix && (tt = L2.instanceMatrix), W6 === "instanceColor" && L2.instanceColor && (tt = L2.instanceColor));
         let Et = {};
-        Et.attribute = tt, tt && tt.data && (Et.data = tt.data), k[W5] = Et, G++;
+        Et.attribute = tt, tt && tt.data && (Et.data = tt.data), k[W6] = Et, G++;
       }
       r.attributes = k, r.attributesNum = G, r.index = D;
     }
     function _() {
       let L2 = r.newAttributes;
-      for (let F3 = 0, H2 = L2.length; F3 < H2; F3++) L2[F3] = 0;
+      for (let F3 = 0, H3 = L2.length; F3 < H3; F3++) L2[F3] = 0;
     }
     function m2(L2) {
       g(L2, 0);
     }
     function g(L2, F3) {
-      let H2 = r.newAttributes, D = r.enabledAttributes, k = r.attributeDivisors;
-      H2[L2] = 1, D[L2] === 0 && (s31.enableVertexAttribArray(L2), D[L2] = 1), k[L2] !== F3 && (s31.vertexAttribDivisor(L2, F3), k[L2] = F3);
+      let H3 = r.newAttributes, D = r.enabledAttributes, k = r.attributeDivisors;
+      H3[L2] = 1, D[L2] === 0 && (s31.enableVertexAttribArray(L2), D[L2] = 1), k[L2] !== F3 && (s31.vertexAttribDivisor(L2, F3), k[L2] = F3);
     }
     function v2() {
       let L2 = r.newAttributes, F3 = r.enabledAttributes;
-      for (let H2 = 0, D = F3.length; H2 < D; H2++) F3[H2] !== L2[H2] && (s31.disableVertexAttribArray(H2), F3[H2] = 0);
+      for (let H3 = 0, D = F3.length; H3 < D; H3++) F3[H3] !== L2[H3] && (s31.disableVertexAttribArray(H3), F3[H3] = 0);
     }
-    function S2(L2, F3, H2, D, k, X6, G) {
-      G === true ? s31.vertexAttribIPointer(L2, F3, H2, k, X6) : s31.vertexAttribPointer(L2, F3, H2, D, k, X6);
+    function S2(L2, F3, H3, D, k, X6, G) {
+      G === true ? s31.vertexAttribIPointer(L2, F3, H3, k, X6) : s31.vertexAttribPointer(L2, F3, H3, D, k, X6);
     }
-    function y2(L2, F3, H2, D) {
+    function y2(L2, F3, H3, D) {
       _();
-      let k = D.attributes, X6 = H2.getAttributes(), G = F3.defaultAttributeValues;
+      let k = D.attributes, X6 = H3.getAttributes(), G = F3.defaultAttributeValues;
       for (let nt in X6) {
-        let W5 = X6[nt];
-        if (W5.location >= 0) {
+        let W6 = X6[nt];
+        if (W6.location >= 0) {
           let Q2 = k[nt];
           if (Q2 === void 0 && (nt === "instanceMatrix" && L2.instanceMatrix && (Q2 = L2.instanceMatrix), nt === "instanceColor" && L2.instanceColor && (Q2 = L2.instanceColor)), Q2 !== void 0) {
             let tt = Q2.normalized, Et = Q2.itemSize, zt = t.get(Q2);
@@ -11206,33 +11206,33 @@ void main() {
             if (Q2.isInterleavedBufferAttribute) {
               let vt = Q2.data, Ot = vt.isInterleavedBuffer === true ? vt.stride : vt.itemSize, _e = Q2.offset;
               if (vt.isInstancedInterleavedBuffer || vt.isInstancedBufferAttribute) {
-                for (let kt = 0; kt < W5.locationSize; kt++) g(W5.location + kt, vt.meshPerAttribute);
+                for (let kt = 0; kt < W6.locationSize; kt++) g(W6.location + kt, vt.meshPerAttribute);
                 L2.isInstancedMesh !== true && D._maxInstanceCount === void 0 && (D._maxInstanceCount = vt.meshPerAttribute * vt.count);
-              } else for (let kt = 0; kt < W5.locationSize; kt++) m2(W5.location + kt);
+              } else for (let kt = 0; kt < W6.locationSize; kt++) m2(W6.location + kt);
               s31.bindBuffer(s31.ARRAY_BUFFER, Y6);
-              for (let kt = 0; kt < W5.locationSize; kt++) S2(W5.location + kt, Et / W5.locationSize, xt, tt, Ot * wt, (_e + Et / W5.locationSize * kt) * wt, Ft);
+              for (let kt = 0; kt < W6.locationSize; kt++) S2(W6.location + kt, Et / W6.locationSize, xt, tt, Ot * wt, (_e + Et / W6.locationSize * kt) * wt, Ft);
             } else {
               if (Q2.isInstancedBufferAttribute) {
-                for (let vt = 0; vt < W5.locationSize; vt++) g(W5.location + vt, Q2.meshPerAttribute);
+                for (let vt = 0; vt < W6.locationSize; vt++) g(W6.location + vt, Q2.meshPerAttribute);
                 L2.isInstancedMesh !== true && D._maxInstanceCount === void 0 && (D._maxInstanceCount = Q2.meshPerAttribute * Q2.count);
-              } else for (let vt = 0; vt < W5.locationSize; vt++) m2(W5.location + vt);
+              } else for (let vt = 0; vt < W6.locationSize; vt++) m2(W6.location + vt);
               s31.bindBuffer(s31.ARRAY_BUFFER, Y6);
-              for (let vt = 0; vt < W5.locationSize; vt++) S2(W5.location + vt, Et / W5.locationSize, xt, tt, Et * wt, Et / W5.locationSize * vt * wt, Ft);
+              for (let vt = 0; vt < W6.locationSize; vt++) S2(W6.location + vt, Et / W6.locationSize, xt, tt, Et * wt, Et / W6.locationSize * vt * wt, Ft);
             }
           } else if (G !== void 0) {
             let tt = G[nt];
             if (tt !== void 0) switch (tt.length) {
               case 2:
-                s31.vertexAttrib2fv(W5.location, tt);
+                s31.vertexAttrib2fv(W6.location, tt);
                 break;
               case 3:
-                s31.vertexAttrib3fv(W5.location, tt);
+                s31.vertexAttrib3fv(W6.location, tt);
                 break;
               case 4:
-                s31.vertexAttrib4fv(W5.location, tt);
+                s31.vertexAttrib4fv(W6.location, tt);
                 break;
               default:
-                s31.vertexAttrib1fv(W5.location, tt);
+                s31.vertexAttrib1fv(W6.location, tt);
             }
           }
         }
@@ -11243,8 +11243,8 @@ void main() {
       I();
       for (let L2 in n6) {
         let F3 = n6[L2];
-        for (let H2 in F3) {
-          let D = F3[H2];
+        for (let H3 in F3) {
+          let D = F3[H3];
           for (let k in D) {
             let X6 = D[k];
             for (let G in X6) h(X6[G].object), delete X6[G];
@@ -11257,8 +11257,8 @@ void main() {
     function A3(L2) {
       if (n6[L2.id] === void 0) return;
       let F3 = n6[L2.id];
-      for (let H2 in F3) {
-        let D = F3[H2];
+      for (let H3 in F3) {
+        let D = F3[H3];
         for (let k in D) {
           let X6 = D[k];
           for (let G in X6) h(X6[G].object), delete X6[G];
@@ -11269,9 +11269,9 @@ void main() {
     }
     function x2(L2) {
       for (let F3 in n6) {
-        let H2 = n6[F3];
-        for (let D in H2) {
-          let k = H2[D];
+        let H3 = n6[F3];
+        for (let D in H3) {
+          let k = H3[D];
           if (k[L2.id] === void 0) continue;
           let X6 = k[L2.id];
           for (let G in X6) h(X6[G].object), delete X6[G];
@@ -11281,14 +11281,14 @@ void main() {
     }
     function b3(L2) {
       for (let F3 in n6) {
-        let H2 = n6[F3], D = L2.isInstancedMesh === true ? L2.id : 0, k = H2[D];
+        let H3 = n6[F3], D = L2.isInstancedMesh === true ? L2.id : 0, k = H3[D];
         if (k !== void 0) {
           for (let X6 in k) {
             let G = k[X6];
             for (let nt in G) h(G[nt].object), delete G[nt];
             delete k[X6];
           }
-          delete H2[D], Object.keys(H2).length === 0 && delete n6[F3];
+          delete H3[D], Object.keys(H3).length === 0 && delete n6[F3];
         }
       }
     }
@@ -11977,10 +11977,10 @@ void main() {
         x2.type = Qe, x2.needsUpdate = true;
         let b3 = S2 * 4;
         for (let R2 = 0; R2 < d2; R2++) {
-          let L2 = m2[R2], F3 = g[R2], H2 = v2[R2], D = y2 * E2 * 4 * R2;
+          let L2 = m2[R2], F3 = g[R2], H3 = v2[R2], D = y2 * E2 * 4 * R2;
           for (let k = 0; k < L2.count; k++) {
             let X6 = k * b3;
-            f3 === true && (i.fromBufferAttribute(L2, k), A3[D + X6 + 0] = i.x, A3[D + X6 + 1] = i.y, A3[D + X6 + 2] = i.z, A3[D + X6 + 3] = 0), p === true && (i.fromBufferAttribute(F3, k), A3[D + X6 + 4] = i.x, A3[D + X6 + 5] = i.y, A3[D + X6 + 6] = i.z, A3[D + X6 + 7] = 0), _ === true && (i.fromBufferAttribute(H2, k), A3[D + X6 + 8] = i.x, A3[D + X6 + 9] = i.y, A3[D + X6 + 10] = i.z, A3[D + X6 + 11] = H2.itemSize === 4 ? i.w : 1);
+            f3 === true && (i.fromBufferAttribute(L2, k), A3[D + X6 + 0] = i.x, A3[D + X6 + 1] = i.y, A3[D + X6 + 2] = i.z, A3[D + X6 + 3] = 0), p === true && (i.fromBufferAttribute(F3, k), A3[D + X6 + 4] = i.x, A3[D + X6 + 5] = i.y, A3[D + X6 + 6] = i.z, A3[D + X6 + 7] = 0), _ === true && (i.fromBufferAttribute(H3, k), A3[D + X6 + 8] = i.x, A3[D + X6 + 9] = i.y, A3[D + X6 + 10] = i.z, A3[D + X6 + 11] = H3.itemSize === 4 ? i.w : 1);
           }
         }
         u = { count: d2, texture: x2, size: new et(y2, E2) }, n6.set(o, u), o.addEventListener("dispose", I);
@@ -12713,17 +12713,17 @@ void main() {
     i.attachShader(p, y2), i.attachShader(p, E2), e2.index0AttributeName !== void 0 ? i.bindAttribLocation(p, 0, e2.index0AttributeName) : e2.hasPositionAttribute === true && i.bindAttribLocation(p, 0, "position"), i.linkProgram(p);
     function A3(R2) {
       if (s31.debug.checkShaderErrors) {
-        let L2 = i.getProgramInfoLog(p) || "", F3 = i.getShaderInfoLog(y2) || "", H2 = i.getShaderInfoLog(E2) || "", D = L2.trim(), k = F3.trim(), X6 = H2.trim(), G = true, nt = true;
+        let L2 = i.getProgramInfoLog(p) || "", F3 = i.getShaderInfoLog(y2) || "", H3 = i.getShaderInfoLog(E2) || "", D = L2.trim(), k = F3.trim(), X6 = H3.trim(), G = true, nt = true;
         if (i.getProgramParameter(p, i.LINK_STATUS) === false) if (G = false, typeof s31.debug.onShaderError == "function") s31.debug.onShaderError(i, p, y2, E2);
         else {
-          let W5 = Hp(i, y2, "vertex"), Q2 = Hp(i, E2, "fragment");
+          let W6 = Hp(i, y2, "vertex"), Q2 = Hp(i, E2, "fragment");
           Dt("WebGLProgram: Shader Error " + i.getError() + " - VALIDATE_STATUS " + i.getProgramParameter(p, i.VALIDATE_STATUS) + `
 
 Material Name: ` + R2.name + `
 Material Type: ` + R2.type + `
 
 Program Info Log: ` + D + `
-` + W5 + `
+` + W6 + `
 ` + Q2);
         }
         else D !== "" ? _t("WebGLProgram: Program Info Log:", D) : (k === "" || X6 === "") && (nt = false);
@@ -12792,8 +12792,8 @@ Program Info Log: ` + D + `
       return l.add(x2), x2 === 0 ? "uv" : `uv${x2}`;
     }
     function p(x2, b3, I, R2, L2, F3) {
-      let H2 = R2.fog, D = L2.geometry, k = x2.isMeshStandardMaterial || x2.isMeshLambertMaterial || x2.isMeshPhongMaterial ? R2.environment : null, X6 = x2.isMeshStandardMaterial || x2.isMeshLambertMaterial && !x2.envMap || x2.isMeshPhongMaterial && !x2.envMap, G = t.get(x2.envMap || k, X6), nt = u[x2.type], W5 = n6.precision;
-      x2.precision !== null && (W5 = n6.getMaxPrecision(x2.precision), W5 !== x2.precision && _t("WebGLProgram.getParameters:", x2.precision, "not supported, using", W5, "instead."));
+      let H3 = R2.fog, D = L2.geometry, k = x2.isMeshStandardMaterial || x2.isMeshLambertMaterial || x2.isMeshPhongMaterial ? R2.environment : null, X6 = x2.isMeshStandardMaterial || x2.isMeshLambertMaterial && !x2.envMap || x2.isMeshPhongMaterial && !x2.envMap, G = t.get(x2.envMap || k, X6), nt = u[x2.type], W6 = n6.precision;
+      x2.precision !== null && (W6 = n6.getMaxPrecision(x2.precision), W6 !== x2.precision && _t("WebGLProgram.getParameters:", x2.precision, "not supported, using", W6, "instead."));
       let Q2 = D.morphAttributes.position || D.morphAttributes.normal || D.morphAttributes.color, tt = Q2 !== void 0 ? Q2.length : 0, Et = 0;
       D.morphAttributes.position !== void 0 && (Et = 1), D.morphAttributes.normal !== void 0 && (Et = 2), D.morphAttributes.color !== void 0 && (Et = 3);
       let zt, Y6, xt, wt;
@@ -12805,9 +12805,9 @@ Program Info Log: ` + D + `
         let yt = o.getVertexShaderStage(x2), he = o.getFragmentShaderStage(x2);
         o.update(x2, yt, he), xt = yt.id, wt = he.id;
       }
-      let Ft = s31.getRenderTarget(), vt = s31.state.buffers.depth.getReversed(), Ot = L2.isInstancedMesh === true, _e = L2.isBatchedMesh === true, kt = !!x2.map, Kt = !!x2.matcap, jt = !!G, j = jt && G.isPMREMTexture === true, ct = !!x2.aoMap, at6 = !!x2.lightMap, Tt = !!x2.bumpMap && x2.wireframe === false, gt = !!x2.normalMap, qt = !!x2.displacementMap, Lt = !!x2.emissiveMap, te = !!x2.metalnessMap, ne = !!x2.roughnessMap, ae = x2.anisotropy > 0, U = x2.clearcoat > 0, Ee = x2.diffuseRoughness > 0, Qt = x2.dispersion > 0, fe = x2.retroreflectivity > 0, ft2 = x2.iridescence > 0, Se = x2.sheen > 0, Bt = x2.transmission > 0, Vt = ae && !!x2.anisotropyMap, w = U && !!x2.clearcoatMap, M4 = U && !!x2.clearcoatNormalMap, B3 = U && !!x2.clearcoatRoughnessMap, it = Ee && !!x2.diffuseRoughnessMap, K = ft2 && !!x2.iridescenceMap, ot = ft2 && !!x2.iridescenceThicknessMap, pt = Se && !!x2.sheenColorMap, Z2 = Se && !!x2.sheenRoughnessMap, J2 = !!x2.specularMap, ht = !!x2.specularColorMap, P6 = !!x2.specularIntensityMap, $4 = Bt && !!x2.transmissionMap, q = Bt && !!x2.thicknessMap, ut = !!x2.gradientMap, rt = !!x2.alphaMap, lt = x2.alphaTest > 0, Nt = !!x2.alphaHash, Jt = !!x2.extensions, st = zn;
+      let Ft = s31.getRenderTarget(), vt = s31.state.buffers.depth.getReversed(), Ot = L2.isInstancedMesh === true, _e = L2.isBatchedMesh === true, kt = !!x2.map, Kt = !!x2.matcap, jt = !!G, j = jt && G.isPMREMTexture === true, ct = !!x2.aoMap, at8 = !!x2.lightMap, Tt = !!x2.bumpMap && x2.wireframe === false, gt = !!x2.normalMap, qt = !!x2.displacementMap, Lt = !!x2.emissiveMap, te = !!x2.metalnessMap, ne = !!x2.roughnessMap, ae = x2.anisotropy > 0, U = x2.clearcoat > 0, Ee = x2.diffuseRoughness > 0, Qt = x2.dispersion > 0, fe = x2.retroreflectivity > 0, ft2 = x2.iridescence > 0, Se = x2.sheen > 0, Bt = x2.transmission > 0, Vt = ae && !!x2.anisotropyMap, w = U && !!x2.clearcoatMap, M4 = U && !!x2.clearcoatNormalMap, B3 = U && !!x2.clearcoatRoughnessMap, it = Ee && !!x2.diffuseRoughnessMap, K = ft2 && !!x2.iridescenceMap, ot = ft2 && !!x2.iridescenceThicknessMap, pt = Se && !!x2.sheenColorMap, Z2 = Se && !!x2.sheenRoughnessMap, J2 = !!x2.specularMap, ht = !!x2.specularColorMap, P6 = !!x2.specularIntensityMap, $4 = Bt && !!x2.transmissionMap, q = Bt && !!x2.thicknessMap, ut = !!x2.gradientMap, rt = !!x2.alphaMap, lt = x2.alphaTest > 0, Nt = !!x2.alphaHash, Jt = !!x2.extensions, st = zn;
       x2.toneMapped && (Ft === null || Ft.isXRRenderTarget === true) && (st = s31.toneMapping);
-      let Ut = j ? G.isCompressedCubeTexture ? G.image[0].mipmaps : G.mipmaps : null, Zt = { shaderID: nt, shaderType: x2.type, shaderName: x2.name, vertexShader: zt, fragmentShader: Y6, defines: x2.defines, customVertexShaderID: xt, customFragmentShaderID: wt, isRawShaderMaterial: x2.isRawShaderMaterial === true, glslVersion: x2.glslVersion, precision: W5, batching: _e, batchingColor: _e && L2._colorsTexture !== null, instancing: Ot, instancingColor: Ot && L2.instanceColor !== null, instancingMorph: Ot && L2.morphTexture !== null, outputColorSpace: Ft === null ? s31.outputColorSpace : Ft.isXRRenderTarget === true ? Ft.texture.colorSpace : ee.workingColorSpace, alphaToCoverage: !!x2.alphaToCoverage, map: kt, matcap: Kt, envMap: jt, envMapMode: jt && G.mapping, envMapPMREM: j, envMapMaxLod: j ? Ut.length - 1 : null, envMapSize: j ? Ut[0].width : null, aoMap: ct, lightMap: at6, bumpMap: Tt, normalMap: gt, displacementMap: qt, emissiveMap: Lt, normalMapObjectSpace: gt && x2.normalMapType === op, normalMapTangentSpace: gt && x2.normalMapType === ai, packedNormalMap: gt && x2.normalMapType === ai && vS(x2.normalMap.format), metalnessMap: te, roughnessMap: ne, anisotropy: ae, anisotropyMap: Vt, clearcoat: U, clearcoatMap: w, clearcoatNormalMap: M4, clearcoatRoughnessMap: B3, diffuseRoughness: Ee, diffuseRoughnessMap: it, dispersion: Qt, retroreflection: fe, iridescence: ft2, iridescenceMap: K, iridescenceThicknessMap: ot, sheen: Se, sheenColorMap: pt, sheenRoughnessMap: Z2, specularMap: J2, specularColorMap: ht, specularIntensityMap: P6, transmission: Bt, transmissionMap: $4, thicknessMap: q, gradientMap: ut, opaque: x2.transparent === false && x2.blending === Ws && x2.alphaToCoverage === false, alphaMap: rt, alphaTest: lt, alphaHash: Nt, combine: x2.combine, mapUv: kt && f3(x2.map.channel), aoMapUv: ct && f3(x2.aoMap.channel), lightMapUv: at6 && f3(x2.lightMap.channel), bumpMapUv: Tt && f3(x2.bumpMap.channel), normalMapUv: gt && f3(x2.normalMap.channel), displacementMapUv: qt && f3(x2.displacementMap.channel), emissiveMapUv: Lt && f3(x2.emissiveMap.channel), metalnessMapUv: te && f3(x2.metalnessMap.channel), roughnessMapUv: ne && f3(x2.roughnessMap.channel), anisotropyMapUv: Vt && f3(x2.anisotropyMap.channel), clearcoatMapUv: w && f3(x2.clearcoatMap.channel), clearcoatNormalMapUv: M4 && f3(x2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: B3 && f3(x2.clearcoatRoughnessMap.channel), diffuseRoughnessMapUv: it && f3(x2.diffuseRoughnessMap.channel), iridescenceMapUv: K && f3(x2.iridescenceMap.channel), iridescenceThicknessMapUv: ot && f3(x2.iridescenceThicknessMap.channel), sheenColorMapUv: pt && f3(x2.sheenColorMap.channel), sheenRoughnessMapUv: Z2 && f3(x2.sheenRoughnessMap.channel), specularMapUv: J2 && f3(x2.specularMap.channel), specularColorMapUv: ht && f3(x2.specularColorMap.channel), specularIntensityMapUv: P6 && f3(x2.specularIntensityMap.channel), transmissionMapUv: $4 && f3(x2.transmissionMap.channel), thicknessMapUv: q && f3(x2.thicknessMap.channel), alphaMapUv: rt && f3(x2.alphaMap.channel), vertexTangents: !!D.attributes.tangent && (gt || ae), vertexNormals: !!D.attributes.normal, vertexColors: x2.vertexColors, vertexAlphas: x2.vertexColors === true && !!D.attributes.color && D.attributes.color.itemSize === 4, pointsUvs: L2.isPoints === true && !!D.attributes.uv && (kt || rt), fog: !!H2, useFog: x2.fog === true, fogExp2: !!H2 && H2.isFogExp2, flatShading: x2.wireframe === false && (x2.flatShading === true || D.attributes.normal === void 0 && gt === false && (x2.isMeshLambertMaterial || x2.isMeshPhongMaterial || x2.isMeshStandardMaterial || x2.isMeshPhysicalMaterial)), sizeAttenuation: x2.sizeAttenuation === true, logarithmicDepthBuffer: d2, reversedDepthBuffer: vt, skinning: L2.isSkinnedMesh === true, hasPositionAttribute: D.attributes.position !== void 0, morphTargets: D.morphAttributes.position !== void 0, morphNormals: D.morphAttributes.normal !== void 0, morphColors: D.morphAttributes.color !== void 0, morphTargetsCount: tt, morphTextureStride: Et, numSunLights: b3.sun.length, numDirLights: b3.directional.length, numPointLights: b3.point.length, numSpotLights: b3.spot.length, numSpotLightMaps: b3.spotLightMap.length, numRectAreaLights: b3.rectArea.length, numHemiLights: b3.hemi.length, numSunLightShadows: b3.sunShadowMap.length, numDirLightShadows: b3.directionalShadowMap.length, numPointLightShadows: b3.pointShadowMap.length, numSpotLightShadows: b3.spotShadowMap.length, numSpotLightShadowsWithMaps: b3.numSpotLightShadowsWithMaps, numLightProbes: b3.numLightProbes, numLightProbeGrids: F3.filter((yt) => yt.texture !== null).length, numClippingPlanes: r.numPlanes, numClipIntersection: r.numIntersection, dithering: x2.dithering, shadowMapEnabled: s31.shadowMap.enabled && I.length > 0, shadowMapType: s31.shadowMap.type, toneMapping: st, decodeVideoTexture: kt && x2.map.isVideoTexture === true && ee.getTransfer(x2.map.colorSpace) === ce, decodeVideoTextureEmissive: Lt && x2.emissiveMap.isVideoTexture === true && ee.getTransfer(x2.emissiveMap.colorSpace) === ce, premultipliedAlpha: x2.premultipliedAlpha, doubleSided: x2.side === Bn, flipSided: x2.side === tn, useDepthPacking: x2.depthPacking >= 0, depthPacking: x2.depthPacking || 0, index0AttributeName: x2.index0AttributeName, extensionClipCullDistance: Jt && x2.extensions.clipCullDistance === true && e2.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (Jt && x2.extensions.multiDraw === true || _e) && e2.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: e2.has("KHR_parallel_shader_compile"), customProgramCacheKey: x2.customProgramCacheKey() };
+      let Ut = j ? G.isCompressedCubeTexture ? G.image[0].mipmaps : G.mipmaps : null, Zt = { shaderID: nt, shaderType: x2.type, shaderName: x2.name, vertexShader: zt, fragmentShader: Y6, defines: x2.defines, customVertexShaderID: xt, customFragmentShaderID: wt, isRawShaderMaterial: x2.isRawShaderMaterial === true, glslVersion: x2.glslVersion, precision: W6, batching: _e, batchingColor: _e && L2._colorsTexture !== null, instancing: Ot, instancingColor: Ot && L2.instanceColor !== null, instancingMorph: Ot && L2.morphTexture !== null, outputColorSpace: Ft === null ? s31.outputColorSpace : Ft.isXRRenderTarget === true ? Ft.texture.colorSpace : ee.workingColorSpace, alphaToCoverage: !!x2.alphaToCoverage, map: kt, matcap: Kt, envMap: jt, envMapMode: jt && G.mapping, envMapPMREM: j, envMapMaxLod: j ? Ut.length - 1 : null, envMapSize: j ? Ut[0].width : null, aoMap: ct, lightMap: at8, bumpMap: Tt, normalMap: gt, displacementMap: qt, emissiveMap: Lt, normalMapObjectSpace: gt && x2.normalMapType === op, normalMapTangentSpace: gt && x2.normalMapType === ai, packedNormalMap: gt && x2.normalMapType === ai && vS(x2.normalMap.format), metalnessMap: te, roughnessMap: ne, anisotropy: ae, anisotropyMap: Vt, clearcoat: U, clearcoatMap: w, clearcoatNormalMap: M4, clearcoatRoughnessMap: B3, diffuseRoughness: Ee, diffuseRoughnessMap: it, dispersion: Qt, retroreflection: fe, iridescence: ft2, iridescenceMap: K, iridescenceThicknessMap: ot, sheen: Se, sheenColorMap: pt, sheenRoughnessMap: Z2, specularMap: J2, specularColorMap: ht, specularIntensityMap: P6, transmission: Bt, transmissionMap: $4, thicknessMap: q, gradientMap: ut, opaque: x2.transparent === false && x2.blending === Ws && x2.alphaToCoverage === false, alphaMap: rt, alphaTest: lt, alphaHash: Nt, combine: x2.combine, mapUv: kt && f3(x2.map.channel), aoMapUv: ct && f3(x2.aoMap.channel), lightMapUv: at8 && f3(x2.lightMap.channel), bumpMapUv: Tt && f3(x2.bumpMap.channel), normalMapUv: gt && f3(x2.normalMap.channel), displacementMapUv: qt && f3(x2.displacementMap.channel), emissiveMapUv: Lt && f3(x2.emissiveMap.channel), metalnessMapUv: te && f3(x2.metalnessMap.channel), roughnessMapUv: ne && f3(x2.roughnessMap.channel), anisotropyMapUv: Vt && f3(x2.anisotropyMap.channel), clearcoatMapUv: w && f3(x2.clearcoatMap.channel), clearcoatNormalMapUv: M4 && f3(x2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: B3 && f3(x2.clearcoatRoughnessMap.channel), diffuseRoughnessMapUv: it && f3(x2.diffuseRoughnessMap.channel), iridescenceMapUv: K && f3(x2.iridescenceMap.channel), iridescenceThicknessMapUv: ot && f3(x2.iridescenceThicknessMap.channel), sheenColorMapUv: pt && f3(x2.sheenColorMap.channel), sheenRoughnessMapUv: Z2 && f3(x2.sheenRoughnessMap.channel), specularMapUv: J2 && f3(x2.specularMap.channel), specularColorMapUv: ht && f3(x2.specularColorMap.channel), specularIntensityMapUv: P6 && f3(x2.specularIntensityMap.channel), transmissionMapUv: $4 && f3(x2.transmissionMap.channel), thicknessMapUv: q && f3(x2.thicknessMap.channel), alphaMapUv: rt && f3(x2.alphaMap.channel), vertexTangents: !!D.attributes.tangent && (gt || ae), vertexNormals: !!D.attributes.normal, vertexColors: x2.vertexColors, vertexAlphas: x2.vertexColors === true && !!D.attributes.color && D.attributes.color.itemSize === 4, pointsUvs: L2.isPoints === true && !!D.attributes.uv && (kt || rt), fog: !!H3, useFog: x2.fog === true, fogExp2: !!H3 && H3.isFogExp2, flatShading: x2.wireframe === false && (x2.flatShading === true || D.attributes.normal === void 0 && gt === false && (x2.isMeshLambertMaterial || x2.isMeshPhongMaterial || x2.isMeshStandardMaterial || x2.isMeshPhysicalMaterial)), sizeAttenuation: x2.sizeAttenuation === true, logarithmicDepthBuffer: d2, reversedDepthBuffer: vt, skinning: L2.isSkinnedMesh === true, hasPositionAttribute: D.attributes.position !== void 0, morphTargets: D.morphAttributes.position !== void 0, morphNormals: D.morphAttributes.normal !== void 0, morphColors: D.morphAttributes.color !== void 0, morphTargetsCount: tt, morphTextureStride: Et, numSunLights: b3.sun.length, numDirLights: b3.directional.length, numPointLights: b3.point.length, numSpotLights: b3.spot.length, numSpotLightMaps: b3.spotLightMap.length, numRectAreaLights: b3.rectArea.length, numHemiLights: b3.hemi.length, numSunLightShadows: b3.sunShadowMap.length, numDirLightShadows: b3.directionalShadowMap.length, numPointLightShadows: b3.pointShadowMap.length, numSpotLightShadows: b3.spotShadowMap.length, numSpotLightShadowsWithMaps: b3.numSpotLightShadowsWithMaps, numLightProbes: b3.numLightProbes, numLightProbeGrids: F3.filter((yt) => yt.texture !== null).length, numClippingPlanes: r.numPlanes, numClipIntersection: r.numIntersection, dithering: x2.dithering, shadowMapEnabled: s31.shadowMap.enabled && I.length > 0, shadowMapType: s31.shadowMap.type, toneMapping: st, decodeVideoTexture: kt && x2.map.isVideoTexture === true && ee.getTransfer(x2.map.colorSpace) === ce, decodeVideoTextureEmissive: Lt && x2.emissiveMap.isVideoTexture === true && ee.getTransfer(x2.emissiveMap.colorSpace) === ce, premultipliedAlpha: x2.premultipliedAlpha, doubleSided: x2.side === Bn, flipSided: x2.side === tn, useDepthPacking: x2.depthPacking >= 0, depthPacking: x2.depthPacking || 0, index0AttributeName: x2.index0AttributeName, extensionClipCullDistance: Jt && x2.extensions.clipCullDistance === true && e2.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (Jt && x2.extensions.multiDraw === true || _e) && e2.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: e2.has("KHR_parallel_shader_compile"), customProgramCacheKey: x2.customProgramCacheKey() };
       return Zt.vertexUv1s = l.has(1), Zt.vertexUv2s = l.has(2), Zt.vertexUv3s = l.has(3), l.clear(), Zt;
     }
     function _(x2) {
@@ -12977,32 +12977,32 @@ Program Info Log: ` + D + `
       for (let F3 = 0; F3 < 9; F3++) n6.probe[F3].set(0, 0, 0);
       let f3 = 0, p = 0, _ = 0, m2 = 0, g = 0, v2 = 0, S2 = 0, y2 = 0, E2 = 0, A3 = 0, x2 = 0, b3 = 0, I = 0, R2 = 0;
       c3.sort(wS);
-      for (let F3 = 0, H2 = c3.length; F3 < H2; F3++) {
+      for (let F3 = 0, H3 = c3.length; F3 < H3; F3++) {
         let D = c3[F3], k = D.color, X6 = D.intensity, G = D.distance, nt = null;
         if (D.shadow && D.shadow.map && (D.shadow.map.texture.format === bi ? nt = D.shadow.map.texture : nt = D.shadow.map.depthTexture || D.shadow.map.texture), D.isAmbientLight) h += k.r * X6, d2 += k.g * X6, u += k.b * X6;
         else if (D.isLightProbe) {
-          for (let W5 = 0; W5 < 9; W5++) n6.probe[W5].addScaledVector(D.sh.coefficients[W5], X6);
+          for (let W6 = 0; W6 < 9; W6++) n6.probe[W6].addScaledVector(D.sh.coefficients[W6], X6);
           R2++;
         } else if (D.isSunLight) {
-          let W5 = t.get(D);
-          if (W5.color.copy(D.color).multiplyScalar(D.intensity), D.castShadow) {
+          let W6 = t.get(D);
+          if (W6.color.copy(D.color).multiplyScalar(D.intensity), D.castShadow) {
             let Q2 = D.shadow, tt = e2.get(D);
             tt.shadowIntensity = Q2.intensity, tt.shadowBias = Q2.bias, tt.shadowNormalBias = Q2.normalBias, tt.shadowRadius = Q2.radius, tt.shadowMapSize.copy(Q2.mapSize).multiply(Q2.getFrameExtents()), n6.sunShadow[p] = tt, n6.sunShadowMap[p] = nt;
             let Et = Q2.getViewportCount();
             for (let zt = 0; zt < Et; zt++) n6.sunShadowMatrix[_ + zt] = Q2.getMatrix(zt), n6.sunShadowCascade[_ + zt] = Q2._cascadeData[zt];
             _ += Et, p++;
           }
-          n6.sun[f3] = W5, f3++;
+          n6.sun[f3] = W6, f3++;
         } else if (D.isDirectionalLight) {
-          let W5 = t.get(D);
-          if (W5.color.copy(D.color).multiplyScalar(D.intensity), D.castShadow) {
+          let W6 = t.get(D);
+          if (W6.color.copy(D.color).multiplyScalar(D.intensity), D.castShadow) {
             let Q2 = D.shadow, tt = e2.get(D);
             tt.shadowIntensity = Q2.intensity, tt.shadowBias = Q2.bias, tt.shadowNormalBias = Q2.normalBias, tt.shadowRadius = Q2.radius, tt.shadowMapSize = Q2.mapSize, n6.directionalShadow[m2] = tt, n6.directionalShadowMap[m2] = nt, n6.directionalShadowMatrix[m2] = D.shadow.matrix, E2++;
           }
-          n6.directional[m2] = W5, m2++;
+          n6.directional[m2] = W6, m2++;
         } else if (D.isSpotLight) {
-          let W5 = t.get(D);
-          W5.position.setFromMatrixPosition(D.matrixWorld), W5.color.copy(k).multiplyScalar(X6), W5.distance = G, W5.coneCos = Math.cos(D.angle), W5.penumbraCos = Math.cos(D.angle * (1 - D.penumbra)), W5.decay = D.decay, n6.spot[v2] = W5;
+          let W6 = t.get(D);
+          W6.position.setFromMatrixPosition(D.matrixWorld), W6.color.copy(k).multiplyScalar(X6), W6.distance = G, W6.coneCos = Math.cos(D.angle), W6.penumbraCos = Math.cos(D.angle * (1 - D.penumbra)), W6.decay = D.decay, n6.spot[v2] = W6;
           let Q2 = D.shadow;
           if (D.map && (n6.spotLightMap[b3] = D.map, b3++, Q2.updateMatrices(D), D.castShadow && I++), n6.spotLightMatrix[v2] = Q2.matrix, D.castShadow) {
             let tt = e2.get(D);
@@ -13010,18 +13010,18 @@ Program Info Log: ` + D + `
           }
           v2++;
         } else if (D.isRectAreaLight) {
-          let W5 = t.get(D);
-          W5.color.copy(k).multiplyScalar(X6), W5.halfWidth.set(D.width * 0.5, 0, 0), W5.halfHeight.set(0, D.height * 0.5, 0), n6.rectArea[S2] = W5, S2++;
+          let W6 = t.get(D);
+          W6.color.copy(k).multiplyScalar(X6), W6.halfWidth.set(D.width * 0.5, 0, 0), W6.halfHeight.set(0, D.height * 0.5, 0), n6.rectArea[S2] = W6, S2++;
         } else if (D.isPointLight) {
-          let W5 = t.get(D);
-          if (W5.color.copy(D.color).multiplyScalar(D.intensity), W5.distance = D.distance, W5.decay = D.decay, D.castShadow) {
+          let W6 = t.get(D);
+          if (W6.color.copy(D.color).multiplyScalar(D.intensity), W6.distance = D.distance, W6.decay = D.decay, D.castShadow) {
             let Q2 = D.shadow, tt = e2.get(D);
             tt.shadowIntensity = Q2.intensity, tt.shadowBias = Q2.bias, tt.shadowNormalBias = Q2.normalBias, tt.shadowRadius = Q2.radius, tt.shadowMapSize = Q2.mapSize, tt.shadowCameraNear = Q2.camera.near, tt.shadowCameraFar = Q2.camera.far, n6.pointShadow[g] = tt, n6.pointShadowMap[g] = nt, n6.pointShadowMatrix[g] = D.shadow.matrix, A3++;
           }
-          n6.point[g] = W5, g++;
+          n6.point[g] = W6, g++;
         } else if (D.isHemisphereLight) {
-          let W5 = t.get(D);
-          W5.skyColor.copy(D.color).multiplyScalar(X6), W5.groundColor.copy(D.groundColor).multiplyScalar(X6), n6.hemi[y2] = W5, y2++;
+          let W6 = t.get(D);
+          W6.skyColor.copy(D.color).multiplyScalar(X6), W6.groundColor.copy(D.groundColor).multiplyScalar(X6), n6.hemi[y2] = W6, y2++;
         }
       }
       S2 > 0 && (s31.has("OES_texture_float_linear") === true ? (n6.rectAreaLTC1 = St.LTC_FLOAT_1, n6.rectAreaLTC2 = St.LTC_FLOAT_2) : (n6.rectAreaLTC1 = St.LTC_HALF_1, n6.rectAreaLTC2 = St.LTC_HALF_2)), n6.ambient[0] = h, n6.ambient[1] = d2, n6.ambient[2] = u;
@@ -13133,8 +13133,8 @@ void main() {
       this.type === Uf && (_t("WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."), this.type = Kr);
       let I = s31.getRenderTarget(), R2 = s31.getActiveCubeFace(), L2 = s31.getActiveMipmapLevel(), F3 = s31.state;
       F3.setBlending(Qi), F3.buffers.depth.getReversed() === true ? F3.buffers.color.setClear(0, 0, 0, 0) : F3.buffers.color.setClear(1, 1, 1, 1), F3.buffers.depth.setTest(true), F3.setScissorTest(false);
-      let H2 = g !== this.type;
-      H2 && x2.traverse(function(D) {
+      let H3 = g !== this.type;
+      H3 && x2.traverse(function(D) {
         D.material && (Array.isArray(D.material) ? D.material.forEach((k) => k.needsUpdate = true) : D.material.needsUpdate = true);
       });
       for (let D = 0, k = A3.length; D < k; D++) {
@@ -13147,15 +13147,15 @@ void main() {
         i.copy(G.mapSize);
         let nt = G.getFrameExtents();
         i.multiply(nt), r.copy(G.mapSize), (i.x > h || i.y > h) && (i.x > h && (r.x = Math.floor(h / nt.x), i.x = r.x * nt.x, G.mapSize.x = r.x), i.y > h && (r.y = Math.floor(h / nt.y), i.y = r.y * nt.y, G.mapSize.y = r.y));
-        let W5 = s31.state.buffers.depth.getReversed();
-        if (G.camera._reversedDepth = W5, G.map === null || H2 === true) {
+        let W6 = s31.state.buffers.depth.getReversed();
+        if (G.camera._reversedDepth = W6, G.map === null || H3 === true) {
           if (G.map !== null && (G.map.depthTexture !== null && (G.map.depthTexture.dispose(), G.map.depthTexture = null), G.map.dispose()), this.type === Hs) {
             if (X6.isPointLight) {
               _t("WebGLShadowMap: VSM shadow maps are not supported for PointLights. Use PCF or BasicShadowMap instead.");
               continue;
             }
             G.map = new je(i.x, i.y, { format: bi, type: Pn, minFilter: ye, magFilter: ye, generateMipmaps: false }), G.map.texture.name = X6.name + ".shadowMap", G.map.depthTexture = new ei(i.x, i.y, Qe), G.map.depthTexture.name = X6.name + ".shadowMapDepth", G.map.depthTexture.format = Qn, G.map.depthTexture.compareFunction = null, G.map.depthTexture.minFilter = Te, G.map.depthTexture.magFilter = Te;
-          } else X6.isPointLight ? (G.map = new ua(i.x), G.map.depthTexture = new Er(i.x, xn)) : (G.map = new je(i.x, i.y), G.map.depthTexture = new ei(i.x, i.y, xn)), G.map.depthTexture.name = X6.name + ".shadowMap", G.map.depthTexture.format = Qn, this.type === Kr ? (G.map.depthTexture.compareFunction = W5 ? Gu : ku, G.map.depthTexture.minFilter = ye, G.map.depthTexture.magFilter = ye) : (G.map.depthTexture.compareFunction = null, G.map.depthTexture.minFilter = Te, G.map.depthTexture.magFilter = Te);
+          } else X6.isPointLight ? (G.map = new ua(i.x), G.map.depthTexture = new Er(i.x, xn)) : (G.map = new je(i.x, i.y), G.map.depthTexture = new ei(i.x, i.y, xn)), G.map.depthTexture.name = X6.name + ".shadowMap", G.map.depthTexture.format = Qn, this.type === Kr ? (G.map.depthTexture.compareFunction = W6 ? Gu : ku, G.map.depthTexture.minFilter = ye, G.map.depthTexture.magFilter = ye) : (G.map.depthTexture.compareFunction = null, G.map.depthTexture.minFilter = Te, G.map.depthTexture.magFilter = Te);
           G.camera.updateProjectionMatrix();
         }
         G.map.isWebGLCubeRenderTarget !== true && (G.map.width !== i.x || G.map.height !== i.y) && G.map.setSize(i.x, i.y);
@@ -13188,10 +13188,10 @@ void main() {
       let R2 = null, L2 = b3.isPointLight === true ? A3.customDistanceMaterial : A3.customDepthMaterial;
       if (L2 !== void 0) R2 = L2;
       else if (R2 = b3.isPointLight === true ? l : o, s31.localClippingEnabled && x2.clipShadows === true && Array.isArray(x2.clippingPlanes) && x2.clippingPlanes.length !== 0 || x2.displacementMap && x2.displacementScale !== 0 || x2.alphaMap && x2.alphaTest > 0 || x2.map && x2.alphaTest > 0 || x2.alphaToCoverage === true) {
-        let F3 = R2.uuid, H2 = x2.uuid, D = c3[F3];
+        let F3 = R2.uuid, H3 = x2.uuid, D = c3[F3];
         D === void 0 && (D = {}, c3[F3] = D);
-        let k = D[H2];
-        k === void 0 && (k = R2.clone(), D[H2] = k, x2.addEventListener("dispose", E2)), R2 = k;
+        let k = D[H3];
+        k === void 0 && (k = R2.clone(), D[H3] = k, x2.addEventListener("dispose", E2)), R2 = k;
       }
       if (R2.visible = x2.visible, R2.wireframe = x2.wireframe, I === Hs ? R2.side = x2.shadowSide !== null ? x2.shadowSide : x2.side : R2.side = x2.shadowSide !== null ? x2.shadowSide : d2[x2.side], R2.alphaMap = x2.alphaMap, R2.alphaTest = x2.alphaToCoverage === true ? 0.5 : x2.alphaTest, R2.map = x2.map, R2.clipShadows = x2.clipShadows, R2.clippingPlanes = x2.clippingPlanes, R2.clipIntersection = x2.clipIntersection, R2.displacementMap = x2.displacementMap, R2.displacementScale = x2.displacementScale, R2.displacementBias = x2.displacementBias, R2.wireframeLinewidth = x2.wireframeLinewidth, R2.linewidth = x2.linewidth, b3.isPointLight === true && R2.isMeshDistanceMaterial === true) {
         let F3 = s31.properties.get(R2);
@@ -13207,10 +13207,10 @@ void main() {
         if (Array.isArray(k)) {
           let X6 = D.groups;
           for (let G = 0, nt = X6.length; G < nt; G++) {
-            let W5 = X6[G], Q2 = k[W5.materialIndex];
+            let W6 = X6[G], Q2 = k[W6.materialIndex];
             if (Q2 && Q2.visible) {
               let tt = S2(A3, Q2, I, L2);
-              A3.onBeforeShadow(s31, A3, x2, b3, D, tt, W5), s31.renderBufferDirect(b3, null, D, tt, A3, W5), A3.onAfterShadow(s31, A3, x2, b3, D, tt, W5);
+              A3.onBeforeShadow(s31, A3, x2, b3, D, tt, W6), s31.renderBufferDirect(b3, null, D, tt, A3, W6), A3.onAfterShadow(s31, A3, x2, b3, D, tt, W6);
             }
           }
         } else if (k.visible) {
@@ -13218,8 +13218,8 @@ void main() {
           A3.onBeforeShadow(s31, A3, x2, b3, D, X6, null), s31.renderBufferDirect(b3, null, D, X6, A3, null), A3.onAfterShadow(s31, A3, x2, b3, D, X6, null);
         }
       }
-      let H2 = A3.children;
-      for (let D = 0, k = H2.length; D < k; D++) y2(H2[D], x2, b3, I, R2, L2);
+      let H3 = A3.children;
+      for (let D = 0, k = H3.length; D < k; D++) y2(H3[D], x2, b3, I, R2, L2);
     }
     function E2(A3) {
       A3.target.removeEventListener("dispose", E2);
@@ -13315,8 +13315,8 @@ void main() {
         P6 = false, $4 = null, q = null, ut = null, rt = null, lt = null, Nt = null, Jt = null, st = null;
       } };
     }
-    let r = new e2(), a2 = new n6(), o = new i(), l = {}, c3 = /* @__PURE__ */ new WeakMap(), h = {}, d2 = {}, u = {}, f3 = /* @__PURE__ */ new WeakMap(), p = [], _ = null, m2 = false, g = null, v2 = null, S2 = null, y2 = null, E2 = null, A3 = null, x2 = null, b3 = new bt(0, 0, 0), I = 0, R2 = false, L2 = null, F3 = null, H2 = null, D = null, k = null, X6 = s31.getParameter(s31.MAX_COMBINED_TEXTURE_IMAGE_UNITS), G = false, nt = 0, W5 = s31.getParameter(s31.VERSION);
-    W5.indexOf("WebGL") !== -1 ? (nt = parseFloat(/^WebGL (\d)/.exec(W5)[1]), G = nt >= 1) : W5.indexOf("OpenGL ES") !== -1 && (nt = parseFloat(/^OpenGL ES (\d)/.exec(W5)[1]), G = nt >= 2);
+    let r = new e2(), a2 = new n6(), o = new i(), l = {}, c3 = /* @__PURE__ */ new WeakMap(), h = {}, d2 = {}, u = {}, f3 = /* @__PURE__ */ new WeakMap(), p = [], _ = null, m2 = false, g = null, v2 = null, S2 = null, y2 = null, E2 = null, A3 = null, x2 = null, b3 = new bt(0, 0, 0), I = 0, R2 = false, L2 = null, F3 = null, H3 = null, D = null, k = null, X6 = s31.getParameter(s31.MAX_COMBINED_TEXTURE_IMAGE_UNITS), G = false, nt = 0, W6 = s31.getParameter(s31.VERSION);
+    W6.indexOf("WebGL") !== -1 ? (nt = parseFloat(/^WebGL (\d)/.exec(W6)[1]), G = nt >= 1) : W6.indexOf("OpenGL ES") !== -1 && (nt = parseFloat(/^OpenGL ES (\d)/.exec(W6)[1]), G = nt >= 2);
     let Q2 = null, tt = {}, Et = s31.getParameter(s31.SCISSOR_BOX), zt = s31.getParameter(s31.VIEWPORT), Y6 = new de().fromArray(Et), xt = new de().fromArray(zt);
     function wt(P6, $4, q, ut) {
       let rt = new Uint8Array(4), lt = s31.createTexture();
@@ -13400,7 +13400,7 @@ void main() {
       }
       rt = rt || $4, lt = lt || q, Nt = Nt || ut, ($4 !== v2 || rt !== E2) && (s31.blendEquationSeparate(jt[$4], jt[rt]), v2 = $4, E2 = rt), (q !== S2 || ut !== y2 || lt !== A3 || Nt !== x2) && (s31.blendFuncSeparate(j[q], j[ut], j[lt], j[Nt]), S2 = q, y2 = ut, A3 = lt, x2 = Nt), (Jt.equals(b3) === false || st !== I) && (s31.blendColor(Jt.r, Jt.g, Jt.b, st), b3.copy(Jt), I = st), g = P6, R2 = false;
     }
-    function at6(P6, $4) {
+    function at8(P6, $4) {
       P6.side === Bn ? Ot(s31.CULL_FACE) : vt(s31.CULL_FACE);
       let q = P6.side === tn;
       $4 && (q = !q), Tt(q), P6.blending === Ws && P6.transparent === false ? ct(Qi) : ct(P6.blending, P6.blendEquation, P6.blendSrc, P6.blendDst, P6.blendEquationAlpha, P6.blendSrcAlpha, P6.blendDstAlpha, P6.blendColor, P6.blendAlpha, P6.premultipliedAlpha), a2.setFunc(P6.depthFunc), a2.setTest(P6.depthTest), a2.setMask(P6.depthWrite), r.setMask(P6.colorWrite);
@@ -13414,7 +13414,7 @@ void main() {
       P6 !== Df ? (vt(s31.CULL_FACE), P6 !== F3 && (P6 === vu ? s31.cullFace(s31.BACK) : P6 === Nf ? s31.cullFace(s31.FRONT) : s31.cullFace(s31.FRONT_AND_BACK))) : Ot(s31.CULL_FACE), F3 = P6;
     }
     function qt(P6) {
-      P6 !== H2 && (G && s31.lineWidth(P6), H2 = P6);
+      P6 !== H3 && (G && s31.lineWidth(P6), H3 = P6);
     }
     function Lt(P6, $4, q) {
       P6 ? (vt(s31.POLYGON_OFFSET_FILL), (D !== $4 || k !== q) && (D = $4, k = q, a2.getReversed() && ($4 = -$4, q = -q), s31.polygonOffset($4, q))) : Ot(s31.POLYGON_OFFSET_FILL);
@@ -13527,9 +13527,9 @@ void main() {
       l[rt] !== q && (s31.bindBufferBase(s31.UNIFORM_BUFFER, rt, q), l[rt] = q);
     }
     function ht() {
-      s31.disable(s31.BLEND), s31.disable(s31.CULL_FACE), s31.disable(s31.DEPTH_TEST), s31.disable(s31.POLYGON_OFFSET_FILL), s31.disable(s31.SCISSOR_TEST), s31.disable(s31.STENCIL_TEST), s31.disable(s31.SAMPLE_ALPHA_TO_COVERAGE), s31.blendEquation(s31.FUNC_ADD), s31.blendFunc(s31.ONE, s31.ZERO), s31.blendFuncSeparate(s31.ONE, s31.ZERO, s31.ONE, s31.ZERO), s31.blendColor(0, 0, 0, 0), s31.colorMask(true, true, true, true), s31.clearColor(0, 0, 0, 0), s31.depthMask(true), s31.depthFunc(s31.LESS), a2.setReversed(false), s31.clearDepth(1), s31.stencilMask(4294967295), s31.stencilFunc(s31.ALWAYS, 0, 4294967295), s31.stencilOp(s31.KEEP, s31.KEEP, s31.KEEP), s31.clearStencil(0), s31.cullFace(s31.BACK), s31.frontFace(s31.CCW), s31.polygonOffset(0, 0), s31.activeTexture(s31.TEXTURE0), s31.bindFramebuffer(s31.FRAMEBUFFER, null), s31.bindFramebuffer(s31.DRAW_FRAMEBUFFER, null), s31.bindFramebuffer(s31.READ_FRAMEBUFFER, null), s31.useProgram(null), s31.lineWidth(1), s31.scissor(0, 0, s31.canvas.width, s31.canvas.height), s31.viewport(0, 0, s31.canvas.width, s31.canvas.height), s31.pixelStorei(s31.PACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_FLIP_Y_WEBGL, false), s31.pixelStorei(s31.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), s31.pixelStorei(s31.UNPACK_COLORSPACE_CONVERSION_WEBGL, s31.BROWSER_DEFAULT_WEBGL), s31.pixelStorei(s31.PACK_ROW_LENGTH, 0), s31.pixelStorei(s31.PACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.PACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_ROW_LENGTH, 0), s31.pixelStorei(s31.UNPACK_IMAGE_HEIGHT, 0), s31.pixelStorei(s31.UNPACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.UNPACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_SKIP_IMAGES, 0), h = {}, d2 = {}, Q2 = null, tt = {}, u = {}, l = {}, f3 = /* @__PURE__ */ new WeakMap(), p = [], _ = null, m2 = false, g = null, v2 = null, S2 = null, y2 = null, E2 = null, A3 = null, x2 = null, b3 = new bt(0, 0, 0), I = 0, R2 = false, L2 = null, F3 = null, H2 = null, D = null, k = null, Y6.set(0, 0, s31.canvas.width, s31.canvas.height), xt.set(0, 0, s31.canvas.width, s31.canvas.height), r.reset(), a2.reset(), o.reset();
+      s31.disable(s31.BLEND), s31.disable(s31.CULL_FACE), s31.disable(s31.DEPTH_TEST), s31.disable(s31.POLYGON_OFFSET_FILL), s31.disable(s31.SCISSOR_TEST), s31.disable(s31.STENCIL_TEST), s31.disable(s31.SAMPLE_ALPHA_TO_COVERAGE), s31.blendEquation(s31.FUNC_ADD), s31.blendFunc(s31.ONE, s31.ZERO), s31.blendFuncSeparate(s31.ONE, s31.ZERO, s31.ONE, s31.ZERO), s31.blendColor(0, 0, 0, 0), s31.colorMask(true, true, true, true), s31.clearColor(0, 0, 0, 0), s31.depthMask(true), s31.depthFunc(s31.LESS), a2.setReversed(false), s31.clearDepth(1), s31.stencilMask(4294967295), s31.stencilFunc(s31.ALWAYS, 0, 4294967295), s31.stencilOp(s31.KEEP, s31.KEEP, s31.KEEP), s31.clearStencil(0), s31.cullFace(s31.BACK), s31.frontFace(s31.CCW), s31.polygonOffset(0, 0), s31.activeTexture(s31.TEXTURE0), s31.bindFramebuffer(s31.FRAMEBUFFER, null), s31.bindFramebuffer(s31.DRAW_FRAMEBUFFER, null), s31.bindFramebuffer(s31.READ_FRAMEBUFFER, null), s31.useProgram(null), s31.lineWidth(1), s31.scissor(0, 0, s31.canvas.width, s31.canvas.height), s31.viewport(0, 0, s31.canvas.width, s31.canvas.height), s31.pixelStorei(s31.PACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_ALIGNMENT, 4), s31.pixelStorei(s31.UNPACK_FLIP_Y_WEBGL, false), s31.pixelStorei(s31.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false), s31.pixelStorei(s31.UNPACK_COLORSPACE_CONVERSION_WEBGL, s31.BROWSER_DEFAULT_WEBGL), s31.pixelStorei(s31.PACK_ROW_LENGTH, 0), s31.pixelStorei(s31.PACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.PACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_ROW_LENGTH, 0), s31.pixelStorei(s31.UNPACK_IMAGE_HEIGHT, 0), s31.pixelStorei(s31.UNPACK_SKIP_PIXELS, 0), s31.pixelStorei(s31.UNPACK_SKIP_ROWS, 0), s31.pixelStorei(s31.UNPACK_SKIP_IMAGES, 0), h = {}, d2 = {}, Q2 = null, tt = {}, u = {}, l = {}, f3 = /* @__PURE__ */ new WeakMap(), p = [], _ = null, m2 = false, g = null, v2 = null, S2 = null, y2 = null, E2 = null, A3 = null, x2 = null, b3 = new bt(0, 0, 0), I = 0, R2 = false, L2 = null, F3 = null, H3 = null, D = null, k = null, Y6.set(0, 0, s31.canvas.width, s31.canvas.height), xt.set(0, 0, s31.canvas.width, s31.canvas.height), r.reset(), a2.reset(), o.reset();
     }
-    return { buffers: { color: r, depth: a2, stencil: o }, enable: vt, disable: Ot, bindFramebuffer: _e, drawBuffers: kt, useProgram: Kt, setBlending: ct, setMaterial: at6, setFlipSided: Tt, setCullFace: gt, setLineWidth: qt, setPolygonOffset: Lt, setScissorTest: te, activeTexture: ne, bindTexture: ae, unbindTexture: U, compressedTexImage2D: Ee, compressedTexImage3D: Qt, texImage2D: M4, texImage3D: B3, pixelStorei: K, getParameter: it, updateUBOMapping: Z2, uniformBlockBinding: J2, texStorage2D: Vt, texStorage3D: w, texSubImage2D: fe, texSubImage3D: ft2, compressedTexSubImage2D: Se, compressedTexSubImage3D: Bt, scissor: ot, viewport: pt, reset: ht };
+    return { buffers: { color: r, depth: a2, stencil: o }, enable: vt, disable: Ot, bindFramebuffer: _e, drawBuffers: kt, useProgram: Kt, setBlending: ct, setMaterial: at8, setFlipSided: Tt, setCullFace: gt, setLineWidth: qt, setPolygonOffset: Lt, setScissorTest: te, activeTexture: ne, bindTexture: ae, unbindTexture: U, compressedTexImage2D: Ee, compressedTexImage3D: Qt, texImage2D: M4, texImage3D: B3, pixelStorei: K, getParameter: it, updateUBOMapping: Z2, uniformBlockBinding: J2, texStorage2D: Vt, texStorage3D: w, texSubImage2D: fe, texSubImage3D: ft2, compressedTexSubImage2D: Se, compressedTexSubImage3D: Bt, scissor: ot, viewport: pt, reset: ht };
   }
   function FS(s31, t, e2, n6, i, r, a2) {
     let o = t.has("WEBGL_multisampled_render_to_texture") ? t.get("WEBGL_multisampled_render_to_texture") : null, l = typeof navigator > "u" ? false : /OculusBrowser/g.test(navigator.userAgent), c3 = new et(), h = /* @__PURE__ */ new WeakMap(), d2 = /* @__PURE__ */ new Set(), u, f3 = /* @__PURE__ */ new WeakMap(), p = /* @__PURE__ */ new Set(), _ = new FinalizationRegistry((w) => p.delete(w)), m2 = false;
@@ -13589,12 +13589,12 @@ void main() {
       M4 !== void 0 && (p.delete(M4), _.unregister(M4));
     }
     function L2(w) {
-      H2(w.target);
+      H3(w.target);
     }
     function F3(w) {
       D(w.target);
     }
-    function H2(w) {
+    function H3(w) {
       w.removeEventListener("dispose", L2), R2(w), X6(w), w.isVideoTexture && h.delete(w), w.isHTMLTexture && d2.delete(w);
     }
     function D(w) {
@@ -13603,7 +13603,7 @@ void main() {
     function k() {
       for (let w of p) {
         let M4 = w.deref();
-        M4 !== void 0 && (M4.isRenderTarget === true ? D(M4) : H2(M4));
+        M4 !== void 0 && (M4.isRenderTarget === true ? D(M4) : H3(M4));
       }
       p.clear(), d2.clear();
     }
@@ -13627,7 +13627,7 @@ void main() {
       let M4 = n6.get(w);
       M4.__depthDisposeCallback && M4.__depthDisposeCallback();
       let B3 = w.depthTexture;
-      if (B3 && B3.renderTarget === w && H2(B3), w.isWebGLCubeRenderTarget) for (let K = 0; K < 6; K++) {
+      if (B3 && B3.renderTarget === w && H3(B3), w.isWebGLCubeRenderTarget) for (let K = 0; K < 6; K++) {
         if (Array.isArray(M4.__webglFramebuffer[K])) for (let ot = 0; ot < M4.__webglFramebuffer[K].length; ot++) s31.deleteFramebuffer(M4.__webglFramebuffer[K][ot]);
         else s31.deleteFramebuffer(M4.__webglFramebuffer[K]);
         M4.__webglDepthbuffer && s31.deleteRenderbuffer(M4.__webglDepthbuffer[K]);
@@ -13645,19 +13645,19 @@ void main() {
       }
       n6.remove(w);
     }
-    let W5 = 0;
+    let W6 = 0;
     function Q2() {
-      W5 = 0;
+      W6 = 0;
     }
     function tt() {
-      return W5;
+      return W6;
     }
     function Et(w) {
-      W5 = w;
+      W6 = w;
     }
     function zt() {
-      let w = W5;
-      return w >= i.maxTextures && _t("WebGLTextures: Trying to use " + (w + 1) + " texture units while this GPU supports only " + i.maxTextures), W5 += 1, w;
+      let w = W6;
+      return w >= i.maxTextures && _t("WebGLTextures: Trying to use " + (w + 1) + " texture units while this GPU supports only " + i.maxTextures), W6 += 1, w;
     }
     function Y6(w) {
       let M4 = [];
@@ -13670,7 +13670,7 @@ void main() {
         if (it === null) _t("WebGLRenderer: Texture marked for update but no image data found.");
         else if (it.complete === false) _t("WebGLRenderer: Texture marked for update but image is incomplete");
         else {
-          at6(B3, w, M4);
+          at8(B3, w, M4);
           return;
         }
       } else w.isExternalTexture && (B3.__webglTexture = w.sourceTexture ? w.sourceTexture : null);
@@ -13679,7 +13679,7 @@ void main() {
     function wt(w, M4) {
       let B3 = n6.get(w);
       if (w.isRenderTargetTexture === false && w.version > 0 && B3.__version !== w.version) {
-        at6(B3, w, M4);
+        at8(B3, w, M4);
         return;
       } else w.isExternalTexture && (B3.__webglTexture = w.sourceTexture ? w.sourceTexture : null);
       e2.bindTexture(s31.TEXTURE_2D_ARRAY, B3.__webglTexture, s31.TEXTURE0 + M4);
@@ -13687,7 +13687,7 @@ void main() {
     function Ft(w, M4) {
       let B3 = n6.get(w);
       if (w.isRenderTargetTexture === false && w.version > 0 && B3.__version !== w.version) {
-        at6(B3, w, M4);
+        at8(B3, w, M4);
         return;
       }
       e2.bindTexture(s31.TEXTURE_3D, B3.__webglTexture, s31.TEXTURE0 + M4);
@@ -13746,7 +13746,7 @@ void main() {
         w.clearUpdateRanges(), e2.pixelStorei(s31.UNPACK_ROW_LENGTH, Z2), e2.pixelStorei(s31.UNPACK_SKIP_PIXELS, J2), e2.pixelStorei(s31.UNPACK_SKIP_ROWS, ht);
       }
     }
-    function at6(w, M4, B3) {
+    function at8(w, M4, B3) {
       let it = s31.TEXTURE_2D;
       (M4.isDataArrayTexture || M4.isCompressedArrayTexture) && (it = s31.TEXTURE_2D_ARRAY), M4.isData3DTexture && (it = s31.TEXTURE_3D);
       let K = jt(w, M4), ot = M4.source;
@@ -14199,7 +14199,7 @@ void main() {
       R2.viewport = new de();
       let L2 = new Oe();
       L2.viewport = new de();
-      let F3 = [R2, L2], H2 = new xl(), D = null, k = null;
+      let F3 = [R2, L2], H3 = new xl(), D = null, k = null;
       this.cameraAutoUpdate = true, this.enabled = false, this.isPresenting = false, this.getController = function(Y6) {
         let xt = E2[Y6];
         return xt === void 0 && (xt = new Ps(), E2[Y6] = xt), xt.getTargetRaySpace();
@@ -14285,23 +14285,23 @@ void main() {
           vt && vt.connect(wt);
         }
       }
-      function W5(Y6, xt) {
+      function W6(Y6, xt) {
         xt === null ? Y6.matrixWorld.copy(Y6.matrix) : Y6.matrixWorld.multiplyMatrices(xt.matrixWorld, Y6.matrix), Y6.matrixWorldInverse.copy(Y6.matrixWorld).invert();
       }
       this.updateCamera = function(Y6) {
         if (i === null) return;
         let xt = Y6.near, wt = Y6.far;
-        m2.texture !== null && (m2.depthNear > 0 && (xt = m2.depthNear), m2.depthFar > 0 && (wt = m2.depthFar)), H2.near = L2.near = R2.near = xt, H2.far = L2.far = R2.far = wt, (D !== H2.near || k !== H2.far) && (i.updateRenderState({ depthNear: H2.near, depthFar: H2.far }), D = H2.near, k = H2.far), H2.layers.mask = Y6.layers.mask | 6, R2.layers.mask = H2.layers.mask & -5, L2.layers.mask = H2.layers.mask & -3;
-        let Ft = Y6.parent, vt = H2.cameras;
-        W5(H2, Ft);
-        for (let Ot = 0; Ot < vt.length; Ot++) W5(vt[Ot], Ft);
-        H2.projectionMatrix.copy(R2.projectionMatrix), H2.projectionMatrixInverse.copy(R2.projectionMatrixInverse), I === null && Y6.isPerspectiveCamera && (I = { camera: Y6, fov: Y6.fov, zoom: Y6.zoom }), Q2(Y6, H2, Ft);
+        m2.texture !== null && (m2.depthNear > 0 && (xt = m2.depthNear), m2.depthFar > 0 && (wt = m2.depthFar)), H3.near = L2.near = R2.near = xt, H3.far = L2.far = R2.far = wt, (D !== H3.near || k !== H3.far) && (i.updateRenderState({ depthNear: H3.near, depthFar: H3.far }), D = H3.near, k = H3.far), H3.layers.mask = Y6.layers.mask | 6, R2.layers.mask = H3.layers.mask & -5, L2.layers.mask = H3.layers.mask & -3;
+        let Ft = Y6.parent, vt = H3.cameras;
+        W6(H3, Ft);
+        for (let Ot = 0; Ot < vt.length; Ot++) W6(vt[Ot], Ft);
+        H3.projectionMatrix.copy(R2.projectionMatrix), H3.projectionMatrixInverse.copy(R2.projectionMatrixInverse), I === null && Y6.isPerspectiveCamera && (I = { camera: Y6, fov: Y6.fov, zoom: Y6.zoom }), Q2(Y6, H3, Ft);
       };
       function Q2(Y6, xt, wt) {
         wt === null ? Y6.matrix.copy(xt.matrixWorld) : (Y6.matrix.copy(wt.matrixWorld), Y6.matrix.invert(), Y6.matrix.multiply(xt.matrixWorld)), Y6.matrix.decompose(Y6.position, Y6.quaternion, Y6.scale), Y6.updateMatrixWorld(true), Y6.projectionMatrix.copy(xt.projectionMatrix), Y6.projectionMatrixInverse.copy(xt.projectionMatrixInverse), Y6.isPerspectiveCamera && (Y6.fov = Hi * 2 * Math.atan(1 / Y6.projectionMatrix.elements[5]), Y6.zoom = 1);
       }
       this.getCamera = function() {
-        return H2;
+        return H3;
       }, this.getFoveation = function() {
         if (!(u === null && f3 === null)) return l;
       }, this.setFoveation = function(Y6) {
@@ -14309,7 +14309,7 @@ void main() {
       }, this.hasDepthSensing = function() {
         return m2.texture !== null;
       }, this.getDepthSensingMesh = function() {
-        return m2.getMesh(H2);
+        return m2.getMesh(H3);
       }, this.getCameraTexture = function(Y6) {
         return g[Y6];
       };
@@ -14319,7 +14319,7 @@ void main() {
           let wt = h.views;
           f3 !== null && (t.setRenderTargetFramebuffer(y2, f3.framebuffer), t.setRenderTarget(y2));
           let Ft = false;
-          wt.length !== H2.cameras.length && (H2.cameras.length = 0, Ft = true);
+          wt.length !== H3.cameras.length && (H3.cameras.length = 0, Ft = true);
           for (let kt = 0; kt < wt.length; kt++) {
             let Kt = wt[kt], jt = null;
             if (f3 !== null) jt = f3.getViewport(Kt);
@@ -14328,7 +14328,7 @@ void main() {
               jt = ct.viewport, kt === 0 && (t.setRenderTargetTextures(y2, ct.colorTexture, ct.depthStencilTexture), t.setRenderTarget(y2));
             }
             let j = F3[kt];
-            j === void 0 && (j = new Oe(), j.layers.enable(kt), j.viewport = new de(), F3[kt] = j), j.matrix.fromArray(Kt.transform.matrix), j.matrix.decompose(j.position, j.quaternion, j.scale), j.projectionMatrix.fromArray(Kt.projectionMatrix), j.projectionMatrixInverse.copy(j.projectionMatrix).invert(), j.viewport.set(jt.x, jt.y, jt.width, jt.height), kt === 0 && (H2.matrix.copy(j.matrix), H2.matrix.decompose(H2.position, H2.quaternion, H2.scale)), Ft === true && H2.cameras.push(j);
+            j === void 0 && (j = new Oe(), j.layers.enable(kt), j.viewport = new de(), F3[kt] = j), j.matrix.fromArray(Kt.transform.matrix), j.matrix.decompose(j.position, j.quaternion, j.scale), j.projectionMatrix.fromArray(Kt.projectionMatrix), j.projectionMatrixInverse.copy(j.projectionMatrix).invert(), j.viewport.set(jt.x, jt.y, jt.width, jt.height), kt === 0 && (H3.matrix.copy(j.matrix), H3.matrix.decompose(H3.position, H3.quaternion, H3.scale)), Ft === true && H3.cameras.push(j);
           }
           let vt = i.enabledFeatures;
           if (vt && vt.includes("depth-sensing") && i.depthUsage == "gpu-optimized" && _) {
@@ -14485,9 +14485,9 @@ void main() {
       for (let x2 = 0, b3 = S2.length; x2 < b3; x2++) {
         let I = Array.isArray(S2[x2]) ? S2[x2] : [S2[x2]];
         for (let R2 = 0, L2 = I.length; R2 < L2; R2++) {
-          let F3 = I[R2], H2 = Array.isArray(F3.value) ? F3.value : [F3.value], D = Array.isArray(S2[x2]) || Array.isArray(F3.value), k = y2;
-          for (let G = 0, nt = H2.length; G < nt; G++) {
-            let W5 = H2[G], Q2 = _(W5, D), tt = y2 % E2, Et = tt % Q2.boundary, zt = tt + Et;
+          let F3 = I[R2], H3 = Array.isArray(F3.value) ? F3.value : [F3.value], D = Array.isArray(S2[x2]) || Array.isArray(F3.value), k = y2;
+          for (let G = 0, nt = H3.length; G < nt; G++) {
+            let W6 = H3[G], Q2 = _(W6, D), tt = y2 % E2, Et = tt % Q2.boundary, zt = tt + Et;
             y2 += Et, zt !== 0 && E2 - zt < Q2.storage && (y2 += E2 - zt), G === 0 && (k = y2), y2 += Q2.storage;
           }
           let X6 = F3.type === "int" ? Int32Array : F3.type === "uint" ? Uint32Array : Float32Array;
@@ -14527,9 +14527,9 @@ void main() {
       } else p = a2;
       let _ = f3, m2 = /* @__PURE__ */ new Set([Il, Cl, na]), g = /* @__PURE__ */ new Set([cn, xn, qs, es, El, wl]), v2 = new Uint32Array(4), S2 = new Int32Array(4), y2 = { textures: [], min: [], max: [], resolution: [] }, E2 = null, A3 = null, x2 = [], b3 = [], I = null;
       this.domElement = e2, this.debug = { checkShaderErrors: true, diagnostics: { keywords: false }, onShaderError: null }, this.autoClear = true, this.autoClearColor = true, this.autoClearDepth = true, this.autoClearStencil = true, this.sortObjects = true, this.clippingPlanes = [], this.localClippingEnabled = false, this.toneMapping = zn, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
-      let R2 = this, L2 = false, F3 = null, H2 = null, D = null, k = null;
+      let R2 = this, L2 = false, F3 = null, H3 = null, D = null, k = null;
       this._outputColorSpace = sn;
-      let X6 = 0, G = 0, nt = null, W5 = -1, Q2 = null, tt = new de(), Et = new de(), zt = null, Y6 = new bt(0), xt = 0, wt = e2.width, Ft = e2.height, vt = 1, Ot = null, _e = null, kt = new de(0, 0, wt, Ft), Kt = new de(0, 0, wt, Ft), jt = false, j = new ti(), ct = new Tr(), at6 = false, Tt = false, gt = new Ht(), qt = new C(), Lt = new de(), te = { background: null, fog: null, environment: null, overrideMaterial: null, isScene: true }, ne = false;
+      let X6 = 0, G = 0, nt = null, W6 = -1, Q2 = null, tt = new de(), Et = new de(), zt = null, Y6 = new bt(0), xt = 0, wt = e2.width, Ft = e2.height, vt = 1, Ot = null, _e = null, kt = new de(0, 0, wt, Ft), Kt = new de(0, 0, wt, Ft), jt = false, j = new ti(), ct = new Tr(), at8 = false, Tt = false, gt = new Ht(), qt = new C(), Lt = new de(), te = { background: null, fog: null, environment: null, overrideMaterial: null, isScene: true }, ne = false;
       function ae() {
         return nt === null ? vt : 1;
       }
@@ -14549,7 +14549,7 @@ void main() {
         throw e2.removeEventListener("webglcontextlost", Ut, false), e2.removeEventListener("webglcontextrestored", Zt, false), e2.removeEventListener("webglcontextcreationerror", yt, false), Dt("WebGLRenderer: " + T.message), T;
       }
       function Jt() {
-        Qt = new ey(U), Qt.init(), rt = new OS(U, Qt), fe = new Wv(U, Qt, t, rt), ft2 = new US(U, Qt), fe.reversedDepthBuffer && u && ft2.buffers.depth.setReversed(true), H2 = U.createFramebuffer(), D = U.createFramebuffer(), k = U.createFramebuffer(), Se = new sy(U), Bt = new SS(), Vt = new FS(U, Qt, ft2, Bt, fe, rt, Se), w = new ty(R2), M4 = new a0(U), lt = new Vv(U, M4), B3 = new ny(U, M4, Se, lt), it = new ay(U, B3, M4, lt, Se), $4 = new ry(U, fe, Vt), J2 = new Xv(Bt), K = new yS(R2, w, Qt, fe, lt, J2), ot = new GS(R2, Bt), pt = new bS(), Z2 = new CS(Qt), P6 = new Gv(R2, w, ft2, it, p, l), ht = new NS(R2, it, fe), Nt = new VS(U, Se, fe, ft2), q = new Hv(U, Qt, Se), ut = new iy(U, Qt, Se), Se.programs = K.programs, R2.capabilities = fe, R2.extensions = Qt, R2.properties = Bt, R2.renderLists = pt, R2.shadowMap = ht, R2.state = ft2, R2.info = Se;
+        Qt = new ey(U), Qt.init(), rt = new OS(U, Qt), fe = new Wv(U, Qt, t, rt), ft2 = new US(U, Qt), fe.reversedDepthBuffer && u && ft2.buffers.depth.setReversed(true), H3 = U.createFramebuffer(), D = U.createFramebuffer(), k = U.createFramebuffer(), Se = new sy(U), Bt = new SS(), Vt = new FS(U, Qt, ft2, Bt, fe, rt, Se), w = new ty(R2), M4 = new a0(U), lt = new Vv(U, M4), B3 = new ny(U, M4, Se, lt), it = new ay(U, B3, M4, lt, Se), $4 = new ry(U, fe, Vt), J2 = new Xv(Bt), K = new yS(R2, w, Qt, fe, lt, J2), ot = new GS(R2, Bt), pt = new bS(), Z2 = new CS(Qt), P6 = new Gv(R2, w, ft2, it, p, l), ht = new NS(R2, it, fe), Nt = new VS(U, Se, fe, ft2), q = new Hv(U, Qt, Se), ut = new iy(U, Qt, Se), Se.programs = K.programs, R2.capabilities = fe, R2.extensions = Qt, R2.properties = Bt, R2.renderLists = pt, R2.shadowMap = ht, R2.state = ft2, R2.info = Se;
       }
       _ !== cn && (I = new ly(_, e2.width, e2.height, o, i, r));
       let st = new rd(R2, U);
@@ -14569,16 +14569,16 @@ void main() {
         T !== void 0 && (vt = T, this.setSize(wt, Ft, false));
       }, this.getSize = function(T) {
         return T.set(wt, Ft);
-      }, this.setSize = function(T, N5, V12 = true) {
+      }, this.setSize = function(T, N5, V14 = true) {
         if (st.isPresenting) {
           _t("WebGLRenderer: Can't change size while VR device is presenting.");
           return;
         }
-        wt = T, Ft = N5, e2.width = Math.floor(T * vt), e2.height = Math.floor(N5 * vt), V12 === true && (e2.style.width = T + "px", e2.style.height = N5 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N5);
+        wt = T, Ft = N5, e2.width = Math.floor(T * vt), e2.height = Math.floor(N5 * vt), V14 === true && (e2.style.width = T + "px", e2.style.height = N5 + "px"), I !== null && I.setSize(e2.width, e2.height), this.setViewport(0, 0, T, N5);
       }, this.getDrawingBufferSize = function(T) {
         return T.set(wt * vt, Ft * vt).floor();
-      }, this.setDrawingBufferSize = function(T, N5, V12) {
-        wt = T, Ft = N5, vt = V12, e2.width = Math.floor(T * V12), e2.height = Math.floor(N5 * V12), this.setViewport(0, 0, T, N5);
+      }, this.setDrawingBufferSize = function(T, N5, V14) {
+        wt = T, Ft = N5, vt = V14, e2.width = Math.floor(T * V14), e2.height = Math.floor(N5 * V14), this.setViewport(0, 0, T, N5);
       }, this.setEffects = function(T) {
         if (_ === cn) {
           Dt("WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.");
@@ -14595,12 +14595,12 @@ void main() {
         return T.copy(tt);
       }, this.getViewport = function(T) {
         return T.copy(kt);
-      }, this.setViewport = function(T, N5, V12, O) {
-        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N5, V12, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
+      }, this.setViewport = function(T, N5, V14, O) {
+        T.isVector4 ? kt.set(T.x, T.y, T.z, T.w) : kt.set(T, N5, V14, O), ft2.viewport(tt.copy(kt).multiplyScalar(ae()).round());
       }, this.getScissor = function(T) {
         return T.copy(Kt);
-      }, this.setScissor = function(T, N5, V12, O) {
-        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N5, V12, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
+      }, this.setScissor = function(T, N5, V14, O) {
+        T.isVector4 ? Kt.set(T.x, T.y, T.z, T.w) : Kt.set(T, N5, V14, O), ft2.scissor(Et.copy(Kt).multiplyScalar(ae()).round());
       }, this.getScissorTest = function() {
         return jt;
       }, this.setScissorTest = function(T) {
@@ -14617,7 +14617,7 @@ void main() {
         return P6.getClearAlpha();
       }, this.setClearAlpha = function() {
         P6.setClearAlpha(...arguments);
-      }, this.clear = function(T = true, N5 = true, V12 = true) {
+      }, this.clear = function(T = true, N5 = true, V14 = true) {
         let O = 0;
         if (T) {
           let z = false;
@@ -14630,7 +14630,7 @@ void main() {
             Rt ? (v2[0] = Pt, v2[1] = Xt, v2[2] = ie, v2[3] = Mt, U.clearBufferuiv(U.COLOR, 0, v2)) : (S2[0] = Pt, S2[1] = Xt, S2[2] = ie, S2[3] = Mt, U.clearBufferiv(U.COLOR, 0, S2));
           } else O |= U.COLOR_BUFFER_BIT;
         }
-        N5 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V12 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
+        N5 && (O |= U.DEPTH_BUFFER_BIT, this.state.buffers.depth.setMask(true)), V14 && (O |= U.STENCIL_BUFFER_BIT, this.state.buffers.stencil.setMask(4294967295)), O !== 0 && U.clear(O);
       }, this.clearColor = function() {
         this.clear(true, false, false);
       }, this.clearDepth = function() {
@@ -14647,8 +14647,8 @@ void main() {
       }
       function Zt() {
         xr("WebGLRenderer: Context Restored."), L2 = false;
-        let T = Se.autoReset, N5 = ht.enabled, V12 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
-        Jt(), Se.autoReset = T, ht.enabled = N5, ht.autoUpdate = V12, ht.needsUpdate = O, ht.type = z;
+        let T = Se.autoReset, N5 = ht.enabled, V14 = ht.autoUpdate, O = ht.needsUpdate, z = ht.type;
+        Jt(), Se.autoReset = T, ht.enabled = N5, ht.autoUpdate = V14, ht.needsUpdate = O, ht.type = z;
       }
       function yt(T) {
         Dt("WebGLRenderer: A WebGL context could not be created. Reason: ", T.statusMessage);
@@ -14662,24 +14662,24 @@ void main() {
       }
       function li(T) {
         let N5 = Bt.get(T).programs;
-        N5 !== void 0 && (N5.forEach(function(V12) {
-          K.releaseProgram(V12);
+        N5 !== void 0 && (N5.forEach(function(V14) {
+          K.releaseProgram(V14);
         }), T.isShaderMaterial && K.releaseShaderCache(T));
       }
-      this.renderBufferDirect = function(T, N5, V12, O, z, mt) {
+      this.renderBufferDirect = function(T, N5, V14, O, z, mt) {
         N5 === null && (N5 = te);
-        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt2 = dm(T, N5, V12, O, z);
+        let Rt = z.isMesh && z.matrixWorld.determinantAffine() < 0, dt2 = dm(T, N5, V14, O, z);
         ft2.setMaterial(O, Rt);
-        let Mt = V12.index, Pt = 1;
+        let Mt = V14.index, Pt = 1;
         if (O.wireframe === true) {
-          if (Mt = B3.getWireframeAttribute(V12), Mt === void 0) return;
+          if (Mt = B3.getWireframeAttribute(V14), Mt === void 0) return;
           Pt = 2;
         }
-        let Xt = V12.drawRange, ie = V12.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
+        let Xt = V14.drawRange, ie = V14.attributes.position, Ct = Xt.start * Pt, se = (Xt.start + Xt.count) * Pt;
         mt !== null && (Ct = Math.max(Ct, mt.start * Pt), se = Math.min(se, (mt.start + mt.count) * Pt)), Mt !== null ? (Ct = Math.max(Ct, 0), se = Math.min(se, Mt.count)) : ie != null && (Ct = Math.max(Ct, 0), se = Math.min(se, ie.count));
         let we = se - Ct;
         if (we < 0 || we === 1 / 0) return;
-        lt.setup(z, O, dt2, V12, Mt);
+        lt.setup(z, O, dt2, V14, Mt);
         let ge, pe = q;
         if (Mt !== null && (ge = M4.get(Mt), pe = ut, pe.setIndex(ge)), z.isMesh) O.wireframe === true ? (ft2.setLineWidth(O.wireframeLinewidth * ae()), pe.setMode(U.LINES)) : pe.setMode(U.TRIANGLES);
         else if (z.isLine) {
@@ -14692,32 +14692,32 @@ void main() {
           for (let He = 0; He < $e; He++) Ai.setValue(U, "_gl_DrawID", He), pe.render(Ve[He] / oe, It[He]);
         }
         else if (z.isInstancedMesh) pe.renderInstances(Ct, we, z.count);
-        else if (V12.isInstancedBufferGeometry) {
-          let Ve = V12._maxInstanceCount !== void 0 ? V12._maxInstanceCount : 1 / 0, It = Math.min(V12.instanceCount, Ve);
+        else if (V14.isInstancedBufferGeometry) {
+          let Ve = V14._maxInstanceCount !== void 0 ? V14._maxInstanceCount : 1 / 0, It = Math.min(V14.instanceCount, Ve);
           pe.renderInstances(Ct, we, It);
         } else pe.render(Ct, we);
       };
-      function ad(T, N5, V12, O) {
-        F3 !== null && T.isNodeMaterial && F3.setObject(O, T), at6 === true && J2.setState(T, V12, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N5, O), T.side = Mi, T.needsUpdate = true, Js(T, N5, O), T.side = Bn) : Js(T, N5, O);
+      function ad(T, N5, V14, O) {
+        F3 !== null && T.isNodeMaterial && F3.setObject(O, T), at8 === true && J2.setState(T, V14, false), T.transparent === true && T.side === Bn && T.forceSinglePass === false ? (T.side = tn, T.needsUpdate = true, Js(T, N5, O), T.side = Mi, T.needsUpdate = true, Js(T, N5, O), T.side = Bn) : Js(T, N5, O);
       }
-      this.compile = function(T, N5, V12 = null) {
-        V12 === null && (V12 = T), F3 !== null && F3.renderStart(T, N5, V12), A3 = Z2.get(V12), A3.init(N5), b3.push(A3), V12.traverseVisible(function(z) {
+      this.compile = function(T, N5, V14 = null) {
+        V14 === null && (V14 = T), F3 !== null && F3.renderStart(T, N5, V14), A3 = Z2.get(V14), A3.init(N5), b3.push(A3), V14.traverseVisible(function(z) {
           z.isLight && z.layers.test(N5.layers) && (A3.pushLight(z), z.castShadow && A3.pushShadow(z));
-        }), T !== V12 && T.traverseVisible(function(z) {
+        }), T !== V14 && T.traverseVisible(function(z) {
           z.isLight && z.layers.test(N5.layers) && (A3.pushLight(z), z.castShadow && A3.pushShadow(z));
-        }), A3.setupLights(), F3 !== null && F3.updateLights(A3.state.lightsArray), Tt = this.localClippingEnabled, at6 = J2.init(this.clippingPlanes, Tt), at6 === true && J2.setGlobalState(this.clippingPlanes, N5), F3 !== null && ht.render(A3.state.shadowsArray, V12, N5);
+        }), A3.setupLights(), F3 !== null && F3.updateLights(A3.state.lightsArray), Tt = this.localClippingEnabled, at8 = J2.init(this.clippingPlanes, Tt), at8 === true && J2.setGlobalState(this.clippingPlanes, N5), F3 !== null && ht.render(A3.state.shadowsArray, V14, N5);
         let O = /* @__PURE__ */ new Set();
         return T.traverse(function(z) {
           if (!(z.isMesh || z.isPoints || z.isLine || z.isSprite)) return;
           let mt = z.material;
           if (mt) if (Array.isArray(mt)) for (let Rt = 0; Rt < mt.length; Rt++) {
             let dt2 = mt[Rt];
-            ad(dt2, V12, N5, z), O.add(dt2);
+            ad(dt2, V14, N5, z), O.add(dt2);
           }
-          else ad(mt, V12, N5, z), O.add(mt);
+          else ad(mt, V14, N5, z), O.add(mt);
         }), A3 = b3.pop(), F3 !== null && F3.renderEnd(), O;
-      }, this.compileAsync = function(T, N5, V12 = null) {
-        let O = this.compile(T, N5, V12);
+      }, this.compileAsync = function(T, N5, V14 = null) {
+        let O = this.compile(T, N5, V14);
         return new Promise((z) => {
           function mt() {
             if (O.forEach(function(Rt) {
@@ -14752,14 +14752,14 @@ void main() {
         }
         if (L2 === true) return;
         F3 !== null && F3.renderStart(T, N5);
-        let V12 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V12) && I.begin(R2, nt);
-        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N5.parent === null && N5.matrixWorldAutoUpdate === true && N5.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N5), N5 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N5, nt), A3 = Z2.get(T, b3.length), A3.init(N5), A3.state.textureUnits = Vt.getTextureUnits(), b3.push(A3), gt.multiplyMatrices(N5.projectionMatrix, N5.matrixWorldInverse), N5.isArrayCamera ? ct.setFromArrayCamera(N5) : j.setFromProjectionMatrix(gt, dn, N5.reversedDepth), Tt = this.localClippingEnabled, at6 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x2.length), E2.init(), x2.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
+        let V14 = st.enabled === true && st.isPresenting === true, O = I !== null && (nt === null || V14) && I.begin(R2, nt);
+        if (T.matrixWorldAutoUpdate === true && T.updateMatrixWorld(), N5.parent === null && N5.matrixWorldAutoUpdate === true && N5.updateMatrixWorld(), st.enabled === true && st.isPresenting === true && (I === null || I.isCompositing() === false) && (st.cameraAutoUpdate === true && st.updateCamera(N5), N5 = st.getCamera()), T.isScene === true && T.onBeforeRender(R2, T, N5, nt), A3 = Z2.get(T, b3.length), A3.init(N5), A3.state.textureUnits = Vt.getTextureUnits(), b3.push(A3), gt.multiplyMatrices(N5.projectionMatrix, N5.matrixWorldInverse), N5.isArrayCamera ? ct.setFromArrayCamera(N5) : j.setFromProjectionMatrix(gt, dn, N5.reversedDepth), Tt = this.localClippingEnabled, at8 = J2.init(this.clippingPlanes, Tt), E2 = pt.get(T, x2.length), E2.init(), x2.push(E2), this.info.render.frame++, st.enabled === true && st.isPresenting === true) {
           let Rt = R2.xr.getDepthSensingMesh();
           Rt !== null && _c(Rt, N5, -1 / 0, R2.sortObjects);
         }
-        _c(T, N5, 0, R2.sortObjects), E2.finish(), F3 !== null && F3.updateLights(A3.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P6.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at6 === true && J2.beginShadows();
+        _c(T, N5, 0, R2.sortObjects), E2.finish(), F3 !== null && F3.updateLights(A3.state.lightsArray), R2.sortObjects === true && E2.sort(Ot, _e), ne = st.enabled === false || st.isPresenting === false || st.hasDepthSensing() === false, ne && P6.addToRenderList(E2, T), this.info.autoReset === true && this.info.reset(), at8 === true && J2.beginShadows();
         let z = A3.state.shadowsArray;
-        if (ht.render(z, T, N5), at6 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
+        if (ht.render(z, T, N5), at8 === true && J2.endShadows(), (O && I.hasRenderPass()) === false) {
           let Rt = E2.opaque, dt2 = E2.transmissive;
           if (A3.setupLights(), N5.isArrayCamera) {
             let Mt = N5.cameras;
@@ -14774,12 +14774,12 @@ void main() {
             }
           } else dt2.length > 0 && hd(Rt, dt2, T, N5), ne && P6.render(T), cd(E2, T, N5);
         }
-        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N5), lt.resetDefaultState(), W5 = -1, Q2 = null, b3.pop(), b3.length > 0 ? (A3 = b3[b3.length - 1], Vt.setTextureUnits(A3.state.textureUnits), at6 === true && J2.setGlobalState(R2.clippingPlanes, A3.state.camera)) : A3 = null, x2.pop(), x2.length > 0 ? E2 = x2[x2.length - 1] : E2 = null, F3 !== null && F3.renderEnd();
+        nt !== null && G === 0 && (Vt.updateMultisampleRenderTarget(nt), Vt.updateRenderTargetMipmap(nt)), O && I.end(R2), T.isScene === true && T.onAfterRender(R2, T, N5), lt.resetDefaultState(), W6 = -1, Q2 = null, b3.pop(), b3.length > 0 ? (A3 = b3[b3.length - 1], Vt.setTextureUnits(A3.state.textureUnits), at8 === true && J2.setGlobalState(R2.clippingPlanes, A3.state.camera)) : A3 = null, x2.pop(), x2.length > 0 ? E2 = x2[x2.length - 1] : E2 = null, F3 !== null && F3.renderEnd();
       };
-      function _c(T, N5, V12, O) {
+      function _c(T, N5, V14, O) {
         if (T.visible === false) return;
         if (T.layers.test(N5.layers)) {
-          if (T.isGroup) V12 = T.renderOrder;
+          if (T.isGroup) V14 = T.renderOrder;
           else if (T.isLOD) T.autoUpdate === true && T.update(N5);
           else if (T.isLight) A3.pushLight(T), T.castShadow && A3.pushShadow(T);
           else if (T.isSprite) {
@@ -14787,7 +14787,7 @@ void main() {
             if (!T.frustumCulled || T.intersectsFrustum(Rt)) {
               O && Lt.setFromMatrixPosition(T.matrixWorld).applyMatrix4(gt);
               let dt2 = it.update(T), Mt = T.material;
-              Mt.visible && E2.push(T, dt2, Mt, V12, Lt.z, null, N5);
+              Mt.visible && E2.push(T, dt2, Mt, V14, Lt.z, null, N5);
             }
           } else if (T.isMesh || T.isLine || T.isPoints) {
             let Rt = N5.isArrayCamera ? ct : j;
@@ -14797,21 +14797,21 @@ void main() {
                 let Pt = dt2.groups;
                 for (let Xt = 0, ie = Pt.length; Xt < ie; Xt++) {
                   let Ct = Pt[Xt], se = Mt[Ct.materialIndex];
-                  se && se.visible && E2.push(T, dt2, se, V12, Lt.z, Ct, N5);
+                  se && se.visible && E2.push(T, dt2, se, V14, Lt.z, Ct, N5);
                 }
-              } else Mt.visible && E2.push(T, dt2, Mt, V12, Lt.z, null, N5);
+              } else Mt.visible && E2.push(T, dt2, Mt, V14, Lt.z, null, N5);
             }
           }
         }
         let mt = T.children;
-        for (let Rt = 0, dt2 = mt.length; Rt < dt2; Rt++) _c(mt[Rt], N5, V12, O);
+        for (let Rt = 0, dt2 = mt.length; Rt < dt2; Rt++) _c(mt[Rt], N5, V14, O);
       }
-      function cd(T, N5, V12, O) {
+      function cd(T, N5, V14, O) {
         let { opaque: z, transmissive: mt, transparent: Rt } = T;
-        A3.setupLightsView(V12), at6 === true && J2.setGlobalState(R2.clippingPlanes, V12), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N5, V12), mt.length > 0 && fa(mt, N5, V12), Rt.length > 0 && fa(Rt, N5, V12), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
+        A3.setupLightsView(V14), at8 === true && J2.setGlobalState(R2.clippingPlanes, V14), O && ft2.viewport(tt.copy(O)), z.length > 0 && fa(z, N5, V14), mt.length > 0 && fa(mt, N5, V14), Rt.length > 0 && fa(Rt, N5, V14), ft2.buffers.depth.setTest(true), ft2.buffers.depth.setMask(true), ft2.buffers.color.setMask(true), ft2.setPolygonOffset(false);
       }
-      function hd(T, N5, V12, O) {
-        if ((V12.isScene === true ? V12.overrideMaterial : null) !== null) return;
+      function hd(T, N5, V14, O) {
+        if ((V14.isScene === true ? V14.overrideMaterial : null) !== null) return;
         if (A3.state.transmissionRenderTarget[O.id] === void 0) {
           let Ct = Qt.has("EXT_color_buffer_half_float") || Qt.has("EXT_color_buffer_float");
           A3.state.transmissionRenderTarget[O.id] = new je(1, 1, { generateMipmaps: true, type: Ct ? Pn : cn, minFilter: In, samples: Math.max(4, fe.samples), stencilBuffer: r, resolveDepthBuffer: false, resolveStencilBuffer: false, storeMultisampledDepthBuffer: false, storeMultisampledStencilBuffer: false, colorSpace: ee.workingColorSpace });
@@ -14819,54 +14819,54 @@ void main() {
         let mt = A3.state.transmissionRenderTarget[O.id], Rt = O.viewport || tt;
         mt.setSize(Rt.z * R2.transmissionResolutionScale, Rt.w * R2.transmissionResolutionScale);
         let dt2 = R2.getRenderTarget(), Mt = R2.getActiveCubeFace(), Pt = R2.getActiveMipmapLevel();
-        R2.setRenderTarget(mt), R2.getClearColor(Y6), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P6.render(V12);
+        R2.setRenderTarget(mt), R2.getClearColor(Y6), xt = R2.getClearAlpha(), xt < 1 && R2.setClearColor(16777215, 0.5), R2.clear(), ne && P6.render(V14);
         let Xt = R2.toneMapping;
         R2.toneMapping = zn;
         let ie = O.viewport;
-        if (O.viewport !== void 0 && (O.viewport = void 0), A3.setupLightsView(O), at6 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V12, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
+        if (O.viewport !== void 0 && (O.viewport = void 0), A3.setupLightsView(O), at8 === true && J2.setGlobalState(R2.clippingPlanes, O), fa(T, V14, O), Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt), Qt.has("WEBGL_multisampled_render_to_texture") === false) {
           let Ct = false;
           for (let se = 0, we = N5.length; se < we; se++) {
             let ge = N5[se], { object: pe, geometry: Ve, material: It, group: $e } = ge;
             if (It.side === Bn && pe.layers.test(O.layers)) {
               let oe = It.side;
-              It.side = tn, It.needsUpdate = true, ud(pe, V12, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
+              It.side = tn, It.needsUpdate = true, ud(pe, V14, O, Ve, It, $e), It.side = oe, It.needsUpdate = true, Ct = true;
             }
           }
           Ct === true && (Vt.updateMultisampleRenderTarget(mt), Vt.updateRenderTargetMipmap(mt));
         }
         R2.setRenderTarget(dt2, Mt, Pt), R2.setClearColor(Y6, xt), ie !== void 0 && (O.viewport = ie), R2.toneMapping = Xt;
       }
-      function fa(T, N5, V12) {
+      function fa(T, N5, V14) {
         let O = N5.isScene === true ? N5.overrideMaterial : null;
         for (let z = 0, mt = T.length; z < mt; z++) {
           let Rt = T[z], { object: dt2, geometry: Mt, group: Pt } = Rt, Xt = Rt.material;
-          Xt.allowOverride === true && O !== null && (Xt = O), dt2.layers.test(V12.layers) && ud(dt2, N5, V12, Mt, Xt, Pt);
+          Xt.allowOverride === true && O !== null && (Xt = O), dt2.layers.test(V14.layers) && ud(dt2, N5, V14, Mt, Xt, Pt);
         }
       }
-      function ud(T, N5, V12, O, z, mt) {
-        F3 !== null && z.isNodeMaterial && F3.setObject(T, z), T.onBeforeRender(R2, N5, V12, O, z, mt), T.modelViewMatrix.multiplyMatrices(V12.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N5, V12, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V12, N5, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V12, N5, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V12, N5, O, z, T, mt), T.onAfterRender(R2, N5, V12, O, z, mt);
+      function ud(T, N5, V14, O, z, mt) {
+        F3 !== null && z.isNodeMaterial && F3.setObject(T, z), T.onBeforeRender(R2, N5, V14, O, z, mt), T.modelViewMatrix.multiplyMatrices(V14.matrixWorldInverse, T.matrixWorld), T.normalMatrix.getNormalMatrix(T.modelViewMatrix), z.onBeforeRender(R2, N5, V14, O, T, mt), z.transparent === true && z.side === Bn && z.forceSinglePass === false ? (z.side = tn, z.needsUpdate = true, R2.renderBufferDirect(V14, N5, O, z, T, mt), z.side = Mi, z.needsUpdate = true, R2.renderBufferDirect(V14, N5, O, z, T, mt), z.side = Bn) : R2.renderBufferDirect(V14, N5, O, z, T, mt), T.onAfterRender(R2, N5, V14, O, z, mt);
       }
       function dd(T) {
         let N5 = 0;
-        for (let V12 of T) V12.texture !== null && N5++;
+        for (let V14 of T) V14.texture !== null && N5++;
         return N5;
       }
-      function Js(T, N5, V12) {
+      function Js(T, N5, V14) {
         N5.isScene !== true && (N5 = te);
-        let O = Bt.get(T), z = A3.state.lights, mt = A3.state.shadowsArray, Rt = z.state.version, dt2 = K.getParameters(T, z.state, mt, N5, V12, A3.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt2), Pt = O.programs;
+        let O = Bt.get(T), z = A3.state.lights, mt = A3.state.shadowsArray, Rt = z.state.version, dt2 = K.getParameters(T, z.state, mt, N5, V14, A3.state.lightProbeGridArray), Mt = K.getProgramCacheKey(dt2), Pt = O.programs;
         O.environment = T.isMeshStandardMaterial || T.isMeshLambertMaterial || T.isMeshPhongMaterial ? N5.environment : null, O.fog = N5.fog;
         let Xt = T.isMeshStandardMaterial || T.isMeshLambertMaterial && !T.envMap || T.isMeshPhongMaterial && !T.envMap;
         O.envMap = w.get(T.envMap || O.environment, Xt), O.envMapRotation = O.environment !== null && T.envMap === null ? N5.environmentRotation : T.envMapRotation, Pt === void 0 && (T.addEventListener("dispose", he), Pt = /* @__PURE__ */ new Map(), O.programs = Pt, O.programVariants = /* @__PURE__ */ new Map());
         let ie = Pt.get(Mt);
         if (ie !== void 0) {
           if (O.currentProgram === ie && O.lightsStateVersion === Rt) return pd(T, dt2), ie;
-        } else dt2.uniforms = K.getUniforms(T), F3 !== null && T.isNodeMaterial && F3.build(T, V12, dt2), T.onBeforeCompile(dt2, R2), ie = K.acquireProgram(dt2, Mt), Pt.set(Mt, ie), O.uniforms = dt2.uniforms;
+        } else dt2.uniforms = K.getUniforms(T), F3 !== null && T.isNodeMaterial && F3.build(T, V14, dt2), T.onBeforeCompile(dt2, R2), ie = K.acquireProgram(dt2, Mt), Pt.set(Mt, ie), O.uniforms = dt2.uniforms;
         let Ct = O.uniforms;
         return (!T.isShaderMaterial && !T.isRawShaderMaterial || T.clipping === true) && (Ct.clippingPlanes = J2.uniform), pd(T, dt2), O.needsLights = pm(T), O.lightsStateVersion = Rt, O.needsLights && (Ct.ambientLightColor.value = z.state.ambient, Ct.lightProbe.value = z.state.probe, Ct.sunLights.value = z.state.sun, Ct.sunLightShadows.value = z.state.sunShadow, Ct.directionalLights.value = z.state.directional, Ct.directionalLightShadows.value = z.state.directionalShadow, Ct.spotLights.value = z.state.spot, Ct.spotLightShadows.value = z.state.spotShadow, Ct.rectAreaLights.value = z.state.rectArea, Ct.ltc_1.value = z.state.rectAreaLTC1, Ct.ltc_2.value = z.state.rectAreaLTC2, Ct.pointLights.value = z.state.point, Ct.pointLightShadows.value = z.state.pointShadow, Ct.hemisphereLights.value = z.state.hemi, Ct.sunShadowMatrix.value = z.state.sunShadowMatrix, Ct.sunShadowCascade.value = z.state.sunShadowCascade, Ct.directionalShadowMatrix.value = z.state.directionalShadowMatrix, Ct.spotLightMatrix.value = z.state.spotLightMatrix, Ct.spotLightMap.value = z.state.spotLightMap, Ct.pointShadowMatrix.value = z.state.pointShadowMatrix), O.numLightProbeGrids = dd(A3.state.lightProbeGridArray), O.currentProgram = ie, O.uniformsList = null, ie;
       }
-      function um(T, N5, V12, O, z) {
+      function um(T, N5, V14, O, z) {
         let mt = Bt.get(T), Rt = mt.currentProgram.id + "," + O + "," + z, dt2 = mt.programVariants.get(Rt);
-        return dt2 === void 0 ? (dt2 = Js(T, N5, V12), mt.programVariants.set(Rt, dt2)) : (mt.currentProgram = dt2, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt2;
+        return dt2 === void 0 ? (dt2 = Js(T, N5, V14), mt.programVariants.set(Rt, dt2)) : (mt.currentProgram = dt2, mt.uniformsList = null, mt.outputColorSpace = O, mt.toneMapping = z), dt2;
       }
       function fd(T) {
         if (T.uniformsList === null) {
@@ -14876,16 +14876,16 @@ void main() {
         return T.uniformsList;
       }
       function pd(T, N5) {
-        let V12 = Bt.get(T);
-        V12.outputColorSpace = N5.outputColorSpace, V12.batching = N5.batching, V12.batchingColor = N5.batchingColor, V12.instancing = N5.instancing, V12.instancingColor = N5.instancingColor, V12.instancingMorph = N5.instancingMorph, V12.skinning = N5.skinning, V12.morphTargets = N5.morphTargets, V12.morphNormals = N5.morphNormals, V12.morphColors = N5.morphColors, V12.morphTargetsCount = N5.morphTargetsCount, V12.numClippingPlanes = N5.numClippingPlanes, V12.numIntersection = N5.numClipIntersection, V12.vertexAlphas = N5.vertexAlphas, V12.vertexTangents = N5.vertexTangents, V12.toneMapping = N5.toneMapping;
+        let V14 = Bt.get(T);
+        V14.outputColorSpace = N5.outputColorSpace, V14.batching = N5.batching, V14.batchingColor = N5.batchingColor, V14.instancing = N5.instancing, V14.instancingColor = N5.instancingColor, V14.instancingMorph = N5.instancingMorph, V14.skinning = N5.skinning, V14.morphTargets = N5.morphTargets, V14.morphNormals = N5.morphNormals, V14.morphColors = N5.morphColors, V14.morphTargetsCount = N5.morphTargetsCount, V14.numClippingPlanes = N5.numClippingPlanes, V14.numIntersection = N5.numClipIntersection, V14.vertexAlphas = N5.vertexAlphas, V14.vertexTangents = N5.vertexTangents, V14.toneMapping = N5.toneMapping;
       }
-      function dm(T, N5, V12, O, z) {
+      function dm(T, N5, V14, O, z) {
         N5.isScene !== true && (N5 = te), Vt.resetTextureUnits();
-        let mt = N5.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N5.environment : null, dt2 = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V12.attributes.color && V12.attributes.color.itemSize === 4, ie = !!V12.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V12.morphAttributes.position, se = !!V12.morphAttributes.normal, we = !!V12.morphAttributes.color, ge = zn;
+        let mt = N5.fog, Rt = O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial ? N5.environment : null, dt2 = nt === null ? R2.outputColorSpace : nt.isXRRenderTarget === true ? nt.texture.colorSpace : ee.workingColorSpace, Mt = O.isMeshStandardMaterial || O.isMeshLambertMaterial && !O.envMap || O.isMeshPhongMaterial && !O.envMap, Pt = w.get(O.envMap || Rt, Mt), Xt = O.vertexColors === true && !!V14.attributes.color && V14.attributes.color.itemSize === 4, ie = !!V14.attributes.tangent && (!!O.normalMap || O.anisotropy > 0), Ct = !!V14.morphAttributes.position, se = !!V14.morphAttributes.normal, we = !!V14.morphAttributes.color, ge = zn;
         O.toneMapped && (nt === null || nt.isXRRenderTarget === true) && (ge = R2.toneMapping);
-        let pe = V12.morphAttributes.position || V12.morphAttributes.normal || V12.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A3.state.lights;
-        if (at6 === true && (Tt === true || T !== Q2)) {
-          let xe = T === Q2 && O.id === W5;
+        let pe = V14.morphAttributes.position || V14.morphAttributes.normal || V14.morphAttributes.color, Ve = pe !== void 0 ? pe.length : 0, It = Bt.get(O), $e = A3.state.lights;
+        if (at8 === true && (Tt === true || T !== Q2)) {
+          let xe = T === Q2 && O.id === W6;
           J2.setState(O, T, xe);
         }
         let oe = false, Ai = false;
@@ -14893,7 +14893,7 @@ void main() {
         let He = It.currentProgram;
         (oe === true || Ai === true) && (He = Ai === true ? um(O, N5, z, dt2, ge) : Js(O, N5, z), F3 && O.isNodeMaterial && F3.onUpdateProgram(O, He, It));
         let pa = false, ci = false, Ei = false, re = He.getUniforms(), ze = It.uniforms;
-        if (ft2.useProgram(He.program) && (pa = true, ci = true, Ei = true), O.id !== W5 && (W5 = O.id, ci = true), pa || Q2 !== T) {
+        if (ft2.useProgram(He.program) && (pa = true, ci = true, Ei = true), O.id !== W6 && (W6 = O.id, ci = true), pa || Q2 !== T) {
           ft2.buffers.depth.getReversed() && T.reversedDepth !== true && (T._reversedDepth = true, T.updateProjectionMatrix()), re.setValue(U, "projectionMatrix", T.projectionMatrix), re.setValue(U, "viewMatrix", T.matrixWorldInverse);
           let Ue = re.map.cameraPosition;
           Ue !== void 0 && Ue.setValue(U, qt.setFromMatrixPosition(T.matrixWorld)), fe.logarithmicDepthBuffer && re.setValue(U, "logDepthBufFC", 2 / (Math.log(T.far + 1) / Math.LN2)), (O.isMeshPhongMaterial || O.isMeshToonMaterial || O.isMeshLambertMaterial || O.isMeshBasicMaterial || O.isMeshStandardMaterial || O.isShaderMaterial) && re.setValue(U, "isOrthographic", T.isOrthographicCamera === true), Q2 !== T && (Q2 = T, ci = true, Ei = true);
@@ -14904,8 +14904,8 @@ void main() {
           xe && (xe.boneTexture === null && xe.computeBoneTexture(), re.setValue(U, "boneTexture", xe.boneTexture, Vt));
         }
         z.isBatchedMesh && (re.setOptional(U, z, "batchingTexture"), re.setValue(U, "batchingTexture", z._matricesTexture, Vt), re.setOptional(U, z, "batchingIdTexture"), re.setValue(U, "batchingIdTexture", z._indirectTexture, Vt), re.setOptional(U, z, "batchingColorTexture"), z._colorsTexture !== null && re.setValue(U, "batchingColorTexture", z._colorsTexture, Vt));
-        let yn = V12.morphAttributes;
-        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V12, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N5.environment !== null && (ze.envMapIntensity.value = N5.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
+        let yn = V14.morphAttributes;
+        if ((yn.position !== void 0 || yn.normal !== void 0 || yn.color !== void 0) && $4.update(z, V14, He), (ci || It.receiveShadow !== z.receiveShadow) && (It.receiveShadow = z.receiveShadow, re.setValue(U, "receiveShadow", z.receiveShadow)), (O.isMeshStandardMaterial || O.isMeshLambertMaterial || O.isMeshPhongMaterial) && O.envMap === null && N5.environment !== null && (ze.envMapIntensity.value = N5.environmentIntensity), ze.dfgLUT !== void 0 && (ze.dfgLUT.value = WS()), ci) {
           if (re.setValue(U, "toneMappingExposure", R2.toneMappingExposure), It.needsLights && fm(ze, Ei), mt && O.fog === true && ot.refreshFogUniforms(ze, mt), ot.refreshMaterialUniforms(ze, O, vt, Ft, A3.state.transmissionRenderTarget[T.id]), It.needsLights && It.numLightProbeGrids > 0) {
             let xe = y2, Ue = 0;
             for (let Vn of A3.state.lightProbeGridArray) Vn.texture !== null && (xe.textures[Ue] = Vn.texture, xe.min[Ue] = Vn.boundingBox.min, xe.max[Ue] = Vn.boundingBox.max, xe.resolution[Ue] = Vn.resolution, Ue++);
@@ -14935,19 +14935,19 @@ void main() {
         return G;
       }, this.getRenderTarget = function() {
         return nt;
-      }, this.setRenderTargetTextures = function(T, N5, V12) {
+      }, this.setRenderTargetTextures = function(T, N5, V14) {
         let O = Bt.get(T);
-        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N5, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V12, O.__hasExternalTextures = true;
+        O.__autoAllocateDepthBuffer = T.resolveDepthBuffer === false, O.__autoAllocateDepthBuffer === false && (O.__useRenderToTexture = false), Bt.get(T.texture).__webglTexture = N5, Bt.get(T.depthTexture).__webglTexture = O.__autoAllocateDepthBuffer ? void 0 : V14, O.__hasExternalTextures = true;
       }, this.setRenderTargetFramebuffer = function(T, N5) {
-        let V12 = Bt.get(T);
-        V12.__webglFramebuffer = N5, V12.__useDefaultFramebuffer = N5 === void 0;
-      }, this.setRenderTarget = function(T, N5 = 0, V12 = 0) {
-        nt = T, X6 = N5, G = V12;
+        let V14 = Bt.get(T);
+        V14.__webglFramebuffer = N5, V14.__useDefaultFramebuffer = N5 === void 0;
+      }, this.setRenderTarget = function(T, N5 = 0, V14 = 0) {
+        nt = T, X6 = N5, G = V14;
         let O = null, z = false, mt = false;
         if (T) {
           let dt2 = Bt.get(T);
           if (dt2.__useDefaultFramebuffer !== void 0) {
-            ft2.bindFramebuffer(U.FRAMEBUFFER, dt2.__webglFramebuffer), tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest, ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), W5 = -1;
+            ft2.bindFramebuffer(U.FRAMEBUFFER, dt2.__webglFramebuffer), tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest, ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), W6 = -1;
             return;
           } else if (dt2.__webglFramebuffer === void 0) Vt.setupRenderTarget(T);
           else if (dt2.__hasExternalTextures) Vt.rebindTextures(T, Bt.get(T.texture).__webglTexture, Bt.get(T.depthTexture).__webglTexture);
@@ -14961,28 +14961,28 @@ void main() {
           let Mt = T.texture;
           (Mt.isData3DTexture || Mt.isDataArrayTexture || Mt.isCompressedArrayTexture) && (mt = true);
           let Pt = Bt.get(T).__webglFramebuffer;
-          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N5]) ? O = Pt[N5][V12] : O = Pt[N5], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V12] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
+          T.isWebGLCubeRenderTarget ? (Array.isArray(Pt[N5]) ? O = Pt[N5][V14] : O = Pt[N5], z = true) : T.samples > 0 && Vt.useMultisampledRTT(T) === false ? O = Bt.get(T).__webglMultisampledFramebuffer : Array.isArray(Pt) ? O = Pt[V14] : O = Pt, tt.copy(T.viewport), Et.copy(T.scissor), zt = T.scissorTest;
         } else tt.copy(kt).multiplyScalar(vt).floor(), Et.copy(Kt).multiplyScalar(vt).floor(), zt = jt;
-        if (V12 !== 0 && (O = H2), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
+        if (V14 !== 0 && (O = H3), ft2.bindFramebuffer(U.FRAMEBUFFER, O) && ft2.drawBuffers(T, O), ft2.viewport(tt), ft2.scissor(Et), ft2.setScissorTest(zt), z) {
           let dt2 = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N5, dt2.__webglTexture, V12);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + N5, dt2.__webglTexture, V14);
         } else if (mt) {
           let dt2 = N5;
           for (let Mt = 0; Mt < T.textures.length; Mt++) {
             let Pt = Bt.get(T.textures[Mt]);
-            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V12, dt2);
+            U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + Mt, Pt.__webglTexture, V14, dt2);
           }
-        } else if (T !== null && V12 !== 0) {
+        } else if (T !== null && V14 !== 0) {
           let dt2 = Bt.get(T.texture);
-          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt2.__webglTexture, V12);
+          U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, dt2.__webglTexture, V14);
         }
-        W5 = -1;
+        W6 = -1;
       };
       function md(T) {
         let N5 = Bt.get(T);
         return (N5.__readFormat !== T.format || N5.__readType !== T.type) && (N5.__readFormat = T.format, N5.__readType = T.type, N5.__formatReadable = fe.textureFormatReadable(T.format), N5.__typeReadable = fe.textureTypeReadable(T.type)), N5;
       }
-      this.readRenderTargetPixels = function(T, N5, V12, O, z, mt, Rt, dt2 = 0) {
+      this.readRenderTargetPixels = function(T, N5, V14, O, z, mt, Rt, dt2 = 0) {
         if (!(T && T.isWebGLRenderTarget)) {
           Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
           return;
@@ -15002,16 +15002,16 @@ void main() {
               Dt("WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.");
               return;
             }
-            N5 >= 0 && N5 <= T.width - O && V12 >= 0 && V12 <= T.height - z && U.readPixels(N5, V12, O, z, rt.convert(Xt), rt.convert(ie), mt);
+            N5 >= 0 && N5 <= T.width - O && V14 >= 0 && V14 <= T.height - z && U.readPixels(N5, V14, O, z, rt.convert(Xt), rt.convert(ie), mt);
           } finally {
             let Pt = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
             ft2.bindFramebuffer(U.FRAMEBUFFER, Pt);
           }
         }
-      }, this.readRenderTargetPixelsAsync = async function(T, N5, V12, O, z, mt, Rt, dt2 = 0) {
+      }, this.readRenderTargetPixelsAsync = async function(T, N5, V14, O, z, mt, Rt, dt2 = 0) {
         if (!(T && T.isWebGLRenderTarget)) throw new Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
         let Mt = Bt.get(T).__webglFramebuffer;
-        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N5 >= 0 && N5 <= T.width - O && V12 >= 0 && V12 <= T.height - z) {
+        if (T.isWebGLCubeRenderTarget && Rt !== void 0 && (Mt = Mt[Rt], Array.isArray(Mt) && (Mt = Mt[0])), Mt) if (N5 >= 0 && N5 <= T.width - O && V14 >= 0 && V14 <= T.height - z) {
           ft2.bindFramebuffer(U.FRAMEBUFFER, Mt);
           let Pt = T.textures[dt2], Xt = Pt.format, ie = Pt.type;
           T.textures.length > 1 && U.readBuffer(U.COLOR_ATTACHMENT0 + dt2);
@@ -15019,18 +15019,18 @@ void main() {
           if (Ct.__formatReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");
           if (Ct.__typeReadable === false) throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");
           let se = U.createBuffer();
-          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N5, V12, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
+          U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.bufferData(U.PIXEL_PACK_BUFFER, mt.byteLength, U.STREAM_READ), U.readPixels(N5, V14, O, z, rt.convert(Xt), rt.convert(ie), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null);
           let we = nt !== null ? Bt.get(nt).__webglFramebuffer : null;
           ft2.bindFramebuffer(U.FRAMEBUFFER, we);
           let ge = U.fenceSync(U.SYNC_GPU_COMMANDS_COMPLETE, 0);
           return U.flush(), await _p(U, ge, 4), U.bindBuffer(U.PIXEL_PACK_BUFFER, se), U.getBufferSubData(U.PIXEL_PACK_BUFFER, 0, mt), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), U.deleteBuffer(se), U.deleteSync(ge), mt;
         } else throw new Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.");
-      }, this.copyFramebufferToTexture = function(T, N5 = null, V12 = 0) {
-        let O = Math.pow(2, -V12), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N5 !== null ? N5.x : 0, dt2 = N5 !== null ? N5.y : 0;
-        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V12, 0, 0, Rt, dt2, z, mt), ft2.unbindTexture();
-      }, this.copyTextureToTexture = function(T, N5, V12 = null, O = null, z = 0, mt = 0) {
+      }, this.copyFramebufferToTexture = function(T, N5 = null, V14 = 0) {
+        let O = Math.pow(2, -V14), z = Math.floor(T.image.width * O), mt = Math.floor(T.image.height * O), Rt = N5 !== null ? N5.x : 0, dt2 = N5 !== null ? N5.y : 0;
+        Vt.setTexture2D(T, 0), U.copyTexSubImage2D(U.TEXTURE_2D, V14, 0, 0, Rt, dt2, z, mt), ft2.unbindTexture();
+      }, this.copyTextureToTexture = function(T, N5, V14 = null, O = null, z = 0, mt = 0) {
         let Rt, dt2, Mt, Pt, Xt, ie, Ct, se, we, ge = T.isCompressedTexture ? T.mipmaps[mt] : T.image;
-        if (V12 !== null) Rt = V12.max.x - V12.min.x, dt2 = V12.max.y - V12.min.y, Mt = V12.isBox3 ? V12.max.z - V12.min.z : 1, Pt = V12.min.x, Xt = V12.min.y, ie = V12.isBox3 ? V12.min.z : 0;
+        if (V14 !== null) Rt = V14.max.x - V14.min.x, dt2 = V14.max.y - V14.min.y, Mt = V14.isBox3 ? V14.max.z - V14.min.z : 1, Pt = V14.min.x, Xt = V14.min.y, ie = V14.isBox3 ? V14.min.z : 0;
         else {
           let re = Math.pow(2, -z);
           Rt = Math.floor(ge.width * re), dt2 = Math.floor(ge.height * re), T.isDataArrayTexture ? Mt = ge.depth : T.isData3DTexture ? Mt = Math.floor(ge.depth * re) : Mt = 1, Pt = 0, Xt = 0, ie = 0;
@@ -15098,31 +15098,31 @@ void main(){
 void main(){gl_FragColor=vec4(0.);}
 `
   );
-  function ridgeFaces(geometry, centre3, count) {
-    const p = geometry.attributes.position.array, idx = geometry.index.array;
+  function ridgeFaces(geometry2, centre3, count) {
+    const p = geometry2.attributes.position.array, idx = geometry2.index.array;
     const r = Math.hypot(centre3[1], centre3[2]);
     const y2 = -centre3[1] / r, z = -centre3[2] / r;
     const drawn = [];
-    let east10 = 0, west5 = 0;
+    let east11 = 0, west5 = 0;
     for (let k = 0; k < count; k += 3) {
       const a2 = idx[k] * 3, b3 = idx[k + 1] * 3, c3 = idx[k + 2] * 3;
       const bx2 = p[b3] - p[a2], by2 = p[b3 + 1] - p[a2 + 1], bz = p[b3 + 2] - p[a2 + 2];
       const cx2 = p[c3] - p[a2], cy2 = p[c3 + 1] - p[a2 + 1], cz = p[c3 + 2] - p[a2 + 2];
       const nx3 = by2 * cz - bz * cy2, ny2 = bz * cx2 - bx2 * cz, nz = bx2 * cy2 - by2 * cx2;
-      const up9 = ny2 * y2 + nz * z, north10 = Math.abs(ny2 * z - nz * y2);
-      if (up9 < 1e-8) continue;
-      if (Math.abs(nx3) < 0.046 * up9 && north10 < 0.55 * up9) continue;
-      const slope = -nx3 / up9;
-      const drift = 0.046 * north10 / up9;
-      east10 = Math.max(east10, slope + drift);
+      const up10 = ny2 * y2 + nz * z, north10 = Math.abs(ny2 * z - nz * y2);
+      if (up10 < 1e-8) continue;
+      if (Math.abs(nx3) < 0.046 * up10 && north10 < 0.55 * up10) continue;
+      const slope = -nx3 / up10;
+      const drift = 0.046 * north10 / up10;
+      east11 = Math.max(east11, slope + drift);
       west5 = Math.max(west5, drift - slope);
       drawn.push(idx[k], idx[k + 1], idx[k + 2]);
     }
-    return { indices: drawn, east: east10, west: west5 };
+    return { indices: drawn, east: east11, west: west5 };
   }
   function depthView(tile2) {
     const source = tile2.mesh.geometry;
-    const { indices, east: east10, west: west5 } = ridgeFaces(source, tile2.center, tile2.topCount);
+    const { indices, east: east11, west: west5 } = ridgeFaces(source, tile2.center, tile2.topCount);
     if (indices.length === 0) return null;
     const geo = new Yt();
     for (const name of ["position", "aMor1", "aMor2"]) geo.setAttribute(name, source.attributes[name]);
@@ -15144,7 +15144,7 @@ void main(){gl_FragColor=vec4(0.);}
       geo.dispose();
       mat.dispose();
     });
-    return { mesh, east: east10, west: west5 };
+    return { mesh, east: east11, west: west5 };
   }
   var RidgeShade = class {
     constructor() {
@@ -15167,22 +15167,22 @@ void main(){gl_FragColor=vec4(0.);}
       this.reset = false;
       return true;
     }
-    collect(list2, drawn, camera, toward, up9) {
+    collect(list2, drawn, camera, toward, up10) {
       const f3 = this.frustum;
       this.calls = this.triangles = 0;
       f3.setFromProjectionMatrix(this.projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-      const altitude2 = toward.dot(up9);
+      const altitude2 = toward.dot(up10);
       const slope = altitude2 / Math.max(1e-3, Math.abs(toward.x));
       for (const c3 of drawn) {
         if (c3.sea || !c3.topCount || c3.hmax - c3.hmin < 0.13) continue;
         const source = c3.mesh;
         const s31 = source.geometry.boundingSphere;
         if (!s31 || !f3.intersectsSphere(this.sphere.copy(s31).applyMatrix4(source.matrixWorld))) continue;
-        const geometry = source.geometry;
-        let view2 = this.cache.get(geometry);
+        const geometry2 = source.geometry;
+        let view2 = this.cache.get(geometry2);
         if (view2 === void 0) {
           view2 = depthView(c3);
-          this.cache.set(geometry, view2);
+          this.cache.set(geometry2, view2);
         }
         if (!view2) continue;
         if ((toward.x > 0 ? view2.east : view2.west) + 0.028 < slope) continue;
@@ -15260,9 +15260,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     if (start2 !== 21647 || rCount[river] !== 25 || r.rCls[river] !== 18 || r.rHw[river] !== 6.25) return;
     for (const [i, x2, y2] of [[21651, 147926.6, 92221.8], [21652, 147928.4, 92200.65]])
       if (!(Math.hypot(r.x0 + px3[i] - x2, r.y0 + py2[i] - y2, pz[i] - 125.05) < 0.01)) return;
-    for (const [i, cross9] of [[21651, 10], [21652, -10]]) {
-      px3[i] = (px3[19744] + px3[19745]) / 2 - dy3 * cross9;
-      py2[i] = (py2[19744] + py2[19745]) / 2 + dx3 * cross9;
+    for (const [i, cross11] of [[21651, 10], [21652, -10]]) {
+      px3[i] = (px3[19744] + px3[19745]) / 2 - dy3 * cross11;
+      py2[i] = (py2[19744] + py2[19745]) / 2 + dx3 * cross11;
     }
     let s31 = cum[start2];
     for (let j = start2 + 1; j < start2 + rCount[river]; j++) cum[j] = s31 += Math.hypot(px3[j] - px3[j - 1], py2[j] - py2[j - 1]);
@@ -17190,9 +17190,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const cov = e2.slice(p, p + covW * rowB);
     p += covW * rowB;
     p = p + 3 & ~3;
-    let paint7 = null;
+    let paint8 = null;
     if (flags & 1) {
-      paint7 = e2.slice(p, p + covW * rowB);
+      paint8 = e2.slice(p, p + covW * rowB);
       p += covW * rowB;
       p = p + 3 & ~3;
     }
@@ -17230,7 +17230,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       let q = dv2.getUint32(48, true);
       for (let i = 0; i < rN; i++) {
         const fx3 = dv2.getFloat32(q, true), fy2 = dv2.getFloat32(q + 4, true);
-        const W5 = dv2.getUint16(q + 8, true) / 100, F3 = dv2.getUint16(q + 10, true) / 100, D = dv2.getUint16(q + 12, true) / 100;
+        const W6 = dv2.getUint16(q + 8, true) / 100, F3 = dv2.getUint16(q + 10, true) / 100, D = dv2.getUint16(q + 12, true) / 100;
         const mat = dv2.getUint8(q + 14), fl = dv2.getUint8(q + 15), n6 = dv2.getUint16(q + 16, true), sB = dv2.getUint16(q + 18, true) / 100;
         q += 20;
         const P6 = new Float64Array(n6 * 2), cum = new Float64Array(n6);
@@ -17246,7 +17246,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           by1 = Math.max(by1, y2);
         }
         const m2 = D + 0.4;
-        const r = { fx: fx3, fy: fy2, W: W5, F: F3, D, mat, fl, P: P6, cum, sB, bx0: bx0 - m2, by0: by0 - m2, bx1: bx1 + m2, by1: by1 + m2 };
+        const r = { fx: fx3, fy: fy2, W: W6, F: F3, D, mat, fl, P: P6, cum, sB, bx0: bx0 - m2, by0: by0 - m2, bx1: bx1 + m2, by1: by1 + m2 };
         ramps.list.push(r);
         const i0 = clamp(Math.floor(r.bx0 / TSl), 0, 63), i1 = clamp(Math.floor(r.bx1 / TSl), 0, 63);
         const j02 = clamp(Math.floor(r.by0 / TSl), 0, 63), j1 = clamp(Math.floor(r.by1 / TSl), 0, 63);
@@ -17272,7 +17272,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         poles.byTile.get(k).push(i);
       }
     }
-    return { e: e2, dv: dv2, covW, covCell, rowB, cov, paint: paint7, pave, water: water4, tab, kerbs, ramps, poles };
+    return { e: e2, dv: dv2, covW, covCell, rowB, cov, paint: paint8, pave, water: water4, tab, kerbs, ramps, poles };
   }
   function streetsPainted(st, lx2, ly2) {
     const cx2 = Math.floor(lx2 / st.covCell), cy2 = Math.floor(ly2 / st.covCell);
@@ -17935,15 +17935,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const f3 = feet.far[key8];
     let n6 = 0;
     if (!f3 || f3[0] !== oz.length) return 0;
-    feetOf(f3[1], (i, up9) => {
-      oz[i] += Math.round(up9 * 10);
+    feetOf(f3[1], (i, up10) => {
+      oz[i] += Math.round(up10 * 10);
       n6++;
     });
     return n6;
   }
   function skyFeet(count, feet = FEET) {
     const m2 = /* @__PURE__ */ new Map();
-    if (feet.sky[0] === count) feetOf(feet.sky[1], (i, up9) => m2.set(i, up9));
+    if (feet.sky[0] === count) feetOf(feet.sky[1], (i, up10) => m2.set(i, up10));
     return m2;
   }
 
@@ -18026,9 +18026,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const recs = /* @__PURE__ */ new Map(), kept = /* @__PURE__ */ new Map(), under = /* @__PURE__ */ new Map(), tanks = /* @__PURE__ */ new Map(), list2 = [];
     for (let o = 0; o + 8 <= s31.length; o += 8) byRegion2(recs, u16(s31, o), () => /* @__PURE__ */ new Map()).set(u16(s31, o + 4) * 65536 + u16(s31, o + 2), u16(s31, o + 6));
     for (const [k, m2] of [[bytes(KEPT), kept], [bytes(UNDER), under]]) for (let o = 0; o + 4 <= k.length; ) {
-      const at6 = byRegion2(m2, u16(k, o), () => /* @__PURE__ */ new Set()), n6 = u16(k, o + 2);
+      const at8 = byRegion2(m2, u16(k, o), () => /* @__PURE__ */ new Set()), n6 = u16(k, o + 2);
       o += 4;
-      for (let i = 0; i < n6; i++, o += 4) at6.add(u16(k, o + 2) * 65536 + u16(k, o));
+      for (let i = 0; i < n6; i++, o += 4) at8.add(u16(k, o + 2) * 65536 + u16(k, o));
     }
     const t = bytes(TANKS), i8 = (v2) => v2 << 24 >> 24;
     for (let o = 0; o + 16 <= t.length; o += 16) {
@@ -18074,7 +18074,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   function hiddenRecords() {
     const T = tables(), out = T.list.map((e2) => [e2.key, e2.xu, e2.yu]);
-    for (const [key8, m2] of T.recs) for (const [at6, code2] of m2) if (code2 >> 13 === GONE) out.push([key8, at6 % 65536, Math.floor(at6 / 65536)]);
+    for (const [key8, m2] of T.recs) for (const [at8, code2] of m2) if (code2 >> 13 === GONE) out.push([key8, at8 % 65536, Math.floor(at8 / 65536)]);
     for (const k in DOUBLED) for (let i = 0; i < DOUBLED[k].length; i += 2) out.push([+k, DOUBLED[k][i], DOUBLED[k][i + 1]]);
     out.push(...placeRecords());
     return out;
@@ -18092,19 +18092,19 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const n6 = reg.nBld || b3.length / 12 | 0;
     let done = 0;
     for (let i = 0; i < n6; i++) {
-      const o = i * 12, at6 = (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8);
-      if (tk && tk.has(at6)) {
+      const o = i * 12, at8 = (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8);
+      if (tk && tk.has(at8)) {
         b3[o + 8] = b3[o + 8] & 192 | INDUS;
         b3[o + 9] = 1;
         done++;
         continue;
       }
-      if (low && low.has(at6)) {
+      if (low && low.has(at8)) {
         (reg.lower || (reg.lower = /* @__PURE__ */ new Map())).set(i, wallHeight(b3[o + 8] & 15, b3[o + 9] & 63) * 1.25 + 1.5);
         done++;
         continue;
       }
-      const code2 = want && want.get(at6);
+      const code2 = want && want.get(at8);
       if (code2 === void 0) continue;
       done++;
       if (code2 >> 13 === GONE) {
@@ -18160,12 +18160,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       put(e2.x - rx2 * RS4, e2.y - ry2 * RS4, -1);
       put(e2.xu * 0.2, e2.yu * 0.2, -1);
     }
-    for (const [at6, code2] of T.recs.get(key8) || []) {
+    for (const [at8, code2] of T.recs.get(key8) || []) {
       const w = code2 >> 13;
-      if (w !== 3) put(at6 % 65536 * 0.2, Math.floor(at6 / 65536) * 0.2, w === GONE ? -1 : code2);
+      if (w !== 3) put(at8 % 65536 * 0.2, Math.floor(at8 / 65536) * 0.2, w === GONE ? -1 : code2);
     }
-    for (const at6 of T.under.get(key8) || []) put(at6 % 65536 * 0.2, Math.floor(at6 / 65536) * 0.2, -3);
-    for (const at6 of T.kept.get(key8) || []) put(at6 % 65536 * 0.2 - 50, Math.floor(at6 / 65536) * 0.2 - 50, -2);
+    for (const at8 of T.under.get(key8) || []) put(at8 % 65536 * 0.2, Math.floor(at8 / 65536) * 0.2, -3);
+    for (const at8 of T.kept.get(key8) || []) put(at8 % 65536 * 0.2 - 50, Math.floor(at8 / 65536) * 0.2 - 50, -2);
     const find = (x2, y2) => {
       const cx2 = Math.floor(x2 / 4), cy2 = Math.floor(y2 / 4);
       let best = 1.6, v2;
@@ -18215,13 +18215,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const o = 16 + r * 20, find = finder(u8[o + 1] * 28 + u8[o]), b02 = dv2.getUint32(o + 4, true), nb = dv2.getUint32(o + 8, true);
       let xi2 = dv2.getUint32(o + 12, true);
       for (let i = 0; i < nb; i++) {
-        const ob = oB + (b02 + i) * 18, nbx = u8[ob + 14], first = xi2, up9 = feet.get(b02 + i);
+        const ob = oB + (b02 + i) * 18, nbx = u8[ob + 14], first = xi2, up10 = feet.get(b02 + i);
         xi2 += nbx;
-        if (up9) {
-          dv2.setInt16(ob + 4, dv2.getInt16(ob + 4, true) + up9 * 10, true);
+        if (up10) {
+          dv2.setInt16(ob + 4, dv2.getInt16(ob + 4, true) + up10 * 10, true);
           for (let j = 0; j < nbx; j++) {
             const ox2 = oX + (first + j) * 16;
-            dv2.setInt16(ox2 + 4, dv2.getInt16(ox2 + 4, true) + up9 * 10, true);
+            dv2.setInt16(ox2 + 4, dv2.getInt16(ox2 + 4, true) + up10 * 10, true);
           }
         }
         const z = dv2.getInt16(ob + 4, true) / 10;
@@ -18339,8 +18339,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const T = tables(), key8 = ry2 * 28 + rx2, want = T.recs.get(key8), tk = T.tanks.get(key8), n6 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength).getUint32(4, true);
     let done = 0;
     for (let i = 0; i < n6 && (want || tk); i++) {
-      const o = 8 + i * 8, at6 = (u8[o + 2] | u8[o + 3] << 8) * 65536 + (u8[o] | u8[o + 1] << 8);
-      const code2 = want && want.get(at6), gone = tk && tk.has(at6) || code2 !== void 0 && code2 >> 13 === GONE;
+      const o = 8 + i * 8, at8 = (u8[o + 2] | u8[o + 3] << 8) * 65536 + (u8[o] | u8[o + 1] << 8);
+      const code2 = want && want.get(at8), gone = tk && tk.has(at8) || code2 !== void 0 && code2 >> 13 === GONE;
       if (!gone && code2 === void 0) continue;
       const lev = gone ? 0 : code2 >> 7 & 63, c3 = code2 & 15, most = gone || c3 === GARAGE || c3 === BARN ? 0 : 5 * lev;
       if (gone || code2 >> 13 === RESET) u8[o + 4] = gone ? 0 : Math.min(u8[o + 4], Math.round(wallHeight(c3, lev)));
@@ -18454,18 +18454,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function dressBlocks(reg, world2) {
     const n6 = reg.nBld || 0, b3 = reg.b, out = reg.blockRec = new Uint8Array(n6);
     if (!n6 || !reg.bCell) return out;
-    const cells = reg.cells, off = reg.bCell, fac = reg.fac, wall3 = reg.wall, key8 = reg.ry * 28 + reg.rx;
+    const cells2 = reg.cells, off = reg.bCell, fac = reg.fac, wall3 = reg.wall, key8 = reg.ry * 28 + reg.rx;
     const twice2 = (o) => isDoubled(key8, b3[o] | b3[o + 1] << 8, b3[o + 2] | b3[o + 3] << 8);
-    const W5 = new Float32Array(n6), D = new Float32Array(n6);
+    const W6 = new Float32Array(n6), D = new Float32Array(n6);
     for (let i = 0, o = 0; i < n6; i++, o += 12) {
       const p = b3[o + 4] / 16, q = b3[o + 5] / 16;
-      W5[i] = p * p;
+      W6[i] = p * p;
       D[i] = q * q;
     }
-    for (let cy2 = 0; cy2 < cells; cy2++) for (let cx2 = 0; cx2 < cells; cx2++) {
-      const c3 = cy2 * cells + cx2;
+    for (let cy2 = 0; cy2 < cells2; cy2++) for (let cx2 = 0; cx2 < cells2; cx2++) {
+      const c3 = cy2 * cells2 + cx2;
       for (let i = off[c3]; i < off[c3 + 1]; i++) {
-        const o = i * 12, cls = b3[o + 8] & 15, lev = b3[o + 9] & 63, clad = b3[o + 10] & 7, w = W5[i], d2 = D[i];
+        const o = i * 12, cls = b3[o + 8] & 15, lev = b3[o + 9] & 63, clad = b3[o + 10] & 7, w = W6[i], d2 = D[i];
         if (cls !== COMM2 && cls !== APART && cls !== RETAIL || lev < 2 || lev > 7) continue;
         if (cls === APART ? clad !== BRICK && clad !== CONCRETE && clad !== STUCCO || lev < 3 || w * d2 < 110 || w * d2 > 1700 : clad === 3 || clad === 4 || clad === 7 || w * d2 < 45 || w * d2 > (cls === COMM2 ? 2600 : 1500)) continue;
         const hq = b3[o + 7] / 16;
@@ -18474,12 +18474,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (wood3 && (b3[o + 8] >> 4 & 3) !== 0) continue;
         const x2 = (b3[o] | b3[o + 1] << 8) * 0.2, y2 = (b3[o + 2] | b3[o + 3] << 8) * 0.2, a2 = b3[o + 6] / 256 * Math.PI, ca5 = Math.cos(a2), sa5 = Math.sin(a2), r = Math.hypot(w, d2) / 2;
         let touch = 0, near2 = 0, shops = 0;
-        for (let j = Math.max(0, cy2 - 1); j <= Math.min(cells - 1, cy2 + 1); j++) {
-          const row = j * cells;
-          for (let q = off[row + Math.max(0, cx2 - 1)]; q < off[row + Math.min(cells - 1, cx2 + 1) + 1]; q++) {
+        for (let j = Math.max(0, cy2 - 1); j <= Math.min(cells2 - 1, cy2 + 1); j++) {
+          const row = j * cells2;
+          for (let q = off[row + Math.max(0, cx2 - 1)]; q < off[row + Math.min(cells2 - 1, cx2 + 1) + 1]; q++) {
             const s31 = q * 12, dx3 = (b3[s31] | b3[s31 + 1] << 8) * 0.2 - x2, dy3 = (b3[s31 + 2] | b3[s31 + 3] << 8) * 0.2 - y2;
             if (dx3 > 90 || dx3 < -90 || dy3 > 90 || dy3 < -90 || q === i) continue;
-            const w2 = W5[q], d22 = D[q], R2 = r + (w2 + d22) / 2 + 6, k = b3[s31 + 8] & 15;
+            const w2 = W6[q], d22 = D[q], R2 = r + (w2 + d22) / 2 + 6, k = b3[s31 + 8] & 15;
             if (dx3 * dx3 + dy3 * dy3 > R2 * R2 || w2 * d22 < 50 || k === GARAGE2 || k === CANOPY || twice2(s31)) continue;
             const t = b3[s31 + 6] / 256 * Math.PI - a2, ct = Math.abs(Math.cos(t)), st = Math.abs(Math.sin(t));
             const gap3 = Math.max(Math.abs(dx3 * ca5 + dy3 * sa5) - (w + w2 * ct + d22 * st) / 2, Math.abs(dy3 * ca5 - dx3 * sa5) - (d2 + w2 * st + d22 * ct) / 2);
@@ -18666,11 +18666,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var list = null;
   function bankWalls() {
     if (list) return list;
-    const s31 = atob(BANKS), at6 = (i) => s31.charCodeAt(i), i8 = (i) => at6(i) << 24 >> 24;
+    const s31 = atob(BANKS), at8 = (i) => s31.charCodeAt(i), i8 = (i) => at8(i) << 24 >> 24;
     list = [];
     for (let i = 0; i < s31.length; ) {
-      const c3 = at6(i), k = at6(i + 1), p = [];
-      let x2 = at6(i + 2) | at6(i + 3) << 8 | at6(i + 4) << 16, y2 = at6(i + 5) | at6(i + 6) << 8 | at6(i + 7) << 16, f3 = (at6(i + 8) | at6(i + 9) << 8) / 2, t = (at6(i + 10) | at6(i + 11) << 8) / 2;
+      const c3 = at8(i), k = at8(i + 1), p = [];
+      let x2 = at8(i + 2) | at8(i + 3) << 8 | at8(i + 4) << 16, y2 = at8(i + 5) | at8(i + 6) << 8 | at8(i + 7) << 16, f3 = (at8(i + 8) | at8(i + 9) << 8) / 2, t = (at8(i + 10) | at8(i + 11) << 8) / 2;
       p.push([x2 / 10, y2 / 10, f3 / 10 - 100, t / 10 - 100]);
       i += 12;
       for (let q = 1; q < c3; q++, i += 4) {
@@ -18803,10 +18803,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         count[i] = n6;
         continue;
       }
-      let vx2 = px3[a2 + 1] - px3[a2], vy2 = py2[a2 + 1] - py2[a2], V12 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
-      if (V12 >= 0.05) {
-        vx2 /= V12;
-        vy2 /= V12;
+      let vx2 = px3[a2 + 1] - px3[a2], vy2 = py2[a2 + 1] - py2[a2], V14 = Math.sqrt(vx2 * vx2 + vy2 * vy2), g02 = 0, before = 0;
+      if (V14 >= 0.05) {
+        vx2 /= V14;
+        vy2 /= V14;
       }
       for (let q = a2; q < z; q++) {
         if (N5 + z - q + 20 > cap5) {
@@ -18820,7 +18820,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           A3 = longer(A3, cap5);
           B3 = longer(B3, cap5);
         }
-        const x02 = px3[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V12;
+        const x02 = px3[q], y02 = py2[q], z02 = pz[q], c02 = cum[q], dz = pz[q + 1] - z02, dc2 = cum[q + 1] - c02, cx2 = vx2, cy2 = vy2, L2 = V14;
         X6[N5] = x02;
         Y6[N5] = y02;
         Z2[N5] = z02;
@@ -18829,10 +18829,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (q + 1 < z) {
           vx2 = px3[q + 2] - px3[q + 1];
           vy2 = py2[q + 2] - py2[q + 1];
-          V12 = Math.sqrt(vx2 * vx2 + vy2 * vy2);
-          if (V12 >= 0.05) {
-            vx2 /= V12;
-            vy2 /= V12;
+          V14 = Math.sqrt(vx2 * vx2 + vy2 * vy2);
+          if (V14 >= 0.05) {
+            vx2 /= V14;
+            vy2 /= V14;
           }
         }
         if (L2 < 0.05) {
@@ -18854,10 +18854,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
             after = ul[r];
             t1 = can[r >> 1] ? leaves(cx2, cy2, L2, ux2[r], uy2[r], after, cx2, cy2) : (cx2 * uy2[r] - cy2 * ux2[r]) / (cx2 * ux2[r] + cy2 * uy2[r]);
           }
-        } else if (V12 >= 0.05 && cx2 * vx2 + cy2 * vy2 > CORNER) {
-          after = V12;
-          t1 = leaves(cx2, cy2, L2, vx2, vy2, V12, cx2, cy2);
-          then2 = leaves(cx2, cy2, L2, vx2, vy2, V12, vx2, vy2);
+        } else if (V14 >= 0.05 && cx2 * vx2 + cy2 * vy2 > CORNER) {
+          after = V14;
+          t1 = leaves(cx2, cy2, L2, vx2, vy2, V14, cx2, cy2);
+          then2 = leaves(cx2, cy2, L2, vx2, vy2, V14, vx2, vy2);
         }
         const t02 = g02, was = before, s0 = Math.abs(t02), s1 = Math.abs(t1);
         g02 = then2;
@@ -19345,8 +19345,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function parseRegion(buf, rx2, ry2) {
     const dv2 = new DataView(buf);
     if (dv2.getUint32(0, true) !== 844254799) throw new Error("bad region file");
-    const nR = dv2.getUint32(4, true), nP = dv2.getUint32(8, true), nB = dv2.getUint32(12, true), cells = dv2.getUint32(16, true);
-    const reg = { rx: rx2, ry: ry2, x0: rx2 * RS5, y0: ry2 * RS5, nRoads: nR, nPts: nP, nBld: nB, cells, used: 0 };
+    const nR = dv2.getUint32(4, true), nP = dv2.getUint32(8, true), nB = dv2.getUint32(12, true), cells2 = dv2.getUint32(16, true);
+    const reg = { rx: rx2, ry: ry2, x0: rx2 * RS5, y0: ry2 * RS5, nRoads: nR, nPts: nP, nBld: nB, cells: cells2, used: 0 };
     const rStart = reg.rStart = new Int32Array(nR), rCount = reg.rCount = new Int32Array(nR);
     reg.rCls = new Uint8Array(nR);
     reg.rLanes = new Uint8Array(nR);
@@ -19416,7 +19416,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       nTun++;
     }
     reg.nTun = nTun;
-    const nc2 = cells * cells + 1;
+    const nc2 = cells2 * cells2 + 1;
     reg.bCell = new Uint32Array(buf.slice(p, p + nc2 * 4));
     p += nc2 * 4;
     reg.b = new Uint8Array(buf.slice(p, p + nB * 12));
@@ -19450,12 +19450,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     curveRoads(reg);
     ({ px: px3, py: py2, pz } = reg);
     const gw = reg.gw = Math.ceil((RS5 + 2 * RM) / RCELL);
-    const counts = new Int32Array(gw * gw + 1), at6 = (v2) => Math.min(gw - 1, Math.max(0, Math.floor((v2 + RM) / RCELL)));
+    const counts = new Int32Array(gw * gw + 1), at8 = (v2) => Math.min(gw - 1, Math.max(0, Math.floor((v2 + RM) / RCELL)));
     const nS2 = px3.length, bx0 = new Uint8Array(nS2), bx1 = new Uint8Array(nS2), by0 = new Uint8Array(nS2), by1 = new Uint8Array(nS2);
     for (let i = 0; i < nR; i++) {
       for (let q = rStart[i], z = q + rCount[i] - 1; q < z; q++) {
         const ax3 = px3[q], ay2 = py2[q], bx2 = px3[q + 1], by2 = py2[q + 1];
-        const x02 = bx0[q] = at6((ax3 < bx2 ? ax3 : bx2) - RREG), x1 = bx1[q] = at6((ax3 > bx2 ? ax3 : bx2) + RREG), y02 = by0[q] = at6((ay2 < by2 ? ay2 : by2) - RREG), y1 = by1[q] = at6((ay2 > by2 ? ay2 : by2) + RREG);
+        const x02 = bx0[q] = at8((ax3 < bx2 ? ax3 : bx2) - RREG), x1 = bx1[q] = at8((ax3 > bx2 ? ax3 : bx2) + RREG), y02 = by0[q] = at8((ay2 < by2 ? ay2 : by2) - RREG), y1 = by1[q] = at8((ay2 > by2 ? ay2 : by2) + RREG);
         for (let y2 = y02; y2 <= y1; y2++) for (let c3 = y2 * gw + x02 + 1, e2 = y2 * gw + x1 + 1; c3 <= e2; c3++) counts[c3]++;
       }
     }
@@ -19542,7 +19542,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       return pz[w[w.length - 2]];
     };
-    const reach3 = (w, sg, ri2, maxD, open) => {
+    const reach4 = (w, sg, ri2, maxD, open) => {
       const n7 = w.length / 2, last = rCount[ri2] - 1;
       for (let k = 1; k < n7; k++) {
         const q = w[2 * k], d2 = w[2 * k + 1];
@@ -19568,7 +19568,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const z02 = pz[q], zt = zAt(wT, PORTAL_REF), zg2 = zAt(wG, PORTAL_REF);
         const sg = z02 - zt > PORTAL_TOL && z02 - zg2 > PORTAL_TOL ? 1 : zt - z02 > PORTAL_TOL && zg2 - z02 > PORTAL_TOL ? -1 : 0;
         if (!sg) continue;
-        const rT = reach3(wT, sg, i, PORTAL_IN, true), rG = reach3(wG, sg, g, PORTAL_OUT, false);
+        const rT = reach4(wT, sg, i, PORTAL_IN, true), rG = reach4(wG, sg, g, PORTAL_OUT, false);
         if (!rT || !rG) continue;
         const [eT, zT, nT] = rT, [eG, zG, nG] = rG;
         const line9 = (u) => zG + (zT - zG) * (u + eG) / (eT + eG), dz0 = line9(0) - z02;
@@ -19820,10 +19820,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const N5 = laneCounts(reg), st = N5[ri2 * 4];
     if (st !== 1 && st !== 2) return o;
     if (!reg.endWay) endHw(reg);
-    const W5 = reg.endWay, a2 = reg.rStart[ri2], L2 = reg.cum[a2 + reg.rCount[ri2] - 1] - reg.cum[a2], T = Math.min(40, 0.45 * L2);
+    const W6 = reg.endWay, a2 = reg.rStart[ri2], L2 = reg.cum[a2 + reg.rCount[ri2] - 1] - reg.cum[a2], T = Math.min(40, 0.45 * L2);
     let known = o.b > 0, r02 = o.r, l02 = o.l;
     for (let e2 = 0; e2 < 2; e2++) {
-      const rj = W5[ri2 * 2 + e2], d2 = e2 ? L2 - s31 : s31;
+      const rj = W6[ri2 * 2 + e2], d2 = e2 ? L2 - s31 : s31;
       if (rj < 0 || d2 >= T || N5[rj * 4] !== st) continue;
       const same = e2 !== joinEnd(reg, ri2, e2, rj);
       if (st === 2 && !same) continue;
@@ -20219,9 +20219,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     o[3] = 0;
     if (st !== 1 && st !== 2) return o;
     if (!reg.endWay) endHw(reg);
-    const W5 = reg.endWay, a2 = reg.rStart[ri2], L2 = reg.cum[a2 + reg.rCount[ri2] - 1] - reg.cum[a2], T = Math.min(40, 0.45 * L2);
+    const W6 = reg.endWay, a2 = reg.rStart[ri2], L2 = reg.cum[a2 + reg.rCount[ri2] - 1] - reg.cum[a2], T = Math.min(40, 0.45 * L2);
     for (let e2 = 0; e2 < 2; e2++) {
-      const rj = W5[ri2 * 2 + e2], d2 = e2 ? L2 - s31 : s31;
+      const rj = W6[ri2 * 2 + e2], d2 = e2 ? L2 - s31 : s31;
       if (rj < 0 || d2 >= T || N5[rj * 4] !== st) continue;
       const same = e2 !== joinEnd(reg, ri2, e2, rj);
       const fj = N5[rj * 4 + (same ? 1 : 2)], bj = N5[rj * 4 + (same ? 2 : 1)], cj = N5[rj * 4 + 3];
@@ -20363,7 +20363,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function endHw(reg) {
     if (reg.endHw) return reg.endHw;
     const n6 = reg.nRoads, E2 = new Float32Array(n6 * 2).fill(NaN), px3 = reg.px, py2 = reg.py, rStart = reg.rStart, rCount = reg.rCount;
-    const W5 = reg.endWay = new Int32Array(n6 * 2).fill(-1), past = reg.endPast = new Uint8Array(n6 * 2);
+    const W6 = reg.endWay = new Int32Array(n6 * 2).fill(-1), past = reg.endPast = new Uint8Array(n6 * 2);
     const G = /* @__PURE__ */ new Map(), key8 = (x2, y2) => Math.floor(x2) * 1e5 + Math.floor(y2);
     const ok = (ri2) => reg.rCls[ri2] <= 13 && rCount[ri2] >= 2 && !reg.rTun[ri2], link = (ri2) => reg.rCls[ri2] < 10 && !!(reg.rCls[ri2] & 1);
     for (let ri2 = 0; ri2 < n6; ri2++) {
@@ -20408,7 +20408,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (a2[0] * b3[0] + a2[1] * b3[1] >= (many ? 0.94 : 0.82)) {
           if (many) past[ri2 * 2 + e2] = 1;
           E2[ri2 * 2 + e2] = reg.rHw[rj];
-          W5[ri2 * 2 + e2] = rj;
+          W6[ri2 * 2 + e2] = rj;
         }
       }
     }
@@ -20427,7 +20427,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   }
   function junctions(reg) {
     if (reg.junctions) return reg.junctions;
-    const { px: px3, py: py2, cum, rStart: st, rCount: cnt, segR } = reg, at6 = /* @__PURE__ */ new Map(), q = [0, 0, 0, 0];
+    const { px: px3, py: py2, cum, rStart: st, rCount: cnt, segR } = reg, at8 = /* @__PURE__ */ new Map(), q = [0, 0, 0, 0];
     const street = (r) => reg.rCls[r] <= 13 && cnt[r] > 1 && !(reg.rFlags[r] & 6) && !reg.rEnd[r] && !reg.rTun[r];
     const near2 = (x2, y2) => {
       if (!reg.gstart) return Array.from({ length: segR.length }, (_, i) => i);
@@ -20436,7 +20436,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     };
     for (let r = 0; r < reg.nRoads; r++) if (street(r)) for (const i of [st[r], st[r] + cnt[r] - 1]) {
       const x2 = px3[i], y2 = py2[i], key8 = Math.round(x2 * 2 + 4096) * 65536 + Math.round(y2 * 2 + 4096);
-      if (at6.has(key8)) continue;
+      if (at8.has(key8)) continue;
       const best = /* @__PURE__ */ new Map();
       for (const p of near2(x2, y2)) {
         const w = segR[p], last = st[w] + cnt[w] - 1;
@@ -20452,18 +20452,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const l = Math.hypot(q[0] - x2, q[1] - y2);
         if (l > 0.5) arms2.push([w, S2, to2, (q[0] - x2) / l, (q[1] - y2) / l]);
       }
-      if (arms2.length > 1) at6.set(key8, { x: x2, y: y2, arms: arms2 });
+      if (arms2.length > 1) at8.set(key8, { x: x2, y: y2, arms: arms2 });
     }
-    return reg.junctions = [...at6.values()];
+    return reg.junctions = [...at8.values()];
   }
   var PART = 45;
   var PAIR = 2 ** 24;
   function partings(reg) {
     if (reg.partings) return reg.partings;
     const out = reg.partings = /* @__PURE__ */ new Map();
-    for (const { x: x2, y: y2, arms: H2 } of junctions(reg)) for (let a2 = 0; a2 < H2.length; a2++) for (let b3 = a2 + 1; b3 < H2.length; b3++) {
-      if (H2[a2][0] === H2[b3][0] || Math.max(reg.rCls[H2[a2][0]], reg.rCls[H2[b3][0]]) > 12 || (reg.rFlags[H2[a2][0]] | reg.rFlags[H2[b3][0]]) & 1 || H2[a2][3] * H2[b3][3] + H2[a2][4] * H2[b3][4] < 0.866) continue;
-      const k = Math.min(H2[a2][0], H2[b3][0]) * PAIR + Math.max(H2[a2][0], H2[b3][0]);
+    for (const { x: x2, y: y2, arms: H3 } of junctions(reg)) for (let a2 = 0; a2 < H3.length; a2++) for (let b3 = a2 + 1; b3 < H3.length; b3++) {
+      if (H3[a2][0] === H3[b3][0] || Math.max(reg.rCls[H3[a2][0]], reg.rCls[H3[b3][0]]) > 12 || (reg.rFlags[H3[a2][0]] | reg.rFlags[H3[b3][0]]) & 1 || H3[a2][3] * H3[b3][3] + H3[a2][4] * H3[b3][4] < 0.866) continue;
+      const k = Math.min(H3[a2][0], H3[b3][0]) * PAIR + Math.max(H3[a2][0], H3[b3][0]);
       if (!out.has(k)) out.set(k, []);
       out.get(k).push(x2, y2);
     }
@@ -20691,9 +20691,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const approach2 = find(1, 17, 216690.1, 126914.45, -3.3, 216765.15, 126843.1, 2.85);
     if (approach2 >= 0 && matches(approach2 + 15, 216768.55, 126848.7, 2.5)) {
-      const east10 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
+      const east11 = find(4, 3, 216765.15, 126843.1, 2.85, 216806.65, 126812.6, 2.85);
       const west5 = find(4, 2, 216736.85, 126861.7, 2.95, 216765.15, 126843.1, 2.85);
-      if (east10 >= 0 && west5 >= 0 && matches(east10 + 1, 216790.6, 126825.25, 2.85)) fan(approach2 + 16, approach2, east10, west5);
+      if (east11 >= 0 && west5 >= 0 && matches(east11 + 1, 216790.6, 126825.25, 2.85)) fan(approach2 + 16, approach2, east11, west5);
     }
     const through = find(4, 3, 214583.94, 126940.81, 2.75, 214620.47, 126937.78, 3.8);
     if (through >= 0 && matches(through + 1, 214602.13, 126938.9, 3.3)) {
@@ -20763,11 +20763,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let q = branch2; q < end2; q++) pz[q] = mix(z, pz[end2], (cum[q] - cum[branch2]) / (cum[end2] - cum[branch2]));
       }
       const north10 = find(6, 12, 216664.2, 126980.1, 4.25, 216733.1, 127095.5, 4.45);
-      const cross9 = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
-      if (north10 >= 0 && cross9 >= 0 && matches(ramp4 + 2, 216674.45, 126951.05, 2.5) && matches(ramp4 + 6, 216661.55, 126972.95, 3.85) && matches(cross9 + 8, 216672.7, 126973.95, 5.65) && matches(cross9 + 9, 216645.18, 126993.82, 6.4) && matches(north10 + 1, 216674, 126998.65, 5.3)) {
-        const a2 = ramp4 + 1, b3 = ramp4 + 7, z = project4(b3, cross9 + 8);
+      const cross11 = find(4, 13, 216838.7, 126855.85, 2.7, 216590.15, 127033.55, 5.85);
+      if (north10 >= 0 && cross11 >= 0 && matches(ramp4 + 2, 216674.45, 126951.05, 2.5) && matches(ramp4 + 6, 216661.55, 126972.95, 3.85) && matches(cross11 + 8, 216672.7, 126973.95, 5.65) && matches(cross11 + 9, 216645.18, 126993.82, 6.4) && matches(north10 + 1, 216674, 126998.65, 5.3)) {
+        const a2 = ramp4 + 1, b3 = ramp4 + 7, z = project4(b3, cross11 + 8);
         const run = cum[b3] - cum[b3 - 1];
-        const grade = (pz[cross9 + 9] - pz[cross9 + 8]) / (cum[cross9 + 9] - cum[cross9 + 8]);
+        const grade = (pz[cross11 + 9] - pz[cross11 + 8]) / (cum[cross11 + 9] - cum[cross11 + 8]);
         const crest = z - 0.5 * (pz[b3] - pz[b3 - 1] + grade * run);
         for (let q = a2 + 1; q < b3; q++) pz[q] = mix(pz[a2], crest, (cum[q] - cum[a2]) / (cum[b3 - 1] - cum[a2]));
         pz[b3] = z;
@@ -20892,18 +20892,18 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     const range3 = Math.hypot(x2 - group.x, y2 - group.y);
     if (range3 >= 20) return z;
     const reg = nr2.reg, p = world2._fanPoint ?? (world2._fanPoint = {});
-    let H2 = 0, W5 = 0, count = 0;
+    let H3 = 0, W6 = 0, count = 0;
     for (const i of group.roads) {
       const d2 = world2.wayAt(reg, i, x2, y2, p);
       if (d2 >= p.hw + 4) continue;
       if (d2 < 1e-5) return p.z;
       const w = (1 - smoothstep(-0.5, 4, d2 - p.hw)) * (p.hw / d2) ** 2;
-      H2 += p.z * w;
-      W5 += w;
+      H3 += p.z * w;
+      W6 += w;
       count++;
     }
-    if (count < 2 || W5 < 1e-9) return z;
-    return mix(z, H2 / W5, (1 - smoothstep(15, 20, range3)) * (1 - smoothstep(0.6, 2, nr2.d - nr2.hw)));
+    if (count < 2 || W6 < 1e-9) return z;
+    return mix(z, H3 / W6, (1 - smoothstep(15, 20, range3)) * (1 - smoothstep(0.6, 2, nr2.d - nr2.hw)));
   }
   function highwayBed(reg, lx2, ly2, main, scratch2) {
     const { px: px3, py: py2, pz, rHw, rCls, rEnd, rTun, segR, gitems, gstart, gw } = reg;
@@ -21040,7 +21040,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [220830.64, 143966.91, 36.04, 41.14],
       [220837.88, 143976.61, 36.36, 41.15]
     ];
-    const east10 = [
+    const east11 = [
       [220776.6, 143877.97, 35.91, 41.14],
       [220778.86, 143879.2, 35.94, 41.12],
       [220781.47, 143882.35, 35.92, 41.12],
@@ -21071,16 +21071,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       [220858.93, 143969.72, 36.78, 41.2]
     ];
     const joined = list2.map((w) => {
-      if (w === south6) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east10[0]]) };
+      if (w === south6) return { ...w, p: w.p.slice(0, 44).concat([[220774.03, 143876.21, 35.97, 41.48], east11[0]]) };
       return w;
     });
-    return joined.concat([{ p: west5, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east10, s: -1, m: 0, c: 0.28, src: "cut" }]);
+    return joined.concat([{ p: west5, s: 1, m: 0, c: 0.28, src: "cut" }, { p: east11, s: -1, m: 0, c: 0.28, src: "cut" }]);
   }
   function huntsLevel(x2, y2, level3, pool) {
     if (!(pool > 0) || level3 <= pool || x2 < 134900 || x2 > 135600 || y2 < 162e3 || y2 > 162700) return level3;
     const u = x2 - 135245, v2 = y2 - 162350;
-    const along4 = 0.75 * u + 0.66144 * v2, cross9 = 0.75 * v2 - 0.66144 * u;
-    const weight3 = (1 - smoothstep(215, 296, Math.abs(along4))) * (1 - smoothstep(121, 158, Math.abs(cross9)));
+    const along4 = 0.75 * u + 0.66144 * v2, cross11 = 0.75 * v2 - 0.66144 * u;
+    const weight3 = (1 - smoothstep(215, 296, Math.abs(along4))) * (1 - smoothstep(121, 158, Math.abs(cross11)));
     return level3 + (pool - level3) * weight3;
   }
   function huntsApproach(x2, y2, z, grade, lev) {
@@ -21169,17 +21169,17 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       this._nt = { d: 1e9, road: -1, reg: null, z: 0, s: 0, hw: 0, tx: 1, ty: 0, side: 1 };
     }
     baseH(mx2, my2) {
-      const g = this.bg, W5 = this.bw, H2 = this.bh, b3 = this.base;
-      const fx3 = clamp2(mx2 / g, 0, W5 - 1.0001), fy2 = my2 / g;
+      const g = this.bg, W6 = this.bw, H3 = this.bh, b3 = this.base;
+      const fx3 = clamp2(mx2 / g, 0, W6 - 1.0001), fy2 = my2 / g;
       const i = Math.floor(fx3), j = Math.floor(fy2), tx2 = fx3 - i, ty2 = fy2 - j;
       const wx0 = ((-tx2 + 2) * tx2 - 1) * tx2 * 0.5, wx1 = ((3 * tx2 - 5) * tx2 * tx2 + 2) * 0.5, wx2 = ((-3 * tx2 + 4) * tx2 + 1) * tx2 * 0.5, wx3 = (tx2 - 1) * tx2 * tx2 * 0.5;
       const wy0 = ((-ty2 + 2) * ty2 - 1) * ty2 * 0.5, wy1 = ((3 * ty2 - 5) * ty2 * ty2 + 2) * 0.5, wy2 = ((-3 * ty2 + 4) * ty2 + 1) * ty2 * 0.5, wy3 = (ty2 - 1) * ty2 * ty2 * 0.5;
-      const i0 = i > 0 ? i - 1 : 0, i2 = i + 1 < W5 ? i + 1 : W5 - 1, i3 = i + 2 < W5 ? i + 2 : W5 - 1;
+      const i0 = i > 0 ? i - 1 : 0, i2 = i + 1 < W6 ? i + 1 : W6 - 1, i3 = i + 2 < W6 ? i + 2 : W6 - 1;
       let acc = 0;
       for (let k = -1; k <= 2; k++) {
-        let jj = (j + k) % H2;
-        if (jj < 0) jj += H2;
-        const o = jj * W5;
+        let jj = (j + k) % H3;
+        if (jj < 0) jj += H3;
+        const o = jj * W6;
         const row = b3[o + i0] * wx0 + b3[o + i] * wx1 + b3[o + i2] * wx2 + b3[o + i3] * wx3;
         acc += row * (k === -1 ? wy0 : k === 0 ? wy1 : k === 1 ? wy2 : wy3);
       }
@@ -21187,13 +21187,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     levelAt(mx2, my2) {
       if (gardenExtent(mx2, my2) && lagoonDistance(mx2, my2) < 17) return poolLevel;
-      const g = this.lg, W5 = this.lw, H2 = this.lh, b3 = this.level;
-      const fx3 = clamp2(mx2 / g, 0, W5 - 1.0001), fy2 = my2 / g;
+      const g = this.lg, W6 = this.lw, H3 = this.lh, b3 = this.level;
+      const fx3 = clamp2(mx2 / g, 0, W6 - 1.0001), fy2 = my2 / g;
       const i = Math.floor(fx3), j02 = Math.floor(fy2), tx2 = fx3 - i, ty2 = fy2 - j02;
-      let j = j02 % H2;
-      if (j < 0) j += H2;
-      const j1 = (j + 1) % H2;
-      const a2 = b3[j * W5 + i], c3 = b3[j * W5 + i + 1], d2 = b3[j1 * W5 + i], e2 = b3[j1 * W5 + i + 1];
+      let j = j02 % H3;
+      if (j < 0) j += H3;
+      const j1 = (j + 1) % H3;
+      const a2 = b3[j * W6 + i], c3 = b3[j * W6 + i + 1], d2 = b3[j1 * W6 + i], e2 = b3[j1 * W6 + i + 1];
       let L02 = (a2 + (c3 - a2) * tx2 + (d2 - a2) * ty2 + (a2 - c3 - d2 + e2) * tx2 * ty2) * this.hScale - this.hOff;
       if (this.dams) {
         if (mx2 > 134900 && mx2 < 135600) L02 = huntsLevel(mx2, my2, L02, this.huntsPool);
@@ -21216,7 +21216,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         this.dams = null;
         return;
       }
-      const D = [], cells = /* @__PURE__ */ new Map();
+      const D = [], cells2 = /* @__PURE__ */ new Map();
       for (const e2 of list2) {
         if (e2.id === 247781197 && Math.abs(e2.up - 291.91) < 0.02 && Math.abs(e2.x[0] - 135019.76) < 0.1)
           this.huntsPool = e2.up;
@@ -21263,11 +21263,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let cy2 = Math.floor(Math.min(y02, d2.sbox[1]) / DCELL); cy2 <= Math.floor(Math.max(y02 + ny2 * DLAB, d2.sbox[3]) / DCELL); cy2++)
           for (let cx2 = Math.floor(Math.min(x02, d2.sbox[0]) / DCELL); cx2 <= Math.floor(Math.max(x02 + nx3 * DLAB, d2.sbox[2]) / DCELL); cx2++) {
             const k = cy2 * 65536 + cx2;
-            if (!cells.has(k)) cells.set(k, []);
-            cells.get(k).push(i);
+            if (!cells2.has(k)) cells2.set(k, []);
+            cells2.get(k).push(i);
           }
       }
-      this.dams = { D, cells };
+      this.dams = { D, cells: cells2 };
     }
     // the nearest point of dam d's line to (mx, my), into this._dn: dist, side (+1 left of its direction), s along it,
     // the line's direction there
@@ -21320,7 +21320,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // The step a dam makes in the water near (mx, my) (within `reach` of the line where its levels change, over its
     // spillway), for the terrain's grid points to meet (worker.js genChunk, as it meets a retaining wall's face): into
     // this._ds the signed distance from that line (+ downstream) and the normal pointing downstream; null where none
-    _damStep(mx2, my2, reach3) {
+    _damStep(mx2, my2, reach4) {
       const l = this.dams && this.dams.cells.get(Math.floor(wrapY(my2) / DCELL) * 65536 + Math.floor(mx2 / DCELL));
       if (!l) return null;
       const out = this._ds || (this._ds = { sd: 0, nx: 0, ny: 0 });
@@ -21329,7 +21329,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const d2 = this.dams.D[i], o = this._damNear(d2, mx2, wrapY(my2));
         if (!this._damSpill(d2, o.s, 3)) continue;
         const f3 = o.side * d2.sd * o.dist - (-d2.w / 2 + 0.1);
-        if (Math.abs(f3) > reach3 || Math.abs(f3) >= bd2) continue;
+        if (Math.abs(f3) > reach4 || Math.abs(f3) >= bd2) continue;
         bd2 = Math.abs(f3);
         out.sd = f3;
         out.nx = -o.ty * d2.sd;
@@ -21356,7 +21356,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         this.solar = null;
         return;
       }
-      const B3 = [], cells = /* @__PURE__ */ new Map();
+      const B3 = [], cells2 = /* @__PURE__ */ new Map();
       for (const e2 of list2) {
         const rings = [[e2.x, e2.y], ...e2.h || []].map(([X6, Y6]) => [Float64Array.from(X6), Float64Array.from(Y6)]);
         let x02 = 1e18, y02 = 1e18, x1 = -1e18, y1 = -1e18;
@@ -21371,11 +21371,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let cy2 = Math.floor(y02 / DCELL); cy2 <= Math.floor(y1 / DCELL); cy2++)
           for (let cx2 = Math.floor(x02 / DCELL); cx2 <= Math.floor(x1 / DCELL); cx2++) {
             const k = cy2 * 65536 + cx2;
-            if (!cells.has(k)) cells.set(k, []);
-            cells.get(k).push(i);
+            if (!cells2.has(k)) cells2.set(k, []);
+            cells2.get(k).push(i);
           }
       }
-      this.solar = { B: B3, cells };
+      this.solar = { B: B3, cells: cells2 };
     }
     // ---- church steeples and towers (item 70; bake/c67_steeples.py -> data/steeples.json, drawn by steeples.js): each
     // {x, y, g, t, s, a, m, o, id}, indexed by cells of DCELL
@@ -21384,13 +21384,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         this.steeples = null;
         return;
       }
-      const cells = /* @__PURE__ */ new Map();
+      const cells2 = /* @__PURE__ */ new Map();
       list2.forEach((e2, i) => {
         const k = Math.floor(e2.y / DCELL) * 65536 + Math.floor(e2.x / DCELL);
-        if (!cells.has(k)) cells.set(k, []);
-        cells.get(k).push(i);
+        if (!cells2.has(k)) cells2.set(k, []);
+        cells2.get(k).push(i);
       });
-      this.steeples = { L: list2, cells };
+      this.steeples = { L: list2, cells: cells2 };
     }
     // does any dam's step or structure reach into the square (x0, y0, size)?
     damsNear(x02, y02, size4) {
@@ -21410,13 +21410,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     zoneAt(mx2, my2) {
       const d2 = this.zone;
       if (!d2) return -1e9;
-      const W5 = this.zw, H2 = this.zh;
-      const fx3 = clamp2(mx2 / this.zpx - 0.5, 0, W5 - 1.0001), fy2 = my2 / this.zpx - 0.5;
+      const W6 = this.zw, H3 = this.zh;
+      const fx3 = clamp2(mx2 / this.zpx - 0.5, 0, W6 - 1.0001), fy2 = my2 / this.zpx - 0.5;
       const i = Math.floor(fx3), j02 = Math.floor(fy2), tx2 = fx3 - i, ty2 = fy2 - j02;
-      let j = j02 % H2;
-      if (j < 0) j += H2;
-      const j1 = (j + 1) % H2;
-      const a2 = d2[j * W5 + i], c3 = d2[j * W5 + i + 1], e2 = d2[j1 * W5 + i], f3 = d2[j1 * W5 + i + 1];
+      let j = j02 % H3;
+      if (j < 0) j += H3;
+      const j1 = (j + 1) % H3;
+      const a2 = d2[j * W6 + i], c3 = d2[j * W6 + i + 1], e2 = d2[j1 * W6 + i], f3 = d2[j1 * W6 + i + 1];
       const t = (a2 + (c3 - a2) * tx2 + (e2 - a2) * ty2 + (a2 - c3 - e2 + f3) * tx2 * ty2 - 127.5) / 127.5;
       return (t < 0 ? -1 : 1) * t * t * this.zRange;
     }
@@ -21451,13 +21451,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     // the water map's own distance (46 m cells)
     sdfCoarseAt(mx2, my2) {
-      const W5 = this.sw, H2 = this.sh, d2 = this.sdf;
-      const fx3 = clamp2(mx2 / this.spx - 0.5, 0, W5 - 1.0001), fy2 = my2 / this.spx - 0.5;
+      const W6 = this.sw, H3 = this.sh, d2 = this.sdf;
+      const fx3 = clamp2(mx2 / this.spx - 0.5, 0, W6 - 1.0001), fy2 = my2 / this.spx - 0.5;
       const i = Math.floor(fx3), j02 = Math.floor(fy2), tx2 = fx3 - i, ty2 = fy2 - j02;
-      let j = j02 % H2;
-      if (j < 0) j += H2;
-      const j1 = (j + 1) % H2;
-      const a2 = d2[j * W5 + i], c3 = d2[j * W5 + i + 1], e2 = d2[j1 * W5 + i], f3 = d2[j1 * W5 + i + 1];
+      let j = j02 % H3;
+      if (j < 0) j += H3;
+      const j1 = (j + 1) % H3;
+      const a2 = d2[j * W6 + i], c3 = d2[j * W6 + i + 1], e2 = d2[j1 * W6 + i], f3 = d2[j1 * W6 + i + 1];
       const v2 = a2 + (c3 - a2) * tx2 + (e2 - a2) * ty2 + (a2 - c3 - e2 + f3) * tx2 * ty2;
       return (v2 - 127.5) / 127.5 * this.sdfRange;
     }
@@ -21472,13 +21472,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     coverBilinear(mx2, my2, chn, second) {
       const d2 = second ? this.cover2 : this.cover;
       if (!d2) return 0;
-      const W5 = this.cw, H2 = this.ch;
-      const fx3 = clamp2(mx2 / this.cpx - 0.5, 0, W5 - 1.0001), fy2 = my2 / this.cpx - 0.5;
+      const W6 = this.cw, H3 = this.ch;
+      const fx3 = clamp2(mx2 / this.cpx - 0.5, 0, W6 - 1.0001), fy2 = my2 / this.cpx - 0.5;
       const i = Math.floor(fx3), j02 = Math.floor(fy2), tx2 = fx3 - i, ty2 = fy2 - j02;
-      let j = j02 % H2;
-      if (j < 0) j += H2;
-      const j1 = (j + 1) % H2;
-      const a2 = d2[(j * W5 + i) * 4 + chn], c3 = d2[(j * W5 + i + 1) * 4 + chn], e2 = d2[(j1 * W5 + i) * 4 + chn], f3 = d2[(j1 * W5 + i + 1) * 4 + chn];
+      let j = j02 % H3;
+      if (j < 0) j += H3;
+      const j1 = (j + 1) % H3;
+      const a2 = d2[(j * W6 + i) * 4 + chn], c3 = d2[(j * W6 + i + 1) * 4 + chn], e2 = d2[(j1 * W6 + i) * 4 + chn], f3 = d2[(j1 * W6 + i + 1) * 4 + chn];
       return (a2 + (c3 - a2) * tx2 + (e2 - a2) * ty2 + (a2 - c3 - e2 + f3) * tx2 * ty2) / 255;
     }
     // 'urban core' 0..1: built-up land averaged over about a kilometre
@@ -21630,7 +21630,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const room = Math.max(32, e2 - a2);
         K = { room, n: 0, reg: null, li: new Int32Array(room), k: new Int32Array(room * 2), f: new Float64Array(room * 7), ed: new Float64Array(room) };
       }
-      const li = K.li, ed2 = K.ed, f3 = K.f, k = K.k, opening = !!reg.frenchRiver, sqEnd = reg.sqEnd;
+      const li = K.li, ed2 = K.ed, f3 = K.f, k = K.k, opening2 = !!reg.frenchRiver, sqEnd = reg.sqEnd;
       let n6 = 0, emin = 1e9, smin = 1e9;
       for (let q = a2; q < e2; q++) {
         const pi4 = items[q], ri2 = segR[pi4];
@@ -21642,7 +21642,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const ex2 = ux2 - dx3 * t, ey2 = uy2 - dy3 * t, edge9 = over > 0 ? Math.max(Math.abs(ux2 * dy3 - uy2 * dx3) / Math.sqrt(l2) - rHw[ri2], over - this.rimFlat) : Math.sqrt(ex2 * ex2 + ey2 * ey2) - rHw[ri2];
         ed2[n6] = edge9;
         li[n6++] = pi4;
-        if (opening && (ri2 === 253 || ri2 === 1450)) continue;
+        if (opening2 && (ri2 === 253 || ri2 === 1450)) continue;
         if (edge9 < emin) emin = edge9;
         if (edge9 < smin && rCls[ri2] < 14) smin = edge9;
       }
@@ -21672,9 +21672,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const reg = K.reg, lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, f3 = K.f, k = K.k, n6 = K.n;
       let best = 1e9, bq = -1, bt2 = 0, bd2 = 0, bx2 = 0, by2 = 0, bpr = 99, umin = 1e9, firstRoad = -1, shared = false, highway = false;
       let lim = 1e9;
-      const opening = reg.frenchRiver && inGreatOpening(mx2, my2), sqEnd = reg.sqEnd;
+      const opening2 = reg.frenchRiver && inGreatOpening(mx2, my2), sqEnd = reg.sqEnd;
       for (let q = 0, p2 = 0; q < n6; q++, p2 += 7) {
-        if (opening && (k[q * 2] === 253 || k[q * 2] === 1450)) continue;
+        if (opening2 && (k[q * 2] === 253 || k[q * 2] === 1450)) continue;
         const dx4 = f3[p2 + 2], dy4 = f3[p2 + 3], l2 = f3[p2 + 4], hw = f3[p2 + 5], ux2 = lx2 - f3[p2], uy2 = ly2 - f3[p2 + 1];
         let t = l2 > 0 ? (ux2 * dx4 + uy2 * dy4) / l2 : 0, d2;
         const w = lim + hw;
@@ -21908,13 +21908,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         this.landmarks = null;
         return;
       }
-      const cells = /* @__PURE__ */ new Map();
+      const cells2 = /* @__PURE__ */ new Map();
       list2.forEach((e2, i) => {
         const k = Math.floor(e2.y / DCELL) * 65536 + Math.floor(e2.x / DCELL);
-        if (!cells.has(k)) cells.set(k, []);
-        cells.get(k).push(i);
+        if (!cells2.has(k)) cells2.set(k, []);
+        cells2.get(k).push(i);
       });
-      this.landmarks = { L: list2, cells };
+      this.landmarks = { L: list2, cells: cells2 };
     }
     // what a landmark's own records are (bake/c73_landmark_models.py: data/landmarks.json "rec"): [region key, x, y (the
     // record's 0.2 m units), class, cladding, wall colour, roof colour (RGB565), plain], -1 where the record keeps its own;
@@ -21935,16 +21935,16 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (reg && reg.b) dressBlocks(reg, this);
     }
     isPlain(reg, id4) {
-      const H2 = this.plainRecs;
-      if (!H2 || !H2.size || !reg || !reg.b) return false;
+      const H3 = this.plainRecs;
+      if (!H3 || !H3.size || !reg || !reg.b) return false;
       const o = id4 * 12, b3 = reg.b;
-      return H2.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8));
+      return H3.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8));
     }
     isHidden(reg, id4) {
-      const H2 = this.hidden;
-      if (!H2 || !H2.size || !reg || !reg.b) return false;
+      const H3 = this.hidden;
+      if (!H3 || !H3.size || !reg || !reg.b) return false;
       const o = id4 * 12, b3 = reg.b;
-      return H2.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8));
+      return H3.has(regionKey(reg.rx, reg.ry) * 4294967296 + (b3[o + 2] | b3[o + 3] << 8) * 65536 + (b3[o] | b3[o + 1] << 8));
     }
     // the entry for building record id of region reg, or null
     liftOf(reg, id4) {
@@ -22048,7 +22048,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const a2 = ws2[wi2 * 5], b3 = a2 + ws2[wi2 * 5 + 1] - 1;
         ws2[wi2 * 5 + 4] = (ends.get(ekey(X6[a2], Y6[a2])) > 1 ? 1 : 0) + (ends.get(ekey(X6[b3], Y6[b3])) > 1 ? 2 : 0);
       }
-      const cells = /* @__PURE__ */ new Map();
+      const cells2 = /* @__PURE__ */ new Map();
       for (let wi2 = 0; wi2 < ws2.length / 5; wi2++) {
         const a2 = ws2[wi2 * 5], c3 = ws2[wi2 * 5 + 1];
         for (let i = a2; i < a2 + c3 - 1; i++) {
@@ -22056,8 +22056,8 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const cy0 = Math.floor((Math.min(Y6[i], Y6[i + 1]) - WPAD) / WCELL), cy1 = Math.floor((Math.max(Y6[i], Y6[i + 1]) + WPAD) / WCELL);
           for (let cy2 = cy0; cy2 <= cy1; cy2++) for (let cx2 = cx0; cx2 <= cx1; cx2++) {
             const key8 = cy2 * 65536 + cx2;
-            let l = cells.get(key8);
-            if (!l) cells.set(key8, l = []);
+            let l = cells2.get(key8);
+            if (!l) cells2.set(key8, l = []);
             l.push(i);
           }
         }
@@ -22082,7 +22082,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           }
         }
       }
-      this.walls = { X: X6, Y: Y6, F: F3, T, Wi: Wi2, ws: ws2, cells, cap: cap5, cut: cut3, bank, mouth, mouthB, kind, seaCells, n: ws2.length / 5 };
+      this.walls = { X: X6, Y: Y6, F: F3, T, Wi: Wi2, ws: ws2, cells: cells2, cap: cap5, cut: cut3, bank, mouth, mouthB, kind, seaCells, n: ws2.length / 5 };
       this._wl = { d: 0, sd: 0, foot: 0, top: 0, t: 0, i: -1, w: -1, s: 0, m: 0, ux: 1, uy: 0, nx: 0, ny: 1, end: false };
       this._sw = { d: 0, sd: 0, past: 0, land: 0, i: -1, w: -1 };
     }
@@ -22091,13 +22091,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // the point is on the wall's land side (1 behind the wall, easing to 0 over 10 m past its ends and over the last 10 m
     // of SEA_PAD); null if there is none.
     _seaNear(mx2, my2) {
-      const W5 = this.walls;
-      if (!W5 || !W5.seaCells.size) return null;
-      const l = W5.seaCells.get(Math.floor(my2 / WCELL) * 65536 + Math.floor(mx2 / WCELL));
+      const W6 = this.walls;
+      if (!W6 || !W6.seaCells.size) return null;
+      const l = W6.seaCells.get(Math.floor(my2 / WCELL) * 65536 + Math.floor(mx2 / WCELL));
       if (!l) return null;
       let best = 1e9, bi2 = -1, bt2 = 0;
       for (let q = 0; q < l.length; q++) {
-        const i2 = l[q], ax3 = W5.X[i2], ay2 = W5.Y[i2], dx4 = W5.X[i2 + 1] - ax3, dy4 = W5.Y[i2 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
+        const i2 = l[q], ax3 = W6.X[i2], ay2 = W6.Y[i2], dx4 = W6.X[i2 + 1] - ax3, dy4 = W6.Y[i2 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
         let t = l2 > 0 ? ((mx2 - ax3) * dx4 + (my2 - ay2) * dy4) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = mx2 - ax3 - dx4 * t, ey2 = my2 - ay2 - dy4 * t, d2 = ex2 * ex2 + ey2 * ey2;
@@ -22109,13 +22109,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       best = Math.sqrt(best);
       if (bi2 < 0 || best > SEA_PAD) return null;
-      const o = this._sw, i = bi2, wi2 = W5.Wi[i], a2 = W5.ws[wi2 * 5], c3 = W5.ws[wi2 * 5 + 1], jn2 = W5.ws[wi2 * 5 + 4], sg = W5.ws[wi2 * 5 + 2];
-      const dx3 = W5.X[i + 1] - W5.X[i], dy3 = W5.Y[i + 1] - W5.Y[i], len2 = Math.hypot(dx3, dy3) || 1, ux2 = dx3 / len2, uy2 = dy3 / len2;
+      const o = this._sw, i = bi2, wi2 = W6.Wi[i], a2 = W6.ws[wi2 * 5], c3 = W6.ws[wi2 * 5 + 1], jn2 = W6.ws[wi2 * 5 + 4], sg = W6.ws[wi2 * 5 + 2];
+      const dx3 = W6.X[i + 1] - W6.X[i], dy3 = W6.Y[i + 1] - W6.Y[i], len2 = Math.hypot(dx3, dy3) || 1, ux2 = dx3 / len2, uy2 = dy3 / len2;
       o.d = best;
       o.i = i;
       o.w = wi2;
-      o.sd = ((mx2 - W5.X[i]) * -uy2 + (my2 - W5.Y[i]) * ux2) * sg;
-      const along4 = (mx2 - W5.X[i]) * ux2 + (my2 - W5.Y[i]) * uy2;
+      o.sd = ((mx2 - W6.X[i]) * -uy2 + (my2 - W6.Y[i]) * ux2) * sg;
+      const along4 = (mx2 - W6.X[i]) * ux2 + (my2 - W6.Y[i]) * uy2;
       o.past = bt2 <= 0 && i === a2 && !(jn2 & 1) ? Math.max(0, -along4) : bt2 >= 1 && i + 1 === a2 + c3 - 1 && !(jn2 & 2) ? Math.max(0, along4 - len2) : 0;
       o.land = o.sd > 0 ? (1 - smoothstep(0, 10, o.past)) * (1 - smoothstep(SEA_PAD - 10, SEA_PAD, o.sd)) : 0;
       return o;
@@ -22125,15 +22125,15 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     // point, w its wall, s and m the wall's, ux, uy its direction, nx, ny toward the high side, and end (the point is
     // past an end of the wall); null if there is none.  stepped: only walls between two levels.
     _wallNear(mx2, my2, stepped) {
-      const W5 = this.walls;
-      if (!W5) return null;
-      const l = W5.cells.get(Math.floor(my2 / WCELL) * 65536 + Math.floor(mx2 / WCELL));
+      const W6 = this.walls;
+      if (!W6) return null;
+      const l = W6.cells.get(Math.floor(my2 / WCELL) * 65536 + Math.floor(mx2 / WCELL));
       if (!l) return null;
       let best = 1e9, bi2 = -1, bt2 = 0;
       for (let q = 0; q < l.length; q++) {
         const i2 = l[q];
-        if (stepped && !W5.ws[W5.Wi[i2] * 5 + 2]) continue;
-        const ax3 = W5.X[i2], ay2 = W5.Y[i2], dx4 = W5.X[i2 + 1] - ax3, dy4 = W5.Y[i2 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
+        if (stepped && !W6.ws[W6.Wi[i2] * 5 + 2]) continue;
+        const ax3 = W6.X[i2], ay2 = W6.Y[i2], dx4 = W6.X[i2 + 1] - ax3, dy4 = W6.Y[i2 + 1] - ay2, l2 = dx4 * dx4 + dy4 * dy4;
         let t = l2 > 0 ? ((mx2 - ax3) * dx4 + (my2 - ay2) * dy4) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const ex2 = mx2 - ax3 - dx4 * t, ey2 = my2 - ay2 - dy4 * t, d2 = Math.sqrt(ex2 * ex2 + ey2 * ey2);
@@ -22144,22 +22144,22 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         }
       }
       if (bi2 < 0 || best > WPAD) return null;
-      const o = this._wl, i = bi2, wi2 = W5.Wi[i], s31 = W5.ws[wi2 * 5 + 2], a2 = W5.ws[wi2 * 5], c3 = W5.ws[wi2 * 5 + 1], jn2 = W5.ws[wi2 * 5 + 4];
-      const dx3 = W5.X[i + 1] - W5.X[i], dy3 = W5.Y[i + 1] - W5.Y[i], len2 = Math.hypot(dx3, dy3) || 1;
+      const o = this._wl, i = bi2, wi2 = W6.Wi[i], s31 = W6.ws[wi2 * 5 + 2], a2 = W6.ws[wi2 * 5], c3 = W6.ws[wi2 * 5 + 1], jn2 = W6.ws[wi2 * 5 + 4];
+      const dx3 = W6.X[i + 1] - W6.X[i], dy3 = W6.Y[i + 1] - W6.Y[i], len2 = Math.hypot(dx3, dy3) || 1;
       o.ux = dx3 / len2;
       o.uy = dy3 / len2;
       const sg = s31 || 1;
       o.nx = -o.uy * sg;
       o.ny = o.ux * sg;
-      o.sd = (mx2 - W5.X[i]) * o.nx + (my2 - W5.Y[i]) * o.ny;
+      o.sd = (mx2 - W6.X[i]) * o.nx + (my2 - W6.Y[i]) * o.ny;
       o.d = best;
       o.t = bt2;
       o.i = i;
       o.w = wi2;
       o.s = s31;
-      o.m = W5.ws[wi2 * 5 + 3];
-      o.foot = W5.F[i] + (W5.F[i + 1] - W5.F[i]) * bt2;
-      o.top = W5.T[i] + (W5.T[i + 1] - W5.T[i]) * bt2;
+      o.m = W6.ws[wi2 * 5 + 3];
+      o.foot = W6.F[i] + (W6.F[i + 1] - W6.F[i]) * bt2;
+      o.top = W6.T[i] + (W6.T[i + 1] - W6.T[i]) * bt2;
       o.end = bt2 <= 0 && i === a2 && !(jn2 & 1) || bt2 >= 1 && i + 1 === a2 + c3 - 1 && !(jn2 & 2);
       return o;
     }
@@ -22456,7 +22456,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         a2 = reg.gstart[c3];
         e2 = reg.gstart[c3 + 1];
       }
-      const mine = nr2.road, hwA = nr2.hw, wetA = rCls[mine] > 17, W5 = this.walls, sqEnd = reg.sqEnd;
+      const mine = nr2.road, hwA = nr2.hw, wetA = rCls[mine] > 17, W6 = this.walls, sqEnd = reg.sqEnd;
       let best = 0, hB = 0;
       for (let q = a2; q < e2; q++) {
         const pi4 = li[q], ri2 = segR[pi4], cl = rCls[ri2], wet = cl === 18 || cl === 19;
@@ -22474,7 +22474,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         if (w <= 0) continue;
         const om2 = w / Math.max(ed2 - 0.6, 0.02) * Math.max(other, 1 - wgt);
         if (om2 <= best) continue;
-        if (wl2 && !wl2.end && ((qx2 + reg.x0 - W5.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W5.Y[wl2.i]) * wl2.ny) * wl2.sd < 0) continue;
+        if (wl2 && !wl2.end && ((qx2 + reg.x0 - W6.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W6.Y[wl2.i]) * wl2.ny) * wl2.sd < 0) continue;
         best = om2;
         hB = h02 + (z - h02) * w;
       }
@@ -22484,7 +22484,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     // In front of a wall of banks.js: a slope from the edge of the nearest way on this side of it up to its foot
     _atFoot(mx2, my2, h, reg, wl2) {
-      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px3, py: py2, pz, segR, rHw, rCls, rEnd, rTun, gitems } = reg, W5 = this.walls;
+      const lx2 = mx2 - reg.x0, ly2 = my2 - reg.y0, { px: px3, py: py2, pz, segR, rHw, rCls, rEnd, rTun, gitems } = reg, W6 = this.walls;
       const c3 = Math.floor((ly2 + RM) / RCELL) * reg.gw + Math.floor((lx2 + RM) / RCELL), e2 = reg.gstart[c3 + 1];
       let best = LEVELS, zB = 0;
       for (let q = reg.gstart[c3]; q < e2; q++) {
@@ -22494,7 +22494,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         let t = l2 > 0 ? ((lx2 - ax3) * dx3 + (ly2 - ay2) * dy3) / l2 : 0;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
         const qx2 = ax3 + dx3 * t, qy2 = ay2 + dy3 * t, d2 = (lx2 - qx2) * (lx2 - qx2) + (ly2 - qy2) * (ly2 - qy2);
-        if (d2 >= far * far || (qx2 + reg.x0 - W5.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W5.Y[wl2.i]) * wl2.ny > 0) continue;
+        if (d2 >= far * far || (qx2 + reg.x0 - W6.X[wl2.i]) * wl2.nx + (qy2 + reg.y0 - W6.Y[wl2.i]) * wl2.ny > 0) continue;
         best = Math.sqrt(d2) - hw;
         zB = pz[pi4] + (pz[pi4 + 1] - pz[pi4]) * t - (cl === 18 ? 0.7 : cl === 19 ? 0.45 : 0);
       }
@@ -22564,10 +22564,10 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     driveH(mx2, my2, href, from, keep2) {
       const h = this.groundH(mx2, my2), g = this.g;
       g.onTunnel = false;
-      const reach3 = from === void 0 || from === "deck" ? 1.7 : 0.45;
+      const reach4 = from === void 0 || from === "deck" ? 1.7 : 0.45;
       if (keep2 && from === "deck" && keep2.reg && keep2.road >= 0) {
         const z = this.onWayZ(keep2.reg, keep2.road, mx2, my2);
-        if (z !== null && Math.abs(z - href) < reach3 && z > h) {
+        if (z !== null && Math.abs(z - href) < reach4 && z > h) {
           g.onDeck = true;
           g.water = false;
           g.deck = z;
@@ -22587,7 +22587,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           return z;
         }
       }
-      if (g.deck > -1e8 && this.nearestDeck(mx2, my2, href + reach3) < 0.35) {
+      if (g.deck > -1e8 && this.nearestDeck(mx2, my2, href + reach4) < 0.35) {
         const nd2 = this._nd;
         if (from === "ground" && nd2.z > h && g.edge < 0 && g.reg === nd2.reg && nd2.reg.apronDecks?.length === 2 && nd2.s - nd2.reg.cum[nd2.reg.rStart[nd2.road]] < DECK_JOINT) {
           const reg = nd2.reg;
@@ -22752,6 +22752,129 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   var _f32 = new Float32Array(1);
   var _u32 = new Uint32Array(_f32.buffer);
 
+  // src/limb_sweep.js
+  var read = (v2, i) => new C().fromArray(v2, 3 * i);
+  function limbPaths(src, start2) {
+    const a2 = src.aTuv, list2 = [];
+    for (let i = start2; i < a2.length / 2 && a2[i * 2] < -0.5; i++) {
+      if (a2[i * 2] !== -1) continue;
+      if (a2[2 * i + 1] === 0) list2.push([]);
+      if (!list2.length) return;
+      list2.at(-1).push(i);
+    }
+    if (!list2.length) return;
+    for (const path2 of list2) {
+      if (path2.length < 2 || path2.length > 4) return;
+      const step8 = path2[1] - path2[0];
+      if (step8 < 4 || step8 > 5) return;
+      for (let i = 0; i < path2.length; i++) {
+        if (path2[i] !== path2[0] + step8 * i || a2[(path2[i] + step8 - 1) * 2] !== -2) return;
+      }
+    }
+    return list2;
+  }
+  function interpolate(knots, u) {
+    const t = Math.min(1, Math.max(0, u)) * (knots.length - 1);
+    const i = Math.min(knots.length - 2, t | 0);
+    return knots[i].clone().lerp(knots[i + 1], t - i);
+  }
+  function socket(p, parents) {
+    let d2 = 25e-6, best;
+    for (const { source, arc: arc3 } of parents) {
+      for (let j = 1; j < source.length; j++) {
+        const a2 = source[j - 1], e2 = source[j].clone().sub(a2);
+        const t = p.clone().sub(a2).dot(e2) / Math.max(e2.lengthSq(), 1e-8);
+        if (t < -1e-5 || t > 1.00001) continue;
+        const r = e2.multiplyScalar(t).add(a2).distanceToSquared(p);
+        if (r < d2) {
+          best = interpolate(arc3, (j - 1 + t) / (source.length - 1));
+          d2 = r;
+        }
+      }
+    }
+    return best || p.clone();
+  }
+  function curve2(src, ids2, parents, i, sp) {
+    const a2 = ids2.map((j) => read(src.position, j)), n6 = a2.length;
+    const begin = socket(a2[0], parents), end2 = a2[n6 - 1].clone();
+    const mid4 = begin.clone().lerp(end2, 0.5);
+    const axis2 = end2.clone().sub(begin), length5 = axis2.length();
+    const az2 = i * 2.39996 + sp * 0.771, side4 = new C(axis2.z, 0, -axis2.x).normalize();
+    const off = side4.multiplyScalar(Math.sin(az2) * 0.044 * length5);
+    off.y += length5 * (0.015 + 0.042 * Math.sin(3.11 + 2.78 * az2));
+    const arc3 = [begin];
+    if (n6 === 2) {
+      arc3.push(mid4.add(off));
+    } else if (n6 === 3) {
+      mid4.lerp(a2[1], 0.76);
+      if (sp === 2) arc3.push(mid4);
+      else for (let j = 1; j <= 2; j++) {
+        const f3 = j / 3;
+        arc3.push(begin.clone().lerp(mid4, f3).lerp(mid4.clone().lerp(end2, f3), f3).addScaledVector(off, 0.5));
+      }
+    } else {
+      const A3 = begin.clone().lerp(end2, 1 / 3).lerp(a2[1], 1.24);
+      const B3 = begin.clone().lerp(end2, 2 / 3).lerp(a2[2], 1.18);
+      for (let j = 1; j < 6; j++) {
+        const t = j / 6, u = 1 - t;
+        arc3.push(begin.clone().multiplyScalar(u * u * u).addScaledVector(A3, 3 * t * u * u).addScaledVector(B3, 3 * t * t * u).addScaledVector(end2, t * t * t).addScaledVector(off, 0.32 * Math.sin(2 * Math.PI * t)));
+      }
+      parents.push({ source: a2, arc: arc3 });
+    }
+    arc3.push(end2);
+    return arc3;
+  }
+  function roundedBranches(src, start2, sp, vert2, index4) {
+    if (sp > 3) return false;
+    const paths = limbPaths(src, start2);
+    if (!paths) return false;
+    const parents = [], H3 = SPECIES[sp].H;
+    for (const [i, ids2] of paths.entries()) {
+      const points2 = curve2(src, ids2, parents, i, sp);
+      const main = ids2.length === 4, sides5 = main ? 6 : 3;
+      let U = read(src.aOff, ids2[0]).normalize();
+      const colours2 = ids2.map((k) => read(src.aCol, k)), radii = ids2.map((k) => read(src.aOff, k).length());
+      const last = points2.length - 1;
+      let edge9, along4 = 0;
+      for (let j = 0; j <= last; j++) {
+        const p = points2[j], a2 = points2[Math.max(j - 1, 0)], b3 = points2[Math.min(j + 1, last)];
+        const T = b3.clone().sub(a2).normalize();
+        U.addScaledVector(T, -U.dot(T)).normalize();
+        const V14 = new C().crossVectors(T, U);
+        const t = j / last, x2 = t * (ids2.length - 1), k = Math.min(ids2.length - 2, x2 | 0);
+        const shade3 = interpolate(colours2, t);
+        const flare2 = 1 + (main ? 0.19 : 0.13) * Math.exp(-t * 11);
+        const r = (radii[k] + (radii[k + 1] - radii[k]) * (x2 - k)) * flare2;
+        const taper2 = (radii[k] - radii[k + 1]) / Math.max(0.16, a2.distanceTo(b3));
+        const strength = Math.pow(Math.max(0, p.y) / H3, 1.5);
+        const ring = [];
+        along4 += p.distanceTo(a2);
+        for (let j2 = 0; j2 <= sides5; j2++) {
+          const v2 = j2 % sides5 / sides5, az2 = v2 * Math.PI * 2;
+          const d2 = U.clone().multiplyScalar(Math.cos(az2)).addScaledVector(V14, Math.sin(az2));
+          const relief = 1 + 0.067 * Math.sin(az2 * 2 + 1.47 * along4 + i) * Math.pow(1 - t, 2);
+          const off = d2.clone().multiplyScalar(r * relief);
+          const N5 = d2.addScaledVector(T, taper2).normalize();
+          const pigment = shade3.clone().multiplyScalar(relief * (0.85 + 0.15 * Math.min(t * 4, 1)));
+          ring.push(vert2(
+            p,
+            off,
+            N5,
+            pigment.toArray(),
+            -1 - j2 / sides5,
+            along4,
+            strength,
+            t * src.aWind[ids2.at(-1) * 2 + 1]
+          ));
+        }
+        if (edge9) for (let j2 = 0; j2 < sides5; j2++)
+          index4.push(edge9[j2], edge9[j2 + 1], ring[j2 + 1], edge9[j2], ring[j2 + 1], ring[j2]);
+        edge9 = ring;
+      }
+    }
+    return true;
+  }
+
   // src/tree_collar.js
   var TAU = 2 * Math.PI;
   var at3 = (v2, i) => new C().fromArray(v2, i * 3);
@@ -22781,7 +22904,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const v2 = aTuv[2 * j + 1] * (1 - t) + aTuv[2 * (j + 9) + 1] * t;
         const sides5 = y2 < 0.34 ? 32 : 16;
         const U = at3(aOff, j).lerp(at3(aOff, j + 9), t).normalize();
-        const W5 = at3(aOff, j + 2).lerp(at3(aOff, j + 11), t).normalize();
+        const W6 = at3(aOff, j + 2).lerp(at3(aOff, j + 11), t).normalize();
         const flare2 = Math.exp(-Math.max(0, y2) / (0.106 + size4 * 0.54));
         const foot2 = y2 < 0 ? 1 - y2 * 0.34 : 1;
         const ring = [];
@@ -22793,7 +22916,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
           const thick = S2.conifer ? 1.04 - 0.09 * y2 / top5 : 1.115 - 0.06 * y2 / top5;
           const run = 0.145 + rib * (0.71 + 0.226 * Math.cos(az2 * 3 + sp));
           const r = size4 * (thick + fluting + flare2 * run) * foot2;
-          const d2 = U.clone().multiplyScalar(Math.cos(az2)).addScaledVector(W5, Math.sin(az2));
+          const d2 = U.clone().multiplyScalar(Math.cos(az2)).addScaledVector(W6, Math.sin(az2));
           d2.y *= Math.min(1, Math.max(0, y2 * 1.8));
           const off = d2.normalize().multiplyScalar(r);
           const gain = 1 + 1.36 * fluting - flare2 * (0.18 - 0.17 * rib);
@@ -22811,9 +22934,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         for (let i = 0; i <= n6; i++) {
           const u = i % n6 / n6, { off, pos, col } = ring[i % n6];
           const across2 = ring[(i + 1) % n6].pos.clone().sub(ring[(i + n6 - 1) % n6].pos);
-          const up9 = k + 1 === rings.length ? new C(0, 1, 0) : sample2(k + 1, u).sub(pos).normalize();
-          if (k) up9.add(pos.clone().sub(sample2(k - 1, u)).normalize());
-          const N5 = across2.cross(up9).normalize();
+          const up10 = k + 1 === rings.length ? new C(0, 1, 0) : sample2(k + 1, u).sub(pos).normalize();
+          if (k) up10.add(pos.clone().sub(sample2(k - 1, u)).normalize());
+          const N5 = across2.cross(up10).normalize();
           ids2.push(vert2(center2, off, N5, col, -1 - i / n6, v2, Math.pow(Math.max(0, pos.y) / S2.H, 1.5), 0));
         }
         if (last) join(idx, last, ids2);
@@ -22923,7 +23046,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
       for (let i = start2; i < this.idx.length; i += 3) {
         const [a2, b3, c3] = this.idx.slice(i, i + 3), A3 = V(...this.p.slice(a2 * 3, a2 * 3 + 3));
-        const U = V(...this.p.slice(b3 * 3, b3 * 3 + 3)).sub(A3), W5 = V(...this.p.slice(c3 * 3, c3 * 3 + 3)).sub(A3), N5 = U.cross(W5);
+        const U = V(...this.p.slice(b3 * 3, b3 * 3 + 3)).sub(A3), W6 = V(...this.p.slice(c3 * 3, c3 * 3 + 3)).sub(A3), N5 = U.cross(W6);
         for (const id4 of [a2, b3, c3]) {
           this.n[id4 * 3] += N5.x;
           this.n[id4 * 3 + 1] += N5.y;
@@ -22938,12 +23061,12 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       }
     }
     fit(part, height2, radius5, exactRadius = true) {
-      let top5 = 0, reach3 = 0;
+      let top5 = 0, reach4 = 0;
       for (let i = 0; i < this.part.length; i++) if (this.part[i] === part) {
         top5 = Math.max(top5, this.p[i * 3 + 1]);
-        reach3 = Math.max(reach3, Math.hypot(this.p[i * 3], this.p[i * 3 + 2]));
+        reach4 = Math.max(reach4, Math.hypot(this.p[i * 3], this.p[i * 3 + 2]));
       }
-      const sy3 = height2 / top5, sx3 = exactRadius ? radius5 / reach3 : Math.min(1, radius5 / reach3);
+      const sy3 = height2 / top5, sx3 = exactRadius ? radius5 / reach4 : Math.min(1, radius5 / reach4);
       for (let i = 0; i < this.part.length; i++) if (this.part[i] === part) {
         const j = i * 3;
         this.p[j] *= sx3;
@@ -23101,11 +23224,11 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
   function pine(n6, size4, seed2) {
     const r = rng(seed2), out = [];
     for (let i = 0; i < n6; i++) {
-      const f3 = Math.pow((i + 0.4) / n6, 0.86), y2 = 3.3 + 10.2 * f3, a2 = i * 2.39996 + 0.4 * r(), reach3 = PINE.R * Math.pow(1 - 0.93 * f3, 0.82) * (0.8 + 0.28 * r());
-      const z = Math.max(0.36 * size4, Math.min(size4, reach3 * 1.25)), d2 = V2(Math.cos(a2), 0, Math.sin(a2));
+      const f3 = Math.pow((i + 0.4) / n6, 0.86), y2 = 3.3 + 10.2 * f3, a2 = i * 2.39996 + 0.4 * r(), reach4 = PINE.R * Math.pow(1 - 0.93 * f3, 0.82) * (0.8 + 0.28 * r());
+      const z = Math.max(0.36 * size4, Math.min(size4, reach4 * 1.25)), d2 = V2(Math.cos(a2), 0, Math.sin(a2));
       const top5 = i > n6 - 3;
       const U = top5 ? V2(d2.x * 0.1 * (n6 - 1 - i), 1, d2.z * 0.1 * (n6 - 1 - i)).normalize() : V2(d2.x, -0.1 + 0.42 * f3 + 0.2 * (r() - 0.5), d2.z).normalize();
-      const C3 = top5 ? V2(0, PINE.H - 0.54 * z, 0) : V2(d2.x * (reach3 - 0.46 * z), y2, d2.z * (reach3 - 0.46 * z));
+      const C3 = top5 ? V2(0, PINE.H - 0.54 * z, 0) : V2(d2.x * (reach4 - 0.46 * z), y2, d2.z * (reach4 - 0.46 * z));
       out.push({ C: C3, U, N: V2(d2.x, 0.55, d2.z).normalize(), flat: true, turn: (r() * 2 - 1) * 0.7, z, shade: (0.76 + 0.26 * f3) * (0.9 + 0.2 * r()) });
     }
     return out;
@@ -23159,7 +23282,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     return g;
   }
   function bough(rows7, idx, b3, q, k) {
-    const at6 = rows7.length, p = corners(b3, BROAD), e2 = q && corners(q, PINE), middle = (c3) => [...[0, 1, 2].map((n6) => c3.reduce((s31, v2) => s31 + v2.P.getComponent(n6), 0) / 4), c3.face];
+    const at8 = rows7.length, p = corners(b3, BROAD), e2 = q && corners(q, PINE), middle = (c3) => [...[0, 1, 2].map((n6) => c3.reduce((s31, v2) => s31 + v2.P.getComponent(n6), 0) / 4), c3.face];
     const M4 = middle(p), M22 = e2 ? middle(e2) : [0, 6, 0, 0];
     for (let i = 0; i < 4; i++) rows7.push({
       P: p[i].P.toArray(),
@@ -23174,7 +23297,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       c2: e2 ? e2[i].c : PINE.col,
       M2: M22
     });
-    idx.push(at6, at6 + 1, at6 + 3, at6, at6 + 3, at6 + 2);
+    idx.push(at8, at8 + 1, at8 + 3, at8, at8 + 3, at8 + 2);
   }
   function timber(rows7, idx, A3, B3) {
     function spike(broad2, needle) {
@@ -23228,9 +23351,9 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
         const d2 = Math.hypot(b3.C.x, b3.C.z);
         b3.z = Math.max(b3.z * 1.29, 3.93 - 1.846 * layer2);
         if (d2 > 0) {
-          const reach3 = Math.max(d2, (0.34 - 0.095 * layer2) * b3.z);
-          b3.C.x *= reach3 / d2;
-          b3.C.z *= reach3 / d2;
+          const reach4 = Math.max(d2, (0.34 - 0.095 * layer2) * b3.z);
+          b3.C.x *= reach4 / d2;
+          b3.C.z *= reach4 / d2;
         }
       } else {
         b3.z = 2.417;
@@ -23251,7 +23374,7 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       if (a2.aPart.array[j] !== 2) continue;
       if (!seen.has(j)) {
         seen.set(j, rows7.length);
-        const at6 = (n6) => Array.from(a2[n6].array.slice(j * 3, j * 3 + 3)), P6 = at6("position"), N5 = at6("normal"), c3 = at6("aCol");
+        const at8 = (n6) => Array.from(a2[n6].array.slice(j * 3, j * 3 + 3)), P6 = at8("position"), N5 = at8("normal"), c3 = at8("aCol");
         rows7.push({ P: P6, N: N5, c: c3, part: 2, uv: [-1, -1], P2: P6, N2: N5, c2: c3 });
       }
       idx.push(seen.get(j));
@@ -23266,13 +23389,13 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
       const i = k * 7 % CARDS;
       bough(rows7, idx, A3[i], B3[i], k);
     }
-    const at6 = rows7.length, bark = [0.07, 0.052, 0.036];
+    const at8 = rows7.length, bark = [0.07, 0.052, 0.036];
     for (let i = 0; i < 3; i++) for (const [y2, w] of [[-0.4, 0.4], [6.4, 0.18]]) {
       const t = i * 2.0944, P6 = [Math.cos(t) * w, y2, Math.sin(t) * w], N5 = [Math.cos(t), 0, Math.sin(t)];
       rows7.push({ P: P6, N: N5, c: bark, part: 2, uv: [-1, -1], P2: P6, N2: N5, c2: bark });
     }
     for (let i = 0; i < 3; i++) {
-      const p = at6 + 2 * i, q = at6 + 2 * ((i + 1) % 3);
+      const p = at8 + 2 * i, q = at8 + 2 * ((i + 1) % 3);
       idx.push(p, p + 1, q + 1, p, q + 1, q);
     }
     return pack(rows7, true, idx);
@@ -23619,10 +23742,10 @@ float leafGrain(vec2 q, float seed, float many) {
       return res.blob();
     };
     const how = { colorSpaceConversion: "none", premultiplyAlpha: "none", imageOrientation: "flipY" };
-    const sheet2 = await get("twigs"), W5 = 2048, H2 = 3072, levels = [];
+    const sheet2 = await get("twigs"), W6 = 2048, H3 = 3072, levels = [];
     for (let k = 0, y2 = 0; k < 8; k++) {
-      levels.push(await createImageBitmap(sheet2, k ? W5 : 0, k ? y2 : 0, W5 >> k, H2 >> k, how));
-      if (k) y2 += H2 >> k;
+      levels.push(await createImageBitmap(sheet2, k ? W6 : 0, k ? y2 : 0, W6 >> k, H3 >> k, how));
+      if (k) y2 += H3 >> k;
     }
     const tex = new Ae(levels[0]);
     tex.mipmaps = levels;
@@ -23677,21 +23800,22 @@ float leafGrain(vec2 q, float seed, float many) {
     };
     const mesh = level3 === "fine" && stem.userData.stemMesh;
     if (mesh) roundedStems(mesh, src, sp, vert2, idx, copy2);
-    for (let i = mesh ? mesh.end : 0; i < ix2.length; i += 3) {
+    const round = mesh && roundedBranches(src, ix2[mesh.end], sp, vert2, idx);
+    for (let i = mesh ? mesh.end : 0; !round && i < ix2.length; i += 3) {
       if (src.aTuv[ix2[i] * 2] >= -0.5) continue;
       idx.push(copy2(ix2[i]), copy2(ix2[i + 1]), copy2(ix2[i + 2]));
     }
     const woodVerts = p.length / 3;
     for (let i = 0; i < woodVerts; i++) heart.push(0, 0, 0, 0);
     take(g);
-    const at6 = (A3, j) => V3(A3[j * 3], A3[j * 3 + 1], A3[j * 3 + 2]);
+    const at8 = (A3, j) => V3(A3[j * 3], A3[j * 3 + 1], A3[j * 3 + 2]);
     const lerp4 = (q, s31, t) => q[0].clone().multiplyScalar((1 - s31) * (1 - t)).addScaledVector(q[1], s31 * (1 - t)).addScaledVector(q[2], s31 * t).addScaledVector(q[3], (1 - s31) * t);
     const twigs = [];
     let was = [0, 0, 0], wasA = 0, owed = 0.5;
     const lost = adrift(g, sp);
     for (const f3 of fansOf(g)) {
       if (lost.has(f3[0])) continue;
-      const A3 = at6(src.position, f3[0]), off = f3.map((j) => at6(src.aOff, j)), nor = f3.map((j) => at6(src.normal, j)), col = f3.map((j) => at6(src.aCol, j));
+      const A3 = at8(src.position, f3[0]), off = f3.map((j) => at8(src.aOff, j)), nor = f3.map((j) => at8(src.normal, j)), col = f3.map((j) => at8(src.aCol, j));
       const foot2 = off[0].clone().add(off[1]).multiplyScalar(0.5), tip = off[2].clone().add(off[3]).multiplyScalar(0.5);
       const Uf2 = tip.clone().sub(foot2), h = Uf2.length(), Sf2 = off[1].clone().sub(off[0]), wide = Sf2.length();
       if (h < 0.05 || wide < 0.05) continue;
@@ -23948,11 +24072,11 @@ bool historicOpen(int i) {
   async function meadowPicture() {
     const res = await fetchRetry(vurl("data/mat/meadow.webp"), { priority: "low" });
     if (!res.ok) throw new Error("Meadow " + res.status);
-    const sheet2 = await res.blob(), W5 = 2048, H2 = 1536, levels = [];
+    const sheet2 = await res.blob(), W6 = 2048, H3 = 1536, levels = [];
     const how = { colorSpaceConversion: "none", premultiplyAlpha: "none", imageOrientation: "flipY" };
     for (let k = 0, y2 = 0; k < 7; k++) {
-      levels.push(await createImageBitmap(sheet2, k ? W5 : 0, k ? y2 : 0, W5 >> k, H2 >> k, how));
-      if (k) y2 += H2 >> k;
+      levels.push(await createImageBitmap(sheet2, k ? W6 : 0, k ? y2 : 0, W6 >> k, H3 >> k, how));
+      if (k) y2 += H3 >> k;
     }
     const t = new Ae(levels[0]);
     t.mipmaps = levels;
@@ -24091,12 +24215,12 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     if (startup && url.includes("?h=")) startup.set(url, blob);
     return data;
   }
-  async function loadLayers(names3, read2) {
+  async function loadLayers(names3, read3) {
     let next = 0, failure;
     async function lane4() {
       while (!failure && next < names3.length) {
         try {
-          await read2(next++);
+          await read3(next++);
         } catch (err) {
           failure = err;
         }
@@ -24250,12 +24374,12 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     const sum = (p, w, h) => a2[p + w * sx3 + h * sy3] + a2[p - (w + 1) * sx3 - (h + 1) * sy3] - a2[p + w * sx3 - (h + 1) * sy3] - a2[p - (w + 1) * sx3 + h * sy3];
     const out = [];
     for (let j = 9; j < N2 - 9; j++) for (let k = 14; k < N2 - 14; k += 2) {
-      const at6 = j * sy3 + k * sx3;
-      const core3 = sum(at6, 8, 3) / (119 * 32);
+      const at8 = j * sy3 + k * sx3;
+      const core3 = sum(at8, 8, 3) / (119 * 32);
       if (core3 < 0.34) continue;
-      const l = sum(at6 - 6 * sy3, 8, 1) / (51 * 32), r = sum(at6 + 6 * sy3, 8, 1) / (51 * 32);
+      const l = sum(at8 - 6 * sy3, 8, 1) / (51 * 32), r = sum(at8 + 6 * sy3, 8, 1) / (51 * 32);
       if (core3 - Math.min(l, r) < 0.28) continue;
-      const f3 = sum(at6 + 11 * sx3, 2, 3) / (35 * 32), b3 = sum(at6 - 11 * sx3, 2, 3) / (35 * 32);
+      const f3 = sum(at8 + 11 * sx3, 2, 3) / (35 * 32), b3 = sum(at8 - 11 * sx3, 2, 3) / (35 * 32);
       if (core3 - Math.min(f3, b3) < 0.26) continue;
       const weight3 = core3 - 0.29 * (l + r) - 0.21 * (f3 + b3);
       if (weight3 < 0.28) continue;
@@ -24713,7 +24837,7 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     const inner = [512, 511, 255, 254, 2, 258, 257, 513];
     for (let i = 0, j = 0; i < y2.length; i++, j += 4) {
       const v2 = y2[i], x2 = i & 255;
-      let paint7 = 0, tone2 = v2;
+      let paint8 = 0, tone2 = v2;
       if (x2 >= 6 && x2 < 250 && i >= 1536 && i < 64e3) {
         const a2 = y2[i - 5] + y2[i + 5], b3 = y2[i - 1280] + y2[i + 1280];
         const avg = (a2 + b3 + y2[i - 1020] + y2[i + 1020] + y2[i - 1028] + y2[i + 1028]) * 0.125;
@@ -24732,15 +24856,15 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
           const l = (y2[i - d2 - w] + y2[i + d2 - w]) * 0.5, r = (y2[i - d2 + w] + y2[i + d2 + w]) * 0.5;
           if (Math.min(l, r) < 81 || Math.abs(l - r) > 27 || Math.max(l, r) > 183) continue;
           const wide = Math.max(l, r);
-          paint7 = Math.max(paint7, line9 - Math.max(flank2, wide) - 14);
+          paint8 = Math.max(paint8, line9 - Math.max(flank2, wide) - 14);
         }
       }
-      const green5 = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
+      const green6 = p[j + 1] - (p[j] + p[j + 2]) * 0.5;
       const range3 = Math.max(p[j], p[j + 1], p[j + 2]) - Math.min(p[j], p[j + 1], p[j + 2]);
       const neutral = Math.max(0, Math.min(1, (21 - range3) / 11, (v2 - 83) / 48, (246 - v2) / 30));
       p[j] = Math.min(182, Math.max(60, tone2));
-      p[j + 1] = 125 + 2 * green5;
-      p[j + 2] = Math.min(255, paint7 * 5);
+      p[j + 1] = 125 + 2 * green6;
+      p[j + 2] = Math.min(255, paint8 * 5);
       p[j + 3] = Math.round(255 * neutral);
     }
     if (slot3) {
@@ -24913,10 +25037,10 @@ void barkDetail(inout vec3 alb, inout vec3 N, vec3 dx, vec3 dy, float day) {
     renderer.initTexture(texture);
     try {
       texture.mipmapsAutoUpdate = false;
-      const at6 = new C(0, 0, layer2);
+      const at8 = new C(0, 0, layer2);
       tileLevels(rgba, false, w, 1).forEach((data, k) => {
         const source = new an(data, w >> k, w >> k);
-        renderer.copyTextureToTexture(source, texture, null, at6, 0, k);
+        renderer.copyTextureToTexture(source, texture, null, at8, 0, k);
       });
     } finally {
       texture.mipmapsAutoUpdate = auto;
@@ -25206,6 +25330,142 @@ vec3 fieldRelief(int code,vec2 m,vec2 ml,vec3 photograph,vec3 flatLand,
   }
   return mix(flatLand,mix(bare,growing,growth),reach);
 }
+
+// Keep spring plants seated on the land. Find the actual nearest
+// root by undoing the same row spacing, phase, jitter and omissions as
+// standingCrop. Project a soft leaf shadow away from the lamp. Let the
+// wider row mask take over as soon as one pixel covers the seedling.
+float sproutShade(int g,float u,float v,float space,float age,vec2 left,
+                  vec2 axis,vec3 lamp,float px,float photoGreen){
+  float pitch=g==2?.426:g==9?.71:.48;
+  int k=int(floor(u/space+.5));
+  float phase=hash2(ivec2(k*17+9,843));
+  int j=int(floor(v/pitch-phase+.5));
+  float seed=hash2(ivec2(k*7+51,j*5+11));
+  if(seed<.023)return 0.;
+  float col=float(k)*space+.083*(hash2(ivec2(j+51,k*3))-.5);
+  float pos=(float(j)+phase+.34*(hash2(ivec2(k*11-13,j+107))-.5))*pitch;
+  vec2 origin=pos*axis+col*left;
+  float vigor=vnoise(origin*.38+vec2(.17,.11));
+  if(vigor<.2&&seed<.37)return 0.;
+  float strength=g==2?.232*.87:g==9?.966*.31:g==11?.44*.31:.504*.31;
+  float first=g==2?131.:119.;
+  float show=smoothstep(first,first+(g==2?22.:31.),age+7.*(seed-.5));
+  float h=strength*(.43+.57*seed+.55*vigor)*show*(.48+.52*photoGreen);
+  if(h<.006)return 0.;
+  vec2 r=vec2(u-col,v-pos);
+  vec2 projLight=vec2(dot(lamp.xy,left),dot(lamp.xy,axis))*h/max(.23,lamp.z);
+  float along=clamp(dot(-r,projLight)/max(.0001,dot(projLight,projLight)),.04,.79);
+  float blur=.013+px*.43;
+  float len=h*(g==2?.267:.56);
+  float spread=(.33+smoothstep(0.,.47,along)*.67)*len;
+  float core=length(r);
+  float shape=length(r+projLight*along);
+  float penumbra=1.-smoothstep(.22*spread,spread+blur,shape);
+  float root=1.-smoothstep(.14*len,.71*len+blur,core);
+  return (.32*root+.39*penumbra)*smoothstep(.006,.041,h);
+}
+
+// Keep the parcel boundaries and natural variation from the summer
+// imagery. Estimate moisture and the emergence of short rows in spring
+// at the same planting angles as ROW_VS. No change outside crop codes.
+vec3 fieldApril(int code,vec2 m,vec2 ml,vec3 photo,vec3 base,vec4 diff,float day,vec3 eye,vec3 lamp,float dist){
+  int g=code>>4;
+  float ratio=clamp(dot(photo,vec3(.2126,.7152,.0722))/.095,.38,1.69);
+  float local=.48+.52*ratio;
+  float clod=vnoise(m*.142+.43);
+  float haze=1.-smoothstep(950.,1890.,dist);
+  if(g==5){
+    // Dormant cranberry leaves retain a bronze-red cast. The hydrology
+    // and shapes of the beds stay constant as the new growth starts.
+    float green=smoothstep(125.,152.,day+5.*(clod-.5));
+    vec3 vine=mix(vec3(.104,.048,.039),vec3(.049,.087,.026),green);
+    float structure=clamp(dot(base,vec3(.2126,.7152,.0722))/max(.016,.095*ratio),.24,1.56);
+    return mix(base,vine*structure*local*(.91+.21*clod),.876);
+  }
+  if(g==2||g==3||g==9||g==11){
+    float a=float(code&15)*.19634954085;
+    vec2 axis=vec2(cos(a),sin(a)),left=vec2(-axis.y,axis.x);
+    float u=dot(m,left),v=dot(m,axis);
+    float space=g==2?.76:g==9?3.:.91;
+    float across=max(.003,abs(dot(diff.xy,left))+abs(dot(diff.zw,left)));
+    float along=max(.003,abs(dot(diff.xy,axis))+abs(dot(diff.zw,axis)));
+    float t=across/space;
+    float row=u/space;
+    float slow=vnoise(vec2(u*.32,v*.086)+8.73)-.5;
+    float fine=1.-smoothstep(.12,.68,across);
+    float small=1.-smoothstep(.061,.38,max(along,across));
+    float dirt=0.,grain=0.;
+    if(small>.001){
+      dirt=(fineNoise(ml,537.,37)-.5)*small;
+      grain=(fineNoise(ml,1602.,81)-.5)*small;
+    }
+    row+=.094*slow+.056*dirt;
+    float ridge=cos(6.2831853*row);
+    float side=sin(6.2831853*row)*dot(left,lamp.xy);
+    float wrinkles=(.106*ridge+.216*side+.079*(stripes(row*2.+.024,t*2.,.22)-.22))*fine;
+    float wet=.926+.26*slow+.17*(clod-.5)+.27*dirt+.19*grain;
+    vec3 colour=mix(vec3(.083,.056,.039),vec3(.139,.099,.064),clod)*local;
+    float wheel=stripes(row/14.+.009,t/14.,.023)+stripes((row-1.81/space)/14.+.009,t/14.,.023);
+    vec3 tilled=colour*max(.25,wet+wrinkles-.103*wheel);
+    // Fine plant shadows remain between seedlings. Beyond the geometry,
+    // thin swathes take up the colour using the same local date.
+    float age=day+4.*sin(m.x*.027+m.y*.015);
+    float first=g==2?131.:119.;
+    float lift=g==2&&uSpring.x<130.?0.:smoothstep(first,first+(g==2?22.:31.),age);
+    // Project the spring canopy from both above and between the rows.
+    // A small plant seen at road height hides a long patch behind it.
+    // Keep the individual gaps lengthwise until the eye or the pixel
+    // covers several plants, then integrate their occupied fraction.
+    float live=lift*(.48+.52*fieldGrowth(photo));
+    float spacing=g==2?.426:g==9?.71:.48;
+    float diameter=(g==2?.176:g==9?.386:g==11?.215:.25)*live;
+    float rise=(g==2?.172:g==9?.216:g==11?.108:.122)*live;
+    float width=diameter/space;
+    float slant=rise/max(.052,abs(eye.z));
+    float dr=slant*dot(eye.xy,left)/space;
+    float dv=slant*dot(eye.xy,axis)/spacing;
+    float fresh=bedMask(row,t+.047,width,dr);
+    float start=hash2(ivec2(int(floor(row+.5))*17+9,843));
+    float full=bedMask(v/spacing-start,along/spacing+.14,diameter/spacing,dv);
+    float fineScale=min(length(diff.xy),length(diff.zw));
+    float grainK=1.-smoothstep(.12,.58,fineScale);
+    float largeK=1.-smoothstep(.48,1.74,fineScale);
+    float sprigs=0.;
+    if(largeK>.001) {
+      // The shorter axis can still see clumps when the longer one
+      // already spans a whole row. Work in map metres for steady detail.
+      float bunch=vnoise(vec2(u*2.66,v*1.58)+slow*.31)-.5;
+      float tip=(fineNoise(ml,233.,74)-.5)*grainK;
+      sprigs=largeK*(.57*bunch+.84*tip);
+    }
+    float mass=1.-exp(-.92*width*(diameter/spacing+slant/spacing));
+    // Roots jitter off their grid. At a glancing angle use the average
+    // across crossed rows but keep the furrows when looking down them.
+    float sweep=smoothstep(.22,1.12,abs(dr));
+    float cover=mix(fresh*full,mass,sweep);
+    cover=clamp(cover+sprigs*min(cover,1.-cover)*2.48,0.,1.);
+    float edge=uRowStand.x>0.?uRowStand.y*(1.-smoothstep(.38*uRowStand.x,.89*uRowStand.x,dist)):0.;
+    float patchiness=.9+.26*clod+.28*slow+.15*dirt+.43*sprigs;
+    vec3 leaf=vec3(.085,.153,.029)*patchiness*local;
+    tilled*=1.+.109*sprigs;
+    float growthShade=bedMask(row,t+.095,width,rise*dot(left,lamp.xy)/(space*max(.22,lamp.z)));
+    tilled*=1.-.27*growthShade*(1.-edge);
+    vec3 result=mix(tilled,leaf,cover*(.9-.86*edge));
+    float sharp=edge*(1.-smoothstep(.029,.185,max(across,along)));
+    float shade=0.;
+    if(sharp>.001)
+      shade=sproutShade(g,u,v,space,age,left,axis,lamp,max(across,along),fieldGrowth(photo));
+    return mix(tilled,result,haze)*(1.-shade*sharp);
+  }
+  float April=1.-smoothstep(114.,145.,day);
+  if(g==0||g==1||g==4||g==6||g==8){
+    vec3 grass=mix(vec3(.062,.119,.035),vec3(.112,.111,.058),April);
+    return mix(base,grass*local*(.75+.43*clod),.43);
+  }
+  return base;
+}
+
 `
   );
 
@@ -26449,7 +26709,7 @@ float pondPebble(vec2 uv, float w, float amount) {
   // src/water.js
   var tau = 2 * Math.PI;
   function wavePlane(n6, seed2, along4, spread) {
-    const random = () => {
+    const random2 = () => {
       seed2 = Math.imul(1664525, seed2) + 1013904223 >>> 0;
       return (seed2 + 0.5) / 4294967296;
     };
@@ -26457,13 +26717,13 @@ float pondPebble(vec2 uv, float w, float amount) {
     let energy = 0, heights = 0;
     for (let k = 0; k < 2 * n6; k++) sine[k] = Math.sin(tau * k / n6);
     for (let j = 0; j < 128; j++) {
-      const theta = along4 + spread * (random() + random() + random() - 1.5);
-      const radius5 = 4.5 * 2 ** (2.61 * random());
+      const theta = along4 + spread * (random2() + random2() + random2() - 1.5);
+      const radius5 = 4.5 * 2 ** (2.61 * random2());
       const x2 = Math.round(radius5 * Math.cos(theta)), y2 = Math.round(radius5 * Math.sin(theta));
       const k = Math.hypot(x2, y2), u = x2 / k, v2 = y2 / k;
-      const slope = (0.67 + 0.66 * random()) * Math.sqrt(10 / k);
+      const slope = (0.67 + 0.66 * random2()) * Math.sqrt(10 / k);
       const amp = slope * (9 / k);
-      const phase = Math.floor(random() * n6);
+      const phase = Math.floor(random2() * n6);
       const dx3 = u * slope, dy3 = v2 * slope;
       for (let i = 0, h2 = 0; i < n6; i++) {
         for (let l = 0, t = phase + i * y2; l < n6; l++, h2 += 3, t += x2) {
@@ -28100,7 +28360,7 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
   };
   var mix2 = (a2, b3, t) => a2 + (b3 - a2) * t;
   function carMesh(variant = 0, detail = 0) {
-    const S2 = SPEC[variant], W5 = S2.wheel;
+    const S2 = SPEC[variant], W6 = S2.wheel;
     const P6 = [], N5 = [], M4 = [];
     const tri = (a2, b3, c3, na2, nb, nc2, m2) => {
       P6.push(a2[0], a2[1], a2[2], b3[0], b3[1], b3[2], c3[0], c3[1], c3[2]);
@@ -28129,7 +28389,7 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     let zs = [];
     for (const K of [S2.top, S2.belt, S2.hw, S2.under]) for (const k of K) zs.push(k[0]);
     const arcs = detail ? [-1, -0.9, -0.71, -0.4, 0, 0.4, 0.71, 0.9, 1] : [-1, -0.66, 0, 0.66, 1];
-    for (const zc2 of [W5.zf, W5.zr]) for (const t of arcs) zs.push(zc2 + t * W5.arch);
+    for (const zc2 of [W6.zf, W6.zr]) for (const t of arcs) zs.push(zc2 + t * W6.arch);
     for (const zp2 of S2.pillars) zs.push(zp2 - 0.045, zp2 + 0.045);
     zs.sort((a2, b3) => a2 - b3);
     let st = [];
@@ -28155,9 +28415,9 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     const ring = (z) => {
       const w = key2(S2.hw, z), yb = key2(S2.belt, z), yt = Math.max(key2(S2.top, z), yb + 0.012), yu2 = key2(S2.under, z), g = cabin2(z);
       let ya2 = 0;
-      for (const zc2 of [W5.zf, W5.zr]) {
+      for (const zc2 of [W6.zf, W6.zr]) {
         const d2 = Math.abs(z - zc2);
-        if (d2 < W5.arch + 1e-6) ya2 = Math.max(ya2, W5.r * 0.93 + Math.sqrt(Math.max(W5.arch * W5.arch - d2 * d2, 0)));
+        if (d2 < W6.arch + 1e-6) ya2 = Math.max(ya2, W6.r * 0.93 + Math.sqrt(Math.max(W6.arch * W6.arch - d2 * d2, 0)));
       }
       const ys0 = yu2 + 0.1, ys2 = Math.max(ys0, ya2), yw = Math.max(yu2, ya2);
       const ym = Math.max(ys0 + (yb - ys0) * (S2.clad ? 0.3 : 0.42), ys2 + 0.035);
@@ -28280,12 +28540,12 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
       for (let i = 0; i < 5; i++) panel2(-0.45, 0.45, uF + 0.04 + i * 0.016, uF + 0.045 + i * 0.016, zF - 5e-3, -1, CM.CLAD);
     }
     const wheelStart = M4.length;
-    const seg = detail ? 20 : 10, rh = W5.r * 0.6;
-    for (const sx3 of [-1, 1]) for (const zc2 of [W5.zf, W5.zr]) {
-      const xo2 = sx3 * (W5.x + W5.w / 2), xi2 = sx3 * (W5.x - W5.w / 2), xh = xo2 - sx3 * 0.014, yc2 = W5.r;
+    const seg = detail ? 20 : 10, rh = W6.r * 0.6;
+    for (const sx3 of [-1, 1]) for (const zc2 of [W6.zf, W6.zr]) {
+      const xo2 = sx3 * (W6.x + W6.w / 2), xi2 = sx3 * (W6.x - W6.w / 2), xh = xo2 - sx3 * 0.014, yc2 = W6.r;
       for (let k = 0; k < seg; k++) {
         const a02 = k / seg * 2 * Math.PI, a1 = (k + 1) / seg * 2 * Math.PI, c02 = Math.cos(a02), s0 = Math.sin(a02), c1 = Math.cos(a1), s1 = Math.sin(a1);
-        const o02 = [xo2, yc2 + W5.r * s0, zc2 + W5.r * c02], o1 = [xo2, yc2 + W5.r * s1, zc2 + W5.r * c1], i0 = [xi2, yc2 + W5.r * s0, zc2 + W5.r * c02], i1 = [xi2, yc2 + W5.r * s1, zc2 + W5.r * c1];
+        const o02 = [xo2, yc2 + W6.r * s0, zc2 + W6.r * c02], o1 = [xo2, yc2 + W6.r * s1, zc2 + W6.r * c1], i0 = [xi2, yc2 + W6.r * s0, zc2 + W6.r * c02], i1 = [xi2, yc2 + W6.r * s1, zc2 + W6.r * c1];
         const n0 = [0, s0, c02], n1 = [0, s1, c1];
         if (sx3 > 0) {
           tri(i0, o02, o1, n0, n0, n1, CM.TYRE);
@@ -28302,10 +28562,10 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
         flat([[xi2, yc2, zc2], i0, i1], [-sx3, 0, 0], CM.TYRE);
       }
     }
-    return { pos: new Float32Array(P6), nor: new Float32Array(N5), mat: new Uint8Array(M4), n: M4.length, len: st[ns2 - 1] - st[0], wheel: W5, wheelStart, plates };
+    return { pos: new Float32Array(P6), nor: new Float32Array(N5), mat: new Uint8Array(M4), n: M4.length, len: st[ns2 - 1] - st[0], wheel: W6, wheelStart, plates };
   }
   function carFarMesh(variant = 0) {
-    const S2 = SPEC[variant], W5 = S2.wheel;
+    const S2 = SPEC[variant], W6 = S2.wheel;
     const P6 = [], N5 = [], M4 = [];
     const tri = (a2, b3, c3, na2, nb, nc2, m2) => {
       P6.push(a2[0], a2[1], a2[2], b3[0], b3[1], b3[2], c3[0], c3[1], c3[2]);
@@ -28325,8 +28585,8 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     };
     const K = [S2.top[0][0], S2.hw[1][0], S2.a0, S2.a1, S2.c0, S2.c1, S2.hw[S2.hw.length - 2][0], S2.top[S2.top.length - 1][0]];
     const st = K.slice();
-    for (const zc2 of [W5.zf, W5.zr]) for (const t of [-1, 0, 1]) {
-      const z = zc2 + t * W5.arch;
+    for (const zc2 of [W6.zf, W6.zr]) for (const t of [-1, 0, 1]) {
+      const z = zc2 + t * W6.arch;
       if (K.every((k) => Math.abs(k - z) > 0.12)) st.push(z);
     }
     st.sort((a2, b3) => a2 - b3);
@@ -28336,9 +28596,9 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     const ring = (z) => {
       const w = key2(S2.hw, z), yb = key2(S2.belt, z), yt = Math.max(key2(S2.top, z), yb + 0.012), yu2 = key2(S2.under, z), g = cabin2(z);
       let ya2 = 0;
-      for (const zc2 of [W5.zf, W5.zr]) {
+      for (const zc2 of [W6.zf, W6.zr]) {
         const d2 = Math.abs(z - zc2);
-        if (d2 < W5.arch + 1e-6) ya2 = Math.max(ya2, W5.r * 0.93 + Math.sqrt(Math.max(W5.arch * W5.arch - d2 * d2, 0)));
+        if (d2 < W6.arch + 1e-6) ya2 = Math.max(ya2, W6.r * 0.93 + Math.sqrt(Math.max(W6.arch * W6.arch - d2 * d2, 0)));
       }
       const ys0 = yu2 + 0.1, ys2 = Math.max(ys0, ya2), yw = Math.max(yu2, ya2);
       const ym = Math.max(ys0 + (yb - ys0) * (S2.clad ? 0.3 : 0.42), ys2 + 0.035);
@@ -28409,12 +28669,12 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     for (const sx3 of [-1, 1]) panel2(sx3 * 0.5 * wF, sx3 * (0.95 * wF - 0.02), bF - 0.125, bF - 0.02, zF, -1, CM.HEAD);
     panel2(-0.44 * wF, 0.44 * wF, bF - 0.135, bF - 0.035, zF, -1, CM.DARK);
     for (const sx3 of [-1, 1]) panel2(sx3 * 0.48 * wB, sx3 * (0.95 * wB - 0.02), bB - 0.15, bB - 0.03, zB, 1, CM.TAIL);
-    const seg = 6, rh = W5.r * 0.6;
-    for (const sx3 of [-1, 1]) for (const zc2 of [W5.zf, W5.zr]) {
-      const xo2 = sx3 * (W5.x + W5.w / 2), xi2 = sx3 * (W5.x - W5.w / 2), xh = xo2 + sx3 * 4e-3, yc2 = W5.r, o = [], hb = [];
+    const seg = 6, rh = W6.r * 0.6;
+    for (const sx3 of [-1, 1]) for (const zc2 of [W6.zf, W6.zr]) {
+      const xo2 = sx3 * (W6.x + W6.w / 2), xi2 = sx3 * (W6.x - W6.w / 2), xh = xo2 + sx3 * 4e-3, yc2 = W6.r, o = [], hb = [];
       for (let k = 0; k < seg; k++) {
         const a02 = (k + 0.5) / seg * 2 * Math.PI, a1 = (k + 1.5) / seg * 2 * Math.PI, c02 = Math.cos(a02), s0 = Math.sin(a02), c1 = Math.cos(a1), s1 = Math.sin(a1);
-        const o02 = [xo2, yc2 + W5.r * s0, zc2 + W5.r * c02], o1 = [xo2, yc2 + W5.r * s1, zc2 + W5.r * c1], i0 = [xi2, yc2 + W5.r * s0, zc2 + W5.r * c02], i1 = [xi2, yc2 + W5.r * s1, zc2 + W5.r * c1];
+        const o02 = [xo2, yc2 + W6.r * s0, zc2 + W6.r * c02], o1 = [xo2, yc2 + W6.r * s1, zc2 + W6.r * c1], i0 = [xi2, yc2 + W6.r * s0, zc2 + W6.r * c02], i1 = [xi2, yc2 + W6.r * s1, zc2 + W6.r * c1];
         const n0 = [0, s0, c02], n1 = [0, s1, c1];
         if (sx3 > 0) {
           tri(i0, o02, o1, n0, n0, n1, CM.TYRE);
@@ -28442,7 +28702,7 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
 
   // src/car_detail.js
   function roadCar(variant) {
-    const m2 = carMesh(variant, 0), W5 = m2.wheel;
+    const m2 = carMesh(variant, 0), W6 = m2.wheel;
     const p = [], n6 = [], mat = [];
     const width4 = variant ? 0.935 : 0.91;
     const side4 = (z) => variant ? 1.09 + (z - 0.3) * (z < 0.3 ? 0.04 / 1.28 : 0.04 / 1.42) : 0.955 + (z - 0.28) * (z < 0.28 ? 0.035 / 1.2 : 0.045 / 1.3);
@@ -28542,23 +28802,23 @@ vec3 elevationFinish(vec3 colour, int clad, vec2 st, vec2 sizeM, vec2 pixel,
     }
     const wheelStart = mat.length;
     const segments = 12;
-    for (const s31 of [-1, 1]) for (const z of [W5.zf, W5.zr]) {
-      const x2 = W5.x + W5.w * 0.5, face4 = [s31, 0, 0], inward = [-s31, 0, 0];
+    for (const s31 of [-1, 1]) for (const z of [W6.zf, W6.zr]) {
+      const x2 = W6.x + W6.w * 0.5, face4 = [s31, 0, 0], inward = [-s31, 0, 0];
       const radial2 = (i) => [0, Math.sin(i * Math.PI * 2 / segments), Math.cos(i * Math.PI * 2 / segments)];
-      const at6 = (r, d2, i) => {
+      const at8 = (r, d2, i) => {
         const a2 = radial2(i);
-        return [s31 * (x2 + d2), W5.r + r * W5.r * a2[1], z + r * W5.r * a2[2]];
+        return [s31 * (x2 + d2), W6.r + r * W6.r * a2[1], z + r * W6.r * a2[2]];
       };
       for (let i = 0; i < segments; i++) {
-        const a2 = at6(1, -0.014, i), b3 = at6(1, -0.014, i + 1), c3 = at6(1, -W5.w, i + 1), d2 = at6(1, -W5.w, i);
+        const a2 = at8(1, -0.014, i), b3 = at8(1, -0.014, i + 1), c3 = at8(1, -W6.w, i + 1), d2 = at8(1, -W6.w, i);
         const u = radial2(i), v2 = radial2(i + 1);
         tri(a2, b3, c3, u, v2, v2, u, CM.TYRE);
         tri(a2, c3, d2, u, v2, u, u, CM.TYRE);
-        const e2 = at6(0.897, 4e-3, i), f3 = at6(0.897, 4e-3, i + 1);
+        const e2 = at8(0.897, 4e-3, i), f3 = at8(0.897, 4e-3, i + 1);
         plate3([a2, b3, f3, e2], face4, CM.TYRE);
-        plate3([e2, f3, at6(0.611, 0, i + 1), at6(0.611, 0, i)], face4, CM.TYRE);
-        plate3([at6(0.611, 0, i), at6(0.611, 0, i + 1), at6(0, -0.023, 0)], face4, CM.HUB);
-        plate3([c3, d2, at6(0, -W5.w, 0)], inward, CM.TYRE);
+        plate3([e2, f3, at8(0.611, 0, i + 1), at8(0.611, 0, i)], face4, CM.TYRE);
+        plate3([at8(0.611, 0, i), at8(0.611, 0, i + 1), at8(0, -0.023, 0)], face4, CM.HUB);
+        plate3([c3, d2, at8(0, -W6.w, 0)], inward, CM.TYRE);
       }
     }
     return {
@@ -29324,7 +29584,7 @@ float roadTraffic(vec3 pos) {
     const s31 = Math.hypot(...a2) || 1;
     return [a2[0] / s31, a2[1] / s31, a2[2] / s31];
   };
-  function curve2(knots) {
+  function curve3(knots) {
     const slope = knots.slice(1).map(([z, y2], i) => (y2 - knots[i][1]) / (z - knots[i][0]));
     const tangent2 = knots.map((k, i) => {
       if (k.length === 3) return k[2];
@@ -29340,12 +29600,12 @@ float roadTraffic(vec3 pos) {
       return mix3(h, k, u * u * (3 - 2 * u)) + u * (1 - u) * (q - p) * mix3(tangent2[i], -tangent2[i + 1], u);
     };
   }
-  var waist = curve2([[-2.31, 0.717], [-2.12, 0.807], [-1.64, 0.884], [-0.88, 0.913], [0.4, 0.969], [1.48, 1.012], [2.035, 0.995], [2.31, 0.929]]);
-  var radius = curve2([[-2.31, 0.706, 0.93], [-2.235, 0.807], [-2.055, 0.881], [-1.43, 0.913], [-0.78, 0.902], [0.28, 0.906], [1.42, 0.927], [1.96, 0.901], [2.22, 0.851], [2.31, 0.756, -1.45]]);
-  var floor = curve2([[-2.31, 0.245], [-2.12, 0.18], [-1.8, 0.163], [1.72, 0.163], [2.12, 0.23], [2.31, 0.308]]);
-  var roof = curve2([[-0.94, 0.96, 0.55], [-0.46, 1.255], [-0.097, 1.404], [0.32, 1.452], [0.705, 1.442], [1.024, 1.377], [1.68, 1.046, -0.45]]);
-  var bonnet = curve2([[-2.31, 0.788], [-2.23, 0.829], [-1.83, 0.884], [-1.25, 0.938], [-0.94, 0.96]]);
-  var trunk = curve2([[1.68, 1.046], [1.93, 1.043], [2.224, 1.044], [2.31, 0.982, -1.3]]);
+  var waist = curve3([[-2.31, 0.717], [-2.12, 0.807], [-1.64, 0.884], [-0.88, 0.913], [0.4, 0.969], [1.48, 1.012], [2.035, 0.995], [2.31, 0.929]]);
+  var radius = curve3([[-2.31, 0.706, 0.93], [-2.235, 0.807], [-2.055, 0.881], [-1.43, 0.913], [-0.78, 0.902], [0.28, 0.906], [1.42, 0.927], [1.96, 0.901], [2.22, 0.851], [2.31, 0.756, -1.45]]);
+  var floor = curve3([[-2.31, 0.245], [-2.12, 0.18], [-1.8, 0.163], [1.72, 0.163], [2.12, 0.23], [2.31, 0.308]]);
+  var roof = curve3([[-0.94, 0.96, 0.55], [-0.46, 1.255], [-0.097, 1.404], [0.32, 1.452], [0.705, 1.442], [1.024, 1.377], [1.68, 1.046, -0.45]]);
+  var bonnet = curve3([[-2.31, 0.788], [-2.23, 0.829], [-1.83, 0.884], [-1.25, 0.938], [-0.94, 0.96]]);
+  var trunk = curve3([[1.68, 1.046], [1.93, 1.043], [2.224, 1.044], [2.31, 0.982, -1.3]]);
   var top = (z) => z < -0.94 ? bonnet(z) : z > 1.68 ? trunk(z) : roof(z);
   var cab = (z) => smooth2((z + 0.94) / 0.83) * smooth2((1.68 - z) / 0.89);
   var shoulder = (z) => radius(z) - 0.053;
@@ -29392,9 +29652,9 @@ float roadTraffic(vec3 pos) {
       }
       mat.push(finish2, finish2, finish2);
     }
-    function surface3(n6, m2, at6, face4, finish2) {
+    function surface3(n6, m2, at8, face4, finish2) {
       const S2 = n6 + 1, G = [], N5 = [];
-      for (let j = 0; j <= m2; j++) for (let i = 0; i <= n6; i++) G.push(at6(i / n6, j / m2, i, j));
+      for (let j = 0; j <= m2; j++) for (let i = 0; i <= n6; i++) G.push(at8(i / n6, j / m2, i, j));
       for (let j = 0; j <= m2; j++) for (let i = 0; i <= n6; i++) {
         const k = i + j * S2;
         const u = diff(G[k + (i < n6 ? 1 : 0)], G[k - (i ? 1 : 0)]);
@@ -29666,13 +29926,13 @@ float roadTraffic(vec3 pos) {
     }
     const wheelStart = mat.length;
     for (const s31 of [-1, 1]) for (const z of [wheel4.zf, wheel4.zr]) {
-      const at6 = (angle4, r, x2) => [s31 * x2, 0.33 + r * Math.cos(angle4), z + r * Math.sin(angle4)];
+      const at8 = (angle4, r, x2) => [s31 * x2, 0.33 + r * Math.cos(angle4), z + r * Math.sin(angle4)];
       const face4 = [s31, 0, 0], back2 = [-s31, 0, 0];
       const band8 = (r02, x02, r1, x1, m2, tangent2 = false) => {
         surface3(
           40,
           1,
-          (u, v2) => at6(u * tau2, mix3(r02, r1, v2), mix3(x02, x1, v2)),
+          (u, v2) => at8(u * tau2, mix3(r02, r1, v2), mix3(x02, x1, v2)),
           tangent2 ? (u, v2) => [0, Math.cos(u * tau2), Math.sin(u * tau2)] : x1 < 0.7 ? back2 : face4,
           m2
         );
@@ -29699,12 +29959,12 @@ float roadTraffic(vec3 pos) {
           const spoke = (u, v2, i, j) => {
             const angle4 = a2 + d2 * (0.108 + 0.167 * v2) + (u - 0.5) * mix3(0.38, 0.093, v2) + 0.195 * v2;
             const x2 = [0.859, 0.882, 0.886, 0.875, 0.855][i] + 8e-3 * v2 - 0.019 * Math.sin(Math.PI * v2);
-            return at6(angle4, 0.058 + 0.153 * v2, x2);
+            return at8(angle4, 0.058 + 0.153 * v2, x2);
           };
           surface3(4, 6, spoke, face4, (u, v2, i) => i === 0 || i === 3 ? CLAD : HUB);
         }
         surface3(8, 1, (u, v2) => {
-          const q = at6(a2, 0.042, 0.891);
+          const q = at8(a2, 0.042, 0.891);
           q[1] += 7e-3 * v2 * Math.cos(u * tau2);
           q[2] += 7e-3 * v2 * Math.sin(u * tau2);
           return q;
@@ -29898,14 +30158,14 @@ float roadTraffic(vec3 pos) {
   // src/clouds.js
   function cloudNoise(size4 = 64) {
     let seed2 = 1934773569;
-    const random = () => {
+    const random2 = () => {
       seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0;
       return (seed2 >>> 0) / 4294967296;
     };
     const count = size4 ** 3;
     const out = new Uint8Array(4 * count);
     function smooth8(n6) {
-      const values = Float32Array.from({ length: n6 * n6 * n6 }, () => random());
+      const values = Float32Array.from({ length: n6 * n6 * n6 }, () => random2());
       const a3 = [], b4 = [], f4 = [];
       for (let i2 = 0; i2 < size4; i2++) {
         const q = i2 * n6 / size4, l = Math.floor(q), t = q - l;
@@ -29930,7 +30190,7 @@ float roadTraffic(vec3 pos) {
     function billows(n6) {
       const field2 = new Float32Array(count), width4 = size4 / n6, radius5 = width4 * 1.04;
       for (let z = 0; z < n6; z++) for (let y2 = 0; y2 < n6; y2++) for (let x2 = 0; x2 < n6; x2++) {
-        const px3 = (x2 + random()) * width4, py2 = (y2 + random()) * width4, pz = (z + random()) * width4;
+        const px3 = (x2 + random2()) * width4, py2 = (y2 + random2()) * width4, pz = (z + random2()) * width4;
         for (let k = Math.ceil(pz - radius5); k <= pz + radius5; k++) for (let j = Math.ceil(py2 - radius5); j <= py2 + radius5; j++) {
           const rr2 = 1 - ((k - pz) ** 2 + (j - py2) ** 2) / (radius5 * radius5);
           if (rr2 <= 0) continue;
@@ -30344,8 +30604,8 @@ void main() {
       const view2 = U.tanHalf.value.set(tan * cam.aspect, tan);
       const before = U.toHistory.value;
       const rot = this.delta.multiplyMatrices(before, ray2).elements;
-      const move = U.move.value.subVectors(eye2, this.oldEye).sub(this.driftDelta.subVectors(drift, this.oldDrift));
-      const speed = move.length();
+      const move3 = U.move.value.subVectors(eye2, this.oldEye).sub(this.driftDelta.subVectors(drift, this.oldDrift));
+      const speed = move3.length();
       const alt = 30 - Math.hypot(eye2.y, eye2.z);
       const extra2 = shadow4 ? this.shade(renderer, eye2, alt, t, wet) : 0;
       const budget = wg.clamp(Math.max(1.22 - alt, alt - 2.86) * 55e-4, 18e-4, 0.042);
@@ -30358,7 +30618,7 @@ void main() {
         this.projection = view2.x;
         this.oldEye.copy(eye2);
         this.oldDrift.copy(drift);
-        move.set(0, 0, 0);
+        move3.set(0, 0, 0);
         before.copy(ray2).transpose();
         this.triangle.material = this.integrate;
         view2.multiplyScalar(1.1);
@@ -30369,7 +30629,7 @@ void main() {
         view2.set(tan * cam.aspect, tan);
         return extra2 + 1;
       }
-      move.applyMatrix3(before);
+      move3.applyMatrix3(before);
       return extra2;
     }
     overlay(cam, cut3 = 1, split = 0) {
@@ -30505,12 +30765,12 @@ void main(){
     }
     start() {
       this.scene = new xo();
-      const geometry = this.geometry = new gl().copy(new qi());
-      for (const key8 of ["centre", "span", "stock"]) geometry.setAttribute(key8, this[key8].setUsage(Zm));
+      const geometry2 = this.geometry = new gl().copy(new qi());
+      for (const key8 of ["centre", "span", "stock"]) geometry2.setAttribute(key8, this[key8].setUsage(Zm));
       const U = this.game.U;
       const uniforms = this.lighting = { ambient: U.uAmbIrr, light: vec(), sun: { value: new et() }, leaves: vec() };
       const m2 = new Rn({ uniforms, vertexShader: VERTEX, fragmentShader: SURROUND_FS, toneMapped: false });
-      const model2 = new Ce(geometry, m2);
+      const model2 = new Ce(geometry2, m2);
       model2.frustumCulled = false;
       this.scene.add(model2);
       this.target = new ua(this.resolution, { generateMipmaps: true, minFilter: In });
@@ -31130,13 +31390,13 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     const head2 = new DataView(data);
     if (head2.byteLength < 12 || head2.getUint32(0) !== magic || head2.getUint16(4, true) !== width4 || head2.getUint16(6, true) !== height2 || head2.getUint8(8) !== levels || head2.getUint8(9) !== channels || head2.getUint16(10) !== 1026) throw Error("Invalid canopy sheet");
     const images = [];
-    let at6 = 12;
+    let at8 = 12;
     for (let k = 0; k < levels; k++) {
       const w = width4 >> k, h = height2 >> k;
-      images.push({ data: new Uint8Array(data, at6, w * h * channels), width: w, height: h });
-      at6 += w * h * channels;
+      images.push({ data: new Uint8Array(data, at8, w * h * channels), width: w, height: h });
+      at8 += w * h * channels;
     }
-    if (at6 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
+    if (at8 !== data.byteLength) throw Error("Unexpected data after canopy sheet");
     const image = images[0];
     const format = channels === 2 ? bi : on;
     const tex = new an(image.data, width4, height2, format, cn);
@@ -31148,14 +31408,14 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     tex.needsUpdate = true;
     return tex;
   }
-  async function loadCanopySheet(path2, read2) {
+  async function loadCanopySheet(path2, read3) {
     if (typeof DecompressionStream === "undefined") return;
     const url = vurl(path2);
     if (!url.includes("?h=")) return;
     const response = await fetchRetry(url);
     if (!response.ok || !response.body) return;
     const stream2 = response.body.pipeThrough(new DecompressionStream("deflate"));
-    return read2(await new Response(stream2).arrayBuffer());
+    return read3(await new Response(stream2).arrayBuffer());
   }
 
   // src/woodline.js
@@ -31174,17 +31434,17 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         const u = Math.cos(a2), v2 = Math.sin(a2), lean = 1.52 * Math.cos(3.23 * j + 4.56 * i);
         const start2 = part.length;
         for (let k = 0; k < 4; k++) {
-          const up9 = k >> 1, side4 = (k & 1) * 2 - 1;
-          const dx3 = x2 + side4 * w * u - v2 * lean * (up9 - 0.35);
-          const dz = z + side4 * w * v2 + u * lean * (up9 - 0.35);
+          const up10 = k >> 1, side4 = (k & 1) * 2 - 1;
+          const dx3 = x2 + side4 * w * u - v2 * lean * (up10 - 0.35);
+          const dz = z + side4 * w * v2 + u * lean * (up10 - 0.35);
           const scale3 = Math.min(1, 16.99 / Math.hypot(dx3, dz));
-          pos.push(dx3 * scale3, up9 ? h : -1.85, dz * scale3);
-          const N5 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side4 * u, up9 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side4 * v2).normalize();
+          pos.push(dx3 * scale3, up10 ? h : -1.85, dz * scale3);
+          const N5 = new C(0.34 * x2 / Math.max(1, r) + 0.82 * side4 * u, up10 ? 1.37 : -0.56, 0.34 * z / Math.max(1, r) + 0.82 * side4 * v2).normalize();
           nor.push(...N5.toArray());
           part.push(2);
-          const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up9;
+          const gain = 0.845 + 0.158 * Math.cos(i * 3.17) + 0.087 * up10;
           col.push(0.042 * gain, 0.084 * gain, 0.023 * gain);
-          uv2.push(side4 > 0 ? 0.992 : 8e-3, up9 ? 0.992 : 8e-3, i);
+          uv2.push(side4 > 0 ? 0.992 : 8e-3, up10 ? 0.992 : 8e-3, i);
           axes3.push(u, 0, v2);
         }
         indices.push(start2, start2 + 2, start2 + 1, start2 + 1, start2 + 2, start2 + 3);
@@ -31218,7 +31478,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     }) };
   }
   function treeOutline() {
-    const P6 = [], Q2 = [], N5 = [], leaf2 = [], uv2 = [], A3 = [], ix2 = [];
+    const P6 = [], Q2 = [], N5 = [], leaf3 = [], uv2 = [], A3 = [], ix2 = [];
     for (let i = 0; i < 2; i++) {
       const a2 = Math.PI * i / 2 + 0.37, u = Math.cos(a2), v2 = Math.sin(a2);
       for (let j = 0; j < 4; j++) {
@@ -31228,7 +31488,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         P6.push(3.9 * dx3 / d2, y2 ? 12.8 : -0.31, 3.9 * dz / d2);
         Q2.push(2.9 * dx3 / d2, y2 ? 14.4 : -0.31, 2.9 * dz / d2);
         N5.push(...new C(0.73 * dx3, y2 ? 1.05 : -0.37, 0.73 * dz).normalize().toArray());
-        leaf2.push(0.041, 0.08, 0.022);
+        leaf3.push(0.041, 0.08, 0.022);
         uv2.push(x2 > 0 ? 0.992 : 8e-3, y2 ? 0.992 : 8e-3, 0);
         A3.push(u, 0, v2);
       }
@@ -31236,7 +31496,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       ix2.push(k, k + 2, k + 1, k + 1, k + 2, k + 3);
     }
     const g = new Yt();
-    for (const [name, src] of Object.entries({ position: P6, aPos2: Q2, normal: N5, aCol: leaf2, aFold: uv2, aFoldN: A3 })) {
+    for (const [name, src] of Object.entries({ position: P6, aPos2: Q2, normal: N5, aCol: leaf3, aFold: uv2, aFoldN: A3 })) {
       g.setAttribute(name, new At(src, 3));
     }
     g.setAttribute("aNor2", g.attributes.normal);
@@ -31326,6 +31586,18 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         tint=mix(tint,vec3(.064,.049,.035),.61*st.y);
       }
     }
+    if(pine<.5 && uSpring.w>0.){
+      #ifdef FARTREE
+        int g=springGroup(aInst.z,pine,aInst.x);
+        float r=aInst.x;
+      #else
+        int g=springGroup(0.,pine,seed);
+        float r=seed;
+      #endif
+      vec3 flush=springStage(g,0.,r,springNear(${R.toFixed(1)}-length(wc.yz+uCam.yz)));
+      tint=mix(tint,springFoliage(tint,g,0.,r,flush,.5),uSpring.w);
+      vVeg.x*=1.-.307*springOpen(flush.z);
+    }
     if(uWinter>.5)tint=pine>.5 ? vec3(.021,.046,.034):vec3(.094,.074,.059);
     vCol=tint*(aCol.g/.084)*(.88+.29*fract(seed*39.71));
     vAux=seed;
@@ -31365,7 +31637,7 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
   // src/winter_limbs.js
   var vector = () => new C();
   function bareLimbs(src, sp, wide) {
-    const { position: P6, aTuv: uv2, aWind: wind2 } = src.attributes, { R: R2, H: H2 } = SPECIES[sp];
+    const { position: P6, aTuv: uv2, aWind: wind2 } = src.attributes, { R: R2, H: H3 } = SPECIES[sp];
     const chains = [];
     let bark = 0;
     while (bark < uv2.count && uv2.getX(bark) < -0.5) {
@@ -31385,8 +31657,8 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     for (const chain2 of chains) {
       if (chain2.length < 2) continue;
       const a2 = chain2.at(-2), b3 = chain2.at(-1), root = point7(b3);
-      if (root.y < H2 * 0.21) continue;
-      const h = root.y / H2, axis2 = vector().subVectors(root, point7(a2)).normalize();
+      if (root.y < H3 * 0.21) continue;
+      const h = root.y / H3, axis2 = vector().subVectors(root, point7(a2)).normalize();
       const radial2 = vector().set(root.x, 1e-4, root.z).normalize();
       const seed2 = b3 * 3.17 + sp * 1.13;
       const count = wide ? 4 : 1;
@@ -31405,26 +31677,26 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
           const edge9 = d2 ? Math.min(1, R2 / d2) : 1;
           p.x *= edge9;
           p.z *= edge9;
-          p.y = Math.min(p.y, H2);
+          p.y = Math.min(p.y, H3);
           const k = side4.x ** 2 + side4.z ** 2;
           const m2 = Math.abs(p.x * side4.x + p.z * side4.z);
           const space = Math.max(0, R2 * R2 - p.x * p.x - p.z * p.z);
           const maxWidth = k > 1e-5 ? (Math.sqrt(m2 * m2 + k * space) - m2) / k : width5;
-          return Math.min(width5, maxWidth, (H2 - p.y) / Math.max(1e-3, Math.abs(side4.y)));
+          return Math.min(width5, maxWidth, (H3 - p.y) / Math.max(1e-3, Math.abs(side4.y)));
         };
         const width4 = len2 * (wide ? 0.473 : 0.425);
         const topWidth = limit5(end2, width4), bottomWidth = limit5(root.clone(), width4);
         const id4 = attributes.aTuv.length / 2;
         for (let k = 0; k < 4; k++) {
-          const right2 = k & 1, up9 = k >> 1, sgn = right2 ? 1 : -1;
-          const off = (up9 ? end2 : root).clone().sub(root).addScaledVector(side4, sgn * (up9 ? topWidth : bottomWidth));
+          const right2 = k & 1, up10 = k >> 1, sgn = right2 ? 1 : -1;
+          const off = (up10 ? end2 : root).clone().sub(root).addScaledVector(side4, sgn * (up10 ? topWidth : bottomWidth));
           const normal5 = dir.clone().addScaledVector(top5, 0.62).addScaledVector(side4, sgn * 0.45).normalize();
           attributes.position.push(...root.toArray());
           attributes.aOff.push(...off.toArray());
           attributes.normal.push(...normal5.toArray());
           attributes.aCol.push(1, 1, 1);
-          attributes.aWind.push(wind2.getX(b3), up9 ? 0.84 : wind2.getY(b3));
-          attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up9 ? 0.994 : 2e-3) / 2);
+          attributes.aWind.push(wind2.getX(b3), up10 ? 0.84 : wind2.getY(b3));
+          attributes.aTuv.push((right2 ? 0.996 : 4e-3) / 4, (up10 ? 0.994 : 2e-3) / 2);
         }
         idx.push(id4, id4 + 1, id4 + 3, id4, id4 + 3, id4 + 2);
         ends.push(b3);
@@ -31488,14 +31760,14 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       const tip = radial(theta, 1.925 - 0.128 * j, root.y + 2.18 + 0.325 * j);
       const axis2 = tip.clone().sub(root).normalize();
       const tangent2 = radial(theta + Math.PI * 0.5, 1, 0);
-      const at6 = first + 4 * (1 + j);
+      const at8 = first + 4 * (1 + j);
       for (let k = 0; k < 3; k++) {
         const n6 = tangent2.clone().applyAxisAngle(axis2, k * 2 * Math.PI / 3);
-        put(N5, at6 + k, n6);
-        put(P6, at6 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
+        put(N5, at8 + k, n6);
+        put(P6, at8 + k, root.clone().addScaledVector(n6, 0.148 - 8e-3 * j));
       }
-      put(P6, at6 + 3, tip);
-      put(N5, at6 + 3, axis2);
+      put(P6, at8 + 3, tip);
+      put(N5, at8 + 3, axis2);
       for (let k = 0; k < 3; k++) {
         const start2 = root.clone().lerp(tip, [0.451, 0.673, 0.818][k]);
         const az2 = theta + [-0.779, 0.641, 0.08][k] + 0.151 * Math.sin(3.41 * j + 0.51);
@@ -31923,9 +32195,17 @@ vec3 novemberTint(vec3 base,float k,float seed){
           }
         }
       }
+      const fruit = terrain.game.orchards?.imprints;
       let changed = false;
       for (const tile2 of c3.rootTiles) {
         const t = terrain.scatter.get(tile2.key);
+        if (fruit && !tile2.orchard) {
+          const trees = fruit.get(tile2.key);
+          if (trees) {
+            tile2.orchard = trees;
+            changed = true;
+          }
+        }
         const live = t && t.show && t.nTrees;
         if (live && !t.rootPoints) treeCentres(t);
         const id4 = live ? t.rootSerial : 0;
@@ -31946,6 +32226,7 @@ vec3 novemberTint(vec3 base,float k,float seed){
         data[i * 4 + 2] = data[i * 4 + 3] = 0;
       }
       for (const tile2 of c3.rootTiles) {
+        if (tile2.orchard) stamp(data, n6, size4 / n6, tile2.x, tile2.y, tile2.orchard);
         if (tile2.id) stamp(data, n6, size4 / n6, tile2.x, tile2.y, terrain.scatter.get(tile2.key).rootPoints);
       }
       if (channels < 4) {
@@ -31964,6 +32245,7 @@ vec3 novemberTint(vec3 base,float k,float seed){
     float soilDay = surfaceDaylight()*(1.-uWinter)*(1.-smoothstep(42.,79.,dist));
     if (soilDay>.001 && kLc>.0 && lc<20 && rootBytes.x>.0) {
       float living = max(lcLawn, max(lcSoil, (lc>=5 && lc<=10) ? kLc : 0.));
+      if(fcode>=0&&(fcode>>4)==8)living=max(living,kLc);
       float stopAt = max(max(paved,lcPave),max(max(kerb,walk),max(bed,mark)));
       float treePatch = living*soilDay*(1.-clamp(max(stopAt,max(water,shoulder)),0.,1.));
       float lotPatch=lcPave*soilDay*smoothstep(.225,.48,streetEdge)*(1.-smoothstep(30.,48.,dist));
@@ -32095,9 +32377,9 @@ vec3 novemberTint(vec3 base,float k,float seed){
       const x2 = pts[k] + tile2.x, y2 = pts[k + 1] + tile2.y;
       const i = Math.floor(x2), j = Math.floor(y2);
       if (i < 0 || i >= n2 || j < 0 || j >= n2) continue;
-      const at6 = 4 * (j * n2 + i);
-      if (!data[at6 + 2]) continue;
-      const X6 = 32 * i + (data[at6 + 2] & 127) - 48, Y6 = 32 * j + (data[at6 + 3] & 127) - 48;
+      const at8 = 4 * (j * n2 + i);
+      if (!data[at8 + 2]) continue;
+      const X6 = 32 * i + (data[at8 + 2] & 127) - 48, Y6 = 32 * j + (data[at8 + 3] & 127) - 48;
       const dx3 = Math.round((x2 - X6 / 32) * 64), dy3 = Math.round((y2 - Y6 / 32) * 64);
       const d2 = dx3 * dx3 + dy3 * dy3;
       if (d2 > 104 * 104) continue;
@@ -32263,6 +32545,207 @@ vec3 treeBed(vec3 alb,vec3 rel,float kind,out float h){
   h*=fade;
   return mix(alb,col,fade);
 }
+`
+  );
+
+  // src/spring_growth.js
+  var aprilDay = 118;
+  var mayDay = 134;
+  var flowering = [
+    // survey group, day of peak, radius of window, linear petal colour
+    [10, 128, 9, [0.61, 0.595, 0.5]],
+    // pear, white
+    [11, 132, 11, [0.66, 0.404, 0.414]],
+    // cherry
+    [12, 145, 12, [0.66, 0.336, 0.365]],
+    // apple, pink bud to blush
+    [13, 141, 12, [0.55, 0.414, 0.383]],
+    // mixed small flowering tree
+    [22, 137, 11, [0.49, 0.066, 0.174]],
+    // redbud
+    [23, 125, 10, [0.57, 0.532, 0.42]],
+    // serviceberry
+    [24, 147, 12, [0.63, 0.579, 0.41]],
+    // flowering dogwood
+    [25, 124, 13, [0.643, 0.412, 0.467]],
+    // magnolia
+    [26, 162, 11, [0.55, 0.625, 0.418]],
+    // kousa
+    [28, 150, 10, [0.576, 0.551, 0.405]],
+    // black cherry
+    [29, 137, 10, [0.595, 0.233, 0.333]]
+    // double cherry
+  ];
+  var springFlower = new Map(flowering.map(([k, peak2, span11, rgb3]) => [k, { peak: peak2, span: span11, rgb: rgb3 }]));
+  var petals = flowering.map(([k, p, w, rgb3]) => "  if(k==" + k + ".){centre=" + p + ".;width=" + w + ".;}").join("\n");
+  var paint = flowering.map(([k, p, w, rgb3]) => "  if(k==" + k + ".)return vec3(" + rgb3.join(",") + ");").join("\n");
+  var SPRING_DATES = (
+    /* glsl */
+    `
+uniform vec4 uSpring;
+uniform mat4 uBudDates;
+float springAdvance(float green) {
+  return green>0. ? (green*255.-128.)/6. : 7.;
+}
+float springNear(float elev) {
+  return uSpring.x+uSpring.z-uSpring.y*max(0.,elev);
+}
+vec2 springMilestones(int group,float k,float seed) {
+  if(k==2.)return uBudDates[0].xy;
+  if(k==3.)return uBudDates[0].zw;
+  if(k==4.)return uBudDates[1].xy;
+  if(k==5.)return uBudDates[1].zw;
+  if(k==6.)return uBudDates[2].xy+5.;
+  if(k==7.||k==9.)return uBudDates[2].xy;
+  if(k==8.)return uBudDates[2].zw;
+  if(k==14.)return uBudDates[1].xy+5.;
+  if(k==15.)return uBudDates[2].zw;
+  if(k==10.||k==23.)return uBudDates[3].xy;
+  if(k==28.)return uBudDates[3].zw;
+  if(k==11.||k==25.)return uBudDates[2].zw;
+  if(k==12.)return uBudDates[0].xy-3.;
+  if(k==13.||k>=22.)return uBudDates[2].xy+1.;
+  if(group==0)return fract(seed*29.71+.67)<.55?uBudDates[0].xy:uBudDates[0].zw;
+  if(group==1)return uBudDates[1].xy;
+  if(group==2)return uBudDates[1].zw;
+  if(group==7)return uBudDates[3].xy-4.;
+  return fract(seed*29.71+.67)>.48?uBudDates[2].xy:uBudDates[2].zw;
+}
+int springGroup(float sp,float pine,float seed) {
+  int i=int(sp+.5)-1;
+  if(i>=0)return (i>=4&&i<=6)?-1:i;
+  if(pine>.5)return -1;
+  float r=fract(seed*41.3+.37);
+  return r<.30?0:r<.42?2:r<.62?3:1;
+}
+float springFlowers(float k,float day) {
+  float centre=0.,width=1.;
+${petals}
+  float phase=(day-centre)/width;
+  return 1.-smoothstep(.08,1.,abs(phase));
+}
+// Leaf expansion, flower density, silhouette coverage.
+vec3 springStage(int group,float k,float seed,float day){
+  if(group<0||(group>=4&&group<=6))return vec3(1.,0.,1.);
+  vec2 dates=springMilestones(group,k,seed);
+  float t=day+7.*(fract(seed*13.37+.21)-.5);
+  float expansion=smoothstep(-.34,1.48,(t-dates.x)/(dates.y-dates.x));
+  float bloom=k>=10.?springFlowers(k,t):0.;
+  float fill=1.-(1.-expansion)*(1.-.76*bloom);
+  return vec3(expansion,bloom,fill);
+}
+// Match canopy coverage in the eye and sun views. Retain the sparse
+// thicket of fine twigs under sheets of new leaves.
+float springOpen(float cover){
+  return (1.-cover)*uSpring.w;
+}
+`
+  );
+  var SPRING_PAINT = (
+    /* glsl */
+    `
+vec3 springPetal(float k){
+${paint}
+  return vec3(.57,.431,.445);
+}
+vec3 springBud(int group,float k,float seed){
+  float r=fract(seed*29.71+.67);
+  // Amber oak buds, red maple keys and the pale cast of new birch.
+  if(k==2. || (k==0. && group==0 && r<.55))return vec3(.127,.044,.025);
+  if(k==4. || group==1)return mix(vec3(.095,.058,.030),vec3(.14,.077,.034),r);
+  if(group==2||k==5.)return vec3(.110,.121,.047);
+  return mix(vec3(.108,.091,.036),vec3(.087,.064,.051),r);
+}
+vec3 springGreen(int group,float k,float seed) {
+  float f=fract(seed*31.9+.71);
+  if(k==4.||group==1)return mix(vec3(.134,.10,.030),vec3(.076,.133,.022),f);
+  if(k==2.||k==15.)return mix(vec3(.117,.121,.029),vec3(.068,.134,.021),f);
+  if(k==3.||group==2)return mix(vec3(.083,.164,.031),vec3(.127,.171,.018),f);
+  return mix(vec3(.065,.135,.028),vec3(.123,.17,.039),f);
+}
+// Retain the light and dark of each folded blade from the source atlas.
+// A separate mean is used on the coarse shells and aerial colour.
+vec3 springFoliage(vec3 summer,int group,float k,float seed,vec3 stage,float spray){
+  float energy=clamp(dot(summer,vec3(.213,.715,.072))/.0749,.12,2.56);
+  vec3 twigs=vec3(.060,.054,.049);
+  vec3 bud=springBud(group,k,seed);
+  vec3 fresh=springGreen(group,k,seed);
+  float size=stage.x;
+  vec3 pig=mix(mix(twigs,bud,.17+.65*smoothstep(.045,.28,size)),fresh,smoothstep(.04,.53,size));
+  pig=mix(pig,summer/max(.08,energy),smoothstep(.55,1.23,size)*.81);
+  if(stage.y>.001){
+    float cover=stage.y*(.36+.41*spray);
+    vec3 petal=springPetal(k);
+    if(k==12.||k==11.)petal=mix(petal,vec3(.658,.532,.488),.46*fract(seed*8.7));
+    pig=mix(pig,petal,cover);
+  }
+  return pig*energy;
+}
+`
+  );
+  function flowerState(kind, seed2, day) {
+    const row = springFlower.get(kind);
+    if (!row) return 0;
+    const key8 = seed2 * 13.37 + 0.21;
+    const f3 = Math.abs((day + 7 * (key8 - Math.floor(key8) - 0.5) - row.peak) / row.span);
+    const q = Math.max(0, Math.min(1, (f3 - 0.08) / 0.92));
+    return 1 - q * q * (3 - 2 * q);
+  }
+
+  // src/spring_sprays.js
+  var sprayFile = "data/mat/sprays.bin";
+  var openSprays = (data) => canopySheet(data, {
+    magic: 1112884273,
+    width: 1024,
+    height: 512,
+    channels: 4,
+    levels: 6
+  });
+  function requestSprays(game2) {
+    if (game2.spraysRequested || !game2.terrain?.leafGeos?.fine || !game2.twigsReady) return;
+    game2.spraysRequested = true;
+    loadCanopySheet(sprayFile, openSprays).then((tex) => {
+      if (!tex) return;
+      tex.anisotropy = 2;
+      game2.U.uSprays.value = tex;
+      game2.U.uSpraysOn.value = 1;
+    }).catch(() => {
+    });
+  }
+  var SPRAY_COLOUR = (
+    /* glsl */
+    `
+#ifdef TWIGS
+uniform sampler2D uSprays;
+uniform float uSpraysOn;
+// Project each kind of twig from two directions. A change of card
+// cannot change the colours, date, or flower species of the tree.
+vec4 newShoot(vec2 uv,vec2 du,vec2 dv,vec3 stage,float k,float seed,int group,
+              vec3 gain,out vec3 material){
+  vec2 local=uv*vec2(4.,6.);
+  float altitude=step(4.,local.y);
+  float choice=floor(fract(.27*floor(local.x)+.397*floor(local.y)+seed*8.71)*4.);
+  vec2 coord=(vec2(choice,altitude)+.02+.96*fract(local))/vec2(4.,2.);
+  vec2 aspect=vec2(.92,2.76);
+  vec4 plate=textureGrad(uSprays,coord,du*aspect,dv*aspect);
+  float flower=stage.y;
+  float wood=plate.r,leaf=plate.g*smoothstep(.052,.40,stage.x);
+  float cluster=plate.b*smoothstep(.0,.62,flower);
+  float shade=clamp(gain.g, .21,1.37);
+  vec3 bark=mix(vec3(.062,.048,.036),springBud(group,k,seed),.33);
+  vec3 bud=mix(springBud(group,k,seed),springGreen(group,k,seed),smoothstep(.08,.45,stage.x));
+  vec3 petal=springPetal(k);
+  float light=plate.a;
+  if(k==11.||k==12.||k==25.||k==29.)
+    petal=mix(petal,mix(vec3(.38,.057,.086),vec3(.71,.59,.605),smoothstep(.02,1.,light)),.44);
+  float center=smoothstep(.11,.48,light);
+  vec3 rosace=mix(vec3(.34,.105,.015),petal,center)*(.73+.43*light);
+  vec3 paint=mix(bark,bud,smoothstep(.12,.63,leaf));
+  paint=mix(paint,rosace,smoothstep(.04,.46,cluster));
+  material=paint*shade*(1.31+.37*smoothstep(.18,.75,cluster));
+  return vec4(vec3(.07,.102,.041)*(.6+leaf+cluster),max(wood,max(cluster,leaf)));
+}
+#endif
 `
   );
 
@@ -32900,7 +33383,7 @@ float frontShare(vec2 loc) {
       if (nv2 >= 3) {
         const mx2 = reg.x0 + dv2.getInt32(o + 4, true) * 0.01, my2 = reg.y0 + dv2.getInt32(o + 8, true) * 0.01, a2 = dv2.getInt16(o + 12, true) / 1e4;
         const ca5 = Math.cos(a2), sa5 = Math.sin(a2), nh2 = dv2.getUint8(o + 3);
-        const all2 = [], at6 = [0];
+        const all2 = [], at8 = [0];
         for (let i = 0; i < nv2; i++) all2.push(dv2.getInt16(o + 16 + i * 4, true) * 0.025, dv2.getInt16(o + 18 + i * 4, true) * 0.025);
         if (nh2) {
           let p = o + 16 + nv2 * 4;
@@ -32909,7 +33392,7 @@ float frontShare(vec2 loc) {
             const m2 = dv2.getUint8(p);
             p += 1;
             if (m2 >= 3) {
-              at6.push(all2.length / 2);
+              at8.push(all2.length / 2);
               for (let i = 0; i < m2; i++) all2.push(dv2.getInt16(p + i * 4, true) * 0.025, dv2.getInt16(p + 2 + i * 4, true) * 0.025);
             }
             p += m2 * 4;
@@ -32920,9 +33403,9 @@ float frontShare(vec2 loc) {
           pts[i] = mx2 + ca5 * all2[i] - sa5 * all2[i + 1];
           pts[i + 1] = my2 + sa5 * all2[i] + ca5 * all2[i + 1];
         }
-        if (at6.length > 1) {
-          at6.push(all2.length / 2);
-          rings = at6;
+        if (at8.length > 1) {
+          at8.push(all2.length / 2);
+          rings = at8;
         }
       }
     }
@@ -32959,9 +33442,9 @@ float frontShare(vec2 loc) {
     return { pts, n: n6, cx: cx2, cy: cy2, rad, rings };
   }
   function pointInFootprint(P6, x2, y2) {
-    const at6 = P6.rings || [0, P6.n], p = P6.pts;
+    const at8 = P6.rings || [0, P6.n], p = P6.pts;
     let c3 = false;
-    for (let r = 0; r + 1 < at6.length; r++) for (let i = at6[r], j = at6[r + 1] - 1; i < at6[r + 1]; j = i++) {
+    for (let r = 0; r + 1 < at8.length; r++) for (let i = at8[r], j = at8[r + 1] - 1; i < at8[r + 1]; j = i++) {
       const yi2 = p[i * 2 + 1], yj = p[j * 2 + 1];
       if (yi2 > y2 !== yj > y2 && x2 < (p[j * 2] - p[i * 2]) * (y2 - yi2) / (yj - yi2) + p[i * 2]) c3 = !c3;
     }
@@ -33659,7 +34142,7 @@ const vec3 W_ACCENT[16] = vec3[16](
   var up2 = v(0, 1, 0);
   var along = (a2, b3, t) => a2.clone().lerp(b3, t);
   var jump = (start2, angle4, rise, length5) => start2.clone().addScaledVector(ray(angle4, rise), length5);
-  function pineBranches(b3, random, mean) {
+  function pineBranches(b3, random2, mean) {
     const [sx3, sy3] = b3.fit;
     const fitted3 = (p) => v(sx3 * p.x, sy3 * p.y, sx3 * p.z);
     const stem = b3.sk.stems[0].pts.map(fitted3);
@@ -33670,14 +34153,14 @@ const vec3 W_ACCENT[16] = vec3[16](
       const forward = ray(angle4, lift).normalize();
       const side4 = v(-forward.z, 0, forward.x).normalize().applyAxisAngle(forward, roll);
       const upper3 = new C().crossVectors(side4, forward);
-      const w = h * (0.78 + 0.18 * random());
-      const flip = random() < 0.5;
+      const w = h * (0.78 + 0.18 * random2());
+      const flip = random2() < 0.5;
       const a2 = b3.p.length / 3;
       for (let k = 0; k < 4; k++) {
         const t = k >> 1, x2 = (k & 1) - 0.5;
         const offset4 = side4.clone().multiplyScalar(w * x2).addScaledVector(forward, h * (t - 0.045));
         const normal5 = forward.clone().multiplyScalar(0.62).addScaledVector(side4, x2 * 0.66).addScaledVector(upper3, 0.25).addScaledVector(up2, 0.48).normalize();
-        const col = (0.58 + 0.49 * t) * (0.83 + 0.26 * random());
+        const col = (0.58 + 0.49 * t) * (0.83 + 0.26 * random2());
         let u = x2 > 0 ? 0.996 : 4e-3;
         if (flip) u = 1 - u;
         b3.leaf.push(b3.vert(
@@ -33692,10 +34175,10 @@ const vec3 W_ACCENT[16] = vec3[16](
       }
       b3.quad(a2, a2 + 1, a2 + 3, a2 + 2);
     }
-    function tuft(p, az2, h, n6) {
+    function tuft2(p, az2, h, n6) {
       for (let j = 0; j < n6; j++) {
-        const dir = az2 - 0.97 + 2.08 * (j + random() * 0.56) / n6;
-        shoot(p, dir, 0.12 + 1.28 * random(), h * (0.69 + 0.43 * random()), (j % 2 ? 1 : -1) * (0.39 + random()));
+        const dir = az2 - 0.97 + 2.08 * (j + random2() * 0.56) / n6;
+        shoot(p, dir, 0.12 + 1.28 * random2(), h * (0.69 + 0.43 * random2()), (j % 2 ? 1 : -1) * (0.39 + random2()));
       }
     }
     if (b3.sp === 6) {
@@ -33708,27 +34191,27 @@ const vec3 W_ACCENT[16] = vec3[16](
         wood3([p, knee, elbow2, end2], [0.116, 0.084, 0.052, 0.024]);
         for (let k = 0; k < 3; k++) {
           const root = k === 0 ? knee : k === 1 ? elbow2 : along(elbow2, end2, 0.6);
-          const az2 = a2 + (k % 2 ? -1 : 1) * (0.98 + 0.48 * random());
-          const q = jump(root, az2, 0.08 + 0.82 * random(), 0.55 + 0.29 * random());
+          const az2 = a2 + (k % 2 ? -1 : 1) * (0.98 + 0.48 * random2());
+          const q = jump(root, az2, 0.08 + 0.82 * random2(), 0.55 + 0.29 * random2());
           wood3([root, q], [0.049 - 0.01 * k, 0.013]);
-          tuft(q, az2, 0.86 + 0.21 * random(), 3);
+          tuft2(q, az2, 0.86 + 0.21 * random2(), 3);
         }
-        tuft(end2, a2, 1.17, 4);
+        tuft2(end2, a2, 1.17, 4);
       }
       for (let j = 0; j < 6; j++) {
         const a2 = j * 2.4 + 0.47;
         const foot2 = along(stem[1], stem[3], 0.16 + j * 0.13);
-        const tip = jump(foot2, a2, 0.32 + random() * 0.52, 0.23 + random() * 0.46);
+        const tip = jump(foot2, a2, 0.32 + random2() * 0.52, 0.23 + random2() * 0.46);
         wood3([foot2, tip], [0.051, 9e-3]);
         if (j % 3 === 0) wood3([along(foot2, tip, 0.59), jump(tip, a2 + 0.88, 0.92, 0.22)], [0.019, 6e-3]);
-        if (j === 2 || j === 5) tuft(tip, a2, 0.58, 2);
+        if (j === 2 || j === 5) tuft2(tip, a2, 0.58, 2);
       }
     } else {
       if (b3.sp === 4) {
         for (let i = 0; i < 3; i++) {
           const a2 = 2.28 * i + 1.85;
           const p = along(stem[1], stem[3], 0.11 + 0.39 * i);
-          const q = jump(p, a2, 0.31, 0.41 + 0.32 * random());
+          const q = jump(p, a2, 0.31, 0.41 + 0.32 * random2());
           const r = jump(q, a2 - 0.31, i === 0 ? -0.86 : 0.16, 0.43);
           wood3([p, q, r], [0.064, 0.031, 8e-3]);
           if (i) wood3([q, jump(q, a2 + 0.91, 0.49, 0.35)], [0.021, 6e-3]);
@@ -33736,10 +34219,10 @@ const vec3 W_ACCENT[16] = vec3[16](
       }
       for (let j = 0; j < 12; j++) {
         const c3 = attachments[Math.floor((j + 0.37) * attachments.length / 12)];
-        const p = along(fitted3(c3.at), fitted3(c3.Q), 0.27 + 0.51 * random());
-        const az2 = Math.atan2(c3.D.z, c3.D.x) + (j % 2 ? 1 : -1) * (0.46 + 0.53 * random());
+        const p = along(fitted3(c3.at), fitted3(c3.Q), 0.27 + 0.51 * random2());
+        const az2 = Math.atan2(c3.D.z, c3.D.x) + (j % 2 ? 1 : -1) * (0.46 + 0.53 * random2());
         const h = Math.min(1.29, 0.71 * (b3.S.R - Math.hypot(p.x, p.z)), p.y * 0.78);
-        shoot(p, az2, b3.sp === 5 ? -0.83 : -0.26, h, (j % 2 ? 1 : -1) * (0.49 + 0.83 * random()));
+        shoot(p, az2, b3.sp === 5 ? -0.83 : -0.26, h, (j % 2 ? 1 : -1) * (0.49 + 0.83 * random2()));
       }
     }
     for (let k = 0; k < 3; k++) {
@@ -34552,7 +35035,7 @@ float surfaceReflection(vec3 N, vec3 V, vec3 L, float roughness) {
 
   // src/platform_doors.js
   function platformEdges(doc) {
-    const cells = /* @__PURE__ */ new Map();
+    const cells2 = /* @__PURE__ */ new Map();
     for (const section5 of doc.p) {
       const p = section5.p;
       for (let i = 0; i < p.length; i++) {
@@ -34564,15 +35047,15 @@ float surfaceReflection(vec3 N, vec3 V, vec3 L, float roughness) {
         for (let a2 = Math.floor((Math.min(x2, ex2) - 3) / 64); a2 <= Math.floor((Math.max(x2, ex2) + 3) / 64); a2++)
           for (let b3 = Math.floor((Math.min(y2, ey2) - 3) / 64); b3 <= Math.floor((Math.max(y2, ey2) + 3) / 64); b3++) {
             const k = a2 * 8192 + b3;
-            if (!cells.has(k)) cells.set(k, []);
-            cells.get(k).push(edge9);
+            if (!cells2.has(k)) cells2.set(k, []);
+            cells2.get(k).push(edge9);
           }
       }
     }
-    return cells;
+    return cells2;
   }
-  function supported(cells, x2, y2, h, dx3, dy3, side4) {
-    const edges = cells.get(Math.floor(x2 / 64) * 8192 + Math.floor(y2 / 64));
+  function supported(cells2, x2, y2, h, dx3, dy3, side4) {
+    const edges = cells2.get(Math.floor(x2 / 64) * 8192 + Math.floor(y2 / 64));
     if (!edges) return false;
     for (const e2 of edges) {
       const parallel = e2.dx * dx3 + e2.dy * dy3;
@@ -34584,14 +35067,14 @@ float surfaceReflection(vec3 N, vec3 V, vec3 L, float roughness) {
     }
     return false;
   }
-  function openMask(cells, doors2, x2, y2, h, dx3, dy3, grade, width4) {
-    if (!cells) return 0;
+  function openMask(cells2, doors2, x2, y2, h, dx3, dy3, grade, width4) {
+    if (!cells2) return 0;
     let mask3 = 0;
     for (let j = 0; j < doors2.length; j++) {
       const { s: s31, z, w, floor: floor2 } = doors2[j];
       const ok = (offset4) => {
         const dist = -z + offset4;
-        return supported(cells, x2 + dist * dx3 + dy3 * width4 * 0.5 * s31, y2 + dist * dy3 - dx3 * width4 * 0.5 * s31, h + floor2 + dist * grade, dx3, dy3, s31);
+        return supported(cells2, x2 + dist * dx3 + dy3 * width4 * 0.5 * s31, y2 + dist * dy3 - dx3 * width4 * 0.5 * s31, h + floor2 + dist * grade, dx3, dy3, s31);
       };
       if (ok(0) && ok(-w * 0.5) && ok(w * 0.5)) mask3 |= 1 << j;
     }
@@ -35898,6 +36381,28 @@ ${MIRROR}
 ${NOISE}
 ${AUTUMN}
 ${AUTUMN_WOODS}
+${SPRING_DATES}
+${SPRING_PAINT}
+// The float map gives the lowland date in this part of the state.
+// Below the size of a woodland stand, vary both the dominant tree and
+// the timing. Above it, use mixed forest at the local date.
+vec3 aprilWood(vec3 summer,vec2 m,float day,float fp) {
+  float detail=1.-smoothstep(26.,79.,fp);
+  float r=.5, stands=.5;
+  if(detail>0.){
+    stands=vnoise(m*.0148+12.2);
+    r=vnoise(m*.038-9.3);
+  }
+  float seed=.32;
+  float ahead=day+detail*(r-.5)*6.;
+  vec3 oak=springStage(1,4.,seed,ahead);
+  vec3 maple=springStage(0,3.,seed,ahead);
+  vec3 red=springStage(0,2.,seed,ahead);
+  float standShare=detail*(stands-.5);
+  vec3 west=mix(springFoliage(summer,0,3.,seed,maple,.5),
+                springFoliage(summer,0,2.,seed,red,.5),clamp(.54+standShare*1.21,0.,1.));
+  return mix(west,springFoliage(summer,1,4.,seed,oak,.5),clamp(.47-standShare*1.59,.06,.95));
+}
 ${SHADOW}
 ${SPACE}
 ${SURFACE_SHADING}
@@ -36293,7 +36798,8 @@ void main() {
     shoreW = sh.y;
     if (shoreW > 0.002) sdf = mix(sdf, sh.x / shoreW, shoreW);
   }
-  float zt = (texture2D(uZone, vUv).r - 0.5) * 2.0;
+  vec2 seasonZone = texture2D(uZone, vUv).rg;
+  float zt = (seasonZone.r - 0.5) * 2.0;
   float zd = sign(zt) * zt * zt * uZoneRange;
   vec3 dirOut = normalize(vRel);
   float pixA = length(fwidth(dirOut));
@@ -36869,6 +37375,10 @@ ${QUAY_LEVEL}
   float cmix = smoothstep(conif - 0.25, conif + 0.25, fp >= 37.0 ? 0.5 : mix(0.5, vnoise(m / 37.0), 1.0 - smoothstep(14.0, 37.0, fp)));
   vec3 decid = vec3(0.030, 0.064, 0.018);
   if (uAutumn > 0.0) decid = autumnWoods(decid, m, h, fp);
+  if(uSpring.w>0. && forest>.001){
+    float dayOfYear=uSpring.x+springAdvance(seasonZone.g)-uSpring.y*max(h,0.);
+    decid=mix(decid,aprilWood(decid,m,dayOfYear,fp),uSpring.w);
+  }
   vec3 conC = vec3(0.016, 0.036, 0.018);
   // winter: the broadleaf woods bare, their grey twigs over the snow under them; the evergreens dusted
   if (uWinter > 0.0) { decid = mix(decid, mix(vec3(0.066, 0.056, 0.046), SNOW, 0.42), uWinter); conC = mix(conC, SNOW, 0.12 * uWinter); }
@@ -37048,10 +37558,17 @@ ${APRON_EDGE}
       planted=fieldRelief(fcode,m,ml,land,planted,farmDiff,vec3(V.x,dot(V,north),dot(V,up)),
                           vec3(ray.x,dot(ray,north),dot(ray,up)),dist);
     }
+    if(uSpring.w>0.){
+      float day=uSpring.x+springAdvance(seasonZone.g)-uSpring.y*max(0.,h);
+      vec3 L=normalize(uSunPos-P);
+      vec3 colour=fieldApril(fcode,m,ml,land,planted,farmDiff,day,vec3(V.x,dot(V,north),dot(V,up)),
+                             vec3(L.x,dot(L,north),dot(L,up)),dist);
+      planted=mix(planted,colour,uSpring.w);
+    }
     land = mix(land, planted, kLc);
     // where the corn stands in 3D round the camera, seen from among its stalks (the camera no higher than its tassels
     // above this ground), the ground is the soil in its shade; from above it, the rows' leaves fill in between the plants
-    if (uPlants3D > 0.5 && (fcode >> 4) == 2) {
+    if (uPlants3D > 0.5 && (fcode >> 4) == 2 && uSpring.w<=0.) {
       float k = (1.0 - smoothstep(40.0, 70.0, dist)) * (1.0 - smoothstep(2.4, 4.0, dot(-vRel, up)));
       vec3 under = mix(FIELD_SOIL, vec3(0.105, 0.094, 0.056), 0.2 + 0.5 * vnoise(m * 0.9 + 4.1));   // and dead leaves
       land = mix(land, under * 0.5 * (0.8 + 0.4 * vnoise(m * 2.1)), k * kLc);
@@ -37080,6 +37597,11 @@ ${APRON_EDGE}
       float lum = dot(land, vec3(0.2126, 0.7152, 0.0722));
       vec3 wood = mix(mix(vec3(0.066, 0.056, 0.046), SNOW, 0.42), mix(land, SNOW, 0.12), conif) * clamp(lum / 0.05, 0.6, 1.4);
       land = mix(land, mix(SNOW * (0.85 + 0.3 * nC), wood, forest), green * kAer * uWinter);
+    }
+    if (uSpring.w > 0. && kAer>0. && forest>.001) {
+      float green=smoothstep(-.04,.21,(land.g-max(land.r,land.b))/max(land.g,.0001));
+      float light=clamp(dot(land,vec3(.213,.715,.072))/.051,.32,2.27);
+      land=mix(land,decid*light,forest*(1.-conif)*green*kAer);
     }
     // autumn in the photographs' broadleaf woods: where the ground is woods and green, the summer canopy turned
     if (uAutumn > 0.0 && kAer > 0.0) {
@@ -37252,7 +37774,7 @@ ${FRONT_WALK}
     det = mix(det, dS, lcSoil);
     // Tilled soil has fine grains and low ridges. The green texture
     // of standing grass stands out in the gaps under broad leaves.
-    if (fcode>=0 && ((fcode>>4)==3||(fcode>>4)==9||(fcode>>4)==11)) {
+    if (fcode>=0 && (((fcode>>4)==2 && uSpring.w>0.)||(fcode>>4)==3||(fcode>>4)==9||(fcode>>4)==11)) {
       float earth=surfaceDaylight()*(1.-uWinter);
       det=mix(det,vec3(.78+.22*clamp(dot(det,vec3(.22,.65,.13)),.13,2.)),earth);
     }
@@ -40102,6 +40624,7 @@ uniform vec3 uSkyRefl;
 uniform float uWinter;           // January after snow (main.js)
 const vec3 SNOW = vec3(0.62, 0.64, 0.68);
 uniform float uAutumn;           // October (main.js): the hydrangeas' flowers going over
+uniform vec4 uSpring;
 uniform float uWet;              // after rain (main.js)
 #ifdef DECKS
 uniform float uHouseR;               // the houses' reach (terrain.js deckMat): past it only the decks' tiles draw in this shader
@@ -40981,9 +41504,20 @@ ${TRACK_DECK}
     float c1 = vnoise(uv / cs + sid * 37.0), c2 = vnoise(uv / cs * 2.3 + 11.0 + sid * 13.0);
     float cl = mix(c1 * 0.65 + c2 * 0.35, 0.5, smoothstep(0.35, 0.9, max(px.x, px.y) / cs));
     alb = base * (0.5 + 0.85 * smoothstep(0.18, 0.82, cl));
-    if (kind >= 4) {
+    if (kind >= 4 || (kind == 2 && uSpring.w>0.)) {
       float fl = smoothstep(0.6, 0.7, vnoise(uv / 0.24 + sid * 5.0)) * smoothstep(0.2, 0.55, uv.y / max(vW.y, 0.1));
       vec3 bloom = kind == 4 ? vec3(0.10, 0.17, 0.42) : vec3(0.52, 0.47, 0.50);
+      if(uSpring.w>0.){
+        if(kind==2){
+          float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length((uCam+vRel).yz));
+          float pick=fract(sid*2.564);
+          bloom=pick<.56?vec3(.46,.17,.36):pick<.8?vec3(.47,.045,.12):vec3(.72,.67,.64);
+          fl*=uSpring.w*(1.-step(.065+.745*smoothstep(118.,145.,day),sid));
+        }else{
+          fl*=1.-uSpring.w;
+          alb*=mix(vec3(1.),vec3(1.19,1.31,.94),uSpring.w);
+        }
+      }
       alb = mix(alb, bloom * (0.8 + 0.3 * c2), fl * (1.0 - uAutumn * 0.6) * (1.0 - uShrubs.y * (1.0 - smoothstep(0.80, 0.97, length(vRel) / max(uShrubs.x, 1.0)))));
     }
     alb = mix(alb, SNOW * (0.85 + 0.25 * c1), uWinter * smoothstep(0.45, 0.75, dot(N, up)) * smoothstep(0.3, 0.6, cl));
@@ -41460,6 +41994,8 @@ attribute float aPart;
 attribute vec4 aInst;
 #ifdef FOLIAGE
 ${SP_GLSL}
+${STREET_COLOUR}
+${SPRING_DATES}
 #endif
 #ifdef SPLIT
 uniform vec2 uLod;
@@ -41528,6 +42064,12 @@ void main() {
     } else if (rank > clamp(share,.4,1.)) keep = 0.;
   #endif
   #ifdef FOLIAGE
+    if(uSpring.w>0. && aPart<.5){
+      vec3 base=uCam+(modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;
+      int g=springGroup(aInst.z,aInst.y,aInst.x);
+      vec3 leaf=springStage(g,streetKind(aInst.w),aInst.x,springNear(${R.toFixed(1)}-length(base.yz)));
+      vRetention*=1.-.931*springOpen(leaf.z);
+    }
     pos *= SP_FIT[int(aInst.z + 0.5)];
   #endif
   #ifdef TRAIN
@@ -41760,7 +42302,9 @@ ${ATMOS}
 ${TREE_POS}
 #if !defined(GRASS) && !defined(CORN)
 varying vec3 vWood;
+${SPRING_DATES}
 flat varying float vBotany;
+flat varying vec3 vFlush;
 ${STREET_COLOUR}
 #endif
 attribute vec3 aCol;
@@ -41779,6 +42323,7 @@ varying vec3 vLd;
 flat varying vec2 vVeg;
 #ifdef GRASS
 uniform float uWinter;
+uniform vec4 uSpring;
 #endif
 #if defined(GRASS) && !defined(CORN)
 flat varying vec3 vTint;      // the photographs' tone where the clump stands, over its kind's average in them
@@ -41791,8 +42336,15 @@ void main() {
     // winter: the meadows, hay, pastures and fallow under the snow, and the corn long cut (the marshes' grasses, the
     // beach grass and the reeds stand dormant over it: TREE_FS)
     #ifdef CORN
-      if (uWinter > 0.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+      if (uWinter > 0.5 || uSpring.w>0.) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     #else
+      if(uSpring.w>0.){
+        vec3 at=uCam+(modelMatrix*instanceMatrix[3]).xyz;
+        float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length(at.yz));
+        float shoot=mix(.27,.71,smoothstep(110.,154.,day));
+        if(aInst.y>=4.5)shoot=mix(.57,.86,shoot);
+        tp.xyz=mix(instanceMatrix[3].xyz,tp.xyz,mix(1.,shoot,uSpring.w));
+      }
       // Salt hay and marsh reed can reach the water. A tuft of
       // dune grass starts above the reach of the breaking waves.
       if(aInst.y>7.5 && aInst.y<8.5 && uSunCol.r>.06){
@@ -41817,6 +42369,14 @@ void main() {
     float branch=min(sqrt(sc3.x*sc3.y),1.25*min(sc3.x,sc3.y));
     vWood=vec3(length(aOff)*branch,branch,dot(position.xz,vec2(.39,.27)));
     vBotany=streetKind(aInst.w);
+    vFlush=vec3(1.,0.,1.);
+    if(uSpring.w>0. && aTuv.x>-.5){
+      int g=springGroup(aInst.z,aInst.y,aInst.x);
+      if(g>=0){
+        vec3 foot=uCam+(modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;
+        vFlush=springStage(g,vBotany,aInst.x,springNear(RC-length(foot.yz)));
+      }
+    }
   #endif
   atmosphere(P, vT, vS);
   float sd; vSunE = uSunCol * sunTrans(P, vLd, sd);
@@ -41913,7 +42473,11 @@ vec4 grassBlades(vec2 uv, float seed, float k, float px) {
 #endif
 ${BARK}
 #if !defined(GRASS) && !defined(CORN)
+uniform vec4 uSpring;
+${SPRING_PAINT}
+${SPRAY_COLOUR}
 flat varying float vBotany;
+flat varying vec3 vFlush;
 ${STREET_COLOUR}
 #endif
 #ifdef TWIGS
@@ -41995,6 +42559,23 @@ ${SHOOT_LIGHT}
       // Let the camera move through a low branch without a single
       // sheet of leaves brushing over the whole screen.
       float dayCut=smoothstep(.06,.22,uSunCol.r);
+      float scaffold=0.;
+      vec3 newColour=vec3(0.);
+      #ifdef TWIGS
+      if(uSpring.w>0. && uSpraysOn>.5 && agrp>=0){
+        float dormant=1.-smoothstep(.225,.62,vFlush.x);
+        scaffold=uSpring.w*max(dormant,smoothstep(.032,.36,vFlush.y));
+        if(scaffold>0.){
+          vec4 fresh=newShoot(vUV,du,dv,vFlush,vBotany,vAux,agrp,vCol,newColour);
+          // At the scale of a whole bough keep the gaps between
+          // branchlets. Otherwise the smallest level fills the crown.
+          float gap=smoothstep(39.,87.,dist)*(1.-vFlush.z);
+          fresh.a*=1.-.286*gap;
+          t=mix(t,fresh,scaffold);
+          cut=mix(cut,.393,scaffold);
+        }
+      }
+      #endif
       #ifndef TWIGS
       cut-=.062*dayCut*(1.-smoothstep(22.,122.,dist));
       #endif
@@ -42005,6 +42586,8 @@ ${SHOOT_LIGHT}
       t.a*=1.-trim*(1.-.24*tips);
       cut+=.19*trim;
       cut = mix(cut, 0.95, aut.y * 0.55);
+      float bareSpring=uSpring.w*(1.-vFlush.z)*(1.-scaffold);
+      if(bareSpring>0.)cut=mix(cut,.868,bareSpring*.82);
       // winter: a broadleaf's leaves are gone (its limbs stay, and its twigs: below); an evergreen keeps its needles
       bareW = uWinter > 0.5 && !(asp == 4 || asp == 5 || asp == 6 || asp == -2);
     #endif
@@ -42076,6 +42659,18 @@ ${SHOOT_LIGHT}
       #ifdef TWIGS
       if (left < .998) cov=min(cov,clamp((left*1.12-.06-clump)/clumpAA+.5,0.,1.));
       #endif
+      if(bareSpring>0.){
+        // Keep groups of leaves on a twig. Resist dimming the whole
+        // crown by an opacity factor, which turns it into gauze.
+        #ifdef TWIGS
+          float cluster=clump, blur=clumpAA;
+        #else
+          float cluster=vnoise(vUV*vec2(104.,61.)+vAux*41.3);
+          float blur=max(fwidth(cluster),.018);
+        #endif
+        float open=mix(.728,.566,smoothstep(9.,61.,dist));
+        cov=min(cov,clamp((1.06-open*bareSpring-cluster)/blur+.5,0.,1.));
+      }
     #endif
     if (cov <= 0.01) discard;
     #if !defined(GRASS) && !defined(CORN)
@@ -42084,6 +42679,7 @@ ${SHOOT_LIGHT}
       #else
       float leafGain=uLeafLightOn*spray*smoothstep(.19,.58,edge);
       #endif
+      leafGain*=1.-scaffold;
       leafSurface(N,thin,t.rgb,dpX,dpY,du,dv,leafGain);
       // Exposed edges turn before the dark interior of a bough.
       t.rgb*=1.+leafGain*.19*(fill-.69);
@@ -42093,6 +42689,12 @@ ${SHOOT_LIGHT}
     #if !defined(GRASS) && !defined(CORN)
       float daylightLeaf=smoothstep(.06,.22,uSunCol.r);
       if(vBotany>0.)alb*=mix(vec3(1.),summerTint(vBotany),daylightLeaf);
+      if(uSpring.w>0. && !(asp>=4 && asp<=6 || asp==-2)){
+        float tipsK=clamp(.24+thin*.38+t.g*1.39,0.,1.);
+        alb=mix(alb,springFoliage(alb,max(agrp,0),vBotany,vAux,vFlush,tipsK),uSpring.w);
+        alb=mix(alb,newColour,scaffold);
+        thin*=1.-bareSpring*.83;
+      }
       if (aut.x > 0.) {
         vec3 peak=autumnPeak(agrp,fract(vAux*29.71+.67));
         if(vBotany>0.)peak=novemberTint(peak,vBotany,vAux);
@@ -42229,9 +42831,13 @@ uniform vec4 uTreeGrid;
 flat varying float vCrownFraction;
 uniform vec3 uSunCol;
 uniform float uTime;
+uniform vec3 uCam;
 ${TREE_POS}
+${STREET_COLOUR}
+${SPRING_DATES}
 varying vec2 vUV;
 varying float vEverg;
+flat varying float vOpening;
 void main() {
   vec4 tp; vec3 sc3; vec2 veg;
   if (!treeVertex(tp, sc3, veg)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -42245,6 +42851,13 @@ void main() {
   vUV = aTuv;
 ${SHOOT_UV}
   float sp = aInst.z - 1.0;
+  vOpening=0.;
+  if(uSpring.w>0. && aTuv.x>-.5){
+    vec3 base=uCam+(modelMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;
+    int g=springGroup(aInst.z,aInst.y,aInst.x);
+    vec3 leaf=springStage(g,streetKind(aInst.w),aInst.x,springNear(${R.toFixed(1)}-length(base.yz)));
+    vOpening=springOpen(leaf.z);
+  }
   vEverg = (sp > 3.5 && sp < 6.5) || (aInst.z < 0.5 && aInst.y > 0.5) ? 1.0 : 0.0;
   gl_Position = projectionMatrix * viewMatrix * modelMatrix * tp;
 }`
@@ -42258,11 +42871,20 @@ uniform sampler2D uLeafTex;
 uniform float uWinter;
 varying vec2 vUV;
 varying float vEverg;
+flat varying float vOpening;
 void main() {
   #ifdef BARE_LIMBS
     if(vUV.x>-.5 && texture2D(uLeafTex,vUV).r<.37)discard;
   #else
-  if (vUV.x > -0.5 && texture2D(uLeafTex, vUV).a < 0.3) discard;      // light comes through between the leaves
+  if (vUV.x > -0.5) {
+    float alpha=texture2D(uLeafTex,vUV).a;
+    if(alpha<.3+.564*vOpening)discard;
+    if(vOpening>.01){
+      // Keep open spaces fixed on the spray as the sun moves.
+      vec2 cell=floor(vUV*vec2(94.,133.));
+      if(fract(52.9829*fract(dot(cell,vec2(.06711056,.00583715))))<.87*vOpening)discard;
+    }
+  }
   if (vUV.x > -0.5 && uWinter > 0.5 && vEverg < 0.5) discard;          // (and in winter a broadleaf has none)
   #endif
 }`
@@ -42304,14 +42926,14 @@ void main() {
   var TAIL2 = 3;
   var TONE = 0.36;
   var TURF_REACH = 24;
-  async function pictureChain(file, W5, H2, count, name) {
+  async function pictureChain(file, W6, H3, count, name) {
     const res = await fetchRetry(vurl(file), { priority: "low" });
     if (!res.ok) throw new Error(name + " " + res.status);
     const sheet2 = await res.blob(), levels = [];
     const how = { colorSpaceConversion: "none", premultiplyAlpha: "none", imageOrientation: "flipY" };
     for (let k = 0, y2 = 0; k < count; k++) {
-      levels.push(await createImageBitmap(sheet2, k ? W5 : 0, k ? y2 : 0, W5 >> k, H2 >> k, how));
-      if (k) y2 += H2 >> k;
+      levels.push(await createImageBitmap(sheet2, k ? W6 : 0, k ? y2 : 0, W6 >> k, H3 >> k, how));
+      if (k) y2 += H3 >> k;
     }
     const t = new Ae(levels[0]);
     t.mipmaps = levels;
@@ -42370,8 +42992,8 @@ void main() {
     if (!(c3.pave >= 0)) return -1;
     const im2 = c3.roadKTex.image, n6 = im2.width, d2 = im2.data, o = c3.pave * n6 * n6 * 4;
     const u = Math.max(0, Math.min(n6 - 1, x2 * (n6 - 1) / width4)), v2 = Math.max(0, Math.min(n6 - 1, y2 * (n6 - 1) / width4)), i = Math.min(n6 - 2, Math.floor(u)), j = Math.min(n6 - 2, Math.floor(v2));
-    const at6 = (a2, b3) => d2[o + (b3 * n6 + a2) * 4], f3 = u - i, g = v2 - j;
-    return ((at6(i, j) * (1 - f3) + at6(i + 1, j) * f3) * (1 - g) + (at6(i, j + 1) * (1 - f3) + at6(i + 1, j + 1) * f3) * g) / 255;
+    const at8 = (a2, b3) => d2[o + (b3 * n6 + a2) * 4], f3 = u - i, g = v2 - j;
+    return ((at8(i, j) * (1 - f3) + at8(i + 1, j) * f3) * (1 - g) + (at8(i, j + 1) * (1 - f3) + at8(i + 1, j + 1) * f3) * g) / 255;
   }
   function swardOf(mx2, my2, pick, wild) {
     if (wild && pick < 0.36) return 2;
@@ -42403,12 +43025,12 @@ void main() {
   function stripGeometry() {
     const p = [], q = [], ix2 = [];
     for (let k = 0; k < STRIPS; k++) {
-      const j = k * 7 % STRIPS, a2 = j * 2.39996, r = 0.27 * Math.sqrt((j + 0.4) / STRIPS), at6 = p.length / 3;
+      const j = k * 7 % STRIPS, a2 = j * 2.39996, r = 0.27 * Math.sqrt((j + 0.4) / STRIPS), at8 = p.length / 3;
       for (const [x2, y2] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) {
         p.push(x2, y2, k);
         q.push(Math.cos(a2) * r, Math.sin(a2) * r, hash2(k, 41), hash2(k, 77));
       }
-      ix2.push(at6, at6 + 1, at6 + 3, at6, at6 + 3, at6 + 2);
+      ix2.push(at8, at8 + 1, at8 + 3, at8, at8 + 3, at8 + 2);
     }
     const g = new Yt();
     g.setAttribute("position", new At(p, 3));
@@ -42583,12 +43205,12 @@ void main() {
   function cardGeometry() {
     const p = [], b3 = [], ix2 = [];
     for (let k = 0; k < CARDS2; k++) {
-      const a2 = k * 2.39996, at6 = p.length / 3;
+      const a2 = k * 2.39996, at8 = p.length / 3;
       for (const y2 of [0, 0.5, 1]) for (const x2 of [-1, 1]) {
         p.push(x2, y2, 0);
         b3.push(Math.cos(a2), Math.sin(a2), k / CARDS2, 0.74 + 0.34 * hash2(k, 7));
       }
-      for (const r of [0, 2]) ix2.push(at6 + r, at6 + r + 1, at6 + r + 3, at6 + r, at6 + r + 3, at6 + r + 2);
+      for (const r of [0, 2]) ix2.push(at8 + r, at8 + r + 1, at8 + r + 3, at8 + r, at8 + r + 3, at8 + r + 2);
     }
     const g = new Yt();
     g.setAttribute("position", new At(p, 3));
@@ -42601,6 +43223,8 @@ void main() {
     `
 ${ATMOS}
 uniform float uWind, uAutumn, growClock, range;
+uniform vec4 uSpring;
+uniform float uStoneEdge;
 attribute vec4 root, plant, blade;
 attribute float turf;
 varying vec4 vPlantRoot;
@@ -42618,10 +43242,29 @@ const vec4 ARCH[11] = vec4[11](vec4(.05, .16, 1., 0.), vec4(.20, .62, 1.02, -.44
 void main() {
   vec3 base = (modelMatrix * vec4(root.xyz, 1.)).xyz;
   vPlantRoot = vec4(base, turf);
-  float d = length(base), type = floor(plant.z), seed = fract(plant.z);
+  float d = length(base), type = floor(abs(plant.z)), seed = fract(abs(plant.z));
   int k = int(type + .5);
   float reach = range * (.77 + .23 * seed);
   float fade = smoothstep(0., .5, growClock - plant.w) * (1. - smoothstep(.52 * reach, reach, d));
+  // Keep late summer inflorescences out of the opening woods.
+  // Use the vegetative blades from the same atlas until summer.
+  float flush=1.;
+  if(uSpring.w>0. && type!=${STONE2}.){
+    float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length((uCam+base).yz))+7.*(seed-.5);
+    flush=smoothstep(113.,149.,day);
+    float height=mix(.17,.88,flush);
+    if(type==${ASTER}. || type==${GOLDENROD}. || type==${DAISY}.){
+      k=${SEDGE};height*=.52;
+    }else if(type==${FERN}. || type==${OSMUNDA}.){
+      height*=.79;
+    }else if(type==${BLUEBERRY}.){
+      height=mix(.53,.95,flush);
+    }
+    if(plant.z<0.)height*=.23;
+    fade*=mix(1.,height,uSpring.w);
+  }
+  if(type==${STONE2}. && uStoneEdge>0.)
+    fade*=smoothstep(.53*uStoneEdge,.81*uStoneEdge,d);
   // fewer and wider cards farther off
   float far = smoothstep(.22 * range, .75 * range, d), n = ceil(COUNT[k] * (1. - .45 * far) - .01), card = floor(blade.z * ${CARDS2}. + .5);
   if (fade < .003 || (type != ${STONE2}. && card >= n)) { gl_Position = vec4(2., 2., 2., 1.); return; }
@@ -42656,6 +43299,7 @@ void main() {
   vRel = p;
   // no two of a colour: greener and yellower, and darker at the foot of the crown
   vTint = mix(vec3(.80, .90, .86), vec3(1.30, 1.12, .92), fract(seed * 7.3)) * (.88 + .24 * own) * mix(.52, 1.08, smoothstep(0., .62, t));
+  if(uSpring.w>0.)vTint*=mix(vec3(1.),vec3(1.18,1.25,.91),uSpring.w*(1.-.44*flush));
   float cell = CELL[k], flip = own > .5 ? 1. : -1.;
   vUv = vec4((mod(cell, 4.) + .5 + flip * x * SHOW[k]) / 4., (floor(cell / 4.) + mix(.012, .985, t)) / 2., t, 0.);
   // October: the ferns go to straw, the blueberry crimson, the rest brown
@@ -42796,6 +43440,960 @@ void main() {
     }
   }
 
+  // src/orchard_survey.js
+  var orchardKey = "data/orchards.bin";
+  var orchardTag = 826495567;
+  var orchardSide = ROOT / 128;
+  var orchardCells = [
+    127403,
+    127404,
+    184577,
+    185601,
+    201110,
+    209189,
+    210213,
+    210243,
+    210244,
+    211267,
+    211268,
+    211269,
+    231857,
+    231858,
+    232877,
+    232881,
+    232882,
+    232883,
+    233906,
+    242063,
+    242064,
+    243087,
+    243088,
+    243093,
+    243094,
+    244118,
+    288004,
+    302392,
+    302393,
+    303416,
+    303417,
+    303418,
+    305422,
+    306446,
+    347425,
+    348449,
+    348450,
+    349471,
+    349472,
+    350495,
+    350496,
+    355633,
+    355634,
+    356657,
+    356658,
+    359760,
+    360726,
+    360784,
+    434596,
+    436640,
+    436641,
+    437664,
+    437665,
+    460189,
+    460190,
+    460191,
+    461214,
+    461215,
+    482703,
+    483740,
+    483741,
+    484737,
+    484765,
+    485742,
+    486787,
+    488863,
+    488864,
+    488865,
+    489721,
+    496997,
+    496998,
+    498021,
+    498022,
+    499058,
+    500082,
+    505199,
+    529722,
+    529723,
+    530746,
+    596411,
+    596412,
+    626927,
+    627951,
+    628131,
+    629154,
+    629155,
+    630260,
+    630261,
+    631284,
+    631285
+  ];
+  function orchardApproach(x2, y2, d2 = 2350) {
+    const r = d2 + orchardSide * Math.SQRT1_2;
+    for (const k of orchardCells) {
+      const u = (k >> 10) + 0.5, v2 = k % 1024 + 0.5;
+      const a2 = x2 - u * orchardSide, b3 = y2 - v2 * orchardSide;
+      if (a2 * a2 + b3 * b3 < r * r) return true;
+    }
+    return false;
+  }
+  function readOrchards(a2) {
+    if (!(a2 instanceof Uint8Array) || a2.byteLength < 16 || a2.byteLength > 32e5) return null;
+    const v2 = new DataView(a2.buffer, a2.byteOffset, a2.byteLength);
+    const u = (k) => v2.getUint16(k, true);
+    const n6 = v2.getUint32(8, true), count = v2.getUint32(12, true);
+    if (v2.getUint32(0, true) !== orchardTag || n6 < 1 || n6 > 16e3 || count < n6 || 16 + 6 * n6 + 8 * count !== a2.length || checksum(a2.subarray(8)) !== v2.getUint32(4, true)) return null;
+    const cells2 = /* @__PURE__ */ new Map();
+    let i = 16;
+    for (let t = 0; t < n6; t++) {
+      if (i + 6 > a2.length) return null;
+      const ix2 = u(i), iy2 = u(i + 2), length5 = u(i + 4), key8 = ix2 * 1024 + iy2;
+      if (ix2 >= 7 * 128 || iy2 >= 4 * 128 || !length5 || length5 > 34e3 || cells2.has(key8)) return null;
+      i += 6;
+      if (i + 8 * length5 > a2.length) return null;
+      cells2.set(key8, { ix: ix2, iy: iy2, offset: i, length: length5 });
+      for (let j = 0; j < length5; j++, i += 8)
+        if (u(i) * 0.01 >= orchardSide || u(i + 2) * 0.01 >= orchardSide || u(i + 4) < 5 || a2[i + 6] < 60 || a2[i + 6] > 240) return null;
+    }
+    if (i !== a2.length) return null;
+    return { cells: cells2, count, view: v2 };
+  }
+  function orchardPoints(packet, cell7, add8) {
+    const v2 = packet.view, u = (k) => v2.getUint16(k, true);
+    for (let i = cell7.offset, j = 0; j < cell7.length; j++, i += 8)
+      add8(
+        cell7.ix * orchardSide + u(i) * 0.01,
+        cell7.iy * orchardSide + u(i + 2) * 0.01,
+        u(i + 4) / 64,
+        v2.getUint8(i + 6) * 0.01,
+        v2.getUint8(i + 7) * Math.PI / 256
+      );
+  }
+  async function fetchOrchards(versions, enabled = true) {
+    if (!enabled || !versions?.[orchardKey] || typeof AbortSignal === "undefined" || !AbortSignal.timeout) return null;
+    try {
+      const res = await fetch(vurl(orchardKey), { signal: AbortSignal.timeout(2e4) });
+      if (!res.ok || +res.headers?.get("content-length") > 32e5) return null;
+      return readOrchards(new Uint8Array(await res.arrayBuffer()));
+    } catch {
+      return null;
+    }
+  }
+
+  // src/orchard_shape.js
+  var tau3 = 2 * Math.PI;
+  var V5 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
+  var up3 = V5(0, 1);
+  var east4 = V5(1);
+  var cross2 = (a2, b3) => V5().crossVectors(a2, b3).normalize();
+  var move = (p, v2, k = 1) => p.clone().addScaledVector(v2, k);
+  var reach = (a2, t = 0) => V5(Math.cos(a2), t, Math.sin(a2)).normalize();
+  var at4 = (p, q, t) => p.clone().lerp(q, t);
+  function random(start2) {
+    let n6 = start2;
+    return () => ((n6 = Math.imul(n6, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
+  }
+  function orchardCrown() {
+    const woody = [], heads = [];
+    const rng6 = random(42704);
+    const branch2 = (type3, pts, r) => woody.push({ type: type3, pts, r });
+    const head2 = (p, a2, bend2, length5) => heads.push({ p, a: a2, bend: bend2, length: length5 });
+    const trunk3 = [V5(0, -0.27, 0), V5(7e-3, 0.048, 0.023), V5(-0.022, 0.34, 0.026), V5(0.056, 0.67, -0.017), V5(0.039, 0.91, -0.061), V5(0.12, 1.22, -0.05)];
+    branch2(0, trunk3, [0.139, 0.123, 0.096, 0.102, 0.082, 0.046]);
+    for (let i = 0; i < 6; i++) {
+      const a2 = i * 2.399963 + 0.17 + 0.21 * rng6();
+      const axis2 = reach(a2), lateral = reach(a2 + Math.PI / 2);
+      const base3 = i === 5 ? trunk3[5] : i > 2 ? trunk3[4] : trunk3[3];
+      const leg3 = i === 5 ? 0.4 : 0.69 + 0.17 * rng6();
+      const rise = i === 5 ? 2.02 : 1.39 + 0.67 * rng6();
+      const bend2 = move(move(base3, axis2, 0.4 * leg3), up3, 0.31 + 0.11 * rng6());
+      const crook = move(move(move(base3, axis2, 0.86 * leg3), up3, 0.49 * rise), lateral, 0.26 * rng6() - 0.13);
+      const high = move(move(move(base3, axis2, leg3 * 0.9), up3, 0.77 * rise), lateral, 0.34 * rng6() - 0.17);
+      const arm = move(move(move(base3, axis2, leg3 * 1.1), up3, rise), lateral, 0.42 * rng6() - 0.21);
+      const pts = [base3, bend2, crook, high, arm];
+      branch2(1, pts, [0.061, 0.051, 0.037, 0.025, 8e-3]);
+      head2(arm, a2 + 0.55 * rng6(), 0.98 + 0.24 * rng6(), 0.53);
+      for (let j = 0; j < 4; j++) {
+        const u = at4(pts[j], pts[j + 1], 0.66 + 0.3 * rng6());
+        const sign = j % 2 === 0 ? -1 : 1;
+        const az2 = a2 + sign * (0.51 + 0.98 * rng6());
+        const length5 = 0.34 + 0.21 * rng6() + 0.26 * (1 - j / 3);
+        const d2 = reach(az2, 0.65 + 0.54 * rng6());
+        const elbow2 = move(u, d2, 0.49 * length5);
+        const rise2 = reach(az2 + sign * (0.19 + 0.23 * rng6()), 0.32 + 0.83 * rng6());
+        const tip = move(elbow2, rise2, 0.51 * length5);
+        branch2(2, [u, elbow2, tip], [0.027, 0.018, 6e-3]);
+        head2(tip, az2, 0.26 + 0.46 * rng6(), 0.51 + 0.23 * rng6());
+        const twig = move(elbow2, reach(az2 - sign * 1.12, 1.16), 0.31 + 0.22 * rng6());
+        branch2(3, [elbow2, twig], [0.014, 4e-3]);
+        head2(twig, az2 - sign * 1.12, 1.23 + 0.5 * rng6(), 0.44 + 0.14 * rng6());
+      }
+      const scar = move(bend2, reach(a2 + 1.27, 0.67), 0.11);
+      branch2(4, [bend2, scar], [0.042, 0.032]);
+    }
+    return { woody, heads };
+  }
+  function geometry() {
+    const xyz4 = [], normal5 = [], tint = [], uv2 = [], index4 = [];
+    function v2(p, n6, k, seed2, s31, t, gain = 1, rank = 0) {
+      xyz4.push(p.x, p.y, p.z);
+      normal5.push(n6.x, n6.y, n6.z);
+      tint.push(k, seed2, gain, rank);
+      uv2.push(s31, t);
+      return xyz4.length / 3 - 1;
+    }
+    const tri = (a2, b3, c3) => index4.push(a2, b3, c3);
+    const quad = (a2, b3, c3, d2) => index4.push(a2, b3, c3, c3, b3, d2);
+    function wood3(pts, r, sides5, seed2, cut3 = false) {
+      let last, axis2 = V5(), base3 = 0, dist = 0;
+      for (let j = 0; j < pts.length; j++) {
+        const p = pts[j], dir = pts[Math.min(j + 1, pts.length - 1)].clone().sub(pts[Math.max(0, j - 1)]).normalize();
+        if (j === 0) axis2 = cross2(dir, Math.abs(dir.x) > 0.82 ? up3 : east4);
+        else axis2 = move(axis2, dir, -axis2.dot(dir)).normalize();
+        const right2 = cross2(dir, axis2);
+        if (j) dist += p.distanceTo(pts[j - 1]);
+        const floor2 = xyz4.length / 3;
+        for (let i = 0; i <= sides5; i++) {
+          const q = i / sides5 * tau3 + seed2 * 2.4;
+          const n6 = axis2.clone().multiplyScalar(Math.cos(q)).addScaledVector(right2, Math.sin(q));
+          const variation = 1 + 0.096 * Math.cos(q * 3 + seed2 * 12) + 0.032 * Math.sin(q * 5 + dist * 2.7);
+          v2(move(p, n6, r[j] * variation), n6, 0, seed2, i / sides5, dist, 0.92 + 0.072 * Math.sin(q * 4));
+          if (j && i) quad(base3 + i - 1, base3 + i, floor2 + i - 1, floor2 + i);
+        }
+        base3 = floor2;
+        last = dir;
+      }
+      if (cut3) {
+        const p = pts[pts.length - 1], c3 = v2(p, last, 5, seed2, 0, 0, 0.85);
+        for (let i = 0; i < sides5; i++) {
+          const rim4 = (j) => v2(V5().fromArray(xyz4, 3 * (base3 + j)), last, 5, seed2, 1, j / sides5);
+          tri(c3, rim4(i), rim4(i + 1));
+        }
+      }
+    }
+    function finish2() {
+      const g = new Yt();
+      for (const [name, a2, size4] of [["position", xyz4, 3], ["normal", normal5, 3], ["paint", tint, 4], ["uv", uv2, 2]])
+        g.setAttribute(name, new At(a2, size4));
+      g.setIndex(index4);
+      g.computeBoundingSphere();
+      return g;
+    }
+    return { v: v2, tri, quad, wood: wood3, finish: finish2 };
+  }
+  function leaf(g, p, d2, length5, seed2, rank) {
+    const side4 = cross2(up3, d2);
+    const normal5 = cross2(d2, side4);
+    const q = move(p, d2, length5);
+    const mid4 = move(move(p, d2, length5 * 0.5), normal5, length5 * 0.087);
+    q.y -= length5 * 0.13;
+    const broad2 = 0.218 + 0.057 * seed2;
+    const basal = g.v(p, normal5, 1, seed2, 0, 0, 0.63, rank);
+    const end2 = g.v(q, normal5, 1, seed2, 0, 1, 1.09, rank);
+    const vein = g.v(mid4, normal5, 1, seed2, 0, 0.5, 1.12, rank);
+    for (const s31 of [-1, 1]) {
+      const n6 = move(normal5, side4, s31 * 0.48).normalize();
+      const one = move(move(move(p, d2, length5 * 0.34), side4, s31 * broad2 * length5 * 0.87), normal5, -0.024 * length5);
+      const two2 = move(move(move(p, d2, length5 * 0.69), side4, s31 * broad2 * length5 * 0.86), normal5, -0.054 * length5);
+      const a2 = g.v(one, n6, 1, seed2, s31, 0.34, 0.94, rank), b3 = g.v(two2, n6, 1, seed2, s31, 0.69, 1.04, rank);
+      g.tri(basal, a2, vein);
+      g.tri(a2, b3, vein);
+      g.tri(vein, b3, end2);
+    }
+  }
+  function flower(g, p, d2, seed2, rank) {
+    const u = cross2(d2, Math.abs(d2.x) > 0.83 ? up3 : east4), b3 = cross2(d2, u);
+    const axis2 = (a2) => u.clone().multiplyScalar(Math.cos(a2)).addScaledVector(b3, Math.sin(a2));
+    const r = 0.019 + 8e-3 * seed2;
+    for (let j = 0; j < 5; j++) {
+      const a2 = j * tau3 / 5 + seed2 * 2.7;
+      const dir = axis2(a2), side4 = axis2(a2 + Math.PI * 0.5);
+      const n6 = move(d2, dir, -0.39).normalize();
+      const o = g.v(p, n6, 2, seed2, 0, 0, 0.67, rank);
+      const q2 = move(move(p, dir, 0.68 * r), d2, r * 0.23);
+      const l = g.v(move(q2, side4, -0.45 * r), n6, 2, seed2, -1, 0.67, 0.96, rank);
+      const t = g.v(move(move(p, dir, r), d2, 0.39 * r), n6, 2, seed2, 0, 1, 1.08, rank);
+      const h = g.v(move(q2, side4, 0.47 * r), n6, 2, seed2, 1, 0.67, 0.96, rank);
+      g.quad(o, l, h, t);
+    }
+    const q = move(p, d2, 0.18 * r);
+    const dot6 = (a2) => g.v(move(q, axis2(a2), r * 0.37), d2, 3, seed2, 0, 0, 1, rank);
+    g.tri(dot6(0), dot6(tau3 / 3), dot6(tau3 * 2 / 3));
+  }
+  function apple(g, p, seed2) {
+    const r = 0.031 + 0.017 * seed2;
+    const stem = move(p, up3, -0.052), center2 = move(stem, up3, -r * 0.83);
+    g.wood([p, stem], [37e-4, 28e-4], 3, seed2);
+    let prev;
+    for (const [j, h] of [0.85, 0.94, 0.45, -0.29, -0.83, -0.76].entries()) {
+      const ring = [];
+      for (let i = 0; i < 8; i++) {
+        const a2 = tau3 * i / 8;
+        const dir = reach(a2);
+        const w = [0.035, 0.56, 1, 0.917, 0.56, 0.035][j] * (1 + 0.042 * Math.cos(3 * a2 + seed2));
+        const n6 = reach(a2, [0.3, 1.3, 0.46, -0.27, -1.16, -0.38][j]);
+        const pt = move(move(center2, dir, w * r), up3, h * r * (1 + 0.05 * Math.cos(5 * a2)));
+        ring.push(g.v(pt, n6, 4, seed2, Math.cos(a2), h, 0.95 + 0.04 * Math.cos(5 * a2), seed2));
+      }
+      if (prev) for (let i = 0; i < 8; i++) g.quad(prev[i], prev[(i + 1) % 8], ring[i], ring[(i + 1) % 8]);
+      prev = ring;
+    }
+  }
+  function tuft(g, h, id4, show) {
+    const { p, a: a2, bend: bend2, length: length5 } = h, rand = random(27431 + id4 * 72391), accent = random(42771 + id4 * 71);
+    const crown3 = move(p, reach(a2, bend2), length5 * 0.54);
+    for (let k = 0; k < 9; k++) {
+      const az2 = a2 + (k === 0 ? 0 : k * 2.399963);
+      const dir = reach(az2, k === 0 ? bend2 : -0.59 + rand() * 2.41);
+      const tip = k === 0 ? move(p, dir, length5) : move(crown3, dir, length5 * (0.34 + 0.32 * rand()));
+      const base3 = k === 0 ? p : at4(p, crown3, 0.59 + rand() * 0.41);
+      const seed2 = rand(), rank = rand();
+      if (show === 0) g.wood([base3, tip], [66e-4, 17e-4], 3, seed2);
+      const count = k === 0 ? 14 : 8;
+      for (let j = 0; j < count; j++) {
+        const pos = at4(base3, tip, 0.19 + 0.81 * (j + 0.5) / count);
+        const t = az2 + (j % 2 ? 1 : -1) * (1.05 + 0.81 * rand());
+        const d2 = reach(t, -0.63 + 1.63 * rand());
+        const size4 = (0.088 + 0.056 * rand()) * (0.87 + 0.31 * seed2);
+        if (show === 0) leaf(g, pos, d2, size4, rand(), 0.65 * rank + 0.35 * rand());
+        else {
+          rand();
+          rand();
+        }
+      }
+      if (show === 1 && k % 2 === 0) {
+        for (let j = 0; j < 4; j++) {
+          const n6 = reach(az2 + j * 2.4, 0.17 + 1.64 * accent());
+          const start2 = move(tip, n6, 0.025 + 0.012 * accent());
+          const side4 = cross2(n6, up3).multiplyScalar(16e-4);
+          const e2 = g.v(move(tip, side4, -1), up3, 0, seed2, 0, 0, 0.71);
+          g.v(move(tip, side4), up3, 0, seed2, 1, 0, 0.71);
+          g.v(move(start2, side4, -1), up3, 0, seed2, 0, 1, 0.91);
+          g.v(move(start2, side4), up3, 0, seed2, 1, 1, 0.91);
+          g.quad(e2, e2 + 1, e2 + 2, e2 + 3);
+          flower(g, start2, n6, accent(), rank);
+        }
+      }
+      if (show === 2 && (k === 3 || k === 6) && rank < 0.74) apple(g, at4(base3, tip, 0.89), seed2);
+    }
+  }
+  function orchardShape(tier = 0, show = 0) {
+    const g = geometry();
+    const { woody, heads } = orchardCrown(), rng6 = random(27412);
+    if (tier === 3) {
+      for (const b3 of woody) {
+        if (b3.type > 1) continue;
+        if (b3.type === 0) {
+          g.wood([b3.pts[0], b3.pts[3]], [0.146, 0.096], 3, 0.43);
+          continue;
+        }
+        const d2 = at4(b3.pts[0], b3.pts[4], 0.93);
+        const n6 = reach(rng6() * tau3);
+        const side4 = cross2(up3, n6);
+        const q = g.v(move(b3.pts[0], side4, -0.075), n6, 0, 0.32, 0, 0);
+        g.v(move(b3.pts[0], side4, 0.075), n6, 0, 0.32, 1, 0);
+        g.v(move(b3.pts[2], side4, -0.056), n6, 0, 0.32, 0, 0.8);
+        g.v(move(b3.pts[2], side4, 0.056), n6, 0, 0.32, 1, 0.8);
+        g.v(d2, n6, 0, 0.32, 0.5, 1.4);
+        g.quad(q, q + 1, q + 2, q + 3);
+        g.tri(q + 2, q + 3, q + 4);
+      }
+      const center2 = (h) => move(h.p, reach(h.a, h.bend), 0.57 * h.length);
+      for (let i = 0; i < heads.length; i++) {
+        const first = i % 9 === 0;
+        const q = first ? center2(heads[i]) : at4(center2(heads[i]), center2(heads[i + 1]), 0.39);
+        const sz = first ? 1.04 : 1.25 + 0.31 * rng6();
+        if (!first) i++;
+        const a2 = tau3 * rng6();
+        for (let j = 0; j < 2; j++) {
+          const n6 = reach(a2 + 1.571 * j, 0.2 + 0.89 * rng6());
+          const side4 = cross2(n6, up3), top5 = cross2(side4, n6);
+          const pt = (s31, t) => move(move(q, side4, (s31 - 0.5) * sz), top5, (t - 0.5) * sz);
+          const seed2 = rng6();
+          const u = g.v(pt(0, 0), n6, 7, seed2, 0, 0, 0.78);
+          g.v(pt(1, 0), n6, 7, seed2, 1, 0, 0.78);
+          g.v(pt(0, 1), n6, 7, seed2, 0, 1, 1.01);
+          g.v(pt(1, 1), n6, 7, seed2, 1, 1, 1.01);
+          g.quad(u, u + 1, u + 2, u + 3);
+        }
+      }
+    } else {
+      if (!show) for (const b3 of woody) {
+        const seed2 = rng6();
+        if (tier === 2 && b3.type >= 2) continue;
+        if (tier === 1 && b3.type > 2) continue;
+        const sides5 = tier === 0 ? [10, 8, 5, 4, 7][b3.type] : tier === 1 ? b3.type === 0 ? 6 : 4 : 3;
+        if (tier === 2 && b3.type === 1) g.wood([b3.pts[0], b3.pts[2], b3.pts[4]], [0.067, 0.046, 0.012], 3, seed2);
+        else g.wood(b3.pts, b3.r, sides5, seed2, b3.type === 4);
+      }
+      for (let i = 0; i < heads.length; i++) {
+        const h = heads[i];
+        if (tier === 0) {
+          tuft(g, h, i, show);
+          continue;
+        }
+        const { a: a2, p, bend: bend2, length: length5 } = h;
+        const d2 = reach(a2, bend2), base3 = at4(p, move(p, d2, length5), -0.16);
+        const forward = cross2(d2, up3), across2 = cross2(forward, d2);
+        const n6 = 3;
+        const s31 = rng6();
+        for (let j = 0; j < n6; j++) {
+          const t = Math.PI * j / n6 + s31;
+          const side4 = forward.clone().multiplyScalar(Math.cos(t)).addScaledVector(across2, Math.sin(t));
+          const normal5 = cross2(d2, side4), q = at4(base3, move(p, d2, length5), 0.61);
+          const pos = (u, v2) => move(move(q, side4, (u - 0.5) * length5 * 1.78), d2, (v2 - 0.5) * length5 * 1.83);
+          const seed2 = rng6(), rank = rng6();
+          const a02 = g.v(pos(0, 0), normal5, 6, seed2, 0, 0, 0.86, rank);
+          g.v(pos(1, 0), normal5, 6, seed2, 1, 0, 0.86, rank);
+          g.v(pos(0, 1), normal5, 6, seed2, 0, 1, 1.08, rank);
+          g.v(pos(1, 1), normal5, 6, seed2, 1, 1, 1.08, rank);
+          g.quad(a02, a02 + 1, a02 + 2, a02 + 3);
+        }
+      }
+    }
+    return g.finish();
+  }
+
+  // src/orchard_paint.js
+  var ORCHARD_VS = (
+    /* glsl */
+    `
+#ifdef ORCHARD_SUN
+uniform vec3 uCam,uSunPos;
+uniform float uTime;
+#else
+${ATMOS}
+#endif
+${SPRING_DATES}
+uniform float uAutumn,uWinter,uWind;
+attribute vec4 paint,root,training;
+varying vec3 vRel,vNormal,vTree,vPhase;
+varying vec4 vPaint;
+varying vec2 vUv;
+#ifndef ORCHARD_SUN
+varying vec3 vT,vS;
+#endif
+void main(){
+  vec3 base=(modelMatrix*vec4(root.xyz,1.)).xyz;
+  vec3 world=uCam+base;
+  vec3 up=vec3(0.,-normalize(world.yz)),north=vec3(0.,up.z,-up.y);
+  float yaw=training.x,scaleH=training.y,seed=training.z;
+  float turn=seed*6.2831853;
+  float radius=root.w;
+  float fold=1.+.19*sin(11.91*turn);
+  float k=paint.x;
+  float flowering=0.,leafy=1.;
+  if(uSpring.w>0.){
+    // Earlier white and blush flowers on the illustrative orchard
+    // variety. Use the same regional and elevation clock as the woods.
+    vec3 stage=springStage(3,12.,seed,uSpring.x+training.w+6.);
+    leafy=mix(1.,stage.x,uSpring.w);
+    flowering=stage.y*uSpring.w;
+  }
+  float ripeness=clamp(uAutumn*1.85+.38*fract(19.*seed),0.,1.);
+  leafy*=1.-uWinter;
+  leafy*=1.-.74*smoothstep(.53,1.22,uAutumn+.17*seed);
+  vPhase=vec3(leafy,flowering,ripeness);
+  vUv=uv;vPaint=paint;
+  vec3 offset;
+  {
+    float keep=1.;
+    if(k==1.)keep=leafy;
+    if(k==2.||k==3.)keep=flowering;
+    if(k==4.)keep=1.-max(uWinter,step(.001,uSpring.w));
+    if(keep<.001||paint.w>keep){
+      gl_Position=vec4(2.,2.,2.,1.);return;
+    }
+    float a=yaw+sin(turn+position.y*1.14)*.061;
+    float sn=sin(a),cs=cos(a);
+    vec3 along=vec3(cs,0.,0.)+north*sn,across=vec3(-sn,0.,0.)+north*cs;
+    float twist=sin(5.*turn+position.y*1.26);
+    float bend=sin(31.*turn+position.y*2.84+position.x);
+    float r=radius/1.53;
+    float ht=position.y*scaleH;
+    float f=clamp(ht*.27,0.,1.);
+    float wind=uWind*f*f*(.028*sin(uTime*1.68+turn)+.018*sin(uTime*3.17+ht*.91));
+    vec2 xy=vec2(position.x*fold,position.z/fold)*r;
+    xy+=(vec2(twist*.18,bend*.065)*f+vec2(.84,.32)*wind);
+    offset=up*ht+along*xy.x+across*xy.y;
+    vNormal=normalize(normal.x*along/fold+normal.z*across*fold+normal.y*up*(r/scaleH));
+  }
+  vRel=base+offset;
+  vTree=vec3(seed,clamp(dot(offset,up)/(scaleH*4.18),0.,1.),length(base));
+  #ifndef ORCHARD_SUN
+    if(vTree.z>95.)atmosphere(uCam+vRel,vT,vS);
+    else {vT=vec3(1.);vS=vec3(0.);}
+  #endif
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}
+`
+  );
+  var ORCHARD_FS = (
+    /* glsl */
+    `
+#ifndef ORCHARD_SUN
+${ATMOS}
+${SHADOW}
+#endif
+uniform sampler2D uOrchard;
+uniform float uAutumn,uWinter;
+uniform vec4 uSpring;
+varying vec3 vRel,vNormal,vTree,vPhase;
+varying vec4 vPaint;
+varying vec2 vUv;
+#ifndef ORCHARD_SUN
+varying vec3 vT,vS;
+#endif
+void main(){
+  float k=vPaint.x,seed=vTree.x,h=vTree.y;
+  float val=vPaint.z,noise=vPaint.y;
+  float leaf=0.,bloom=0.,alpha=1.;
+  float leafy=vPhase.x,flower=vPhase.y;
+  vec2 uv=vUv;
+  if(k>5.5){
+    bool full=k>6.5;
+    float id=floor(vPaint.y*4.);
+    vec2 tile=(vec2(id,full?1.:0.)+.012+.976*uv)*vec2(.25,.5);
+    vec4 p=texture2D(uOrchard,tile);
+    float r=p.r*(full?.52:.78);
+    float g=p.g*(full?.8:1.34)*smoothstep(0.,.56,leafy)*(.53+.47*leafy);
+    float b=p.b*(full?.74:1.53)*smoothstep(0.,.48,flower);
+    float coverage=max(r,max(g,b));
+    if(coverage<.13)discard;
+    float fence=full?.27:.18;
+    alpha=smoothstep(fence-.11,fence+.19,coverage);
+    if(alpha<.17)discard;
+    leaf=smoothstep(.065,.38,g);
+    bloom=smoothstep(.036,.45,b);
+    val*=.39+.91*p.a;
+    noise=fract(seed*19.56+vPaint.w*.87);
+    if(full)bloom*=.63;
+  }else{
+    leaf=k==1.?1.:0.;
+    bloom=k==2.?1.:0.;
+  }
+  #ifndef ORCHARD_SUN
+    vec3 pos=uCam+vRel,up=vec3(0.,-normalize(pos.yz));
+    vec3 view=-normalize(vRel),N=normalize(vNormal);
+    if(dot(N,view)<0.)N=-N;
+    if(k>5.5)N=normalize(N*.65+up*.69);
+    float cloud;vec3 L;
+    vec3 light=uSunCol*sunTrans(pos,L,cloud);
+    float sh=sunShadowFast(vRel,up,L);
+    vec3 bark=vec3(.074,.052,.039)*(.71+.5*noise);
+    vec3 summer=mix(vec3(.028,.073,.018),vec3(.062,.136,.032),noise);
+    vec3 spring=mix(vec3(.103,.149,.026),vec3(.15,.218,.037),noise);
+    vec3 green=mix(summer,spring,uSpring.w*(1.-.51*leafy));
+    float autumn=smoothstep(.41,1.19,uAutumn+.22*noise+.07*seed);
+    green=mix(green,mix(vec3(.171,.067,.019),vec3(.29,.21,.033),noise),autumn);
+    vec3 petal=mix(vec3(.582,.33,.34),vec3(.73,.701,.611),.51+.46*noise);
+    vec3 hue=mix(bark,green,leaf);
+    hue=mix(hue,petal,bloom);
+    float sheen=.002;
+    if(k==0.){
+      float grain=uv.x*37.+.32*sin(uv.y*31.+uv.x*23.)+.57*sin(uv.x*62.+uv.y*13.);
+      float sharp=1.-smoothstep(.13,.73,fwidth(grain));
+      hue*=1.-.26*sharp*smoothstep(.16,.49,abs(fract(grain)-.5));
+      hue*=.58+.42*smoothstep(.01,.13,h);
+      hue=mix(hue,vec3(.38,.392,.40),uWinter*.68*smoothstep(.59,.97,dot(N,up)));
+    }else if(k==5.){
+      hue=vec3(.19,.12,.061)*(.9+.1*sin(uv.x*28.));
+    }else if(k==1.){
+      float vein=1.-smoothstep(.02,.14+fwidth(uv.x),abs(uv.x));
+      hue*=1.+.27*vein;
+      sheen=.011;
+    }else if(k==2.){
+      hue=mix(vec3(.41,.136,.159),petal,smoothstep(.08,.79,uv.y));
+      sheen=.018;
+    }else if(k==3.)hue=vec3(.68,.37,.029);
+    else if(k==4.){
+      float blush=smoothstep(.12,.98,.34*uv.x+.29*noise+vPhase.z);
+      hue=mix(vec3(.138,.204,.031),vec3(.334,.016,.013),blush);
+      hue*=.85+.14*uv.y+.1*sin(11.*uv.x+3.*uv.y);
+      sheen=.054;
+    }
+    hue*=val*mix(.88,1.07,leaf);
+    float d=dot(L,N),front=max(d,0.);
+    float thin=max(leaf,bloom);
+    float lightBack=pow(max(0.,dot(-view,L)),3.);
+    float sky=.57+.49*h;
+    float face=k>6.5?mix(front,max(.016,dot(up,L)),.36):front;
+    float scatter=thin*(.18+.74*lightBack)*(.44+.48*max(0.,-d));
+    float spec=pow(max(0.,dot(reflect(-L,N),view)),k==4.?33.:19.)*sheen;
+    vec3 sun=light*((.085+.915*sh)*face+scatter*(.23+.77*sh)*vec3(1.06,1.16,.73));
+    vec3 shade=ambient(N,up)*sky+uAmbIrr*(.13+.32*thin)*(.52+.48*h);
+    vec3 colour=hue*1.55*(sun+shade)+light*(spec*sh);
+    gl_FragColor=vec4(colour*vT+vS,alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  #endif
+}
+`
+  );
+
+  // src/spring_calendar.js
+  var springKey = "data/spring.bin";
+  var W = 112;
+  var H = 64;
+  var cells = (x2, y2, s31) => Math.floor(x2 / s31) * 4096 + Math.floor(y2 / s31);
+  var cellSizes = [ROOT / 256, ROOT / 128];
+  var generic = [127, 147, 123, 142, 129, 152, 125, 143, 131, 152, 128, 144, 122, 143, 114, 144];
+  function readSpring(bytes2) {
+    if (!(bytes2 instanceof Uint8Array) || bytes2.byteLength < 32 + W * H || bytes2.byteLength > 3e5) return null;
+    const v2 = new DataView(bytes2.buffer, bytes2.byteOffset, bytes2.byteLength);
+    const n6 = v2.getUint16(14, true), lapse = v2.getUint16(12, true) * 1e-5;
+    if (v2.getUint32(0, true) !== 827933005 || v2.getUint16(8, true) !== W || v2.getUint16(10, true) !== H || n6 * 7 + 32 + W * H !== bytes2.length || lapse < 2e-3 || lapse > 0.07 || checksum(bytes2.subarray(8)) !== v2.getUint32(4, true)) return null;
+    const dates = Float32Array.from(bytes2.subarray(16, 32), (v4) => 80 + 0.5 * v4);
+    for (let j = 0; j < 16; j += 2) if (dates[j] < 85 || dates[j + 1] > 182 || dates[j + 1] - dates[j] < 4) return null;
+    const grid3 = bytes2.subarray(32, 32 + W * H);
+    if (grid3.some((q) => q === 0 || q === 255)) return null;
+    const cellsBySize = cellSizes.map(() => /* @__PURE__ */ new Map());
+    let last = -1;
+    for (let p = 32 + W * H; p < bytes2.length; p += 7) {
+      const ix2 = v2.getUint32(p, true) & 1048575, iy2 = v2.getUint32(p + 1, true) >>> 12;
+      const kind = bytes2[p + 5] & 31, city = bytes2[p + 5] >>> 5, diam = bytes2[p + 6];
+      const key8 = ix2 * 1048576 + iy2;
+      if (key8 <= last || city > 1 || !(kind > 0 && kind <= 15 || kind >= 22 && kind <= 29)) return null;
+      last = key8;
+      const x2 = 207e3 + ix2 * 0.01, y2 = 125e3 + iy2 * 0.01;
+      const ref = { x: x2, y: y2, kind, city, diam };
+      for (let k = 0; k < 2; k++) {
+        const s31 = cellSizes[k], pad3 = city ? 2.24 : 0.025, table3 = cellsBySize[k];
+        const lastX2 = Math.floor((x2 + pad3) / s31), lastY2 = Math.floor((y2 + pad3) / s31);
+        for (let a2 = Math.floor((x2 - pad3) / s31); a2 <= lastX2; a2++)
+          for (let b3 = Math.floor((y2 - pad3) / s31); b3 <= lastY2; b3++) {
+            const id4 = a2 * 4096 + b3;
+            if (!table3.has(id4)) table3.set(id4, []);
+            table3.get(id4).push(ref);
+          }
+      }
+    }
+    return { dates, lapse, grid: grid3, cellsBySize, count: n6 };
+  }
+  function springSites(calendar, m2) {
+    if (!calendar || m2.center[0] + L / 2 < 206600 || m2.center[0] + L / 2 > 217900) return;
+    const { data, center: c3, my: my2, stride: stride8, axes: axes3 } = m2;
+    const i = stride8 === 10 ? 1 : 0;
+    const table3 = calendar.cellsBySize[i];
+    const refs = table3.get(cells(c3[0] + L / 2, my2, cellSizes[i]));
+    if (!refs) return;
+    let found;
+    let ai2 = 0;
+    for (let p = 0, j = 0; p < data.length && data[p + 8] < 16; p += stride8, j++) {
+      if (data[p + 5] > 0.5) continue;
+      while (axes3 && ai2 < axes3.length && axes3[ai2] < j) ai2 += 4;
+      const x2 = c3[0] + data[p] + L / 2;
+      for (const r of refs) {
+        if (Math.abs(r.x - x2) > 0.012 || r.city && axes3?.[ai2] !== j) continue;
+        const pos = uncyl([data[p] + c3[0], data[p + 1] + c3[1], data[p + 2] + c3[2]], []);
+        if (Math.hypot(pos[0] - r.x, pos[1] - r.y) < 0.013) {
+          (found ?? (found = /* @__PURE__ */ new Map())).set(j, r);
+          break;
+        }
+      }
+    }
+    return found;
+  }
+  function beginSpring(versions, enabled = true) {
+    if (!enabled || !versions?.[springKey] || typeof AbortSignal === "undefined" || !AbortSignal.timeout) return null;
+    return (async () => {
+      try {
+        const response = await fetch(vurl(springKey), { signal: AbortSignal.timeout(9e3) });
+        if (!response.ok || +response.headers?.get("content-length") > 3e5) return null;
+        return readSpring(new Uint8Array(await response.arrayBuffer()));
+      } catch {
+        return null;
+      }
+    })();
+  }
+  function springBias(calendar, x2, y2) {
+    if (!calendar) return 7;
+    const gx3 = clamp2(x2 * W / L - 0.5, 0, W - 1), gy2 = clamp2(y2 * H / C2 - 0.5, 0, H - 1);
+    const i = Math.min(W - 2, Math.floor(gx3)), j = Math.min(H - 2, Math.floor(gy2)), k = i + j * W;
+    const a2 = calendar.grid;
+    return (mix(mix(a2[k], a2[k + 1], gx3 - i), mix(a2[k + W], a2[k + W + 1], gx3 - i), gy2 - j) - 128) / 6;
+  }
+  function packSpringZone(zone, calendar) {
+    const { data, w, h } = zone;
+    if (!calendar || w !== W * 16 || h !== H * 16 || data.length !== w * h) return null;
+    const out = new Uint8Array(w * h * 2), a2 = calendar.grid;
+    const scan = new Float32Array(W);
+    const left2 = new Uint16Array(w), t = new Float32Array(w);
+    for (let x2 = 0; x2 < w; x2++) {
+      const u = clamp2((x2 + 0.5) / 16 - 0.5, 0, W - 1);
+      left2[x2] = Math.min(W - 2, u | 0);
+      t[x2] = u - left2[x2];
+    }
+    for (let y2 = 0; y2 < h; y2++) {
+      const q = clamp2((y2 + 0.5) / 16 - 0.5, 0, H - 1), j = Math.min(H - 2, q | 0);
+      for (let x2 = 0; x2 < W; x2++) scan[x2] = mix(a2[j * W + x2], a2[(j + 1) * W + x2], q - j);
+      for (let x2 = 0, k = y2 * w; x2 < w; x2++, k++) {
+        const i = left2[x2];
+        out[k * 2] = data[k];
+        out[k * 2 + 1] = mix(scan[i], scan[i + 1], t[x2]) + 0.5;
+      }
+    }
+    return out;
+  }
+  function springUniforms(calendar) {
+    return {
+      // Nominal day, height slope, local intercept, daylight strength.
+      uSpring: { value: new de(0, calendar?.lapse ?? 0.02, 7, 0) },
+      uBudDates: { value: new Ht().fromArray(calendar?.dates ?? generic) }
+    };
+  }
+
+  // src/orchards.js
+  var orchardPlate = "data/mat/orchard.bin";
+  var openOrchardPlate = (data) => canopySheet(data, {
+    magic: 1380931377,
+    width: 640,
+    height: 320,
+    channels: 4,
+    levels: 5
+  });
+  var plotCap = [0, 56, 132, 316];
+  var crownEnvelope = 6.7;
+  function orchardBudget(name, mobile) {
+    if (mobile || name === "fast" || name === "low")
+      return { range: [5.2, 17, 44, 610], capacity: [4, 54, 320] };
+    return name === "high" ? { range: [12, 41, 118, 1290], capacity: [18, 255, 1460] } : { range: [9.5, 32, 88, 985], capacity: [10, 153, 860] };
+  }
+  function orchardLod(d2, seed2, budget) {
+    const jitter = 0.88 + 0.24 * seed2;
+    for (let i = 0; i < 4; i++) if (d2 < budget.range[i] * jitter) return i;
+    return -1;
+  }
+  var Orchards = class {
+    constructor(game2) {
+      this.game = game2;
+      this.budget = orchardBudget(game2.qualityName, game2.touch);
+      this.layers = [];
+      this.plots = [[], [], [], []];
+      this.pieces = [];
+      this.counts = [0, 0, 0, 0];
+      this.loaded = null;
+      this.requested = false;
+      this.previous = null;
+      this.near = false;
+      this.alive = false;
+    }
+    async request() {
+      this.requested = true;
+      try {
+        const [packet, sheet2] = await Promise.all([
+          fetchOrchards(this.game.meta.versions),
+          loadCanopySheet(orchardPlate, openOrchardPlate)
+        ]);
+        if (!packet || !sheet2) {
+          sheet2?.dispose();
+          return;
+        }
+        this.prepare(packet, sheet2);
+      } catch {
+      }
+    }
+    prepare(packet, sheet2) {
+      this.loaded = packet;
+      this.sheet = sheet2;
+      this.imprints = /* @__PURE__ */ new Map();
+      const size4 = ROOT / 256;
+      for (const cell7 of packet.cells.values()) orchardPoints(packet, cell7, (x2, y2, z, r) => {
+        const a2 = Math.floor(x2 / size4), b3 = Math.floor(y2 / size4), key8 = "trees/" + a2 + "/" + b3;
+        if (!this.imprints.has(key8)) this.imprints.set(key8, []);
+        this.imprints.get(key8).push(x2 - size4 * a2, y2 - size4 * b3, r > 1.52 ? 1 : 0);
+      });
+      this.budget.capacity[3] = packet.count;
+      const opt = {
+        uniforms: { ...this.game.U, uOrchard: { value: sheet2 } },
+        side: Bn,
+        vertexShader: ORCHARD_VS,
+        fragmentShader: ORCHARD_FS
+      };
+      const defines = this.game.terrain.defines;
+      this.material = new Rn({ ...opt, defines, alphaToCoverage: true });
+      this.shadow = new Rn({ ...opt, defines: { ...defines, ORCHARD_SUN: 1 }, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
+      this.previous = null;
+    }
+    create(i) {
+      var _a8;
+      const tier = i > 3 ? 0 : i;
+      const g = this.layers[i]?.mesh.geometry || orchardShape(tier, i > 3 ? i - 3 : 0);
+      const geometry2 = new gl();
+      geometry2.setIndex(g.index);
+      for (const [key8, a2] of Object.entries(g.attributes)) geometry2.setAttribute(key8, a2);
+      const buf = i > 3 ? this.layers[0].buf : new Zh(new Float32Array(8 * (plotCap[tier] || this.budget.capacity[tier])), 8).setUsage(Zm);
+      geometry2.setAttribute("root", new Wi(buf, 4, 0));
+      geometry2.setAttribute("training", new Wi(buf, 4, 4));
+      geometry2.instanceCount = 0;
+      const mesh = new Ce(geometry2, this.material);
+      geometry2.boundingSphere = i > 3 ? this.layers[0].mesh.geometry.boundingSphere : new Ie();
+      mesh.matrixAutoUpdate = false;
+      mesh.visible = false;
+      mesh.name = ["Orchard shoots", "Orchard boughs", "Orchard rows", "Orchard hillside", "Orchard flowers", "Orchard fruit"][i];
+      this.game.scene.add(mesh);
+      const layer2 = { i, tier, buf, mesh, n: 0 };
+      (_a8 = this.layers)[i] ?? (_a8[i] = layer2);
+      if (i <= 3) this.plots[i].push(layer2);
+      this.pieces.push(layer2);
+      return layer2;
+    }
+    readCell(cell7) {
+      const game2 = this.game, rows7 = [];
+      orchardPoints(this.loaded, cell7, (x2, y2, z, r, a2) => {
+        const p = cyl(x2, y2, z, []);
+        const seed2 = hash2(Math.round(x2 * 10), Math.round(y2 * 10));
+        const turn3 = a2 + Math.PI * (seed2 > 0.5 ? 1 : 0) + 0.72 * (seed2 - 0.5);
+        const scale3 = (1.24 + 1.37 * r) * (0.884 + 0.23 * hash2(Math.round(3 * x2), Math.round(2 * y2))) / 4.18;
+        const bias = springBias(game2.springCalendar, x2, y2) - z * game2.U.uSpring.value.y;
+        const edge9 = orchardSide / 16;
+        rows7.push({ p, r, seed: seed2, turn: turn3, scale: scale3, bias, d: 0, ix: Math.floor(x2 / edge9), iy: Math.floor(y2 / edge9) });
+      });
+      return cell7.rows = rows7;
+    }
+    fill(i, list2, eye2) {
+      const plots = this.plots[i];
+      for (const plot2 of plots) plot2.n = 0;
+      if (!list2.length) return;
+      const blocks2 = /* @__PURE__ */ new Map(), shift = i - 1;
+      let used = 0;
+      for (const t of list2) {
+        const id4 = i ? (t.ix >> shift) * 16384 + (t.iy >> shift) : 0;
+        let piece = blocks2.get(id4);
+        if (!piece || piece.n >= piece.buf.count) {
+          piece = plots[used] || this.create(i);
+          used++;
+          blocks2.set(id4, piece);
+        }
+        const dst = piece.buf.array, p = t.p;
+        let n6 = piece.n++ * 8;
+        dst[n6++] = p[0] - eye2[0];
+        dst[n6++] = p[1] - eye2[1];
+        dst[n6++] = p[2] - eye2[2];
+        dst[n6++] = t.r;
+        dst[n6++] = t.turn;
+        dst[n6++] = t.scale;
+        dst[n6++] = t.seed;
+        dst[n6++] = t.bias;
+      }
+      for (let k = 0; k < used; k++) {
+        const { buf, mesh, n: n6 } = plots[k], v2 = buf.array;
+        let x02 = v2[0], x1 = x02, y02 = v2[1], y1 = y02, z02 = v2[2], z1 = z02;
+        for (let j = 8; j < 8 * n6; j += 8) {
+          x02 = Math.min(x02, v2[j]);
+          x1 = Math.max(x1, v2[j]);
+          y02 = Math.min(y02, v2[j + 1]);
+          y1 = Math.max(y1, v2[j + 1]);
+          z02 = Math.min(z02, v2[j + 2]);
+          z1 = Math.max(z1, v2[j + 2]);
+        }
+        const ball2 = mesh.geometry.boundingSphere;
+        ball2.center.set(0.5 * (x02 + x1), 0.5 * (y02 + y1), 0.5 * (z02 + z1));
+        ball2.radius = 0.5 * Math.hypot(x1 - x02, y1 - y02, z1 - z02) + crownEnvelope;
+        buf.clearUpdateRanges();
+        buf.addUpdateRange(0, 8 * n6);
+        buf.needsUpdate = true;
+      }
+    }
+    collect(cam, eye2) {
+      const [x2, y2] = cam, r = this.budget.range[3] * 1.13 + orchardSide * 0.71;
+      const lists = [[], [], [], []];
+      for (const cell7 of this.loaded.cells.values()) {
+        const a2 = x2 - (cell7.ix + 0.5) * orchardSide, b3 = y2 - (cell7.iy + 0.5) * orchardSide;
+        if (a2 * a2 + b3 * b3 > r * r) continue;
+        for (const t of cell7.rows || this.readCell(cell7)) {
+          const p = t.p;
+          const d2 = Math.hypot(p[0] - eye2[0], p[1] - eye2[1], p[2] - eye2[2]);
+          const level3 = orchardLod(d2, t.seed, this.budget);
+          if (level3 < 0) continue;
+          t.d = d2;
+          lists[level3].push(t);
+        }
+      }
+      for (let i = 0; i < 4; i++) {
+        const list2 = lists[i], limit5 = this.budget.capacity[i];
+        if (list2.length > limit5) {
+          list2.sort((a2, b3) => a2.d - b3.d);
+          for (let j = limit5; j < list2.length; j++) lists[i + 1].push(list2[j]);
+          list2.length = limit5;
+        }
+        this.counts[i] = list2.length;
+        this.fill(i, list2, eye2);
+      }
+      this.previous = [...eye2];
+    }
+    hide() {
+      if (!this.alive) return;
+      for (const m2 of this.pieces) {
+        m2.mesh.visible = false;
+        m2.mesh.layers.disable(1);
+      }
+      this.counts.fill(0);
+      this.previous = null;
+      this.alive = false;
+    }
+    update(cam, eye2) {
+      const game2 = this.game, U = game2.U;
+      if (U.uSunCol.value.x < 0.11 || cam[2] - game2.groundUnderCam > 1540) {
+        this.hide();
+        return;
+      }
+      if (!this.last || Math.abs(cam[0] - this.last[0]) + Math.abs(cam[1] - this.last[1]) > 180) {
+        this.last = [cam[0], cam[1]];
+        this.near = orchardApproach(...this.last);
+      }
+      if (!this.near) {
+        this.hide();
+        return;
+      }
+      if (!this.loaded) {
+        if (!this.requested && game2.meta.versions?.[orchardKey] && game2.meta.versions[orchardPlate]) this.request();
+        return;
+      }
+      const a2 = this.previous;
+      if (!a2 || Math.hypot(a2[0] - eye2[0], a2[1] - eye2[1], a2[2] - eye2[2]) > 1.78) this.collect(cam, eye2);
+      this.alive = true;
+      const o = this.previous;
+      const spring = U.uSpring.value.w > 0, fruit = !spring && U.uWinter.value < 0.5;
+      if (this.counts[0]) {
+        if (spring && U.uSpring.value.x >= 130 && !this.layers[4]) this.create(4);
+        if (fruit && !this.layers[5]) this.create(5);
+      }
+      for (const layer2 of this.pieces) {
+        const { mesh, i } = layer2;
+        const n6 = i > 3 ? this.counts[0] : layer2.n;
+        mesh.visible = n6 > 0 && (i === 4 ? spring && U.uSpring.value.x >= 130 : i === 5 ? fruit : true);
+        mesh.geometry.instanceCount = n6;
+        if (!mesh.visible) {
+          mesh.layers.disable(1);
+          continue;
+        }
+        mesh.matrix.makeTranslation(o[0] - eye2[0], o[1] - eye2[1], o[2] - eye2[2]);
+        mesh.matrixWorld.copy(mesh.matrix);
+      }
+    }
+    cast(far, sw) {
+      if (!this.alive) return;
+      for (const { i, mesh } of this.pieces) {
+        if (!mesh.visible || i >= 4) {
+          mesh.layers.disable(1);
+          continue;
+        }
+        mesh.layers.enable(1);
+        sw.push(mesh, mesh.material);
+        mesh.material = this.shadow;
+      }
+    }
+  };
+
   // src/ridge_woods.js
   var SIDE = ROOT / 128;
   var ROWS = Math.round(C2 / SIDE);
@@ -42806,13 +44404,13 @@ void main() {
   var bucket = (x2) => Math.max(0, Math.min(BINS - 1, Math.floor(x2 * BIN)));
   var code = (v2) => Math.max(0, Math.min(63, Math.round((v2 - 0.25) * 63)));
   function shade(attr, i, side4, crest, drop, lateral, h) {
-    const at6 = 4 * i + 3, v2 = attr[at6] | 0, off = side4 * 12;
+    const at8 = 4 * i + 3, v2 = attr[at8] | 0, off = side4 * 12;
     const low = code(1 + (crest - drop * 0.135) / h - lateral);
     const high = code(1 + (crest - drop * 0.67) / h - lateral);
     if (!(low | high)) return;
     const a2 = Math.max(v2 >> off & 63, low);
     const b3 = Math.max(v2 >> off + 6 & 63, high);
-    attr[at6] = v2 & ~(4095 << off) | a2 + 64 * b3 << off;
+    attr[at8] = v2 & ~(4095 << off) | a2 + 64 * b3 << off;
   }
   function join2(a2, b3, dx3, dy3) {
     const A3 = a2.points, B3 = b3.points, same = a2 === b3;
@@ -42825,16 +44423,16 @@ void main() {
         for (let k = b3.head[row * BINS + col]; k >= 0; k = b3.next[k]) {
           const j = k * 5;
           if (same && j >= i) continue;
-          const east10 = B3[j] - x2, dist = Math.abs(east10);
+          const east11 = B3[j] - x2, dist = Math.abs(east11);
           if (dist > REACH3 || dist < 0.7) continue;
           const side4 = Math.abs(B3[j + 1] - y2);
           const wA = A3[i + 3], wB = B3[j + 3], width4 = Math.min(CROSS, wA + wB);
           if (side4 > width4) continue;
           const delta = B3[j + 2] - A3[i + 2], hA = A3[i + 4], hB = B3[j + 4];
           const u = side4 / (0.75 * wB + 0.25 * wA), v2 = side4 / (0.75 * wA + 0.25 * wB);
-          const reach3 = Math.max(0.75, dist - 0.31 * width4);
-          if (u < 1.42) shade(a2.attr.array, i / 5, +(east10 < 0), delta, reach3, 0.33 * u * u, hA);
-          if (v2 < 1.42) shade(b3.attr.array, k, +(east10 > 0), -delta, reach3, 0.33 * v2 * v2, hB);
+          const reach4 = Math.max(0.75, dist - 0.31 * width4);
+          if (u < 1.42) shade(a2.attr.array, i / 5, +(east11 < 0), delta, reach4, 0.33 * u * u, hA);
+          if (v2 < 1.42) shade(b3.attr.array, k, +(east11 > 0), -delta, reach4, 0.33 * v2 * v2, hB);
         }
       }
     }
@@ -43090,8 +44688,8 @@ void main(){
   }
   var TRAVEL = 8;
   var TURN = 0.043;
-  function extents(geometry, range3) {
-    const ix2 = geometry.index, position3 = geometry.attributes.position;
+  function extents(geometry2, range3) {
+    const ix2 = geometry2.index, position3 = geometry2.attributes.position;
     let u = 0, v2 = 0, w = 0;
     for (let i = range3.start; i < range3.start + range3.count; i++) {
       const j = ix2.getX(i);
@@ -43114,16 +44712,16 @@ void main(){
     }
     grow() {
       const n6 = Math.max(32, this.max * 2);
-      const geometry = new Yt();
-      for (const [key8, attr] of Object.entries(this.base.attributes)) geometry.setAttribute(key8, attr);
-      geometry.setIndex(this.base.index);
-      geometry.setDrawRange(this.range.start, this.range.count);
+      const geometry2 = new Yt();
+      for (const [key8, attr] of Object.entries(this.base.attributes)) geometry2.setAttribute(key8, attr);
+      geometry2.setIndex(this.base.index);
+      geometry2.setDrawRange(this.range.start, this.range.count);
       const slots = new Zh(new Float32Array(n6 * 12), 12).setUsage(Zm);
-      geometry.setAttribute("aInst", new Wi(slots, 4, 0));
-      geometry.setAttribute("aTile", new Wi(slots, 3, 4));
-      geometry.setAttribute("aTilt", new Wi(slots, 2, 7));
-      geometry.setAttribute("aSubTile", new Wi(slots, 3, 9));
-      const m2 = new bo(geometry, this.mat, n6);
+      geometry2.setAttribute("aInst", new Wi(slots, 4, 0));
+      geometry2.setAttribute("aTile", new Wi(slots, 3, 4));
+      geometry2.setAttribute("aTilt", new Wi(slots, 2, 7));
+      geometry2.setAttribute("aSubTile", new Wi(slots, 3, 9));
+      const m2 = new bo(geometry2, this.mat, n6);
       m2.name = "Road fixtures";
       m2.instanceMatrix.setUsage(Zm);
       m2.visible = false;
@@ -43422,7 +45020,7 @@ void main(){
   var drive = [0, 0.307, -0.097];
   var saddle = [0, 0.945, -0.267];
   var grip = [0.255, 1.069, 0.267];
-  var tau3 = 2 * Math.PI;
+  var tau4 = 2 * Math.PI;
   var point2 = (a2) => new C(...a2);
   var rubber = 2499369;
   var carbon = 2173233;
@@ -43435,7 +45033,7 @@ void main(){
   var tin = 10332590;
   var rim = 11909564;
   var iron = 4739680;
-  var paint = 1;
+  var paint2 = 1;
   var metal = 2;
   var wire = 3;
   var white = 4;
@@ -43503,7 +45101,7 @@ void main(){
         b3.crossVectors(d2, a2);
         const f3 = typeof r === "number" ? r : r[i];
         for (let j = 0; j < n6; j++) {
-          const h = j * tau3 / n6;
+          const h = j * tau4 / n6;
           v2.copy(a2).multiplyScalar(Math.cos(h)).addScaledVector(b3, Math.sin(h));
           this.vertex(q.copy(p[i]).addScaledVector(v2, f3), v2, col, m2);
         }
@@ -43517,8 +45115,8 @@ void main(){
     }
     // A cross section described by (lateral distance, radius), rolled
     // around the X axle. Use the same tool on the fenders and chainguard.
-    turned(col, m2, z, y2, section5, count, from = 0, to2 = tau3) {
-      const end2 = section5.length - 1, wrap4 = to2 - from === tau3, steps3 = count + Number(!wrap4);
+    turned(col, m2, z, y2, section5, count, from = 0, to2 = tau4) {
+      const end2 = section5.length - 1, wrap4 = to2 - from === tau4, steps3 = count + Number(!wrap4);
       const p = new C(), n6 = new C();
       let k = this.parts.length;
       for (let i = 0; i <= end2; i++) {
@@ -43565,7 +45163,7 @@ void main(){
       if (w.fine) w.turned(pearl, reflector, z, R2, [[s31 * 0.0231, 0.304], [s31 * 0.0236, 0.31]], segments);
       const n6 = w.fine ? 16 : w.full ? 9 : 5, r = w.fine ? 12e-4 : 19e-4;
       for (let j = 0; j < n6; j++) {
-        const a3 = (j + (s31 > 0 ? 0.5 : 0)) * tau3 / n6, b4 = a3 + 0.496 * (j % 2 ? 1 : -1);
+        const a3 = (j + (s31 > 0 ? 0.5 : 0)) * tau4 / n6, b4 = a3 + 0.496 * (j % 2 ? 1 : -1);
         const x2 = 0.038 * s31, y2 = R2 + 0.031 * Math.cos(b4), u = z + 0.031 * Math.sin(b4);
         const dx3 = Math.cos(a3), dz = Math.sin(a3), v2 = R2 + 0.282 * dx3, h = z + 0.282 * dz;
         w.face(
@@ -43598,7 +45196,7 @@ void main(){
     }
     w.part = 0;
     const a2 = dir > 0 ? -1.52 : -1.922, b3 = dir > 0 ? 0.643 : 1.32;
-    w.turned(dir < 0 ? blue : night, paint, z, R2, w.full ? [[-0.033, 0.337], [-0.029, 0.357], [0, 0.366], [0.029, 0.357], [0.033, 0.337]] : [[-0.037, 0.341], [0, 0.36], [0.037, 0.341]], w.fine ? 22 : w.full ? 13 : 8, a2, b3);
+    w.turned(dir < 0 ? blue : night, paint2, z, R2, w.full ? [[-0.033, 0.337], [-0.029, 0.357], [0, 0.366], [0.029, 0.357], [0.033, 0.337]] : [[-0.037, 0.341], [0, 0.36], [0.037, 0.341]], w.fine ? 22 : w.full ? 13 : 8, a2, b3);
     for (const s31 of [-1, 1]) {
       if (w.full) {
         w.pipe(iron, metal, 41e-4, [[s31 * 0.061, R2, z], [s31 * 0.035, R2 + 0.344 * Math.cos(a2 + 0.106), z + 0.344 * Math.sin(a2 + 0.106)]], 4);
@@ -43606,12 +45204,12 @@ void main(){
       }
       if (dir < 0) {
         const x2 = s31 * 0.034;
-        w.turned(cap2, paint, z, R2, [[x2, 0.142], [x2, 0.344]], w.fine ? 17 : w.full ? 10 : 5, -1.022, 0.995);
+        w.turned(cap2, paint2, z, R2, [[x2, 0.142], [x2, 0.344]], w.fine ? 17 : w.full ? 10 : 5, -1.022, 0.995);
         const k = x2 + s31 * 1e-3;
-        w.turned(lake, paint, z, R2, [[k, 0.145], [k, 0.206]], w.fine ? 14 : 7, -1.022, 0.995);
+        w.turned(lake, paint2, z, R2, [[k, 0.145], [k, 0.206]], w.fine ? 14 : 7, -1.022, 0.995);
         if (w.full) {
-          w.turned(pearl, paint, z, R2, [[k + 1e-3 * s31, 0.204], [k + 1e-3 * s31, 0.215]], w.fine ? 15 : 8, -1.022, 0.995);
-          w.turned(blue, paint, z, R2, [[k, 0.219], [k, 0.336]], w.fine ? 16 : 8, -1.022, 0.995);
+          w.turned(pearl, paint2, z, R2, [[k + 1e-3 * s31, 0.204], [k + 1e-3 * s31, 0.215]], w.fine ? 15 : 8, -1.022, 0.995);
+          w.turned(blue, paint2, z, R2, [[k, 0.219], [k, 0.336]], w.fine ? 16 : 8, -1.022, 0.995);
           const g = x2 + s31 * 3e-3;
           w.face(
             pearl,
@@ -43650,19 +45248,19 @@ void main(){
   function frame3(w) {
     w.pipe(
       blue,
-      paint,
+      paint2,
       [0.055, 0.051, 0.054, 0.053, 0.046, 0.052],
       [[0, 0.37, -0.148], [0, 0.364, -0.043], [0, 0.378, 0.114], [0, 0.421, 0.207], [0, 0.501, 0.282], [0, 0.785, 0.397]]
     );
-    w.pipe(blue, paint, [0.054, 0.044, 0.041], [[0, 0.3, -0.094], [0, 0.463, -0.142], [0, 0.737, -0.209]], w.tube, true);
-    w.pipe(cap2, paint, 0.051, [[0, 0.721, 0.415], [0, 0.894, 0.368]], w.tube, true);
+    w.pipe(blue, paint2, [0.054, 0.044, 0.041], [[0, 0.3, -0.094], [0, 0.463, -0.142], [0, 0.737, -0.209]], w.tube, true);
+    w.pipe(cap2, paint2, 0.051, [[0, 0.721, 0.415], [0, 0.894, 0.368]], w.tube, true);
     w.pipe(carbon, metal, 0.039, [[0, 0.893, 0.368], [0, 1.028, 0.346]], w.tube, true);
-    w.pipe(blue, paint, 0.048, [[-0.063, 0.721, 0.419], [0.063, 0.721, 0.419]], w.tube, true);
+    w.pipe(blue, paint2, 0.048, [[-0.063, 0.721, 0.419], [0.063, 0.721, 0.419]], w.tube, true);
     w.pipe(iron, metal, 0.024, [[0, 0.69, -0.194], [0, 0.902, -0.255]], w.tube, true);
     for (const s31 of [-1, 1]) {
-      w.pipe(blue, paint, [0.018, 0.024, 0.035], [[s31 * 0.066, radius2, axle], [s31 * 0.062, 0.409, 0.516], [s31 * 0.057, 0.731, 0.42]]);
-      w.pipe(cap2, paint, 0.022, [[s31 * 0.061, radius2, -axle], [s31 * 0.046, 0.309, -0.094]]);
-      w.pipe(blue, paint, 0.017, [[s31 * 0.068, radius2, -axle], [s31 * 0.052, 0.537, -0.389], [s31 * 0.019, 0.662, -0.181]]);
+      w.pipe(blue, paint2, [0.018, 0.024, 0.035], [[s31 * 0.066, radius2, axle], [s31 * 0.062, 0.409, 0.516], [s31 * 0.057, 0.731, 0.42]]);
+      w.pipe(cap2, paint2, 0.022, [[s31 * 0.061, radius2, -axle], [s31 * 0.046, 0.309, -0.094]]);
+      w.pipe(blue, paint2, 0.017, [[s31 * 0.068, radius2, -axle], [s31 * 0.052, 0.537, -0.389], [s31 * 0.019, 0.662, -0.181]]);
     }
     w.part = 6;
     const [, sy3, sz] = saddle;
@@ -43680,7 +45278,7 @@ void main(){
     for (let i = 0; i < profile3.length; i++) {
       const [z, r, y2] = profile3[i], a2 = w.parts.length;
       for (let j = 0; j < sides5; j++) {
-        const t = tau3 * j / sides5, x2 = Math.cos(t), h = Math.sin(t);
+        const t = tau4 * j / sides5, x2 = Math.cos(t), h = Math.sin(t);
         const n6 = point2([0.46 * x2, h, 0.116 * z]).normalize();
         w.vertex(point2([x2 * r, sy3 + y2 + h * (0.021 + 0.071 * r), sz + z]), n6, h < -0.42 ? carbon : rubber, seat);
       }
@@ -43693,9 +45291,9 @@ void main(){
     if (w.full) {
       w.pipe(carbon, metal, 0.046, [[0, 0.713, -0.202], [0, 0.747, -0.212]], 8, true);
       w.pipe(carbon, 0, 0.012, [[-0.046, 0.73, -0.21], [-0.053, 0.732, -0.294]], 5, true);
-      w.pipe(pearl, paint, 0.053, [[0, 0.805, 0.392], [0, 0.818, 0.389]]);
+      w.pipe(pearl, paint2, 0.053, [[0, 0.805, 0.392], [0, 0.818, 0.389]]);
       for (const s31 of [-1, 1])
-        w.pipe(lake, paint, 6e-3, [[s31 * 0.052, 0.383, 0.074], [s31 * 0.052, 0.418, 0.193], [s31 * 0.046, 0.503, 0.284], [s31 * 0.043, 0.697, 0.365]], 4);
+        w.pipe(lake, paint2, 6e-3, [[s31 * 0.052, 0.383, 0.074], [s31 * 0.052, 0.418, 0.193], [s31 * 0.046, 0.503, 0.284], [s31 * 0.043, 0.697, 0.365]], 4);
     }
   }
   function bars(w) {
@@ -43753,8 +45351,8 @@ void main(){
       }
       w.pipe(iron, metal, 0.016, [[-0.202, 0.947, 0.863], [0.202, 0.947, 0.863]], 4);
     }
-    w.box(blue, paint, 0, 0.855, 0.452, 0.314, 0.176, 0.026);
-    w.box(cap2, paint, 0, 0.868, 0.858, 0.22, 0.086, 0.029);
+    w.box(blue, paint2, 0, 0.855, 0.452, 0.314, 0.176, 0.026);
+    w.box(cap2, paint2, 0, 0.868, 0.858, 0.22, 0.086, 0.029);
     w.box(pearl, reflector, 0, 0.876, 0.876, 0.151, 0.016, 0.012);
     w.box(carbon, 0, 0, 0.722, 0.801, 0.118, 0.066, 0.067);
     w.box(pearl, white, 0, 0.724, 0.839, 0.091, 0.047, 0.013);
@@ -43789,7 +45387,7 @@ void main(){
   }
 
   // src/bike_docks.js
-  var paint2 = 1;
+  var paint3 = 1;
   var metal2 = 2;
   var body = 8;
   var bay = 9;
@@ -43807,7 +45405,7 @@ void main(){
     const a2 = x2 - s31 * width4 / 2, b3 = x2 + s31 * width4 / 2, h = height2 / 2;
     w.face(paper, layer2, [a2, y2 - h, d2], [b3, y2 - h, d2], [b3, y2 + h, d2], [a2, y2 + h, d2]);
   }
-  function socket() {
+  function socket2() {
     const w = new Workshop(1);
     w.box(gun, body, 0, 0.018, 0, 0.744, 0.05, 0.501);
     w.box(gun, body, 0, 0.476, 0.05, 0.164, 0.826, 0.246);
@@ -43829,12 +45427,12 @@ void main(){
       w.box(gun, metal2, s31 * 0.063, 0.672, -0.095, 0.032, 0.143, 0.123);
       w.box(black, body, s31 * 0.054, 0.67, -0.152, 0.026, 0.094, 0.026);
       w.pipe(alloy, metal2, 0.012, [[s31 * 0.057, 0.714, -0.174], [s31 * 0.059, 0.714, -0.149]], 7, true);
-      w.box(blue2, paint2, s31 * 0.078, 0.78, 0.05, 0.012, 0.14, 0.203);
+      w.box(blue2, paint3, s31 * 0.078, 0.78, 0.05, 0.012, 0.14, 0.203);
     }
     w.box(dark, body, 0, 0.737, -0.108, 0.162, 0.043, 0.131);
     w.box(dark, body, 0, 0.6, -0.101, 0.161, 0.046, 0.113);
-    w.box(blue2, paint2, 0, 0.901, 0.05, 0.17, 0.083, 0.256);
-    w.box(azure, paint2, 0, 0.945, 0.05, 0.171, 0.014, 0.245);
+    w.box(blue2, paint3, 0, 0.901, 0.05, 0.17, 0.083, 0.256);
+    w.box(azure, paint3, 0, 0.945, 0.05, 0.171, 0.014, 0.245);
     w.box(black, body, 0, 0.953, 0.013, 0.137, 0.013, 0.159);
     w.pipe(gun, metal2, 0.045, [[0, 0.958, 8e-3], [0, 0.963, 8e-3]], 14, true);
     w.pipe(dark, body, 0.036, [[0, 0.961, 8e-3], [0, 0.966, 8e-3]], 14, true);
@@ -43858,7 +45456,7 @@ void main(){
       const d2 = s31 === 1 ? 0.185 : -0.165;
       w.box(gun, metal2, s31 * 0.303, 1.208, 0, 0.025, 2.024, 0.327);
       w.box(alloy, metal2, s31 * 0.318, 1.208, 0.067, 8e-3, 1.962, 0.018);
-      w.box(blue2, paint2, 0, 1.944, d2 - s31 * 5e-3, 0.611, 0.496, 0.028);
+      w.box(blue2, paint3, 0, 1.944, d2 - s31 * 5e-3, 0.611, 0.496, 0.028);
       print(w, cap3, s31, 0, 1.95, d2 + s31 * 0.012, 0.598, 0.435);
       w.box(alloy, metal2, 0, 1.186, d2, 0.579, 0.981, 0.036);
       w.box(black, body, 0, 1.186, d2 + s31 * 0.021, 0.548, 0.946, 0.017);
@@ -43871,7 +45469,7 @@ void main(){
       w.box(dark, body, 0, 0.431, d2 + s31 * 9e-3, 0.455, 0.431, 0.023);
       for (let j = 0; j < 6; j++)
         w.box(black, body, 0, 0.289 + 0.035 * j, d2 + s31 * 0.019, 0.37, 0.012, 0.026);
-      w.box(blue2, paint2, 0, 0.614, d2 + s31 * 0.02, 0.427, 0.022, 0.01);
+      w.box(blue2, paint3, 0, 0.614, d2 + s31 * 0.02, 0.427, 0.022, 0.01);
       w.box(dark, body, 0.154 * s31, 0.537, d2 + s31 * 0.018, 0.063, 0.061, 0.029);
       w.pipe(alloy, metal2, 0.015, [[0.154 * s31, 0.537, d2 + s31 * 0.019], [0.154 * s31, 0.537, d2 + s31 * 0.039]], 8, true);
     }
@@ -43907,10 +45505,10 @@ void main(){
           const canopy2 = w.coverBilinear(x2, y2, 1, false);
           const marsh = w.coverBilinear(x2, y2, 3, false);
           const open = 1 - w.coverBilinear(x2, y2, 0, false);
-          const green5 = Math.max(0, Math.min(1, canopy2 * 0.91 + marsh + 0.48 * open));
-          data[j] = 34 + 5 * green5;
-          data[j + 1] = 46 + 41 * green5;
-          data[j + 2] = 57 + 5 * green5;
+          const green6 = Math.max(0, Math.min(1, canopy2 * 0.91 + marsh + 0.48 * open));
+          data[j] = 34 + 5 * green6;
+          data[j + 1] = 46 + 41 * green6;
+          data[j + 2] = 57 + 5 * green6;
         }
         data[j + 3] = 255;
       }
@@ -43918,14 +45516,14 @@ void main(){
   }
   function nearby(g, x2, y2, main) {
     const out = [];
-    const at6 = g.world.regions;
+    const at8 = g.world.regions;
     if (main?.nBld) out.push(main);
-    if (!at6) return out;
+    if (!at8) return out;
     const d2 = half2 + 110;
     for (let j = Math.floor((y2 - d2) / RS5); j <= Math.floor((y2 + d2) / RS5); j++)
       for (let i = Math.floor((x2 - d2) / RS5); i <= Math.floor((x2 + d2) / RS5); i++) {
         if (i < 0 || j < 0 || i >= RNX || j >= RNY) continue;
-        const r = at6.get(regionKey(i, j));
+        const r = at8.get(regionKey(i, j));
         if (r?.nBld && r !== main && !r.partial) out.push(r);
       }
     return out;
@@ -43945,8 +45543,8 @@ void main(){
         const b3 = cellBuildings(r, i, j);
         if (!b3) continue;
         for (let k = 0; k < b3.length; k += 16) {
-          const reach3 = half2 + (b3[k + 2] + b3[k + 3]) * 0.52;
-          if (Math.abs(b3[k] - x2) > reach3 || Math.abs(b3[k + 1] - y2) > reach3 || b3[k + 2] * b3[k + 3] < 10) continue;
+          const reach4 = half2 + (b3[k + 2] + b3[k + 3]) * 0.52;
+          if (Math.abs(b3[k] - x2) > reach4 || Math.abs(b3[k + 1] - y2) > reach4 || b3[k + 2] * b3[k + 3] < 10) continue;
           const foot2 = footprintPolygon(r, b3, k);
           if (!foot2) continue;
           const { pts, rings, n: n6 } = foot2;
@@ -44107,9 +45705,9 @@ void main(){
     const ix2 = Math.floor((ox2 + RM) / RCELL), iy2 = Math.floor((oy2 + RM) / RCELL);
     const seen = /* @__PURE__ */ new Set(), ways2 = [[], [], []];
     let name = "", closest = 32 ** 2;
-    const reach3 = Math.ceil(154 / RCELL) + 1;
-    for (let j = Math.max(0, iy2 - reach3); j <= Math.min(gw - 1, iy2 + reach3); j++)
-      for (let i = Math.max(0, ix2 - reach3); i <= Math.min(gw - 1, ix2 + reach3); i++) {
+    const reach4 = Math.ceil(154 / RCELL) + 1;
+    for (let j = Math.max(0, iy2 - reach4); j <= Math.min(gw - 1, iy2 + reach4); j++)
+      for (let i = Math.max(0, ix2 - reach4); i <= Math.min(gw - 1, ix2 + reach4); i++) {
         const cell7 = j * gw + i;
         for (let h = gstart[cell7]; h < gstart[cell7 + 1]; h++) {
           const a2 = gitems[h], id4 = segR[a2], kind = rCls[id4];
@@ -44479,11 +46077,11 @@ void main(){
   }
   function bridgeHeight(u) {
     const x2 = Math.abs(u), a2 = 2 * span3;
-    const crown3 = poolLevel + 3.256, curve4 = 17e-4;
-    if (x2 <= a2) return crown3 - curve4 * x2 * x2;
-    const near2 = crown3 - curve4 * a2 * a2, far = u < 0 ? 3.333 : 3.27;
+    const crown3 = poolLevel + 3.256, curve5 = 17e-4;
+    if (x2 <= a2) return crown3 - curve5 * x2 * x2;
+    const near2 = crown3 - curve5 * a2 * a2, far = u < 0 ? 3.333 : 3.27;
     const t = Math.min(1, (x2 - a2) / (apron2 - a2));
-    return near2 + (far - near2) * t * t * (3 - 2 * t) - 2 * curve4 * a2 * (apron2 - a2) * t * (1 - t) * (1 - t);
+    return near2 + (far - near2) * t * t * (3 - 2 * t) - 2 * curve5 * a2 * (apron2 - a2) * t * (1 - t) * (1 - t);
   }
   function clearance(u) {
     const x2 = Math.abs(u);
@@ -45310,14 +46908,14 @@ void main(){
     const u16 = (o, n6) => new Uint16Array(buf.slice(base3 + (o - off), base3 + (o - off) + n6 * 2));
     const nv2 = dv2.getUint32(q, true), nt = dv2.getUint32(q + 4, true);
     q += 8;
-    const V12 = u16(q, nv2 * 2);
+    const V14 = u16(q, nv2 * 2);
     q += nv2 * 4;
     const T = u16(q, nt * 3);
     q += nt * 6;
     const C3 = st.e.slice(q, q + nt);
     q += nt;
     q = q + 3 & ~3;
-    if (onlyTops) return { V: V12, T, C: C3 };
+    if (onlyTops) return { V: V14, T, C: C3 };
     const lines2 = [];
     const nl = dv2.getUint32(q, true);
     q += 4;
@@ -45347,7 +46945,7 @@ void main(){
       pts.push([dv2.getUint16(q, true), dv2.getUint16(q + 2, true), dv2.getUint8(q + 4)]);
       q += 8;
     }
-    return { V: V12, T, C: C3, lines: lines2, rings, pts };
+    return { V: V14, T, C: C3, lines: lines2, rings, pts };
   }
 
   // src/curb_fit.js
@@ -45356,34 +46954,34 @@ void main(){
   var grid2 = (x2, y2) => (x2 >> 3) + 32 * (y2 >> 3);
   function walks2(st, id4, raised2) {
     var _a8;
-    const d2 = decodeTile(st, id4, true), cells = [];
-    if (!d2) return cells;
-    const { V: V12, T, C: C3 } = d2;
+    const d2 = decodeTile(st, id4, true), cells2 = [];
+    if (!d2) return cells2;
+    const { V: V14, T, C: C3 } = d2;
     for (let k = 0; k < C3.length; k++) {
       const c3 = C3[k];
       if (raised2 ? c3 >= 64 : c3 !== 1 && c3 !== 2 && c3 !== 3 && c3 !== 6) continue;
       const i = 2 * T[k * 3], j = 2 * T[k * 3 + 1], l = 2 * T[k * 3 + 2];
-      const x2 = V12[i] * step3, y2 = V12[i + 1] * step3, a2 = V12[j] * step3, b3 = V12[j + 1] * step3, u = V12[l] * step3, v2 = V12[l + 1] * step3;
+      const x2 = V14[i] * step3, y2 = V14[i + 1] * step3, a2 = V14[j] * step3, b3 = V14[j + 1] * step3, u = V14[l] * step3, v2 = V14[l + 1] * step3;
       const det = (a2 - x2) * (v2 - y2) - (u - x2) * (b3 - y2);
       if (Math.abs(det) < 1e-6) continue;
       const tri = [x2, y2, a2, b3, u, v2, (v2 - y2) / det, (x2 - u) / det, (y2 - b3) / det, (a2 - x2) / det];
       const i0 = Math.min(x2, a2, u) >> 3, i1 = Math.max(x2, a2, u) >> 3;
       const j02 = Math.min(y2, b3, v2) >> 3, j1 = Math.max(y2, b3, v2) >> 3;
       for (let gx3 = i0; gx3 <= i1; gx3++) for (let gy2 = j02; gy2 <= j1; gy2++)
-        (cells[_a8 = gx3 + 32 * gy2] ?? (cells[_a8] = [])).push(tri);
+        (cells2[_a8 = gx3 + 32 * gy2] ?? (cells2[_a8] = [])).push(tri);
     }
-    return cells;
+    return cells2;
   }
   function walkTriangle(st, x2, y2, lookup, raised2 = false) {
     const i = Math.floor(x2 / span4), j = Math.floor(y2 / span4), id4 = i + j * 64;
     if (i < 0 || i > 63 || j < 0 || j > 63) return null;
-    let cells = lookup.get(id4);
-    if (!cells) {
-      cells = walks2(st, id4, raised2);
-      lookup.set(id4, cells);
+    let cells2 = lookup.get(id4);
+    if (!cells2) {
+      cells2 = walks2(st, id4, raised2);
+      lookup.set(id4, cells2);
     }
     const u = x2 - span4 * i, v2 = y2 - span4 * j;
-    const tris = cells[grid2(u, v2)];
+    const tris = cells2[grid2(u, v2)];
     if (!tris) return null;
     for (const t of tris) {
       const dx3 = u - t[0], dy3 = v2 - t[1];
@@ -45415,25 +47013,25 @@ void main(){
     }
     return !inside2;
   }
-  function neighbors(reg, cells, x2, y2, r) {
+  function neighbors(reg, cells2, x2, y2, r) {
     const out = [];
     const cs4 = RS5 / reg.cells;
     const a2 = Math.floor((x2 - reg.x0) / cs4), b3 = Math.floor((y2 - reg.y0) / cs4);
     for (let j = b3 - 1; j <= b3 + 1; j++) for (let i = a2 - 1; i <= a2 + 1; i++) {
       if (i < 0 || j < 0 || i >= reg.cells || j >= reg.cells) continue;
       const key8 = i + reg.cells * j;
-      let cell7 = cells.get(key8);
+      let cell7 = cells2.get(key8);
       if (!cell7) {
         const list3 = cellBuildings(reg, i, j);
         cell7 = { list: list3, polys: [] };
-        cells.set(key8, cell7);
+        cells2.set(key8, cell7);
       }
       const { list: list2, polys } = cell7;
       if (!list2) continue;
       for (let k = 0; k < list2.length; k += 16) {
         const dx3 = list2[k] - x2, dy3 = list2[k + 1] - y2;
-        const reach3 = (list2[k + 2] + list2[k + 3]) * 0.55 + r;
-        if (dx3 * dx3 + dy3 * dy3 > reach3 * reach3) continue;
+        const reach4 = (list2[k + 2] + list2[k + 3]) * 0.55 + r;
+        if (dx3 * dx3 + dy3 * dy3 > reach4 * reach4) continue;
         const poly = polys[k / 16] ?? (polys[k / 16] = footprintPolygon(reg, list2, k));
         if (poly) out.push(poly);
       }
@@ -45472,7 +47070,7 @@ void main(){
   }
   function supportAt(tile2, x2, y2, base3) {
     const a2 = tile2.mesh.geometry.attributes.position;
-    const east10 = x2 - L / 2 - tile2.center[0], list2 = band(a2, east10);
+    const east11 = x2 - L / 2 - tile2.center[0], list2 = band(a2, east11);
     if (!list2) return base3;
     const cos6 = Math.cos(y2 / R), sin6 = Math.sin(y2 / R);
     const b3 = -R * cos6 - tile2.center[1], c3 = -R * sin6 - tile2.center[2];
@@ -45480,13 +47078,13 @@ void main(){
     const height2 = (i) => (a2.getY(i) - b3) * cos6 + (a2.getZ(i) - c3) * sin6;
     let top5 = base3;
     for (const i of list2) {
-      const X6 = a2.getX(i) - east10, U = a2.getX(i + 1) - east10, W5 = a2.getX(i + 2) - east10;
-      if (Math.min(X6, U, W5) > 1e-4 || Math.max(X6, U, W5) < -1e-4) continue;
-      const Y6 = north10(i), V12 = north10(i + 1), Z2 = north10(i + 2);
-      if (Math.min(Y6, V12, Z2) > 1e-4 || Math.max(Y6, V12, Z2) < -1e-4) continue;
-      const d2 = (U - X6) * (Z2 - Y6) - (W5 - X6) * (V12 - Y6);
+      const X6 = a2.getX(i) - east11, U = a2.getX(i + 1) - east11, W6 = a2.getX(i + 2) - east11;
+      if (Math.min(X6, U, W6) > 1e-4 || Math.max(X6, U, W6) < -1e-4) continue;
+      const Y6 = north10(i), V14 = north10(i + 1), Z2 = north10(i + 2);
+      if (Math.min(Y6, V14, Z2) > 1e-4 || Math.max(Y6, V14, Z2) < -1e-4) continue;
+      const d2 = (U - X6) * (Z2 - Y6) - (W6 - X6) * (V14 - Y6);
       if (Math.abs(d2) < 1e-7) continue;
-      const u = (W5 * Y6 - X6 * Z2) / d2, v2 = (X6 * V12 - U * Y6) / d2;
+      const u = (W6 * Y6 - X6 * Z2) / d2, v2 = (X6 * V14 - U * Y6) / d2;
       if (u < -1e-5 || v2 < -1e-5 || u + v2 > 1.00001) continue;
       const h = (1 - u - v2) * height2(i) + u * height2(i + 1) + v2 * height2(i + 2);
       if (h > top5 && h < base3 + 0.64) top5 = h;
@@ -45512,7 +47110,7 @@ void main(){
   // src/bike_fit.js
   var slot2 = 25;
   var spacing = 0.75;
-  var tau4 = Math.PI * 2;
+  var tau5 = Math.PI * 2;
   var frameOffset = 0.968;
   var hop = /* @__PURE__ */ new WeakMap();
   function stations(f3) {
@@ -45561,7 +47159,7 @@ void main(){
   function bicycleAt(key8, bay2) {
     const k = key8 * 83 + bay2 | 0;
     if (hash(k + 1721) > 0.436 + 0.327 * hash(key8 ^ 7921)) return null;
-    const wheel4 = tau4 * hash(k ^ 51712), pedal = tau4 * hash(k ^ 12479);
+    const wheel4 = tau5 * hash(k ^ 51712), pedal = tau5 * hash(k ^ 12479);
     return {
       spin: [Math.cos(wheel4), Math.sin(wheel4), Math.cos(pedal), Math.sin(pedal)],
       lift: -0.024 + 0.128 * hash(k ^ 7713),
@@ -45595,9 +47193,9 @@ void main(){
     });
     return { reg, world: world2, walks: /* @__PURE__ */ new Map(), walls: /* @__PURE__ */ new Map(), scatter: game2.terrain?.scatter, loading };
   }
-  function fitBay(ctx, at6, aim2, lift = 0) {
+  function fitBay(ctx, at8, aim2, lift = 0) {
     const { reg, walls: walls2 } = ctx;
-    const [x2, y2, z] = at6, [fx3, fy2] = aim2;
+    const [x2, y2, z] = at8, [fx3, fy2] = aim2;
     const front5 = frameOffset - axle, rear3 = frameOffset + axle;
     const tx2 = x2 - fx3 * front5, ty2 = y2 - fy2 * front5, rx2 = x2 - fx3 * rear3, ry2 = y2 - fy2 * rear3;
     const hf2 = level(ctx, tx2, ty2);
@@ -45636,13 +47234,13 @@ void main(){
     const kiosk = post3?.userData.streetPart === 26;
     if (!game2.world || !post3 || !kiosk && post3.userData.streetPart !== slot2) return rows7;
     const mounts2 = loading.mounts;
-    const src = post3.instanceMatrix.array, base3 = tile2.center, p = [0, 0, 0], at6 = [0, 0, 0];
+    const src = post3.instanceMatrix.array, base3 = tile2.center, p = [0, 0, 0], at8 = [0, 0, 0];
     const contexts = /* @__PURE__ */ new Map();
     for (let i = 0; i < post3.count; i++) {
       matrix4.fromArray(src, i * 16).premultiply(tile2.basis);
       const e2 = matrix4.elements;
       for (let j = 0; j < 3; j++) p[j] = base3[j] + e2[12 + j];
-      const [x2, y2, z] = uncyl(p, at6);
+      const [x2, y2, z] = uncyl(p, at8);
       const id4 = game2.world.townAt(x2, y2);
       if (!id4 || game2.meta.towns[id4 - 1]?.n !== "Boston") continue;
       const reg = game2.world.regionAt(x2, y2);
@@ -45670,7 +47268,7 @@ void main(){
       if (mounts2) mounts2.push(mount);
       const choice = bicycleAt(bay2.index + Math.round(reg.x0) * 131 + Math.round(reg.y0) * 397, bay2.bay);
       if (!choice || !clearSlot(tile2, post3, i)) continue;
-      const place3 = fitBay(ctx, at6, [fx3, fy2], lift);
+      const place3 = fitBay(ctx, at8, [fx3, fy2], lift);
       if (!place3) continue;
       mount.plate += 40;
       rows7.push({ i, ...choice, ...place3 });
@@ -45742,7 +47340,7 @@ void main(){
           side: Bn
         }));
       }
-      const geo = level3 === 4 ? socket() : level3 === 5 ? terminal() : cityBike(shadow4 ? 2 : level3, true);
+      const geo = level3 === 4 ? socket2() : level3 === 5 ? terminal() : cityBike(shadow4 ? 2 : level3, true);
       geo.setAttribute("aSpin", dynamic(4));
       geo.setAttribute("aId", dynamic(2));
       const m2 = new bo(geo, material2, max);
@@ -46148,10 +47746,10 @@ void main(){
       const start2 = [s31 * 0.273, 0.421, 0.029], end2 = [s31 * 0.128, 0.582, 0.132];
       let last = start2;
       for (let k = 1; k <= 10; k++) {
-        const a2 = k / 10, curve4 = Math.sin(a2 * Math.PI), v2 = [
-          start2[0] + (end2[0] - start2[0]) * a2 + s31 * curve4 * 0.045,
-          start2[1] + (end2[1] - start2[1]) * a2 - 0.226 * curve4,
-          start2[2] + (end2[2] - start2[2]) * a2 + 0.076 * curve4
+        const a2 = k / 10, curve5 = Math.sin(a2 * Math.PI), v2 = [
+          start2[0] + (end2[0] - start2[0]) * a2 + s31 * curve5 * 0.045,
+          start2[1] + (end2[1] - start2[1]) * a2 - 0.226 * curve5,
+          start2[2] + (end2[2] - start2[2]) * a2 + 0.076 * curve5
         ];
         t.link(k % 2 ? cast : bronze, last, v2, 8e-3, 0.63, 5, 6e-3, true);
         last = v2;
@@ -46528,7 +48126,7 @@ void main(){
     const geo = readModels(data, postShapes, meshStart(count));
     if (!geo || geo.offset !== data.byteLength) return;
     const bins2 = /* @__PURE__ */ new Map(), sites3 = [];
-    let west5 = Infinity, east10 = -Infinity, south6 = Infinity, north10 = -Infinity;
+    let west5 = Infinity, east11 = -Infinity, south6 = Infinity, north10 = -Infinity;
     for (let i = 0; i < count; i++) {
       const j = 8 + i * 10;
       const x2 = postX + (src.getUint32(j, true) & 16777215) * 0.01;
@@ -46545,12 +48143,12 @@ void main(){
       list2.push(post3);
       sites3.push(post3);
       west5 = Math.min(west5, x2);
-      east10 = Math.max(east10, x2);
+      east11 = Math.max(east11, x2);
       south6 = Math.min(south6, y2);
       north10 = Math.max(north10, y2);
     }
     function nearby2(x2, y2, r, callback) {
-      if (x2 + r < west5 || x2 - r > east10 || y2 + r < south6 || y2 - r > north10) return;
+      if (x2 + r < west5 || x2 - r > east11 || y2 + r < south6 || y2 - r > north10) return;
       const x02 = Math.floor((x2 - r) / cell2), x1 = Math.floor((x2 + r) / cell2);
       const y02 = Math.floor((y2 - r) / cell2), y1 = Math.floor((y2 + r) / cell2);
       for (let j = y02; j <= y1; j++) for (let i = x02; i <= x1; i++) {
@@ -46571,7 +48169,7 @@ void main(){
       });
       return closest;
     }
-    return { models: geo.models, sites: sites3, count, nearby: nearby2, match, west: west5, east: east10, north: north10, south: south6 };
+    return { models: geo.models, sites: sites3, count, nearby: nearby2, match, west: west5, east: east11, north: north10, south: south6 };
   }
   async function loadPosts() {
     if (typeof DecompressionStream === "undefined") return;
@@ -46769,24 +48367,24 @@ void main(){
 
   // src/boston_lanterns.js
   var n4 = [];
-  var up3 = [];
+  var up4 = [];
   var point3 = [];
   var map = [];
   var matrix = new Ht();
-  function at4(post3, eye2) {
+  function at5(post3, eye2) {
     const [x2, y2, z] = post3.base, c3 = Math.cos(post3.yaw), s31 = Math.sin(post3.yaw);
-    frame(post3.y, null, n4, up3);
+    frame(post3.y, null, n4, up4);
     return matrix.set(
       c3,
       0,
       s31,
       x2 - eye2[0],
       s31 * n4[1],
-      up3[1],
+      up4[1],
       -c3 * n4[1],
       y2 - eye2[1],
       s31 * n4[2],
-      up3[2],
+      up4[2],
       -c3 * n4[2],
       z - eye2[2],
       0,
@@ -46948,7 +48546,7 @@ void main(){
         const { mesh, sizes, cap: cap5 } = item;
         if (mesh.count >= cap5) return;
         const i = mesh.count++;
-        mesh.setMatrixAt(i, at4(p, eye2));
+        mesh.setMatrixAt(i, at5(p, eye2));
         sizes.setXY(i, p.pole - (acorn ? 4.06 : 2.88), p.style);
       });
       for (const { mesh, sizes } of this.drawing) {
@@ -47070,7 +48668,7 @@ void main(){
     const [x2, y2, w, h] = poster;
     const deep = lagoon ? "#133c38" : harbor ? "#172e48" : "#23374b";
     const sea = lagoon ? "#377768" : harbor ? "#23759a" : "#328889";
-    const gold3 = lagoon ? "#e59165" : harbor ? "#e27c49" : "#cd5137";
+    const gold4 = lagoon ? "#e59165" : harbor ? "#e27c49" : "#cd5137";
     const cream5 = "#fff1cc", sky = lagoon ? "#e8c796" : harbor ? "#e9b478" : "#8ecfc2";
     g.save();
     g.translate(x2, y2);
@@ -47085,7 +48683,7 @@ void main(){
       g.fillStyle = c3;
       g.fill();
     };
-    oval(g, lagoon ? gold3 : cream5, 178, 133, 65);
+    oval(g, lagoon ? gold4 : cream5, 178, 133, 65);
     for (let i = 0; i < 23; i++) {
       const x3 = i * 13, y3 = 137 + Math.sin(i * 17.31) * 18 + Math.cos(i * 0.83) * 23;
       if (lagoon) {
@@ -47116,7 +48714,7 @@ void main(){
       g.stroke();
       oval(g, cream5, 118, 171, 12, 10);
       oval(g, deep, 117, 170, 3);
-      path2(gold3, 121, 177, 129, 170, 147, 188);
+      path2(gold4, 121, 177, 129, 170, 147, 188);
       for (let k = 0; k < 5; k++) box(g, cream5, 146 + k * 21, 230, 6, 24);
     } else if (harbor) {
       box(g, cream5, 54, 195, 141, 46);
@@ -47125,17 +48723,17 @@ void main(){
         box(g, deep, 61 + i * 15, 202, 11, 13);
         if (i < 5) box(g, deep, 63 + i * 15, 175, 12, 12);
       }
-      box(g, gold3, 52, 218, 149, 5);
+      box(g, gold4, 52, 218, 149, 5);
       box(g, deep, 150, 176, 17, 19);
       path2(deep, 145, 176, 151, 143, 166, 143, 172, 176);
-      box(g, gold3, 148, 166, 21, 9);
+      box(g, gold4, 148, 166, 21, 9);
     } else {
       path2(cream5, 69, 230, 165, 93, 165, 224);
-      path2(gold3, 173, 122, 173, 225, 228, 229);
+      path2(gold4, 173, 122, 173, 225, 228, 229);
       box(g, deep, 167, 87, 3, 160);
     }
     path2(deep, 37, 237, 142, 244, 235, 235, 209, 260, 59, 260);
-    box(g, gold3, 67, 260, 128, 4);
+    box(g, gold4, 67, 260, 128, 4);
     box(g, deep, 0, 305, w, 131);
     text(g, lagoon ? "PUBLIC GARDEN" : harbor ? "BOSTON HARBOR" : "CHARLES RIVER", cream5, w / 2, 354, 39, w - 48, 700, 1);
     text(g, lagoon ? "SWAN BOATS" : harbor ? "BY FERRY" : "ESPLANADE", sky, w / 2, 389, 16, 195, 700, 5);
@@ -47979,58 +49577,71 @@ void main(){
   var key3 = (x2, y2, s31) => Math.floor(x2 / s31) * 4096 + Math.floor(y2 / s31);
   var index = /* @__PURE__ */ new Map();
   for (const s31 of [ROOT / 256, ROOT / 128]) {
-    const cells = /* @__PURE__ */ new Map();
-    index.set(s31, cells);
+    const cells2 = /* @__PURE__ */ new Map();
+    index.set(s31, cells2);
     for (const rows7 of [roofs, fieldTops, openSurfaces, fieldTrunks]) {
-      for (const [x2, y2, ...move] of rows7) {
+      for (const [x2, y2, ...move3] of rows7) {
         const id4 = key3(x2, y2, s31);
-        if (!cells.has(id4)) cells.set(id4, []);
-        cells.get(id4).push({ x: x2, y: y2, field: rows7 !== roofs, move: move.length ? move : null });
+        if (!cells2.has(id4)) cells2.set(id4, []);
+        cells2.get(id4).push({ x: x2, y: y2, field: rows7 !== roofs, move: move3.length ? move3 : null });
       }
     }
   }
-  function tagTreeReturns(m2, fuel, sports) {
+  function tagTreeReturns(m2, fuel, sports, botanical) {
     const { data: d2, center: c3, stride: st, stems } = m2;
     if (st !== 9 && st !== 10) return;
     const s31 = ROOT / (st === 10 ? 128 : 256);
     const sites3 = (fuel || sports) && !m2.axes?.length && index.get(s31).get(key3(c3[0] + L / 2, m2.my, s31));
-    if (!sites3 && !stems?.length) return;
-    let end2 = 0, first, moves, at6 = 0;
+    if (!sites3 && !stems?.length && !botanical?.size) return;
+    let end2 = 0, first, moves, at8 = 0;
     for (; end2 < d2.length && d2[end2 + 8] < 16; end2 += st) {
-      const street = stems && stems[at6] === end2 / st ? at6 : -1;
-      if (street >= 0) at6 += 7;
-      if (!sites3 && street < 0) continue;
-      let pos, move, remove2 = false, kind = 0, diam = 0, site3 = 0;
+      const street = stems && stems[at8] === end2 / st ? at8 : -1;
+      if (street >= 0) at8 += 7;
+      const plant2 = botanical?.get(end2 / st);
+      if (!sites3 && street < 0 && !plant2) continue;
+      let pos, move3, remove2 = false, kind = 0, diam = 0, site3 = 0;
       if (sites3) {
         const x2 = d2[end2] + c3[0] + L / 2;
         for (const p of sites3) {
           if (!(p.field ? sports : fuel) || Math.abs(p.x - x2) > 0.025) continue;
           pos = uncyl([c3[0] + d2[end2], c3[1] + d2[end2 + 1], c3[2] + d2[end2 + 2]], []);
           if (Math.abs(pos[1] - p.y) > 0.025) continue;
-          move = p.move;
-          remove2 = !move;
+          move3 = p.move;
+          remove2 = !move3;
           break;
         }
       }
-      if (!move && !remove2 && street >= 0) {
+      if (!move3 && !remove2 && street >= 0) {
         kind = stems[street + 4];
         if (kind === notTree) {
           if (m2.axes?.length) continue;
           remove2 = true;
         } else {
-          move = stems.slice(street + 1, street + 4);
+          move3 = stems.slice(street + 1, street + 4);
           diam = stems[street + 5];
           site3 = stems[street + 6];
         }
       }
-      if (move) {
+      if (move3) {
         pos ?? (pos = uncyl([c3[0] + d2[end2], c3[1] + d2[end2 + 1], c3[2] + d2[end2 + 2]], []));
-        const [dx3, dy3, dh] = move;
+        const [dx3, dy3, dh] = move3;
         const a2 = cyl(pos[0] + dx3, pos[1] + dy3, pos[2] + dh, []);
         const y2 = a2[1] - c3[1] - d2[end2 + 1], z = a2[2] - c3[2] - d2[end2 + 2];
         const co3 = Math.cos(m2.my / R), sn4 = Math.sin(m2.my / R);
         const from = d2[end2 + 8], to2 = modelOf(kind, from);
         (moves ?? (moves = /* @__PURE__ */ new Map())).set(end2, { step: [dx3, y2 * co3 + z * sn4, z * co3 - y2 * sn4], h: SPECIES[from].H, kind, diam, site: site3, from, to: to2 });
+      } else if (plant2 && !remove2) {
+        const from = d2[end2 + 8];
+        (moves ?? (moves = /* @__PURE__ */ new Map())).set(end2, {
+          step: [0, 0, 0],
+          h: SPECIES[from].H,
+          kind: plant2.kind,
+          diam: plant2.diam,
+          site: 0,
+          from,
+          to: from,
+          observed: true
+        });
       } else if (remove2) {
         if (st === 10) d2[end2 + 9] = -Math.max(d2[end2 + 9], 1e-30);
         else (first ?? (first = [])).push(end2);
@@ -48060,10 +49671,10 @@ void main(){
   function treeLight(t, day) {
     const tops2 = t.tops;
     const n6 = day ? tops2.day : tops2.night;
-    const move = tops2.moves && day !== !!tops2.leaning;
-    if (n6 === t.nTrees && !move) return;
+    const move3 = tops2.moves && day !== !!tops2.leaning;
+    if (n6 === t.nTrees && !move3) return;
     if (n6 !== void 0) t.nTrees = n6;
-    if (move) {
+    if (move3) {
       const matrices = t.mesh.instanceMatrix, d2 = matrices.array;
       const attr = t.mesh.geometry?.attributes?.aInst;
       const inst = t.inst || attr?.array;
@@ -48094,6 +49705,921 @@ void main(){
     t.rootPoints = null;
   }
 
+  // src/wood_bloom.js
+  var RED = 0;
+  var PAINTED = 1;
+  var ANEMONE = 2;
+  var TROUT = 3;
+  var tau6 = 2 * Math.PI;
+  var plus = (a2, b3) => a2.map((x2, i) => x2 + b3[i]);
+  var mult = (a2, k) => a2.map((x2) => x2 * k);
+  var polar = (angle4, r, z = 0) => [r * Math.cos(angle4), r * Math.sin(angle4), z];
+  var straw = [0.192, 0.206, 0.048];
+  var green = [0.054, 0.176, 0.026];
+  var white3 = [0.765, 0.745, 0.69];
+  var wine = [0.276, 0.017, 0.031];
+  var gold = [0.88, 0.455, 0.013];
+  var rose = [0.485, 0.044, 0.099];
+  function woodlandModel(kind) {
+    const pos = [], rgb3 = [], detail = [], ix2 = [];
+    const counts = { leaf: 0, petal: 0, sepal: 0, anther: 0 };
+    function vertex4(p, color, t = 0, w = 0, code2 = 0) {
+      const k = pos.length / 3;
+      pos.push(...p);
+      rgb3.push(...color);
+      detail.push(t, w, code2);
+      return k;
+    }
+    function stem(points2, radius5, color, sides5 = 5) {
+      const start2 = pos.length / 3;
+      for (let i = 0; i < points2.length; i++) {
+        const dir = new C(...points2[Math.min(points2.length - 1, i + 1)]).sub(new C(...points2[Math.max(0, i - 1)])).normalize();
+        const u = new C(0, 1, 0).cross(dir).normalize();
+        const v2 = new C().crossVectors(dir, u);
+        for (let k = 0; k < sides5; k++) {
+          const a2 = tau6 * k / sides5, r = radius5[i], q = u.clone().multiplyScalar(r * Math.cos(a2)).addScaledVector(v2, r * Math.sin(a2));
+          const n6 = vertex4(plus(points2[i], q.toArray()), mult(color, 0.72 + 0.3 * i / (points2.length - 1)));
+          if (i) {
+            const m2 = start2 + i * sides5 + (k + 1) % sides5;
+            ix2.push(n6 - sides5, m2 - sides5, n6, n6, m2 - sides5, m2);
+          }
+        }
+      }
+    }
+    function blade2(label3, p, a2, shape, color, bowl, code2 = 1) {
+      counts[label3]++;
+      for (let j = 0; j < shape.length; j++) {
+        const t = j / (shape.length - 1), [reach4, z, r, turn3 = 0] = shape[j];
+        const u = plus(p, polar(a2, reach4, z)), c3 = typeof color === "function" ? color(t) : color;
+        for (let k = -1; k <= 1; k++) {
+          const pt = plus(u, polar(a2 + Math.PI / 2, k * r + turn3, r * Math.abs(k) * bowl));
+          const n6 = vertex4(pt, mult(c3, (k === 0 ? 1.085 : k > 0 ? 0.92 : 0.83) * (0.73 + 0.33 * t)), t, k, code2);
+          if (k > -1 && j) ix2.push(n6 - 4, n6 - 1, n6, n6 - 4, n6, n6 - 3);
+        }
+      }
+    }
+    function stamens(origin5, sign, count, size4, tint) {
+      for (let i = 0; i < count; i++) {
+        counts.anther++;
+        const a2 = tau6 * i / count, r = 6e-3 * size4;
+        const base3 = plus(origin5, polar(a2, 15e-4, 0)), p = plus(origin5, polar(a2, r, 8e-3 * sign * size4));
+        const q = plus(p, polar(a2, 12e-4, 4e-3 * sign * size4));
+        stem([base3, p, q], [9e-4, 18e-4 * size4, 14e-4 * size4], tint, 4);
+      }
+    }
+    if (kind === RED || kind === PAINTED) {
+      const deep = kind === RED;
+      const fork = [9e-3, -5e-3, deep ? 0.286 : 0.235], head2 = plus(fork, deep ? [0.042, 1e-3, 0.068] : [0.013, 3e-3, 0.082]);
+      stem(
+        [[0, 0, -0.032], [1e-3, 2e-3, 0.13], fork, plus(fork, [9e-3, 0, 0.041]), head2],
+        [46e-4, 4e-3, 34e-4, 28e-4, 24e-4],
+        deep ? [0.113, 0.082, 0.024] : straw
+      );
+      for (let i = 0; i < 3; i++) {
+        const a2 = tau6 * i / 3 + 0.44, root = deep ? fork : plus(fork, polar(a2, 0.018, 6e-3));
+        if (!deep) stem([fork, root], [22e-4, 14e-4], green, 4);
+        blade2(
+          "leaf",
+          root,
+          a2,
+          deep ? [[0, 0, 2e-3], [0.023, 0.013, 0.046], [0.064, 0.022, 0.066], [0.109, 0.026, 0.05], [0.139, 0.018, 0.023], [0.168, 2e-3, 1e-3]] : [[0, 0, 2e-3], [0.024, 0.012, 0.03], [0.055, 0.022, 0.046], [0.086, 0.023, 0.039], [0.111, 0.015, 0.018], [0.126, 6e-3, 5e-4]],
+          deep ? [0.056, 0.143, 0.026] : [0.071, 0.189, 0.043],
+          -0.22
+        );
+        const b3 = a2 + 0.24;
+        blade2("sepal", head2, b3 + Math.PI / 3, [[0, -1e-3, 5e-4], [9e-3, -1e-3, 6e-3], [0.023, -3e-3, 4e-3], [0.033, -4e-3, 5e-4]], green, -0.14);
+        const shape = deep ? [[0, 0, 1e-3], [9e-3, 4e-3, 8e-3], [0.018, 6e-3, 0.0115], [0.027, 7e-3, 85e-4], [0.034, 4e-3, 3e-3], [0.037, 1e-3, 4e-4]] : [[0, 0, 1e-3], [6e-3, 4e-3, 6e-3], [0.013, 7e-3, 8e-3], [0.023, 0.011, 0.011], [0.028, 0.012, 6e-3], [0.031, 0.01, 1e-3]];
+        if (deep) for (const point7 of shape) point7[1] -= 0.63 * Math.cos(b3) * point7[0];
+        blade2("petal", head2, b3, shape, deep ? wine : ((t) => t < 0.38 ? rose : white3), 0.18, deep ? 2 : 3);
+      }
+      stamens(head2, 1, 6, 0.96, deep ? [0.762, 0.715, 0.482] : gold);
+    } else if (kind === ANEMONE) {
+      const fork = [2e-3, 0, 0.105], head2 = [0.027, 0, 0.194];
+      stem([[0, 0, -0.017], fork, [0.021, 1e-3, 0.161], head2], [2e-3, 17e-4, 14e-4, 12e-4], green, 4);
+      for (let i = 0; i < 3; i++) {
+        const a2 = tau6 * i / 3 + 0.19, q = plus(fork, polar(a2, 0.026, 9e-3));
+        stem([fork, q], [13e-4, 11e-4], green, 3);
+        for (const k of [-1, 0, 1]) {
+          const scale3 = k ? 0.88 : 1;
+          blade2(
+            "leaf",
+            q,
+            a2 + 0.94 * k,
+            [
+              [0, 0, 5e-4],
+              [0.013, 6e-3, 8e-3],
+              [0.022, 0.01, 6e-3],
+              [0.03, 0.012, 0.012],
+              [0.034, 0.012, 8e-3],
+              [0.041, 9e-3, 9e-3],
+              [0.048, 5e-3, 45e-5]
+            ].map((p) => mult(p, scale3)),
+            [0.058, 0.177, 0.031],
+            -0.21
+          );
+        }
+      }
+      for (let i = 0; i < 5; i++)
+        blade2("petal", head2, 0.4 + i * tau6 / 5, [[0, 0, 3e-4], [5e-3, 1e-3, 4e-3], [0.011, 3e-3, 6e-3], [0.014, 4e-3, 45e-4], [0.015, 4e-3, 5e-4]], white3, 0.23, 2);
+      stamens(head2, 1, 9, 0.54, gold);
+    } else if (kind === TROUT) {
+      const head2 = [0.056, 0, 0.169];
+      stem(
+        [[0, 0, -0.018], [3e-3, 0, 0.114], [0.018, 0, 0.18], [0.03, 0, 0.194], [0.042, 0, 0.194], [0.053, 0, 0.184], head2],
+        [28e-4, 26e-4, 24e-4, 21e-4, 19e-4, 17e-4, 16e-4],
+        straw
+      );
+      for (const a2 of [0.72, 3.63]) {
+        blade2("leaf", [0, 0, 1e-3], a2, [
+          [0, 0, 1e-3],
+          [0.01, 0.041, 0.017],
+          [0.033, 0.083, 0.023],
+          [0.065, 0.117, 0.021],
+          [0.098, 0.136, 0.016],
+          [0.133, 0.142, 8e-3],
+          [0.152, 0.134, 7e-4]
+        ], [0.089, 0.166, 0.044], 0.27, 4);
+      }
+      for (let i = 0; i < 6; i++) {
+        blade2("petal", head2, i * tau6 / 6, [
+          [0, 0, 6e-4],
+          [6e-3, -8e-3, 35e-4],
+          [0.012, -0.014, 53e-4],
+          [0.019, -0.012, 43e-4],
+          [0.023, -5e-3, 31e-4],
+          [0.024, 3e-3, 17e-4],
+          [0.023, 9e-3, 4e-4]
+        ], gold, -0.25, 2);
+      }
+      stamens(head2, -1, 6, 1.77, [0.307, 0.056, 0.012]);
+    } else throw new RangeError("Unknown woodland flower");
+    const g = new gl();
+    g.setAttribute("position", new At(pos, 3));
+    g.setAttribute("pigment", new At(rgb3, 3));
+    g.setAttribute("grain", new At(detail, 3));
+    g.setIndex(ix2);
+    g.computeVertexNormals();
+    g.computeBoundingBox();
+    g.userData.counts = counts;
+    g.instanceCount = 0;
+    return g;
+  }
+
+  // src/woodland.js
+  function colony(x2, y2, cover2, a2, b3) {
+    if (cover2 !== 6 && cover2 !== 8 && cover2 !== 10) return -1;
+    const r = hash2(a2 * 47 + 61, b3 * 11 - 73);
+    if (r > 0.66) return -1;
+    const patch2 = vnoise(0.136 * x2 + 7, 0.136 * y2 + 15) * 0.68 + vnoise(0.35 * x2 - 50, 0.35 * y2 - 42) * 0.32;
+    if (patch2 < 0.46 + 0.36 * r) return -1;
+    const type3 = vnoise(0.049 * x2 + 177, 0.049 * y2 - 156) + 0.07 * (hash2(a2 - 444, b3) - 0.5);
+    if (cover2 === 10) return type3 < 0.5 ? TROUT : ANEMONE;
+    return type3 < 0.355 ? TROUT : type3 < 0.55 ? ANEMONE : type3 < 0.724 ? RED : PAINTED;
+  }
+  var opening = [119, 128, 114, 112];
+  var passing = [147, 155, 140, 138];
+  function herbGrowth(kind, day, seed2) {
+    const t = day + 8 * (seed2 - 0.5);
+    return smoothstep(opening[kind] - 7, opening[kind] + 4, t) * (1 - smoothstep(passing[kind] - 6, passing[kind] + 4, t));
+  }
+  var HERB_VS = (
+    /* glsl */
+    `
+${ATMOS}
+uniform float uWind;
+attribute vec4 foot,twist;
+attribute vec3 pigment,grain;
+varying vec3 vRel,vNor,vDye,vDetail;
+void main(){
+  vec3 up=vec3(0.,-normalize((uCam+foot.xyz).yz)),north=vec3(0.,up.z,-up.y);
+  vec3 u=vec3(twist.x,0.,0.)+north*twist.y;
+  vec3 v=north*twist.x-vec3(twist.y,0.,0.);
+  mat3 spin=mat3(u,v,up);
+  float h=max(position.z,0.);
+  vec3 local=position;
+  // Independent arch and lean keep an entire colony from looking
+  // like copies of one specimen. The stalk stays on its root.
+  local.y+=h*(twist.w-.5)*.24;
+  local.x+=h*h*.38*(twist.z-.5);
+  if(grain.z>.5 && (grain.z<1.5 || grain.z>3.5))
+    local.z+=grain.x*grain.x*length(position.xy)*.33*(twist.w-.48);
+  vec3 p=spin*local;
+  float sway=.67*sin(2.7*uTime+foot.x*.46+foot.z*.56+twist.z)+.37*sin(5.2*uTime+twist.z*5.);
+  p.x+=uWind*h*h*.191*sway;
+  vRel=foot.xyz+foot.w*p;
+  vNor=spin*normal;
+  vec3 tint=mix(vec3(1.14,1.04,.90),vec3(.84,.94,1.06),twist.w);
+  vDye=pigment*tint*(.84+.27*twist.z)*(.39+.69*smoothstep(.0,.134,h));
+  vDetail=grain;
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}`
+  );
+  var HERB_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+varying vec3 vRel,vNor,vDye,vDetail;
+void main(){
+  vec3 point=uCam+vRel,up=vec3(0.,-normalize(point.yz)),ld=normalize(uSunPos-point);
+  vec3 n=normalize(vNor),view=-normalize(vRel);
+  if(dot(n,view)<0.)n=-n;
+  float t=vDetail.x,w=abs(vDetail.y),kind=vDetail.z;
+  vec3 dye=vDye;
+  if(kind>.5){
+    float rib=1.-smoothstep(.01,.064+fwidth(w)*.7,w);
+    if(kind>3.5){
+      // Brown and light mottling on the two basal leaves of a trout lily.
+      vec2 p=vec2(t*13.,vDetail.y*2.8);
+      float spots=sin(p.x+1.76*p.y)*sin(2.6*p.y-p.x*1.31)+.42*cos(3.2*p.y+.3*p.x);
+      dye=mix(dye,vec3(.105,.057,.017),.82*smoothstep(.18,.55,spots));
+      dye=mix(dye,vec3(.254,.307,.174),.58*smoothstep(.83,1.13,-spots));
+    }
+    if(kind<1.5||kind>3.5){
+      float vein=1.-smoothstep(.008,.045+min(.24,fwidth(t)*2.),abs(fract(t*6.-.44*w)-.5));
+      dye*=.932+.41*rib+.14*vein*(1.-w);
+    }else{
+      if(kind>2.5){
+        float mark=(1.-smoothstep(.31,.68,t))*(1.-smoothstep(.05,.34,w));
+        dye=mix(dye,vec3(.42,.023,.083),mark*.88);
+      }
+      dye*=1.04+.035*sin(w*21.)+.064*rib;
+    }
+  }
+  float cloud,light=sunShadowFast(vRel,up,ld),face=dot(n,ld);
+  vec3 sun=uSunCol*sunTrans(point,ld,cloud);
+  vec3 col=dye*(1.52*ambient(normalize(n+up*.7),up)+uAmbIrr*.265+
+    sun*light*(.16+1.22*max(0.,face)+max(0.,-face)*.71));
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  var Bed = class {
+    constructor(terrain, kind, mat, limit5) {
+      this.limit = limit5;
+      const geo = woodlandModel(kind);
+      const data = this.data = new Zh(new Float32Array(limit5 * 8), 8).setUsage(Zm);
+      geo.setAttribute("foot", new Wi(data, 4, 0));
+      geo.setAttribute("twist", new Wi(data, 4, 4));
+      this.mesh = new Ce(geo, mat);
+      this.mesh.matrixAutoUpdate = this.mesh.frustumCulled = this.mesh.visible = false;
+      terrain.scene.add(this.mesh);
+      this.count = 0;
+    }
+    publish() {
+      const n6 = this.count;
+      this.mesh.geometry.instanceCount = n6;
+      this.mesh.visible = n6 > 0;
+      if (n6) {
+        this.data.clearUpdateRanges();
+        this.data.addUpdateRange(0, n6 * 8);
+        this.data.needsUpdate = true;
+      }
+    }
+  };
+  var Wildflowers = class {
+    constructor(terrain) {
+      this.terrain = terrain;
+      this.beds = /* @__PURE__ */ new Map();
+      const q = terrain.game.qualityName;
+      this.range = q === "high" ? 17 : q === "fast" ? 8 : 13;
+      this.limit = q === "high" ? 286 : q === "fast" ? 69 : 160;
+      this.mat = new Rn({
+        vertexShader: HERB_VS,
+        fragmentShader: HERB_FS,
+        uniforms: terrain.U,
+        defines: terrain.defines,
+        side: Bn
+      });
+      this.near = [];
+    }
+    clear() {
+      for (const b3 of this.beds.values()) {
+        b3.count = 0;
+        b3.mesh.visible = false;
+        b3.mesh.geometry.instanceCount = 0;
+      }
+      this.near.length = 0;
+    }
+    add(record2, d2) {
+      if (d2 < this.range && record2.herbs && record2.mesh?.visible) {
+        record2.near = d2;
+        this.near.push(record2);
+      }
+    }
+    place(now2) {
+      if (!this.near.length) return;
+      const terrain = this.terrain, season = terrain.U.uSpring.value;
+      const eye2 = terrain.U.uCam.value, view2 = terrain.game.camera?.matrixWorldInverse.elements;
+      this.near.sort((a2, b3) => a2.near - b3.near);
+      for (const record2 of this.near) {
+        const { mesh, herbs } = record2, src = mesh.geometry.attributes;
+        const roots2 = src.root.array, traits = src.plant.array, e2 = mesh.matrixWorld.elements;
+        for (let j = 0; j < herbs.length; j += 2) {
+          const i = herbs[j] * 4, kind = herbs[j + 1];
+          let bed = this.beds.get(kind);
+          if (bed && bed.count >= this.limit) continue;
+          const x2 = e2[12] + roots2[i], y2 = e2[13] + roots2[i + 1], z = e2[14] + roots2[i + 2];
+          const d2 = x2 * x2 + y2 * y2 + z * z;
+          if (d2 >= this.range * this.range || view2 && x2 * view2[2] + y2 * view2[6] + z * view2[10] > 0.38) continue;
+          const seed2 = -traits[i + 2] % 1;
+          const h = R - Math.hypot(eye2.y + y2, eye2.z + z), day = season.x + season.z - season.y * Math.max(0, h);
+          const growth = herbGrowth(kind, day, seed2) * season.w;
+          const dist = smoothstep(0, 0.5, now2 - traits[i + 3]) * (1 - smoothstep(0.48 * this.range, this.range, Math.sqrt(d2)));
+          if (growth * dist < 0.024) continue;
+          if (!bed) {
+            bed = new Bed(terrain, kind, this.mat, this.limit);
+            this.beds.set(kind, bed);
+          }
+          const o = 8 * bed.count++, p = bed.data.array;
+          p[o] = x2;
+          p[o + 1] = y2;
+          p[o + 2] = z;
+          p[o + 3] = (0.8 + 0.47 * seed2) * Math.sqrt(growth * dist);
+          p[o + 4] = traits[i];
+          p[o + 5] = traits[i + 1];
+          p[o + 6] = seed2;
+          p[o + 7] = seed2 * 35.77 % 1;
+        }
+      }
+      for (const b3 of this.beds.values()) b3.publish();
+    }
+  };
+
+  // src/fall_forms.js
+  var outlines = [
+    [
+      [0, -0.32],
+      [0.22, -0.38],
+      [0.196, -0.265],
+      [0.377, -0.232],
+      [0.289, -0.107],
+      [0.493, 0.106],
+      [0.414, 0.099],
+      [0.446, 0.226],
+      [0.312, 0.193],
+      [0.282, 0.27],
+      [0.135, 0.167],
+      [0.164, 0.414],
+      [0.083, 0.37],
+      [0, 0.587]
+    ],
+    [
+      [0, -0.41],
+      [0.116, -0.394],
+      [0.183, -0.284],
+      [0.114, -0.193],
+      [0.231, -0.163],
+      [0.246, -0.075],
+      [0.122, -0.043],
+      [0.246, 0.036],
+      [0.27, 0.171],
+      [0.154, 0.142],
+      [0.212, 0.291],
+      [0.143, 0.343],
+      [0.095, 0.328],
+      [0.089, 0.44],
+      [0, 0.534]
+    ],
+    [
+      [0, -0.32],
+      [0.196, -0.27],
+      [0.296, -0.214],
+      [0.356, -0.074],
+      [0.331, 0.028],
+      [0.358, 0.065],
+      [0.287, 0.122],
+      [0.312, 0.183],
+      [0.241, 0.207],
+      [0.244, 0.26],
+      [0.124, 0.337],
+      [0.11, 0.404],
+      [0, 0.563]
+    ],
+    [[0, -0.34], [0.124, -0.302], [0.254, -0.184], [0.314, -0.061], [0.31, 0.09], [0.245, 0.237], [0.146, 0.328], [0, 0.55]],
+    // Ginkgo. A long stalk leads to a fan with a deep centre notch.
+    [
+      [0, -0.34],
+      [0.068, -0.231],
+      [0.214, -0.125],
+      [0.354, -0.065],
+      [0.468, 0.037],
+      [0.529, 0.183],
+      [0.512, 0.27],
+      [0.466, 0.306],
+      [0.432, 0.291],
+      [0.419, 0.357],
+      [0.355, 0.372],
+      [0.279, 0.42],
+      [0.248, 0.397],
+      [0.216, 0.437],
+      [0.148, 0.449],
+      [0.061, 0.445],
+      [0, 0.208]
+    ],
+    // A single locust leaflet, and the palmate blade of a plane.
+    [[0, -0.4], [0.127, -0.321], [0.186, -0.175], [0.19, 0.146], [0.124, 0.357], [0.047, 0.429], [0, 0.444]],
+    [
+      [0, -0.27],
+      [0.114, -0.302],
+      [0.24, -0.303],
+      [0.2, -0.245],
+      [0.402, -0.207],
+      [0.307, -0.117],
+      [0.53, 0.17],
+      [0.414, 0.143],
+      [0.393, 0.202],
+      [0.303, 0.135],
+      [0.208, 0.114],
+      [0.236, 0.334],
+      [0.153, 0.269],
+      [0.078, 0.392],
+      [0, 0.58]
+    ],
+    // Serrated elm, and smaller tapered blades on flowering trees.
+    [
+      [0, -0.29],
+      [0.143, -0.261],
+      [0.252, -0.18],
+      [0.267, -0.108],
+      [0.306, -0.056],
+      [0.286, 6e-3],
+      [0.314, 0.052],
+      [0.283, 0.089],
+      [0.287, 0.151],
+      [0.241, 0.181],
+      [0.231, 0.26],
+      [0.184, 0.271],
+      [0.149, 0.356],
+      [0.099, 0.375],
+      [0, 0.546]
+    ],
+    [[0, -0.338], [0.095, -0.296], [0.21, -0.175], [0.253, -0.023], [0.221, 0.15], [0.135, 0.293], [0, 0.565]]
+  ];
+  var leafSize = [0.169, 0.151, 0.105, 0.131, 0.112, 0.061, 0.181, 0.118, 0.097];
+  var leafKind = (sp, k) => k === 14 ? 4 : k === 6 ? 5 : k === 9 ? 6 : k === 8 ? 7 : k >= 10 && k <= 13 ? 8 : sp;
+  var treeGroup = (tag) => tag > 0 && tag < 0.5 ? Math.round(tag * 65536) >> 8 & 31 : 0;
+
+  // src/humus.js
+  function litterModel() {
+    const p = [], v2 = [], ix2 = [];
+    function vertex4(x2, y2, z, i) {
+      const n6 = p.length / 3;
+      p.push(x2, y2, z);
+      v2.push(i);
+      return n6;
+    }
+    for (const [i, kind] of [1, 3, 0, 2, 3].entries()) {
+      const mid4 = vertex4(0, -0.12, 0.021, i);
+      for (const side4 of [1, -1]) {
+        for (const [j, [x2, y2]] of outlines[kind].entries()) {
+          const h = 0.021 + 0.096 * y2 * y2 + x2 * (0.131 + 0.082 * Math.sin(j * 2.43 + side4));
+          const n6 = vertex4(x2 * side4, y2 + side4 * 0.09 * x2, h, i);
+          if (j) ix2.push(mid4, side4 > 0 ? n6 - 1 : n6, side4 > 0 ? n6 : n6 - 1);
+        }
+      }
+      const root = outlines[kind][0][1];
+      const a2 = vertex4(-0.012, root + 0.027, 0.033, i);
+      vertex4(0.012, root + 0.027, 0.033, i);
+      vertex4(0.028, root - 0.21, 8e-3, i);
+      vertex4(0.043, root - 0.21, 8e-3, i);
+      ix2.push(a2, a2 + 2, a2 + 1, a2 + 1, a2 + 2, a2 + 3);
+    }
+    function stick(path2) {
+      let prev = -1;
+      for (const [x2, y2, z, r] of path2) {
+        const start2 = p.length / 3;
+        for (let j = 0; j < 5; j++) {
+          const t = j * 2 * Math.PI / 5;
+          const n6 = vertex4(x2 + r * Math.sin(t), y2, z + r * Math.cos(t), 5);
+          if (prev >= 0) {
+            const k = (j + 1) % 5;
+            ix2.push(prev + j, prev + k, n6, n6, prev + k, start2 + k);
+          }
+        }
+        prev = start2;
+      }
+    }
+    stick([[-0.04, -0.98, 0.042, 0.048], [0, -0.23, 0.071, 0.044], [-0.036, 0.32, 0.068, 0.029], [0.03, 0.95, 0.024, 0.02]]);
+    stick([[0, -0.23, 0.071, 0.029], [0.26, 0.05, 0.061, 0.024], [0.38, 0.51, 0.014, 0.012]]);
+    const g = new gl();
+    g.setAttribute("position", new At(p, 3));
+    g.setAttribute("aLeafNo", new At(v2, 1));
+    g.setIndex(ix2);
+    g.computeVertexNormals();
+    return g;
+  }
+  function cobbleModel() {
+    const g = new gl();
+    const rock = new Go(1, 2);
+    g.setAttribute("position", rock.attributes.position);
+    return g;
+  }
+  function contactModel() {
+    const g = new gl();
+    g.setAttribute("position", new At([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
+    g.setIndex([0, 1, 2, 2, 3, 0]);
+    return g;
+  }
+  var soilFrame = (
+    /* glsl */
+    `
+${ATMOS}
+attribute vec4 site,grade,axis;
+mat3 surface(vec3 up){
+  vec3 north=vec3(0.,up.z,-up.y);
+  return mat3(vec3(1.,0.,0.)+up*grade.x,north+up*grade.y,up);
+}
+`
+  );
+  var LITTER_VS = (
+    /* glsl */
+    `
+${soilFrame}
+attribute float aLeafNo;
+varying vec3 vRel,vNormal,vPaper;
+varying vec2 vInk;
+void main(){
+  float seed=grade.z,j=aLeafNo;
+  vec3 h=fract(vec3(27.86,81.12,5.466)*(seed+j*.67263)+seed*j*19.037);
+  float presence=1.-smoothstep(.87,.98,h.z+.05*j);
+  if(j>4.5)presence=smoothstep(.708,.905,h.x);
+  if(presence<.015){gl_Position=vec4(2.,2.,2.,1.);return;}
+  float theta=6.2831853*(h.y+j*.318);
+  vec2 r=vec2(cos(theta),sin(theta));
+  mat2 turn=mat2(r,vec2(-r.y,r.x)),spin=mat2(axis.xy,vec2(-axis.y,axis.x));
+  vec3 up=vec3(0.,-normalize((uCam+site.xyz).yz));
+  mat3 m=surface(up);
+  vec2 offset=spin*r*(.064+.137*fract(17.61*h.z));
+  float s=site.w*(.083+.067*h.x)*presence;
+  float curl=.66+.87*fract(7.4*h.z);
+  vec3 q=vec3(turn*position.xy,curl*position.z)*s;
+  q.xy+=offset;
+  q.z+=.0011+.0012*h.x;
+  vRel=site.xyz+m*q;
+  vec3 n=vec3(turn*normal.xy,normal.z/curl);
+  n.xy-=grade.xy*n.z;
+  vNormal=vec3(n.x,0.,0.)+vec3(0.,up.z,-up.y)*n.y+up*n.z;
+  vInk=vec2(fract(seed*73.7+j*.579),j);
+  vPaper=position;
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}`
+  );
+  var LITTER_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+uniform float uAutumn,uWet;
+varying vec3 vRel,vNormal,vPaper;
+varying vec2 vInk;
+float mottle(vec2 uv){
+  vec3 p=fract(vec3(uv.xyx)*vec3(.1031,.1030,.0973));
+  p+=dot(p,p.yzx+33.33);
+  return fract((p.x+p.y)*p.z);
+}
+float speckle(vec2 uv){
+  vec2 g=floor(uv),f=fract(uv);f=f*f*(3.-2.*f);
+  return mix(mix(mottle(g),mottle(g+vec2(1.,0.)),f.x),mix(mottle(g+vec2(0.,1.)),mottle(g+vec2(1.)),f.x),f.y);
+}
+void main(){
+  float hue=vInk.x;
+  vec3 world=uCam+vRel,up=vec3(0.,-normalize(world.yz));
+  vec3 n=normalize(vNormal),ld=normalize(uSunPos-world);
+  if(dot(n,vRel)>0.)n=-n;
+  float dir=dot(n,ld),cloud;
+  vec3 sun=uSunCol*sunTrans(world,ld,cloud)*sunShadowFast(vRel,up,ld);
+  float x=abs(vPaper.x),y=vPaper.y;
+  vec3 col=mix(vec3(.067,.041,.021),vec3(.176,.105,.043),hue);
+  if(vInk.y<4.5){
+    // A pale broken midrib and the remains of parallel side veins.
+    float rib=1.-smoothstep(.004,.017+min(fwidth(x),.03),x);
+    float scar=speckle(vPaper.xy*8.37+hue*7.3);
+    float veins=1.-smoothstep(.006,.067,abs(fract(y*(5.64+.33*hue)-2.38*x+scar*.15)-.5));
+    float freckles=speckle(vPaper.xy*28.+hue*26.);
+    col*=.69+.114*veins+.41*rib+.27*scar+.22*freckles+.054*y;
+    col=mix(col,vec3(.105,.076,.036),.38*smoothstep(.68,.94,scar));
+    col=mix(col,vec3(.211,.067,.014),uAutumn*smoothstep(.61,.96,hue));
+  }else{
+    col=vec3(.067,.037,.019)*(.91+.19*sin(y*56.+x*32.));
+  }
+  col*=mix(.64,1.,smoothstep(0.,.093,vPaper.z))*(1.-.27*uWet);
+  col*=ambient(normalize(n+up*.44),up)*1.55+uAmbIrr*.16+
+    sun*(.09+1.16*max(0.,dir)+.30*max(0.,-dir));
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  var COBBLE_VS = (
+    /* glsl */
+    `
+${soilFrame}
+varying vec3 vRel,vN,vStone;
+varying float vSeed;
+void main(){
+  float seed=grade.z;
+  vec3 up=vec3(0.,-normalize((uCam+site.xyz).yz)),north=vec3(0.,up.z,-up.y);
+  vec3 u=vec3(axis.x,0.,0.)+north*axis.y,v=vec3(-axis.y,0.,0.)+north*axis.x;
+  mat3 spin=mat3(u,v,up);
+  vec3 dim=vec3(1.17+.21*seed,.78+.28*fract(seed*11.),.78+.32*fract(seed*17.6));
+  vec3 a=abs(position);
+  // A low rounded rectangular section with a broken upper shoulder.
+  float k=mix(1.86,3.62,fract(seed*9.27));
+  vec3 p=position*pow(max(.0001,dot(pow(a,vec3(k)),vec3(1.))),-1./k);
+  float b=seed*37.;
+  float dent=.071*sin(b+p.x*3.7+p.z*4.)+.063*sin(p.y*5.-b-p.z*2.);
+  p*=1.+dent;
+  p.z+=p.x*.185*(seed-.5)+p.y*.114-.104;
+  p.xy+=vec2(-.126,.097)*p.z;
+  p*=dim;
+  vN=spin*(sign(position)*pow(a,vec3(k-1.))/dim);
+  vStone=p;vSeed=seed;
+  vRel=site.xyz+spin*p*axis.w*site.w;
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}`
+  );
+  var COBBLE_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+uniform float uWet;
+varying vec3 vRel,vN,vStone;
+varying float vSeed;
+float chip(vec3 v){
+  vec3 p=fract(v*.1031);
+  p+=dot(p,p.yzx+31.32);
+  return fract((p.x+p.y)*p.z);
+}
+float granite(vec3 v){
+  vec3 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);
+  vec2 d=vec2(1.,0.);
+  return mix(mix(mix(chip(i),chip(i+d.xyy),f.x),mix(chip(i+d.yxy),chip(i+d.xxy),f.x),f.y),
+    mix(mix(chip(i+d.yyx),chip(i+d.xyx),f.x),mix(chip(i+d.yxx),chip(i+d.xxx),f.x),f.y),f.z);
+}
+void main(){
+  vec3 p=uCam+vRel,up=vec3(0.,-normalize(p.yz)),ld=normalize(uSunPos-p);
+  vec3 n=normalize(vN);
+  vec3 facet=normalize(cross(dFdx(vRel),dFdy(vRel)));
+  if(dot(n,facet)<0.)facet=-facet;
+  vec3 s=vStone+vSeed*63.71;
+  float fine=1.-smoothstep(.008,.079,length(fwidth(s)));
+  float vein=granite(s*3.37),flake=granite(s*18.);
+  float dust=chip(floor(s*94.));
+  vec3 stone=mix(vec3(.086,.081,.076),vec3(.194,.184,.168),vSeed);
+  stone*=.684+.58*vein+.35*(flake-.5)+fine*.19*(dust-.5);
+  float seam=abs(fract(dot(vStone,vec3(.23,.544,.85))+vSeed*8.+.137*vein)-.5);
+  stone+=vec3(.071,.064,.058)*(1.-smoothstep(.009,.025+fwidth(seam),seam))*smoothstep(.28,.72,flake)*fine;
+  n=normalize(mix(n,facet,.262)+.098*vec3(vein-.5,flake-.5,dust-.5)*fine);
+  float facing=max(0.,dot(n,ld)),cloud;
+  float moss=smoothstep(.51,.77,vein+.27*(flake-.5))*smoothstep(-.1,.48,dot(up,n));
+  stone=mix(stone,vec3(.074,.097,.034)*(.78+.69*flake),.84*moss);
+  vec3 sun=uSunCol*sunTrans(p,ld,cloud)*sunShadowFast(vRel,up,ld);
+  float occlusion=mix(.33,1.,smoothstep(-.06,.44,vStone.z));
+  vec3 col=stone*occlusion*(1.-.24*uWet)*(ambient(n,up)*1.45+uAmbIrr*.16+sun*(.105+1.35*facing));
+  gl_FragColor=vec4(col,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  var SOIL_VS = (
+    /* glsl */
+    `
+${soilFrame}
+varying vec3 vRel;
+varying vec4 vOffset;
+varying vec3 vLight;
+void main(){
+  vec3 world=site.xyz+uCam;
+  vec3 up=vec3(0.,-normalize(world.yz)),north=vec3(0.,up.z,-up.y);
+  vec3 ld=normalize(uSunPos-world);
+  vec2 ray=vec2(ld.x,dot(north,ld));
+  float direct=dot(up,ld)-dot(ray,grade.xy);
+  vec2 u=-ray/max(length(ray),.0001);
+  if(dot(u,u)<.1)u=vec2(1.,0.);
+  mat2 aim=mat2(u,vec2(-u.y,u.x));
+  float halfSpan=axis.z;
+  float travel=min(halfSpan*1.55,length(ray)*axis.w/max(.25,direct));
+  float reach=travel/halfSpan;
+  vec2 local=position.xy*vec2(1.+reach*.5,1.)+vec2(reach*.5,0.);
+  vec2 o=aim*local*halfSpan;
+  vOffset=vec4(local,local-vec2(reach,0.));
+  vLight=vec3(site.w,smoothstep(.12,.41,direct),grade.w);
+  vRel=site.xyz+surface(up)*vec3(o,.006);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}`
+  );
+  var SOIL_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+varying vec3 vRel;
+varying vec4 vOffset;
+varying vec3 vLight;
+void main(){
+  vec3 world=uCam+vRel;
+  vec3 up=vec3(0.,-normalize(world.yz)),ld=normalize(uSunPos-world);
+  float nearRoot=dot(vOffset.xy,vOffset.xy);
+  float pool=dot(vOffset.zw,vOffset.zw);
+  if(min(nearRoot,pool)>1.)discard;
+  float direct=sunShadowFast(vRel,up,ld)*vLight.y;
+  float a=.25*(1.-smoothstep(0.,.85,nearRoot))+.24*(1.-smoothstep(.0,.079,nearRoot));
+  float b=.48*(1.-smoothstep(.013,.916,pool));
+  if(vLight.z>1.5){
+    a*=1.15;b*=1.36;
+  }else if(vLight.z>.5){
+    float wave=sin(vOffset.z*6.3+vOffset.w*3.1);
+    b*=.74+.21*wave;
+  }else{
+    a*=.61;b*=.45;
+  }
+  float amount=(a+(1.-a)*b*direct)*vLight.x;
+  gl_FragColor=vec4(.015,.009,.005,amount);
+}`
+  );
+
+  // src/wood_soil.js
+  function stoneSize(want, a2, b3, x2, y2, step8) {
+    let best = (want * 1.54 + 0.068) ** 2;
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+      if (!i && !j) continue;
+      const dx3 = step8 * (i + 0.86 * (hash2(a2 + i + 4, b3 + j - 8) - 0.5)) - x2;
+      const dy3 = step8 * (j + 0.86 * (hash2(a2 + i + 32, b3 + j + 64) - 0.5)) - y2;
+      best = Math.min(best, dx3 * dx3 + dy3 * dy3);
+    }
+    return Math.max(0.012, (Math.sqrt(best) - 0.068) / 1.54);
+  }
+  var leafFlag = 32768;
+  function soilRoot(records, i, leaf3, c3, point7) {
+    const y2 = c3[1] + point7[1], z = c3[2] + point7[2], l = Math.hypot(y2, z);
+    const up10 = -point7[4] * y2 - point7[5] * z;
+    if (Math.abs(up10) < 1e-8) return;
+    const sx3 = -point7[3] * l / up10, sy3 = (point7[4] * z - point7[5] * y2) / up10;
+    const encode = (q) => Math.max(0, Math.min(255, Math.round(128 + 128 * q)));
+    records.push(i | (leaf3 ? leafFlag : 0), encode(sx3) * 256 + encode(sy3));
+  }
+  var Layer = class {
+    constructor(t, model2, cap5, vs3, fs2, shade3 = false) {
+      const g = model2();
+      const data = this.data = new Zh(new Float32Array(cap5 * 12), 12).setUsage(Zm);
+      for (const [i, key8] of ["site", "grade", "axis"].entries()) g.setAttribute(key8, new Wi(data, 4, i * 4));
+      this.cap = cap5;
+      const mat = new Rn({
+        uniforms: t.U,
+        defines: t.defines,
+        vertexShader: vs3,
+        fragmentShader: fs2,
+        side: Bn,
+        ...shade3 ? {
+          transparent: true,
+          depthWrite: false,
+          blending: Ff,
+          blendSrc: bu,
+          blendDst: Tu,
+          blendSrcAlpha: Gf,
+          blendDstAlpha: Vf
+        } : null
+      });
+      mat.forceSinglePass = true;
+      const m2 = this.mesh = new Ce(g, mat);
+      m2.matrixAutoUpdate = m2.frustumCulled = false;
+      t.scene.add(m2);
+      this.clear();
+    }
+    clear() {
+      this.count = this.mesh.geometry.instanceCount = 0;
+      this.mesh.visible = false;
+    }
+    add(x2, y2, z, w, r, seed2, type3, a2, b3, h, k) {
+      if (this.count >= this.cap || w <= 1e-3) return;
+      const arr = this.data.array, i = this.count++ * 12;
+      arr[i] = x2;
+      arr[i + 1] = y2;
+      arr[i + 2] = z;
+      arr[i + 3] = w;
+      arr[i + 4] = (r >>> 8) / 128 - 1;
+      arr[i + 5] = (r & 255) / 128 - 1;
+      arr[i + 6] = seed2;
+      arr[i + 7] = type3;
+      arr[i + 8] = a2;
+      arr[i + 9] = b3;
+      arr[i + 10] = h;
+      arr[i + 11] = k;
+    }
+    finish() {
+      const n6 = this.count;
+      if (!n6) return;
+      this.mesh.geometry.instanceCount = n6;
+      this.data.clearUpdateRanges();
+      this.data.addUpdateRange(0, n6 * 12);
+      this.data.needsUpdate = true;
+      this.mesh.visible = true;
+    }
+  };
+  var WoodSoil = class {
+    constructor(terrain, edge9) {
+      this.terrain = terrain;
+      this.edge = edge9;
+      this.near = [];
+      this.stones = [];
+      this.pool = [];
+      const q = terrain.game.qualityName;
+      const level3 = q === "high" ? 1.35 : q === "fast" ? 0.65 : 1;
+      this.reach = 9 * level3;
+      this.cobbles = new Layer(terrain, cobbleModel, Math.ceil(168 * level3), COBBLE_VS, COBBLE_FS);
+      this.contact = new Layer(terrain, contactModel, Math.ceil(1056 * level3), SOIL_VS, SOIL_FS, true);
+      this.litter = new Layer(terrain, litterModel, Math.ceil(346 * level3), LITTER_VS, LITTER_FS);
+    }
+    clear() {
+      this.edge.value = 0;
+      this.near.length = this.stones.length = 0;
+      this.contact.clear();
+      this.litter.clear();
+      this.cobbles.clear();
+    }
+    add(p, d2) {
+      if (p.floor && d2 < this.reach && p.mesh.visible) {
+        p.near = d2;
+        this.near.push(p);
+      }
+    }
+    place(now2) {
+      if (!this.near.length) return;
+      const reach4 = this.reach, reach22 = reach4 * reach4;
+      this.near.sort((a2, b3) => a2.near - b3.near);
+      const t = this.terrain, s31 = t.U.uSpring?.value;
+      const eye2 = t.U.uCam.value, view2 = t.game.camera?.matrixWorldInverse.elements;
+      const litter = this.litter, contact2 = this.contact, stones2 = this.stones;
+      for (const patch2 of this.near) {
+        const { floor: floor2, mesh, herbs } = patch2, src = mesh.geometry.attributes;
+        const roots2 = src.root.array, traits = src.plant.array, e2 = mesh.matrixWorld.elements;
+        const born = smoothstep(0, 0.5, now2 - traits[3]);
+        if (!born) continue;
+        let herb = 0;
+        for (let j = 0; j < floor2.length; j += 2) {
+          const ref = floor2[j], i = (ref & 32767) * 4;
+          const x2 = roots2[i] + e2[12], y2 = roots2[i + 1] + e2[13], z = roots2[i + 2] + e2[14];
+          const d2 = x2 * x2 + y2 * y2 + z * z;
+          if (d2 > reach22) continue;
+          const d3 = Math.sqrt(d2), r = floor2[j + 1], v2 = Math.abs(traits[i + 2]), type3 = Math.floor(v2), seed2 = v2 - type3;
+          if (type3 !== STONE2 && view2 && x2 * view2[2] + y2 * view2[6] + z * view2[10] > 1.1) continue;
+          const a2 = traits[i], b3 = traits[i + 1], size4 = roots2[i + 3];
+          const fade2 = born * (1 - smoothstep(reach4 * 0.58, reach4, d3));
+          if (type3 === STONE2) {
+            const n6 = stones2.length, data = this.pool[n6] || (this.pool[n6] = {});
+            data.x = x2;
+            data.y = y2;
+            data.z = z;
+            data.d = d3;
+            data.r = r;
+            data.seed = seed2;
+            data.a = a2;
+            data.b = -b3;
+            data.born = born;
+            data.size = size4;
+            stones2.push(data);
+            contact2.add(x2, y2, z, fade2, r, seed2, 2, a2, b3, size4 * 1.8, size4 * 0.63);
+          } else {
+            let h = size4, broad2 = type3 === FERN || type3 === OSMUNDA;
+            if (s31?.w > 0) {
+              const day = s31.x + s31.z - s31.y * Math.max(0, R - Math.hypot(eye2.y + y2, eye2.z + z));
+              const flush = smoothstep(113, 149, day + 7 * (seed2 - 0.5));
+              h *= 0.17 + 0.71 * flush;
+              if (traits[i + 2] < 0 && herbs) {
+                while (herb < herbs.length && herbs[herb] * 4 < i) herb += 2;
+                if (herbs[herb] * 4 === i) {
+                  const kind = herbs[herb + 1];
+                  h = (kind <= 1 ? 0.335 : 0.19) * (0.8 + 0.47 * seed2) * Math.sqrt(herbGrowth(kind, day, seed2));
+                  broad2 = true;
+                }
+              }
+            }
+            const span11 = broad2 ? 0.066 + 0.49 * h : 0.058 + 0.286 * h;
+            contact2.add(x2, y2, z, fade2 * Math.min(1, h * 8), r, seed2, broad2 ? 1 : 0, a2, b3, Math.min(0.37, span11), h * (broad2 ? 0.68 : 0.42));
+          }
+          if (ref & leafFlag && d3 < reach4 * 0.815 && seed2 * 4.79 % 1 > 0.19) {
+            const paper4 = born * (1 - smoothstep(0.48 * reach4, 0.815 * reach4, d3));
+            litter.add(x2, y2, z, paper4, r, seed2, type3, a2, b3, 0, 0);
+          }
+        }
+      }
+      stones2.sort((a2, b3) => a2.d - b3.d);
+      const far = stones2.length > this.cobbles.cap ? stones2[this.cobbles.cap].d : reach4;
+      this.edge.value = far;
+      for (const o of stones2) {
+        if (o.d >= far) break;
+        const fade2 = o.born * (1 - smoothstep(far * 0.78, far, o.d));
+        this.cobbles.add(o.x, o.y, o.z, fade2, o.r, o.seed, 2, o.a, o.b, 0, o.size);
+      }
+      this.cobbles.finish();
+      contact2.finish();
+      litter.finish();
+    }
+  };
+
   // src/green.js
   function squarePoint(x2, y2) {
     const dx3 = x2 - 272.6065, dy3 = y2 - 492.64076;
@@ -48120,7 +50646,8 @@ void main(){
   var COVERS = /* @__PURE__ */ new Set([MAT.ROOF, MAT.FLATROOF, MAT.BRICK, MAT.CONCRETE, MAT.DECK, MAT.ASPHALT, MAT.MULCH, MAT.CIVIC_DETAIL]);
   var lawn2 = (c3) => c3 === 2 || c3 === 16 || c3 === 17;
   var LOT = 0.46;
-  var grazed = (c3) => c3 >= 80 && c3 < 96;
+  var orchard = (c3) => c3 >= 192 && c3 < 208;
+  var grazed = (c3) => c3 >= 80 && c3 < 96 || orchard(c3);
   var forest = (c3) => c3 >= 6 && c3 <= 11;
   function obstructions(t) {
     if (t.vergeMask) return t.vergeMask;
@@ -48159,7 +50686,7 @@ void main(){
         roofs2.push([out.length - 3, over, sides5]);
       }
     }
-    for (const [at6, over, sides5] of roofs2) for (let k = 0; k < 3; k++) out[at6 + k] = once.get(sides5[k]) === 1 ? 0.06 - over : 0.01;
+    for (const [at8, over, sides5] of roofs2) for (let k = 0; k < 3; k++) out[at8 + k] = once.get(sides5[k]) === 1 ? 0.06 - over : 0.01;
     return t.vergeMask = new Float32Array(out);
   }
   var FINE = 4 * cols;
@@ -48183,14 +50710,14 @@ void main(){
           const x3 = xo2 + (l + 0.5) / q - a2, y3 = yo + (j + 0.5) / q - b3, u = x3 * ey2 - y3 * ex2, v2 = y3 * dx3 - x3 * dy3, da2 = u * la2, db = v2 * lb, dc2 = (det - u - v2) * lc2;
           if (da2 < -0.46 || db < -0.46 || dc2 < -0.46) continue;
           bits[j * cols + l] = 1;
-          const in1 = Math.min(da2 + oa2, db + ob, dc2 + oc), at6 = (j * FINE + l) * 4;
+          const in1 = Math.min(da2 + oa2, db + ob, dc2 + oc), at8 = (j * FINE + l) * 4;
           if (in1 < -half4) continue;
           for (let m2 = 0; m2 < 4; m2++) for (let k = 0; k < 4; k++) {
             if (in1 < half4) {
               const p = x3 + ((k + 0.5) * 0.25 - 0.5) / q, r = y3 + ((m2 + 0.5) * 0.25 - 0.5) / q, s31 = p * ey2 - r * ex2, t2 = r * dx3 - p * dy3;
               if (s31 * la2 + oa2 < 0 || t2 * lb + ob < 0 || (det - s31 - t2) * lc2 + oc < 0) continue;
             }
-            fine2[at6 + m2 * FINE + k] = 1;
+            fine2[at8 + m2 * FINE + k] = 1;
           }
         }
       }
@@ -48198,8 +50725,8 @@ void main(){
     return into;
   }
   function lawnMay({ bits, fine: fine2 }, x2, y2) {
-    const at6 = (n6) => Math.max(0, Math.min(n6 - 1, Math.floor(y2 * n6 / edge2))) * n6 + Math.max(0, Math.min(n6 - 1, Math.floor(x2 * n6 / edge2))), k = bits[at6(cols)];
-    return k === 0 || !fine2[at6(FINE)];
+    const at8 = (n6) => Math.max(0, Math.min(n6 - 1, Math.floor(y2 * n6 / edge2))) * n6 + Math.max(0, Math.min(n6 - 1, Math.floor(x2 * n6 / edge2))), k = bits[at8(cols)];
+    return k === 0 || !fine2[at8(FINE)];
   }
   function rootAt(pos, loc, n6, x2, y2, width4, out) {
     const ix2 = Math.floor(x2 * n6 / width4), iy2 = Math.floor(y2 * n6 / width4), m2 = n6 + 1;
@@ -48270,12 +50797,12 @@ void main(){
     const k = Math.max(0, Math.min(1, ((world2?.coverBilinear?.(mx2, my2, 0) ?? 0) - 0.62) / 0.18));
     return k * k * (3 - 2 * k);
   };
-  function grassShare(at6, w, x2, y2, turf, rim4) {
+  function grassShare(at8, w, x2, y2, turf, rim4) {
     const i = Math.floor(x2), j = Math.floor(y2), u = x2 - i, v2 = y2 - j;
     const x02 = Math.max(0, i), x1 = Math.min(w - 1, i + 1);
     const y02 = Math.max(0, j), y1 = Math.min(w - 1, j + 1);
-    const a2 = neighbour(rim4, i, j, lawnPart(at6(x02, y02))), b3 = neighbour(rim4, i + 1, j, lawnPart(at6(x1, y02)));
-    const c3 = neighbour(rim4, i, j + 1, lawnPart(at6(x02, y1))), d2 = neighbour(rim4, i + 1, j + 1, lawnPart(at6(x1, y1)));
+    const a2 = neighbour(rim4, i, j, lawnPart(at8(x02, y02))), b3 = neighbour(rim4, i + 1, j, lawnPart(at8(x1, y02)));
+    const c3 = neighbour(rim4, i, j + 1, lawnPart(at8(x02, y1))), d2 = neighbour(rim4, i + 1, j + 1, lawnPart(at8(x1, y1)));
     if (Math.min(a2, b3, c3, d2) < 0) return +turf;
     const f3 = (a2 + (b3 - a2) * u) * (1 - v2) + (c3 + (d2 - c3) * u) * v2;
     const t = Math.max(0, Math.min(1, (f3 - 0.035) / 0.93));
@@ -48304,9 +50831,9 @@ void main(){
       const list2 = strips2(t).get(iy2 * 32768 + ix2);
       if (!list2) continue;
       const { array: A3, stride: s31 } = t.mesh.geometry.attributes.aWalk.data, k = t.center;
-      for (const at6 of list2) {
+      for (const at8 of list2) {
         for (let v2 = 0; v2 < 3; v2++) {
-          const i = at6 + v2 * s31;
+          const i = at8 + v2 * s31;
           for (let d2 = 0; d2 < 3; d2++) P6[3 * v2 + d2] = k[d2] - c3.center[d2] + A3[i + d2];
           U[2 * v2] = k[0] + A3[i] + L / 2 - x02;
           let y2 = R * Math.atan2(-k[2] - A3[i + 2], -k[1] - A3[i + 1]) - y02;
@@ -48326,7 +50853,7 @@ void main(){
           if (u < 0 || v2 < 0 || w < 0) continue;
           taken[j * cols3 + i] = 1;
           if (hash2(a2 + 93, b3 * 27) > 1.24 * level3) continue;
-          const put = (q2) => w * A3[at6 + q2] + u * A3[at6 + s31 + q2] + v2 * A3[at6 + 2 * s31 + q2], across2 = put(10), wide = put(11);
+          const put = (q2) => w * A3[at8 + q2] + u * A3[at8 + s31 + q2] + v2 * A3[at8 + 2 * s31 + q2], across2 = put(10), wide = put(11);
           if (put(7) - 0.975 * put(6) < 0.034 || across2 < 0.13 || t.kind === "kerbs" && wide - across2 < 0.11 || worn(put(9), across2)) continue;
           const e1 = [P6[3] - P6[0], P6[4] - P6[1], P6[5] - P6[2]], e2 = [P6[6] - P6[0], P6[7] - P6[1], P6[8] - P6[2]];
           let nx3 = e1[1] * e2[2] - e1[2] * e2[1], ny2 = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
@@ -48348,11 +50875,11 @@ void main(){
   function plantPatch(c3, patches3, ix2, iy2, level3, world2, walks3 = [], paths = null) {
     const x02 = ix2 * edge2, y02 = iy2 * edge2, ox2 = ix2 % 4 * edge2, oy2 = iy2 % 4 * edge2;
     const lc2 = c3.lcTex.image, w = lc2.width, nc2 = lc2.data.length / (w * w);
-    const at6 = (i, j) => lc2.data[(j * w + i) * nc2];
+    const at8 = (i, j) => lc2.data[(j * w + i) * nc2];
     const avoid = exclusion(patches3, x02, y02);
     const g = c3.mesh.geometry.attributes, p = g.position.array, u = g.aLoc.array;
     const n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
-    const values = [], traits = [], weights = [], point7 = [0, 0, 0, 0, 0, 0];
+    const values = [], traits = [], weights = [], herbs = [], floor2 = [], point7 = [0, 0, 0, 0, 0, 0];
     const aprons = [], banks = [];
     for (const t of patches3) for (const [from, to2] of [[t.aprons, aprons], [t.banks, banks]]) if (from) {
       for (const a2 of from) if (Math.hypot(a2[0] - x02 - edge2 / 2, a2[1] - y02 - edge2 / 2) < Math.hypot(a2[4] + 2.3, a2[5]) + edge2 * 0.71) to2.push(a2);
@@ -48363,7 +50890,7 @@ void main(){
       const near2 = avoid.bits[j * cols + i];
       const a2 = ix2 * cols + i, b3 = iy2 * cols + j;
       const seed2 = hash2(a2 + 732, b3 - 37), pick = hash2(71 - a2, b3 * 23 + 87);
-      const mid4 = at6(Math.floor((ox2 + (i + 0.5) * step8) * w / span6), Math.floor((oy2 + (j + 0.5) * step8) * w / span6)), play = lawn2(mid4) || grazed(mid4) || mid4 === 1 ? 0.52 : 0.86;
+      const mid4 = at8(Math.floor((ox2 + (i + 0.5) * step8) * w / span6), Math.floor((oy2 + (j + 0.5) * step8) * w / span6)), play = lawn2(mid4) || grazed(mid4) || mid4 === 1 ? 0.52 : 0.86;
       let x2 = ox2 + (i + 0.5 + play * (hash2(a2 + 4, b3 - 8) - 0.5)) * step8;
       let y2 = oy2 + (j + 0.5 + play * (hash2(a2 + 32, b3 + 64) - 0.5)) * step8;
       if (near2) {
@@ -48386,9 +50913,9 @@ void main(){
       }
       const l = Math.floor(x2 * w / span6), h = Math.floor(y2 * w / span6);
       const mx2 = x02 + x2 - ox2, my2 = y02 + y2 - oy2;
-      const green5 = paths && hillGreen(mx2, my2);
-      if (green5) hard = 0;
-      let cover2 = green5 ? 2 : at6(l, h) === 1 && hard >= 0 && hard < LOT ? 2 : at6(l, h);
+      const green6 = paths && hillGreen(mx2, my2);
+      if (green6) hard = 0;
+      let cover2 = green6 ? 2 : at8(l, h) === 1 && hard >= 0 && hard < LOT ? 2 : at8(l, h);
       if (aprons.length && (cover2 === 1 || hard > 0.3) && besideDrive(aprons, mx2, my2) > 0.55) {
         cover2 = 2;
         hard = 0;
@@ -48399,13 +50926,22 @@ void main(){
       const strip = from !== null && stripWide > 0 && gap3 > BARE && gap3 < stripWide - 0.14 && gap3 < stripWide - 0.14 - 1.08 * dense(world2, mx2, my2);
       const beside = weedy || strip || from !== null && gap3 >= from;
       const sward = grazed(cover2), turf = sward || lawn2(cover2);
+      const row = orchard(cover2);
+      if (row && nc2 === 4) {
+        const k = (l + h * w) * 4 + 2;
+        if (lc2.data[k]) {
+          const rx2 = (l + 0.5 + ((lc2.data[k] & 127) - 64) / 32) * span6 / w;
+          const ry2 = (h + 0.5 + ((lc2.data[k + 1] & 127) - 64) / 32) * span6 / w;
+          if (Math.hypot(x2 - rx2, y2 - ry2) < 0.27 + 0.37 * seed2) continue;
+        }
+      }
       if (cover2 === 1) continue;
       const bank = channelDistance(c3, x2, y2);
       const toe = bank > 0.145 && bank < 2.03 && (turf || forest(cover2) || cover2 === 12 || cover2 === 14 || cover2 === 15 && bank > 1.32);
       if (!toe && !turf && !forest(cover2)) continue;
       if (near2 && (toe || !turf)) continue;
       if (!toe && hard > (turf ? LOT : 0.3)) continue;
-      if (hard < 0 && !toe && !(beside && turf) && (l > 0 && at6(l - 1, h) === 1 || l + 1 < w && at6(l + 1, h) === 1 || h > 0 && at6(l, h - 1) === 1 || h + 1 < w && at6(l, h + 1) === 1)) continue;
+      if (hard < 0 && !toe && !(beside && turf) && (l > 0 && at8(l - 1, h) === 1 || l + 1 < w && at8(l + 1, h) === 1 || h > 0 && at8(l, h - 1) === 1 || h + 1 < w && at8(l, h + 1) === 1)) continue;
       if (inMemorial(mx2, my2) || parkHardscape(mx2, my2) || paths && onPaving(paths, mx2, my2)) continue;
       if (!toe && gap3 < (turf ? weedy || strip ? gap3 : beside ? from : 3.05 : 2.04)) continue;
       if (beside && turf && !strip && from === BARE && gap3 < 1.3 && hash2(a2 * 5 + 7, b3 * 11 - 3) < 0.46 * (roadSand(mx2, my2, gap3 - 0.1) + roadSand(mx2, my2, gap3 + 0.1))) continue;
@@ -48440,11 +50976,11 @@ void main(){
         }
       }
       if (world2 && world2.sdfAt(mx2, my2) < (toe ? 0.15 : 1.25)) continue;
-      const share2 = toe ? 0 : green5 ? 1 : grassShare(at6, w, x2 * w / span6 - 0.5, y2 * w / span6 - 0.5, turf, c3.lawnRim);
+      const share2 = toe ? 0 : green6 ? 1 : grassShare(at8, w, x2 * w / span6 - 0.5, y2 * w / span6 - 0.5, turf, c3.lawnRim);
       if (turf && kind === 0) {
         if (share2 < 0.3) continue;
-        const own = hash2(a2 * 3 + 11, b3 * 7 - 5), strip2 = sward && own < 0.2 ? 2 : swardOf(mx2, my2, own, beside && from < 0.7 && gap3 < 2.2);
-        root.push(point7[0], point7[1], point7[2], strip2 === 2 ? 0.13 + 0.12 * seed2 : sward ? height2 * 1.35 : height2);
+        const own = hash2(a2 * 3 + 11, b3 * 7 - 5), strip2 = sward && !row && own < 0.2 ? 2 : swardOf(mx2, my2, own, beside && from < 0.7 && gap3 < 2.2);
+        root.push(point7[0], point7[1], point7[2], row ? height2 * (0.78 + 0.37 * cluster2) : strip2 === 2 ? 0.13 + 0.12 * seed2 : sward ? height2 * 1.35 : height2);
         const th2 = hash2(a2 + 785, b3 - 43) * 6.2831853;
         plant2.push(Math.sin(th2), Math.cos(th2), (sward ? 4 : 0) + strip2 + 0.999 * hash2(a2 * 17, b3 + 101), 0);
         const k = Math.hypot(c3.center[1] + point7[1], c3.center[2] + point7[2]), uy2 = -(c3.center[1] + point7[1]) / k, uz = -(c3.center[2] + point7[2]) / k;
@@ -48456,6 +50992,13 @@ void main(){
         continue;
       }
       if (!turf && kind !== STONE2) height2 *= 1 - 0.61 * share2;
+      if (kind === STONE2) height2 = stoneSize(height2, a2, b3, x2 - ox2 - (i + 0.5) * step8, y2 - oy2 - (j + 0.5) * step8, step8);
+      if (!toe && !turf && kind !== STONE2 && share2 < 0.06) {
+        const herb = colony(mx2, my2, cover2, a2, b3);
+        if (herb >= 0) herbs.push(values.length / 4, herb);
+      }
+      if (!turf || kind === STONE2)
+        soilRoot(floor2, values.length / 4, !toe && (cover2 === 6 || cover2 === 8 || cover2 === 10) && share2 < 0.1, c3.center, point7);
       weights.push(Math.round(255 * share2));
       const th = hash2(a2 + 785, b3 - 43) * 6.2831853;
       values.push(point7[0], point7[1], point7[2], height2);
@@ -48463,6 +51006,8 @@ void main(){
     }
     if (walks3.length) plantStrips(c3, walks3, ix2, iy2, level3, avoid, { root, plant: plant2, slope: grade, tone: tone2 }, world2);
     return {
+      floor: floor2.length ? new Uint16Array(floor2) : null,
+      herbs: herbs.length ? new Uint16Array(herbs) : null,
       values: new Float32Array(values),
       traits: new Float32Array(traits),
       weights: new Uint8Array(weights),
@@ -48486,6 +51031,7 @@ void main(){
         vertexShader: VS3,
         fragmentShader: FS3
       });
+      this.mat.uniforms.uStoneEdge = { value: 0 };
       this.turf = new Turf(terrain, L / 2, this.range);
     }
     picture(t) {
@@ -48494,12 +51040,12 @@ void main(){
     }
     // The mesh of a patch's plants and that of its standing lawn, each null where there is none.
     make(c3, tiles, walks3, x2, y2, now2, paths) {
-      const { values, traits, weights, sod } = plantPatch(c3, tiles, x2, y2, this.density, this.terrain.game.world, walks3, paths);
+      const { values, traits, weights, sod, herbs, floor: floor2 } = plantPatch(c3, tiles, x2, y2, this.density, this.terrain.game.world, walks3, paths);
       const lawn3 = this.turf.mesh(sod, now2);
       if (lawn3) lawn3.visible = false;
-      return { mesh: values.length ? this.plants(values, traits, weights, now2) : null, lawn: lawn3 };
+      return { mesh: values.length ? this.plants(values, traits, weights, now2, herbs) : null, lawn: lawn3, herbs, floor: floor2 };
     }
-    plants(values, traits, weights, now2) {
+    plants(values, traits, weights, now2, herbs) {
       const g = new gl();
       g.setIndex(this.blade.index);
       for (const [k, v2] of Object.entries(this.blade.attributes)) g.setAttribute(k, v2);
@@ -48509,6 +51055,7 @@ void main(){
         traits[i + 3] = now2;
         box4.expandByPoint(p.fromArray(values, i));
       }
+      if (herbs) for (let j = 0; j < herbs.length; j += 2) traits[herbs[j] * 4 + 2] *= -1;
       g.instanceCount = values.length / 4;
       g.setAttribute("root", new vi(values, 4));
       g.setAttribute("plant", new vi(traits, 4));
@@ -48533,6 +51080,8 @@ void main(){
     update(cam) {
       const terrain = this.terrain, now2 = performance.now() * 1e-3;
       const U = terrain.U;
+      this.wild?.clear();
+      this.soil?.clear();
       if (terrain.staging && !terrain.hidden) {
         for (const p of this.patches.values()) {
           if (p.mesh) p.mesh.visible = false;
@@ -48541,6 +51090,9 @@ void main(){
         return;
       }
       const active = U.uSunCol.value.x > 0.062 && U.uWinter.value < 0.5 && cam[2] - terrain.game.groundUnderCam < this.range + 2;
+      const spring = active && U.uSpring?.value.w > 0;
+      if (active && !this.soil) this.soil = new WoodSoil(terrain, this.mat.uniforms.uStoneEdge);
+      if (spring && !this.wild) this.wild = new Wildflowers(terrain);
       this.mat.uniforms.growClock.value = this.turf.mat.uniforms.growClock.value = now2;
       const paths = U.uTrailEye?.value.z ? terrain.game.boston?.walkPaving : null;
       const fresh2 = [];
@@ -48573,6 +51125,8 @@ void main(){
               prev.mesh.matrix.copy(c3.mesh.matrix);
               prev.mesh.matrixWorld.copy(c3.mesh.matrixWorld);
               prev.mesh.visible = this.ready && d2 < this.range;
+              if (spring) this.wild.add(prev, d2);
+              this.soil.add(prev, d2);
             }
             if (prev.lawn) this.turf.place(prev.lawn, c3.mesh, d2);
           } else {
@@ -48587,13 +51141,15 @@ void main(){
         if (p.lawn) p.lawn.visible = false;
         if (!active || terrain.frame - p.last > 28) this.free(key8, p);
       }
+      if (spring) this.wild.place(now2);
+      if (active) this.soil.place(now2);
       if (fresh2.length) {
         fresh2.sort((a2, b3) => a2.d - b3.d);
         const start2 = performance.now();
         for (const { key: key8, c: c3, tiles, walks: walks3, x: x2, y: y2, version } of fresh2) {
-          const { mesh, lawn: lawn3 } = this.make(c3, tiles, walks3, x2, y2, now2, paths);
+          const { mesh, lawn: lawn3, herbs, floor: floor2 } = this.make(c3, tiles, walks3, x2, y2, now2, paths);
           if (mesh) mesh.visible = false;
-          this.patches.set(key8, { c: c3, tiles, walks: walks3, mesh, lawn: lawn3, paths, version, last: terrain.frame });
+          this.patches.set(key8, { c: c3, tiles, walks: walks3, mesh, lawn: lawn3, herbs, floor: floor2, paths, version, last: terrain.frame });
           if (performance.now() - start2 > (terrain.hidden ? 6 : 1.28)) break;
         }
       }
@@ -49166,13 +51722,13 @@ void main(){
   function siteAt(x2, y2) {
     if (!catalog) {
       catalog = /* @__PURE__ */ new Map();
-      for (const [X6, Y6, A3, W5, D, brand, U = 0, V12 = 0, pumps] of fuelRows) {
+      for (const [X6, Y6, A3, W6, D, brand, U = 0, V14 = 0, pumps] of fuelRows) {
         const s31 = {
           x: X6 / 100,
           y: Y6 / 100,
           u: U / 100,
-          v: V12 / 100,
-          w: W5 / 100,
+          v: V14 / 100,
+          w: W6 / 100,
           d: D / 100,
           a: A3 / 1e4,
           brand,
@@ -49271,7 +51827,7 @@ void main(){
     label: (i) => [4 + i % 4 * 256, 3 + Math.floor(i / 4) * 48, 248, 42],
     number: (i) => [4 + (i - 1) % 14 * 73, 700 + Math.floor((i - 1) / 14) * 76, 66, 70]
   };
-  var white3 = "#f4f3ed";
+  var white4 = "#f4f3ed";
   var black4 = "#191e25";
   var blue4 = "#184c69";
   var slate = "#2d353a";
@@ -49296,7 +51852,7 @@ void main(){
       const [x2, y2, w, h] = R2.label(i);
       fill(g, [x2 - 4, y2 - 3, w + 8, h + 6], "#000");
       const name = fuelNames[i] || "FUEL";
-      ink3(g, [x2, y2, w, h], white3, name.length > 12 ? name : name.toUpperCase(), name.length >= 15 ? 30 : 35, 800);
+      ink3(g, [x2, y2, w, h], white4, name.length > 12 ? name : name.toUpperCase(), name.length >= 15 ? 30 : 35, 800);
     }
     fill(g, R2.meter, slate);
     for (let i = 0; i < 2; i++) {
@@ -49305,7 +51861,7 @@ void main(){
       fill(g, area2, "#bfcbb7");
       line(g, "#84978c", 147, y2, 202, 4);
       ink3(g, area2, "#182c2b", i ? "0.000" : "0.00", 52, 600, "Menlo,monospace");
-      ink3(g, [10, y2, 131, 65], white3, i ? "GALLONS" : "SALE   $", 23);
+      ink3(g, [10, y2, 131, 65], white4, i ? "GALLONS" : "SALE   $", 23);
     }
     fill(g, R2.screen, "#16313c");
     const light3 = g.createLinearGradient(0, 441, 0, 594);
@@ -49313,9 +51869,9 @@ void main(){
     light3.addColorStop(0.7, "#1b7b8e");
     light3.addColorStop(1, "#2e98a2");
     line(g, light3, 367, 444, 260, 142);
-    ink3(g, [367, 466, 260, 41], white3, "Welcome", 35);
-    ink3(g, [367, 515, 260, 24], white3, "TAP OR INSERT CARD", 17);
-    ink3(g, [367, 544, 260, 20], white3, "or pay inside", 15, 500);
+    ink3(g, [367, 466, 260, 41], white4, "Welcome", 35);
+    ink3(g, [367, 515, 260, 24], white4, "TAP OR INSERT CARD", 17);
+    ink3(g, [367, 544, 260, 20], white4, "or pay inside", 15, 500);
     for (let i = 0; i < 12; i++)
       line(g, "#d8f3f4", 375 + i * 21, 577, 16, 1.7);
     fill(g, R2.pad, "#252b34");
@@ -49325,15 +51881,15 @@ void main(){
       ink3(g, a2, "#141a1e", "123456789*0#"[i], 22, 700);
     }
     for (let k = 0; k < 3; k++) line(g, ["#d4563d", "#f1bf35", "#319859"][k], 749, 446 + 46 * k, 18, 41);
-    fill(g, R2.notice, white3);
+    fill(g, R2.notice, white4);
     line(g, "#b8342f", 777, 438, 242, 42);
-    ink3(g, [777, 438, 242, 42], white3, "SAFETY", 29);
+    ink3(g, [777, 438, 242, 42], white4, "SAFETY", 29);
     ink3(g, [777, 484, 242, 42], black4, "STOP ENGINE", 25);
     ink3(g, [777, 518, 242, 39], black4, "NO SMOKING", 25);
     ink3(g, [777, 556, 242, 29], black4, "Stay with your vehicle", 16, 600);
     fill(g, R2.black, slate);
-    ink3(g, [6, 603, 328, 39], white3, "UNLEADED", 29);
-    ink3(g, [6, 646, 328, 35], white3, "SELECT GRADE", 19, 600);
+    ink3(g, [6, 603, 328, 39], white4, "UNLEADED", 29);
+    ink3(g, [6, 646, 328, 35], white4, "SELECT GRADE", 19, 600);
     for (let i = 0; i < 3; i++) {
       const area2 = R2.grade(i), [x2, y2, w] = area2;
       fill(g, area2, "#fac828");
@@ -49343,19 +51899,19 @@ void main(){
       ink3(g, [x2, y2 + 77, w, 14], black4, "MINIMUM OCTANE", 10, 600);
     }
     fill(g, R2.bin, slate);
-    ink3(g, R2.bin, white3, "WASTE", 38);
+    ink3(g, R2.bin, white4, "WASTE", 38);
     for (let i = 1; i <= 28; i++) {
       const area2 = R2.number(i), [x2, y2, w, h] = area2;
       fill(g, [x2 - 3, y2 - 3, w + 6, h + 6], blue4);
-      ink3(g, area2, white3, "" + i, 53, 800);
+      ink3(g, area2, white4, "" + i, 53, 800);
     }
     for (const [r, caption2, small] of [[R2.care, "THANK YOU", "Drive safely"], [R2.air, "CLEAN AIR", "Please turn off your engine"]]) {
       const [x2, y2, w, h] = r;
       fill(g, r, blue4);
       line(g, "#6a9caa", x2, y2 + 8, w, 3);
       line(g, "#92b9bf", x2, y2 + h - 12, w, 2);
-      ink3(g, [x2, y2 + 23, w, 67], white3, caption2, 43);
-      ink3(g, [x2, y2 + 93, w, 41], white3, small, 22, 500);
+      ink3(g, [x2, y2 + 23, w, 67], white4, caption2, 43);
+      ink3(g, [x2, y2 + 93, w, 41], white4, small, 22, 500);
     }
   }
   function fuelSheet(high) {
@@ -49376,7 +51932,7 @@ void main(){
 
   // src/fuel_mesh.js
   var enamel = 15066335;
-  var white4 = 16250347;
+  var white5 = 16250347;
   var rubber3 = 1447704;
   var seam = 2567475;
   var steel3 = 9737876;
@@ -49430,16 +51986,16 @@ void main(){
     // One smooth tube through the bends with a carried frame. The
     // rubber hose returns to the swivel below the holstered handle.
     hose(path2, r, faces3, steps3, color = rubber3, metal5 = 0.12) {
-      const curve4 = new Uo(path2.map((v2) => new C(...v2)));
-      const tube = new Zo(curve4, steps3, r, faces3, false);
+      const curve5 = new Uo(path2.map((v2) => new C(...v2)));
+      const tube = new Zo(curve5, steps3, r, faces3, false);
       this.M.identity();
       this.write(tube, color, metal5);
     }
   };
   function nozzle(m2, s31, detail) {
-    const at6 = (x2, y2, t) => [s31 * x2, y2, -s31 * t];
-    const p = (x2, y2, t, w, h, d2, c3, k = 0.31, angle4 = 0) => m2.block(c3, ...at6(x2, y2, t), w, h, d2, k, s31 * angle4);
-    const rod = (a2, b3, r, c3, k, n6 = 7, r2 = r) => m2.link(c3, at6(...a2), at6(...b3), r, k, n6, r2);
+    const at8 = (x2, y2, t) => [s31 * x2, y2, -s31 * t];
+    const p = (x2, y2, t, w, h, d2, c3, k = 0.31, angle4 = 0) => m2.block(c3, ...at8(x2, y2, t), w, h, d2, k, s31 * angle4);
+    const rod = (a2, b3, r, c3, k, n6 = 7, r2 = r) => m2.link(c3, at8(...a2), at8(...b3), r, k, n6, r2);
     const rubberLine = [
       [0.193, 2.095, 0.422],
       [0.263, 2.016, 0.597],
@@ -49451,7 +52007,7 @@ void main(){
       [0.49, 0.6, 0.444],
       [0.457, 0.938, 0.418]
     ];
-    m2.hose(rubberLine.map((a2) => at6(...a2)), 0.0207, detail ? 9 : 5, detail ? 53 : 19);
+    m2.hose(rubberLine.map((a2) => at8(...a2)), 0.0207, detail ? 9 : 5, detail ? 53 : 19);
     p(0.295, 1.117, 0.403, 0.046, 0.48, 0.213, rubber3);
     rod([0.455, 0.921, 0.422], [0.381, 1.227, 0.422], 0.044, rubber3, 0.14, 9, 0.062);
     p(0.397, 1.203, 0.42, 0.126, 0.188, 0.113, seam, 0.264, 0.3);
@@ -49472,10 +52028,10 @@ void main(){
       [0.563, 1.129, 0.419],
       [0.481, 1.235, 0.419],
       [0.406, 1.246, 0.419]
-    ].map((a2) => at6(...a2)), 0.013, 7, 11, coal, 0.35);
+    ].map((a2) => at8(...a2)), 0.013, 7, 11, coal, 0.35);
     rod([0.463, 1.189, 0.418], [0.504, 1.081, 0.418], 0.014, zinc2, 0.8, 7, 8e-3);
     p(0.407, 1.193, 0.422, 0.131, 0.084, 0.119, 2302755, F.band, 0.25);
-    p(0.413, 1.193, 0.482, 0.068, 0.019, 4e-3, white4, 0.26, 0.25);
+    p(0.413, 1.193, 0.482, 0.068, 0.019, 4e-3, white5, 0.26, 0.25);
     p(0.345, 1.002, 0.413, 0.059, 0.154, 0.088, rubber3, 0.18);
   }
   function pumpModel(lod) {
@@ -49484,15 +52040,15 @@ void main(){
     m2.block(steel3, 0, 0.124, 0, 0.647, 0.072, 1.14, 0.58);
     m2.block(enamel, 0, 0.536, 0, 0.59, 0.774, 1.107, 0.24);
     m2.block(seam, 0, 1.304, 0, 0.59, 0.788, 1.105, 0.32);
-    m2.block(white4, 0, 1.858, 0, 0.548, 0.316, 1.05);
+    m2.block(white5, 0, 1.858, 0, 0.548, 0.316, 1.05);
     m2.block(seam, 0, 2.047, 0, 0.578, 0.069, 1.129);
-    m2.block(white4, 0, 2.138, 0, 0.647, 0.152, 1.226, F.band);
-    m2.block(white4, 0, 2.209, 0, 0.65, 0.032, 1.231, F.stripe);
+    m2.block(white5, 0, 2.138, 0, 0.647, 0.152, 1.226, F.band);
+    m2.block(white5, 0, 2.209, 0, 0.65, 0.032, 1.231, F.stripe);
     for (const s31 of [-1, 1]) {
       const box4 = (c3, x2, y2, t, w, h, d2, k = 0.38) => m2.block(c3, x2 * s31, y2, -s31 * t, w, h, d2, k);
       const plate3 = (area2, x2, y2, t, w, h, k) => m2.panel(area2, x2 * s31, y2, -s31 * t, s31, 0, w, h, k);
-      box4(white4, 0.301, 0.462, 0, 0.025, 0.613, 1.13, F.band);
-      box4(white4, 0.307, 0.802, 0, 0.021, 0.072, 1.127, F.stripe);
+      box4(white5, 0.301, 0.462, 0, 0.025, 0.613, 1.13, F.band);
+      box4(white5, 0.307, 0.802, 0, 0.021, 0.072, 1.127, F.stripe);
       plate3([0, 0, 1024, 1024], 0.316, 0.482, 0, 0.932, 0.169, F.name);
       if (!lod) continue;
       box4(steel3, 0.304, 1.726, 0, 0.036, 0.067, 1.095, 0.81);
@@ -49557,8 +52113,8 @@ void main(){
         const v2 = z + nz * (off + out - depth2 * 0.5) - nx4 * pos;
         m2.block(c3, u, q, v2, edge9 ? depth2 : l, t, edge9 ? l : depth2, k);
       };
-      wall3(white4, 0, y2 + h * 0.5, len2, h - 6e-3, 0.135, 0, F.band);
-      wall3(white4, 0, y2 + h * 0.135, len2 + 0.011, h * 0.111, 0.137, 9e-3, F.stripe);
+      wall3(white5, 0, y2 + h * 0.5, len2, h - 6e-3, 0.135, 0, F.band);
+      wall3(white5, 0, y2 + h * 0.135, len2 + 0.011, h * 0.111, 0.137, 9e-3, F.stripe);
       wall3(enamel, 0, y2 + h * 0.218, len2 + 0.016, h * 0.042, 0.14, 0.011, 0.42);
       wall3(washer, 0, y2 + 9e-3, len2 + 0.034, 0.035, 0.17, 0.019, 0.67);
       wall3(zinc2, 0, top5 - 6e-3, len2 + 0.042, 0.04, 0.183, 0.024, 0.74);
@@ -49580,13 +52136,13 @@ void main(){
       }
       if (!lod) continue;
       wall3(seam, 0, y2 + 0.012, len2 - 0.043, 0.023, 0.014, -0.208, 0.56);
-      wall3(white4, 0, y2 + 0.067, len2 + 0.018, 0.02, 0.024, 0.016, 0.48);
+      wall3(white5, 0, y2 + 0.067, len2 + 0.018, 0.02, 0.024, 0.016, 0.48);
       wall3(aluminium, 0, top5 - 0.046, len2 - 0.068, 0.087, 0.052, -0.128, 0.49);
       const n6 = Math.round(len2 / 2.22);
       for (let i = 1; i < n6; i++) {
-        const at6 = len2 * (i / n6 - 0.5);
-        if (Math.abs(side4 - at6) < label3 / 2 + 0.07) continue;
-        wall3(4739675, at6, y2 + h * 0.58, 0.011, h * 0.77, 0.011, 5e-3, 0.52);
+        const at8 = len2 * (i / n6 - 0.5);
+        if (Math.abs(side4 - at8) < label3 / 2 + 0.07) continue;
+        wall3(4739675, at8, y2 + h * 0.58, 0.011, h * 0.77, 0.011, 5e-3, 0.52);
       }
       if (lod !== 2) continue;
       for (let i = 0; i < 3; i++) {
@@ -49603,8 +52159,8 @@ void main(){
       for (let j = 0; j < count; j++) {
         const v2 = z + d2 * ((j + 0.5) / count - 0.5);
         m2.block(washer, u, y2 - 0.014, v2, 0.592, 0.041, 0.554, 0.65);
-        m2.block(white4, u, y2 - 0.049, v2, 0.538, 0.043, 0.504, 0.53);
-        m2.block(white4, u, y2 - 0.077, v2, 0.441, 0.024, 0.401, F.bulb);
+        m2.block(white5, u, y2 - 0.049, v2, 0.538, 0.043, 0.504, 0.53);
+        m2.block(white5, u, y2 - 0.077, v2, 0.441, 0.024, 0.401, F.bulb);
         if (lod === 2) for (const dir of [-1, 1]) m2.block(steel3, u + dir * 0.242, y2 - 0.069, v2, 0.014, 0.015, 0.397, 0.73);
       }
     }
@@ -49621,14 +52177,14 @@ void main(){
     return y2;
   }
   function curb(m2, q, grade, lod) {
-    const W5 = 0.559, Z2 = q.length * 0.5 - W5, sub3 = lod === 2 ? 11 : lod ? 6 : 3;
-    const curve4 = [], n6 = lod ? Math.max(2, Math.ceil(2 * Z2 / 1.22)) : 1;
+    const W6 = 0.559, Z2 = q.length * 0.5 - W6, sub3 = lod === 2 ? 11 : lod ? 6 : 3;
+    const curve5 = [], n6 = lod ? Math.max(2, Math.ceil(2 * Z2 / 1.22)) : 1;
     for (const side4 of [1, -1]) {
       for (let i = 0; i <= sub3; i++) {
         const a2 = i * Math.PI / sub3;
-        curve4.push([side4 * Math.cos(a2), side4 * Math.sin(a2), side4 * Z2]);
+        curve5.push([side4 * Math.cos(a2), side4 * Math.sin(a2), side4 * Z2]);
       }
-      for (let i = 1; i < n6; i++) curve4.push([-side4, 0, side4 * Z2 * (1 - 2 * i / n6)]);
+      for (let i = 1; i < n6; i++) curve5.push([-side4, 0, side4 * Z2 * (1 - 2 * i / n6)]);
     }
     const base3 = m2.p.length / 3;
     const rows7 = lod ? [
@@ -49637,12 +52193,12 @@ void main(){
       [-0.019, 0.145, 0.641, yellow2, F.guard],
       [-0.048, 0.15, 1, paving, F.curb]
     ] : [[0, -0.314, 0, yellow2, F.guard], [0, 0.135, 0.8, yellow2, F.guard]];
-    const count = curve4.length;
+    const count = curve5.length;
     for (let j = 0; j < rows7.length; j++) {
       const [d2, h, a2, c3, amt] = rows7[j], t = m2.hue.setHex(c3), b3 = Math.sqrt(1 - a2 * a2);
       for (let i = 0; i < count; i++) {
-        const [nx3, nz, z] = curve4[i], v2 = q.v - z - (W5 + d2) * nz;
-        m2.p.push(q.u + (W5 + d2) * nx3, grade(q.u, v2) + h, -v2);
+        const [nx3, nz, z] = curve5[i], v2 = q.v - z - (W6 + d2) * nz;
+        m2.p.push(q.u + (W6 + d2) * nx3, grade(q.u, v2) + h, -v2);
         m2.n.push(nx3 * b3, a2, nz * b3);
         m2.c.push(t.r, t.g, t.b, amt);
         if (j > 0) {
@@ -49666,7 +52222,7 @@ void main(){
     m2.collar(steel3, x2, y2, z, 0.121, 0.046, 0.657, n6);
     m2.collar(coal, x2, y2 + 0.043, z, 0.092, 0.041, 0.28, n6);
     m2.collar(yellow2, x2, y2 + 0.872, z, 0.082, 0.039, F.guard, n6, 0.059);
-    m2.collar(white4, x2, y2 + 0.69, z, 0.085, 0.073, F.vinyl, n6);
+    m2.collar(white5, x2, y2 + 0.69, z, 0.085, 0.073, F.vinyl, n6);
     if (lod === 2) {
       m2.collar(yellow2, x2, y2 + 0.906, z, 0.065, 0.012, F.guard, n6, 0.027);
       for (const r of [-1, 1]) m2.collar(steel3, x2 + r * 0.092, y2 + 0.041, z, 9e-3, 0.018, 0.8, 6);
@@ -49689,18 +52245,18 @@ void main(){
       m2.link(14791993, [u, h + 0.822, v2], [u - 0.04, h + 1.203, v2 - dir * 0.048], 0.015, 0.31, 9);
       m2.block(14791993, u - 0.04, h + 1.206, v2 - dir * 0.048, 0.291, 0.032, 0.04, 0.43);
       m2.block(rubber3, u - 0.04, h + 1.227, v2 - dir * 0.048, 0.327, 0.027, 0.048, 0.13);
-      m2.block(white4, x2 + 0.114, h + 0.969, b3, 0.123, 0.167, 0.097, 0.12);
-      m2.block(white4, x2 + 0.117, h + 1.066, b3, 0.119, 0.076, 0.019, 0.14, 0, -dir * 0.26);
+      m2.block(white5, x2 + 0.114, h + 0.969, b3, 0.123, 0.167, 0.097, 0.12);
+      m2.block(white5, x2 + 0.117, h + 1.066, b3, 0.119, 0.076, 0.019, 0.14, 0, -dir * 0.26);
     }
   }
   function upright(m2, q, y2, grade, s31, lod, index4) {
     const x2 = q.u, z = -q.column, h = grade(x2, q.column) + 0.119;
     const span11 = y2 - h - 0.035;
     m2.block(enamel, x2, h + 0.5 * span11, z, 0.384, span11, 0.403, 0.411);
-    m2.block(white4, x2, h + 0.821, z, 0.401, 1.45, 0.415, F.band);
-    m2.block(white4, x2, h + 1.586, z, 0.406, 0.084, 0.419, F.stripe);
+    m2.block(white5, x2, h + 0.821, z, 0.401, 1.45, 0.415, F.band);
+    m2.block(white5, x2, h + 1.586, z, 0.406, 0.084, 0.419, F.stripe);
     m2.block(steel3, x2, h + 0.109, z, 0.478, 0.243, 0.503, 0.627);
-    m2.block(white4, x2, y2 - 0.183, z, 0.568, 0.36, 0.526, 0.497);
+    m2.block(white5, x2, y2 - 0.183, z, 0.568, 0.36, 0.526, 0.497);
     if (!lod) return;
     for (const dir of [-1, 1]) {
       const v4 = z + dir * 0.18;
@@ -49718,7 +52274,7 @@ void main(){
       for (const a2 of [-1, 1]) for (const b3 of [-1, 1]) m2.collar(steel3, x2 + a2 * 0.211, h + 0.236, z + b3 * 0.213, 0.019, 0.029, 0.71, 6);
     }
     if (index4 % 2 === 0) for (const side4 of [-1, 1]) {
-      m2.block(white4, x2 + side4 * 0.22, h + 2.395, z, 0.037, 0.398, 0.671, 0.41);
+      m2.block(white5, x2 + side4 * 0.22, h + 2.395, z, 0.037, 0.398, 0.671, 0.41);
       const area2 = (s31.brand + index4) % 3 ? rectangles.care : rectangles.air;
       m2.panel(area2, x2 + side4 * 0.241, h + 2.395, z, side4, 0, 0.628, 0.344);
     }
@@ -50206,10 +52762,10 @@ void main() {
       return Math.max(-1.1, Math.min(1.1, altitude2(work[1], work[2])));
     };
   }
-  function islandGrades(sites3, read2) {
+  function islandGrades(sites3, read3) {
     const grades = sites3.map((q) => {
       const m2 = Math.max(4, 2 * Math.ceil(q.length * 0.48)), z = [];
-      for (let i = 0; i <= m2; i++) z.push(read2(q.u, q.v + q.length * (i / m2 - 0.5)));
+      for (let i = 0; i <= m2; i++) z.push(read3(q.u, q.v + q.length * (i / m2 - 0.5)));
       return { q, z, m: m2 };
     });
     return (u, v2) => {
@@ -50219,7 +52775,7 @@ void main() {
         const j = Math.min(m2 - 1, Math.floor(t));
         return z[j] + (t - j) * (z[j + 1] - z[j]);
       }
-      return read2(u, v2);
+      return read3(u, v2);
     };
   }
   function material(t, atlas, a2) {
@@ -50247,8 +52803,8 @@ void main() {
     const { t } = stations3;
     const layout = a2.layout ?? (a2.layout = islandPlan(a2.site));
     if (!layout.length) return false;
-    const read2 = gradeFor(t, a2.tile, a2, lod);
-    const model2 = stationModel(a2.site, a2.top, layout, islandGrades(layout, read2), lod);
+    const read3 = gradeFor(t, a2.tile, a2, lod);
+    const model2 = stationModel(a2.site, a2.top, layout, islandGrades(layout, read3), lod);
     if (!model2.geometry || !model2.pumps.length) return false;
     const pumps = (_a8 = stations3.pump)[lod] ?? (_a8[lod] = pumpModel(lod));
     if (!a2.mesh) {
@@ -50491,28 +53047,28 @@ vec3 snowSkin(vec3 ground,vec2 uv,float grain,float winter,float compaction){
     const height2 = 1.49;
     function panel2(x2, z, p, w, count, gate = false) {
       const dist = Math.hypot(x2 - p, z - w);
-      const at6 = (u, k) => {
+      const at8 = (u, k) => {
         const i = x2 + (p - x2) * u, j = z + (w - z) * u;
         return [i, h(i, -j) + k, j];
       };
       for (let i = 0; i <= count; i++) {
         const u = i / count;
-        const [rx2, y2, rz] = at6(u, 0);
+        const [rx2, y2, rz] = at8(u, 0);
         const end2 = i === 0 || i === count;
         const r = end2 ? 0.041 : 0.026;
         t.collar(frame5, rx2, y2 - 0.145, rz, r, height2 + 0.173, 0.49, n6);
         if (lod === 2) t.collar(cap5, rx2, y2 + height2 + 0.028, rz, r * 1.21, 0.034, 0.61, n6, r * 0.84);
         if (!i) continue;
         for (const k of lod ? [0.071, height2] : [height2])
-          t.link(frame5, at6((i - 1) / count, k), at6(u, k), k > 0.5 ? 0.026 : 0.015, 0.49, n6, void 0, true);
+          t.link(frame5, at8((i - 1) / count, k), at8(u, k), k > 0.5 ? 0.026 : 0.015, 0.49, n6, void 0, true);
       }
       net.grid(count, 1, 0, 0.055, (u, v2) => {
         const rise = height2 - 0.066;
-        return [...at6(u, 0.066 + rise * v2), (dist * u + rise * v2) / 0.073, (dist * u - rise * v2) / 0.073];
+        return [...at8(u, 0.066 + rise * v2), (dist * u + rise * v2) / 0.073, (dist * u - rise * v2) / 0.073];
       });
       if (gate) {
-        t.link(frame5, at6(0, 0.077), at6(1, height2), 0.017, 0.51, n6);
-        const [X6, Y6, Z2] = at6(0.92, 1.12);
+        t.link(frame5, at8(0, 0.077), at8(1, height2), 0.017, 0.51, n6);
+        const [X6, Y6, Z2] = at8(0.92, 1.12);
         t.block(wire3, X6, Y6, Z2, 0.133, 0.171, 0.093);
         t.link(chrome2, [X6, Y6, Z2 - 0.076], [X6 - 0.18, Y6, Z2 - 0.076], 0.014, 0.78, n6);
       }
@@ -50640,15 +53196,15 @@ void main(){
   var alloy2 = 13685451;
   var iron3 = 3619902;
   var grip2 = 1843745;
-  var white5 = 15657696;
+  var white6 = 15657696;
   var cream = 14605517;
   var navy3 = 1586515;
   var black6 = 1777703;
-  var green = 1457711;
+  var green2 = 1457711;
   var red4 = 15157525;
   var yellow3 = 16762649;
   var rope = 14801869;
-  var tau5 = 2 * Math.PI;
+  var tau7 = 2 * Math.PI;
   var sides = [-1, 1];
   var Fabric = class {
     constructor() {
@@ -50656,9 +53212,9 @@ void main(){
       this.t = [];
       this.i = [];
     }
-    grid(cols3, rows7, kind, gauge, at6) {
+    grid(cols3, rows7, kind, gauge, at8) {
       for (let j = 0; j <= rows7; j++) for (let i = 0; i <= cols3; i++) {
-        const [x2, y2, z, u, v2] = at6(i / cols3, j / rows7), k = this.v.length / 3;
+        const [x2, y2, z, u, v2] = at8(i / cols3, j / rows7), k = this.v.length / 3;
         this.v.push(x2, y2, z);
         this.t.push(u, v2, gauge, kind);
         if (i && j) this.i.push(k - cols3 - 2, k - cols3 - 1, k, k - cols3 - 2, k, k - 1);
@@ -50682,7 +53238,7 @@ void main(){
       t.collar(alloy2, x2 + dx3 * r * 0.5, h + 0.037, z + dz * r * 0.5, 0.012, 0.019, 0.69, 6);
   }
   function racquet(t, net, q, s31, h, lod) {
-    const tennis = q.sport === TENNIS, coating = tennis ? green : navy3;
+    const tennis = q.sport === TENNIS, coating = tennis ? green2 : navy3;
     const w = s31.wing, r = tennis ? 0.042 : 0.035, span11 = w - r * 0.94, n6 = lod === 2 ? 24 : lod ? 12 : 6;
     const y02 = h(0, w), y1 = h(0, -w);
     const line9 = (u) => y02 + (y1 - y02) * u + s31.mid + (s31.top - s31.mid) * (u * 2 - 1) ** 2;
@@ -50697,13 +53253,13 @@ void main(){
     for (let i = 0; i < n6; i++) {
       const u = i / n6, v2 = (i + 1) / n6, a2 = line9(u), b3 = line9(v2), za = span11 * (u * 2 - 1), zb = span11 * (v2 * 2 - 1);
       const len2 = Math.hypot(b3 - a2, zb - za);
-      t.block(white5, 0, (a2 + b3 - s31.tape) / 2, (za + zb) / 2, 0.019, s31.tape, len2 + 2e-3, 0.14, 0, -Math.atan2(b3 - a2, zb - za));
+      t.block(white6, 0, (a2 + b3 - s31.tape) / 2, (za + zb) / 2, 0.019, s31.tape, len2 + 2e-3, 0.14, 0, -Math.atan2(b3 - a2, zb - za));
       if (lod === 2) t.link(cream, [0, a2 - 6e-3, za], [0, b3 - 6e-3, zb], 0.011, 0.18, 5, 0.011, true);
       if (lod) t.link(black6, [0, foot2(u), za], [0, foot2(v2), zb], 9e-3, 0.15, 5, 9e-3, true);
     }
     if (tennis) {
       const base3 = foot2(0.5);
-      t.block(white5, 0, (line9(0.5) + base3) / 2, 0, 0.032, line9(0.5) - base3 + 0.012, 0.052, 0.14);
+      t.block(white6, 0, (line9(0.5) + base3) / 2, 0, 0.032, line9(0.5) - base3 + 0.012, 0.052, 0.14);
       if (lod === 2) {
         t.block(zinc3, 0, base3 + 0.083, 0, 0.039, 0.032, 0.064, 0.68);
         t.collar(steel4, 0, base3 - 0.04, 0, 0.053, 0.043, 0.6, 10);
@@ -50732,21 +53288,21 @@ void main(){
       }
     }
   }
-  function hoop(t, net, e2, s31, h, lod, transparent, paint7) {
+  function hoop(t, net, e2, s31, h, lod, transparent, paint8) {
     const x2 = e2 * s31.base, board3 = e2 * s31.board, rim4 = e2 * s31.rim;
-    const ground = h(x2, 0), H2 = h(rim4, 0) + 3.048;
+    const ground = h(x2, 0), H3 = h(rim4, 0) + 3.048;
     const steelwork = transparent ? iron3 : steel4;
-    t.collar(steelwork, x2, ground - 0.22, 0, 0.082, H2 - ground - 0.28, 0.54, lod ? 12 : 6);
-    t.link(steelwork, [x2, H2 - 0.5, 0], [x2 - e2 * 0.27, H2 + 0.249, 0], 0.083, 0.54, lod ? 10 : 6);
-    t.link(steelwork, [x2 - e2 * 0.277, H2 + 0.22, 0], [board3 + e2 * 0.082, H2 + 0.22, 0], 0.073, 0.51, lod ? 10 : 6);
+    t.collar(steelwork, x2, ground - 0.22, 0, 0.082, H3 - ground - 0.28, 0.54, lod ? 12 : 6);
+    t.link(steelwork, [x2, H3 - 0.5, 0], [x2 - e2 * 0.27, H3 + 0.249, 0], 0.083, 0.54, lod ? 10 : 6);
+    t.link(steelwork, [x2 - e2 * 0.277, H3 + 0.22, 0], [board3 + e2 * 0.082, H3 + 0.22, 0], 0.073, 0.51, lod ? 10 : 6);
     for (const z of [-0.492, 0.492]) {
-      if (lod) t.link(steelwork, [x2 - e2 * 0.29, H2 + 0.205, 0], [board3 + e2 * 0.068, H2 + 0.626, z], 0.027, 0.47, 6);
-      if (lod) t.link(steelwork, [x2, H2 - 0.62, 0], [board3 + e2 * 0.053, H2 - 0.028, z * 0.42], 0.032, 0.49, 7);
+      if (lod) t.link(steelwork, [x2 - e2 * 0.29, H3 + 0.205, 0], [board3 + e2 * 0.068, H3 + 0.626, z], 0.027, 0.47, 6);
+      if (lod) t.link(steelwork, [x2, H3 - 0.62, 0], [board3 + e2 * 0.053, H3 - 0.028, z * 0.42], 0.032, 0.49, 7);
     }
-    const shelf = H2 - 0.156, bh2 = 1.069, mid4 = shelf + bh2 * 0.5;
+    const shelf = H3 - 0.156, bh2 = 1.069, mid4 = shelf + bh2 * 0.5;
     if (!transparent) t.block(cream, board3 + e2 * 0.031, mid4, 0, 0.051, bh2, 1.834, 0.23);
     else net.grid(1, 1, 2, 0, (u, v2) => [board3 + e2 * 0.014, shelf + v2 * bh2, (u - 0.5) * 1.825, u, v2]);
-    const trim4 = transparent ? white5 : navy3;
+    const trim4 = transparent ? white6 : navy3;
     function box4(width4, height2, y2, thick) {
       for (const a2 of sides) {
         t.block(trim4, board3 - e2 * 9e-3, y2 + a2 * (height2 - thick) * 0.5, 0, 0.026, thick, width4, 0.21);
@@ -50754,60 +53310,60 @@ void main(){
       }
     }
     box4(1.829, bh2, mid4, 0.044);
-    box4(0.61, 0.457, H2 + 0.183, 0.046);
-    t.block(paint7, board3, shelf - 0.017, 0, 0.101, 0.069, 1.838, 0.17);
-    t.block(steelwork, board3 + e2 * 0.094, H2 + 0.17, 0, 0.113, 0.55, 0.168, 0.4);
-    t.block(red4, board3 - e2 * 0.037, H2 - 0.044, 0, 0.065, 0.163, 0.159, 0.52);
-    t.block(red4, board3 - e2 * 0.114, H2 - 0.02, 0, 0.172, 0.036, 0.12, 0.39);
+    box4(0.61, 0.457, H3 + 0.183, 0.046);
+    t.block(paint8, board3, shelf - 0.017, 0, 0.101, 0.069, 1.838, 0.17);
+    t.block(steelwork, board3 + e2 * 0.094, H3 + 0.17, 0, 0.113, 0.55, 0.168, 0.4);
+    t.block(red4, board3 - e2 * 0.037, H3 - 0.044, 0, 0.065, 0.163, 0.159, 0.52);
+    t.block(red4, board3 - e2 * 0.114, H3 - 0.02, 0, 0.172, 0.036, 0.12, 0.39);
     const r = 0.238, segments = lod === 2 ? 32 : lod ? 20 : 12;
-    const ring = (a2, b3 = H2 - 0.011, R2 = r) => [rim4 + Math.cos(a2) * R2, b3, Math.sin(a2) * R2];
+    const ring = (a2, b3 = H3 - 0.011, R2 = r) => [rim4 + Math.cos(a2) * R2, b3, Math.sin(a2) * R2];
     for (let j = 0; j < segments; j++)
-      t.link(red4, ring(tau5 * j / segments), ring(tau5 * (j + 1) / segments), lod === 2 ? 0.011 : 0.016, 0.49, 6, void 0, true);
+      t.link(red4, ring(tau7 * j / segments), ring(tau7 * (j + 1) / segments), lod === 2 ? 0.011 : 0.016, 0.49, 6, void 0, true);
     if (lod) {
       for (const z of sides) {
-        t.link(red4, [board3 - e2 * 0.054, H2 - 0.118, 0], ring(z * 0.416 + (e2 < 0 ? Math.PI : 0)), 9e-3, 0.49, 5);
+        t.link(red4, [board3 - e2 * 0.054, H3 - 0.118, 0], ring(z * 0.416 + (e2 < 0 ? Math.PI : 0)), 9e-3, 0.49, 5);
         t.block(steelwork, board3 + e2 * 0.068, mid4, 0.492 * z, 0.066, 1.017, 0.045, 0.39);
       }
-      t.collar(paint7, x2, ground + 0.018, 0, 0.119, 1.77, 0.118, 12);
+      t.collar(paint8, x2, ground + 0.018, 0, 0.119, 1.77, 0.118, 12);
       t.collar(black6, x2, ground + 1.745, 0, 0.12, 0.049, 0.19, 12);
       if (lod === 2) {
         bolts(t, x2, ground, 0, 0.185);
         for (let j = 0; j < 3; j++) t.collar(black6, x2, ground + 0.22 + j * 0.592, 0, 0.121, 0.023, 0.23, 12);
         for (const u of sides) for (const v2 of sides)
-          t.link(zinc3, [board3 - e2 * 0.037, H2 - 0.044 + u * 0.055, v2 * 0.055], [board3 - e2 * 0.079, H2 - 0.044 + u * 0.055, v2 * 0.055], 0.011, 0.73, 6);
+          t.link(zinc3, [board3 - e2 * 0.037, H3 - 0.044 + u * 0.055, v2 * 0.055], [board3 - e2 * 0.079, H3 - 0.044 + u * 0.055, v2 * 0.055], 0.011, 0.73, 6);
       }
     }
     if (lod === 2) {
       const rr2 = [r, 0.204, 0.153, 0.134, 0.141, 0.152], yy2 = [0.019, 0.109, 0.205, 0.279, 0.344, 0.416];
-      const knot = (j, k) => ring(tau5 * (j + k % 2 * 0.5) / 12, H2 - yy2[k], rr2[k]);
+      const knot = (j, k) => ring(tau7 * (j + k % 2 * 0.5) / 12, H3 - yy2[k], rr2[k]);
       for (let j = 0; j < 12; j++) {
         const pin = knot(j, 0);
-        t.link(iron3, ring(j * tau5 / 12), pin, 7e-3, 0.47, 5);
+        t.link(iron3, ring(j * tau7 / 12), pin, 7e-3, 0.47, 5);
         for (let k = 0; k < 5; k++) {
           const a2 = knot(j, k);
           for (let c3 = 0; c3 < 2; c3++) t.link(rope, a2, knot(j + k % 2 - c3, k + 1), k < 2 ? 38e-4 : 32e-4, 0.11, 4, void 0, true);
         }
       }
-    } else if (lod) net.grid(14, 5, 3, 0.067, (u, v2) => [...ring(tau5 * u, H2 - 0.015 - v2 * 0.39, r - 0.094 * Math.sin(v2 * 2.367)), u * 12, v2 * 2.5]);
+    } else if (lod) net.grid(14, 5, 3, 0.067, (u, v2) => [...ring(tau7 * u, H3 - 0.015 - v2 * 0.39, r - 0.094 * Math.sin(v2 * 2.367)), u * 12, v2 * 2.5]);
   }
   function soccer(t, net, q, s31, h, e2, lod) {
     const x2 = e2 * s31.line, back2 = x2 + e2 * s31.back, top5 = x2 + e2 * s31.depth, w = s31.wing;
     const z02 = h(x2, w), z1 = h(x2, -w);
-    const H2 = (z02 + z1) * 0.5 + s31.height, n6 = lod === 2 ? 12 : lod ? 8 : 6;
-    const bar = (a2, b3, r, c3 = white5) => t.link(c3, a2, b3, r, 0.266, n6);
-    bar([x2, H2, -w - 0.057], [x2, H2, w + 0.057], 0.056);
+    const H3 = (z02 + z1) * 0.5 + s31.height, n6 = lod === 2 ? 12 : lod ? 8 : 6;
+    const bar = (a2, b3, r, c3 = white6) => t.link(c3, a2, b3, r, 0.266, n6);
+    bar([x2, H3, -w - 0.057], [x2, H3, w + 0.057], 0.056);
     const sideHeight = (z) => h(back2, -z) + 0.041;
     const backLine = (u, v2) => {
       const z = (2 * u - 1) * w;
       const y2 = sideHeight(z);
       const sag = 0.136 * Math.sin(Math.PI * v2) * Math.sin(Math.PI * u);
-      return [top5 + (back2 - top5) * v2 + e2 * sag, H2 - (H2 - y2) * v2 - 0.111 * Math.sin(Math.PI * u) * (1 - v2), z];
+      return [top5 + (back2 - top5) * v2 + e2 * sag, H3 - (H3 - y2) * v2 - 0.111 * Math.sin(Math.PI * u) * (1 - v2), z];
     };
     const cord2 = 0.029;
     net.grid(lod === 2 ? 18 : 8, lod ? 6 : 3, 1, cord2, (u, v2) => [...backLine(u, v2), u * 2 * w / 0.118, v2 * s31.height / 0.118]);
     net.grid(lod ? 12 : 6, 2, 1, cord2, (u, v2) => {
       const z = (2 * u - 1) * w;
-      const y2 = H2 - 0.111 * Math.sin(Math.PI * u) * v2 - 0.059 * Math.sin(Math.PI * v2);
+      const y2 = H3 - 0.111 * Math.sin(Math.PI * u) * v2 - 0.059 * Math.sin(Math.PI * v2);
       return [x2 + (top5 - x2) * v2, y2, z, u * 2 * w / 0.118, v2 * s31.depth / 0.118];
     });
     for (let i = 0; i < 6; i++) {
@@ -50816,21 +53372,21 @@ void main(){
     }
     for (const z of [-w, w]) {
       const bottom2 = h(x2, -z), end2 = sideHeight(z);
-      bar([x2, bottom2 - 0.092, z], [x2, H2, z], 0.056);
+      bar([x2, bottom2 - 0.092, z], [x2, H3, z], 0.056);
       bar([x2, bottom2 + 0.041, z], [back2, end2, z], 0.044, alloy2);
-      bar([x2, H2 - 0.018, z], [top5, H2 - 0.016, z], 0.027, alloy2);
-      bar([top5, H2 - 0.016, z], [back2, end2, z], 0.026, cream);
+      bar([x2, H3 - 0.018, z], [top5, H3 - 0.016, z], 0.027, alloy2);
+      bar([top5, H3 - 0.016, z], [back2, end2, z], 0.026, cream);
       net.grid(lod ? 4 : 2, lod ? 6 : 3, 1, cord2, (u, v2) => {
         const foot2 = bottom2 + 0.031 + (end2 - bottom2 - 0.031) * u, l = s31.depth + (s31.back - s31.depth) * v2;
         const bow = 0.042 * Math.sin(u * Math.PI) * Math.sin(v2 * Math.PI);
-        return [x2 + e2 * u * l, H2 + (foot2 - H2) * v2, z + Math.sign(z) * bow, u * l / 0.118, v2 * s31.height / 0.118];
+        return [x2 + e2 * u * l, H3 + (foot2 - H3) * v2, z + Math.sign(z) * bow, u * l / 0.118, v2 * s31.height / 0.118];
       });
       if (lod) {
-        bar([x2, H2 - 0.492, z], [x2 + 0.551 * e2 * s31.depth, H2 - 0.04, z], 0.023, zinc3);
+        bar([x2, H3 - 0.492, z], [x2 + 0.551 * e2 * s31.depth, H3 - 0.04, z], 0.023, zinc3);
         bar([x2, bottom2 + 0.04, z], [x2 + e2 * 0.263, bottom2 + 0.04, z], 0.054, steel4);
-        t.collar(cream, x2, H2 - 0.194, z, 0.059, 0.119, 0.347, 9);
+        t.collar(cream, x2, H3 - 0.194, z, 0.059, 0.119, 0.347, 9);
         if (lod === 2) {
-          for (let i = 0; i < 8; i++) t.collar(zinc3, x2, H2 - 0.33 - 0.18 * i, z, 0.058, 0.015, 0.62, 9);
+          for (let i = 0; i < 8; i++) t.collar(zinc3, x2, H3 - 0.33 - 0.18 * i, z, 0.058, 0.015, 0.62, 9);
           t.dial(iron3, back2 - e2 * 0.2, end2 + 0.049, z - 0.042, 0.092, 0.084, 0.21);
           t.dial(zinc3, back2 - e2 * 0.2, end2 + 0.049, z - 0.045, 0.048, 0.09, 0.63);
         }
@@ -50850,25 +53406,25 @@ void main(){
       ]);
     }
   }
-  function gridiron(t, net, q, s31, h, e2, lod, paint7) {
-    const x2 = e2 * s31.line, p = e2 * s31.base, w = s31.wing, y2 = h(p, 0), H2 = h(x2, 0) + s31.height;
+  function gridiron(t, net, q, s31, h, e2, lod, paint8) {
+    const x2 = e2 * s31.line, p = e2 * s31.base, w = s31.wing, y2 = h(p, 0), H3 = h(x2, 0) + s31.height;
     const n6 = lod === 2 ? 14 : lod ? 9 : 6;
-    t.collar(yellow3, p, y2 - 0.24, 0, 0.123, H2 - y2 - 0.701, 0.463, n6);
-    t.tube(yellow3, [p, H2 - 0.975, 0], [p, H2, 0], [x2 + e2 * 0.489, H2, 0], 0.121, 0.441, n6, lod ? 9 : 5);
-    t.link(yellow3, [x2 + e2 * 0.525, H2, 0], [x2, H2, 0], 0.12, 0.45, n6);
-    t.link(yellow3, [x2, H2, -w - 0.051], [x2, H2, w + 0.051], 0.074, 0.45, n6);
-    t.collar(paint7, p, y2 - 0.03, 0, 0.201, 1.95, 0.18, n6);
+    t.collar(yellow3, p, y2 - 0.24, 0, 0.123, H3 - y2 - 0.701, 0.463, n6);
+    t.tube(yellow3, [p, H3 - 0.975, 0], [p, H3, 0], [x2 + e2 * 0.489, H3, 0], 0.121, 0.441, n6, lod ? 9 : 5);
+    t.link(yellow3, [x2 + e2 * 0.525, H3, 0], [x2, H3, 0], 0.12, 0.45, n6);
+    t.link(yellow3, [x2, H3, -w - 0.051], [x2, H3, w + 0.051], 0.074, 0.45, n6);
+    t.collar(paint8, p, y2 - 0.03, 0, 0.201, 1.95, 0.18, n6);
     if (lod) {
       bolts(t, p, y2, 0, 0.245);
-      for (const dy3 of [0.14, 1.71, 1.831]) t.collar(white5, p, y2 + dy3, 0, 0.204, 0.047, 0.19, n6);
+      for (const dy3 of [0.14, 1.71, 1.831]) t.collar(white6, p, y2 + dy3, 0, 0.204, 0.047, 0.19, n6);
       t.collar(iron3, p, y2 + 1.918, 0, 0.207, 0.052, 0.23, n6, 0.156);
-      t.collar(zinc3, p, H2 - 0.997, 0, 0.131, 0.114, 0.67, n6);
+      t.collar(zinc3, p, H3 - 0.997, 0, 0.131, 0.114, 0.67, n6);
     }
     for (const z of [-w, w]) {
-      const ztop = H2 + 5.683;
-      t.collar(yellow3, x2, H2, z, 0.05, ztop - H2, 0.443, n6, 0.041);
+      const ztop = H3 + 5.683;
+      t.collar(yellow3, x2, H3, z, 0.05, ztop - H3, 0.443, n6, 0.041);
       if (lod) {
-        t.collar(yellow3, x2, H2 - 0.048, z, 0.064, 0.257, 0.515, n6);
+        t.collar(yellow3, x2, H3 - 0.048, z, 0.064, 0.257, 0.515, n6);
         t.collar(zinc3, x2, ztop - 0.05, z, 0.045, 0.05, 0.65, 9);
         net.grid(8, 1, 5, 0, (u, v2) => [
           x2 + e2 * (0.039 + u * 0.706),
@@ -50883,7 +53439,7 @@ void main(){
       const p2 = e2 * end2, b3 = h(p2, -z), dz = z + Math.sign(z) * 0.067;
       t.block(red4, p2, b3 + 0.21, dz, 0.102, 0.487, 0.102, 0.097);
       t.block(black6, p2, b3 + 0.015, dz, 0.127, 0.057, 0.127, 0.14);
-      t.block(white5, p2, b3 + 0.392, dz, 0.104, 0.019, 0.104, 0.147);
+      t.block(white6, p2, b3 + 0.392, dz, 0.104, 0.019, 0.104, 0.147);
     }
   }
   function finishKey(q) {
@@ -50892,15 +53448,15 @@ void main(){
   }
   function courtModel(q, lod, ground) {
     const t = new Stock(), net = new Fabric(), s31 = equipment(q), k = finishKey(q);
-    const paint7 = [navy3, green, 8135464, 2113908, 3746134][k % 5];
+    const paint8 = [navy3, green2, 8135464, 2113908, 3746134][k % 5];
     if (q.sport === BASKETBALL) {
       const glass5 = k % 3 === 0;
-      for (const e2 of s31.ends) hoop(t, net, e2, s31, ground, lod, glass5, paint7);
+      for (const e2 of s31.ends) hoop(t, net, e2, s31, ground, lod, glass5, paint8);
     } else if (q.sport === SOCCER) {
       for (const e2 of sides) soccer(t, net, q, s31, ground, e2, lod);
       if (byPool(q)) poolRails(t, net, ground, lod);
     } else if (q.sport === FOOTBALL) {
-      for (const e2 of sides) gridiron(t, net, q, s31, ground, e2, lod, paint7);
+      for (const e2 of sides) gridiron(t, net, q, s31, ground, e2, lod, paint8);
     } else racquet(t, net, q, s31, ground, lod);
     return { solid: t.finish(), fabric: net.finish() };
   }
@@ -51901,7 +54457,7 @@ void main(){
     return t * t * (3 - 2 * t);
   };
   var sq = (x2) => x2 * x2;
-  var tau6 = 2 * Math.PI;
+  var tau8 = 2 * Math.PI;
   var FLEET_COUNT = 4;
   var FLEET_RADIUS = 54;
   function fleetIndex(tall, h) {
@@ -51916,8 +54472,8 @@ void main(){
     const lenses2 = [];
     const { pos, nor, mat, poly, surface: surface3 } = panelKit(lenses2);
     const sedan = style2 === 0, sport = style2 === 1, wagon = style2 === 2, truck = style2 === 3, tall = !!(style2 & 1);
-    const up9 = [0, 1, 0], down = [0, -1, 0];
-    const L2 = tall ? 2.29 : 2.31, W5 = tall ? 0.935 : 0.91, H2 = tall ? 1.09 : 0.955;
+    const up10 = [0, 1, 0], down = [0, -1, 0];
+    const L2 = tall ? 2.29 : 2.31, W6 = tall ? 0.935 : 0.91, H3 = tall ? 1.09 : 0.955;
     const wheel4 = tall ? { zf: -1.38, zr: 1.36, r: 0.36, x: 0.8, w: 0.24, arch: 0.433 } : { zf: -1.4, zr: 1.36, r: 0.33, x: 0.775, w: 0.23, arch: 0.402 };
     const { zf: zf2, zr: zr2, r, arch: arch3 } = wheel4;
     const high = [1.44, 1.66, 1.503, 1.723][style2];
@@ -51926,41 +54482,41 @@ void main(){
     const hatch = sedan ? 0.786 : sport ? 1.604 : wagon ? 1.476 : 0.721;
     const stop2 = sedan ? 1.612 : sport ? 2.155 : wagon ? 2.07 : 0.914;
     const bPillar = tall ? 0.26 : 0.4;
-    const waist2 = curve2([
-      [-L2, H2 - (truck ? 0.173 : 0.24)],
-      [-2.16, H2 - 0.156],
-      [-1.924, H2 - 0.09],
-      [start2, H2 - 0.044],
-      [0.3, H2],
-      [1.61, H2 + 0.044],
-      [2.11, H2 + 0.04],
-      [L2, H2 + 5e-3]
+    const waist2 = curve3([
+      [-L2, H3 - (truck ? 0.173 : 0.24)],
+      [-2.16, H3 - 0.156],
+      [-1.924, H3 - 0.09],
+      [start2, H3 - 0.044],
+      [0.3, H3],
+      [1.61, H3 + 0.044],
+      [2.11, H3 + 0.04],
+      [L2, H3 + 5e-3]
     ]);
-    const extent = curve2([
-      [-L2, W5 - (truck ? 0.102 : 0.159)],
-      [-L2 + 0.13, W5 - 0.065],
-      [-1.96, W5 - 0.017],
-      [zf2, W5 + 0.01],
-      [-0.64, W5 - 3e-3],
-      [0.18, W5],
-      [zr2, W5 + 0.013],
-      [2.002, W5 - 0.012],
-      [L2 - 0.106, W5 - 0.044],
-      [L2, W5 - 0.126]
+    const extent = curve3([
+      [-L2, W6 - (truck ? 0.102 : 0.159)],
+      [-L2 + 0.13, W6 - 0.065],
+      [-1.96, W6 - 0.017],
+      [zf2, W6 + 0.01],
+      [-0.64, W6 - 3e-3],
+      [0.18, W6],
+      [zr2, W6 + 0.013],
+      [2.002, W6 - 0.012],
+      [L2 - 0.106, W6 - 0.044],
+      [L2, W6 - 0.126]
     ]);
-    const nose2 = curve2([[-L2, waist2(-L2) + 0.067], [-L2 + 0.147, H2 - 0.063], [-1.57, H2 - 0.027], [start2, H2 + 8e-3]]);
-    const cab2 = curve2([
-      [start2, H2 + 8e-3],
+    const nose2 = curve3([[-L2, waist2(-L2) + 0.067], [-L2 + 0.147, H3 - 0.063], [-1.57, H3 - 0.027], [start2, H3 + 8e-3]]);
+    const cab2 = curve3([
+      [start2, H3 + 8e-3],
       [wind2 - 0.068, high - 0.066],
       [wind2 + 0.144, high - 0.012],
       [0.427, high],
       [hatch, high - 0.028],
-      [stop2, H2 + 0.093]
+      [stop2, H3 + 0.093]
     ]);
     const bottom2 = (z) => (truck ? 0.245 : tall ? 0.223 : 0.172) + 0.051 * smooth4((Math.abs(z) - 1.875) / 0.43);
     const belly = (z) => Math.min(Math.abs(z - zf2), Math.abs(z - zr2));
     const foot2 = (z) => belly(z) < arch3 ? r + Math.sqrt(Math.max(0, sq(arch3) - sq(belly(z)))) : bottom2(z);
-    const trunk3 = curve2([[stop2, H2 + 0.093], [mix4(stop2, L2, 0.69), H2 + 0.082], [L2, H2 + 0.042]]);
+    const trunk3 = curve3([[stop2, H3 + 0.093], [mix4(stop2, L2, 0.69), H3 + 0.082], [L2, H3 + 0.042]]);
     const crown3 = (z) => z < start2 ? nose2(z) : z > stop2 ? trunk3(z) : cab2(z);
     const paneK = (z) => smooth4((z - start2) / (wind2 - start2)) * smooth4((stop2 - z) / (stop2 - hatch));
     const inset2 = (z) => extent(z) - 0.138 - (truck ? 0.076 : sedan ? 0.154 : 0.115) * paneK(z);
@@ -52008,7 +54564,7 @@ void main(){
         U.length - 1,
         cuts[k + 1] - j02,
         (u, v2, i, j) => hood(U[i], Z2[j02 + j]),
-        up9,
+        up10,
         (u, v2, i, j) => {
           const z = (Z2[j02 + j] + Z2[j02 + j + 1]) * 0.5;
           if (k !== 1 || z > wind2 && z < hatch) return truck && k === 2 ? CLAD2 : PAINT3;
@@ -52061,7 +54617,7 @@ void main(){
           const p = rail2(u, 1);
           p[0] -= v2 * s31 * 0.041;
           return p;
-        }, up9, truck ? CLAD2 : HUB2);
+        }, up10, truck ? CLAD2 : HUB2);
       }
       for (const h of truck ? [0.108] : [tall ? 0.108 : 0.241, tall ? 0.926 : 0.945]) {
         surface3(4, 2, (u, v2) => {
@@ -52069,22 +54625,22 @@ void main(){
           return flankAt(y2, z, 9e-3 + 0.018 * Math.sin(u * Math.PI));
         }, out, (u, v2) => v2 < 0.5 ? DARK2 : truck ? CLAD2 : HUB2);
       }
-      const at6 = (a2, f3, k) => {
+      const at8 = (a2, f3, k) => {
         const h = f3 * Math.cos(a2);
-        return [s31 * (W5 + 0.068 + h * 0.114), H2 + 0.045 + 0.066 * f3 * Math.sin(a2) + 0.014 * h, start2 + 0.306 + 0.053 * h + k];
+        return [s31 * (W6 + 0.068 + h * 0.114), H3 + 0.045 + 0.066 * f3 * Math.sin(a2) + 0.014 * h, start2 + 0.306 + 0.053 * h + k];
       };
       surface3(
         10,
         4,
-        (u, v2, i, j) => at6(tau6 * u, ...[[0, -0.092], [0.87, -0.043], [1, 0.036], [0.87, 0.041], [0, 0.033]][j]),
-        (u, v2) => [s31 * Math.cos(tau6 * u), Math.sin(tau6 * u), v2 < 0.42 ? -1 : 1],
+        (u, v2, i, j) => at8(tau8 * u, ...[[0, -0.092], [0.87, -0.043], [1, 0.036], [0.87, 0.041], [0, 0.033]][j]),
+        (u, v2) => [s31 * Math.cos(tau8 * u), Math.sin(tau8 * u), v2 < 0.42 ? -1 : 1],
         (u, v2, i, j) => j === 3 ? GLASS2 : j === 2 || u > 0.5 ? CLAD2 : PAINT3
       );
       poly([
-        [s31 * (W5 - 0.1), H2 - 0.054, start2 + 0.263],
-        [s31 * (W5 + 0.046), H2 + 0.063, start2 + 0.32],
-        [s31 * (W5 + 0.03), H2 + 0.017, start2 + 0.377],
-        [s31 * (W5 - 0.09), H2 - 0.066, start2 + 0.38]
+        [s31 * (W6 - 0.1), H3 - 0.054, start2 + 0.263],
+        [s31 * (W6 + 0.046), H3 + 0.063, start2 + 0.32],
+        [s31 * (W6 + 0.03), H3 + 0.017, start2 + 0.377],
+        [s31 * (W6 - 0.09), H3 - 0.066, start2 + 0.38]
       ], out, DARK2);
     }
     surface3(last, 1, (u, v2, i) => [1.112 * v2 - 0.556, bottom2(Z2[i]), Z2[i]], down, DARK2);
@@ -52196,8 +54752,8 @@ void main(){
             surface3(
               10,
               3,
-              (u, v2, i, j) => port3(tau6 * u, ...[[1, 0.011], [0.964, 0.047], [0.75, 0.051], [0, 0.018]][j]),
-              (u, v2) => [s31 * Math.cos(tau6 * u), Math.sin(tau6 * u), 1],
+              (u, v2, i, j) => port3(tau8 * u, ...[[1, 0.011], [0.964, 0.047], [0.75, 0.051], [0, 0.018]][j]),
+              (u, v2) => [s31 * Math.cos(tau8 * u), Math.sin(tau8 * u), 1],
               (u, v2) => v2 > 0.61 ? DARK2 : HUB2
             );
             strip(s31 * 0.307, s31 * 0.384, b3 - 0.226, 0.019, 0.012, HUB2, 2);
@@ -52224,13 +54780,13 @@ void main(){
     if (!truck) {
       const pin = sedan ? 0.526 : hatch - 0.212;
       surface3(7, 3, (u, v2) => {
-        const z = pin + 0.089 * v2 + 0.107 * (1 - v2) * Math.sin(u * tau6);
-        return [0.028 * (1 - v2) * Math.cos(u * tau6), crown3(z) + 0.087 * v2 - 6e-3, z];
-      }, (u, v2) => [Math.cos(tau6 * u), 0.4, Math.sin(tau6 * u)], CLAD2);
+        const z = pin + 0.089 * v2 + 0.107 * (1 - v2) * Math.sin(u * tau8);
+        return [0.028 * (1 - v2) * Math.cos(u * tau8), crown3(z) + 0.087 * v2 - 6e-3, z];
+      }, (u, v2) => [Math.cos(tau8 * u), 0.4, Math.sin(tau8 * u)], CLAD2);
     }
     for (let i = 0; i < mat.length; i++) if (mat[i] === PAINT3) {
       const k = 3 * i, x2 = pos[k], y2 = pos[k + 1], z = pos[k + 2];
-      const across2 = sat2((Math.abs(x2) - W5 + 0.361) / 0.316);
+      const across2 = sat2((Math.abs(x2) - W6 + 0.361) / 0.316);
       const along4 = sat2((Math.abs(z) - L2 + 0.31) / 0.311);
       if (across2 * along4 === 0 || y2 > waist2(z) + 0.02 || Math.abs(nor[k + 1]) > 0.79) continue;
       const t = smooth4((across2 - along4 + 0.58) / 1.19);
@@ -52259,8 +54815,8 @@ void main(){
       surface3(
         20,
         profile3.length - 1,
-        (u, v2, i, j) => roll(tau6 * u, ...profile3[j]),
-        (u, v2) => [s31 * (2 * v2 - 0.5), Math.cos(tau6 * u), Math.sin(tau6 * u)],
+        (u, v2, i, j) => roll(tau8 * u, ...profile3[j]),
+        (u, v2) => [s31 * (2 * v2 - 0.5), Math.cos(tau8 * u), Math.sin(tau8 * u)],
         (u, v2, i, j) => materials3[j]
       );
     }
@@ -52350,14 +54906,14 @@ void main(){
   };
 
   // src/motor_trim.js
-  var tau7 = 2 * Math.PI;
+  var tau9 = 2 * Math.PI;
   var add2 = (a2, b3, k = 1) => a2.map((x2, i) => x2 + k * b3[i]);
   var minus = (a2, b3) => add2(a2, b3, -1);
   var unit2 = (v2) => {
     const m2 = 1 / (Math.hypot(...v2) || 1);
     return v2.map((x2) => m2 * x2);
   };
-  var cross2 = ([x2, y2, z], [a2, b3, c3]) => [y2 * c3 - z * b3, z * a2 - x2 * c3, x2 * b3 - y2 * a2];
+  var cross3 = ([x2, y2, z], [a2, b3, c3]) => [y2 * c3 - z * b3, z * a2 - x2 * c3, x2 * b3 - y2 * a2];
   var signed = (x2, p) => Math.sign(x2) * Math.pow(Math.abs(x2), p);
   var Mould = class {
     constructor() {
@@ -52374,16 +54930,16 @@ void main(){
       this.tags.push(id4, tone2, this.side, this.rig);
     }
     rows(rings, id4, n6 = 12, round = 1, tilt = 0) {
-      const at6 = (j, i) => {
-        const [x2, y2, z, w, l] = rings[j], u = tau7 * i / n6;
+      const at8 = (j, i) => {
+        const [x2, y2, z, w, l] = rings[j], u = tau9 * i / n6;
         return [x2 + w * signed(Math.cos(u), round), y2, z + l * signed(Math.sin(u), round)];
       };
       const start2 = this.tags.length / 4;
       for (let j = 0; j < rings.length; j++) for (let i = 0; i < n6; i++) {
-        const p = at6(j, i);
-        const tangent2 = minus(at6(j, i + 1), at6(j, i - 1));
-        const longitudinal = minus(at6(Math.min(rings.length - 1, j + 1), i), at6(Math.max(0, j - 1), i));
-        const normal5 = unit2(cross2(longitudinal, tangent2));
+        const p = at8(j, i);
+        const tangent2 = minus(at8(j, i + 1), at8(j, i - 1));
+        const longitudinal = minus(at8(Math.min(rings.length - 1, j + 1), i), at8(Math.max(0, j - 1), i));
+        const normal5 = unit2(cross3(longitudinal, tangent2));
         const depth2 = rings[j][5] ?? 1;
         const lift = (p[2] - rings[j][2]) * tilt;
         this.vertex([p[0], p[1] + lift, p[2]], unit2([normal5[0], normal5[1], normal5[2] - tilt * normal5[1]]), id4, depth2);
@@ -52414,11 +54970,11 @@ void main(){
       for (let j = 0; j < points2.length; j++) {
         const axis2 = unit2(minus(points2[Math.min(j + 1, points2.length - 1)], points2[Math.max(j - 1, 0)]));
         if (!x2) x2 = Math.abs(axis2[2]) > 0.87 ? [0, 1, 0] : [0, 0, 1];
-        const y2 = unit2(cross2(x2, axis2));
-        x2 = unit2(cross2(axis2, y2));
+        const y2 = unit2(cross3(x2, axis2));
+        x2 = unit2(cross3(axis2, y2));
         const radius5 = Array.isArray(r) ? r[j] : r;
         for (let i = 0; i < n6; i++) {
-          const u = tau7 * i / n6;
+          const u = tau9 * i / n6;
           const e2 = add2(x2.map((a2) => a2 * Math.cos(u)), y2, ratio * Math.sin(u));
           this.vertex(add2(points2[j], e2, radius5), unit2(e2), id4, 0.84 + 0.15 * e2[1]);
         }
@@ -52427,7 +54983,7 @@ void main(){
     }
     // One side of the pressed lining, wound toward the cabin.
     panel(a2, b3, c3, d2, id4, tone2 = 1) {
-      const n6 = unit2(cross2(minus(b3, a2), minus(c3, a2))), i = this.tags.length / 4;
+      const n6 = unit2(cross3(minus(b3, a2), minus(c3, a2))), i = this.tags.length / 4;
       if (Math.hypot(...n6) < 0.99) return;
       for (const pt of [a2, b3, c3, d2]) this.vertex(pt, n6, id4, tone2);
       this.index.push(i, i + 1, i + 2, i, i + 2, i + 3);
@@ -52469,7 +55025,7 @@ void main(){
   function wheel2(b3) {
     const rim4 = (phase, r) => [-0.36 + Math.cos(phase) * r, 0.877 + 0.94 * r * Math.sin(phase), -0.479 - 0.342 * r * Math.sin(phase)];
     b3.rig = 2;
-    b3.cord(Array.from({ length: 21 }, (_, k) => rim4(k * tau7 / 20, 0.178)), 0.017, 1);
+    b3.cord(Array.from({ length: 21 }, (_, k) => rim4(k * tau9 / 20, 0.178)), 0.017, 1);
     for (const a2 of [-Math.PI * 0.5, 0.1, Math.PI - 0.1]) {
       b3.cord([rim4(a2, 0.031), rim4(a2, 0.095), rim4(a2, 0.176)], [0.041, 0.032, 0.025], 1, 6, 0.69);
       b3.cord([add2(rim4(a2, 0.059), [0, 0, 0.021]), add2(rim4(a2, 0.142), [0, 0, 0.02])], 8e-3, 4, 4);
@@ -52549,11 +55105,11 @@ void main(){
     for (const s31 of [-1, 1]) {
       b3.pad(x2 + s31 * 0.091, 1.149, -5e-3, 0.013, 0.032, 0.018, 9, 0.85, 2e-3, 7);
       b3.cord([[x2 + s31 * 0.079, 1.184, -0.047], [x2 + s31 * 0.084, 1.235, -0.051], [x2 + s31 * 0.061, 1.28, -0.09]], [9e-3, 0.018, 0.024], 8);
-      const at6 = (a2, y2, z) => [x2 + s31 * a2, y2, z];
-      b3.cord([at6(0.014, 1.19, -0.124), at6(0.044, 1.194, -0.117), at6(0.064, 1.186, -0.104)], 46e-4, 8, 4);
-      b3.cord([at6(0.021, 1.17, -0.125), at6(0.037, 1.173, -0.12), at6(0.054, 1.169, -0.111)], 38e-4, 13, 4);
+      const at8 = (a2, y2, z) => [x2 + s31 * a2, y2, z];
+      b3.cord([at8(0.014, 1.19, -0.124), at8(0.044, 1.194, -0.117), at8(0.064, 1.186, -0.104)], 46e-4, 8, 4);
+      b3.cord([at8(0.021, 1.17, -0.125), at8(0.037, 1.173, -0.12), at8(0.054, 1.169, -0.111)], 38e-4, 13, 4);
       b3.pad(x2 + s31 * 0.038, 1.167, -0.119, 5e-3, 6e-3, 5e-3, 13, 0.69, 0, 6);
-      b3.cord([at6(2e-3, 1.173, -0.141), at6(0.049, 1.174, -0.129), at6(0.075, 1.176, -0.108), at6(0.096, 1.171, -6e-3)], 36e-4, 12, 4);
+      b3.cord([at8(2e-3, 1.173, -0.141), at8(0.049, 1.174, -0.129), at8(0.075, 1.176, -0.108), at8(0.096, 1.171, -6e-3)], 36e-4, 12, 4);
       b3.pad(x2 + s31 * 0.039, 1.163, -0.133, 0.033, 0.017, 6e-3, 12, 0.68, 4e-3, 8);
     }
     b3.cord([[x2 - 0.022, 1.112, -0.127], [x2, 1.109, -0.133], [x2 + 0.022, 1.112, -0.127]], 27e-4, 14, 5);
@@ -53042,26 +55598,26 @@ void main(){
     const table3 = cache.get(t) || index2(t);
     if (!table3) return previous;
     const { v: v2, co: co3, sn: sn4, grid: grid3 } = table3;
-    const { pos, up: up9 } = ground;
+    const { pos, up: up10 } = ground;
     const x2 = pos.x - t.center[0], y2 = pos.y - t.center[1], z = pos.z - t.center[2];
-    const cells = grid3.get(key5(x2, sn4 * y2 - co3 * z));
-    if (!cells) return previous;
+    const cells2 = grid3.get(key5(x2, sn4 * y2 - co3 * z));
+    if (!cells2) return previous;
     let hit2 = previous;
-    for (const k of cells) {
+    for (const k of cells2) {
       const dx3 = v2[k] - x2, dy3 = v2[k + 1] - y2, dz = v2[k + 2] - z;
       const ax3 = v2[k + 13] - v2[k], ay2 = v2[k + 14] - v2[k + 1], az2 = v2[k + 15] - v2[k + 2];
       const bx2 = v2[k + 26] - v2[k], by2 = v2[k + 27] - v2[k + 1], bz = v2[k + 28] - v2[k + 2];
-      const a2 = ay2 * up9.z - az2 * up9.y, b3 = by2 * up9.z - bz * up9.y;
+      const a2 = ay2 * up10.z - az2 * up10.y, b3 = by2 * up10.z - bz * up10.y;
       const det = ax3 * b3 - bx2 * a2;
       if (Math.abs(det) < 1e-8) continue;
-      const q = dy3 * up9.z - dz * up9.y;
+      const q = dy3 * up10.z - dz * up10.y;
       const u = (bx2 * q - dx3 * b3) / det, w = (dx3 * a2 - ax3 * q) / det;
       if (u < -1e-5 || w < -1e-5 || u + w > 1.00001) continue;
-      const d2 = (dy3 + ay2 * u + by2 * w) * up9.y + (dz + az2 * u + bz * w) * up9.z;
+      const d2 = (dy3 + ay2 * u + by2 * w) * up10.y + (dz + az2 * u + bz * w) * up10.z;
       if (d2 <= (hit2?.d || 4e-4) || d2 > 0.52) continue;
-      const n6 = up9.clone().set(ay2 * bz - az2 * by2, az2 * bx2 - ax3 * bz, ax3 * by2 - ay2 * bx2).normalize();
-      if (n6.dot(up9) < 0) n6.negate();
-      if (n6.dot(up9) < 0.82) continue;
+      const n6 = up10.clone().set(ay2 * bz - az2 * by2, az2 * bx2 - ax3 * bz, ax3 * by2 - ay2 * bx2).normalize();
+      if (n6.dot(up10) < 0) n6.negate();
+      if (n6.dot(up10) < 0.82) continue;
       hit2 = { d: d2, n: n6, kind: v2[k + 12] };
     }
     return hit2;
@@ -53090,120 +55646,6 @@ void main(){
     point7.paving = hit2.kind;
     return point7;
   }
-
-  // src/fall_forms.js
-  var outlines = [
-    [
-      [0, -0.32],
-      [0.22, -0.38],
-      [0.196, -0.265],
-      [0.377, -0.232],
-      [0.289, -0.107],
-      [0.493, 0.106],
-      [0.414, 0.099],
-      [0.446, 0.226],
-      [0.312, 0.193],
-      [0.282, 0.27],
-      [0.135, 0.167],
-      [0.164, 0.414],
-      [0.083, 0.37],
-      [0, 0.587]
-    ],
-    [
-      [0, -0.41],
-      [0.116, -0.394],
-      [0.183, -0.284],
-      [0.114, -0.193],
-      [0.231, -0.163],
-      [0.246, -0.075],
-      [0.122, -0.043],
-      [0.246, 0.036],
-      [0.27, 0.171],
-      [0.154, 0.142],
-      [0.212, 0.291],
-      [0.143, 0.343],
-      [0.095, 0.328],
-      [0.089, 0.44],
-      [0, 0.534]
-    ],
-    [
-      [0, -0.32],
-      [0.196, -0.27],
-      [0.296, -0.214],
-      [0.356, -0.074],
-      [0.331, 0.028],
-      [0.358, 0.065],
-      [0.287, 0.122],
-      [0.312, 0.183],
-      [0.241, 0.207],
-      [0.244, 0.26],
-      [0.124, 0.337],
-      [0.11, 0.404],
-      [0, 0.563]
-    ],
-    [[0, -0.34], [0.124, -0.302], [0.254, -0.184], [0.314, -0.061], [0.31, 0.09], [0.245, 0.237], [0.146, 0.328], [0, 0.55]],
-    // Ginkgo. A long stalk leads to a fan with a deep centre notch.
-    [
-      [0, -0.34],
-      [0.068, -0.231],
-      [0.214, -0.125],
-      [0.354, -0.065],
-      [0.468, 0.037],
-      [0.529, 0.183],
-      [0.512, 0.27],
-      [0.466, 0.306],
-      [0.432, 0.291],
-      [0.419, 0.357],
-      [0.355, 0.372],
-      [0.279, 0.42],
-      [0.248, 0.397],
-      [0.216, 0.437],
-      [0.148, 0.449],
-      [0.061, 0.445],
-      [0, 0.208]
-    ],
-    // A single locust leaflet, and the palmate blade of a plane.
-    [[0, -0.4], [0.127, -0.321], [0.186, -0.175], [0.19, 0.146], [0.124, 0.357], [0.047, 0.429], [0, 0.444]],
-    [
-      [0, -0.27],
-      [0.114, -0.302],
-      [0.24, -0.303],
-      [0.2, -0.245],
-      [0.402, -0.207],
-      [0.307, -0.117],
-      [0.53, 0.17],
-      [0.414, 0.143],
-      [0.393, 0.202],
-      [0.303, 0.135],
-      [0.208, 0.114],
-      [0.236, 0.334],
-      [0.153, 0.269],
-      [0.078, 0.392],
-      [0, 0.58]
-    ],
-    // Serrated elm, and smaller tapered blades on flowering trees.
-    [
-      [0, -0.29],
-      [0.143, -0.261],
-      [0.252, -0.18],
-      [0.267, -0.108],
-      [0.306, -0.056],
-      [0.286, 6e-3],
-      [0.314, 0.052],
-      [0.283, 0.089],
-      [0.287, 0.151],
-      [0.241, 0.181],
-      [0.231, 0.26],
-      [0.184, 0.271],
-      [0.149, 0.356],
-      [0.099, 0.375],
-      [0, 0.546]
-    ],
-    [[0, -0.338], [0.095, -0.296], [0.21, -0.175], [0.253, -0.023], [0.221, 0.15], [0.135, 0.293], [0, 0.565]]
-  ];
-  var leafSize = [0.169, 0.151, 0.105, 0.131, 0.112, 0.061, 0.181, 0.118, 0.097];
-  var leafKind = (sp, k) => k === 14 ? 4 : k === 6 ? 5 : k === 9 ? 6 : k === 8 ? 7 : k >= 10 && k <= 13 ? 8 : sp;
-  var treeGroup = (tag) => tag > 0 && tag < 0.5 ? Math.round(tag * 65536) >> 8 & 31 : 0;
 
   // src/fall_blades.js
   function fallBlade(kind) {
@@ -53328,7 +55770,7 @@ void main(){
   var span7 = ROOT / 256;
   var FLY2 = 42;
   var REST = 16;
-  var V5 = () => new C();
+  var V6 = () => new C();
   function seed(r, k) {
     return hash2(r * 1e7 | 0, k * 2371 + 9);
   }
@@ -53348,33 +55790,33 @@ void main(){
     const n6 = Math.round(Math.sqrt(p.length / 3 + 4)) - 3;
     const w = new Array(6);
     if (!rootAt(p, u, n6, x2 - i * cell7, y2 - j * cell7, cell7, w)) return null;
-    const pos = V5().fromArray(w).add(V5().fromArray(t.center));
-    const up9 = V5().set(0, -pos.y, -pos.z).normalize(), normal5 = V5().fromArray(w, 3).normalize();
-    if (normal5.dot(up9) < 0) normal5.negate();
-    if (normal5.dot(up9) < 0.74 || R - Math.hypot(pos.y, pos.z) < minHeight) return null;
-    return { pos, normal: normal5, up: up9 };
+    const pos = V6().fromArray(w).add(V6().fromArray(t.center));
+    const up10 = V6().set(0, -pos.y, -pos.z).normalize(), normal5 = V6().fromArray(w, 3).normalize();
+    if (normal5.dot(up10) < 0) normal5.negate();
+    if (normal5.dot(up10) < 0.74 || R - Math.hypot(pos.y, pos.z) < minHeight) return null;
+    return { pos, normal: normal5, up: up10 };
   }
-  var normal = V5();
-  var W = V5();
-  var T02 = V5();
-  var B = V5();
-  var P2 = V5();
-  var E = V5();
-  var wind = V5();
-  function pose(leaf2, time, cam, data, j, gain = 1, breeze = 1) {
-    const { land, source, r, size: size4 } = leaf2;
+  var normal = V6();
+  var W2 = V6();
+  var T02 = V6();
+  var B = V6();
+  var P2 = V6();
+  var E = V6();
+  var wind = V6();
+  function pose(leaf3, time, cam, data, j, gain = 1, breeze = 1) {
+    const { land, source, r, size: size4 } = leaf3;
     const a2 = r * TAU5;
     let air = 0, tilt = 0, rock = 0, spin2 = 0;
     P2.copy(land.pos);
     normal.copy(land.normal);
     if (source) {
-      const age = (time + leaf2.phase) % leaf2.period;
-      const t = Math.min(age / leaf2.duration, 1);
-      gain *= smoothstep(0, 0.35, age) * (1 - smoothstep(leaf2.period - 1.1, leaf2.period, age));
-      if (age < leaf2.duration) {
+      const age = (time + leaf3.phase) % leaf3.period;
+      const t = Math.min(age / leaf3.duration, 1);
+      gain *= smoothstep(0, 0.35, age) * (1 - smoothstep(leaf3.period - 1.1, leaf3.period, age));
+      if (age < leaf3.duration) {
         const f3 = Math.min(1, (t - 0.042 * (1 - Math.exp(-t / 0.042))) / 0.958);
         const remain = 1 - f3;
-        const h = remain * leaf2.height;
+        const h = remain * leaf3.height;
         const wave = age * (4.1 + 1.72 * r) + a2;
         air = smoothstep(0, 0.26, h);
         normal.lerp(land.up, air).normalize();
@@ -53391,7 +55833,7 @@ void main(){
         rock = air * (0.54 * Math.cos(wave * 0.81) + 0.24 * Math.cos(wave * 2.17));
         spin2 = (1 - r * 2) * TAU5 * 2 * remain + 0.8 * air * Math.sin(0.48 * wave);
       } else {
-        const u = Math.min(1, (age - leaf2.duration) / 0.29);
+        const u = Math.min(1, (age - leaf3.duration) / 0.29);
         const bump = Math.sin(u * Math.PI) * (1 - u);
         P2.addScaledVector(land.up, 0.035 * bump);
         tilt = 0.38 * bump;
@@ -53400,12 +55842,12 @@ void main(){
     }
     const yaw = a2 + spin2;
     E.set(1, 0, 0).addScaledVector(normal, -normal.x).normalize();
-    W.crossVectors(normal, E);
-    T02.copy(E).multiplyScalar(Math.cos(yaw)).addScaledVector(W, Math.sin(yaw));
+    W2.crossVectors(normal, E);
+    T02.copy(E).multiplyScalar(Math.cos(yaw)).addScaledVector(W2, Math.sin(yaw));
     B.crossVectors(normal, T02);
     T02.multiplyScalar(Math.cos(tilt)).addScaledVector(normal, Math.sin(tilt));
-    W.crossVectors(T02, B);
-    B.multiplyScalar(Math.cos(rock)).addScaledVector(W, Math.sin(rock));
+    W2.crossVectors(T02, B);
+    B.multiplyScalar(Math.cos(rock)).addScaledVector(W2, Math.sin(rock));
     P2.addScaledVector(land.normal, 27e-4);
     data[j] = P2.x - cam[0];
     data[j + 1] = P2.y - cam[1];
@@ -53413,7 +55855,7 @@ void main(){
     const d2 = data[j] ** 2 + data[j + 1] ** 2 + data[j + 2] ** 2;
     data[j + 3] = size4 * gain * smoothstep(0.032, 0.25, d2);
     T02.toArray(data, j + 4);
-    data[j + 7] = leaf2.group ? leaf2.group + Math.max(1e-4, Math.min(0.9999, leaf2.colour)) : leaf2.colour;
+    data[j + 7] = leaf3.group ? leaf3.group + Math.max(1e-4, Math.min(0.9999, leaf3.colour)) : leaf3.colour;
     B.toArray(data, j + 8);
     data[j + 11] = air;
     return air;
@@ -53423,24 +55865,24 @@ void main(){
     for (let i = 0; i < p.count; i++) {
       if (uv2.getX(i) < 0 || p.getY(i) < 1.2) continue;
       if (i > 0 && p.getX(i - 1) === p.getX(i) && p.getY(i - 1) === p.getY(i) && p.getZ(i - 1) === p.getZ(i)) continue;
-      a2.push(V5().fromBufferAttribute(p, i));
+      a2.push(V6().fromBufferAttribute(p, i));
     }
     return a2;
   }
   function sources(g, cam, picks) {
     const [x2, y2] = g.player.camMap, trees = g.terrain.scatter, list2 = [];
-    const reach3 = FLY2 + 18, rows7 = NY * 256;
+    const reach4 = FLY2 + 18, rows7 = NY * 256;
     const inRange = (mx2, my2, r) => {
       let dy3 = Math.abs(my2 - y2);
       dy3 = Math.min(dy3, NY * ROOT - dy3);
       return (mx2 - x2) ** 2 + dy3 * dy3 < r * r;
     };
     const m2 = new Ht(), world2 = new Ht();
-    for (let b3 = Math.floor((y2 - reach3) / span7); b3 <= Math.floor((y2 + reach3) / span7); b3++)
-      for (let a2 = Math.floor((x2 - reach3) / span7); a2 <= Math.floor((x2 + reach3) / span7); a2++) {
+    for (let b3 = Math.floor((y2 - reach4) / span7); b3 <= Math.floor((y2 + reach4) / span7); b3++)
+      for (let a2 = Math.floor((x2 - reach4) / span7); a2 <= Math.floor((x2 + reach4) / span7); a2++) {
         const key8 = "trees/" + a2 + "/" + (b3 + rows7) % rows7, t = trees.get(key8);
         if (!t?.show || !t.nTrees || !t.mesh) continue;
-        const origin5 = V5().fromArray(t.center);
+        const origin5 = V6().fromArray(t.center);
         for (let i = 0; i < t.nTrees; i++) {
           const sp = t.inst[4 * i + 2] - 1, r = t.inst[4 * i];
           if (sp < 0 || sp > 3 || t.inst[4 * i + 1] > 0.5 || t.inst[4 * i + 3] > 0.5) continue;
@@ -53449,7 +55891,7 @@ void main(){
           const e2 = world2.elements;
           const px3 = e2[12] + origin5.x, py2 = e2[13] + origin5.y, pz = e2[14] + origin5.z;
           const ds2 = (px3 - cam[0]) ** 2 + (py2 - cam[1]) ** 2 + (pz - cam[2]) ** 2;
-          if (ds2 > reach3 * reach3) continue;
+          if (ds2 > reach4 * reach4) continue;
           const age = shed(sp, g.U.uAutumn.value, R - Math.hypot(py2, pz), r);
           if (age < 0.015) continue;
           const group = treeGroup(t.inst[4 * i + 3]);
@@ -53514,7 +55956,7 @@ void main(){
       this.next = 0;
       this.drifting = 0;
       this.total = 0;
-      this.origin = V5();
+      this.origin = V6();
     }
     passVisibility(near2) {
       for (const [i, batch5] of this.batches.entries()) if (batch5) batch5.mesh.visible = near2 && this.counts[i] > 0;
@@ -53574,7 +56016,7 @@ void main(){
   // src/tree_mulch.js
   var TAU6 = 2 * Math.PI;
   var tone = (c3, v2) => [c3[0] * v2, c3[1] * v2, c3[2] * v2];
-  var polar = (x2, y2, a2, r, w, h) => [x2 + r * Math.cos(a2) - w * Math.sin(a2), y2 + r * Math.sin(a2) + w * Math.cos(a2), h];
+  var polar2 = (x2, y2, a2, r, w, h) => [x2 + r * Math.cos(a2) - w * Math.sin(a2), y2 + r * Math.sin(a2) + w * Math.cos(a2), h];
   function edgeStone(tri, along4, s31, t, len2, width4, h, c3) {
     const end2 = len2 * 0.5, side4 = width4 * 0.5, chamfer = Math.min(6e-3, width4 * 0.19);
     const band8 = (d2, z) => {
@@ -53592,12 +56034,12 @@ void main(){
     tri.quad(top5[0], top5[1], top5[2], top5[3], c3, 0.96, 1);
   }
   function border(tri, q, rand) {
-    const { halfL: L2, halfW: W5, style: k } = q;
+    const { halfL: L2, halfW: W6, style: k } = q;
     const width4 = k === 0 ? 0.024 : k === 2 ? 0.041 : 0.088;
     for (const along4 of [true, false]) {
-      const reach3 = along4 ? L2 + width4 : W5, out = (along4 ? W5 : L2) + width4 * 0.5;
-      const pieces3 = k === 4 ? Math.round(2 * reach3 / 0.202) : k === 1 ? 2 : 1;
-      const unit9 = reach3 * 2 / pieces3;
+      const reach4 = along4 ? L2 + width4 : W6, out = (along4 ? W6 : L2) + width4 * 0.5;
+      const pieces3 = k === 4 ? Math.round(2 * reach4 / 0.202) : k === 1 ? 2 : 1;
+      const unit9 = reach4 * 2 / pieces3;
       for (const side4 of [-1, 1]) {
         const h = k === 4 ? 0.024 : k === 1 ? 0.031 : k === 2 ? 0.013 : 8e-3;
         const col = k === 4 ? [0.184, 0.061, 0.034] : k === 1 ? [0.24, 0.233, 0.209] : k === 2 ? [0.061, 0.064, 0.06] : [0.178, 0.164, 0.142];
@@ -53606,7 +56048,7 @@ void main(){
           edgeStone(
             tri,
             along4,
-            -reach3 + (i + 0.5) * unit9,
+            -reach4 + (i + 0.5) * unit9,
             out * side4,
             unit9 - 5e-3,
             width4 - 5e-3,
@@ -53617,10 +56059,10 @@ void main(){
       }
     }
     if (k !== 2) return;
-    const hole = Math.min(W5 - 0.072, 0.205 + 0.66 * (W5 - 0.405));
+    const hole = Math.min(W6 - 0.072, 0.205 + 0.66 * (W6 - 0.405));
     for (let j = 0; j < 32; j++) {
       const a2 = j * TAU6 / 32, b3 = (j + 1) * TAU6 / 32;
-      const p = (angle4, r, h) => polar(0, 0, angle4, r, 0, h);
+      const p = (angle4, r, h) => polar2(0, 0, angle4, r, 0, h);
       const c3 = tone([0.074, 0.067, 0.055], 0.84 + 0.36 * rand());
       tri.quad(p(a2, hole, 0.011), p(a2, hole + 0.022, 0.013), p(b3, hole + 0.022, 0.013), p(b3, hole, 0.011), c3, 0.75, 1);
       tri.quad(p(a2, hole, 1e-3), p(a2, hole, 0.011), p(b3, hole, 0.011), p(b3, hole, 1e-3), c3, 0.5, 0.8);
@@ -53634,19 +56076,19 @@ void main(){
       const a2 = (k + 0.45 * rand()) * TAU6 / n6;
       const ux2 = Math.abs(Math.cos(a2)), uy2 = Math.abs(Math.sin(a2));
       const limit5 = Math.min((halfL - 0.065) / Math.max(0.01, ux2), (halfW - 0.065) / Math.max(0.01, uy2));
-      const reach3 = Math.min(limit5, radius5 * (1.96 + 1.15 * rand()));
-      if (reach3 < radius5 * 1.35) continue;
+      const reach4 = Math.min(limit5, radius5 * (1.96 + 1.15 * rand()));
+      if (reach4 < radius5 * 1.35) continue;
       const width4 = 0.33 * radius5 + 0.024 * rand(), turn3 = (rand() - 0.5) * 0.112;
       const colour = tone([0.111, 0.085, 0.061], 0.77 + 0.38 * rand());
       let prev;
       for (const t of [0, 0.18, 0.4, 0.68, 0.91, 1]) {
         const taper2 = 1 - 0.83 * t;
         const lift = radius5 * (0.37 * (1 - t) ** 3 + 0.14 * (1 - t)) - 6e-3 * t;
-        const r = radius5 * 0.67 * (1 - t) + reach3 * t, offset4 = turn3 * Math.sin(t * 4.5);
+        const r = radius5 * 0.67 * (1 - t) + reach4 * t, offset4 = turn3 * Math.sin(t * 4.5);
         const row = [];
         for (const s31 of [-1, -0.56, -0.09, 0.4, 0.77, 1]) {
           const h = lift * Math.sqrt(1 - s31 * s31) - 0.016 * s31 * s31;
-          row.push(polar(0, 0, a2, r, offset4 + width4 * taper2 * s31, h));
+          row.push(polar2(0, 0, a2, r, offset4 + width4 * taper2 * s31, h));
         }
         if (prev) for (let i = 0; i < row.length - 1; i++)
           tri.quad(prev[i], row[i], row[i + 1], prev[i + 1], colour, i === 0 ? 0.38 : 0.74, i === 4 ? 0.39 : 0.91);
@@ -53659,15 +56101,15 @@ void main(){
     for (let i = 0; i < n6; i++) {
       const a2 = (i + 0.4 * rand()) * TAU6 / n6;
       const dry = rand() < fall * 0.83;
-      const green5 = grass ? [0.108, 0.17, 0.03] : [0.052, 0.124, 0.021];
-      const c3 = tone(dry ? [0.195, 0.121, 0.035] : green5, 0.68 + 0.67 * rand());
+      const green6 = grass ? [0.108, 0.17, 0.03] : [0.052, 0.124, 0.021];
+      const c3 = tone(dry ? [0.195, 0.121, 0.035] : green6, 0.68 + 0.67 * rand());
       const len2 = size4 * (0.57 + 0.51 * rand()), w = len2 * (grass ? 0.048 : 0.188);
-      const reach3 = len2 * (grass ? 0.51 : 0.96), lift = len2 * (grass ? 0.95 : 0.54) * (0.64 + 0.41 * rand());
-      const base3 = polar(x2, y2, a2, 7e-3, 0, -4e-3);
-      const left2 = polar(x2, y2, a2, reach3 * 0.47, w, lift * 0.74);
-      const right2 = polar(x2, y2, a2, reach3 * 0.51, -w, lift * 0.81);
-      const ridge = polar(x2, y2, a2, reach3 * 0.53, 0, lift * 0.88);
-      const end2 = polar(x2, y2, a2, reach3, (rand() - 0.5) * w, lift * (grass ? 1 : 0.39 + 0.52 * rand()));
+      const reach4 = len2 * (grass ? 0.51 : 0.96), lift = len2 * (grass ? 0.95 : 0.54) * (0.64 + 0.41 * rand());
+      const base3 = polar2(x2, y2, a2, 7e-3, 0, -4e-3);
+      const left2 = polar2(x2, y2, a2, reach4 * 0.47, w, lift * 0.74);
+      const right2 = polar2(x2, y2, a2, reach4 * 0.51, -w, lift * 0.81);
+      const ridge = polar2(x2, y2, a2, reach4 * 0.53, 0, lift * 0.88);
+      const end2 = polar2(x2, y2, a2, reach4, (rand() - 0.5) * w, lift * (grass ? 1 : 0.39 + 0.52 * rand()));
       tri.face(base3, right2, ridge, c3, 0.29, 0.81, 1);
       tri.face(base3, ridge, left2, c3, 0.28, 1, 0.72);
       tri.face(ridge, right2, end2, c3, 1, 0.84, 1.13);
@@ -53675,22 +56117,22 @@ void main(){
     }
   }
   function scatter(tri, q, rand, fall) {
-    const { halfL: L2, halfW: W5, radius: radius5, style: style2, frame: frame5 } = q, iron9 = frame5 && style2 === 2;
+    const { halfL: L2, halfW: W6, radius: radius5, style: style2, frame: frame5 } = q, iron9 = frame5 && style2 === 2;
     const room = (x2, y2, edge9) => {
       const d2 = Math.hypot(x2, y2);
       if (d2 < radius5 * 1.12 + edge9 * 0.55) return false;
-      if (iron9) return d2 < Math.min(W5 - 0.072, 0.205 + 0.66 * (W5 - 0.405)) - edge9;
-      if (frame5) return Math.abs(x2) < L2 - edge9 && Math.abs(y2) < W5 - edge9;
-      return d2 < Math.min(L2, W5) - edge9;
+      if (iron9) return d2 < Math.min(W6 - 0.072, 0.205 + 0.66 * (W6 - 0.405)) - edge9;
+      if (frame5) return Math.abs(x2) < L2 - edge9 && Math.abs(y2) < W6 - edge9;
+      return d2 < Math.min(L2, W6) - edge9;
     };
-    const n6 = Math.min(118, Math.round(142 * L2 * W5));
+    const n6 = Math.min(118, Math.round(142 * L2 * W6));
     for (let k = 0; k < n6; k++) {
-      const x2 = (2 * rand() - 1) * L2, y2 = (2 * rand() - 1) * W5;
+      const x2 = (2 * rand() - 1) * L2, y2 = (2 * rand() - 1) * W6;
       if (!room(x2, y2, 0.037)) continue;
       const a2 = TAU6 * rand(), l = 0.012 + 0.039 * rand(), w = l * (0.096 + 0.33 * rand());
       const c3 = tone([0.136, 0.073, 0.035], 0.47 + 1.08 * rand());
       const h = 3e-3 + 8e-3 * rand();
-      const p = (r, b3, z) => polar(x2, y2, a2, r * l, b3 * w, z);
+      const p = (r, b3, z) => polar2(x2, y2, a2, r * l, b3 * w, z);
       const a02 = p(-1, -0.28, -2e-3), a1 = p(0.84, 0.03, h * 0.4), top5 = p(0.12, 0.15, h + 4e-3);
       tri.face(a02, p(-0.23, -1, 1e-3), top5, c3, 0.57, 0.81, 1.31);
       tri.face(top5, p(-0.23, -1, 1e-3), a1, c3, 1.31, 0.81, 0.7);
@@ -53701,20 +56143,20 @@ void main(){
     const count = 3 + Math.floor(5 * rand());
     for (let i = 0; i < count; i++) {
       const size4 = 0.066 + 0.094 * rand();
-      const x2 = (rand() * 2 - 1) * L2 * 0.87, y2 = (rand() * 2 - 1) * W5 * 0.88;
+      const x2 = (rand() * 2 - 1) * L2 * 0.87, y2 = (rand() * 2 - 1) * W6 * 0.88;
       if (room(x2, y2, size4 * 0.74)) rosette(tri, x2, y2, size4, rand() > 0.45, rand, fall);
     }
-    const leaves2 = 1 + Math.floor(fall * (7 + L2 * W5 * 8));
+    const leaves2 = 1 + Math.floor(fall * (7 + L2 * W6 * 8));
     const blade2 = leafKind(q.sp, q.group);
     if (blade2 > 3 && q.sp >= 4) return;
     for (let k = 0; k < leaves2; k++) {
-      const x2 = (rand() * 2 - 1) * L2, y2 = (rand() * 2 - 1) * W5;
+      const x2 = (rand() * 2 - 1) * L2, y2 = (rand() * 2 - 1) * W6;
       if (!room(x2, y2, 0.053)) continue;
-      const gold3 = blade2 === 4 || blade2 === 5 || blade2 === 2;
-      const base3 = gold3 ? [0.343, 0.215, 0.018] : q.group === 2 || q.group === 10 ? [0.252, 0.031, 0.012] : blade2 === 6 || blade2 === 1 ? [0.166, 0.073, 0.014] : [0.297, 0.091, 0.02];
+      const gold4 = blade2 === 4 || blade2 === 5 || blade2 === 2;
+      const base3 = gold4 ? [0.343, 0.215, 0.018] : q.group === 2 || q.group === 10 ? [0.252, 0.031, 0.012] : blade2 === 6 || blade2 === 1 ? [0.166, 0.073, 0.014] : [0.297, 0.091, 0.02];
       const c3 = tone(fall > 0.35 ? base3 : [0.121, 0.071, 0.029], 0.55 + 0.82 * rand());
       const a2 = TAU6 * rand(), len2 = leafSize[blade2] * (0.62 + 0.34 * rand());
-      const p = (r, b3, z) => polar(x2, y2, a2, r * len2, b3 * len2, z);
+      const p = (r, b3, z) => polar2(x2, y2, a2, r * len2, b3 * len2, z);
       const mid4 = p(-0.116, 0, 8e-3), outline3 = outlines[blade2];
       for (const side4 of [-1, 1]) {
         let last;
@@ -53745,7 +56187,7 @@ void main(){
   var LIMIT = 12;
   var MAX = LIMIT * 1650;
   var SPAN2 = 96;
-  var V6 = () => new C();
+  var V7 = () => new C();
   var paved = (k) => k === 2 || k === 5 || k === 6;
   var supported3 = (k) => k === void 0 || k === 1 || paved(k);
   var Batch2 = class {
@@ -53768,11 +56210,11 @@ void main(){
       mesh.matrixAutoUpdate = false;
       mesh.frustumCulled = false;
       t.scene.add(mesh);
-      this.a = V6();
-      this.b = V6();
-      this.c = V6();
-      this.n = V6();
-      this.d = V6();
+      this.a = V7();
+      this.b = V7();
+      this.c = V7();
+      this.n = V7();
+      this.d = V7();
     }
     face(a2, b3, c3, color, sa5 = 1, sb = 1, sc3 = 1) {
       if (this.nTris >= MAX) return;
@@ -53839,7 +56281,7 @@ void main(){
     const { x: x2, y: y2, tx: tx2, ty: ty2 } = site3;
     const center2 = probe(x2, y2);
     if (!center2 || !supported3(center2.paving) || center2.normal.dot(center2.up) < 0.96) return null;
-    const { up: up9, pos } = center2;
+    const { up: up10, pos } = center2;
     const frame5 = paved(center2.paving) && site3.style !== 3;
     const clearance2 = 0.31 + site3.band * 0.098;
     const q = { ...site3, frame: frame5, rails: frame5, kind: center2.paving ?? null };
@@ -53847,16 +56289,16 @@ void main(){
       q.halfL = q.halfW = clearance2;
       q.style = 3;
     }
-    const reach3 = q.halfL + (frame5 ? 0.09 : 0), width4 = q.halfW + (frame5 ? 0.09 : 0);
+    const reach4 = q.halfL + (frame5 ? 0.09 : 0), width4 = q.halfW + (frame5 ? 0.09 : 0);
     const profile3 = new Float32Array(9);
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
       if (!i && !j) continue;
-      const u = i * reach3, v2 = j * width4;
+      const u = i * reach4, v2 = j * width4;
       const p = probe(x2 + tx2 * u - ty2 * v2, y2 + ty2 * u + tx2 * v2);
       if (!p || !supported3(p.paving)) return null;
       if (paved(center2.paving) !== paved(p.paving) || center2.paving === void 0 !== (p.paving === void 0)) return null;
       const delta = p.pos.clone().sub(pos);
-      const z = up9.dot(delta);
+      const z = up10.dot(delta);
       if (Math.abs(z) > 0.19 * Math.hypot(u, v2) || Math.abs(center2.normal.dot(delta)) > 0.058) return null;
       profile3[3 * (j + 1) + i + 1] = z;
     }
@@ -53865,11 +56307,11 @@ void main(){
     return {
       info: q,
       project([u, v2, h], target2) {
-        const a2 = Math.min(0.99999, Math.max(-1, u / reach3)), b3 = Math.min(0.99999, Math.max(-1, v2 / width4));
+        const a2 = Math.min(0.99999, Math.max(-1, u / reach4)), b3 = Math.min(0.99999, Math.max(-1, v2 / width4));
         const i = Math.floor(a2), j = Math.floor(b3), k = (j + 1) * 3 + i + 1, r = a2 - i, s31 = b3 - j;
         const z = h + (1 - s31) * ((1 - r) * profile3[k] + r * profile3[k + 1]) + s31 * ((1 - r) * profile3[k + 3] + r * profile3[k + 4]);
         const north10 = (u * ty2 + v2 * tx2) * scale3;
-        return target2.set(rel.x + u * tx2 - v2 * ty2, rel.y + north10 * up9.z + z * up9.y, rel.z - north10 * up9.y + z * up9.z);
+        return target2.set(rel.x + u * tx2 - v2 * ty2, rel.y + north10 * up10.z + z * up10.y, rel.z - north10 * up10.y + z * up10.z);
       }
     };
   }
@@ -53885,7 +56327,7 @@ void main(){
   var TreeGarden = class {
     constructor(terrain) {
       this.t = terrain;
-      this.origin = V6();
+      this.origin = V7();
       this.count = this.tris = 0;
       this.items = [];
       this.next = 0;
@@ -53998,7 +56440,7 @@ void main(){
   }
   function fitCover(data, centre3, lid, bins2) {
     const { o, x: x2, y: y2 } = lid;
-    const z = [], pt = [0, 0, 0], last = lid.cells || [], cells = [];
+    const z = [], pt = [0, 0, 0], last = lid.cells || [], cells2 = [];
     let changed = !last.length;
     for (let i = 0; i < 9; i++) {
       const [dx3, dy3] = rim2[i], mx2 = x2 + dx3, my2 = wrapY(y2 + dy3);
@@ -54006,7 +56448,7 @@ void main(){
       const tile2 = bins2.get(a2 + 8192 * b3);
       if (!tile2) return false;
       if (last[i] !== tile2.mesh.geometry.id) changed = true;
-      cells.push(tile2.mesh.geometry.id);
+      cells2.push(tile2.mesh.geometry.id);
     }
     if (!changed) return false;
     for (let i = 0; i < 9; i++) {
@@ -54020,7 +56462,7 @@ void main(){
       if (!Number.isFinite(dz) || Math.abs(dz) > 0.167) return false;
       z.push(dz + 9e-3);
     }
-    lid.cells = cells;
+    lid.cells = cells2;
     each(o, (k, i) => data[k + 6] = -2 + z[i]);
     return true;
   }
@@ -54280,7 +56722,7 @@ void main(){
     g.restore();
   }
   function panel(g, w, style2) {
-    const [bg2, , gold3, rim4] = style2.paint;
+    const [bg2, , gold4, rim4] = style2.paint;
     g.fillStyle = bg2;
     g.fillRect(0, 0, w, 128);
     const grad = g.createLinearGradient(0, 0, 0, 128);
@@ -54294,11 +56736,11 @@ void main(){
       g.fillStyle = rim4;
       g.fillRect(0, 0, w, 3);
       g.fillRect(0, 125, w, 3);
-      g.fillStyle = gold3;
+      g.fillStyle = gold4;
       g.fillRect(0, 119, w, 4);
       return;
     }
-    g.strokeStyle = gold3;
+    g.strokeStyle = gold4;
     g.lineWidth = 2.2;
     if (style2.frame === "bead") {
       g.beginPath();
@@ -54328,14 +56770,14 @@ void main(){
       lift: ((a2 || 69) - (b3 || 0)) * 0.5
     };
   }
-  function drawBoard(g, entry, i, W5, H2) {
+  function drawBoard(g, entry, i, W6, H3) {
     const [name, width4, height2, , seed2] = entry;
     const design = boardStyle(name, seed2);
     const text3 = boardWords(name, design), span11 = 128 * width4 / height2;
     const [, ink7, accent] = design.paint;
     g.save();
-    g.translate(0, 2 * H2 * i);
-    g.scale(W5 / span11, H2 / 128);
+    g.translate(0, 2 * H3 * i);
+    g.scale(W6 / span11, H3 / 128);
     panel(g, span11, design);
     g.translate(0, 128);
     g.textAlign = "center";
@@ -54425,25 +56867,25 @@ void main(){
     return { name, text: text3, lines: lines2, span: span11, boxes: boxes2, design };
   }
   function signPlate(list2, width4 = 768) {
-    const W5 = width4, H2 = W5 / 8;
+    const W6 = width4, H3 = W6 / 8;
     const cv2 = document.createElement("canvas");
-    cv2.width = W5;
-    cv2.height = H2 * list2.length * 2;
+    cv2.width = W6;
+    cv2.height = H3 * list2.length * 2;
     const g = cv2.getContext("2d", { willReadFrequently: true });
     if (!g) return null;
-    const boards = list2.map((entry, i) => drawBoard(g, entry, i, W5, H2));
-    return { cv: cv2, g, W: W5, H: H2, boards };
+    const boards = list2.map((entry, i) => drawBoard(g, entry, i, W6, H3));
+    return { cv: cv2, g, W: W6, H: H3, boards };
   }
 
   // src/shop_returns.js
-  function traceInk(rgba, W5, H2, segment2) {
+  function traceInk(rgba, W6, H3, segment2) {
     const x2 = new Float64Array(4), y2 = new Float64Array(4);
     const f3 = (a2, b3) => (127.5 - a2) / (b3 - a2);
-    for (let row = 0; row < H2 - 1; row++) {
-      let k = row * W5 * 4 + 3, a2 = rgba[k], d2 = rgba[k + W5 * 4];
-      for (let col = 0; col < W5 - 1; col++) {
+    for (let row = 0; row < H3 - 1; row++) {
+      let k = row * W6 * 4 + 3, a2 = rgba[k], d2 = rgba[k + W6 * 4];
+      for (let col = 0; col < W6 - 1; col++) {
         k += 4;
-        const b3 = rgba[k], c3 = rgba[k + W5 * 4], A3 = a2 >= 128, B3 = b3 >= 128, C3 = c3 >= 128, D = d2 >= 128;
+        const b3 = rgba[k], c3 = rgba[k + W6 * 4], A3 = a2 >= 128, B3 = b3 >= 128, C3 = c3 >= 128, D = d2 >= 128;
         if (!(A3 === B3 && B3 === C3 && C3 === D)) {
           let n6 = 0;
           if (A3 !== B3) {
@@ -54469,7 +56911,7 @@ void main(){
             const gx3 = (b3 - a2) * (1 - q) + (c3 - d2) * q, gy2 = (d2 - a2) * (1 - p) + (c3 - b3) * p;
             const flip = (y2[t] - y2[s31]) * gx3 - (x2[t] - x2[s31]) * gy2 > 0;
             const u = flip ? t : s31, v2 = flip ? s31 : t;
-            segment2((col + 0.5 + x2[u]) / W5, (row + 0.5 + y2[u]) / H2, (col + 0.5 + x2[v2]) / W5, (row + 0.5 + y2[v2]) / H2);
+            segment2((col + 0.5 + x2[u]) / W6, (row + 0.5 + y2[u]) / H3, (col + 0.5 + x2[v2]) / W6, (row + 0.5 + y2[v2]) / H3);
           }
         }
         a2 = b3;
@@ -54489,10 +56931,10 @@ void main(){
       if (j < 0 || j >= faces3.length || h.m[4 * i] !== 30 || h.uv[2 * i] !== 0 || h.uv[2 * i + 1] !== 0) continue;
       const flip = h.w[4 * i + 3] < -0.5;
       const left2 = point7(i + (flip ? 1 : 0)), right2 = point7(i + (flip ? 0 : 1));
-      const up9 = unit9(point7(i + 1), point7(i + 2)), across2 = unit9(left2, right2);
-      const normal5 = [across2[1] * up9[2] - across2[2] * up9[1], across2[2] * up9[0] - across2[0] * up9[2], across2[0] * up9[1] - across2[1] * up9[0]];
+      const up10 = unit9(point7(i + 1), point7(i + 2)), across2 = unit9(left2, right2);
+      const normal5 = [across2[1] * up10[2] - across2[2] * up10[1], across2[2] * up10[0] - across2[0] * up10[2], across2[0] * up10[1] - across2[1] * up10[0]];
       const [, w, height2] = h.shops[j];
-      faces3[j] = { first: i, left: left2, across: across2, up: up9, normal: normal5, w, h: height2 };
+      faces3[j] = { first: i, left: left2, across: across2, up: up10, normal: normal5, w, h: height2 };
       i += 3;
     }
     return faces3;
@@ -54501,7 +56943,7 @@ void main(){
   // src/shop_trim.js
   var sRGB = (hex) => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
   var shade2 = (rgb3, k) => rgb3.map((c3) => Math.min(255, Math.round(c3 * k)));
-  var V7 = (...a2) => new C(...a2);
+  var V8 = (...a2) => new C(...a2);
   var Joinery = class {
     constructor() {
       this.p = [];
@@ -54559,16 +57001,16 @@ void main(){
         }
       }
     }
-    fixture(x2, y2, rim4, gold3) {
+    fixture(x2, y2, rim4, gold4) {
       this.bar(x2 - 0.062, y2 - 0.047, x2 + 0.062, y2 + 7e-3, 0.017, 0.064, rim4);
-      const curve4 = new Fo(V7(x2, y2 - 0.021, 0.052), V7(x2, y2 + 0.018, 0.24), V7(x2, y2 + 0.22, 0.39), V7(x2, y2 + 0.017, 0.451));
-      const g = new Zo(curve4, 9, 0.011, 6, false);
+      const curve5 = new Fo(V8(x2, y2 - 0.021, 0.052), V8(x2, y2 + 0.018, 0.24), V8(x2, y2 + 0.22, 0.39), V8(x2, y2 + 0.017, 0.451));
+      const g = new Zo(curve5, 9, 0.011, 6, false);
       const p = g.attributes.position, n6 = g.attributes.normal, q = this.p.length / 3;
       for (let k = 0; k < p.count; k++) {
         this.vertex(p.getX(k), p.getY(k), p.getZ(k), n6.getX(k), n6.getY(k), n6.getZ(k), rim4);
       }
       for (const i of g.index.array) this.ix.push(i + q);
-      const tint = shade2(rim4, 1.24), white12 = [217, 211, 181];
+      const tint = shade2(rim4, 1.24), white13 = [217, 211, 181];
       this.turn(
         x2,
         0.451,
@@ -54586,34 +57028,34 @@ void main(){
           [y2 - 0.056, 0.041],
           [y2 - 0.056, 3e-3]
         ],
-        [gold3, rim4, rim4, tint, rim4, tint, rim4, gold3, white12, white12, white12],
+        [gold4, rim4, rim4, tint, rim4, tint, rim4, gold4, white13, white13, white13],
         14
       );
       this.turn(x2, 0.451, [[y2 - 0.05, 0.026], [y2 - 0.102, 0.035], [y2 - 0.127, 0.023], [y2 - 0.134, 2e-3]], [[250, 228, 179]], 9);
     }
     frame(style2) {
       const { w, h } = this.board;
-      const rim4 = sRGB(style2.paint[3]), gold3 = sRGB(style2.paint[2]), d2 = shade2(rim4, 1.27);
+      const rim4 = sRGB(style2.paint[3]), gold4 = sRGB(style2.paint[2]), d2 = shade2(rim4, 1.27);
       const modern = style2.frame === "strip", f3 = modern ? 0.015 : Math.min(0.031, h * 0.042);
       const top5 = modern ? 0.025 : 0.042;
       this.bar(0, 0, w, f3, -2e-3, 0.021, rim4);
       this.bar(0, h - f3, w, h, -2e-3, top5, rim4);
       this.bar(0, f3, f3, h - f3, -2e-3, 0.018, d2);
       this.bar(w - f3, f3, w, h - f3, -2e-3, 0.018, d2);
-      this.bar(2e-3, h - f3 * 0.43, w - 2e-3, h - f3 * 0.21, top5 - 2e-3, top5 + 4e-3, gold3);
-      if (style2.frame === "bead") this.bar(3e-3, 5e-3, w - 3e-3, 0.012, 0.02, 0.024, gold3);
+      this.bar(2e-3, h - f3 * 0.43, w - 2e-3, h - f3 * 0.21, top5 - 2e-3, top5 + 4e-3, gold4);
+      if (style2.frame === "bead") this.bar(3e-3, 5e-3, w - 3e-3, 0.012, 0.02, 0.024, gold4);
       if (style2.lamp && h >= 0.49) {
         const n6 = w >= 4.25 ? 3 : 2;
-        for (let k = 0; k < n6; k++) this.fixture(w * (k + 0.5) / n6, h, rim4, gold3);
+        for (let k = 0; k < n6; k++) this.fixture(w * (k + 0.5) / n6, h, rim4, gold4);
       }
     }
-    type(i, design, alpha, W5, H2, rows7) {
+    type(i, design, alpha, W6, H3, rows7) {
       const { w, h } = this.board;
       const d2 = design.frame === "strip" ? 0.038 : 0.023;
       const metal5 = sRGB(design.paint[3]);
       const tint = sRGB(design.paint[2]);
       const edge9 = metal5.map((c3, k) => Math.round(0.76 * c3 + 0.24 * tint[k]));
-      traceInk(alpha, W5, H2, (x2, y2, u, v2) => this.strip(x2 * w, (1 - y2) * h, u * w, (1 - v2) * h, 8e-4, d2, edge9, 1));
+      traceInk(alpha, W6, H3, (x2, y2, u, v2) => this.strip(x2 * w, (1 - y2) * h, u * w, (1 - v2) * h, 8e-4, d2, edge9, 1));
       const top5 = (i + 0.5) / rows7, bottom2 = (i + 1) / rows7;
       const face4 = [255, 255, 255];
       this.vertex(0, 0, d2, 0, 0, 1, face4, 2, 0, bottom2);
@@ -54635,7 +57077,7 @@ void main(){
   };
   function shopTrim(h, plate3) {
     const faces3 = storeFaces(h), builder2 = new Joinery();
-    const { W: W5, H: H2, g, boards } = plate3;
+    const { W: W6, H: H3, g, boards } = plate3;
     if (!faces3.length || faces3.length !== boards.length) return null;
     for (let i = 0; i < faces3.length; i++) {
       const face4 = faces3[i];
@@ -54643,8 +57085,8 @@ void main(){
       builder2.board = face4;
       const style2 = boards[i].design;
       builder2.frame(style2);
-      const data = g.getImageData(0, H2 * (i * 2 + 1), W5, H2).data;
-      builder2.type(i, style2, data, W5, H2, faces3.length);
+      const data = g.getImageData(0, H3 * (i * 2 + 1), W6, H3).data;
+      builder2.type(i, style2, data, W6, H3, faces3.length);
     }
     return builder2.geometry();
   }
@@ -54848,7 +57290,7 @@ void main(){
 
   // src/row_leaves.js
   function rowLeafMesh(detail) {
-    const xyz4 = [], uv2 = [], n6 = [], indices = [];
+    const xyz4 = [], uv2 = [], n6 = [], indices = [], blade2 = [];
     const v2 = (x2, y2, z, s31, t, face4) => {
       xyz4.push(x2, y2, z);
       uv2.push(s31, t);
@@ -54858,6 +57300,7 @@ void main(){
     const leaves2 = detail ? 8 : 5;
     for (let i = 0; i < leaves2; i++) {
       let edge9 = function(t, side4, w) {
+        blade2.push((detail ? -1 : 1) * (i + 1));
         const d2 = extent * t * (0.65 + 0.35 * t), dh = extent * (0.65 + 0.7 * t);
         const z = lift * t - droop * t * t - 0.058 + (0.081 * Math.sin(11 * t + ph2 + side4 * 0.6) + 0.02) * Math.abs(side4) * w;
         const dz = lift - 2 * droop * t;
@@ -54896,6 +57339,7 @@ void main(){
     g.setAttribute("position", new At(xyz4, 3));
     g.setAttribute("normal", new At(n6, 3));
     g.setAttribute("uv", new At(uv2, 2));
+    g.setAttribute("aBlade", new At(blade2, 1));
     g.setIndex(indices);
     return g;
   }
@@ -54908,7 +57352,9 @@ uniform sampler2DArray uAerNear;
 uniform vec2 uAerBlock,uAer0Block;
 uniform vec4 uAerOk,uAerCol;
 uniform float uAer0Ok[16],uAutumn,uWind;
-uniform float rowReach,rowClock;
+uniform vec4 uSpring;
+uniform float rowReach,rowClock,rowDetail;
+attribute float aBlade;
 attribute float planted;
 attribute vec4 sprout;            // relative to the terrain origin, scale
 attribute vec4 variety;           // E/N metres, turn, seed
@@ -54939,13 +57385,33 @@ void main() {
   float d=length(base),seed=variety.w;
   float fade=(1.-smoothstep(.38*rowReach,rowReach*(.86+.14*seed),d))*smoothstep(0.,.52,rowClock-planted);
   if(fade<.001){ gl_Position=vec4(2.,2.,2.,1.); return; }
+  bool maize=sprout.w<0.;
+  if(maize){
+    // Swap meshes at a different radius per seed. Never draw both
+    // representations. The generic vegetables still share both tiers.
+    bool detailed=d<rowDetail*(.61+.19*seed);
+    if((aBlade<0.)!=detailed||abs(aBlade)>5.) {
+      gl_Position=vec4(2.,2.,2.,1.);
+      return;
+    }
+    if(detailed)fade=smoothstep(0.,.52,rowClock-planted);
+  }
   vec3 src=rowPhoto(variety.xy);
   // Harvested or freshly ploughed in the photographs. Break the
   // transition to living green plant by plant over a few metres.
   float green=(src.g-max(src.r,src.b))/max(.006,src.g);
   float growth=smoothstep(.024,.151,green+.049*(seed-.5));
+  if(uSpring.w>0.){
+    float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length(uCam.yz+base.yz));
+    float patchAge=day+4.*sin(variety.x*.027+variety.y*.015)+7.*(seed-.5);
+    // In a cold field, plants emerge unevenly along each furrow.
+    float first=maize?131.:119.;
+    float shoot=smoothstep(first,first+(maize?22.:31.),patchAge);
+    shoot*=maize?.87:.31;
+    growth=mix(growth,shoot*(.48+.52*growth),uSpring.w);
+  }
   if(growth<.004){ gl_Position=vec4(2.,2.,2.,1.); return; }
-  float height=sprout.w*fade*growth*(1.-.29*uAutumn);
+  float height=abs(sprout.w)*fade*growth*(1.-.29*uAutumn);
   vec3 up=vec3(0.,-normalize((uCam+base).yz)),north=vec3(0.,up.z,-up.y);
   float turn=variety.z;
   vec2 axis=vec2(cos(turn),sin(turn));
@@ -54964,15 +57430,44 @@ void main() {
   p+=gust*(wind*1.4+.26*(seed-.5))*t*t;
   float lift=position.z*(.87+.32*fract(seed*11.27)+.083*arc)+
        .12*t*t*sin(turn+position.x*7.3-position.y*9.4)+.045*t*t*wind+.039*t*curl;
+  if(maize) {
+    // Two ranks on either side of the folded central blade. Open the
+    // oldest leaves first and let them bend at their own weights. At
+    // arm's length the same blades get a folded midrib and a long tip.
+    float rank=abs(aBlade)-1.;
+    float order=mod(rank,2.)*2.-1.;
+    float stage=rank*.25;
+    float skew=.121*sin(turn+3.42*rank)+.082*curl;
+    vec2 blade=order*normalize(vec2(1.,skew));
+    vec2 crossVein=vec2(-blade.y,blade.x);
+    float bend=.75-.61*stage;
+    float longLeaf=1.-.22*stage+.073*arc;
+    float tip=t*t*(.64+.36*t);
+    float width=.067*(1.-.45*stage)*(.85+.23*fract(7.51*seed));
+    float lengthwise=t*(.17+.45*t+.38*t*t);
+    float roll=.24*t+.46*tip+.11*sin(turn+2.4*rank+4.*t);
+    float s=uv.x;
+    float side=width*s;
+    p=spin*(blade*(bend*lengthwise)+crossVein*(side*cos(roll)+.036*arc*tip));
+    p+=gust*(.78*wind+.45*(seed-.5))*tip;
+    lift=longLeaf*(t*(1.57-.38*stage)-bend*tip*1.55)-.025+
+         .049*wind*tip-.38*abs(side)-side*sin(roll);
+    float grade=1.57-.38*stage-bend*t*(1.984+1.674*t);
+    vec2 bendNormal=normalize(vec2(grade,bend*(.17+.9*t+1.14*t*t)));
+    vec2 normalXY=spin*(-blade*bendNormal.x+crossVein*(sin(roll)+.38*sign(s)));
+    vFace=normalize(vec3(normalXY.x,0.,0.)+north*normalXY.y+up*bendNormal.y);
+  }else{
+    vec2 n=spin*normal.xy+vec2(curl,arc)*.14;
+    vFace=normalize(vec3(n.x,0.,0.)+north*n.y+up*max(.16,normal.z-wind*.14*t));
+  }
   vRel=base+height*(vec3(p.x,0.,0.)+north*p.y+up*lift);
-  vec2 n=spin*normal.xy+vec2(curl,arc)*.14;
-  vFace=normalize(vec3(n.x,0.,0.)+north*n.y+up*max(.16,normal.z-wind*.14*t));
   vec3 hue=mix(vec3(.48,1.,.34),vec3(.818,1.,.51),fract(seed*17.32));
   vLeaf=mix(hue*clamp(src.g,.05,.187),clamp(src,vec3(.022),vec3(.204)),.215);
   vLeaf=mix(vLeaf,vLeaf.g*vec3(1.15,.79,.26),uAutumn*(.24+.61*seed));
   vLeaf*=(.86+.29*seed)*(.68+.55*smoothstep(0.,.75,position.z));
   vLeaf=mix(vLeaf,src,.67*smoothstep(23.,57.,d));
-  vRib=vec4(uv,seed,position.z);
+  if(uSpring.w>0.)vLeaf=mix(vLeaf,vec3(.081,.153,.023)*(.61+.54*t+.26*seed),.72*uSpring.w);
+  vRib=vec4(uv,seed,maize?lift:position.z);
   gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
 }
 `
@@ -55021,13 +57516,13 @@ void main(){
   // src/farm_rows.js
   var span8 = ROOT / 1024;
   var supported4 = (v2) => v2 >= 112 && v2 < 128 || v2 >= 208 && v2 < 224 || v2 >= 240;
-  function rowCodes(image) {
+  function rowCodes(image, maize = false) {
     const { data, width: w } = image;
     const stride8 = data.length / (w * w);
     let codes2 = null;
     for (let i = 0; i < data.length; i += stride8) {
       const c3 = data[i];
-      if (!supported4(c3)) continue;
+      if (!supported4(c3) && !(maize && c3 >= 96 && c3 < 112)) continue;
       if (!codes2) codes2 = /* @__PURE__ */ new Set();
       codes2.add(c3);
     }
@@ -55041,14 +57536,14 @@ void main(){
     const ground = new Float64Array(6), plants = [];
     for (const code2 of codes2) {
       const angle4 = (code2 & 15) * Math.PI / 16, dx3 = Math.cos(angle4), dy3 = Math.sin(angle4);
-      const vine = code2 >> 4 === 13;
-      const step8 = vine ? 3 : 0.91, length5 = vine ? 0.71 : 0.48;
+      const vine = code2 >> 4 === 13, corn = code2 >> 4 === 6;
+      const step8 = vine ? 3 : corn ? 0.76 : 0.91, length5 = vine ? 0.71 : corn ? 0.426 : 0.48;
       const u02 = -dy3 * xm + dx3 * ym, v02 = dx3 * xm + dy3 * ym;
-      const reach3 = size4 * 0.5 * (Math.abs(dx3) + Math.abs(dy3)) + 0.55;
-      const k1 = Math.floor((u02 + reach3) / step8), j1 = Math.floor((v02 + reach3) / length5);
-      for (let k = Math.ceil((u02 - reach3) / step8); k <= k1; k++) {
+      const reach4 = size4 * 0.5 * (Math.abs(dx3) + Math.abs(dy3)) + 0.55;
+      const k1 = Math.floor((u02 + reach4) / step8), j1 = Math.floor((v02 + reach4) / length5);
+      for (let k = Math.ceil((u02 - reach4) / step8); k <= k1; k++) {
         const off = hash2(k * 17 + 9, 843);
-        for (let j = Math.floor((v02 - reach3) / length5) - 1; j <= j1; j++) {
+        for (let j = Math.floor((v02 - reach4) / length5) - 1; j <= j1; j++) {
           const seed2 = hash2(k * 7 + 51, j * 5 + 11);
           if (seed2 < 0.023) continue;
           const u = k * step8 + 0.083 * (hash2(j + 51, k * 3) - 0.5);
@@ -55065,7 +57560,7 @@ void main(){
           if (r > R - 0.18 || Math.abs(yC * ground[4] + zC * ground[5]) < 0.879 * r * Math.hypot(ground[3], ground[4], ground[5])) continue;
           const vigor = vnoise(mx2 * 0.38 + 0.17, my2 * 0.38 + 0.11);
           if (vigor < 0.2 && seed2 < 0.37) continue;
-          const scale3 = vine ? 0.966 : code2 >= 240 ? 0.44 : 0.504;
+          const scale3 = corn ? -0.232 : vine ? 0.966 : code2 >= 240 ? 0.44 : 0.504;
           const h = scale3 * (0.43 + 0.57 * seed2 + 0.55 * vigor);
           plants.push(ground[0], ground[1], ground[2], h, mx2, my2, 6.2831853 * hash2(j - 81, k + 97), seed2);
         }
@@ -55079,7 +57574,7 @@ void main(){
     scene.remove(mesh);
     const g = mesh.geometry;
     g.setIndex(null);
-    for (const id4 of ["position", "normal", "uv"]) g.deleteAttribute(id4);
+    for (const id4 of ["position", "normal", "uv", "aBlade"]) g.deleteAttribute(id4);
     g.dispose();
   }
   var FieldRows = class {
@@ -55097,7 +57592,7 @@ void main(){
       this.layers = [false, true].map((inner) => ({
         shape: rowLeafMesh(inner),
         material: new Rn({
-          uniforms: { ...terrain.U, rowClock: this.clock, rowReach: { value: inner ? this.detail : this.range } },
+          uniforms: { ...terrain.U, rowClock: this.clock, rowDetail: { value: this.detail }, rowReach: { value: inner ? this.detail : this.range } },
           defines: terrain.defines,
           side: Bn,
           vertexShader: ROW_VS,
@@ -55140,7 +57635,7 @@ void main(){
       const c3 = cyl(cam[0], cam[1], cam[2], this.previous), o = this.origin;
       if (this.rebuild || Math.hypot(o[0] - c3[0], o[1] - c3[1], o[2] - c3[2]) > 1.8) {
         this.rebuild = false;
-        const edge9 = this.detail + 2.15, reach3 = edge9 * edge9;
+        const edge9 = this.detail + 2.15, reach4 = edge9 * edge9;
         o.set(c3);
         let n6 = 0;
         for (const [tile2, record2] of this.patches) {
@@ -55153,7 +57648,7 @@ void main(){
             if (x2 * x2 + y2 * y2 + z * z > (edge9 + b3.radius) ** 2) continue;
             for (let i = 0; i < a2.length; i += 8) {
               const u = a2[i] + dx3, v2 = a2[i + 1] + dy3, w = a2[i + 2] + dz;
-              if (u * u + v2 * v2 + w * w > reach3) continue;
+              if (u * u + v2 * v2 + w * w > reach4) continue;
               if (!target2) {
                 const { shape, material: material2 } = this.layers[1];
                 const g = new gl();
@@ -55201,6 +57696,17 @@ void main(){
       const active = U.uSunCol.value.x > 0.06 && U.uWinter.value < 0.5 && !(t.staging && !t.hidden) && z - game2.groundUnderCam < this.range + 19;
       const now2 = performance.now() * 1e-3;
       this.clock.value = now2;
+      const maize = !!U.uSpring?.value.w && U.uSpring.value.x >= 130;
+      if (maize !== this.maize) {
+        for (const [c3, q] of this.patches) {
+          c3.mesh.material.uniforms.uRowStand.value.set(0, 0);
+          for (const p of q.parts) if (p?.outer) disposePatch(p.outer, t.scene);
+        }
+        this.patches.clear();
+        this.checked = /* @__PURE__ */ new WeakMap();
+        this.maize = maize;
+        this.rebuild = true;
+      }
       const work = [];
       if (active) for (const c3 of t.drawn) {
         if (c3.level !== 10 || !c3.lcTex || c3.sea || c3.mesh.material.uniforms.uMorph.value.z > 1e-3) continue;
@@ -55208,7 +57714,7 @@ void main(){
         if (u * u + v2 * v2 > (this.range + 45) ** 2) continue;
         let codes2 = this.checked.get(c3);
         if (codes2 === void 0) {
-          codes2 = rowCodes(c3.lcTex.image);
+          codes2 = rowCodes(c3.lcTex.image, maize);
           this.checked.set(c3, codes2);
         }
         if (!codes2) continue;
@@ -55270,7 +57776,7 @@ void main(){
   var RUSH = 2;
   var PICKEREL = 3;
   var ROCK = 4;
-  var tau8 = 2 * Math.PI;
+  var tau10 = 2 * Math.PI;
   var { cos: cos2, sin: sin2 } = Math;
   function builder() {
     const pos = [], part = [], index4 = [];
@@ -55290,7 +57796,7 @@ void main(){
       for (const [z, r] of steps3) {
         const next = [];
         for (let i = 0; i < sides5; i++) {
-          const a2 = tau8 * i / sides5 + seed2;
+          const a2 = tau10 * i / sides5 + seed2;
           next.push(vertex4(x2 + dx3 * z + cos2(a2) * r, y2 + dy3 * z + sin2(a2) * r, z, kind, cos2(a2), z, seed2));
         }
         if (last) join3(last, next, true);
@@ -55315,7 +57821,7 @@ void main(){
     for (const r of compact ? [1] : [0.66, 1]) {
       const row = [];
       for (let i = 0; i <= n6; i++) {
-        const a2 = 0.061 + 0.051 * r + (tau8 - 0.122 - 0.102 * r) * i / n6;
+        const a2 = 0.061 + 0.051 * r + (tau10 - 0.122 - 0.102 * r) * i / n6;
         const end2 = Math.min(i, n6 - i);
         const h = r * (1 - 0.213 / (1 + end2 * end2 * 3.6) + 0.031 * sin2(a2 * 6 + 0.47) + 0.013 * cos2(10 * a2));
         const x2 = h * cos2(a2), y2 = h * sin2(a2);
@@ -55332,15 +57838,15 @@ void main(){
     const { vertex: vertex4, join: join3, stem, finish: finish2 } = builder();
     stem(0, 0, 0, 0, [[-0.35, 0.082], [0.09, 0.23], [0.17, 0.24]], 3, 0.48, 6);
     let phase = 0.16;
-    for (const [count, reach3, lift, wide, tone2] of [[9, 1, 0.35, 0.216, 0], [8, 0.865, 0.63, 0.198, 0.36], [7, 0.68, 0.779, 0.164, 0.64], [6, 0.48, 0.804, 0.139, 0.84]]) {
+    for (const [count, reach4, lift, wide, tone2] of [[9, 1, 0.35, 0.216, 0], [8, 0.865, 0.63, 0.198, 0.36], [7, 0.68, 0.779, 0.164, 0.64], [6, 0.48, 0.804, 0.139, 0.84]]) {
       const n6 = compact ? count - 2 : count;
       for (let j = 0; j < n6; j++) {
-        const a2 = phase + tau8 * j / n6 + 0.042 * sin2(j * 27);
+        const a2 = phase + tau10 * j / n6 + 0.042 * sin2(j * 27);
         const c3 = cos2(a2), s31 = sin2(a2), scale3 = 1 + 0.057 * sin2(3 * a2 + tone2);
         let last;
         for (const t of compact ? [0, 0.54, 1] : [0, 0.31, 0.62, 0.84, 1]) {
           const width4 = wide * (0.055 + 0.95 * Math.pow(Math.max(0, sin2(Math.PI * t)), 0.68));
-          const r = 0.073 + scale3 * (reach3 - 0.073) * t * (0.94 + 0.06 * t);
+          const r = 0.073 + scale3 * (reach4 - 0.073) * t * (0.94 + 0.06 * t);
           const next = [];
           for (const h of compact ? [-1, 1] : [-1, 0, 1]) {
             const v2 = h * width4 + 0.051 * t * t * cos2(2 * a2);
@@ -55426,7 +57932,7 @@ void main(){
     for (const [r, h] of [[0.69, -0.52], [1, -0.054], [0.89, 0.27], [0.55, 0.52], [3e-3, 0.59]]) {
       const next = [];
       for (let j = 0; j < n6; j++) {
-        const a2 = tau8 * j / n6 + (h + 0.15) * 0.13;
+        const a2 = tau10 * j / n6 + (h + 0.15) * 0.13;
         const radius5 = r * (0.875 + 0.231 * hash2(j, 81));
         const x2 = radius5 * cos2(a2) - 0.16 * h, y2 = 0.81 * radius5 * sin2(a2);
         next.push(vertex4(x2, y2, h + 0.12 * x2 + 0.094 * y2 + 0.085 * r * sin2(5 * a2), 8, x2, y2, h));
@@ -55462,7 +57968,7 @@ void main(){
       if (y2[0] !== 0 || y2[rows5] !== count) malformed();
       const pairs = new Uint16Array(data, 4 * p, 2 * count);
       p += count;
-      const cells = new Uint8Array(data, 4 * p, size4);
+      const cells2 = new Uint8Array(data, 4 * p, size4);
       p += Math.ceil(size4 / 4);
       const start2 = new Uint32Array(count);
       let n6 = 0;
@@ -55479,7 +57985,7 @@ void main(){
         if ((r & 511) === 511) yield;
       }
       if (n6 !== size4) malformed();
-      layers.push({ y: y2, pairs, cells, start: start2 });
+      layers.push({ y: y2, pairs, cells: cells2, start: start2 });
     }
     if (p !== a2.length) malformed();
     return new PondGrid(layers);
@@ -55497,7 +58003,7 @@ void main(){
       const n6 = Math.ceil(width4 / pitch) + 3 + 2 * pad3;
       let field2 = null;
       for (let k = 0; k < 2; k++) {
-        const { y: y2, pairs, cells, start: start2 } = this.layers[k];
+        const { y: y2, pairs, cells: cells2, start: start2 } = this.layers[k];
         for (let j = Math.max(0, j02); j < Math.min(rows5, j02 + n6); j++) {
           let lo3 = y2[j], hi3 = y2[j + 1];
           while (lo3 < hi3) {
@@ -55510,7 +58016,7 @@ void main(){
             if (x2 >= i0 + n6) break;
             const end2 = Math.min(x2 + pairs[2 * r + 1], i0 + n6);
             for (let i = Math.max(i0, x2); i < end2; i++) {
-              const v2 = cells[start2[r] + i - x2];
+              const v2 = cells2[start2[r] + i - x2];
               if (!v2) continue;
               if (!field2) field2 = new Uint8Array(n6 * n6 * 4);
               const p = 4 * ((j - j02) * n6 + i - i0);
@@ -55697,9 +58203,9 @@ void main(){
       if (w.nearestDeck(mx2, my2) < 2.4 || w.damDist(mx2, my2) < 17 || w.walls && w._wallNear(mx2, my2, true)?.d < 2.7) continue;
       if (!rootAt(pos, loc, n6, x2, y2, size4, a2)) continue;
       const y1 = c3.center[1] + a2[1], z1 = c3.center[2] + a2[2], rho = Math.hypot(y1, z1);
-      const up9 = -(a2[4] * y1 + a2[5] * z1) / rho;
-      if (Math.abs(up9) < 1e-5) continue;
-      const sx3 = -a2[3] / up9, sy3 = (a2[4] * z1 - a2[5] * y1) / (rho * up9);
+      const up10 = -(a2[4] * y1 + a2[5] * z1) / rho;
+      if (Math.abs(up10) < 1e-5) continue;
+      const sx3 = -a2[3] / up10, sy3 = (a2[4] * z1 - a2[5] * y1) / (rho * up10);
       const flat = kind === PAD || kind === FLOWER;
       const rise = R - rho - w.levelAt(mx2, my2);
       if (Math.abs(rise) > (flat ? 0.094 : kind === ROCK ? 1.28 : 0.52)) continue;
@@ -55719,6 +58225,7 @@ void main(){
     `
 attribute vec4 aRoot,aTurn,aPlane;
 uniform float pondRange,pondClock,uAutumn;
+uniform vec4 uSpring;
 float shoreFade(float kind,float seed,float d,float reach) {
   if(kind>4.5)reach*=min(1.,.29+1.55*seed*seed);
   float visible=(1.-smoothstep(reach*.57,reach*(.87+.13*seed),d))*
@@ -55726,6 +58233,20 @@ float shoreFade(float kind,float seed,float d,float reach) {
   if(kind<.5)visible*=1.-smoothstep(.24,.97,uAutumn+.25*seed);
   else if(kind<1.5)visible*=1.-smoothstep(.06,.36,uAutumn);
   else if(kind<3.5 && kind>2.5)visible*=1.-smoothstep(.17,.73,uAutumn);
+  // This same function sizes the contact drawing under each root.
+  // Leave small emerging leaves and last year's spent reed heads.
+  if(uSpring.w>0.){
+    float h=max(0.,30000.-length((uCam+(modelMatrix*vec4(aRoot.xyz,1.)).xyz).yz));
+    float day=uSpring.x+uSpring.z-uSpring.y*h+16.*(seed-.5);
+    float opening=smoothstep(115.,153.,day);
+    float growth=1.;
+    if(kind<.5)growth=.08+.88*opening;
+    else if(kind<1.5)growth=0.;
+    else if(kind<2.5)growth=.31+.63*opening;
+    else if(kind<3.5)growth=.12+.68*opening;
+    else if(kind>4.5)growth=.49+.49*opening;
+    visible*=mix(1.,growth,uSpring.w);
+  }
   return visible;
 }
 `
@@ -55780,6 +58301,15 @@ void main() {
     p.xy+=.028*vec2(gust,swim);
     n.xy-=n.z*aPlane.xy;
   } else if(pondKind<3.5) {
+    if(uSpring.w>0.){
+      // The flowering stem is separate from the leaf stalks. Hide
+      // both the purple raceme and its otherwise naked support.
+      bool spike=aPart.x>6.5 || (aPart.x<3.5 && aPart.w>.2);
+      bool spent=pondKind<2.5 && (aPart.x<3.5 || aPart.x>4.5);
+      if((pondKind>2.5 && spike) || (spent && seed>.215)){
+        gl_Position=vec4(2.,2.,2.,1.);return;
+      }
+    }
     // The upper blades twist a little faster than the whole sheaf.
     float t=max(p.z,.0);
     float fling=.058*gust+.014*sin(3.8*uTime+phase+8.1*seed);
@@ -55833,6 +58363,7 @@ ${ATMOS}
 ${SHADOW}
 ${NOISE}
 uniform float uAutumn,uWet;
+uniform vec4 uSpring;
 uniform vec3 uSkyRefl;
 varying vec3 vRel,vFace;
 varying vec4 vShape,vMark;
@@ -55862,6 +58393,7 @@ void main() {
     leaf=mix(leaf,vec3(.197,.261,.056),nearK*ribs*(.57-.34*r));
     leaf=mix(leaf,vec3(.203,.106,.024),smoothstep(.84,.966,blot+.28*fall)*r);
     leaf=mix(leaf,vec3(.112,.169,.042),.57*smoothstep(.84,1.,a));
+    leaf=mix(leaf,vec3(.157,.074,.041),uSpring.w*smoothstep(.52,.92,blot+.23*seed)*.66);
     color=mix(leaf,vec3(.243,.112,.019),fall);
     color*=.75+.25*smoothstep(0.,.44,r);
     smoothness=.88;damp=.77;thin=.17;ao=.88;
@@ -55890,6 +58422,7 @@ void main() {
       color*=.81+.28*stripeEven+.24*side+.09*sin(9.*s+seed)*nearK;
       smoothness=.24;
     }
+    color*=mix(vec3(1.),vec3(1.11,1.25,.96),uSpring.w);
     color=mix(color,vec3(.245,.143,.041)*top,fall);
     thin=.82;
   } else if(part<5.5) {
@@ -55990,7 +58523,7 @@ void main(){
   );
 
   // src/pond_edges.js
-  var makeLayer = (t, shape, capacity6, kind, reach3, clock2, look2 = {}) => {
+  var makeLayer = (t, shape, capacity6, kind, reach4, clock2, look2 = {}) => {
     const shadow4 = kind === -1;
     const g = new gl();
     g.setIndex(shape.index);
@@ -56002,7 +58535,7 @@ void main(){
     if (shadow4) g.setAttribute("aContact", new Wi(src, 2, 12));
     g.instanceCount = 0;
     const mat = new Rn({
-      uniforms: { ...t.U, pondRange: { value: reach3 }, pondKind: { value: kind }, pondClock: clock2 },
+      uniforms: { ...t.U, pondRange: { value: reach4 }, pondKind: { value: kind }, pondClock: clock2 },
       defines: t.defines,
       side: Bn,
       vertexShader: shadow4 ? CONTACT_VS : POND_VS,
@@ -56025,16 +58558,16 @@ void main(){
     mesh.frustumCulled = false;
     mesh.visible = false;
     t.scene.add(mesh);
-    return { mesh, src, capacity: capacity6, reach: reach3, used: 0, hist: new Uint32Array(Math.ceil((reach3 + 2) * 2)) };
+    return { mesh, src, capacity: capacity6, reach: reach4, used: 0, hist: new Uint32Array(Math.ceil((reach4 + 2) * 2)) };
   };
   var reserve = 1.48;
-  function visibleRange(hist, capacity6, reach3) {
+  function visibleRange(hist, capacity6, reach4) {
     let n6 = 0;
     for (let i = 0; i < hist.length; i++) {
       n6 += hist[i];
-      if (n6 > capacity6) return Math.min(reach3, Math.max(0, i * 0.5 - reserve));
+      if (n6 > capacity6) return Math.min(reach4, Math.max(0, i * 0.5 - reserve));
     }
-    return reach3;
+    return reach4;
   }
   function add3(q, x2, y2, z, row, i, time, kind = 0, d2 = 0) {
     if (q.used >= q.capacity) return;
@@ -56132,8 +58665,8 @@ void main(){
         src.addUpdateRange(0, used * src.stride);
         src.needsUpdate = true;
       }
-      const [pad3, flower, reed, spike, stone3, feet] = this.batches;
-      Object.assign(this.stats, { pads: pad3.used, flowers: flower.used, cattails: reed.used, pickerel: spike.used, rocks: stone3.used, contact: feet.used });
+      const [pad3, flower2, reed, spike, stone3, feet] = this.batches;
+      Object.assign(this.stats, { pads: pad3.used, flowers: flower2.used, cattails: reed.used, pickerel: spike.used, rocks: stone3.used, contact: feet.used });
     }
     update(cam) {
       const t = this.t, g = t.game, u = t.U, frame5 = t.frame;
@@ -56277,6 +58810,7 @@ ${ATMOS}
 ${SHADOW}
 uniform sampler2D uUnder;
 uniform float uAutumn,uWet;
+uniform vec4 uSpring;
 varying vec3 vPoint,vFace;
 varying vec4 vLeaf,vHue;
 void main(){
@@ -56293,6 +58827,12 @@ void main(){
   vec3 dry=mix(vec3(1.95,1.42,.49),vec3(2.94,.47,.15),brush*(.45+.55*seed));
   vec3 green=mix(vec3(.64,.76,.66),vec3(1.63,1.43,.91),mottled);
   green*=mix(vec3(.90,.92,1.23),vec3(1.17,1.06,.91),seed);
+  if(uSpring.w>0.){
+    float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length(P.yz));
+    float young=smoothstep(117.,151.,day+14.*(seed-.5));
+    straw=max(straw,(.86-.68*young)*(1.-brush)*uSpring.w);
+    green*=mix(vec3(1.),vec3(1.18,1.22,.87),uSpring.w);
+  }
   vec3 col=mix(green*leaf.rgb,dry*luma,max(straw,fall));
   float ao=vHue.z*(.84+.38*vHue.w);
   float sky;
@@ -56334,8 +58874,8 @@ void main(){
       const cover2 = data[(Math.floor(y2 * m2 / size4) * m2 + Math.floor(x2 * m2 / size4)) * channels];
       if (cover2 < 10 || cover2 > 12) continue;
       const lush = vnoise(mx2 * 0.078 + 11.3, my2 * 0.078 - 43.6);
-      const tuft = vnoise(mx2 * 0.273 - 26.9, my2 * 0.273 - 1.2);
-      const clump = smoothstep(0.14, 0.79, 0.66 * lush + 0.34 * tuft);
+      const tuft2 = vnoise(mx2 * 0.273 - 26.9, my2 * 0.273 - 1.2);
+      const clump = smoothstep(0.14, 0.79, 0.66 * lush + 0.34 * tuft2);
       const woody = cover2 === 12 ? 0 : 1;
       const chance = cover2 === 10 ? 0.16 + 0.44 * clump : 0.32 + 1.04 * clump;
       if (hash2(ix2 - 423, iy2 + 77) > chance) continue;
@@ -56344,15 +58884,15 @@ void main(){
       const seed2 = hash2(ix2 - 9, iy2 - 97);
       const spread = cover2 === 12 ? 1.18 : cover2 === 11 ? 1.75 : 1.25;
       const vigour = hash2(ix2 - 357, iy2 + 424);
-      const height2 = spread * (0.31 + 0.42 * vigour + 0.56 * clump + 0.14 * tuft) * (0.46 + 0.54 * smoothstep(0.03, 1.54, d2)) * (1 - smoothstep(44, 68, d2));
+      const height2 = spread * (0.31 + 0.42 * vigour + 0.56 * clump + 0.14 * tuft2) * (0.46 + 0.54 * smoothstep(0.03, 1.54, d2)) * (1 - smoothstep(44, 68, d2));
       if (height2 < 0.35 || roadGap(c3.roadTex, x2, y2, size4, c3.roadKTex) < 3 + height2 || w.nearestDeck(mx2, my2) < 3 + height2 || w.damDist(mx2, my2) < 18 || w.walls && w._wallNear(mx2, my2, true)?.d < 2.5 + height2) continue;
       if (!rootAt(position3.array, aLoc.array, n6, x2, y2, size4, a2)) continue;
       const Y6 = c3.center[1] + a2[1], Z2 = c3.center[2] + a2[2], rho = Math.hypot(Y6, Z2);
       const rise = R - rho - w.levelAt(mx2, my2);
       if (rise < -0.32 || rise > 8.74) continue;
-      const up9 = -(a2[4] * Y6 + a2[5] * Z2) / rho;
-      if (Math.abs(up9) < 1e-6) continue;
-      const sx3 = -a2[3] / up9, sy3 = (a2[4] * Z2 - a2[5] * Y6) / (rho * up9);
+      const up10 = -(a2[4] * Y6 + a2[5] * Z2) / rho;
+      if (Math.abs(up10) < 1e-6) continue;
+      const sx3 = -a2[3] / up10, sy3 = (a2[4] * Z2 - a2[5] * Y6) / (rho * up10);
       if (sx3 * sx3 + sy3 * sy3 > 0.24) continue;
       const turn3 = hash2(ix2 * 5 - 16, iy2 + 8) * Math.PI * 2;
       const phase = mx2 % 576 * 0.119991 + my2 % 576 * 0.07636;
@@ -56411,8 +58951,8 @@ void main(){
         for (let i = 0; i < a2.length; i += stride4) {
           const d2 = (dx3 + a2[i]) ** 2 + (dy3 + a2[i + 1]) ** 2 + (dz + a2[i + 2]) ** 2;
           if (d2 >= r2) continue;
-          const reach3 = (Math.sqrt(d2) - 1.48) / reachShare(a2[i + 6]) + 1.48;
-          if (reach3 < this.reach + 1.48) q.hist[Math.max(0, Math.floor(2 * reach3))]++;
+          const reach4 = (Math.sqrt(d2) - 1.48) / reachShare(a2[i + 6]) + 1.48;
+          if (reach4 < this.reach + 1.48) q.hist[Math.max(0, Math.floor(2 * reach4))]++;
         }
       }
       const range3 = visibleRange(q.hist, q.capacity, q.reach);
@@ -56528,7 +59068,7 @@ void main(){
     return [v2[0] / l, v2[1] / l, v2[2] / l];
   };
   var dot2 = (a2, b3) => a2[0] * b3[0] + a2[1] * b3[1] + a2[2] * b3[2];
-  var cross3 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var cross4 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
   function surface2(a2, h) {
     const sum = [0];
     for (let i = 1; i < OUTLINE.length; i++) {
@@ -56542,7 +59082,7 @@ void main(){
     return Math.sqrt(K.cover * surface2(Math.sqrt(a2 * b3), h)[4] / (K.n[0] * 0.96));
   };
   function shrubGeometry(kind, level3) {
-    const K = KINDS[kind], r = rng3(70021 + kind * 331 + level3 * 17), n6 = K.n[level3], sum = surface2(K.a, K.h), all2 = sum[4], at6 = [], o = [], nor = [], leaf2 = [], ix2 = [];
+    const K = KINDS[kind], r = rng3(70021 + kind * 331 + level3 * 17), n6 = K.n[level3], sum = surface2(K.a, K.h), all2 = sum[4], at8 = [], o = [], nor = [], leaf3 = [], ix2 = [];
     const big0 = level3 ? Math.sqrt(K.n[0] / n6) : 1;
     for (let j = 0; j < n6; j++) {
       const q = all2 * (j + 0.15 + 0.7 * r()) / n6;
@@ -56555,48 +59095,48 @@ void main(){
       let F3 = [0, 1, 2].map((k) => out[k] - U[k] * dot2(out, U));
       if (Math.hypot(...F3) < 0.3) F3 = [Math.cos(j * 2.4), 0, Math.sin(j * 2.4)];
       F3 = norm([0, 1, 2].map((k) => F3[k] - U[k] * dot2(F3, U)));
-      const G = cross3(U, F3), f3 = [0, 1, 2].map((k) => F3[k] * Math.cos(turn3) + G[k] * Math.sin(turn3)), S2 = cross3(U, f3);
-      const big = big0 * (0.82 + 0.38 * r()), flip = r() < 0.5, lift = 0.76 + 0.3 * r(), cell7 = K.cells[j % K.cells.length], base3 = at6.length / 3;
+      const G = cross4(U, F3), f3 = [0, 1, 2].map((k) => F3[k] * Math.cos(turn3) + G[k] * Math.sin(turn3)), S2 = cross4(U, f3);
+      const big = big0 * (0.82 + 0.38 * r()), flip = r() < 0.5, lift = 0.76 + 0.3 * r(), cell7 = K.cells[j % K.cells.length], base3 = at8.length / 3;
       const corner3 = (a2, b3) => [0, 1, 2].map((k) => S2[k] * (a2 - 0.5) * big * 0.96 + U[k] * (b3 - 0.62) * big);
       const back2 = Math.max(dot2(corner3(0, 1), out), dot2(corner3(1, 1), out)) - (K.past[0] + K.past[1] * r()) * big;
       for (let b3 = 0; b3 < 2; b3++) for (let a2 = 0; a2 < 2; a2++) {
         const c3 = corner3(a2, b3);
-        at6.push(side4, y2, rad);
+        at8.push(side4, y2, rad);
         o.push(...c3.map((v2, k) => v2 - out[k] * back2));
         nor.push(...norm(out.map((v2, k) => v2 + 0.55 * S2[k] * (a2 - 0.5) + 0.25 * f3[k] + (k === 1 ? 0.2 : 0))));
-        leaf2.push((cell7[0] + 4e-3 + 0.992 * (flip ? 1 - a2 : a2)) / 4, (cell7[1] + 4e-3 + 0.992 * b3) / 6, lift * (0.62 + 0.38 * b3) * (0.66 + 0.34 * Math.min(1, y2 * 1.7)));
+        leaf3.push((cell7[0] + 4e-3 + 0.992 * (flip ? 1 - a2 : a2)) / 4, (cell7[1] + 4e-3 + 0.992 * b3) / 6, lift * (0.62 + 0.38 * b3) * (0.66 + 0.34 * Math.min(1, y2 * 1.7)));
       }
       ix2.push(base3, base3 + 1, base3 + 3, base3, base3 + 3, base3 + 2);
     }
     const g = new Yt();
-    for (const [k, v2] of [["position", at6], ["aOff", o], ["normal", nor], ["aLeaf", leaf2]]) g.setAttribute(k, new At(v2, 3));
+    for (const [k, v2] of [["position", at8], ["aOff", o], ["normal", nor], ["aLeaf", leaf3]]) g.setAttribute(k, new At(v2, 3));
     g.setIndex(ix2);
     return g;
   }
   function headGeometry(kind, level3) {
-    const H2 = HEADS2[kind], K = KINDS[kind], r = rng3(50111 + kind * 97), at6 = [], o = [], nor = [], leaf2 = [], ix2 = [];
-    for (let j = 0; j < H2.heads; j++) {
-      const y2 = 0.34 + 0.62 * Math.pow((j + 0.2 + 0.6 * r()) / H2.heads, 0.8);
+    const H3 = HEADS2[kind], K = KINDS[kind], r = rng3(50111 + kind * 97), at8 = [], o = [], nor = [], leaf3 = [], ix2 = [];
+    for (let j = 0; j < H3.heads; j++) {
+      const y2 = 0.34 + 0.62 * Math.pow((j + 0.2 + 0.6 * r()) / H3.heads, 0.8);
       let i = 1;
       while (i < 4 && OUTLINE[i][0] < y2) i++;
       const [y02, r02] = OUTLINE[i - 1], [y1, r1] = OUTLINE[i], rad = r02 + (r1 - r02) * (y2 - y02) / (y1 - y02), side4 = (j * 4.94427 + 0.8 * r()) % 8;
-      const out = norm([0, (r02 - r1) * K.a, (y1 - y02) * K.h]), A3 = norm([0.4 * (r() - 0.5), out[1] + 0.55, out[2]]), X6 = norm(cross3(A3, [1, 0, 0])), Y6 = cross3(A3, X6), R2 = H2.r * (0.82 + 0.36 * r());
-      const stem = K.past[0] * 0.4 + 0.025 + 0.04 * r(), C3 = [0, 1, 2].map((k) => out[k] * stem), spin2 = 6.2832 * r(), n6 = H2.n[level3];
+      const out = norm([0, (r02 - r1) * K.a, (y1 - y02) * K.h]), A3 = norm([0.4 * (r() - 0.5), out[1] + 0.55, out[2]]), X6 = norm(cross4(A3, [1, 0, 0])), Y6 = cross4(A3, X6), R2 = H3.r * (0.82 + 0.36 * r());
+      const stem = K.past[0] * 0.4 + 0.025 + 0.04 * r(), C3 = [0, 1, 2].map((k) => out[k] * stem), spin2 = 6.2832 * r(), n6 = H3.n[level3];
       for (let q = 0; q < n6; q++) {
-        const up9 = 1 - 1.12 * (q + 0.4) / n6, a2 = spin2 + q * 2.39996, s31 = Math.sqrt(Math.max(0, 1 - up9 * up9)), d2 = norm([0, 1, 2].map((k) => A3[k] * up9 + (X6[k] * Math.cos(a2) + Y6[k] * Math.sin(a2)) * s31 + 0.25 * (r() - 0.5)));
-        const e2 = norm(cross3(d2, Math.abs(d2[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), f3 = cross3(d2, e2), t = 6.2832 * r(), w = H2.w[level3] * (0.85 + 0.3 * r()), base3 = at6.length / 3, light3 = 0.8 + 0.2 * up9 + 0.12 * r();
+        const up10 = 1 - 1.12 * (q + 0.4) / n6, a2 = spin2 + q * 2.39996, s31 = Math.sqrt(Math.max(0, 1 - up10 * up10)), d2 = norm([0, 1, 2].map((k) => A3[k] * up10 + (X6[k] * Math.cos(a2) + Y6[k] * Math.sin(a2)) * s31 + 0.25 * (r() - 0.5)));
+        const e2 = norm(cross4(d2, Math.abs(d2[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), f3 = cross4(d2, e2), t = 6.2832 * r(), w = H3.w[level3] * (0.85 + 0.3 * r()), base3 = at8.length / 3, light3 = 0.8 + 0.2 * up10 + 0.12 * r();
         for (let v2 = -1; v2 < 2; v2 += 2) for (let u = -1; u < 2; u += 2) {
           const x2 = u * Math.cos(t) - v2 * Math.sin(t), z = u * Math.sin(t) + v2 * Math.cos(t);
-          at6.push(side4, y2, rad);
+          at8.push(side4, y2, rad);
           o.push(...[0, 1, 2].map((k) => C3[k] + d2[k] * R2 * (0.86 + 0.14 * light3) + (e2[k] * x2 + f3[k] * z) * w));
           nor.push(...norm([0, 1, 2].map((k) => d2[k] + 0.35 * A3[k])));
-          leaf2.push(u, v2, H2.petals + Math.min(0.99, light3));
+          leaf3.push(u, v2, H3.petals + Math.min(0.99, light3));
         }
         ix2.push(base3, base3 + 1, base3 + 3, base3, base3 + 3, base3 + 2);
       }
     }
     const g = new Yt();
-    for (const [k, v2] of [["position", at6], ["aOff", o], ["normal", nor], ["aLeaf", leaf2]]) g.setAttribute(k, new At(v2, 3));
+    for (const [k, v2] of [["position", at8], ["aOff", o], ["normal", nor], ["aLeaf", leaf3]]) g.setAttribute(k, new At(v2, 3));
     g.setIndex(ix2);
     return g;
   }
@@ -56608,6 +59148,7 @@ attribute vec3 aOff, aLeaf;
 attribute vec4 iAt, iAlong, iOut, iSideA, iSideB;
 uniform vec3 uShrubs;                // how far off these stand (m), how far the day has come up
 uniform float uWind, uAutumn;
+uniform vec4 uSpring;
 varying vec3 vRel, vNor, vUv, vSide, vRise;
 varying vec4 vTint;                  // its tint and its shine
 vec2 corner(int i) { i &= 7; float b = i < 4 ? iSideA[i] : iSideB[i - 4], a = (float(i) - 2.) * .78539816; return vec2(cos(a), sin(a)) * b; }
@@ -56623,6 +59164,10 @@ void main() {
   if (dot(away, mid) < 0.) away = -away;
   bool flower = aLeaf.z > 2.;
   vec3 o = aOff * (flower ? smoothstep(.3, .8, grown) : iAlong.w * mix(.5, 1., grown));
+  if(!flower && iOut.w>=4. && uSpring.w>0.){
+    float day=uSpring.x+uSpring.z-uSpring.y*max(0.,RC-length((uCam+at).yz));
+    o*=mix(1.,.58+.37*smoothstep(120.,151.,day),uSpring.w);
+  }
   float own = fract(iOut.w), gust = sin(uTime * 2.1 + position.x * 5. + own * 40.) + .5 * sin(uTime * 4.7 + position.y * 9. + own * 70.);
   o.x += .005 * gust * uWind * position.y;
   vRel = at + mid + up * (iAt.w * position.y) + along * o.x + up * o.y + away * o.z;
@@ -56634,9 +59179,10 @@ void main() {
   // (the mound's own light and dark: HOUSE_FS; and no two sprigs quite alike)
   vTint.rgb *= (.82 + .36 * own) * (.86 + .28 * fract(position.x * 7.77 + position.y * 3.31));
   if (kind == 4) vTint.rgb *= mix(vec3(1.), vec3(1.9, .82, .34), uAutumn * .75);
+  if(kind==4 && uSpring.w>0.)vTint.rgb*=mix(vec3(1.),vec3(1.19,1.31,.94),uSpring.w);
   if (flower) {
     // rhododendrons in lavender pink, some crimson, some white; hydrangeas blue to violet, or white and pink, and brown by October
-    float pick = kind == 2 ? own * 2.564 : fract(own * 7.31);
+    float pick = kind == 2 ? fract(own * 2.564) : fract(own * 7.31);
     vec3 bloom = kind == 2 ? (pick < .56 ? vec3(.46, .17, .36) : pick < .80 ? vec3(.47, .045, .12) : vec3(.72, .67, .64))
                : iOut.w < 5. ? mix(vec3(.085, .165, .50), vec3(.33, .23, .56), pick) : pick < .45 ? vec3(.60, .25, .31) : vec3(.66, .68, .56);
     vTint = vec4(mix(bloom, vec3(.27, .19, .10), uAutumn * .85) * (.88 + .24 * fract(position.x * 3.17 + position.y * 5.3)), .3);
@@ -56699,9 +59245,19 @@ void main() {
         m2.visible = false;
       }
       this.left = Infinity;
+      const s31 = U.uSpring?.value, eye2 = U.uCam?.value;
+      this.hydrangeas = !(s31?.w > 0);
+      this.rhododendrons = 0.39;
+      if (s31?.w > 0) {
+        const height2 = eye2 ? Math.max(0, R - Math.hypot(eye2.y, eye2.z)) : 0;
+        this.rhododendrons = 0.065 + 0.745 * smoothstep(118, 145, s31.x + s31.z - s31.y * height2);
+      }
       this.on = day > 0 && !!game2.twigsReady && !!U.uShrubs;
       if (U.uShrubs) U.uShrubs.value.set(this.on ? this.reach : 0, this.on ? day * day * (3 - 2 * day) : 0, 0);
       return this.on;
+    }
+    flowers(kind, seed2) {
+      return kind >= 4 ? this.hydrangeas : kind === 2 && seed2 < this.rhododendrons;
     }
     pool(kind, level3, head2 = 0) {
       const key8 = kind * 2 + level3 + head2 * 10;
@@ -56728,9 +59284,7 @@ void main() {
         return;
       }
       this.row(m2, a2, e2, kind);
-      if (kind === 4 || kind === 2 && a2[9] < 0.39) {
-        if (this.terrain.U.uWinter.value < 0.5) this.row(this.pool(kind, level3, 1), a2, e2, kind);
-      }
+      if (this.flowers(kind, a2[9]) && this.terrain.U.uWinter.value < 0.5) this.row(this.pool(kind, level3, 1), a2, e2, kind);
     }
     row(m2, a2, e2, kind) {
       const g = m2.geometry, k = g.instanceCount;
@@ -56750,8 +59304,8 @@ void main() {
       g.instanceCount = k + 1;
     }
     done() {
-      const reach3 = Math.min(this.range, this.left - 0.8);
-      this.reach = reach3 < this.reach ? Math.max(4, reach3) : Math.min(this.range, this.reach + 0.6);
+      const reach4 = Math.min(this.range, this.left - 0.8);
+      this.reach = reach4 < this.reach ? Math.max(4, reach4) : Math.min(this.range, this.reach + 0.6);
       if (this.on) this.terrain.U.uShrubs.value.x = this.reach;
       for (const m2 of this.pools) if (m2?.geometry.instanceCount) {
         m2.visible = true;
@@ -56764,16 +59318,16 @@ void main() {
   };
 
   // src/gardens.js
-  var tau9 = 2 * Math.PI;
+  var tau11 = 2 * Math.PI;
   var add4 = (p, q, k = 1) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];
-  var polar2 = (t, r, h) => [r * Math.cos(t), h, r * Math.sin(t)];
+  var polar3 = (t, r, h) => [r * Math.cos(t), h, r * Math.sin(t)];
   var unit3 = (p) => {
     const k = 1 / (Math.hypot(...p) || 1);
     return [k * p[0], k * p[1], k * p[2]];
   };
-  var cross4 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
-  var normal2 = (a2, b3, c3) => unit3(cross4(add4(b3, a2, -1), add4(c3, a2, -1)));
-  var leaf = 0;
+  var cross5 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var normal2 = (a2, b3, c3) => unit3(cross5(add4(b3, a2, -1), add4(c3, a2, -1)));
+  var leaf2 = 0;
   var petal = 1;
   var wood = 2;
   var clay2 = 3;
@@ -56800,12 +59354,12 @@ void main() {
       I.push(i, i + 1, i + 2, i, i + 2, i + 3);
     }
     function stem(a2, b3, angle4, w) {
-      const x2 = polar2(angle4, w, 0);
+      const x2 = polar3(angle4, w, 0);
       quad(add4(a2, x2, -1), add4(a2, x2), add4(b3, x2, 0.46), add4(b3, x2, -0.46), wood, 0.35 + 0.46 * next());
     }
-    function blade2(o, angle4, sz, tilt, fat, part = leaf) {
-      const away = polar2(angle4, sz, tilt * sz);
-      const half4 = polar2(angle4 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
+    function blade2(o, angle4, sz, tilt, fat, part = leaf2) {
+      const away = polar3(angle4, sz, tilt * sz);
+      const half4 = polar3(angle4 + Math.PI * 0.5, sz * fat, (next() - 0.5) * sz * 0.36);
       const mid4 = add4(o, away, 0.46);
       mid4[1] += sz * 0.148;
       const tip = add4(o, away);
@@ -56822,13 +59376,13 @@ void main() {
       I.push(p, p + 1, p + 2, p + 1, p + 3, p + 2, p, p + 2, p + 4, p + 2, p + 3, p + 4);
     }
     function cluster2(o, r, n6) {
-      const offset4 = next() * tau9;
+      const offset4 = next() * tau11;
       for (let k = 0; k < n6; k++) {
         const a2 = k * 2.399963 + offset4, y2 = 1 - 1.53 * (k + 0.5) / n6, t = Math.sqrt(1 - y2 * y2);
-        const out = polar2(a2, t, y2), field2 = polar2(a2 + Math.PI * 0.5, 1, 0);
+        const out = polar3(a2, t, y2), field2 = polar3(a2 + Math.PI * 0.5, 1, 0);
         const p = add4(o, out, r * (0.81 + next() * 0.19));
         const w = r * (0.33 + 0.15 * next());
-        const h = cross4(out, field2);
+        const h = cross5(out, field2);
         const aa2 = add4(p, field2, -w), bb = add4(p, field2, w);
         quad(
           add4(aa2, h, -w),
@@ -56841,13 +59395,13 @@ void main() {
         );
       }
     }
-    function bunch(p, t, d2, flower) {
-      const end2 = add4(p, polar2(t, 0.021 * d2, 0.037 * d2));
+    function bunch(p, t, d2, flower2) {
+      const end2 = add4(p, polar3(t, 0.021 * d2, 0.037 * d2));
       for (let i = 0; i < 10; i++) {
         const angle4 = i * 2.39996 + t;
         blade2(end2, angle4, (0.046 + 0.034 * next()) * d2, next() * 0.91 - 0.175, 0.264);
       }
-      if (flower) {
+      if (flower2) {
         const c3 = add4(end2, [0, 0.049 * d2, 0]);
         stem(end2, c3, t, 44e-4 * d2);
         cluster2(c3, 0.042 * d2, 19);
@@ -56859,14 +59413,14 @@ void main() {
         const a2 = j * 2.399963 + next() * 0.49;
         const y2 = 0.065 + 0.94 * (j + next()) / 132;
         const rr2 = Math.sqrt(Math.max(0.01, 1 - ((y2 - 0.376) / 0.666) ** 2)) * (0.89 + 0.18 * next());
-        const p = polar2(a2, rr2, y2);
+        const p = polar3(a2, rr2, y2);
         if (style2 === 0) {
-          const point7 = add4(p, polar2(a2, 0.081, 0.049));
-          if (j % 3 === 0) stem(add4(p, polar2(a2, -0.196, -0.201)), point7, a2 + 0.5, 8e-3);
+          const point7 = add4(p, polar3(a2, 0.081, 0.049));
+          if (j % 3 === 0) stem(add4(p, polar3(a2, -0.196, -0.201)), point7, a2 + 0.5, 8e-3);
           for (let i = 0; i < 5; i++)
             blade2(p, a2 + (i - 2) * 0.796 + next() * 0.47, 0.105 + 0.09 * next(), next() * 0.916 - 0.23, 0.167 + 0.18 * next());
         } else if (j > 49 && j % 6 === 0) {
-          const c3 = add4(p, polar2(a2, 0.121, 0.063));
+          const c3 = add4(p, polar3(a2, 0.121, 0.063));
           stem(p, c3, a2 + 0.739, 0.012);
           cluster2(c3, 0.103 + next() * 0.051, 27);
         }
@@ -56902,15 +59456,15 @@ void main() {
     } else {
       const section5 = [[0.075, 0], [0.089, 0.019], [0.095, 0.049], [0.13, 0.234], [0.147, 0.24], [0.145, 0.284], [0.131, 0.292], [0.126, 0.269], [0, 0.254]];
       for (let i = 0; i < 16; i++) for (let j = 1; j < section5.length; j++) {
-        const point7 = (a2, k) => polar2(a2 * tau9 / 16, ...section5[k]);
+        const point7 = (a2, k) => polar3(a2 * tau11 / 16, ...section5[k]);
         quad(point7(i, j - 1), point7(i + 1, j - 1), point7(i + 1, j), point7(i, j), j === 8 ? soil : j === 5 || j === 6 ? rim3 : clay2, j === 2 ? 0.71 : 0.95);
       }
       for (let i = 0; i < 9; i++) {
         const a2 = i * 2.399963;
-        const p = polar2(a2, 0.082, 0.268);
+        const p = polar3(a2, 0.082, 0.268);
         bunch(p, a2, 1.12 + next() * 0.248, i % 2 === 0);
         for (let k = 0; k < 5; k++) {
-          const o = polar2(a2, 0.044, 0.27);
+          const o = polar3(a2, 0.044, 0.27);
           blade2(o, a2 + 0.27 * k, 0.055 + next() * 0.074, 0.93 + next() * 1.407, 0.135, ivy);
         }
       }
@@ -56928,6 +59482,7 @@ void main() {
 attribute vec4 aGarden;
 attribute vec2 iPlant;
 uniform float uTime,uWind,uAutumn,uWinter;
+uniform vec4 uSpring;
 uniform vec3 uSunCol;
 uniform float uGrow;
 varying vec3 vRel,vNormal,dye;
@@ -56984,6 +59539,12 @@ void main(){
       float accent=smoothstep(.69,.82,sin(position.x*9.81+seed*72.));
       color=mix(color,pale,accent*.97);
     }
+    if(kind>5.5 && uSpring.w>0.){
+      // Spring window boxes with yellow, violet and cream pansies.
+      float patchTone=fract(seed*8.317+.5*sin(position.x*16.));
+      vec3 petals=patchTone<.38?vec3(.76,.517,.044):patchTone<.74?vec3(.219,.069,.346):vec3(.71,.637,.516);
+      color=mix(color,petals,uSpring.w);
+    }
     color=mix(color,kind<6.?vec3(.405,.246,.099):vec3(.732,.191,.021),uAutumn*.92);
   } else if(part>6.5) {
     color=mix(vec3(.043,.132,.031),vec3(.204,.36,.087),seed);
@@ -56994,6 +59555,7 @@ void main(){
   } else {
     float loss=(kind>3.5?.84:.194)*uAutumn;
     color=mix(color,vec3(.234,.071,.014)*h,loss);
+    if(shrub && kind>=4.)color*=mix(vec3(1.),vec3(1.19,1.31,.94),uSpring.w);
     if(shrub)color=mix(color,vec3(.547,.589,.623),uWinter*smoothstep(.58,.99,h));
   }
   dye=color*aGarden.y;
@@ -57108,8 +59670,8 @@ void main(){
           if (winter && k >= 4) continue;
           const x2 = a2[0] + b3[12], y2 = b3[5] * a2[1] + b3[9] * a2[2] + b3[13], z = b3[6] * a2[1] + b3[10] * a2[2] + b3[14];
           const d2 = x2 * x2 + y2 * y2 + z * z;
-          const reach3 = dressed && k < 6 ? far : range3;
-          if (d2 >= reach3 * reach3 || w && w[2] * x2 + w[6] * y2 + w[10] * z > 2) continue;
+          const reach4 = dressed && k < 6 ? far : range3;
+          if (d2 >= reach4 * reach4 || w && w[2] * x2 + w[6] * y2 + w[10] * z > 2) continue;
           const j = sort.length;
           const item = objects[j] || (objects[j] = {});
           item.d = d2;
@@ -57125,7 +59687,7 @@ void main(){
         m2.premultiply(o.t.mesh.matrixWorld);
         if (k < 6) {
           if (dressed) this.shrubs.add(a2, o.t.mesh.matrixWorld.elements, Math.sqrt(o.d));
-          else if (this.add(0, a2, m2) && !winter && (k >= 4 || k === 2 && a2[9] < 0.39)) this.add(1, a2, m2);
+          else if (this.add(0, a2, m2) && !winter && this.shrubs.flowers(k, a2[9])) this.add(1, a2, m2);
         } else this.add(k - 4, a2, m2);
         o.t = null;
         o.a = null;
@@ -57396,8 +59958,8 @@ void main() {
     });
     for (const [mid4, L2] of course2(0.09, old ? 0.28 : 0.42, old ? 0.7 : 0.95)) {
       const b3 = old ? 0.09 + 0.07 * r() : 0.045 + 0.03 * r();
-      const c3 = old ? 0.17 + 0.13 * r() : 0.37 + 0.05 * r(), z = old ? 0.5 * (r() - 0.5) : 0.05 * (r() - 0.5), up9 = (old ? 0.94 + 0.13 * (r() - 0.4) : 0.955) - b3 / TALL2 * 0.55;
-      add8(20, mid4, up9, z, L2 / 2 * (old ? 1.06 : 1), b3, c3, old ? 0.7 : 0.07, [0, 1, 0]);
+      const c3 = old ? 0.17 + 0.13 * r() : 0.37 + 0.05 * r(), z = old ? 0.5 * (r() - 0.5) : 0.05 * (r() - 0.5), up10 = (old ? 0.94 + 0.13 * (r() - 0.4) : 0.955) - b3 / TALL2 * 0.55;
+      add8(20, mid4, up10, z, L2 / 2 * (old ? 1.06 : 1), b3, c3, old ? 0.7 : 0.07, [0, 1, 0]);
     }
     for (let i = 0; i < 9; i++) {
       const side4 = i % 2 ? 1 : -1, y2 = rows7[1 + i % (rows7.length - 1)][0] + 0.03 * (r() - 0.5), s31 = 0.035 + 0.03 * r();
@@ -57458,10 +60020,10 @@ void main() {
     for (let i = 1; i < SIDE2.length; i++) run.push(run[i - 1] + Math.hypot((SIDE2[i][0] - SIDE2[i - 1][0]) * HW, (SIDE2[i][1] - SIDE2[i - 1][1]) * HH));
     const all2 = run[run.length - 1];
     for (let j = 0; j < count; j++) {
-      const side4 = j % 2 ? 1 : -1, at6 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
+      const side4 = j % 2 ? 1 : -1, at8 = all2 * ((j >> 1) + 0.15 + 0.7 * r()) / (count / 2);
       let k = 1;
-      while (k < run.length - 1 && run[k] < at6) k++;
-      const t = (at6 - run[k - 1]) / (run[k] - run[k - 1]), y2 = SIDE2[k - 1][1] + (SIDE2[k][1] - SIDE2[k - 1][1]) * t, x2 = side4 * (SIDE2[k - 1][0] + (SIDE2[k][0] - SIDE2[k - 1][0]) * t);
+      while (k < run.length - 1 && run[k] < at8) k++;
+      const t = (at8 - run[k - 1]) / (run[k] - run[k - 1]), y2 = SIDE2[k - 1][1] + (SIDE2[k][1] - SIDE2[k - 1][1]) * t, x2 = side4 * (SIDE2[k - 1][0] + (SIDE2[k][0] - SIDE2[k - 1][0]) * t);
       const dz = (SIDE2[k][0] - SIDE2[k - 1][0]) * HW, dy3 = (SIDE2[k][1] - SIDE2[k - 1][1]) * HH, l = Math.hypot(dz, dy3), out = [0, -dz / l, side4 * dy3 / l];
       const U = norm2([0.55 * (r() - 0.5), 0.95 + 0.25 * out[1], 0.42 * out[2] + 0.3 * (r() - 0.5)]), a2 = 1.7 * (r() - 0.5);
       let F3 = [out[0] - U[0] * dot3(out, U), out[1] - U[1] * dot3(out, U), out[2] - U[2] * dot3(out, U)];
@@ -57746,14 +60308,14 @@ void main() {
         }
       }
       sort.sort((p, q) => p.d - q.d);
-      let reach3 = R2;
+      let reach4 = R2;
       for (const s31 of sort) {
         const d2 = Math.sqrt(s31.d), a2 = s31.a, i = s31.i;
-        if (d2 - 1.5 > reach3) break;
+        if (d2 - 1.5 > reach4) break;
         const look2 = a2[i + 14], own = a2[i + 15] % 1, fence = look2 >= PICKET;
         const variant = look2 === HEDGE ? 0 : fence ? fenceVariant(look2, a2[i + 15]) : Math.floor(own * VARIANTS2), m2 = this.pool(look2, variant, d2 < (fence ? this.close * 1.7 : this.close) ? 0 : 1), g = m2.geometry, k = g.instanceCount;
         if (k >= m2.userData.cap) {
-          reach3 = Math.min(reach3, d2 - 1.5);
+          reach4 = Math.min(reach4, d2 - 1.5);
           continue;
         }
         const b3 = m2.userData.rows.array, o = k * STRETCH, e2 = s31.t.mesh.matrixWorld.elements;
@@ -57768,7 +60330,7 @@ void main() {
         s31.t = s31.a = null;
       }
       for (const s31 of sort) s31.t = s31.a = null;
-      this.reach = reach3 < this.reach ? reach3 : Math.min(R2, this.reach + 0.6);
+      this.reach = reach4 < this.reach ? reach4 : Math.min(R2, this.reach + 0.6);
       S2.x = this.reach;
       for (const m2 of this.pools.values()) if (m2.geometry.instanceCount) {
         m2.visible = true;
@@ -57881,7 +60443,7 @@ void main() {
   };
 
   // src/doorways.js
-  var tau10 = 2 * Math.PI;
+  var tau12 = 2 * Math.PI;
   var enamel2 = 0;
   var brass2 = 1;
   var metal3 = 2;
@@ -57927,7 +60489,7 @@ void main() {
       let last;
       for (const [r, t, k = 1] of section5) {
         const ring = Array.from({ length: n6 }, (_, i) => {
-          const a2 = tau10 * i / n6 + phase, u = r * Math.cos(a2), v2 = r * Math.sin(a2);
+          const a2 = tau12 * i / n6 + phase, u = r * Math.cos(a2), v2 = r * Math.sin(a2);
           return vertical ? [x2 + u, y2 + t, z - v2] : [x2 + u, y2 + v2, z + t];
         });
         if (last) shell3(last, ring, color, k);
@@ -57953,9 +60515,9 @@ void main() {
     rim4(0, 1.55, 0.09, 0.027, 7e-3, 0.012, 0.04, brass2);
     let loop;
     for (let i = 0; i <= 20; i++) {
-      const a2 = i * tau10 / 20;
+      const a2 = i * tau12 / 20;
       const ring = Array.from({ length: 6 }, (_, j) => {
-        const b3 = j * tau10 / 6, r = 0.0108 * Math.cos(b3);
+        const b3 = j * tau12 / 6, r = 0.0108 * Math.cos(b3);
         return [(0.052 + r) * Math.cos(a2), 1.486 + (0.065 + r) * Math.sin(a2), 0.034 + 6e-3 * Math.sin(a2) + 0.011 * Math.sin(b3)];
       });
       if (loop) shell3(loop, ring, brass2);
@@ -57970,7 +60532,7 @@ void main() {
     lathe([[0.024, -0.202], [0.018, -0.187], [0.013, -0.173], [0.03, -0.16]], brass2, 8);
     lathe([[0.071, -0.114], [0.098, 0.092]], glass);
     for (let i = 0; i < 6; i++) {
-      const t = i * tau10 / 6 + Math.PI / 6;
+      const t = i * tau12 / 6 + Math.PI / 6;
       const corners2 = (d2, y2) => [-0.058, 0.058].map((j) => [X6 + d2 * Math.cos(t + j), 1.66 + y2, 0.205 - d2 * Math.sin(t + j)]);
       const lo3 = corners2(0.074, -0.116), hi3 = corners2(0.102, 0.094);
       face4([lo3[0], lo3[1], hi3[1], hi3[0]], metal3);
@@ -58228,11 +60790,11 @@ void main(){
   var IVORY = 7;
   var GREEN = 8;
   function millwork(src, i = 0) {
-    const [X6, Y6, Z2, u, v2, w, h, paint7, kind, flags, extra2, seed2] = src.subarray(i, i + 12);
+    const [X6, Y6, Z2, u, v2, w, h, paint8, kind, flags, extra2, seed2] = src.subarray(i, i + 12);
     const group = [[], [], []];
     const put = (form2, x2, y2, z, a2, b3, c3, slope, mat, ao2) => {
       if (a2 <= 5e-4 || b3 <= 5e-4 || c3 <= 5e-4) return;
-      group[form2].push(X6 + x2 * u - z * v2, Y6 + y2, Z2 + x2 * v2 + z * u, u, v2, a2, b3, c3, slope, paint7, mat, ao2);
+      group[form2].push(X6 + x2 * u - z * v2, Y6 + y2, Z2 + x2 * v2 + z * u, u, v2, a2, b3, c3, slope, paint8, mat, ao2);
     };
     const bar = (x02, x1, y2, z, height2, depth2, mat, ao2 = 1, slope = 0) => {
       put(BEAM, (x02 + x1) / 2, y2, z, x1 - x02, height2, depth2, slope, mat, ao2);
@@ -59138,12 +61700,12 @@ void main(){
       for (let i = 0; i < buffer.count; i++) {
         if (signs2 && info[i * 4 + 1] !== (mall3 ? 17 : 8)) continue;
         const k = 16 * i;
-        const east10 = x2 + m2[k + 12] + L * 0.5;
+        const east11 = x2 + m2[k + 12] + L * 0.5;
         if (mall3) {
-          if (east10 < 216727 || east10 > 216814) continue;
-        } else if (east10 < 214808 || east10 > 214936 || east10 > 214822 && (east10 < 214882 || !signs2)) continue;
+          if (east11 < 216727 || east11 > 216814) continue;
+        } else if (east11 < 214808 || east11 > 214936 || east11 > 214822 && (east11 < 214882 || !signs2)) continue;
         const a2 = m2[k + 13], c3 = m2[k + 14];
-        const q = uncyl([east10 - L * 0.5, y2 + b3[5] * a2 + b3[9] * c3, z + b3[6] * a2 + b3[10] * c3], []);
+        const q = uncyl([east11 - L * 0.5, y2 + b3[5] * a2 + b3[9] * c3, z + b3[6] * a2 + b3[10] * c3], []);
         if (shrub) {
           if (Math.hypot(q[0] - 216763.365, q[1] - 127399.899) < 0.05)
             (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m2.slice(k, k + 12), flag: lindenFlag });
@@ -59155,7 +61717,7 @@ void main(){
           (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m2.slice(k, k + 12), flag: lindenFlag, replacement });
           continue;
         }
-        const hotel2 = east10 > 214822;
+        const hotel2 = east11 > 214822;
         if (!(mall3 ? pradoSeats : hotel2 ? hotelPoints : points2).some(([u, v2]) => Math.hypot(q[0] - u, q[1] - v2) < 0.085)) continue;
         (tile2.fixtures ?? (tile2.fixtures = [])).push({ buffer, k, basis: m2.slice(k, k + 12), flag: mall3 ? pradoFlag : hotel2 ? hotelFlag : libraryFlag });
       }
@@ -59181,7 +61743,7 @@ void main(){
   // src/copley_clearance.js
   var flag = 1 << historicSites.length + copleySites.findIndex(([id4]) => id4 === 23);
   var [west3, north3] = copleyPlan(470, 177);
-  var [east4, south4] = copleyPlan(574, 196);
+  var [east5, south4] = copleyPlan(574, 196);
   function oldFountain({ kind, center: center2, my: my2, data, stride: stride8 }) {
     if (kind !== "rails" || stride8 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
     const keep2 = [], well = [], origin5 = center2.slice();
@@ -59193,7 +61755,7 @@ void main(){
         for (let j2 = 0; j2 < 3; j2++)
           origin5[j2] = center2[j2] + (data[i + j2] + data[i + 9 + j2] + data[i + 18 + j2]) / 3;
         const [x2, y2, z] = uncyl(origin5, []), [u, v2] = parkFrame(x2, y2);
-        remove2 = u > west3 && u < east4 && v2 > south4 && v2 < north3 && z > 2.65 && z < 4.31;
+        remove2 = u > west3 && u < east5 && v2 > south4 && v2 < north3 && z > 2.65 && z < 4.31;
       }
       const j = i / 9;
       (remove2 ? well : keep2).push(j, j + 1, j + 2);
@@ -59207,8 +61769,8 @@ void main(){
 
   // src/trees.js
   var TAU7 = Math.PI * 2;
-  var V8 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
-  var UP3 = V8(0, 1, 0);
+  var V9 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
+  var UP3 = V9(0, 1, 0);
   function rng5(seed2) {
     let s31 = seed2 >>> 0;
     return () => {
@@ -59222,7 +61784,7 @@ void main(){
     const t = Math.min(Math.max((x2 - a2) / (b3 - a2), 0), 1);
     return t * t * (3 - 2 * t);
   };
-  var across = (d2) => (Math.abs(d2.y) < 0.9 ? V8().crossVectors(UP3, d2) : V8(1, 0, 0).cross(d2)).normalize();
+  var across = (d2) => (Math.abs(d2.y) < 0.9 ? V9().crossVectors(UP3, d2) : V9(1, 0, 0).cross(d2)).normalize();
   var CELL_MEAN = [
     [0.0633, 0.1405, 0.022],
     [0.0478, 0.0934, 0.0209],
@@ -59236,7 +61798,7 @@ void main(){
   var TINT_MEAN = [0.99, 1, 0.95];
   var Ellipsoid = class {
     constructor(cy2, rx2, ry2, top5 = 1) {
-      this.C = V8(0, cy2, 0);
+      this.C = V9(0, cy2, 0);
       this.rx = rx2;
       this.ry = ry2;
       this.top = top5;
@@ -59248,14 +61810,14 @@ void main(){
     }
     normal(P6) {
       const k = P6.y > this.C.y ? this.top * this.top : 1;
-      return V8(P6.x / (this.rx * this.rx), (P6.y - this.C.y) * k / (this.ry * this.ry), P6.z / (this.rx * this.rx)).normalize();
+      return V9(P6.x / (this.rx * this.rx), (P6.y - this.C.y) * k / (this.ry * this.ry), P6.z / (this.rx * this.rx)).normalize();
     }
     // where a ray from P along d reaches the envelope scaled by k
     exit(P6, d2, k) {
       let a2 = 0, b3 = 4 * Math.max(this.rx, this.ry);
       for (let i = 0; i < 40; i++) {
         const m2 = (a2 + b3) / 2;
-        if (this.e(V8().copy(P6).addScaledVector(d2, m2)) < k) a2 = m2;
+        if (this.e(V9().copy(P6).addScaledVector(d2, m2)) < k) a2 = m2;
         else b3 = m2;
       }
       return a2;
@@ -59268,7 +61830,7 @@ void main(){
       this.y1 = y1;
       this.R = R2;
       this.prof = prof;
-      this.C = V8(0, (y02 + y1) / 2, 0);
+      this.C = V9(0, (y02 + y1) / 2, 0);
     }
     r(y2) {
       const f3 = (y2 - this.y0) / (this.y1 - this.y0);
@@ -59279,7 +61841,7 @@ void main(){
     }
     normal(P6) {
       const dr2 = (this.r(P6.y + 0.3) - this.r(P6.y - 0.3)) / 0.6, h = Math.hypot(P6.x, P6.z) || 1;
-      return V8(P6.x / h, 0.25 - dr2, P6.z / h).normalize();
+      return V9(P6.x / h, 0.25 - dr2, P6.z / h).normalize();
     }
   };
   var Build = class {
@@ -59316,18 +61878,18 @@ void main(){
       const rings = [];
       for (let k = 0; k < pts.length; k++) {
         const a2 = pts[Math.max(0, k - 1)], b3 = pts[Math.min(pts.length - 1, k + 1)];
-        const T = V8().subVectors(b3, a2).normalize();
+        const T = V9().subVectors(b3, a2).normalize();
         if (!U) U = across(T);
         else U.addScaledVector(T, -U.dot(T)).normalize();
-        const W5 = V8().crossVectors(T, U);
+        const W6 = V9().crossVectors(T, U);
         if (k) len2 += pts[k].distanceTo(pts[k - 1]);
         const dr2 = (rads[Math.max(0, k - 1)] - rads[Math.min(pts.length - 1, k + 1)]) / Math.max(a2.distanceTo(b3), 1e-3);
         const s31 = shade3(pts[k]), cc2 = [col[0] * s31, col[1] * s31, col[2] * s31], ring = [];
         for (let i = 0; i <= sides5; i++) {
-          const t = i / sides5 * TAU7, d2 = V8().addScaledVector(U, Math.cos(t)).addScaledVector(W5, Math.sin(t));
+          const t = i / sides5 * TAU7, d2 = V9().addScaledVector(U, Math.cos(t)).addScaledVector(W6, Math.sin(t));
           const flute = stem ? 0.072 * Math.sin(t * 3 + len2 * 0.54) + 0.035 * Math.sin(t * 5 - len2 * 0.63) : 0;
           const wood3 = stem ? cc2.map((value) => value * (1 + 1.6 * flute)) : cc2;
-          ring.push(this.vert(pts[k], V8().copy(d2).multiplyScalar(rads[k] * (1 + flute)), V8().copy(d2).addScaledVector(T, dr2).normalize(), wood3, -1 - i / sides5, len2, fl * k / (pts.length - 1)));
+          ring.push(this.vert(pts[k], V9().copy(d2).multiplyScalar(rads[k] * (1 + flute)), V9().copy(d2).addScaledVector(T, dr2).normalize(), wood3, -1 - i / sides5, len2, fl * k / (pts.length - 1)));
         }
         rings.push(ring);
       }
@@ -59358,7 +61920,7 @@ void main(){
     // and contributes to the direction of the open sky around this tuft.
     skylight() {
       for (const fan of this.fans) {
-        const P6 = fan.center, open = V8();
+        const P6 = fan.center, open = V9();
         let cover2 = 0;
         for (const neighbour2 of this.fans) {
           if (fan === neighbour2) continue;
@@ -59382,7 +61944,7 @@ void main(){
       h *= scale3;
       w *= scale3;
       if (scale3 > 1) bend2 = 0;
-      const S2 = V8().crossVectors(U, F3).normalize(), cx2 = cell7 % 4, cy2 = cell7 >> 2, ids2 = [];
+      const S2 = V9().crossVectors(U, F3).normalize(), cx2 = cell7 % 4, cy2 = cell7 >> 2, ids2 = [];
       const outer2 = smooth5(0.35, 1, crown3.e(base3));
       const bud = Math.sin(3.4 * base3.x + 2.5 * base3.z + 1.7 * base3.y);
       const Fo2 = F3.dot(crown3.normal(center2)) < 0 ? F3.clone().negate() : F3;
@@ -59390,9 +61952,9 @@ void main(){
       for (const [t, off] of rows7) {
         const row = [];
         for (let side4 = 0; side4 < 2; side4++) {
-          const O = V8().addScaledVector(U, h * t - back2).addScaledVector(S2, (side4 - 0.5) * w).addScaledVector(F3, h * off);
-          const P6 = V8().copy(base3).add(O), cn2 = crown3.normal(P6);
-          const N5 = V8().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side4 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
+          const O = V9().addScaledVector(U, h * t - back2).addScaledVector(S2, (side4 - 0.5) * w).addScaledVector(F3, h * off);
+          const P6 = V9().copy(base3).add(O), cn2 = crown3.normal(P6);
+          const N5 = V9().copy(cn2).multiplyScalar(0.58).addScaledVector(Fo2, 0.32).addScaledVector(open, 0.44).addScaledVector(S2, (side4 - 0.5) * 0.48).addScaledVector(U, (t - 0.45) * 0.36).normalize();
           const a2 = ao2 * (0.36 + 0.64 * smooth5(0.2, 1, crown3.e(P6))) * (0.8 + 0.2 * smooth5(-1, 1, (P6.y - crown3.C.y) / (crown3.ry || (crown3.y1 - crown3.y0) / 2)));
           let su = side4 ? 0.996 : 4e-3;
           if (flip) su = 1 - su;
@@ -59419,16 +61981,16 @@ void main(){
         const scale3 = Math.max(1, 0.9 * Math.sqrt(stride8));
         for (let i = 0; i < count; i++) this.drawFan(fans[Math.floor((i + 0.5) * stride8)], scale3);
       }
-      const { H: H2, R: R2, leaf: leaf2 } = this.S, k = [1, 1];
+      const { H: H3, R: R2, leaf: leaf3 } = this.S, k = [1, 1];
       let n6 = this.p.length / 3;
       for (let it = 0; it < (fit2 ? 1 : 11); it++) {
-        let top5 = 0, reach3 = 0;
+        let top5 = 0, reach4 = 0;
         for (let i = 0; i < n6; i++) {
           const j = i * 3;
           top5 = Math.max(top5, this.p[j + 1] + this.o[j + 1]);
-          reach3 = Math.max(reach3, Math.hypot(this.p[j] + this.o[j], this.p[j + 2] + this.o[j + 2]));
+          reach4 = Math.max(reach4, Math.hypot(this.p[j] + this.o[j], this.p[j + 2] + this.o[j + 2]));
         }
-        const sy3 = fit2 ? fit2[1] : H2 / top5, sx3 = fit2 ? fit2[0] : R2 / reach3;
+        const sy3 = fit2 ? fit2[1] : H3 / top5, sx3 = fit2 ? fit2[0] : R2 / reach4;
         k[0] *= sx3;
         k[1] *= sy3;
         for (let i = 0; i < n6; i++) {
@@ -59447,12 +62009,12 @@ void main(){
         this.o[j] = x2 * scale3 - this.p[j];
         this.o[j + 2] = z * scale3 - this.p[j + 2];
         const y2 = this.p[j + 1] + this.o[j + 1];
-        this.o[j + 1] += (H2 - leader) * smooth5(H2 * 0.73, leader, y2);
-        this.w[i * 2] = Math.pow(Math.max(this.p[j + 1] + this.o[j + 1], 0) / H2, 1.5);
+        this.o[j + 1] += (H3 - leader) * smooth5(H3 * 0.73, leader, y2);
+        this.w[i * 2] = Math.pow(Math.max(this.p[j + 1] + this.o[j + 1], 0) / H3, 1.5);
       }
       const ao2 = [0, 0, 0];
       for (const i of this.leaf) for (let k2 = 0; k2 < 3; k2++) ao2[k2] += this.c[i * 3 + k2];
-      const m2 = CELL_MEAN[cell7], gain = [0, 1, 2].map((k2) => leaf2[k2] * this.leaf.length / (m2[k2] * ao2[k2] * TINT_MEAN[k2]));
+      const m2 = CELL_MEAN[cell7], gain = [0, 1, 2].map((k2) => leaf3[k2] * this.leaf.length / (m2[k2] * ao2[k2] * TINT_MEAN[k2]));
       for (const i of this.leaf) for (let k2 = 0; k2 < 3; k2++) this.c[i * 3 + k2] *= gain[k2];
       const nightIndexCount = this.idx.length;
       if (!fine2 && this.S.conifer) {
@@ -59469,16 +62031,16 @@ void main(){
       g.setAttribute("aWind", new me(new Float32Array(this.w), 2));
       g.setIndex(new me(n6 < 65536 ? new Uint16Array(this.idx) : new Uint32Array(this.idx), 1));
       g.computeBoundingBox();
-      const extent = V8();
+      const extent = V9();
       for (let i = 0; i < n6; i++) {
-        const j = i * 3, leaf3 = this.uv[i * 2] >= 0;
+        const j = i * 3, leaf4 = this.uv[i * 2] >= 0;
         const width4 = Math.hypot(this.o[j], this.o[j + 2]);
         const length5 = Math.hypot(width4, this.o[j + 1]);
-        const gain2 = leaf3 ? 1.65 : 2.03;
-        const reach3 = Math.hypot(this.p[j] + gain2 * this.o[j], this.p[j + 2] + gain2 * this.o[j + 2]) + (leaf3 ? 0.17 * width4 : 0);
+        const gain2 = leaf4 ? 1.65 : 2.03;
+        const reach4 = Math.hypot(this.p[j] + gain2 * this.o[j], this.p[j + 2] + gain2 * this.o[j + 2]) + (leaf4 ? 0.17 * width4 : 0);
         const y2 = this.p[j + 1] + this.o[j + 1] * 1.25;
-        g.boundingBox.expandByPoint(extent.set(reach3, y2, reach3));
-        g.boundingBox.expandByPoint(extent.set(-reach3, y2 - (leaf3 ? 0.36 * length5 : 0), -reach3));
+        g.boundingBox.expandByPoint(extent.set(reach4, y2, reach4));
+        g.boundingBox.expandByPoint(extent.set(-reach4, y2 - (leaf4 ? 0.36 * length5 : 0), -reach4));
       }
       g.boundingBox.expandByScalar(0.42);
       g.userData.fit = k;
@@ -59492,11 +62054,11 @@ void main(){
       return this;
     }
   };
-  function curve3(A3, B3, lift, wig, rnd, n6 = 3) {
-    const d2 = V8().subVectors(B3, A3), L2 = d2.length(), side4 = across(d2.clone().normalize()), pts = [A3.clone()];
+  function curve4(A3, B3, lift, wig, rnd, n6 = 3) {
+    const d2 = V9().subVectors(B3, A3), L2 = d2.length(), side4 = across(d2.clone().normalize()), pts = [A3.clone()];
     for (let i = 1; i < n6; i++) {
       const t = i / n6;
-      pts.push(V8().copy(A3).addScaledVector(d2, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side4, wig * L2 * (rnd() - 0.5)).addScaledVector(V8().crossVectors(d2, side4).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
+      pts.push(V9().copy(A3).addScaledVector(d2, t).addScaledVector(UP3, lift * L2 * Math.sin(Math.PI * t)).addScaledVector(side4, wig * L2 * (rnd() - 0.5)).addScaledVector(V9().crossVectors(d2, side4).normalize(), wig * L2 * 0.6 * (rnd() - 0.5)));
     }
     pts.push(B3.clone());
     return pts;
@@ -59505,19 +62067,19 @@ void main(){
     const n6 = pts.length - 1;
     return pts.map((_, i) => r02 + (r1 - r02) * i / n6);
   };
-  var dirFrom = (az2, polar4) => V8(Math.cos(az2) * Math.sin(polar4), Math.cos(polar4), Math.sin(az2) * Math.sin(polar4));
+  var dirFrom = (az2, polar5) => V9(Math.cos(az2) * Math.sin(polar5), Math.cos(polar5), Math.sin(az2) * Math.sin(polar5));
   function broadleaf(sp, o) {
-    const { H: H2, R: R2 } = SPECIES[sp], r = rng5(9100 + sp * 77), sk = { stems: [], limbs: [], clusters: [] };
-    const crown3 = new Ellipsoid(o.crown[0] * H2, R2, o.crown[1] * H2, o.top || 1);
+    const { H: H3, R: R2 } = SPECIES[sp], r = rng5(9100 + sp * 77), sk = { stems: [], limbs: [], clusters: [] };
+    const crown3 = new Ellipsoid(o.crown[0] * H3, R2, o.crown[1] * H3, o.top || 1);
     sk.crown = crown3;
-    const ov2 = 0.75 * o.h, lim = new Ellipsoid(o.crown[0] * H2, Math.max(R2 - ov2, R2 * 0.4), Math.max(o.crown[1] * H2 - ov2 * 0.6, o.crown[1] * H2 * 0.5), o.top || 1);
+    const ov2 = 0.75 * o.h, lim = new Ellipsoid(o.crown[0] * H3, Math.max(R2 - ov2, R2 * 0.4), Math.max(o.crown[1] * H3 - ov2 * 0.6, o.crown[1] * H3 * 0.5), o.top || 1);
     const stems = o.stems || 1;
     for (let s31 = 0; s31 < stems; s31++) {
       const az2 = s31 * TAU7 / stems + 0.6, lean = stems > 2 ? 0.14 + 0.05 * r() : stems > 1 ? 0.08 + 0.04 * r() : 0.03;
-      const top5 = V8(Math.cos(az2) * Math.sin(lean) * H2 * o.lead, H2 * o.lead, Math.sin(az2) * Math.sin(lean) * H2 * o.lead);
-      const foot2 = V8(Math.cos(az2) * 0.12 * (stems > 1 ? 1 : 0), -0.35, Math.sin(az2) * 0.12 * (stems > 1 ? 1 : 0));
-      const yb = o.base * H2, kink = V8().lerpVectors(foot2, top5, (yb + 0.35) / (top5.y + 0.35)).add(V8((r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25));
-      const pts = [foot2, V8().lerpVectors(foot2, kink, 0.12), V8().lerpVectors(foot2, kink, 0.45), kink, ...curve3(kink, top5, 0.02, o.wig * 0.3, r, 3).slice(1)];
+      const top5 = V9(Math.cos(az2) * Math.sin(lean) * H3 * o.lead, H3 * o.lead, Math.sin(az2) * Math.sin(lean) * H3 * o.lead);
+      const foot2 = V9(Math.cos(az2) * 0.12 * (stems > 1 ? 1 : 0), -0.35, Math.sin(az2) * 0.12 * (stems > 1 ? 1 : 0));
+      const yb = o.base * H3, kink = V9().lerpVectors(foot2, top5, (yb + 0.35) / (top5.y + 0.35)).add(V9((r() - 0.5) * 0.25, 0, (r() - 0.5) * 0.25));
+      const pts = [foot2, V9().lerpVectors(foot2, kink, 0.12), V9().lerpVectors(foot2, kink, 0.45), kink, ...curve4(kink, top5, 0.02, o.wig * 0.3, r, 3).slice(1)];
       if (sp !== SHRUB) {
         const sweep2 = dirFrom(az2 + 1.6, Math.PI / 2).multiplyScalar(o.trunk * (sp === 1 ? 1.16 : 0.77));
         pts[1].addScaledVector(sweep2, 0.23);
@@ -59530,15 +62092,15 @@ void main(){
       const nl = Math.round(o.limbs / stems);
       for (let k = 0; k < nl; k++) {
         const f3 = (k + 0.5 * r()) / nl, y2 = yb + (top5.y - yb) * (0.02 + 0.8 * f3);
-        const at6 = pathAt(pts, y2);
+        const at8 = pathAt(pts, y2);
         const az22 = k * 2.39996 + s31 * 1.3 + (r() - 0.5) * 0.5 + (stems > 1 ? az2 : 0);
-        const polar4 = o.polar[0] + (o.polar[1] - o.polar[0]) * f3 + (r() - 0.5) * 0.18;
-        let d2 = dirFrom(az22, polar4);
-        if (stems > 1) d2.add(V8(Math.cos(az2), 0, Math.sin(az2)).multiplyScalar(0.35)).normalize();
-        const L2 = lim.exit(at6, d2, o.reach || 0.9);
+        const polar5 = o.polar[0] + (o.polar[1] - o.polar[0]) * f3 + (r() - 0.5) * 0.18;
+        let d2 = dirFrom(az22, polar5);
+        if (stems > 1) d2.add(V9(Math.cos(az2), 0, Math.sin(az2)).multiplyScalar(0.35)).normalize();
+        const L2 = lim.exit(at8, d2, o.reach || 0.9);
         if (L2 < 0.12 * R2) continue;
-        const end2 = V8().copy(at6).addScaledVector(d2, L2);
-        const lp2 = curve3(at6, end2, o.lift, o.wig, r, 3), lr2 = Math.min(stemR(pts, rads, y2) * 0.62, 0.1 + 0.05 * L2 / R2);
+        const end2 = V9().copy(at8).addScaledVector(d2, L2);
+        const lp2 = curve4(at8, end2, o.lift, o.wig, r, 3), lr2 = Math.min(stemR(pts, rads, y2) * 0.62, 0.1 + 0.05 * L2 / R2);
         const radii = taper(lp2, lr2, 0.02);
         if (sp !== SHRUB) {
           radii[0] *= 1.3;
@@ -59546,85 +62108,85 @@ void main(){
           radii[2] *= 0.9;
         }
         sk.limbs.push({ pts: lp2, rads: radii, level: 1 });
-        const tipD = V8().subVectors(lp2[3], lp2[2]).normalize();
+        const tipD = V9().subVectors(lp2[3], lp2[2]).normalize();
         sk.clusters.push({ Q: end2, D: tipD, level: 1, tip: true });
-        sk.clusters.push({ Q: lp2[2].clone(), D: V8().copy(d2).add(V8(0, 0.25, 0)).normalize(), level: 1, tip: false });
+        sk.clusters.push({ Q: lp2[2].clone(), D: V9().copy(d2).add(V9(0, 0.25, 0)).normalize(), level: 1, tip: false });
         if (sp !== SHRUB) {
           const side4 = across(d2).multiplyScalar((s31 + k) % 2 ? -1 : 1);
           const joint = pathAt3(lp2, 0.46 + 0.12 * Math.sin(az22 * 2.4));
-          const outward = V8().copy(d2).addScaledVector(side4, 1.12).addScaledVector(UP3, -0.58).normalize();
+          const outward = V9().copy(d2).addScaledVector(side4, 1.12).addScaledVector(UP3, -0.58).normalize();
           const length5 = Math.min(lim.exit(joint, outward, 1.08), R2 * (0.44 + 0.13 * Math.cos(az22)));
           if (length5 > 0.19 * R2) {
             const elbow2 = joint.clone().addScaledVector(outward, length5 * 0.53).addScaledVector(UP3, -0.082 * length5);
             const tip = joint.clone().addScaledVector(outward, length5);
             sk.limbs.push({ pts: [joint, elbow2, tip], rads: [lr2 * 0.46, lr2 * 0.25, 0.011], level: 2, fork: true });
-            sk.clusters.push({ Q: tip, D: V8().subVectors(tip, elbow2).normalize(), level: 2, tip: true, fork: true });
+            sk.clusters.push({ Q: tip, D: V9().subVectors(tip, elbow2).normalize(), level: 2, tip: true, fork: true });
           }
         }
         for (let j = 0; j < o.sec; j++) {
           const t = 0.32 + 0.58 * (j + 0.3 * r()) / o.sec, Q2 = pathAt3(lp2, t), side4 = across(d2).multiplyScalar(j % 2 ? 1 : -1);
-          const bd2 = V8().copy(d2).addScaledVector(side4, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
+          const bd2 = V9().copy(d2).addScaledVector(side4, 0.8 + 0.4 * r()).addScaledVector(UP3, (o.blift || 0.3) + 0.2 * (r() - 0.5)).normalize();
           const bl2 = Math.min(lim.exit(Q2, bd2, 1), L2 * (0.42 + 0.14 * r()));
           if (bl2 < 0.08 * R2) continue;
-          const B3 = V8().copy(Q2).addScaledVector(bd2, bl2), bp2 = curve3(Q2, B3, o.droop ? -o.droop : 0.08, o.wig * 0.8, r, 2);
+          const B3 = V9().copy(Q2).addScaledVector(bd2, bl2), bp2 = curve4(Q2, B3, o.droop ? -o.droop : 0.08, o.wig * 0.8, r, 2);
           sk.limbs.push({ pts: bp2, rads: taper(bp2, Math.min(lr2 * 0.5, 0.05), 0.012), level: 2 });
-          sk.clusters.push({ Q: B3, D: V8().subVectors(bp2[2], bp2[1]).normalize(), level: 2, tip: true });
+          sk.clusters.push({ Q: B3, D: V9().subVectors(bp2[2], bp2[1]).normalize(), level: 2, tip: true });
         }
       }
-      sk.clusters.push({ Q: top5.clone(), D: V8().subVectors(top5, kink).normalize().add(UP3).normalize(), level: 1, tip: true, top: true });
+      sk.clusters.push({ Q: top5.clone(), D: V9().subVectors(top5, kink).normalize().add(UP3).normalize(), level: 1, tip: true, top: true });
     }
     return sk;
   }
   function pathAt(pts, y2) {
     for (let i = 1; i < pts.length; i++) if (pts[i].y >= y2) {
       const t = (y2 - pts[i - 1].y) / Math.max(pts[i].y - pts[i - 1].y, 1e-3);
-      return V8().lerpVectors(pts[i - 1], pts[i], t);
+      return V9().lerpVectors(pts[i - 1], pts[i], t);
     }
     return pts[pts.length - 1].clone();
   }
   function pathAt3(pts, t) {
     const f3 = t * (pts.length - 1), i = Math.min(Math.floor(f3), pts.length - 2);
-    return V8().lerpVectors(pts[i], pts[i + 1], f3 - i);
+    return V9().lerpVectors(pts[i], pts[i + 1], f3 - i);
   }
   function stemR(pts, rads, y2) {
     for (let i = 1; i < pts.length; i++) if (pts[i].y >= y2) return rads[i - 1] + (rads[i] - rads[i - 1]) * (y2 - pts[i - 1].y) / Math.max(pts[i].y - pts[i - 1].y, 1e-3);
     return rads[rads.length - 1];
   }
   function conifer(sp, o) {
-    const { H: H2, R: R2 } = SPECIES[sp], r = rng5(5300 + sp * 131), sk = { stems: [], limbs: [], clusters: [] };
-    const yb = o.base * H2, crown3 = new Cone(yb, H2, R2, o.prof);
+    const { H: H3, R: R2 } = SPECIES[sp], r = rng5(5300 + sp * 131), sk = { stems: [], limbs: [], clusters: [] };
+    const yb = o.base * H3, crown3 = new Cone(yb, H3, R2, o.prof);
     sk.crown = crown3;
     const n6 = 7, pts = [];
     for (let i = 0; i <= n6; i++) {
-      const f3 = i / n6, y2 = -0.35 + (H2 + 0.35) * f3;
-      pts.push(V8(Math.sin(f3 * 2.1 + 0.4) * o.wig * H2 * 0.04 + f3 * o.lean * H2, y2, Math.cos(f3 * 1.7) * o.wig * H2 * 0.03 - o.wig * H2 * 0.03));
+      const f3 = i / n6, y2 = -0.35 + (H3 + 0.35) * f3;
+      pts.push(V9(Math.sin(f3 * 2.1 + 0.4) * o.wig * H3 * 0.04 + f3 * o.lean * H3, y2, Math.cos(f3 * 1.7) * o.wig * H3 * 0.03 - o.wig * H3 * 0.03));
     }
-    const rads = pts.map((P6, i) => i === 0 ? o.trunk * 1.5 : o.trunk * Math.max(0.06, 1.04 - 1 * Math.max(P6.y, 0) / H2));
+    const rads = pts.map((P6, i) => i === 0 ? o.trunk * 1.5 : o.trunk * Math.max(0.06, 1.04 - 1 * Math.max(P6.y, 0) / H3));
     rads[n6] = 0.02;
     sk.stems.push({ pts, rads, level: 0 });
     let k = 0;
-    for (let y2 = yb; y2 < H2 * 0.95; y2 += o.dy * (0.8 + 0.4 * r()), k++) {
-      const at6 = pathAt(pts, y2), f3 = (y2 - yb) / (H2 - yb), az0 = k * 2.39996 + r();
+    for (let y2 = yb; y2 < H3 * 0.95; y2 += o.dy * (0.8 + 0.4 * r()), k++) {
+      const at8 = pathAt(pts, y2), f3 = (y2 - yb) / (H3 - yb), az0 = k * 2.39996 + r();
       const per = o.per + (r() < 0.5 ? 1 : 0) - (f3 > 0.75 ? 1 : 0);
       for (let j = 0; j < per; j++) {
         if (r() < o.skip) continue;
         const az2 = az0 + (j + (r() - 0.5) * 0.5) / per * TAU7;
-        const reach3 = Math.max(0.3, crown3.r(y2) - o.h * o.ov) * (0.8 + 0.3 * r()) * (f3 > 0.85 ? 0.8 : 1);
-        const d2 = V8(Math.cos(az2), o.tilt + (r() - 0.5) * 0.12, Math.sin(az2)).normalize();
-        const end2 = V8().copy(at6).addScaledVector(d2, reach3);
-        end2.y -= o.droop * reach3;
-        const bp2 = curve3(at6, end2, o.droop > 0 ? 0.05 : 0.1, o.wig * 0.5, r, 3), br = Math.min(stemR(pts, rads, y2) * 0.5, 0.075);
+        const reach4 = Math.max(0.3, crown3.r(y2) - o.h * o.ov) * (0.8 + 0.3 * r()) * (f3 > 0.85 ? 0.8 : 1);
+        const d2 = V9(Math.cos(az2), o.tilt + (r() - 0.5) * 0.12, Math.sin(az2)).normalize();
+        const end2 = V9().copy(at8).addScaledVector(d2, reach4);
+        end2.y -= o.droop * reach4;
+        const bp2 = curve4(at8, end2, o.droop > 0 ? 0.05 : 0.1, o.wig * 0.5, r, 3), br = Math.min(stemR(pts, rads, y2) * 0.5, 0.075);
         sk.limbs.push({ pts: bp2, rads: taper(bp2, br, 0.012), level: 1, f: f3 });
-        sk.clusters.push({ Q: end2, D: V8().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f3, reach: reach3, at: at6 });
+        sk.clusters.push({ Q: end2, D: V9().subVectors(bp2[3], bp2[2]).normalize(), level: 1, tip: true, f: f3, reach: reach4, at: at8 });
         for (let m2 = 0; m2 < (o.sub || 0); m2++) {
           const t = 0.4 + 0.4 * (m2 + r() * 0.5) / o.sub;
-          const Q2 = t < 2 / 3 ? V8().lerpVectors(at6, bp2[2], t * 1.5) : pathAt3(bp2, t);
-          const bd2 = V8().copy(d2).applyAxisAngle(UP3, (m2 % 2 ? 1 : -1) * (0.6 + 0.5 * r())).addScaledVector(UP3, o.tilt + 0.15).normalize();
-          const bl2 = reach3 * (1 - t) * (0.7 + 0.4 * r()) + 0.3, B3 = V8().copy(Q2).addScaledVector(bd2, bl2);
+          const Q2 = t < 2 / 3 ? V9().lerpVectors(at8, bp2[2], t * 1.5) : pathAt3(bp2, t);
+          const bd2 = V9().copy(d2).applyAxisAngle(UP3, (m2 % 2 ? 1 : -1) * (0.6 + 0.5 * r())).addScaledVector(UP3, o.tilt + 0.15).normalize();
+          const bl2 = reach4 * (1 - t) * (0.7 + 0.4 * r()) + 0.3, B3 = V9().copy(Q2).addScaledVector(bd2, bl2);
           B3.y -= o.droop * bl2;
-          const sp2 = curve3(Q2, B3, 0.08, o.wig * 0.6, r, 2);
+          const sp2 = curve4(Q2, B3, 0.08, o.wig * 0.6, r, 2);
           sk.limbs.push({ pts: sp2, rads: taper(sp2, br * 0.45, 0.01), level: 2, f: f3 });
-          sk.clusters.push({ Q: B3, D: V8().subVectors(sp2[2], sp2[1]).normalize(), level: 2, tip: true, f: f3, reach: bl2, at: Q2 });
+          sk.clusters.push({ Q: B3, D: V9().subVectors(sp2[2], sp2[1]).normalize(), level: 2, tip: true, f: f3, reach: bl2, at: Q2 });
         }
       }
     }
@@ -59632,16 +62194,16 @@ void main(){
     return sk;
   }
   function sprays(b3, c3, n6, h, spread, cell7, crown3, r, opts = {}) {
-    const D = c3.D, P1 = across(D), P22 = V8().crossVectors(D, P1);
+    const D = c3.D, P1 = across(D), P22 = V9().crossVectors(D, P1);
     for (let j = 0; j < n6; j++) {
       const a2 = j * 2.39996 + r() * 0.8, k = j === 0 && !opts.fan ? 0.15 : spread * (0.5 + 0.5 * r());
-      const U = V8().copy(D).multiplyScalar(Math.cos(k)).addScaledVector(P1, Math.sin(k) * Math.cos(a2)).addScaledVector(P22, Math.sin(k) * Math.sin(a2));
+      const U = V9().copy(D).multiplyScalar(Math.cos(k)).addScaledVector(P1, Math.sin(k) * Math.cos(a2)).addScaledVector(P22, Math.sin(k) * Math.sin(a2));
       U.addScaledVector(UP3, opts.rise === void 0 ? 0.25 : opts.rise).normalize();
       const out = crown3.normal(c3.Q).addScaledVector(UP3, opts.faceUp || 0.3);
       let F3 = out.addScaledVector(U, -out.dot(U));
       if (F3.lengthSq() < 1e-4) F3 = across(U);
       F3.normalize().applyAxisAngle(U, (r() - 0.5) * (opts.roll || 1.1));
-      const hh = h * (0.8 + 0.4 * r()), base3 = V8().copy(c3.Q).addScaledVector(U, -hh * (opts.back || 0.25)).add(V8((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, (r() - 0.5) * 0.3).multiplyScalar(j ? 0.82 : 0));
+      const hh = h * (0.8 + 0.4 * r()), base3 = V9().copy(c3.Q).addScaledVector(U, -hh * (opts.back || 0.25)).add(V9((r() - 0.5) * 0.3, (r() - 0.5) * 0.3, (r() - 0.5) * 0.3).multiplyScalar(j ? 0.82 : 0));
       b3.card(base3, U, F3, hh * (opts.w || 1) * (0.9 + 0.2 * r()), hh, cell7, r() < 0.5, crown3, r() < (opts.bend || 0.3) ? 0.08 + 0.05 * r() : 0, opts.ao || 1);
     }
   }
@@ -59649,9 +62211,9 @@ void main(){
     for (let j = 0; j < n6; j++) {
       const az2 = j * 2.39996 + r(), y2 = yr2[0] + (yr2[1] - yr2[0]) * (j + r()) / n6;
       const rad = (crown3.r ? crown3.r(y2) : crown3.rx * Math.sqrt(Math.max(0, 1 - ((y2 - crown3.C.y) / crown3.ry) ** 2))) * (0.25 + 0.3 * r());
-      const Q2 = V8(Math.cos(az2) * rad, y2, Math.sin(az2) * rad), U = V8(Math.cos(az2) * 0.5, 1, Math.sin(az2) * 0.5).normalize();
-      const F3 = V8(-Math.sin(az2), 0, Math.cos(az2)).applyAxisAngle(U, (r() - 0.5) * 0.8);
-      b3.card(V8().copy(Q2).addScaledVector(U, -h * 0.5), U, F3, h, h, cell7, r() < 0.5, crown3, 0, 0.85);
+      const Q2 = V9(Math.cos(az2) * rad, y2, Math.sin(az2) * rad), U = V9(Math.cos(az2) * 0.5, 1, Math.sin(az2) * 0.5).normalize();
+      const F3 = V9(-Math.sin(az2), 0, Math.cos(az2)).applyAxisAngle(U, (r() - 0.5) * 0.8);
+      b3.card(V9().copy(Q2).addScaledVector(U, -h * 0.5), U, F3, h, h, cell7, r() < 0.5, crown3, 0, 0.85);
     }
   }
   var BROAD2 = {
@@ -59712,7 +62274,7 @@ void main(){
         const d2 = dirFrom(j * 2.4 + 0.9, 0.83 + 0.17 * j);
         const start2 = pathAt(stem.pts, tip.y - 0.85 - 0.44 * j);
         const end2 = start2.clone().addScaledVector(d2, o.h * (1.1 + 0.17 * j));
-        const joint = V8().lerpVectors(start2, end2, 0.48).addScaledVector(UP3, 0.37);
+        const joint = V9().lerpVectors(start2, end2, 0.48).addScaledVector(UP3, 0.37);
         b3.limb([start2, joint, end2], [0.069, 0.044, 0.013], 3, barkShade, 0.4);
         sprays(b3, { Q: end2, D: d2 }, 5, o.h * 0.91, 1.17, o.cell, crown3, r, { fan: true, rise: 0.49 });
       }
@@ -59729,9 +62291,9 @@ void main(){
     if (!lod) b3.buttresses(s31);
     if (!lod) b3.stemEnd = b3.idx.length;
     if (sp === 4 && !lod) for (let j = 0; j < 9; j++) {
-      const y2 = crown3.y0 * (0.3 + 0.68 * j / 9), at6 = pathAt(s31.pts, y2), az2 = j * 2.1 + r(), d2 = V8(Math.cos(az2), 0.05, Math.sin(az2));
+      const y2 = crown3.y0 * (0.3 + 0.68 * j / 9), at8 = pathAt(s31.pts, y2), az2 = j * 2.1 + r(), d2 = V9(Math.cos(az2), 0.05, Math.sin(az2));
       const length5 = 0.5 + 0.9 * r();
-      b3.limb([at6, V8().copy(at6).addScaledVector(d2, length5)], [0.03, 8e-3], 3, () => 0.9);
+      b3.limb([at8, V9().copy(at8).addScaledVector(d2, length5)], [0.03, 8e-3], 3, () => 0.9);
     }
     let i = 0;
     for (const L2 of sk.limbs) {
@@ -59749,38 +62311,38 @@ void main(){
       const h = o.h;
       if (c3.top) {
         for (let j = 0; j < 3; j++) {
-          const az2 = j * Math.PI / 3, U = V8(sp === 5 ? 0.35 : 0.04, 1, 0.02).normalize();
-          b3.card(V8().copy(c3.Q).addScaledVector(U, -h * 0.85), U, V8(Math.cos(az2), 0, Math.sin(az2)).cross(U).normalize(), h * 0.55, h, o.cell, j % 2 === 1, crown3, sp === 5 ? 0.12 : 0.04);
+          const az2 = j * Math.PI / 3, U = V9(sp === 5 ? 0.35 : 0.04, 1, 0.02).normalize();
+          b3.card(V9().copy(c3.Q).addScaledVector(U, -h * 0.85), U, V9(Math.cos(az2), 0, Math.sin(az2)).cross(U).normalize(), h * 0.55, h, o.cell, j % 2 === 1, crown3, sp === 5 ? 0.12 : 0.04);
         }
         continue;
       }
-      const D = c3.D, out = V8(D.x, 0, D.z).normalize(), hc3 = c3.level === 2 ? h * 0.85 : h;
+      const D = c3.D, out = V9(D.x, 0, D.z).normalize(), hc3 = c3.level === 2 ? h * 0.85 : h;
       if (sp === 4) {
         const nP = c3.level === 2 ? 3 : 6;
         for (let j = 0; j < nP; j++) {
           const ang = (j / Math.max(nP - 1, 1) - 0.5) * 2.9 + (r() - 0.5) * 0.4;
-          const U = V8().copy(out).applyAxisAngle(UP3, ang).addScaledVector(UP3, 0.1 + 0.18 * r()).normalize();
-          const F3 = V8(0, 1, 0).addScaledVector(U, -U.y).normalize().applyAxisAngle(U, (j % 2 ? 1 : -1) * (0.45 + 0.5 * r()));
+          const U = V9().copy(out).applyAxisAngle(UP3, ang).addScaledVector(UP3, 0.1 + 0.18 * r()).normalize();
+          const F3 = V9(0, 1, 0).addScaledVector(U, -U.y).normalize().applyAxisAngle(U, (j % 2 ? 1 : -1) * (0.45 + 0.5 * r()));
           const hh = hc3 * (0.85 + 0.35 * r()), t = 0.55 + 0.4 * r();
-          const base3 = V8().lerpVectors(c3.at, c3.Q, t).addScaledVector(U, -hh * 0.3).add(V8(0, (r() - 0.4) * 0.35, 0));
+          const base3 = V9().lerpVectors(c3.at, c3.Q, t).addScaledVector(U, -hh * 0.3).add(V9(0, (r() - 0.4) * 0.35, 0));
           b3.card(base3, U, F3, hh * 0.95, hh, o.cell, r() < 0.5, crown3, r() < 0.3 ? 0.07 : 0);
         }
       } else if (sp === 5) {
         const nAlong = 4;
         for (let j = 0; j < nAlong; j++) {
-          const t = 0.25 + 0.75 * (j + 0.5) / nAlong, Q2 = V8().lerpVectors(c3.at, c3.Q, t);
-          const U = V8().copy(out).addScaledVector(UP3, -0.35 * t).applyAxisAngle(UP3, (j % 2 ? 0.55 : -0.55) * (0.6 + 0.4 * r())).normalize();
-          const F3 = V8(0, 1, 0).addScaledVector(out, 0.55).addScaledVector(U, -U.dot(V8(0, 1, 0).addScaledVector(out, 0.55))).normalize().applyAxisAngle(U, (r() - 0.5) * 0.9);
+          const t = 0.25 + 0.75 * (j + 0.5) / nAlong, Q2 = V9().lerpVectors(c3.at, c3.Q, t);
+          const U = V9().copy(out).addScaledVector(UP3, -0.35 * t).applyAxisAngle(UP3, (j % 2 ? 0.55 : -0.55) * (0.6 + 0.4 * r())).normalize();
+          const F3 = V9(0, 1, 0).addScaledVector(out, 0.55).addScaledVector(U, -U.dot(V9(0, 1, 0).addScaledVector(out, 0.55))).normalize().applyAxisAngle(U, (r() - 0.5) * 0.9);
           const hh = h * (0.9 + 0.3 * r());
-          b3.card(V8().copy(Q2).addScaledVector(U, -hh * 0.45), U, F3, hh * 0.95, hh, o.cell, r() < 0.5, crown3, r() < 0.5 ? 0.06 + 0.07 * r() : 0);
+          b3.card(V9().copy(Q2).addScaledVector(U, -hh * 0.45), U, F3, hh * 0.95, hh, o.cell, r() < 0.5, crown3, r() < 0.5 ? 0.06 + 0.07 * r() : 0);
         }
       } else {
-        sprays(b3, { Q: c3.Q, D: V8().copy(D).addScaledVector(UP3, 0.5).normalize() }, 4, hc3, 1.2, o.cell, crown3, r, { fan: true, rise: 0.3, faceUp: 0.4, back: 0.4, w: 0.9 });
+        sprays(b3, { Q: c3.Q, D: V9().copy(D).addScaledVector(UP3, 0.5).normalize() }, 4, hc3, 1.2, o.cell, crown3, r, { fan: true, rise: 0.3, faceUp: 0.4, back: 0.4, w: 0.9 });
       }
     }
     if (sp === 6) for (let j = 0; j < 3; j++) {
-      const at6 = pathAt(s31.pts, crown3.y0 * (0.35 + 0.25 * j)), az2 = j * 2.4;
-      sprays(b3, { Q: at6, D: V8(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown3, r, { fan: true, ao: 0.9 });
+      const at8 = pathAt(s31.pts, crown3.y0 * (0.35 + 0.25 * j)), az2 = j * 2.4;
+      sprays(b3, { Q: at8, D: V9(Math.cos(az2), 0.6, Math.sin(az2)).normalize() }, 2, o.h * 0.7, 1, o.cell, crown3, r, { fan: true, ao: 0.9 });
     }
     if (sp !== 6) fill2(b3, sp === 5 ? 12 : 5, o.h * 1.2, o.cell, crown3, r, [crown3.y0 + 0.5, crown3.y1 - 1.5]);
     return b3.finish(o.cell);
@@ -59788,12 +62350,12 @@ void main(){
   function grassGeometry() {
     const p = [], o = [], n6 = [], c3 = [], uv2 = [], w = [], idx = [];
     for (let k = 0; k < 4; k++) {
-      const a2 = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V8(Math.cos(a2), 0, Math.sin(a2)), side4 = V8(-out.z, 0, out.x);
-      const at6 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half4 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
-      const slip = [0.06, -0.08, -0.05, 0.09][k], up9 = [1, 0.93, 0.97, 0.88][k];
+      const a2 = k * Math.PI / 2 + [0.2, -0.25, 0.1, -0.15][k], out = V9(Math.cos(a2), 0, Math.sin(a2)), side4 = V9(-out.z, 0, out.x);
+      const at8 = [0.05, 0.13, 0.08, 0.16][k], over = [0.26, 0.36, 0.3, 0.2][k], half4 = [0.43, 0.4, 0.45, 0.42][k], base3 = p.length / 3;
+      const slip = [0.06, -0.08, -0.05, 0.09][k], up10 = [1, 0.93, 0.97, 0.88][k];
       for (const t of [0, 0.5, 1]) for (const sx3 of [0, 1]) {
-        const r = at6 + over * t * t, u = (sx3 * 2 - 1) * half4 + slip, N5 = V8(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
-        p.push(out.x * r + side4.x * u, t * up9, out.z * r + side4.z * u);
+        const r = at8 + over * t * t, u = (sx3 * 2 - 1) * half4 + slip, N5 = V9(out.x * 0.45, 1, out.z * 0.45).normalize(), ao2 = 0.45 + 0.55 * t;
+        p.push(out.x * r + side4.x * u, t * up10, out.z * r + side4.z * u);
         o.push(0, 0, 0);
         n6.push(N5.x, N5.y, N5.z);
         c3.push(ao2, ao2, ao2);
@@ -59819,7 +62381,7 @@ void main(){
       const side4 = k ? -1 : 1, a2 = side4 * 0.06, ca5 = Math.cos(a2), sa5 = Math.sin(a2), base3 = p.length / 3;
       for (const [sx3, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
         const lx2 = (sx3 - 0.5) * 1.8, x2 = lx2 * ca5, z = side4 * 0.07 - lx2 * sa5;
-        const N5 = V8(0, 0.71 * 5.06, side4 * 0.71), ao2 = 0.5 + 0.5 * t;
+        const N5 = V9(0, 0.71 * 5.06, side4 * 0.71), ao2 = 0.5 + 0.5 * t;
         p.push(x2, t, z);
         o.push(0, 0, 0);
         n6.push(N5.x, N5.y, N5.z);
@@ -59911,7 +62473,7 @@ void main(){
     const rand = () => ((seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
     const start2 = s31 * N4 * N4 * 4;
     const comb = s31 === 5, pitch2 = s31 === 6;
-    const wide = comb ? 0.89 : pitch2 ? 1 : 0.96, reach3 = comb ? 0.89 : pitch2 ? 0.82 : 0.72;
+    const wide = comb ? 0.89 : pitch2 ? 1 : 0.96, reach4 = comb ? 0.89 : pitch2 ? 0.82 : 0.72;
     const axis2 = (y2) => 0.5 + 0.035 * Math.sin(y2 * 3.55) * y2;
     function stroke(x2, y2, X6, Y6, r, light3, bend2) {
       const x02 = x2 * N4, y02 = y2 * N4, dx3 = (X6 - x2) * N4, dy3 = (Y6 - y2) * N4;
@@ -59938,13 +62500,13 @@ void main(){
       }
     }
     for (let i = 0; i < 8; i++) {
-      const y2 = 0.015 + (reach3 - 0.015) * i / 8, end2 = 0.015 + (reach3 - 0.015) * (i + 1) / 8;
+      const y2 = 0.015 + (reach4 - 0.015) * i / 8, end2 = 0.015 + (reach4 - 0.015) * (i + 1) / 8;
       stroke(axis2(y2), y2, axis2(end2), end2, 1.8 - 0.13 * i, 0.37, 0);
     }
     const count = comb ? 28 : pitch2 ? 19 : 16;
     for (let i = 0; i < count; i++) {
       for (const sign of [-1, 1]) {
-        const y2 = 0.058 + (reach3 - 0.147) * (i + 0.72 * rand()) / count;
+        const y2 = 0.058 + (reach4 - 0.147) * (i + 0.72 * rand()) / count;
         const span11 = wide * (0.62 + 0.38 * Math.sin(i / count * 2.7)) * (1 - 0.43 * (i / count) ** 3);
         const ribs = comb ? 1 : pitch2 ? 3 : 5;
         const tilt = comb ? 0.4 + 0.45 * rand() : 0.23 + rand() * 0.76;
@@ -59971,27 +62533,27 @@ void main(){
     const data = new Uint8Array(N4 * N4 * 4 * bladeRows), aa2 = 1.2 / N4;
     for (let row = 0; row < outlines.length; row++) {
       const s31 = row < 4 ? row : row + 3;
-      const curve4 = outlines[row];
+      const curve5 = outlines[row];
       for (let y2 = 0; y2 < N4; y2++) {
         const v2 = (y2 + 0.5) * aa2 - 0.59;
-        const cross9 = [];
-        for (let j = 1; j < curve4.length; j++) {
-          const [x02, y02] = curve4[j - 1], [x1, y1] = curve4[j];
-          if (y02 > v2 !== y1 > v2) cross9.push(x02 + (x1 - x02) * (v2 - y02) / (y1 - y02));
+        const cross11 = [];
+        for (let j = 1; j < curve5.length; j++) {
+          const [x02, y02] = curve5[j - 1], [x1, y1] = curve5[j];
+          if (y02 > v2 !== y1 > v2) cross11.push(x02 + (x1 - x02) * (v2 - y02) / (y1 - y02));
         }
-        cross9.sort((a2, b3) => a2 - b3);
+        cross11.sort((a2, b3) => a2 - b3);
         for (let x2 = 0; x2 < N4; x2++) {
           const u = (x2 + 0.5) * aa2 - 0.6, width4 = Math.abs(u);
           const grain = width4 * (1 + 0.03 * Math.sign(u));
           const rim4 = grain + 55e-4 * Math.sin(144 * v2 + 11 * u) * clamp5(12 * grain);
           let mask3 = 0;
-          for (let j = 0; j < cross9.length; j += 2) {
-            const b3 = cross9[cross9.length - 1 - j];
-            const a2 = cross9[cross9.length - 2 - j] ?? 0;
+          for (let j = 0; j < cross11.length; j += 2) {
+            const b3 = cross11[cross11.length - 1 - j];
+            const a2 = cross11[cross11.length - 2 - j] ?? 0;
             mask3 = Math.max(mask3, clamp5(0.5 + (b3 - rim4) / aa2) * clamp5(0.5 + (rim4 - a2) / aa2));
           }
-          if (cross9.length % 2 && width4 < aa2 * 1.2) mask3 = 1;
-          const rib = line2(u, 0.01 - 9e-3 * v2, aa2), shaft3 = curve4[0][1];
+          if (cross11.length % 2 && width4 < aa2 * 1.2) mask3 = 1;
+          const rib = line2(u, 0.01 - 9e-3 * v2, aa2), shaft3 = curve5[0][1];
           if (v2 < shaft3 + 0.02 && y2 > 1) mask3 = Math.max(mask3, line2(u, 0.012, aa2));
           const f3 = v2 - 1.12 * grain - 0.055 * Math.sign(u) * grain;
           const vein = line2(f3 - Math.round(6.7 * f3) / 6.7, 36e-4, aa2) * clamp5(1.2 - width4 * 2.1) * clamp5((v2 - shaft3) * 14);
@@ -60019,12 +62581,251 @@ void main(){
     return tex;
   }
 
+  // src/blossoms.js
+  var V10 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
+  var cross6 = (a2, b3) => V10().crossVectors(a2, b3).normalize();
+  var tau13 = 2 * Math.PI;
+  function blossomSpray(sprigs, close = false) {
+    const xyz4 = [], anchor = [], normal5 = [], part = [], index4 = [];
+    let base3, gate, rank, gain, seed2 = 443917, flowers = 0;
+    const rng6 = () => ((seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
+    const vertex4 = (p, N5, pigment, tone2) => {
+      xyz4.push(p.x, p.y, p.z);
+      normal5.push(N5.x, N5.y, N5.z);
+      anchor.push(base3.x, base3.y, base3.z, gate);
+      part.push(pigment, tone2, rank, gain);
+      return xyz4.length / 3 - 1;
+    };
+    const quad = (i, j, k, l) => index4.push(i, j, k, k, j, l);
+    function filament(a2, b3, side4, r, t, c3) {
+      const normal6 = cross6(side4, b3.clone().sub(a2)), i = xyz4.length / 3;
+      for (let v2 = 0; v2 < 2; v2++) for (let s31 of [-1, 1]) {
+        vertex4((v2 ? b3 : a2).clone().addScaledVector(side4, s31 * (v2 ? t : r)), normal6, c3, 0.73 + 0.4 * v2);
+      }
+      quad(i, i + 1, i + 2, i + 3);
+    }
+    for (const { elbow: elbow2, tip } of sprigs) {
+      const axis2 = tip.clone().sub(elbow2).normalize();
+      const u = cross6(axis2, V10(0.38, 0.25, 1)), v2 = cross6(axis2, u);
+      const heading = rng6() * tau13;
+      for (let j = 0; j < 5; j++) {
+        base3 = j < 3 ? tip : elbow2.clone().lerp(tip, 0.36);
+        const a2 = heading + j * 2.4 + (rng6() - 0.5) * 0.47;
+        const radial2 = u.clone().multiplyScalar(Math.cos(a2)).addScaledVector(v2, Math.sin(a2));
+        const dir = axis2.clone().multiplyScalar(j === 0 ? 0.95 : 0.19 + 0.43 * rng6()).addScaledVector(radial2, j === 0 ? 0.27 : 1).normalize();
+        const size4 = 0.018 * (0.79 + 0.46 * rng6()), reach4 = 0.022 + 0.018 * rng6();
+        const root = dir.clone().multiplyScalar(reach4);
+        const F3 = dir.clone().addScaledVector(u, 0.5 * (rng6() - 0.5)).addScaledVector(v2, 0.61 * (rng6() - 0.5)).normalize();
+        const P6 = cross6(F3, axis2), Q2 = cross6(F3, P6);
+        const theta = tau13 * rng6(), cup2 = 0.195 + 0.31 * rng6();
+        rank = rng6();
+        gate = rng6();
+        gain = 0.83 + 0.34 * rng6();
+        filament(V10(), root, cross6(radial2, axis2), 91e-5, 167e-5, 0);
+        const centre3 = vertex4(root, F3, 1, 0.62);
+        for (let k = 0; k < 5; k++) {
+          const angle4 = theta + tau13 * k / 5 + 0.062 * (rng6() - 0.5);
+          const A3 = P6.clone().multiplyScalar(Math.cos(angle4)).addScaledVector(Q2, Math.sin(angle4));
+          const B3 = cross6(F3, A3), L2 = size4 * (0.91 + 0.2 * rng6()), depth2 = cup2 + 0.086 * (rng6() - 0.5);
+          const blade2 = (x2, y2, z, c3 = 3) => {
+            const p = root.clone().addScaledVector(A3, x2 * L2).addScaledVector(B3, y2 * L2).addScaledVector(F3, z * L2);
+            const N5 = F3.clone().addScaledVector(A3, -(0.13 + depth2 * x2)).addScaledVector(B3, -0.44 * y2).normalize();
+            return vertex4(p, N5, c3, 0.51 + 0.54 * x2 + 0.16 * Math.abs(y2));
+          };
+          if (close) {
+            const a3 = blade2(0.39, -0.258, 0.134), b3 = blade2(0.39, 0.279, 0.122);
+            const c3 = blade2(0.694, -0.415, depth2 * 0.78), d2 = blade2(0.69, 0.437, depth2 * 0.72);
+            const e2 = blade2(0.953, -0.274, depth2 * 1.14), f3 = blade2(0.94, 0.291, depth2);
+            const h = blade2(0.9, 0.02, depth2 * 0.78);
+            index4.push(centre3, a3, b3);
+            quad(a3, b3, c3, d2);
+            index4.push(c3, d2, h, c3, h, e2, h, d2, f3);
+            const stamen = root.clone().addScaledVector(F3, L2 * 0.347).addScaledVector(A3, L2 * 0.246);
+            filament(root, stamen, B3, 46e-5, 3e-4, 1);
+            filament(stamen, stamen.clone().addScaledVector(F3, 184e-5), B3, 84e-5, 103e-5, 2);
+          } else {
+            const left2 = blade2(0.94, -0.457, depth2), right2 = blade2(0.96, 0.466, depth2);
+            index4.push(centre3, left2, right2);
+          }
+        }
+        flowers++;
+      }
+    }
+    const g = new gl();
+    for (const [name, array, size4] of [["position", xyz4, 3], ["normal", normal5, 3], ["aSpur", anchor, 4], ["aPetal", part, 4]])
+      g.setAttribute(name, new At(array, size4));
+    g.setIndex(index4);
+    g.userData.flowers = flowers;
+    return g;
+  }
+  var BLOSSOM_VS = (
+    /* glsl */
+    `
+${ATMOS}
+${SPRING_PAINT}
+uniform float uWind,uShootEdge;
+uniform vec4 uSpring;
+attribute vec4 aSpur,aPetal;
+attribute vec4 aPivot,aAcross,aAlong,aEnvelope,aTone,aShift;
+varying vec3 vPos,vPlane,vCrown,vPaint,vLight,vLamp;
+varying float vThin;
+void main(){
+  vec3 centre=(modelMatrix*vec4(aPivot.xyz,1.)).xyz;
+  float d=length(centre),k=floor(fract(aPivot.w)*64.+.5);
+  float open=fract(aSpur.w+2.83*aAlong.w);
+  float size=smoothstep(open*.665,.267+.711*open,aTone.x);
+  float keep=(1.-smoothstep(uShootEdge-3.63,uShootEdge-.42,d))*smoothstep(1.10,2.04,d);
+  keep*=uSpring.w*size;
+  if(keep<.028){gl_Position=vec4(2.,2.,2.,1.);return;}
+  vec3 x=aAcross.xyz,y=aAlong.xyz,z=normalize(cross(x,y))*length(x);
+  vec3 spot=x*aSpur.x+y*aSpur.y+z*aSpur.z+aShift.xyz;
+  mat3 frame=mat3(normalize(x),normalize(y),normalize(z));
+  vec3 absolute=uCam+centre;
+  vec3 up=vec3(0.,-normalize(absolute.yz));
+  vec3 breeze=vec3(.83,.55*up.z,-.55*up.y);
+  float phase=6.283185*aTone.w;
+  float gust=(.60+.40*sin(.23*uTime+aShift.w))*uWind;
+  float wave=(.70*sin(1.07*uTime+phase)+.30*sin(2.3*uTime+2.1*phase))*aAcross.w*gust;
+  float twig=sin(uTime*3.67+13.*aAlong.w)*.018*gust;
+  // Keep the foot at the flexing leaf socket. Larger blooms hang
+  // on magnolias and double cherries. Redbud clusters remain small.
+  float scale=k==25.?1.78:k==29.?1.31:k==22.?.64:k==23.?.77:k==10.?.82:k==24.?1.36:1.;
+  float twist=fract(aPetal.z+aAlong.w*11.37);
+  float f=.92+.52*twist;
+  float flex=sin(7.88*uTime+53.*twist)*gust;
+  vec3 model=position+breeze*(.042*flex*length(position));
+  vPos=centre+spot+breeze*(wave+twig*(aSpur.y+.56))+(frame*model)*(keep*f*scale);
+  vPlane=normalize(frame*normal+.066*flex*breeze);
+  vCrown=aEnvelope.xyz;
+  vec3 petal=springPetal(k);
+  if(k==11.||k==12.||k==25.||k==29.){
+    vec3 opening=mix(vec3(.46,.052,.115),vec3(.708,.57,.585),smoothstep(.12,.89,aPetal.y));
+    petal=mix(petal,opening,.27+.44*twist);
+  }
+  float shade=mix(.84,1.11,twist)*(.77+.19*min(1.5,aEnvelope.w));
+  vec3 colour=aPetal.x<.5?vec3(.098,.102,.024):
+     aPetal.x<1.5?vec3(.376,.102,.044):aPetal.x<2.5?vec3(.81,.47,.036):petal;
+  vPaint=colour*shade*aPetal.w*aPetal.y;
+  vThin=step(2.5,aPetal.x);
+  float sd;vLight=uSunCol*sunTrans(absolute,vLamp,sd);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vPos,1.);
+}
+`
+  );
+  var BLOSSOM_FS = (
+    /* glsl */
+    `
+precision highp float;
+${ATMOS}
+${SHADOW}
+varying vec3 vPos,vPlane,vCrown,vPaint,vLight,vLamp;
+varying float vThin;
+void main(){
+  if(length(vPos)<.745)discard;
+  vec3 C=normalize(vCrown),V=-normalize(vPos);
+  vec3 N=normalize(vPlane),L=normalize(vLamp);
+  if(dot(N,V)<0.)N=-N;
+  vec3 up=vec3(0.,-normalize(uCam.yz+vPos.yz));
+  float sh=sunShadowFast(vPos,C,L);
+  float daylight=.16+.84*sh;
+  float back=max(-dot(N,L),0.);
+  float face=max(0.,dot(N,L)*.76+.24);
+  vec3 ambientK=ambient(normalize(.75*N+.46*C),up);
+  float wrap=.75*back+.18*pow(max(0.,-dot(V,L)),3.);
+  vec3 light=1.31*ambientK+uAmbIrr*(.52+.32*vThin);
+  light+=vLight*(daylight*(.79*face+vThin*(.13+.81*wrap))+.044);
+  vec3 colour=vPaint*light+vThin*vLight*.022*sh*pow(max(0.,dot(N,normalize(V+L))),12.);
+  gl_FragColor=vec4(colour,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+  var BlossomBatch = class {
+    constructor(shoots) {
+      this.shoots = shoots;
+      this.layers = [];
+      this.stats = { close: 0, other: 0, faces: 0 };
+    }
+    layer(which) {
+      const s31 = this.shoots, t = s31.terrain;
+      const g = blossomSpray(s31.mesh.geometry.userData.sprigs, which === 0);
+      const limit5 = which ? s31.limit : this.closeLimit;
+      const data = new Zh(new Float32Array(limit5 * 28), 28);
+      data.setUsage(Zm);
+      for (let [j, k] of [[0, "aPivot"], [1, "aAcross"], [2, "aAlong"], [3, "aEnvelope"], [4, "aTone"], [6, "aShift"]])
+        g.setAttribute(k, new Wi(data, 4, j * 4));
+      const mat = this.mat ?? (this.mat = new Rn({
+        vertexShader: BLOSSOM_VS,
+        fragmentShader: BLOSSOM_FS,
+        defines: t.defines,
+        side: Bn,
+        uniforms: { ...t.U, uShootEdge: s31.edge }
+      }));
+      const m2 = new Ce(g, mat);
+      m2.name = which ? "Sprays of blossom" : "Cupped petals";
+      g.instanceCount = 0;
+      m2.frustumCulled = m2.matrixAutoUpdate = m2.visible = false;
+      t.scene.add(m2);
+      return this.layers[which] = { mesh: m2, data, per: g.index.count / 3 };
+    }
+    hide() {
+      for (const q of this.layers) if (q) {
+        q.mesh.visible = false;
+        q.mesh.geometry.instanceCount = 0;
+      }
+      this.stats.close = this.stats.other = this.stats.faces = 0;
+    }
+    follow() {
+      for (const q of this.layers) if (q) {
+        q.mesh.matrix.copy(this.shoots.mesh.matrix);
+        q.mesh.matrixWorld.copy(q.mesh.matrix);
+      }
+    }
+    fill() {
+      this.hide();
+      const s31 = this.shoots, t = s31.terrain, dates = t.U.uSpring?.value;
+      if (!(dates?.w > 0) || !s31.mesh?.geometry.instanceCount) return;
+      this.closeLimit = t.game.qualityName === "high" ? 87 : 53;
+      const camera = s31.origin;
+      const a2 = s31.data.array;
+      for (let i = 0; i < s31.mesh.geometry.instanceCount; i++) {
+        const j = i * 28, k = Math.round(a2[j + 3] * 64) & 63;
+        if (!springFlower.has(k)) continue;
+        const d2 = a2[j] ** 2 + a2[j + 1] ** 2 + a2[j + 2] ** 2;
+        if (d2 < 1.05) continue;
+        const elev = 3e4 - Math.hypot(camera.y + a2[j + 1], camera.z + a2[j + 2]);
+        const day = dates.x + dates.z - dates.y * Math.max(0, elev);
+        const state = flowerState(k, a2[j + 19], day);
+        if (state < 0.018) continue;
+        const which = Number(d2 > 4.95 ** 2 || this.stats.close >= this.closeLimit);
+        const q = this.layers[which] || this.layer(which);
+        const n6 = q.mesh.geometry.instanceCount++;
+        const dst = q.data.array;
+        for (let l = 0; l < 28; l++) dst[n6 * 28 + l] = a2[j + l];
+        dst[n6 * 28 + 16] = state;
+        if (which) this.stats.other++;
+        else this.stats.close++;
+        this.stats.faces += q.per;
+      }
+      for (const q of this.layers) if (q?.mesh.geometry.instanceCount) {
+        q.data.clearUpdateRanges();
+        q.data.addUpdateRange(0, 28 * q.mesh.geometry.instanceCount);
+        q.data.needsUpdate = true;
+      }
+      this.follow();
+    }
+    pass(near2) {
+      for (const q of this.layers) if (q) q.mesh.visible = near2 && q.mesh.geometry.instanceCount > 0;
+    }
+  };
+
   // src/green_shoots.js
-  var V9 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
+  var V11 = (x2 = 0, y2 = 0, z = 0) => new C(x2, y2, z);
   var mix5 = (a2, b3, k) => a2.clone().lerp(b3, k);
-  var normal3 = (d2, axis2) => V9().crossVectors(d2, axis2).normalize();
+  var normal3 = (d2, axis2) => V11().crossVectors(d2, axis2).normalize();
   function greenShoot() {
-    const position3 = [], n6 = [], uv2 = [], index4 = [], feel = [], hinges = [];
+    const position3 = [], n6 = [], uv2 = [], index4 = [], feel = [], hinges = [], sprigs = [];
     let seed2 = 127721, leaves2 = 0;
     const rand = () => ((seed2 = Math.imul(seed2, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
     function vertex4(p, N5, x2, y2, b3, phase, free, base3) {
@@ -60039,7 +62840,7 @@ void main(){
       index4.push(a2, b3, c3, c3, b3, d2);
     }
     function stick(a2, b3, r, s31) {
-      const along4 = b3.clone().sub(a2).normalize(), wide = normal3(along4, V9(0.19, 0.36, 1));
+      const along4 = b3.clone().sub(a2).normalize(), wide = normal3(along4, V11(0.19, 0.36, 1));
       for (const axis2 of [wide, normal3(wide, along4)]) {
         const N5 = normal3(axis2, along4), i = position3.length / 3;
         for (const end2 of [0, 1]) for (const side4 of [-1, 1]) {
@@ -60049,9 +62850,9 @@ void main(){
         join3(i, i + 1, i + 2, i + 3);
       }
     }
-    function leaf2(a2, d2, len2, shade3) {
+    function leaf3(a2, d2, len2, shade3) {
       const along4 = d2.normalize();
-      const side4 = normal3(along4, V9(0.28 - rand() * 0.56, 0.17 + rand(), 0.38 + rand()));
+      const side4 = normal3(along4, V11(0.28 - rand() * 0.56, 0.17 + rand(), 0.38 + rand()));
       side4.applyAxisAngle(along4, 1.61 * (rand() - 0.5));
       const F3 = normal3(side4, along4);
       const phase = rand(), curl = 0.07 + 0.16 * rand(), i = position3.length / 3;
@@ -60065,14 +62866,14 @@ void main(){
       join3(i + 1, i + 2, i + 4, i + 5);
       leaves2++;
     }
-    const spine = [V9(0, -0.56, 0), V9(0.02, -0.28, 0.03), V9(-0.018, 0, 0), V9(0.012, 0.25, -0.023), V9(-0.02, 0.42, 0)];
+    const spine = [V11(0, -0.56, 0), V11(0.02, -0.28, 0.03), V11(-0.018, 0, 0), V11(0.012, 0.25, -0.023), V11(-0.02, 0.42, 0)];
     for (let j = 0; j < 2; j++) for (const plane of [0, 1]) {
       const i = position3.length / 3;
       for (let k = j; k <= j + 1; k++) for (const sign of [-1, 1]) {
-        const e2 = k * 0.5, curve4 = k === 1 ? 0.024 : 0;
+        const e2 = k * 0.5, curve5 = k === 1 ? 0.024 : 0;
         const r = (6e-3 + 26e-4 * e2) * sign;
-        const q = V9(curve4 + (plane ? r : 0), -0.56, plane ? 0 : r);
-        vertex4(q, V9(plane ? 0 : 1, 0, plane ? 1 : 0), -2, e2, 0.88, 0, 0, V9(curve4, -0.56, 0));
+        const q = V11(curve5 + (plane ? r : 0), -0.56, plane ? 0 : r);
+        vertex4(q, V11(plane ? 0 : 1, 0, plane ? 1 : 0), -2, e2, 0.88, 0, 0, V11(curve5, -0.56, 0));
       }
       join3(i, i + 1, i + 2, i + 3);
     }
@@ -60080,21 +62881,22 @@ void main(){
     for (let j = 0; j < 7; j++) {
       const t = 0.52 + j * 0.423, q = Math.floor(t);
       const A3 = mix5(spine[q], spine[q + 1], t - q);
-      const angle4 = 1.29 * j + 0.34 * rand(), reach3 = 0.298 + 0.04 * rand() - 0.029 * Math.abs(j - 2);
+      const angle4 = 1.29 * j + 0.34 * rand(), reach4 = 0.298 + 0.04 * rand() - 0.029 * Math.abs(j - 2);
       for (const sign of [-1, 1]) {
-        const dir = V9(sign * Math.cos(angle4), 0.58 + 0.59 * rand(), sign * Math.sin(angle4));
-        const sideways = normal3(dir, V9(0, 1, 0));
-        const B3 = A3.clone().addScaledVector(dir, reach3);
+        const dir = V11(sign * Math.cos(angle4), 0.58 + 0.59 * rand(), sign * Math.sin(angle4));
+        const sideways = normal3(dir, V11(0, 1, 0));
+        const B3 = A3.clone().addScaledVector(dir, reach4);
         const elbow2 = mix5(A3, B3, 0.57).addScaledVector(sideways, 0.049 * (rand() - 0.5));
         stick(A3, elbow2, 39e-4, 29e-4);
         stick(elbow2, B3, 29e-4, 15e-4);
+        sprigs.push({ elbow: elbow2, tip: B3 });
         for (let k = 0; k < 4; k++) {
           const attach2 = k < 2 ? mix5(A3, elbow2, 0.71 + 0.22 * k) : mix5(elbow2, B3, 0.61 + 0.35 * (k - 2));
           const d2 = dir.clone().multiplyScalar(0.51 + 0.47 * rand()).addScaledVector(sideways, (k % 2 ? -1 : 1) * (0.53 + 0.53 * rand()));
           d2.y += 0.61 * (rand() - 0.62);
-          leaf2(attach2, d2, 0.146 + 0.063 * rand(), 0.81 + 0.18 * (k / 3) + 0.08 * j / 6);
+          leaf3(attach2, d2, 0.146 + 0.063 * rand(), 0.81 + 0.18 * (k / 3) + 0.08 * j / 6);
         }
-        leaf2(B3, dir, 0.166 + 0.052 * rand(), 1.12);
+        leaf3(B3, dir, 0.166 + 0.052 * rand(), 1.12);
       }
     }
     const g = new gl();
@@ -60102,6 +62904,7 @@ void main(){
       g.setAttribute(name, new At(array, size4));
     g.setIndex(index4);
     g.userData.leaves = leaves2;
+    g.userData.sprigs = sprigs;
     return g;
   }
   var SHOOT_VS = (
@@ -60110,6 +62913,8 @@ void main(){
 ${ATMOS}
 ${AUTUMN}
 ${STREET_COLOUR}
+${SPRING_DATES}
+${SPRING_PAINT}
 uniform float uWind;
 uniform float uShootEdge;
 attribute vec3 aBlade, aHinge;
@@ -60135,6 +62940,14 @@ void main(){
   float near=smoothstep(1.10,2.04,distanceToEye);
   width*=near;
   float botany=floor(fract(aPivot.w)*64.+.5);
+  int kind=int(floor(aPivot.w));
+  vec3 flush=vec3(1.,0.,1.);
+  if(uSpring.w>0. && uv.x>=0. && (kind<4||kind==7)){
+    flush=springStage(kind,botany,tree,springNear(RC-length(uCam.yz+centre.yz)));
+    // Each blade opens at its own node. Leave all the wood intact.
+    float blade=clamp(flush.x+.16*(.45-bud),0.,1.);
+    width*=mix(1.,smoothstep(.014,.81,blade),uSpring.w);
+  }
   // Narrow leaflets keep their sockets at the same nodes. The fan's
   // petiole stays as long as the other blades' but spreads wider.
   if(uv.x>=0. && botany==6.)width*=.78;
@@ -60154,7 +62967,6 @@ void main(){
   vec3 blade=side*normal.x+axis*(normal.y-flutter)+facing*normal.z;
   vNormal=normalize(blade);
   vCanopy=aEnvelope.xyz;
-  int kind=int(aPivot.w+.5);
   vec2 a=vec2(0.);
   if(uAutumn>0.&&kind<4)a=autumnStage(kind,fract(tree*13.37+.21),RC-length(absolute.yz));
   float tint=bud;
@@ -60163,6 +62975,9 @@ void main(){
   ripe*=mix(vec3(.96,.69,.57),vec3(1.14,1.45,1.13),tint);
   vec3 green=aTone.rgb*mix(vec3(.84,.90,1.14),vec3(1.19,1.12,.81),tint);
   if(botany>0.)green*=summerTint(botany);
+  if(uSpring.w>0. && uv.x>=0. && (kind<4||kind==7)){
+    green=mix(green,springFoliage(green,kind,botany,tree,vec3(flush.x,0.,flush.z),tint),uSpring.w);
+  }
   vPigment=uv.x<0.?vec3(.10,.055,.026):mix(green,ripe*aEnvelope.w,a.x)*aBlade.x;
   float row=botany==14.?7.:botany==6.?8.:botany==9.?9.:botany==8.?10.:
             botany>=10.&&botany<=13.?11.:float(kind);
@@ -60241,12 +63056,12 @@ void main(){
   var travel = 0.72;
   var names = ["aPivot", "aAcross", "aAlong", "aEnvelope", "aTone", "aSocket", "aShift"];
   var keep = (n6, a2, b3) => Math.min(b3, Math.max(a2, n6));
-  var V10 = () => new C();
+  var V12 = () => new C();
   function centreLines(g) {
     const p = g.attributes.position, ix2 = g.index.array, n6 = g.userData.woodVerts;
     const map3 = /* @__PURE__ */ new Map(), points2 = [], ids2 = [], lines2 = [], edges = /* @__PURE__ */ new Set();
     for (let i = 0; i < n6; i++) {
-      const v2 = V10().fromBufferAttribute(p, i);
+      const v2 = V12().fromBufferAttribute(p, i);
       const key8 = v2.x + "," + v2.y + "," + v2.z;
       if (!map3.has(key8)) {
         map3.set(key8, points2.length);
@@ -60324,11 +63139,11 @@ void main(){
       const a2 = pitch2 ? 2.72 : hem ? 3.91 : 5.64, b3 = pitch2 ? 7.29 : hem ? 10.27 : 14.62, c3 = pitch2 ? 10.34 : hem ? 14.51 : 20.61;
       const low = Math.min(y2 / a2, 1), high = keep((y2 - a2) / (b3 - a2), 0, 1), peak2 = keep((y2 - b3) / (c3 - b3), 0, 1);
       const along4 = (low - high) * (0.87 + 0.21 * gx3) - 0.57 * (high - peak2) + 0.31 * peak2;
-      const cross9 = (f3 - 0.5) * 1.61 * (high - peak2);
+      const cross11 = (f3 - 0.5) * 1.61 * (high - peak2);
       const limb = ramp(0.05, 1.59, r - (0.08 + 0.018 * y2 + pitch2 * (0.11 + 0.066 * y2))) * spring;
       const k = (0.172 + 0.221 * pitch2 - 0.085 * hem) * (0.68 + 0.58 * (87.7 * seed2 % 1)) * day * (1 - 0.67 * limb);
-      out.x += k * (u * along4 - v2 * cross9);
-      out.z += k * (v2 * along4 + u * cross9);
+      out.x += k * (u * along4 - v2 * cross11);
+      out.z += k * (v2 * along4 + u * cross11);
       out.y += limb * (0.17 * curl + 0.12 * (x2 * u + z * v2) - 0.088 * hem * r);
     }
     return out;
@@ -60337,7 +63152,7 @@ void main(){
     const { aHeart: h, aWind: w, position: p, aOff: o, aCol: c3, normal: n6 } = g.attributes;
     const start2 = g.userData.woodVerts, list2 = [], lines2 = centreLines(g);
     const mean = [0.63, 0.79, 0.39, 0.67, 0.5, 0.53, 0.32][sp], rgb3 = SPECIES[sp].leaf;
-    const side4 = V10(), axis2 = V10(), envelope = V10(), temp = V10();
+    const side4 = V12(), axis2 = V12(), envelope = V12(), temp = V12();
     for (let i = start2; i < p.count; i += 4) {
       side4.fromBufferAttribute(o, i + 1).sub(temp.fromBufferAttribute(o, i));
       axis2.fromBufferAttribute(h, i).multiplyScalar(2);
@@ -60374,10 +63189,10 @@ void main(){
     constructor() {
       this.M = new Ht();
       this.basis = new Wt();
-      this.point = V10();
-      this.root = V10();
-      this.end = V10();
-      this.shift = V10();
+      this.point = V12();
+      this.root = V12();
+      this.end = V12();
+      this.shift = V12();
     }
     set(m2, k, sp, list2) {
       this.type = sp;
@@ -60408,8 +63223,8 @@ void main(){
       out[offset4 + 1] = p.y;
       out[offset4 + 2] = p.z;
       out[offset4 + 3] = this.type + this.group / 64;
-      const { line: { root, end: end2 }, t } = a2.socket, H2 = SPECIES[this.type].H;
-      const s0 = Math.pow(Math.max(0, root.y) / H2, 1.5), s1 = Math.pow(Math.max(0, end2.y) / H2, 1.5);
+      const { line: { root, end: end2 }, t } = a2.socket, H3 = SPECIES[this.type].H;
+      const s0 = Math.pow(Math.max(0, root.y) / H3, 1.5), s1 = Math.pow(Math.max(0, end2.y) / H3, 1.5);
       bendWood(this.root, root, this.seed, s0, day, this.type, this.group);
       bendWood(this.end, end2, this.seed, s1, day, this.type, this.group);
       this.root.lerp(this.end, t).applyMatrix4(this.M).sub(p).toArray(out, offset4 + 20);
@@ -60439,7 +63254,8 @@ void main(){
       this.radius = tier === "high" ? 29 : tier === "med" ? 24 : 16;
       this.edge = t.leafMat.fine.uniforms.uShootEdge;
       this.terrain = t;
-      this.origin = V10();
+      this.flowers = new BlossomBatch(this);
+      this.origin = V12();
       this.rotation = new ke();
       this.frames = [];
       this.sites = [];
@@ -60470,6 +63286,7 @@ void main(){
       t.scene.add(m2);
     }
     clear() {
+      this.flowers.hide();
       this.edge.value = 0;
       this.valid = false;
       this.sources.length = 0;
@@ -60519,16 +63336,19 @@ void main(){
       const o = this.origin, dx3 = o.x - camC[0], dy3 = o.y - camC[1], dz = o.z - camC[2];
       const lens3 = camera.projectionMatrix.elements;
       const light3 = ramp(0.06, 0.22, t.U.uSunCol.value.x);
-      if (this.sameTrees(tiles) && this.valid && dx3 * dx3 + dy3 * dy3 + dz * dz < travel * travel && this.ox === lens3[8] && this.oy === lens3[9] && Math.abs(light3 - this.day) < 0.012 && this.stop === t.relocated && this.fx === lens3[0] && this.fy === lens3[5] && Math.abs(this.rotation.dot(camera.quaternion)) > 0.9996 && t.frame - this.at < 24) {
+      const spring = t.U.uSpring?.value.x || 0;
+      if (this.sameTrees(tiles) && this.valid && spring === this.spring && dx3 * dx3 + dy3 * dy3 + dz * dz < travel * travel && this.ox === lens3[8] && this.oy === lens3[9] && Math.abs(light3 - this.day) < 0.012 && this.stop === t.relocated && this.fx === lens3[0] && this.fy === lens3[5] && Math.abs(this.rotation.dot(camera.quaternion)) > 0.9996 && t.frame - this.at < 24) {
         this.easeReach();
         if (this.mesh) {
           this.mesh.matrix.makeTranslation(dx3, dy3, dz);
           this.mesh.matrixWorld.copy(this.mesh.matrix);
+          this.flowers.follow();
         }
         return;
       }
       const carry = this.valid && this.stop === t.relocated && dx3 * dx3 + dy3 * dy3 + dz * dz < 9 && Math.abs(this.rotation.dot(camera.quaternion)) > 0.97;
       this.valid = true;
+      this.spring = spring;
       o.fromArray(camC);
       this.rotation.copy(camera.quaternion);
       this.stop = t.relocated;
@@ -60572,6 +63392,7 @@ void main(){
       if (!carry || !this.edge.value || !this.goal) this.edge.value = this.goal;
       else this.easeReach();
       if (!this.edge.value) {
+        this.flowers.hide();
         if (this.mesh) {
           this.mesh.visible = false;
           this.mesh.geometry.instanceCount = 0;
@@ -60591,8 +63412,11 @@ void main(){
       data.clearUpdateRanges();
       data.addUpdateRange(0, n6 * stride6);
       data.needsUpdate = true;
+      if (spring) this.flowers.fill();
+      else this.flowers.hide();
     }
     passVisibility(near2) {
+      this.flowers.pass(near2);
       if (this.mesh) this.mesh.visible = near2 && this.mesh.geometry.instanceCount > 0;
     }
   };
@@ -60652,7 +63476,7 @@ void main(){
         data[used++] = width4;
         data[used++] = top5 - bottom2;
         data[used++] = depth2;
-        data[used++] = colour !== null ? colour : kind === SHUTTER ? accent : paint7;
+        data[used++] = colour !== null ? colour : kind === SHUTTER ? accent : paint8;
         data[used++] = kind;
       };
       const A3 = idx[p], a2 = A3 * 4;
@@ -60678,7 +63502,7 @@ void main(){
       const sign = tx2 * nor[a2 + 2] - tz * nor[a2] < 0 ? -1 : 1;
       const y2 = pos[A3 * 3 + 1] - uv2[A3 * 2 + 1];
       const tb = t ? t[a2 + 3] : 0;
-      const paint7 = tb & 1 ? t[a2] : -1 - (clad * 4096 + cls * 256 + seed2);
+      const paint8 = tb & 1 ? t[a2] : -1 - (clad * 4096 + cls * 256 + seed2);
       const accent = tb & 4 ? t[a2 + 1] : -1 - seed2;
       const own = bits >> 6;
       if (own & PARTY) continue;
@@ -61058,7 +63882,7 @@ void main() {
     const matrix4 = new Float32Array(16 * n6), inst = new Float32Array(4 * n6);
     const m2 = new Ht(), p = new C(), scale3 = new C();
     const q = new ke(), e2 = new wn(), tilt = new ke();
-    const inv = t.basis.clone().transpose(), east10 = new C(1, 0, 0);
+    const inv = t.basis.clone().transpose(), east11 = new C(1, 0, 0);
     let count = 0;
     for (let j = 0; j < records.length; j += 8) {
       const i = records[j];
@@ -61067,7 +63891,7 @@ void main() {
       p.fromArray(records, j + 1).applyMatrix4(inv);
       scale3.setFromMatrixScale(m2.fromArray(src, i * 16));
       e2.set(records[j + 5], records[j + 4], records[j + 6], "YXZ");
-      tilt.setFromAxisAngle(east10, Math.atan2(-p.z, R - p.y));
+      tilt.setFromAxisAngle(east11, Math.atan2(-p.z, R - p.y));
       q.setFromEuler(e2).premultiply(tilt);
       m2.compose(p, q, scale3).toArray(matrix4, count * 16);
       inst.set(attrs.subarray(i * 4, i * 4 + 4), count * 4);
@@ -61137,9 +63961,9 @@ void main() {
       this.y1 = Math.max(this.y1, y2 + r, y2 + dy3);
       this.z0 = Math.min(this.z0, z - r, z + dz);
       this.z1 = Math.max(this.z1, z + r, z + dz);
-      const reach3 = Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz) + r;
-      this.reach = Math.max(this.reach, reach3);
-      return reach3;
+      const reach4 = Math.sqrt(dx3 * dx3 + dy3 * dy3 + dz * dz) + r;
+      this.reach = Math.max(this.reach, reach4);
+      return reach4;
     }
     finish() {
       this.x = (this.x1 + this.x0) / 2;
@@ -61545,9 +64369,9 @@ void main() {
       c3.split = split;
       for (let qq = 0; qq < sectors * sectors; qq++) {
         let n6 = 0;
-        const ends = new Uint32Array(nC), at6 = new Uint32Array(nC);
+        const ends = new Uint32Array(nC), at8 = new Uint32Array(nC);
         for (let kk = 0; kk < nC; kk++) {
-          at6[kk] = n6;
+          at8[kk] = n6;
           n6 += cnt[qq * nC + kk];
           ends[kk] = n6;
         }
@@ -61565,7 +64389,7 @@ void main() {
           }
           const ox2 = x02 + B3.ox[b3] * 0.2, oy2 = y02 + B3.oy[b3] * 0.2, oz = B3.oz[b3] * 0.1;
           for (let i = 0; i < nbx; i++, j++) {
-            const x2 = c3.x0 + j, w = at6[k[j]]++, o = w * 4;
+            const x2 = c3.x0 + j, w = at8[k[j]]++, o = w * 4;
             const h = Math.max(X6.H[x2] * 0.05, 0.3) + X6.rise[x2] * 0.1, fz2 = oz + X6.dz[x2] * 0.05;
             P6[o] = ox2 + X6.dx[x2] * 0.05 - cxm;
             P6[o + 1] = oy2 + X6.dy[x2] * 0.05 - cym;
@@ -61715,7 +64539,7 @@ void main() {
   var houseClip = new Ht();
   var houseFrustum = new ti();
   var houseOrigin = new C();
-  function drawHouses(t, camera, reach3) {
+  function drawHouses(t, camera, reach4) {
     const mesh = t.mesh, source = t.fullHouse;
     houseClip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(mesh.matrixWorld);
     houseFrustum.setFromProjectionMatrix(houseClip);
@@ -61723,7 +64547,7 @@ void main() {
       mesh.visible = false;
       return;
     }
-    const limit5 = (reach3 + 21) ** 2;
+    const limit5 = (reach4 + 21) ** 2;
     let count = 0, changed = false;
     for (const r of t.houseRanges) {
       const draw3 = !r.car?.active && !r.fuel?.active && houseFrustum.intersectsBox(r.box) && houseOrigin.copy(r.center).applyMatrix4(mesh.matrixWorld).lengthSq() <= limit5;
@@ -61982,7 +64806,7 @@ void main() {
     }
     {
       const [x02, y02, w02, h02] = SIGN_RECTS.book, kx2 = w02 / 0.91, ky2 = h02 / 0.76;
-      const at6 = ([x2, y2]) => [x02 + w02 / 2 + x2 * kx2, y02 + h02 - y2 * ky2];
+      const at8 = ([x2, y2]) => [x02 + w02 / 2 + x2 * kx2, y02 + h02 - y2 * ky2];
       g.fillStyle = "#ffffff";
       g.fillRect(x02, y02, w02, h02);
       g.strokeStyle = "#000";
@@ -61990,7 +64814,7 @@ void main() {
       g.lineJoin = "round";
       g.beginPath();
       BOOKLEAF.forEach((p, i) => {
-        const [a2, b3] = at6([p[0] * 0.96, p[1] * 0.965 + 0.0135]);
+        const [a2, b3] = at8([p[0] * 0.96, p[1] * 0.965 + 0.0135]);
         if (i) g.lineTo(a2, b3);
         else g.moveTo(a2, b3);
       });
@@ -62044,9 +64868,9 @@ void main() {
     return tex;
   }
   function msFaces(g, font, rrect) {
-    const YEL = "#f3c300", FYG = "#c5e01b", RED3 = "#c8102e", BLK = "#000", WHT = "#fff";
+    const YEL = "#f3c300", FYG = "#c5e01b", RED4 = "#c8102e", BLK = "#000", WHT = "#fff";
     const F3 = MS_FACES;
-    const at6 = (i) => {
+    const at8 = (i) => {
       const [x2, y2, w2, h2] = F3[i];
       g.save();
       g.translate(x2 + w2 / 2, y2 + h2 / 2);
@@ -62066,7 +64890,7 @@ void main() {
         g.restore();
       });
     };
-    const white12 = (w2, h2, border2) => {
+    const white13 = (w2, h2, border2) => {
       g.fillStyle = WHT;
       g.fillRect(-w2 / 2, -h2 / 2, w2, h2);
       g.strokeStyle = border2 || BLK;
@@ -62133,7 +64957,7 @@ void main() {
       g.fill();
     };
     const slash = () => {
-      g.strokeStyle = RED3;
+      g.strokeStyle = RED4;
       g.lineWidth = 10;
       g.beginPath();
       g.arc(0, 0, 46, 0, 6.2832);
@@ -62144,24 +64968,24 @@ void main() {
       g.stroke();
     };
     let w, h;
-    [w, h] = at6(0);
-    white12(w, h);
+    [w, h] = at8(0);
+    white13(w, h);
     text3(["NO", "TURN", "ON", "RED"], [30], -51, 34);
     g.restore();
-    [w, h] = at6(2);
-    white12(w, h);
+    [w, h] = at8(2);
+    white13(w, h);
     text3(["END", "SCHOOL", "ZONE"], [30], -42, 42);
     g.restore();
-    [w, h] = at6(3);
-    white12(w, h);
+    [w, h] = at8(3);
+    white13(w, h);
     text3(["DO", "NOT", "PASS"], [36], -44, 44);
     g.restore();
-    [w, h] = at6(4);
-    white12(w, h);
+    [w, h] = at8(4);
+    white13(w, h);
     text3(["DO NOT", "BLOCK", "INTER-", "SECTION"], [27], -51, 34);
     g.restore();
-    [w, h] = at6(1);
-    white12(w, h);
+    [w, h] = at8(1);
+    white13(w, h);
     g.fillStyle = BLK;
     rrect(-36, -4, 24, 58, 12);
     g.fill();
@@ -62174,8 +64998,8 @@ void main() {
     g.stroke();
     arrow2([[22, -10], [22, 52]], 13, 26);
     g.restore();
-    [w, h] = at6(5);
-    white12(w, h);
+    [w, h] = at8(5);
+    white13(w, h);
     text3(["LEFT TURN", "YIELD", "ON"], [26, 30, 30], -54, 32);
     g.fillStyle = "#111";
     g.beginPath();
@@ -62186,7 +65010,7 @@ void main() {
     g.arc(0, 50, 16, 0, 6.2832);
     g.fill();
     g.restore();
-    [w, h] = at6(6);
+    [w, h] = at8(6);
     g.fillStyle = YEL;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = BLK;
@@ -62204,22 +65028,22 @@ void main() {
     g.closePath();
     g.fill();
     g.restore();
-    [w, h] = at6(7);
-    white12(w, h, RED3);
-    text3(["NO", "PARKING", "ANY", "TIME"], [36, 28, 30, 30], -62, 40, RED3);
+    [w, h] = at8(7);
+    white13(w, h, RED4);
+    text3(["NO", "PARKING", "ANY", "TIME"], [36, 28, 30, 30], -62, 40, RED4);
     g.restore();
-    [w, h] = at6(8);
-    white12(w, h);
+    [w, h] = at8(8);
+    white13(w, h);
     arrow2([[12, 34], [12, -4], [-30, -4]], 12, 24);
     slash();
     g.restore();
-    [w, h] = at6(9);
-    white12(w, h);
+    [w, h] = at8(9);
+    white13(w, h);
     arrow2([[-12, 34], [-12, -4], [30, -4]], 12, 24);
     slash();
     g.restore();
-    [w, h] = at6(10);
-    white12(w, h);
+    [w, h] = at8(10);
+    white13(w, h);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
     g.beginPath();
@@ -62230,11 +65054,11 @@ void main() {
     arrow2([[-20, -6], [-20, 10], [-20, 26]], 12, 22);
     slash();
     g.restore();
-    [w, h] = at6(11);
-    white12(w, h);
+    [w, h] = at8(11);
+    white13(w, h);
     text3(["NO", "TURNS"], [36], -20, 42);
     g.restore();
-    [w, h] = at6(12);
+    [w, h] = at8(12);
     g.fillStyle = "#0b4ea2";
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = WHT;
@@ -62246,18 +65070,18 @@ void main() {
     g.fillRect(16, -38, 18, 76);
     g.fillRect(-16, -8, 32, 16);
     g.restore();
-    [w, h] = at6(13);
+    [w, h] = at8(13);
     diamond(YEL);
     curveArrow(-14, 40, -14, 4, 16, 2, 16, -38, 12, 22);
     g.restore();
-    [w, h] = at6(14);
+    [w, h] = at8(14);
     diamond(YEL);
     arrow2([[-12, 40], [-12, -10], [36, -10]], 12, 22);
     g.restore();
-    [w, h] = at6(15);
+    [w, h] = at8(15);
     diamond(YEL);
     arrow2([[0, 42], [0, -2]], 11, 18);
-    g.fillStyle = RED3;
+    g.fillStyle = RED4;
     g.beginPath();
     for (let k = 0; k < 8; k++) {
       const a2 = Math.PI / 8 + k * Math.PI / 4;
@@ -62266,7 +65090,7 @@ void main() {
     g.closePath();
     g.fill();
     g.restore();
-    [w, h] = at6(16);
+    [w, h] = at8(16);
     diamond(YEL);
     g.fillStyle = BLK;
     rrect(-13, -38, 26, 76, 6);
@@ -62278,7 +65102,7 @@ void main() {
       g.fill();
     });
     g.restore();
-    [w, h] = at6(17);
+    [w, h] = at8(17);
     diamond(YEL);
     arrow2([[-8, 42], [-8, -40]], 12, 22);
     g.strokeStyle = BLK;
@@ -62288,7 +65112,7 @@ void main() {
     g.quadraticCurveTo(26, 4, -6, -8);
     g.stroke();
     g.restore();
-    [w, h] = at6(18);
+    [w, h] = at8(18);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 10;
@@ -62303,12 +65127,12 @@ void main() {
     g.lineTo(2, -44);
     g.stroke();
     g.restore();
-    [w, h] = at6(19);
+    [w, h] = at8(19);
     diamond(YEL);
     arrow2([[-14, 42], [-14, -38]], 11, 20);
     curveArrow(30, 38, 26, 18, 14, 10, 14, -38, 11, 20);
     g.restore();
-    [w, h] = at6(20);
+    [w, h] = at8(20);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
@@ -62319,7 +65143,7 @@ void main() {
     g.lineTo(38, 4);
     g.stroke();
     g.restore();
-    [w, h] = at6(21);
+    [w, h] = at8(21);
     diamond(YEL);
     g.strokeStyle = BLK;
     g.lineWidth = 12;
@@ -62330,7 +65154,7 @@ void main() {
     g.lineTo(46, 0);
     g.stroke();
     g.restore();
-    [w, h] = at6(22);
+    [w, h] = at8(22);
     diamond(FYG);
     g.strokeStyle = BLK;
     g.lineWidth = 5;
@@ -62359,7 +65183,7 @@ void main() {
     g.lineTo(-4, -10);
     g.stroke();
     g.restore();
-    [w, h] = at6(23);
+    [w, h] = at8(23);
     diamond(YEL);
     g.fillStyle = BLK;
     g.beginPath();
@@ -62377,7 +65201,7 @@ void main() {
     g.lineTo(32, -46);
     g.stroke();
     g.restore();
-    [w, h] = at6(25);
+    [w, h] = at8(25);
     diamond(FYG);
     g.fillStyle = BLK;
     g.strokeStyle = BLK;
@@ -62403,7 +65227,7 @@ void main() {
     g.lineTo(20, -2);
     g.stroke();
     g.restore();
-    [w, h] = at6(24);
+    [w, h] = at8(24);
     g.fillStyle = WHT;
     g.fillRect(-64, -64, 128, 128);
     g.fillStyle = FYG;
@@ -62452,8 +65276,8 @@ void main() {
       g.stroke();
     }
     g.restore();
-    [w, h] = at6(26);
-    g.fillStyle = RED3;
+    [w, h] = at8(26);
+    g.fillStyle = RED4;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.strokeStyle = WHT;
     g.lineWidth = 3;
@@ -62461,7 +65285,7 @@ void main() {
     g.stroke();
     text3(["WRONG", "WAY"], [26], -17, 32, WHT);
     g.restore();
-    [w, h] = at6(31);
+    [w, h] = at8(31);
     g.fillStyle = "#050505";
     g.fillRect(-w / 2, -h / 2, w, h);
     g.fillStyle = "#ff7a1a";
@@ -62480,7 +65304,7 @@ void main() {
     g.textBaseline = "middle";
     g.fillText("88", 22, 2);
     g.restore();
-    [w, h] = at6(27);
+    [w, h] = at8(27);
     g.fillStyle = YEL;
     g.fillRect(-w / 2, -h / 2, w, h);
     g.fillStyle = BLK;
@@ -62521,9 +65345,9 @@ void main() {
     ["#2d6a4f", "#ffffff", "#ffffff", "THIS SPACE AVAILABLE", "SO IS PARKING. JUST KIDDING.", "none"]
   ];
   function adFaces() {
-    const W5 = 512, H2 = 150, n6 = N_ADS, cv2 = document.createElement("canvas");
-    cv2.width = W5 * 2;
-    cv2.height = H2 * n6;
+    const W6 = 512, H3 = 150, n6 = N_ADS, cv2 = document.createElement("canvas");
+    cv2.width = W6 * 2;
+    cv2.height = H3 * n6;
     const g = cv2.getContext("2d");
     const font = (px3) => "bold " + px3 + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
     const fit2 = (txt, px3, maxW) => {
@@ -62603,21 +65427,21 @@ void main() {
       }
     };
     for (let k = 0; k < 2 * n6; k++) {
-      const poster2 = k >= n6, [bg2, fg2, ac2, head2, sub3, art] = ADS[k % n6], y02 = H2 * (k % n6);
+      const poster2 = k >= n6, [bg2, fg2, ac2, head2, sub3, art] = ADS[k % n6], y02 = H3 * (k % n6);
       g.save();
       g.beginPath();
-      g.rect(poster2 ? W5 : 0, y02, W5, H2);
+      g.rect(poster2 ? W6 : 0, y02, W6, H3);
       g.clip();
       g.fillStyle = bg2;
-      g.fillRect(poster2 ? W5 : 0, y02, W5, H2);
-      const Wl2 = poster2 ? 330 : W5;
+      g.fillRect(poster2 ? W6 : 0, y02, W6, H3);
+      const Wl2 = poster2 ? 330 : W6;
       if (poster2) {
-        g.translate(W5, 0);
-        g.scale(W5 / Wl2, 1);
+        g.translate(W6, 0);
+        g.scale(W6 / Wl2, 1);
       }
       g.fillStyle = ac2;
       g.strokeStyle = ac2;
-      if (art === "stripe") g.fillRect(0, y02 + H2 - 16, Wl2, 9);
+      if (art === "stripe") g.fillRect(0, y02 + H3 - 16, Wl2, 9);
       const hasMark = art !== "none" && art !== "stripe", mx2 = hasMark ? poster2 ? 46 : 64 : 0;
       if (hasMark) mark(art, mx2, y02 + 70, poster2 ? 34 : 46);
       const left2 = hasMark ? mx2 * 2 : 14, cx2 = (left2 + Wl2 - 14) / 2, aw = Wl2 - 14 - left2;
@@ -63406,7 +66230,7 @@ void main() {
         const CC = [[-1, 0, 0], [0.03, 0.045, 0.06], [0.02, 0.02, 0.022], [0.015, 0.015, 0.017], [0.36, 0.37, 0.39], [-2, 0, 0], [-3, 0, 0], [0.55, 0.55, 0.52], [0.035, 0.035, 0.038]];
         const one = (variant, far, style2 = -1) => {
           const m2 = style2 >= 0 ? fleetCar(style2) : far ? carFarMesh(variant) : roadCar(variant);
-          const at6 = /* @__PURE__ */ new Map(), P6 = [], N5 = [], c3 = [], idx = new Uint16Array(m2.n);
+          const at8 = /* @__PURE__ */ new Map(), P6 = [], N5 = [], c3 = [], idx = new Uint16Array(m2.n);
           let lens3 = 0;
           for (let i = 0; i < m2.n; i++) {
             let cc2 = m2.mat[i] === CM.PLATE ? plateUV(m2, i) : CC[m2.mat[i]];
@@ -63415,10 +66239,10 @@ void main() {
               if (u >= 0) cc2 = [cc2[0], u + 2, v2 + 2];
             }
             const k = m2.pos[i * 3] + "," + m2.pos[i * 3 + 1] + "," + m2.pos[i * 3 + 2] + "," + m2.nor[i * 3] + "," + m2.nor[i * 3 + 1] + "," + m2.nor[i * 3 + 2] + "," + cc2[0] + "," + cc2[1] + "," + cc2[2];
-            let j = at6.get(k);
+            let j = at8.get(k);
             if (j === void 0) {
               j = P6.length / 3;
-              at6.set(k, j);
+              at8.set(k, j);
               P6.push(m2.pos[i * 3], m2.pos[i * 3 + 1], m2.pos[i * 3 + 2]);
               N5.push(m2.nor[i * 3], m2.nor[i * 3 + 1], m2.nor[i * 3 + 2]);
               c3.push(cc2[0], cc2[1], cc2[2]);
@@ -63535,22 +66359,22 @@ void main() {
         };
         const P6 = [];
         const add8 = (g, c3, p) => P6.push(part(col(g, ...c3), p));
-        const galv2 = [0.3, 0.31, 0.32], dark7 = [0.035, 0.038, 0.036], white12 = [0.62, 0.62, 0.6], red9 = [0.42, 0.025, 0.02], wood3 = [0.105, 0.082, 0.058];
+        const galv2 = [0.3, 0.31, 0.32], dark7 = [0.035, 0.038, 0.036], white13 = [0.62, 0.62, 0.6], red9 = [0.42, 0.025, 0.02], wood3 = [0.105, 0.082, 0.058];
         const head2 = (x2, y2, p) => {
           add8(box5(0.36, 1.06, 0.26, x2, y2, 0), dark7, p);
           add8(box5(0.62, 1.3, 0.02, x2, y2, -0.14), dark7, p);
           [[-6, 0.33], [-7, 0], [-8, -0.33]].forEach(([code2, dy3]) => add8(plate3(0.105, 10, 0, 0.03, x2, y2 + dy3, 0.14), [code2, 0, 0], p));
         };
         add8(box5(0.06, 2.15, 0.06, 0, 1.075, 0), galv2, 0);
-        add8(plate3(0.4, 8, Math.PI / 8, 0.02, 0, 2.15, 0.035), white12, 0);
+        add8(plate3(0.4, 8, Math.PI / 8, 0.02, 0, 2.15, 0.035), white13, 0);
         add8(plate3(0.36, 8, Math.PI / 8, 0.02, 0, 2.15, 0.047), red9, 0);
         add8(box5(0.06, 2, 0.06, 0, 1, 0), galv2, 1);
         add8(plate3(0.5, 3, 0, 0.02, 0, 2.08, 0.035), red9, 1);
-        add8(plate3(0.33, 3, 0, 0.02, 0, 2.08, 0.047), white12, 1);
-        for (const [p, reach3, heads] of [[2, 5.2, [-4.6]], [3, 9.4, [-4.6, -8.8]]]) {
+        add8(plate3(0.33, 3, 0, 0.02, 0, 2.08, 0.047), white13, 1);
+        for (const [p, reach4, heads] of [[2, 5.2, [-4.6]], [3, 9.4, [-4.6, -8.8]]]) {
           add8(cylY(0.13, 0.18, 7, 8, 0, 0, 0), galv2, p);
-          add8(beam(0, 6.6, 0, -reach3, 6.9, 0, 0.12), galv2, p);
-          add8(beam(0, 5.4, 0, -reach3 * 0.45, 6.6, 0, 0.06), galv2, p);
+          add8(beam(0, 6.6, 0, -reach4, 6.9, 0, 0.12), galv2, p);
+          add8(beam(0, 5.4, 0, -reach4 * 0.45, 6.6, 0, 0.06), galv2, p);
           for (const hx2 of heads) head2(hx2, 6.05, p);
           head2(0, 3.3, p);
         }
@@ -63564,14 +66388,14 @@ void main() {
           const g = new qi(1.25, 0.23, 0.02);
           g.rotateZ(a2);
           g.translate(0, 2.95, 0.05);
-          add8(g.toNonIndexed(), white12, 4);
+          add8(g.toNonIndexed(), white13, 4);
         }
         add8(cylY(0.14, 0.15, 0.58, 10, 0, 0, 0), [0.4, 0.035, 0.025], 5);
         add8(cylY(0.15, 0.08, 0.14, 10, 0, 0.58, 0), [0.4, 0.035, 0.025], 5);
         add8(beam(-0.24, 0.42, 0, 0.24, 0.42, 0, 0.09), [0.4, 0.035, 0.025], 5);
         add8(beam(0, 0.4, 0, 0, 0.4, 0.22, 0.11), [0.4, 0.035, 0.025], 5);
         add8(box5(0.06, 2.7, 0.06, 0, 1.35, 0), galv2, 6);
-        add8(box5(0.46, 0.62, 0.02, 0, 2.45, 0.04), white12, 6);
+        add8(box5(0.46, 0.62, 0.02, 0, 2.45, 0.04), white13, 6);
         add8(box5(0.46, 0.12, 0.022, 0, 2.7, 0.041), [0.05, 0.12, 0.35], 6);
         add8(box5(3.2, 2.2, 0.04, 0, 1.25, -0.75), [0.2, 0.24, 0.26], 7);
         add8(box5(0.04, 2.2, 1.4, -1.6, 1.25, -0.05), [0.2, 0.24, 0.26], 7);
@@ -63580,7 +66404,7 @@ void main() {
         for (const x2 of [-1.62, 1.62]) for (const z of [-0.78, 0.68]) add8(box5(0.07, 2.36, 0.07, x2, 1.18, z), dark7, 7);
         add8(box5(2.2, 0.06, 0.4, 0, 0.45, -0.5), [0.16, 0.16, 0.17], 7);
         add8(box5(0.06, 2.7, 0.06, 2.1, 1.35, 0.6), galv2, 7);
-        add8(box5(0.46, 0.62, 0.02, 2.1, 2.45, 0.64), white12, 7);
+        add8(box5(0.46, 0.62, 0.02, 2.1, 2.45, 0.64), white13, 7);
         add8(cylY(0.05, 0.09, 10, 8, 0, 0, 0), [0.66, 0.66, 0.64], 8);
         add8(new zr(0.11, 10, 7).translate(0, 10.08, 0).toNonIndexed(), [0.55, 0.4, 0.1], 8);
         {
@@ -63626,8 +66450,8 @@ void main() {
           add8(pyramid2(w1 + 0.06, 0.26, x2, y02 + h, z), c3, p);
           add8(cylY(0.012, 0.025, 0.16, 6, x2, y02 + h + 0.24, z), c3, p);
         };
-        const black14 = [0.022, 0.024, 0.025], bronze5 = [0.1, 0.068, 0.04], green5 = [0.03, 0.065, 0.04];
-        [[11, black14], [12, bronze5], [13, green5]].forEach(([p, c3]) => {
+        const black14 = [0.022, 0.024, 0.025], bronze5 = [0.1, 0.068, 0.04], green6 = [0.03, 0.065, 0.04];
+        [[11, black14], [12, bronze5], [13, green6]].forEach(([p, c3]) => {
           add8(cylY(0.13, 0.17, 0.85, 8, 0, 0, 0), c3, p);
           add8(cylY(0.105, 0.105, 0.06, 8, 0, 0.85, 0), c3, p);
           add8(cylY(0.05, 0.065, 2.75, 8, 0, 0.91, 0), c3, p);
@@ -63884,9 +66708,9 @@ void main() {
         const insul = [0.42, 0.4, 0.36];
         const lattice2 = (p, top5, arms2, peak2) => {
           const b3 = 3.5, t = 0.8, lv2 = [0, 7, 13, 18.5, top5];
-          const at6 = (y2) => b3 + (t - b3) * (y2 / top5);
+          const at8 = (y2) => b3 + (t - b3) * (y2 / top5);
           const corners2 = (y2) => {
-            const w = at6(y2);
+            const w = at8(y2);
             return [[-w, y2, -w], [w, y2, -w], [w, y2, w], [-w, y2, w]];
           };
           for (let c3 = 0; c3 < 4; c3++) {
@@ -63993,11 +66817,11 @@ void main() {
           const a2 = Math.PI / 2 + k * 2 * Math.PI / 3, r = b3 / Math.sqrt(3);
           return [r * Math.cos(a2), y2, r * Math.sin(a2)];
         });
-        const lattice3 = (p, H2, b02, b1, bay2, leg3, mem, banded) => {
-          const w = (y2) => b02 + (b1 - b02) * y2 / H2, colAt = (y2) => banded ? Math.floor(y2 / H2 * 7) % 2 ? paleW : orange5 : steel6;
-          const n6 = Math.max(1, Math.round(H2 / bay2));
+        const lattice3 = (p, H3, b02, b1, bay2, leg3, mem, banded) => {
+          const w = (y2) => b02 + (b1 - b02) * y2 / H3, colAt = (y2) => banded ? Math.floor(y2 / H3 * 7) % 2 ? paleW : orange5 : steel6;
+          const n6 = Math.max(1, Math.round(H3 / bay2));
           for (let i = 0; i < n6; i++) {
-            const ya2 = H2 * i / n6, yb = H2 * (i + 1) / n6, A3 = tri(w(ya2), ya2), B3 = tri(w(yb), yb), c3 = colAt((ya2 + yb) / 2);
+            const ya2 = H3 * i / n6, yb = H3 * (i + 1) / n6, A3 = tri(w(ya2), ya2), B3 = tri(w(yb), yb), c3 = colAt((ya2 + yb) / 2);
             for (let k = 0; k < 3; k++) {
               lAdd(beam(...A3[k], ...B3[k], leg3), c3, p);
               lAdd(beam(...B3[k], ...B3[(k + 1) % 3], mem), c3, p);
@@ -64005,10 +66829,10 @@ void main() {
             }
           }
         };
-        const prism3 = (p, H2, b02, b1, banded) => {
+        const prism3 = (p, H3, b02, b1, banded) => {
           for (let j = 0; j < (banded ? 7 : 1); j++) {
-            const ya2 = H2 * j / (banded ? 7 : 1), yb = H2 * (j + 1) / (banded ? 7 : 1);
-            const g = new Rr((b02 + (b1 - b02) * yb / H2) / Math.sqrt(3), (b02 + (b1 - b02) * ya2 / H2) / Math.sqrt(3), yb - ya2, 3, 1, true);
+            const ya2 = H3 * j / (banded ? 7 : 1), yb = H3 * (j + 1) / (banded ? 7 : 1);
+            const g = new Rr((b02 + (b1 - b02) * yb / H3) / Math.sqrt(3), (b02 + (b1 - b02) * ya2 / H3) / Math.sqrt(3), yb - ya2, 3, 1, true);
             g.translate(0, (ya2 + yb) / 2, 0);
             lAdd(g.toNonIndexed(), banded ? j % 2 ? paleW : orange5 : [0.2, 0.21, 0.22], p);
           }
@@ -64217,13 +67041,13 @@ void main() {
     // of its highway guide signs (feat.js exitSigns), bigger and with no border.  The names come with the page (main.js
     // names); a tile made before they arrive keeps blank blades.
     nameAtlas(list2) {
-      const W5 = 256, H2 = 40, n6 = list2.length, names3 = this.game.names;
+      const W6 = 256, H3 = 40, n6 = list2.length, names3 = this.game.names;
       const cv2 = document.createElement("canvas");
-      cv2.width = W5;
-      cv2.height = H2 * n6;
+      cv2.width = W6;
+      cv2.height = H3 * n6;
       const g = cv2.getContext("2d");
       g.fillStyle = "#000";
-      g.fillRect(0, 0, W5, H2 * n6);
+      g.fillRect(0, 0, W6, H3 * n6);
       g.fillStyle = "#fff";
       g.strokeStyle = "#fff";
       g.lineWidth = 2;
@@ -64231,13 +67055,13 @@ void main() {
       g.textBaseline = "middle";
       for (let k = 0; k < n6; k++) {
         const r = list2[k];
-        if (!r.big) g.strokeRect(4, H2 * k + 4, W5 - 8, H2 - 8);
+        if (!r.big) g.strokeRect(4, H3 * k + 4, W6 - 8, H3 - 8);
         g.font = "bold " + (r.big ? 31 : 27) + 'px "Arial Narrow", "Helvetica Neue", Arial, Helvetica, sans-serif';
         const txt = r.text !== void 0 ? r.text : names3 ? signText(names3[r.name] || "") : "";
         if (!txt) continue;
-        const sx3 = r.wide || 1, w = g.measureText(txt).width * sx3, maxW = W5 - 22;
+        const sx3 = r.wide || 1, w = g.measureText(txt).width * sx3, maxW = W6 - 22;
         g.save();
-        g.translate(W5 / 2, H2 * k + H2 / 2 + 1);
+        g.translate(W6 / 2, H3 * k + H3 / 2 + 1);
         g.scale(sx3 * (w > maxW ? maxW / w : 1), 1);
         g.fillText(txt, 0, 0);
         g.restore();
@@ -64263,18 +67087,18 @@ void main() {
     // compact blocks for nearby stops, using the normal worker budget
     // and eviction rules. The current camera still chooses what to draw.
     prepareBlocks(spot, radius5) {
-      const level3 = 7, s31 = ROOT / (1 << level3), reach3 = radius5 + s31 * 0.75;
+      const level3 = 7, s31 = ROOT / (1 << level3), reach4 = radius5 + s31 * 0.75;
       const [mx2, my2] = this.game.camMap;
       for (const { eye: eye2 } of spot.angles) {
         if (!eye2) continue;
         const [px3, py2] = eye2;
         const d2 = (px3 - mx2) ** 2 + (py2 - my2) ** 2;
         if (d2 < 100 ** 2 || d2 > 1750 ** 2) continue;
-        const x02 = Math.max(0, Math.floor((px3 - reach3) / s31)), x1 = Math.min((NX2 << level3) - 1, Math.floor((px3 + reach3) / s31));
-        const y02 = Math.floor((py2 - reach3) / s31), y1 = Math.floor((py2 + reach3) / s31);
+        const x02 = Math.max(0, Math.floor((px3 - reach4) / s31)), x1 = Math.min((NX2 << level3) - 1, Math.floor((px3 + reach4) / s31));
+        const y02 = Math.floor((py2 - reach4) / s31), y1 = Math.floor((py2 + reach4) / s31);
         for (let y2 = y02; y2 <= y1; y2++) for (let x2 = x02; x2 <= x1; x2++) {
           const off = ((x2 + 0.5) * s31 - px3) ** 2 + ((y2 + 0.5) * s31 - py2) ** 2;
-          if (off <= reach3 * reach3) this.askScatter("buildings", level3, x2, y2 & (NY << level3) - 1, 3e3);
+          if (off <= reach4 * reach4) this.askScatter("buildings", level3, x2, y2 & (NY << level3) - 1, 3e3);
         }
       }
     }
@@ -64310,9 +67134,9 @@ void main() {
       if (hidden || this.justArrived || this.frame % 2 === 0 || this.frame - this.relocated < 4) for (const [kind, level3, rad, shows] of kinds) {
         if (alt > Math.max(shows ? rad : 0, (shows || rad) * 1.2)) continue;
         const s31 = ROOT / (1 << level3);
-        const reach3 = Math.sqrt(Math.max(rad * rad - alt * alt, 0)) + s31 * 0.75;
-        const x02 = Math.floor((cm2[0] + Math.min(0, bx2) - reach3) / s31), x1 = Math.floor((cm2[0] + Math.max(0, bx2) + reach3) / s31);
-        const y02 = Math.floor((cm2[1] + Math.min(0, by2) - reach3) / s31), y1 = Math.floor((cm2[1] + Math.max(0, by2) + reach3) / s31);
+        const reach4 = Math.sqrt(Math.max(rad * rad - alt * alt, 0)) + s31 * 0.75;
+        const x02 = Math.floor((cm2[0] + Math.min(0, bx2) - reach4) / s31), x1 = Math.floor((cm2[0] + Math.max(0, bx2) + reach4) / s31);
+        const y02 = Math.floor((cm2[1] + Math.min(0, by2) - reach4) / s31), y1 = Math.floor((cm2[1] + Math.max(0, by2) + reach4) / s31);
         const ny2 = NY << level3, nx3 = NX2 << level3;
         for (let y2 = y02; y2 <= y1; y2++) for (let x2 = x02; x2 <= x1; x2++) {
           if (x2 < 0 || x2 >= nx3) continue;
@@ -64320,14 +67144,14 @@ void main() {
           const dx3 = (x2 + 0.5) * s31 - cm2[0], dy3 = (y2 + 0.5) * s31 - cm2[1];
           const d2 = Math.hypot(dx3, dy3);
           let da2 = d2;
-          if (d2 > reach3) {
+          if (d2 > reach4) {
             if (!b22) continue;
             const tt = clamp2((dx3 * bx2 + dy3 * by2) / b22, 0, 1);
             da2 = Math.hypot(dx3 - bx2 * tt, dy3 - by2 * tt);
-            if (da2 > reach3) continue;
+            if (da2 > reach4) continue;
           }
           const t = this.askScatter(kind, level3, x2, yy2, da2);
-          if (d2 <= reach3) {
+          if (d2 <= reach4) {
             if (hidden) t.staged = this.stage;
             else t.cur = this.frame;
           }
@@ -64915,7 +67739,7 @@ void main() {
         this.scene.add(mesh2);
         return;
       }
-      if (m2.kind === "trees" || m2.kind === "ftrees") t.tops = tagTreeReturns(m2, this.fuel, this.games);
+      if (m2.kind === "trees" || m2.kind === "ftrees") t.tops = tagTreeReturns(m2, this.fuel, this.games, springSites(this.game.springCalendar, m2));
       const d2 = m2.data, st = m2.stride;
       const inv = new Ht().copy(basis).transpose();
       t.twig = m2.kind === "under" && !!this.game.twigsReady;
@@ -65035,10 +67859,10 @@ void main() {
           inst[i * 4] = d2[o + 5];
           inst[i * 4 + 1] = d2[o + 4];
           if (d2[o + 4] === 2) {
-            const v2 = d2[o + 6], gore2 = v2 % 2, w = (v2 - gore2) / 2, at6 = uncyl([m2.center[0] + d2[o], m2.center[1] + d2[o + 1], m2.center[2] + d2[o + 2]], [0, 0, 0]);
-            (t.exitBoards ?? (t.exitBoards = [])).push({ i, x: at6[0], y: at6[1], a: -d2[o + 3], gore: gore2 });
+            const v2 = d2[o + 6], gore2 = v2 % 2, w = (v2 - gore2) / 2, at8 = uncyl([m2.center[0] + d2[o], m2.center[1] + d2[o + 1], m2.center[2] + d2[o + 2]], [0, 0, 0]);
+            (t.exitBoards ?? (t.exitBoards = [])).push({ i, x: at8[0], y: at8[1], a: -d2[o + 3], gore: gore2 });
             const wd2 = this.game.world, towns = this.game.meta && this.game.meta.towns;
-            const tw = wd2 && wd2.townAt ? wd2.townAt(at6[0] + 8 * (w % 2048 - 1024), at6[1] + 8 * (Math.floor(w / 2048) - 1024)) : 0;
+            const tw = wd2 && wd2.townAt ? wd2.townAt(at8[0] + 8 * (w % 2048 - 1024), at8[1] + 8 * (Math.floor(w / 2048) - 1024)) : 0;
             inst[i * 4] = 0;
             if (nameList.length + 3 <= 100) {
               inst[i * 4] = nameList.length + 1;
@@ -65285,6 +68109,8 @@ ${PALETTE}
 ${SP_GLSL}
 ${STREET_COLOUR}
 ${AUTUMN}
+${SPRING_DATES}
+${SPRING_PAINT}
 #endif
 ${LEAF_CARDS_VS}
 varying vec3 vRel;
@@ -65644,6 +68470,24 @@ void main() {
     #else
       bool crownW = aPart < 1.5;
     #endif
+    #ifndef WOODLINE
+    if(uSpring.w>0. && crownW && aInst.y<.5){
+      int g=springGroup(aInst.z,aInst.y,aInst.x);
+      float k=0.;
+      #if !defined(FARTREE) && !defined(STAND)
+        k=streetKind(aInst.w);
+      #endif
+      vec3 flush=springStage(g,k,aInst.x,springNear(${R.toFixed(1)}-length(wc.yz+uCam.yz)));
+      vCol=mix(vCol,springFoliage(vCol,g,k,aInst.x,flush,.63),uSpring.w);
+      #if defined(STAND)
+      vVeg.x*=1.-.29*springOpen(flush.z);
+      #elif defined(FARTREE)
+      vVeg.x*=1.-.424*springOpen(flush.z);
+      #else
+      vVeg.x*=1.-.726*springOpen(flush.z);
+      #endif
+    }
+    #endif
     if (uWinter > 0.0 && crownW) {
       float lumW = clamp(dot(vCol, vec3(0.2126, 0.7152, 0.0722)) / 0.0749, 0.7, 1.3);
       if (aInst.y < 0.5) vCol = mix(vCol, vec3(0.082, 0.073, 0.064) * lumW, uWinter);
@@ -65667,10 +68511,12 @@ void main() {
     // Carry the real differences between stands through the
     // middle distance too. Avoid sampling the summer photograph
     // to recolour a peak autumn tree or snow on its branches.
-    float sameSeason=(1.-uAutumn)*(1.-uWinter)*smoothstep(.06,.22,uSunCol.r);
+    float sameSeason=(1.-uAutumn)*(1.-uWinter)*(1.-uSpring.w)*smoothstep(.06,.22,uSunCol.r);
     kPh=mix(kPh,smoothstep(315.,1010.,dc),.78*sameSeason);
     if (kPh > 0.0) {
       vec3 fph = photoTint(mapUnder(uCam + wc.xyz), aInst.y > 0.5 ? 7 : 6);
+      if(uSpring.w>0. && aInst.y<.5)
+        fph=mix(fph,vec3(dot(fph,vec3(.2126,.7152,.0722))),uSpring.w);
       if (uWinter > 0.5 && aInst.y < 0.5) fph = vec3(dot(fph, vec3(0.2126, 0.7152, 0.0722)));     // (the summer's green not on bare twigs)
       vCol *= mix(vec3(1.0), fph, kPh);
     }
@@ -65774,13 +68620,13 @@ void main() {
     focus.addScaledVector(X6, (grid3.x - x2) * texel);
     focus.addScaledVector(Y6, (grid3.y - y2) * texel);
   }
-  function shadowFocus(focus, forward, up9, east10, radius5, agl, daylight) {
+  function shadowFocus(focus, forward, up10, east11, radius5, agl, daylight) {
     focus.fromArray(forward);
-    focus.addScaledVector(up9, -focus.dot(up9));
+    focus.addScaledVector(up10, -focus.dot(up10));
     const length5 = focus.length();
-    if (!daylight && length5 < 0.01) focus.fromArray(east10);
+    if (!daylight && length5 < 0.01) focus.fromArray(east11);
     const scale3 = daylight ? Math.max(0.6, length5) : focus.length();
-    focus.multiplyScalar(0.62 * radius5 / scale3).addScaledVector(up9, -agl);
+    focus.multiplyScalar(0.62 * radius5 / scale3).addScaledVector(up10, -agl);
   }
   function farCaster(kind) {
     return kind === "trees" || kind === "buildings" || kind === "decks";
@@ -65799,6 +68645,7 @@ void main() {
       this.lamp = U.uSunPos.value.x;
       this.day = U.uSunCol.value.x >= 0.22;
       this.winter = U.uWinter.value;
+      this.spring = U.uSpring?.value.x || 0;
       this.range = U.uVegBand.value.z;
       let n6 = 0;
       if (this.day) {
@@ -65808,13 +68655,13 @@ void main() {
     }
     needsDraw(p, U, tiles, agl, tick) {
       const c3 = p.camC, a2 = this.eye, f3 = p.fwd, h = this.forward;
-      const move2 = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2;
+      const move22 = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2;
       const turn22 = (f3[0] - h[0]) ** 2 + (f3[1] - h[1]) ** 2 + (f3[2] - h[2]) ** 2;
       const lamp2 = Math.abs(U.uSunPos.value.x - this.lamp);
       const height2 = Math.abs(agl - this.agl);
-      if (tick <= this.tick || move2 > 16 * 16 || height2 > 16 || turn22 > 0.2 ** 2 || lamp2 > 128 || this.day !== U.uSunCol.value.x >= 0.22 || this.winter !== U.uWinter.value || this.range !== U.uVegBand.value.z) return true;
+      if (tick <= this.tick || move22 > 16 * 16 || height2 > 16 || turn22 > 0.2 ** 2 || lamp2 > 128 || this.day !== U.uSunCol.value.x >= 0.22 || this.winter !== U.uWinter.value || this.spring !== (U.uSpring?.value.x || 0) || this.range !== U.uVegBand.value.z) return true;
       if (tick - this.tick < 2) return false;
-      if (!this.day || move2 > 1.5 ** 2 || height2 > 1.5 || turn22 > 0.025 ** 2 || lamp2 > 30) return true;
+      if (!this.day || move22 > 1.5 ** 2 || height2 > 1.5 || turn22 > 0.025 ** 2 || lamp2 > 30) return true;
       let n6 = 0;
       for (const t of tiles) if (farCaster(t.kind) && this.ids[n6++] !== t.mesh.id) return true;
       return n6 !== this.ids.length;
@@ -65875,6 +68722,7 @@ void main() {
       this.tick = tick;
       this.lamp = U.uSunPos.value.x;
       this.winter = U.uWinter.value;
+      this.spring = U.uSpring?.value.x || 0;
       this.range = U.uVegBand.value.z;
       this.parked = U.uParked.value;
       this.casters.clear();
@@ -65883,15 +68731,15 @@ void main() {
       this.valid = true;
     }
     needsDraw(p, U, tiles, agl, tick) {
-      if (!this.valid || this.tick >= tick || this.winter !== U.uWinter.value || this.range !== U.uVegBand.value.z) return true;
+      if (!this.valid || this.tick >= tick || this.winter !== U.uWinter.value || this.spring !== (U.uSpring?.value.x || 0) || this.range !== U.uVegBand.value.z) return true;
       const c3 = p.camC, a2 = this.eye, f3 = p.fwd, h = this.forward;
-      const move = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2;
+      const move3 = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2;
       const turn3 = (f3[0] - h[0]) ** 2 + (f3[1] - h[1]) ** 2 + (f3[2] - h[2]) ** 2;
       const lamp2 = Math.abs(U.uSunPos.value.x - this.lamp);
       const height2 = Math.abs(agl - this.agl);
-      if (move > 16 ** 2 || turn3 > 0.54 ** 2 || lamp2 > 320 || height2 > 16) return true;
+      if (move3 > 16 ** 2 || turn3 > 0.54 ** 2 || lamp2 > 320 || height2 > 16) return true;
       if (tick - this.tick < 6) return false;
-      if (move > 8 ** 2 || turn3 > 0.27 ** 2 || lamp2 > 120 || height2 > 8 || Math.abs(U.uParked.value - this.parked) > 0.01) return true;
+      if (move3 > 8 ** 2 || turn3 > 0.27 ** 2 || lamp2 > 120 || height2 > 8 || Math.abs(U.uParked.value - this.parked) > 0.01) return true;
       let n6 = 0;
       for (const t of tiles) if (streetCaster(t.kind)) {
         if (!this.casters.has(t.mesh.id)) return true;
@@ -65976,8 +68824,8 @@ void main() {
   }
   var closeShare = (sun, agl) => smoothstep(0.24, 0.36, sun) * (1 - smoothstep(30, 55, agl));
   var KeptMap = class {
-    constructor(map3, at6, size4, radius5, every, slack, lamp2) {
-      Object.assign(this, { map: map3, at: at6, size: size4, radius: radius5, every, slack, lampSlack: lamp2 });
+    constructor(map3, at8, size4, radius5, every, slack, lamp2) {
+      Object.assign(this, { map: map3, at: at8, size: size4, radius: radius5, every, slack, lampSlack: lamp2 });
       this.eye = new Float64Array(3);
       this.fwd = new Float64Array(3);
       this.pos = new C();
@@ -65993,6 +68841,7 @@ void main() {
       this.set = set;
       this.lamp = U.uSunPos.value.x;
       this.winter = U.uWinter.value;
+      this.spring = U.uSpring?.value.x || 0;
       this.range = U.uVegBand.value.z;
       this.parked = U.uParked.value;
       this.pos.copy(cam.position);
@@ -66000,14 +68849,14 @@ void main() {
     }
     // 0: as it is; 1: again when there is room for it; 2: now
     due(p, U, agl, tick, set) {
-      if (!this.kept || tick < this.tick || this.winter !== U.uWinter.value || this.range !== U.uVegBand.value.z) return 2;
+      if (!this.kept || tick < this.tick || this.winter !== U.uWinter.value || this.spring !== (U.uSpring?.value.x || 0) || this.range !== U.uVegBand.value.z) return 2;
       const c3 = p.camC, a2 = this.eye, f3 = p.fwd, h = this.fwd;
-      const move2 = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2, turn22 = (f3[0] - h[0]) ** 2 + (f3[1] - h[1]) ** 2 + (f3[2] - h[2]) ** 2;
+      const move22 = (c3[0] - a2[0]) ** 2 + (c3[1] - a2[1]) ** 2 + (c3[2] - a2[2]) ** 2, turn22 = (f3[0] - h[0]) ** 2 + (f3[1] - h[1]) ** 2 + (f3[2] - h[2]) ** 2;
       const lamp2 = Math.abs(U.uSunPos.value.x - this.lamp), rise = Math.abs(agl - this.agl);
-      if (move2 > (0.3 * this.radius) ** 2 || turn22 > 0.5 ** 2 || lamp2 > 12 * this.lampSlack || rise > 0.3 * this.radius) return 2;
+      if (move22 > (0.3 * this.radius) ** 2 || turn22 > 0.5 ** 2 || lamp2 > 12 * this.lampSlack || rise > 0.3 * this.radius) return 2;
       const age = tick - this.tick;
       if (age < this.every) return 0;
-      if (set !== this.set || move2 > this.slack ** 2 || turn22 > 0.12 ** 2 || lamp2 > this.lampSlack || rise > this.slack || Math.abs(U.uParked.value - this.parked) > 0.01) return 1;
+      if (set !== this.set || move22 > this.slack ** 2 || turn22 > 0.12 ** 2 || lamp2 > this.lampSlack || rise > this.slack || Math.abs(U.uParked.value - this.parked) > 0.01) return 1;
       return age >= 40 ? 1 : 0;
     }
   };
@@ -66084,19 +68933,19 @@ void main() {
       cam.updateMatrixWorld(true);
       (m2.map ? U.uShadowMat3 : U.uShadowMat).value.copy(g.shadowBias).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
       if (!m2.fresh && !m2.over && !moving) return;
-      const rt = g.shadowRT, at6 = m2.map ? 2 * g.shadowS : 0, S2 = m2.size;
+      const rt = g.shadowRT, at8 = m2.map ? 2 * g.shadowS : 0, S2 = m2.size;
       r.setRenderTarget(null);
       this.box.min.set(m2.at, 0);
       this.box.max.set(m2.at + S2, S2);
-      this.to.set(at6, 0);
+      this.to.set(at8, 0);
       r.copyTextureToTexture(this.rt.depthTexture, rt.depthTexture, this.box, this.to);
       m2.fresh = false;
       m2.over = moving > 0;
       this.info.copied++;
       this.info.moving = moving;
       if (!moving) return;
-      rt.viewport.set(at6, 0, S2, S2);
-      rt.scissor.set(at6, 0, S2, S2);
+      rt.viewport.set(at8, 0, S2, S2);
+      rt.scissor.set(at8, 0, S2, S2);
       rt.scissorTest = true;
       r.setRenderTarget(rt);
       r.render(this.movers, cam);
@@ -66257,17 +69106,17 @@ void main() {
       const here2 = this.lampAt(camC[0], Math.hypot(camC[1], camC[2]));
       const lit3 = smoothstep(0.06, 0.22, col[0]);
       const low = (1 - smoothstep(0.14, 0.66, Math.sin(here2.elev))) * lit3 * (1 - 0.8 * ov2);
-      const gold3 = goldenHour(t, here2.elev, lit3, ov2);
-      U.uTwilight.value = gold3;
+      const gold4 = goldenHour(t, here2.elev, lit3, ov2);
+      U.uTwilight.value = gold4;
       if (lit3 > 0) {
         col[0] *= 1 + 0.044 * lit3 + 0.086 * low;
         col[1] *= 1 + 0.035 * lit3 - 0.035 * low;
         col[2] *= 1 + 0.027 * lit3 - 0.17 * low;
-        col[0] *= 1 + 0.086 * gold3;
-        col[1] *= 1 - 0.246 * gold3;
-        col[2] *= 1 - 0.48 * gold3;
-        disc2[1] *= (1 - 0.09 * low) * (1 - 0.43 * gold3);
-        disc2[2] *= (1 - 0.28 * low) * (1 - 0.74 * gold3);
+        col[0] *= 1 + 0.086 * gold4;
+        col[1] *= 1 - 0.246 * gold4;
+        col[2] *= 1 - 0.48 * gold4;
+        disc2[1] *= (1 - 0.09 * low) * (1 - 0.43 * gold4);
+        disc2[2] *= (1 - 0.28 * low) * (1 - 0.74 * gold4);
       }
       U.uWind.value = 1 + 0.6 * this.game.U.uWet.value;
       U.uSunPos.value.set(this.sunX, 0, 0);
@@ -66283,19 +69132,19 @@ void main() {
         a2.x *= 1 + 0.14 * lit3 + 0.16 * ov2;
         a2.y *= 1 + 0.12 * lit3 + 0.09 * ov2;
         a2.z *= 1 + 0.17 * lit3 + 0.075 * low;
-        a2.x *= 1 + 0.154 * gold3;
-        a2.y *= 1 - 0.18 * gold3;
-        a2.z *= 1 - 0.104 * gold3;
+        a2.x *= 1 + 0.154 * gold4;
+        a2.y *= 1 - 0.18 * gold4;
+        a2.z *= 1 - 0.104 * gold4;
         {
-          const y2 = 0.2126 * a2.x + 0.7152 * a2.y + 0.0722 * a2.z, k2 = lit3 * (1 - 0.6 * gold3) * 0.8;
+          const y2 = 0.2126 * a2.x + 0.7152 * a2.y + 0.0722 * a2.z, k2 = lit3 * (1 - 0.6 * gold4) * 0.8;
           a2.x += (y2 * 0.905 - a2.x) * k2;
           a2.y += (y2 * 1.005 - a2.y) * k2;
           a2.z += (y2 * 1.235 - a2.z) * k2;
         }
         const sky = U.uAmbRad.value;
-        sky.x *= 1 + 0.42 * gold3;
-        sky.y *= 1 - 0.13 * gold3;
-        sky.z *= 1 - 0.22 * gold3;
+        sky.x *= 1 + 0.42 * gold4;
+        sky.y *= 1 - 0.13 * gold4;
+        sky.z *= 1 - 0.22 * gold4;
       }
       {
         const e2 = Math.max(Math.sin(here2.elev), 0), A3 = U.uAmbIrr.value, B3 = [0.055 + 0.019 * lit3, 0.06 + 9e-3 * lit3, 0.04 + 9e-3 * lit3];
@@ -66303,11 +69152,11 @@ void main() {
       }
       const lum = (day ? k : 0.03 * k) * (0.3 * here2.T[0] + 0.5 * here2.T[1] + 0.2 * here2.T[2]);
       U.uSkyRefl.value.set(0.16 * lum + 4e-3, 0.24 * lum + 5e-3, 0.36 * lum + 9e-3);
-      if (gold3 > 0) {
+      if (gold4 > 0) {
         const v2 = U.uSkyRefl.value;
-        v2.x *= 1 + 0.65 * gold3;
-        v2.y *= 1 - 0.063 * gold3;
-        v2.z *= 1 - 0.238 * gold3;
+        v2.x *= 1 + 0.65 * gold4;
+        v2.y *= 1 - 0.063 * gold4;
+        v2.z *= 1 - 0.238 * gold4;
       }
       if (ov2 > 0) {
         const v2 = U.uSkyRefl.value, g2 = (v2.x + v2.y + v2.z) / 3;
@@ -66341,9 +69190,9 @@ void main() {
 
   // src/display_stand.js
   function painter(g, seed2) {
-    const random = () => ((seed2 = Math.imul(1664525, seed2) + 1013904223 | 0) >>> 0) / 4294967296;
-    const rand = (a2, b3) => a2 + (b3 - a2) * random();
-    const choose = (a2) => a2[Math.floor(random() * a2.length)];
+    const random2 = () => ((seed2 = Math.imul(1664525, seed2) + 1013904223 | 0) >>> 0) / 4294967296;
+    const rand = (a2, b3) => a2 + (b3 - a2) * random2();
+    const choose = (a2) => a2[Math.floor(random2() * a2.length)];
     const rect2 = (x2, y2, w, h, c3) => {
       g.fillStyle = c3;
       g.fillRect(x2, y2, w, h);
@@ -66375,10 +69224,10 @@ void main() {
     function pot2(x2, y2, w, h, finish2) {
       g.save();
       g.translate(x2, y2);
-      const paint7 = finish2 || zinc6(-w * 0.5, w);
-      path2("M" + -w * 0.47 + " " + -h + "h" + w * 0.94 + "l" + -w * 0.115 + " " + h + "h" + -w * 0.71 + "Z", paint7);
+      const paint8 = finish2 || zinc6(-w * 0.5, w);
+      path2("M" + -w * 0.47 + " " + -h + "h" + w * 0.94 + "l" + -w * 0.115 + " " + h + "h" + -w * 0.71 + "Z", paint8);
       rect2(-w * 0.5, -h, w, 4, "#2f2b25");
-      rect2(-w * 0.5, -h + 1, w, 2, paint7);
+      rect2(-w * 0.5, -h + 1, w, 2, paint8);
       oval2(0, -h, 0.45 * w, 1.7, "#392822");
       g.restore();
     }
@@ -67129,7 +69978,7 @@ void main() {
     rect2(85, 123, 9, 3, "#392c2c");
     rect2(7, 144, 146, 6, "#987253");
   }
-  function wine(p, near2) {
+  function wine2(p, near2) {
     const { rect: rect2, oval: oval2, bottle, rand, choose, bench: bench2, shelf, fade: fade2 } = p;
     if (!near2) {
       rect2(16, 17, 128, 129, "#36271e");
@@ -67292,7 +70141,7 @@ void main() {
     ice,
     parcel,
     cycle,
-    wine,
+    wine2,
     washer2,
     hardware,
     necklace,
@@ -67306,7 +70155,7 @@ void main() {
     cv2.height = 1024 * depth2;
     const g = cv2.getContext("2d", { willReadFrequently: true });
     if (!g) return null;
-    drawStand.forEach((paint7, i) => {
+    drawStand.forEach((paint8, i) => {
       for (let a2 = 0; a2 < 2; a2++) {
         g.save();
         const index4 = i * 2 + a2, row = Math.floor(index4 / columns2);
@@ -67315,7 +70164,7 @@ void main() {
         g.beginPath();
         g.rect(4, 4, 152, 152);
         g.clip();
-        paint7(painter(g, 13297 + i * 2527 + a2 * 2359), !!a2, i + 1);
+        paint8(painter(g, 13297 + i * 2527 + a2 * 2359), !!a2, i + 1);
         g.restore();
       }
     });
@@ -67769,7 +70618,7 @@ vec3 clockFace(vec2 p,float footprint){
     inscription: 42
   };
   var sub = (a2, b3) => [a2[0] - b3[0], a2[1] - b3[1], a2[2] - b3[2]];
-  var cross5 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var cross7 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
   var unit4 = (v2) => v2.map((x2) => x2 / (Math.hypot(...v2) || 1));
   var circle = (n6, r, x2 = 0, y2 = 0, phase = 0) => Array.from({ length: n6 }, (_, i) => {
     const t = 2 * Math.PI * i / n6 + phase;
@@ -67810,7 +70659,7 @@ vec3 clockFace(vec2 p,float footprint){
       this.palette = /* @__PURE__ */ new Map();
     }
     face(poly, kind, tint, coords, width4 = 1, amount = 1, order = null) {
-      const n6 = order ? [0, 0, 1] : unit4(cross5(sub(poly[1], poly[0]), sub(poly[2], poly[0])));
+      const n6 = order ? [0, 0, 1] : unit4(cross7(sub(poly[1], poly[0]), sub(poly[2], poly[0])));
       if (Math.hypot(...n6) < 0.99) return;
       let c3 = this.palette.get(tint);
       if (!c3) {
@@ -67874,27 +70723,27 @@ vec3 clockFace(vec2 p,float footprint){
       this.cap(top5, z1, roof2);
     }
     beam(a2, b3, r, tint, kind = SURF.metal, sides5 = 5, rt = r) {
-      const u = unit4(sub(b3, a2)), v2 = unit4(cross5(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0]));
-      const w = cross5(u, v2);
-      const at6 = (end2, i, sz) => {
+      const u = unit4(sub(b3, a2)), v2 = unit4(cross7(u, Math.abs(u[2]) < 0.9 ? [0, 0, 1] : [0, 1, 0]));
+      const w = cross7(u, v2);
+      const at8 = (end2, i, sz) => {
         const t = 2 * Math.PI * i / sides5;
         return end2.map((p, k) => p + sz * (v2[k] * Math.cos(t) + w[k] * Math.sin(t)));
       };
       for (let i = 0; i < sides5; i++)
-        this.face([at6(a2, i, r), at6(a2, i + 1, r), at6(b3, i + 1, rt), at6(b3, i, rt)], kind, tint);
-      if (sides5 > 5) this.face(Array.from({ length: sides5 }, (_, i) => at6(b3, i, rt)), kind, tint);
+        this.face([at8(a2, i, r), at8(a2, i + 1, r), at8(b3, i + 1, rt), at8(b3, i, rt)], kind, tint);
+      if (sides5 > 5) this.face(Array.from({ length: sides5 }, (_, i) => at8(b3, i, rt)), kind, tint);
     }
     // Elliptical and turned elements. Normals come from the surface
     // facets, with the closing ring on the seam sharing the texture phase.
     oval(p, abc, tint, kind = SURF.masonry, n6 = 10, k = 6, rotation2 = 0) {
       const [a2, b3, c3] = abc, s31 = Math.sin(rotation2), co3 = Math.cos(rotation2);
-      const at6 = (i, j) => {
+      const at8 = (i, j) => {
         const u = 2 * Math.PI * i / n6, v2 = Math.PI * (j / k - 0.5);
         const x2 = Math.cos(v2) * Math.cos(u) * a2, y2 = Math.cos(v2) * Math.sin(u) * b3;
         return [p[0] + x2 * co3 - y2 * s31, p[1] + x2 * s31 + y2 * co3, p[2] + Math.sin(v2) * c3];
       };
       for (let i = 0; i < n6; i++) for (let j = 0; j < k; j++) {
-        const points2 = [at6(i, j), at6(i + 1, j), at6(i + 1, j + 1), at6(i, j + 1)];
+        const points2 = [at8(i, j), at8(i + 1, j), at8(i + 1, j + 1), at8(i, j + 1)];
         if (j === 0) points2.splice(0, 1);
         if (j === k - 1) points2.splice(2, 1);
         this.face(points2, kind, tint);
@@ -68273,31 +71122,31 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
     if (site3.id !== 7 || site3.corners.length !== 14) return [];
     const n6 = [], u = [];
     frame(site3.y, null, n6, u);
-    const north10 = vec2().fromArray(n6), up9 = uniforms.uGlassUp.value.fromArray(u);
+    const north10 = vec2().fromArray(n6), up10 = uniforms.uGlassUp.value.fromArray(u);
     let x2 = 0;
     return panels.map(([i, j, pixels], slot3) => {
       const w = wall2(site3.corners[i], site3.corners[j]);
       const tangent2 = vec2().set(w.tx, 0, 0).addScaledVector(north10, w.ty);
-      const normal5 = vec2().crossVectors(tangent2, up9);
+      const normal5 = vec2().crossVectors(tangent2, up10);
       const [cx2, cy2] = w.p(w.w * 0.5, 0);
-      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north10, cy2).addScaledVector(up9, centreZ);
+      const origin5 = vec2().set(cx2, 0, 0).addScaledVector(north10, cy2).addScaledVector(up10, centreZ);
       const span11 = w.w + 1.4;
       const offset4 = x2;
       const scale3 = pixels / width / span11;
       uniforms.uGlassWall.value[slot3].set(w.tx, w.ty, scale3, (x2 + pixels * 0.5) / width - scale3 * origin5.dot(tangent2));
       x2 += pixels;
       const half4 = vec2().copy(tangent2).multiplyScalar(span11 / 2);
-      const size4 = vec2().copy(up9).multiplyScalar(spanZ / 2);
+      const size4 = vec2().copy(up10).multiplyScalar(spanZ / 2);
       const box4 = new Be();
       for (const a2 of [-1, 1]) for (const b3 of [-1, 1])
         box4.expandByPoint(origin5.clone().addScaledVector(half4, a2).addScaledVector(size4, b3));
-      return { tangent: tangent2, normal: normal5, up: up9, origin: origin5, span: span11, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
+      return { tangent: tangent2, normal: normal5, up: up10, origin: origin5, span: span11, offset: offset4, pixels, box: box4, slot: slot3, eye: vec2(), last: -1 };
     });
   }
   function glassProjection(matrix4, face4, centre3, d2) {
-    const { normal: n6, tangent: t, up: up9, span: span11, origin: o } = face4;
+    const { normal: n6, tangent: t, up: up10, span: span11, origin: o } = face4;
     const a2 = 2 / span11, b3 = 2 / spanZ;
-    const x2 = a2 * (o.dot(t) + centre3.dot(t)), y2 = b3 * (o.dot(up9) + centre3.dot(up9));
+    const x2 = a2 * (o.dot(t) + centre3.dot(t)), y2 = b3 * (o.dot(up10) + centre3.dot(up10));
     const near2 = d2 + 0.01, far = d2 + 364, k = (far + near2) / (far - near2);
     return matrix4.set(
       a2 * d2 * t.x - x2 * n6.x,
@@ -68305,8 +71154,8 @@ vec3 blockSurface(int kind,vec2 uv,vec2 fw,vec3 V,vec3 N,vec3 P,vec3 up,
       a2 * d2 * t.z - x2 * n6.z,
       -2 * d2 * x2,
       -y2 * n6.x,
-      b3 * d2 * up9.y - y2 * n6.y,
-      b3 * d2 * up9.z - y2 * n6.z,
+      b3 * d2 * up10.y - y2 * n6.y,
+      b3 * d2 * up10.z - y2 * n6.z,
       -2 * d2 * y2,
       k * n6.x,
       k * n6.y,
@@ -68903,7 +71752,7 @@ void main() {
     map3.needsUpdate = true;
     return map3;
   }
-  async function read() {
+  async function read2() {
     const url = vurl("data/wharf-glass.bin");
     if (!url.includes("?h=")) return null;
     const r = await fetchRetry(url, { priority: "low" });
@@ -68928,7 +71777,7 @@ void main() {
       u.uWharfView.value = null;
       site3.elevation = null;
     } else if (near2 && !site3.elevation) {
-      const task = site3.elevation = read().then((map3) => {
+      const task = site3.elevation = read2().then((map3) => {
         if (!map3) return;
         if (site3.elevation !== task) {
           map3.dispose();
@@ -70303,7 +73152,7 @@ void main(){
     if (pos < 32 || pos > 8192 || pos % 2) throw Error("Charlestown header");
     const { format, parts, lod: level3 } = JSON.parse(new TextDecoder().decode(new Uint8Array(data, 4, pos - 4)));
     if (format !== "CNY1" || level3 !== lod || !parts?.length || parts.length > 12) throw Error("Charlestown level");
-    function read2(Type, n6) {
+    function read3(Type, n6) {
       const a2 = new Type(data, pos, n6);
       pos += a2.byteLength;
       return a2;
@@ -70312,13 +73161,13 @@ void main(){
       if (!Number.isInteger(size4) || !Number.isInteger(count) || count % 3 || count < 0 || size4 < 0 || size4 > 45e4 || count > 24e5 || !count !== !size4) throw Error("Charlestown counts");
       if (!count) return null;
       const geo = new Yt();
-      const attr = (k2, Type, n6, norm3 = false) => geo.setAttribute(k2, new me(read2(Type, n6 * size4), n6, norm3));
+      const attr = (k2, Type, n6, norm3 = false) => geo.setAttribute(k2, new me(read3(Type, n6 * size4), n6, norm3));
       attr("position", Int16Array, 3);
       attr("uv", Int16Array, 2, true);
       attr("normal", Int8Array, 3, true);
       attr("aTint", Uint8Array, 4, true);
       attr("aKind", Uint8Array, 1);
-      const delta = read2(Int16Array, count);
+      const delta = read3(Int16Array, count);
       const idx = size4 < 65536 ? new Uint16Array(count) : new Uint32Array(count);
       let k = 0;
       for (let i = 0; i < count; i++) {
@@ -70351,7 +73200,7 @@ void main(){
 
   // src/pier_signs.js
   var cream2 = "#fff4d8";
-  var white6 = "#fffdf1";
+  var white7 = "#fffdf1";
   var blue5 = "#172f4c";
   var navy4 = "#102439";
   var brass3 = "#d5b679";
@@ -70389,7 +73238,7 @@ void main(){
     fill3(0, 0, 492, 47, navy4);
     c3.textAlign = "left";
     c3.textBaseline = "middle";
-    text3(frigate2 ? "USS Constitution" : "USS Cassin Young", "bold 30px Georgia,serif", 18, 23, white6);
+    text3(frigate2 ? "USS Constitution" : "USS Cassin Young", "bold 30px Georgia,serif", 18, 23, white7);
     c3.textAlign = "right";
     text3("PIER 1", "bold 18px Arial,sans-serif", 473, 23, brass3);
     for (let k = 0; k < 5; k++) fill3(19, 150 + k * 6, 454, 1.4, "#a2b5b7");
@@ -70397,7 +73246,7 @@ void main(){
     shape(hull2, navy4);
     fill3(frigate2 ? 95 : 83, 146, frigate2 ? 252 : 344, 4, red5);
     if (frigate2) {
-      fill3(81, 131, 266, 5, white6);
+      fill3(81, 131, 266, 5, white7);
       for (let x3 = 99; x3 < 343; x3 += 16) fill3(x3, 129, 7, 8, navy4);
       for (const [x3, h] of [[123, 62], [212, 51], [308, 59]]) {
         line9([[x3 - 5, h], [x3, 129]], navy4, 3.3);
@@ -70451,7 +73300,7 @@ void main(){
     c3.fillText("62", 130, 1613, 215);
     c3.fillStyle = red5;
     c3.fillRect(274, 1501, 750, 219);
-    c3.fillStyle = white6;
+    c3.fillStyle = white7;
     c3.font = "bold 115px Arial,sans-serif";
     c3.fillText("PIER  1", 641, 1615, 631);
     plate(c3, 10, true);
@@ -70550,8 +73399,8 @@ void main(){
 
   // src/wharf_signs.js
   function wharfSigns(c3) {
-    const white12 = "#f5f4e7", navy7 = "#0c2f4a", sea = "#137a93", brass5 = "#edcd8d";
-    function board3(name, bg2, stroke, paint7) {
+    const white13 = "#f5f4e7", navy7 = "#0c2f4a", sea = "#137a93", brass5 = "#edcd8d";
+    function board3(name, bg2, stroke, paint8) {
       const [x2, y2, w, h] = name === "notice" ? admission : lettering[name];
       c3.save();
       c3.translate(x2, y2);
@@ -70566,12 +73415,12 @@ void main(){
       c3.textAlign = "center";
       c3.lineJoin = "round";
       c3.lineCap = "round";
-      const text3 = (s31, size4, left2, mid4, col = white12, face4 = "bold", limit5 = w - 28) => {
+      const text3 = (s31, size4, left2, mid4, col = white13, face4 = "bold", limit5 = w - 28) => {
         c3.fillStyle = col;
         c3.font = face4 + " " + size4 + "px " + (face4.includes("600") ? "Georgia, serif" : "Helvetica, Arial, sans-serif");
         c3.fillText(s31, left2, mid4, limit5);
       };
-      paint7(text3, w, h);
+      paint8(text3, w, h);
       c3.restore();
     }
     function waves(x2, y2, w, n6, col, a2 = 11) {
@@ -70586,26 +73435,26 @@ void main(){
       }
     }
     board3("notice", "#137287", null, (text3, w, h) => {
-      c3.fillStyle = white12;
+      c3.fillStyle = white13;
       c3.beginPath();
       c3.arc(34, 49, 21, 0, Math.PI * 2);
       c3.fill();
       text3("i", 33, 34, 52, "#065464", "italic 600");
-      text3("INFORMATION", 22, 138, 34, white12, "bold", 139);
+      text3("INFORMATION", 22, 138, 34, white13, "bold", 139);
       text3("AND TICKETS", 20, 138, 64, "#b0f4fa", "bold", 139);
     });
     board3("custom", "#29373a", brass5, (text3, w, h) => {
-      text3("C U S T O M   H O U S E   B L O C K", 72, w / 2, h * 0.533, white12, "600", w - 44);
+      text3("C U S T O M   H O U S E   B L O C K", 72, w / 2, h * 0.533, white13, "600", w - 44);
     });
     board3("chart", "#183230", brass5, (text3, w, h) => {
       text3("CHART HOUSE", 100, w * 0.5, h * 0.532, brass5, "600", w - 69);
     });
     board3("block", "#333736", "#c09f68", (text3, w, h) => {
-      text3("L O N G   W H A R F", 69, w * 0.5, h * 0.537, white12, "600", w - 53);
+      text3("L O N G   W H A R F", 69, w * 0.5, h * 0.537, white13, "600", w - 53);
     });
-    board3("ferry", navy7, white12, (text3, w, h) => {
+    board3("ferry", navy7, white13, (text3, w, h) => {
       waves(31, 77, 106, 2, "#79c7d6", 13);
-      c3.fillStyle = white12;
+      c3.fillStyle = white13;
       c3.beginPath();
       c3.moveTo(24, 43);
       c3.lineTo(143, 43);
@@ -70613,16 +73462,16 @@ void main(){
       c3.lineTo(47, 63);
       c3.fill();
       c3.fillRect(59, 24, 54, 14);
-      text3("FERRY  \u2022  LONG WHARF", 63, 465, h * 0.54, white12, "bold", 601);
+      text3("FERRY  \u2022  LONG WHARF", 63, 465, h * 0.54, white13, "bold", 601);
     });
     board3("aquarium", "#12405a", null, (text3, w, h) => {
       waves(32, 69, 168, 3, "#70d2e5", 19);
       text3("NEW ENGLAND", 53, 505, 53, "#c2e6ec", "bold", 509);
-      text3("A Q U A R I U M", 96, 606, 122, white12, "bold", 706);
+      text3("A Q U A R I U M", 96, 606, 122, white13, "bold", 706);
     });
     board3("theatre", "#17292e", null, (text3, w, h) => {
       text3("S I M O N S", 50, 200, h * 0.28, "#aed7e4", "bold", w - 46);
-      text3("T H E A T R E", 79, 295, h * 0.728, white12, "bold", w - 46);
+      text3("T H E A T R E", 79, 295, h * 0.728, white13, "bold", w - 46);
       waves(w - 144, 54, 106, 3, "#5cc4d5");
     });
     board3("gate", "#107492", null, (text3, w, h) => {
@@ -70631,16 +73480,16 @@ void main(){
     board3("trail", "#015568", null, (text3, w, h) => {
       text3("HARBOR", 38, w * 0.5, 148);
       text3("WALK", 44, w * 0.5, 199);
-      waves(27, 52, 142, 3, white12, 15);
+      waves(27, 52, 142, 3, white13, 15);
     });
     board3("welcome", "#124766", "#5ba8b6", (text3, w, h) => {
       text3("Boston Harbor Islands", 54, w / 2, h * 0.321);
-      text3("NATIONAL & STATE PARK", 25, w / 2, h * 0.757, white12, "bold", w - 53);
+      text3("NATIONAL & STATE PARK", 25, w / 2, h * 0.757, white13, "bold", w - 53);
     });
     board3("hotel", "#242928", brass5, (text3, w, h) => {
-      text3("BOSTON  MARRIOTT", 56, w / 2, h * 0.541, white12, "600", w - 39);
+      text3("BOSTON  MARRIOTT", 56, w / 2, h * 0.541, white13, "600", w - 39);
     });
-    board3("landing", "#114a64", white12, (text3, w, h) => text3("T H E   L A N D I N G", 54, w / 2, h * 0.548, white12, "600", w - 71));
+    board3("landing", "#114a64", white13, (text3, w, h) => text3("T H E   L A N D I N G", 54, w / 2, h * 0.548, white13, "600", w - 71));
     board3("seals", sea, null, (text3, w, h) => {
       text3("ATLANTIC HARBOR SEALS", 42, w / 2, h * 0.372);
       text3("Phoca vitulina", 31, w / 2, h * 0.716, "#c8edf1", "italic 600");
@@ -70649,7 +73498,7 @@ void main(){
       text3("TICKETS", 59, w / 2, h * 0.319);
       waves(41, 101, w - 82, 2, "#92cddf", 14);
     });
-    board3("harbor", "#183c4f", white12, (text3, w, h) => {
+    board3("harbor", "#183c4f", white13, (text3, w, h) => {
       text3("BOSTON", 56, w / 2, 58);
       text3("HARBOR", 53, w / 2, 112);
       text3("ISLANDS", 55, w / 2, 164);
@@ -70664,11 +73513,11 @@ void main(){
     board3("gates", "#154c71", null, (text3, w, h) => {
       for (let k = 0; k < 4; k++) {
         const x2 = w * (k % 2) / 2, y2 = h * (k >> 1) / 2;
-        text3("GATE", 21, x2 + 36, y2 + 34, white12, "bold", 54);
-        text3(String(k + 1), 43, x2 + 82, y2 + 35, white12, "bold", 36);
+        text3("GATE", 21, x2 + 36, y2 + 34, white13, "bold", 54);
+        text3(String(k + 1), 43, x2 + 82, y2 + 35, white13, "bold", 36);
       }
     });
-    board3("service", navy7, white12, (text3, w, h) => {
+    board3("service", navy7, white13, (text3, w, h) => {
       text3("WHALE", 46, w / 2, 54);
       text3("WATCH", 46, w / 2, 105);
     });
@@ -70947,9 +73796,9 @@ void main(){
   };
 
   // src/navy_yard.js
-  var east5 = [];
+  var east6 = [];
   var north4 = [];
-  var up4 = [];
+  var up5 = [];
   var xyz = [];
   function placeYard(item, M4, eye2, time) {
     const { x: x2, y: y2, angle: angle4 } = item.site;
@@ -70960,13 +73809,13 @@ void main(){
     const heave = item.id === "marina" ? 0.042 * Math.sin(0.786 * t) + 0.017 * Math.sin(1.416 * t) : moving ? 0.029 * Math.sin(0.771 * t) + 0.016 * Math.sin(1.343 * t) : 0;
     const u = Math.sin(roll), v2 = Math.cos(roll);
     cyl(x2, y2, heave, xyz);
-    frame(y2, east5, north4, up4);
+    frame(y2, east6, north4, up5);
     const m2 = M4.elements;
     for (let i = 0; i < 3; i++) {
-      const beam = c3 * north4[i] - s31 * east5[i];
-      m2[i] = (c3 * east5[i] + s31 * north4[i]) * r;
-      m2[4 + i] = (v2 * beam + u * up4[i]) * r;
-      m2[8 + i] = (v2 * up4[i] - u * beam) * r;
+      const beam = c3 * north4[i] - s31 * east6[i];
+      m2[i] = (c3 * east6[i] + s31 * north4[i]) * r;
+      m2[4 + i] = (v2 * beam + u * up5[i]) * r;
+      m2[8 + i] = (v2 * up5[i] - u * beam) * r;
       m2[12 + i] = xyz[i] - eye2[i];
     }
   }
@@ -71011,9 +73860,9 @@ void main(){
       }
       const list2 = [];
       for (const item of items) {
-        for (const [geometry, material2] of [[item.body, this.paint], [item.lines, this.rope]]) {
-          if (!geometry) continue;
-          const mesh = new Ce(geometry, material2);
+        for (const [geometry2, material2] of [[item.body, this.paint], [item.lines, this.rope]]) {
+          if (!geometry2) continue;
+          const mesh = new Ce(geometry2, material2);
           mesh.name = (this.wharf ? "Wharf " : "Charlestown ") + item.id;
           mesh.matrixAutoUpdate = false;
           if (material2 === this.rope) mesh.renderOrder = 101;
@@ -71081,8 +73930,8 @@ void main(){
       let level3 = -1;
       if (enabled) {
         const high = g.qualityName === "high", low = g.qualityName === "low" || g.touch;
-        const reach3 = low ? 118 : high ? 362 : 236;
-        const target2 = d2 < reach3 ? 2 : d2 < (low ? 507 : 982) ? 1 : 0;
+        const reach4 = low ? 118 : high ? 362 : 236;
+        const target2 = d2 < reach4 ? 2 : d2 < (low ? 507 : 982) ? 1 : 0;
         this.request(target2);
         if ((this.wharf || !this.slots.size) && target2 > 0) this.request(0);
         for (const j of [target2, Math.min(target2 + 1, 2), 1, 0, 2]) {
@@ -71187,11 +74036,292 @@ void main(){
     return map3;
   }
 
+  // src/spring_bulbs.js
+  var tau14 = 2 * Math.PI;
+  var at6 = (a2, r, y2) => [Math.cos(a2) * r, y2, Math.sin(a2) * r];
+  var move2 = (a2, b3) => [a2[0] + b3[0], a2[1] + b3[1], a2[2] + b3[2]];
+  function bulb(daffodil, compact) {
+    const pos = [], face4 = [], part = [], counts = [];
+    function v2(p, k, t = 0, across2 = 0) {
+      pos.push(...p);
+      part.push(k, t, across2);
+      return pos.length / 3 - 1;
+    }
+    function sew(a2, b3, closed = false) {
+      for (let j = 0; j < a2.length - (closed ? 0 : 1); j++) {
+        const k = (j + 1) % a2.length;
+        face4.push(a2[j], b3[j], b3[k], b3[k], a2[k], a2[j]);
+      }
+    }
+    const ring = (n6, point7) => Array.from({ length: n6 }, (_, i) => point7(tau14 * i / n6, i));
+    const h = daffodil ? 0.382 : 0.446;
+    const stem = (t) => [0.04 * t * t, t * (h + 0.016) - 0.016, -0.023 * t];
+    const head2 = stem(1);
+    for (let lod = 0; lod < 3; lod++) {
+      if (compact && !lod) {
+        counts.push([0, 0]);
+        continue;
+      }
+      const near2 = lod === 0, far = lod === 2, start2 = face4.length;
+      const tube = (t, n6) => ring(n6, (a2) => v2(move2(stem(t), at6(a2, 57e-4 - 22e-4 * t, 0)), 0, t));
+      if (far) {
+        const p = stem(0.48);
+        face4.push(v2(move2(p, [-8e-3, 0, 0]), 0, 0.6), v2(move2(p, [8e-3, 0, 0]), 0, 0.6), v2(head2, 0, 1));
+      } else {
+        const n6 = near2 ? 5 : 3, base3 = tube(0, n6), end2 = tube(1, n6);
+        if (near2) {
+          const bend2 = tube(0.62, n6);
+          sew(base3, bend2, true);
+          sew(bend2, end2, true);
+        } else sew(base3, end2, true);
+      }
+      const count = far ? 4 : daffodil ? 6 : 5;
+      for (let i = 0; i < count; i++) {
+        let last;
+        const power2 = i / count, az2 = i * 2.39996 + 0.621, steps3 = near2 ? 5 : 2;
+        for (let j = 0; j <= steps3; j++) {
+          const t = j / steps3, a2 = az2 + t * (0.37 + 0.873 * power2);
+          const reach4 = daffodil ? 0.052 + 0.06 * power2 : 0.074 + 0.103 * power2;
+          const r = 9e-3 + reach4 * (0.26 * t + 0.74 * t * t);
+          const y2 = t * (h * (0.995 - 0.427 * power2) + (0.269 + 0.064 * power2) * (1 - t)) - 0.013;
+          const w = (daffodil ? 0.0105 : 0.0307) * (0.942 + 0.09 * Math.sin(4.384 * i)) * (0.03 + 0.97 * Math.pow(Math.sin((0.077 + 0.923 * t) * Math.PI), daffodil ? 0.32 : 0.754));
+          const p = move2(at6(a2, r, y2), [0.011 * t, 0, -9e-3 * t]);
+          const leaf3 = (s31) => v2(move2(p, at6(a2 + 1.571, s31 * w, w * (0.35 * Math.abs(s31) + s31 * (0.66 - t)))), 1, t, s31);
+          if (far) {
+            if (!j) last = [leaf3(0)];
+            if (j === 1) last.push(leaf3(-1.22), leaf3(1.22));
+            if (j === 2) face4.push(last[0], last[1], last[2], last[2], last[1], leaf3(0));
+          } else {
+            const row = (near2 ? [-1, 0, 1] : [-1, 1]).map(leaf3);
+            if (j) sew(last, row);
+            last = row;
+          }
+        }
+      }
+      if (daffodil) {
+        const turn3 = ([x2, y2, z]) => move2(head2, [0.435 * x2 + 0.9004 * y2, 0.435 * y2 - 0.9004 * x2, z]);
+        if (far) {
+          const eye2 = v2(turn3([0, 0.021, 0]), 3, 0.84), limb = ring(6, (a2) => v2(turn3(at6(a2, 0.056, 2e-3)), 2, 1));
+          for (let j = 0; j < 6; j++) face4.push(eye2, limb[j], limb[(j + 1) % 6]);
+        } else {
+          for (let j = 0; j < 6; j++) {
+            let last2;
+            const n7 = near2 ? 4 : 2;
+            for (let s31 = 0; s31 <= n7; s31++) {
+              const t = s31 / n7, a2 = j * tau14 / 6 + 0.108;
+              const r = 5e-3 + 0.056 * t, w = 0.018 * Math.sin((0.035 + 0.954 * t) * Math.PI) ** 0.68;
+              const petal2 = (c3) => v2(turn3(move2(
+                at6(a2, r, 5e-3 * t + 5e-3 * Math.sin(a2) * t * t + j % 2 * 3e-3),
+                at6(a2 + 1.571, c3 * w, 0.186 * w * Math.abs(c3))
+              )), 2, t, c3);
+              const row = (near2 ? [-1, 0, 1] : [-1, 1]).map(petal2);
+              if (s31) sew(last2, row);
+              last2 = row;
+            }
+          }
+          let last;
+          const n6 = near2 ? 16 : 6;
+          for (const t of near2 ? [0, 0.35, 0.75, 1] : [0, 1]) {
+            const row = ring(n6, (a2, j) => {
+              const pleat = j % 2 * 4e-3 * t;
+              return v2(turn3(at6(a2, 7e-3 + 0.015 * t * t + 3e-3 * Math.sin(Math.PI * t) + pleat, 0.036 * t - pleat)), 3, t, j % 2);
+            });
+            if (last) sew(last, row, true);
+            else {
+              const core3 = v2(head2, 3, 0.1);
+              for (let j = 0; j < n6; j++) face4.push(row[(j + 1) % n6], row[j], core3);
+            }
+            last = row;
+          }
+          if (near2) for (let i = 0; i < 6; i++) {
+            const a2 = i * tau14 / 6;
+            face4.push(v2(head2, 4), v2(turn3(at6(a2, 5e-3, 0.023)), 4, 1), v2(turn3(at6(a2 + 0.63, 5e-3, 0.024)), 4, 1));
+          }
+        }
+      } else if (far) {
+        const base3 = v2(head2, 2, 0), rim4 = ring(6, (a2) => v2(move2(head2, at6(a2, 0.055, 0.071)), 2, 0.9));
+        const lip = v2(move2(head2, [0, 0.096, 0]), 2, 1);
+        for (let j = 0; j < 6; j++) face4.push(base3, rim4[j], rim4[(j + 1) % 6], rim4[(j + 1) % 6], rim4[j], lip);
+      } else {
+        for (let j = 0; j < 6; j++) {
+          const inner = j % 2, a2 = tau14 * j / 6;
+          let last;
+          const profile3 = near2 ? [[0, 6e-3], [0.12, 0.029], [0.37, 0.043], [0.68, 0.045], [0.9, 0.042], [1, 0.046]] : [[0, 4e-3], [0.39, 0.046], [1, 0.044]];
+          for (const [t, width4] of profile3) {
+            const row = (near2 ? [-1, -0.4, 0.4, 1] : [-1, 0, 1]).map((c3) => {
+              const r = width4 * (1 - 0.126 * inner + 0.097 * c3 + 0.096 * c3 * c3 * t);
+              const u = a2 + c3 * (0.985 + 0.178 * Math.sin(t * Math.PI) - 0.26 * t * t) + 0.124 * t;
+              const y2 = 0.098 * t * (1 - 0.074 * inner - 0.126 * t ** 3 * Math.abs(c3) ** 2 + 0.041 * Math.sin(a2 * 3.82));
+              return v2(move2(head2, at6(u, r, y2)), 2, t, c3);
+            });
+            if (last) sew(last, row);
+            last = row;
+          }
+        }
+        const center2 = v2(head2, 3);
+        const heart = ring(near2 ? 12 : 6, (a2) => v2(move2(head2, at6(a2, 0.026, 0.011)), 3, 1));
+        for (let j = 0; j < heart.length; j++) face4.push(center2, heart[j], heart[(j + 1) % heart.length]);
+        if (near2) {
+          for (let j = 0; j < 7; j++) {
+            const a2 = j * tau14 / 6, r = j === 6 ? 0 : 0.014, base3 = move2(head2, at6(a2, r * 0.66, 5e-3));
+            const crown3 = move2(head2, at6(a2, r, j === 6 ? 0.056 : 0.047 + 5e-3 * Math.cos(a2)));
+            const rod = ring(3, (u) => v2(move2(base3, at6(u, 21e-4, 0)), 4, 0));
+            const end2 = ring(3, (u) => v2(move2(crown3, at6(u, j === 6 ? 6e-3 : 38e-4, 0)), 4, j === 6 ? 0.42 : 1));
+            sew(rod, end2, true);
+            face4.push(...end2);
+          }
+        }
+      }
+      counts.push([start2, face4.length - start2]);
+    }
+    const g = new Yt();
+    g.setAttribute("position", new At(pos, 3));
+    g.setAttribute("aPart", new At(part, 3));
+    g.setIndex(face4);
+    g.computeVertexNormals();
+    return { g, counts };
+  }
+  var BULB_VS = (
+    /* glsl */
+    `
+attribute vec3 aPart;
+attribute vec4 aRoot,aBulb;
+uniform float uTime,uWind;
+uniform vec4 uSpring;
+varying vec3 vRel,vN,vColor;
+varying vec4 vPetal;
+void main(){
+  vec3 q=position,n=normal;
+  mat2 m=mat2(aBulb.x,aBulb.y,-aBulb.y,aBulb.x);
+  float petal=step(1.5,aPart.x);
+  float k=aBulb.z,seed=aBulb.w;
+  float late=smoothstep(118.,136.,uSpring.x);
+  float t=aPart.y;
+  vec3 leaf=mix(vec3(.035,.126,.038),vec3(.13,.285,.106),k);
+  vec3 bloom,eye;
+#ifdef NARCISSUS
+  leaf*=vec3(.95,1.,1.19);
+  bloom=mix(vec3(.96,.758,.238),vec3(.994,.983,.82),smoothstep(.04,.39,t));
+  eye=mix(vec3(.417,.067,.004),vec3(1.,.642,.009),t);
+  if(petal>.5 && seed+.08<late*.74)q=vec3(.04,.382,-.023);
+#else
+  float flare=(.69+.55*k+.185*late)*(.36+.64*smoothstep(.075,.32,seed+late*.13));
+  if(petal>.5){
+    q.xz=vec2(.04,-.023)+(q.xz-vec2(.04,-.023))*mix(1.,flare,smoothstep(.0,.099,q.y-.446));
+    q.y=.446+(q.y-.446)*(1.09-.14*k);
+  }
+  float warmth=.8*k+.2*seed;
+  bloom=mix(vec3(.868,.186,.001),vec3(1.08,.482+.371*warmth,.002+.014*warmth),smoothstep(.01,.53,t));
+  bloom=mix(bloom,vec3(1.,.953,.246),(.34+.453*k)*smoothstep(.81,1.,t));
+  eye=mix(vec3(.241,.043,.001),vec3(.822,.271,.006),t);
+  if(petal>.5&&seed<.091*late)q=vec3(.04,.446,-.023);
+#endif
+  vec3 core=mix(vec3(.916,.674,.071),vec3(.212,.053,.007),smoothstep(.52,.97,t));
+  vColor=aPart.x<1.5?leaf*(.52+.474*t):aPart.x<2.5?bloom:aPart.x<3.5?eye:core;
+  vColor*=.818+.286*seed;
+  q.xz=m*q.xz;
+  n.xz=m*n.xz;
+  q.y*=.929+.123*seed+.037*late;
+  float time=uTime*(1.241+.319*uWind);
+  float breeze=sin(time+aRoot.x*.791+aRoot.z*.338)+.428*sin(time*2.36+seed*4.61+aRoot.z*1.81);
+  q.xz+=q.y*q.y*(vec2(.086,.039)*breeze*(.179+.79*uWind)+.204*vec2(k-.5,seed-.5));
+  vRel=(modelMatrix*vec4((aRoot.xyz+q*aRoot.w)*256.,1.)).xyz;
+  vN=mat3(modelMatrix)*n;
+  vPetal=vec4(aPart.z,q.y,petal,t);
+  gl_Position=projectionMatrix*viewMatrix*vec4(vRel,1.);
+}
+`
+  );
+  var BULB_FS = (
+    /* glsl */
+    `
+${ATMOS}
+${SHADOW}
+varying vec3 vRel,vN,vColor;
+varying vec4 vPetal;
+void main(){
+  vec3 P=uCam+vRel;
+  vec3 N=normalize(vN),up=normalize(vec3(0.,-P.yz));
+  if(dot(N,vRel)>0.)N=-N;
+  float sd;
+  vec3 L;
+  vec3 beam=sunTrans(P,L,sd)*uSunCol;
+  beam*=sunShadowFast(vRel,N,L);
+  float sun=dot(L,N),petal=vPetal.z;
+  vec3 sky=ambient(normalize(.644*N+.73*up),up);
+  vec3 E=sky+beam*(.087+.891*max(sun,-(.651+.269*petal)*sun));
+  float u=vPetal.x;
+  float vein=1.-smoothstep(.018,.133,abs(u));
+  float stria=.026*sin(58.37*u+.923*sin(vPetal.w*7.36))*(1.-smoothstep(.015,.131,fwidth(u)));
+  float ao=.64+1.002*smoothstep(.014,.438,vPetal.y);
+  float edge=1.-max(0.,dot(N,-normalize(vRel)));
+  float sheen=.031*pow(max(.0,dot(reflect(normalize(vRel),N),L)),25.);
+  vec3 C=vColor*E*ao*(.921+stria+.103*vein+.105*petal*edge*edge)+beam*sheen;
+  vec3 T,S;
+  atmosphere(P,T,S);
+  gl_FragColor=vec4(C*T+S,1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}
+`
+  );
+  function bulbGeometry(beds, compact = false, daffodil = false) {
+    const model2 = bulb(daffodil, compact), pitch2 = daffodil ? 0.166 : 0.202;
+    let seed2 = 129;
+    const rand = () => hash2(seed2++, 2647);
+    return beds.map(([x2, y2, z, w, d2, axis2 = 0.369]) => {
+      const co3 = Math.cos(axis2), sn4 = Math.sin(axis2), roots2 = [];
+      const cols3 = Math.max(1, Math.floor(w / pitch2)), rows7 = Math.max(1, Math.floor(d2 / pitch2));
+      const box4 = new Be(), point7 = new C();
+      for (let i = 0; i < cols3; i++) for (let j = 0; j < rows7; j++) {
+        const a3 = w * ((i + 0.244 + 0.241 * (j % 2) + 0.282 * rand()) / cols3 - 0.5);
+        const b3 = d2 * ((j + 0.305 + 0.39 * rand()) / rows7 - 0.5);
+        const u = x2 + co3 * a3 - sn4 * b3, v2 = y2 + sn4 * a3 + co3 * b3;
+        const k = v2 / R, h = R - (R - z) * Math.cos(k), south6 = -(R - z) * Math.sin(k);
+        const angle4 = tau14 * rand();
+        const scale3 = 0.802 + 0.275 * rand() + 0.041 * Math.sin(u * 3.21 + v2 * 1.173);
+        roots2.push(u, h, south6, scale3, Math.cos(angle4), Math.sin(angle4), rand(), rand());
+        box4.expandByPoint(point7.set(u, h, south6).multiplyScalar(256));
+      }
+      const g = new gl();
+      for (const [name, value] of Object.entries(model2.g.attributes)) g.setAttribute(name, value);
+      g.setIndex(model2.g.index);
+      g.userData = { compact, counts: model2.counts };
+      const a2 = new Zh(new Float32Array(roots2), 8);
+      g.setAttribute("aRoot", new Wi(a2, 4, 0));
+      g.setAttribute("aBulb", new Wi(a2, 4, 4));
+      g.instanceCount = roots2.length / 8;
+      g.boundingSphere = box4.getBoundingSphere(new Ie());
+      g.boundingSphere.radius += 221;
+      g.setDrawRange(...model2.counts[2]);
+      return g;
+    });
+  }
+  function bulbBeds(item) {
+    const { geometry: geometry2, material: material2 } = item.beds[0], prado = item.site.id === 13;
+    const shader = new Rn({
+      vertexShader: BULB_VS,
+      fragmentShader: BULB_FS,
+      side: Bn,
+      uniforms: material2.uniforms,
+      defines: prado ? { ...material2.defines, NARCISSUS: 1 } : material2.defines
+    });
+    return bulbGeometry(item.site.beds, geometry2.userData.compact, prado).map((g) => {
+      const patch2 = new Ce(g, shader);
+      patch2.matrixAutoUpdate = false;
+      patch2.visible = false;
+      patch2.name = prado ? "Prado daffodils" : "Copley tulips";
+      patch2.matrixWorld.copy(item.mesh.matrixWorld);
+      item.mesh.add(patch2);
+      return patch2;
+    });
+  }
+
   // src/copley_beds.js
-  var tau11 = Math.PI * 2;
+  var tau15 = Math.PI * 2;
   function plant(spires, compact) {
     const p = [], f3 = [], idx = [], far = [], detail = [];
-    const at6 = (a2, r, y2) => [r * Math.cos(a2), y2, r * Math.sin(a2)];
+    const at8 = (a2, r, y2) => [r * Math.cos(a2), y2, r * Math.sin(a2)];
     const add8 = (a2, b3) => a2.map((v4, i) => v4 + b3[i]);
     function v2(q, part, light3, u = 0) {
       p.push(...q);
@@ -71202,21 +74332,24 @@ void main(){
     const rand = () => hash2(index4++, spires ? 91 : 709);
     for (let i = 0; i < 26; i++) {
       const a2 = i * 2.39996 + rand() * 0.16, k = rand();
-      const reach3 = 0.21 + 0.141 * k, tip = (spires ? 0.483 : 0.417) - k * 0.223;
+      const reach4 = 0.21 + 0.141 * k, tip = (spires ? 0.483 : 0.417) - k * 0.223;
       const w = (spires ? 0.026 : 0.036) * (0.74 + 0.56 * rand());
       const phase = 0.52 + 0.406 * rand();
       let last, start2;
       for (let j = 0; j <= 3; j++) {
         const t = j / 3, fold2 = w * (0.053 + 0.919 * Math.sin(Math.PI * t));
-        const r = 0.029 + t * t * 0.117 + reach3 * t * 0.73;
+        const r = 0.029 + t * t * 0.117 + reach4 * t * 0.73;
         const y2 = tip * t + 0.593 * k * t * (1 - t) - 0.022;
-        const core3 = at6(a2, r, y2);
+        const core3 = at8(a2, r, y2);
         const row = [-1, 0, 1].map((side4) => {
-          const off = at6(a2 + 1.5708, side4 * fold2, Math.abs(side4) * fold2 * (side4 * 0.245 - 0.437));
+          const off = at8(a2 + 1.5708, side4 * fold2, Math.abs(side4) * fold2 * (side4 * 0.245 - 0.437));
           return v2(add8(core3, off), 0, (0.48 + 0.716 * t) * phase, side4);
         });
-        if (j) for (let h = 0; h < 2; h++)
-          idx.push(last[h], row[h], row[h + 1], row[h + 1], last[h + 1], last[h]);
+        if (j) for (let h = 0; h < 2; h++) {
+          if (j === 1) idx.push(last[1], row[h], row[h + 1]);
+          else if (j === 3) idx.push(row[1], last[h + 1], last[h]);
+          else idx.push(last[h], row[h], row[h + 1], row[h + 1], last[h + 1], last[h]);
+        }
         if (j === 0) start2 = row[1];
         if (j === 3) {
           far.push(start2, last[0], last[2], last[0], row[1], last[2]);
@@ -71226,9 +74359,9 @@ void main(){
       }
     }
     for (let i = 0; i < (spires ? 6 : 5); i++) {
-      const a2 = tau11 * (i * 0.382 + 0.113), h = (spires ? 0.627 : 0.498) + 0.205 * rand(), r = 0.061 + 0.219 * rand();
-      const point7 = (t) => at6(a2, r * (0.38 * t + 0.62 * t * t), t * h - 0.014);
-      const ring = (t, w, n6, k, y2) => Array.from({ length: n6 }, (_, j) => v2(add8(point7(t), at6(tau11 * j / n6 + 0.1, w, 0)), k, y2));
+      const a2 = tau15 * (i * 0.382 + 0.113), h = (spires ? 0.627 : 0.498) + 0.205 * rand(), r = 0.061 + 0.219 * rand();
+      const point7 = (t) => at8(a2, r * (0.38 * t + 0.62 * t * t), t * h - 0.014);
+      const ring = (t, w, n6, k, y2) => Array.from({ length: n6 }, (_, j) => v2(add8(point7(t), at8(tau15 * j / n6 + 0.1, w, 0)), k, y2));
       const join3 = (a3, b3) => {
         for (let j = 0; j < a3.length; j++) {
           const k = (j + 1) % a3.length;
@@ -71241,49 +74374,47 @@ void main(){
       far.push(foot2[0], foot2[1], knee[0]);
       if (compact) detail.push(foot2[0], foot2[1], knee[0], knee[0], knee[1], foot2[1]);
       if (spires) {
-        const tint = 0.72 + rand() * 0.441;
-        let last = ring(0.684, 9e-3, 5, 2, 0.54);
-        const base3 = last;
-        let shoulder2;
-        for (let l = 0; l < 6; l++) {
-          const t = 0.702 + l * 0.055;
-          const next = ring(t, 0.024 * (1 - 0.128 * l), 5, 2, tint * (0.67 + 0.11 * l));
-          join3(last, next);
-          if (l === 1) shoulder2 = next;
-          for (let j = 0; j < 5; j++) {
-            const u = tau11 * (j / 5 + l * 0.11);
-            const petal2 = v2(
-              add8(point7(t), at6(u, (0.036 + 0.031 * rand()) * (1 - l * 0.127), 0.014 + 0.026 * rand())),
-              2,
-              tint * (0.703 + 0.641 * rand())
-            );
-            idx.push(next[j], next[(j + 1) % 5], petal2);
-            if (compact && l % 2 === 0) detail.push(next[j], next[(j + 1) % 5], petal2);
-          }
-          last = next;
-        }
-        if (compact) for (let j = 0; j < 5; j++) {
-          const k = (j + 1) % 5;
+        const tint = 0.733 + rand() * 0.401;
+        const base3 = ring(0.673, 63e-4, 4, 2, 0.34 * tint);
+        const first = ring(0.742, 0.0152, 4, 2, 0.58 * tint);
+        const middle = ring(0.893, 0.011, 4, 2, 0.69 * tint);
+        const cap5 = ring(1.016, 3e-3, 4, 2, 1.17 * tint);
+        join3(base3, first);
+        join3(first, middle);
+        join3(middle, cap5);
+        if (compact) for (let j = 0; j < 4; j++) {
+          const k = (j + 1) % 4;
           detail.push(
             base3[j],
             base3[k],
-            shoulder2[j],
+            middle[j],
             base3[k],
-            shoulder2[k],
-            shoulder2[j],
-            shoulder2[j],
-            shoulder2[k],
-            last[k],
-            shoulder2[j],
-            last[k],
-            last[j]
+            middle[k],
+            middle[j],
+            middle[j],
+            middle[k],
+            cap5[j],
+            middle[k],
+            cap5[k],
+            cap5[j]
           );
         }
+        for (let l = 0; l < 6; l++) for (let j = 0; j < 4; j++) {
+          const t = 0.697 + 0.0508 * l + 0.028 * rand(), k = 1 - 0.077 * l;
+          const u = tau15 * (j * 0.25 + l * 0.117) + 0.358 * rand();
+          const color = tint * (0.75 + 0.408 * rand()), size4 = k * (0.673 + 0.375 * rand());
+          const floret = (off, rise, width4, factor) => v2(add8(point7(t), at8(u + off, size4 * width4, rise * size4)), 2, color * factor);
+          const root = floret(0, -7e-3, 1e-3, 0.297), cowl = floret(-0.034, 0.055, 0.026, 1.128);
+          const lobe = floret(-0.346, 0.031, 0.039, 0.845), lip = floret(0.373, 0.035, 0.041, 1.222);
+          const tip = floret(0.027, 0.022, 0.051, 1.48);
+          idx.push(root, lobe, cowl, cowl, lip, root, cowl, lobe, lip, lobe, tip, lip);
+          if (compact && l % 2 === 0 && (j + l / 2) % 2 === 0) detail.push(root, lobe, cowl, cowl, lip, root);
+        }
         for (let j = 0; j < 3; j++) {
-          const angle4 = j * tau11 / 3;
-          const corner3 = v2(add8(point7(0.788), at6(angle4, 0.041, 0)), 2, tint);
-          const other = v2(add8(point7(0.788), at6(angle4 + tau11 / 3, 0.041, 0)), 2, tint);
-          far.push(base3[0], corner3, other, other, corner3, last[2]);
+          const angle4 = j * tau15 / 3;
+          const corner3 = v2(add8(point7(0.788), at8(angle4, 0.044, 0)), 2, tint);
+          const other = v2(add8(point7(0.788), at8(angle4 + tau15 / 3, 0.044, 0)), 2, tint);
+          far.push(base3[0], corner3, other, other, corner3, cap5[2]);
         }
       } else {
         const head2 = point7(1);
@@ -71291,10 +74422,10 @@ void main(){
         const disk = v2(add8(head2, [0, 0.015, 0]), 3, 0.73);
         const outline3 = [];
         for (let j = 0; j < 10; j++) {
-          const u = tau11 * j / 10, reach3 = 0.053 + 0.02 * rand();
-          const petal2 = (side4, d2) => v2(add8(head2, at6(u + side4, reach3 * d2, -0.014 * d2 + 7e-3 * Math.sin(u + a2) * d2)), 2, 0.981 + d2 * 0.128, d2);
+          const u = tau15 * j / 10, reach4 = 0.053 + 0.02 * rand();
+          const petal2 = (side4, d2) => v2(add8(head2, at8(u + side4, reach4 * d2, -0.014 * d2 + 7e-3 * Math.sin(u + a2) * d2)), 2, 0.981 + d2 * 0.128, d2);
           const l = petal2(-0.218, 0.836), r2 = petal2(0.218, 0.841), tip = petal2(0, 1);
-          const inner = rim4[j], base3 = v2(add8(head2, at6(u, 0.013, 0)), 2, 0.644, 0);
+          const inner = rim4[j], base3 = v2(add8(head2, at8(u, 0.013, 0)), 2, 0.644, 0);
           idx.push(disk, inner, rim4[(j + 1) % 10], base3, l, tip, base3, tip, r2);
           if (compact) detail.push(disk, inner, rim4[(j + 1) % 10], base3, l, tip, base3, tip, r2);
           if (j % 2 === 0) outline3.push(tip);
@@ -71398,8 +74529,8 @@ void main(){
         const key8 = Math.sin(u * 0.91 + v2 * 1.339) + 0.74 * Math.sin(u * 1.54 + v2 * 0.41);
         const layer2 = key8 + 1.073 * rand() > 0.323 ? 1 : 0;
         const pick = palette[layer2][Math.floor(rand() * 4.993)];
-        const bloom = new bt(pick), angle4 = rand() * tau11;
-        const green5 = 0.59 + 0.674 * rand(), leaf2 = new bt(layer2 ? 5735733 : 6653753).multiplyScalar(green5);
+        const bloom = new bt(pick), angle4 = rand() * tau15;
+        const green6 = 0.59 + 0.674 * rand(), leaf3 = new bt(layer2 ? 5735733 : 6653753).multiplyScalar(green6);
         const r = 0.634 + 0.353 * rand() + 0.096 * key8;
         groups[region * 2 + layer2].push(
           u,
@@ -71410,9 +74541,9 @@ void main(){
           bloom.g,
           bloom.b,
           Math.sin(angle4),
-          leaf2.r,
-          leaf2.g,
-          leaf2.b,
+          leaf3.r,
+          leaf3.g,
+          leaf3.b,
           Math.cos(angle4)
         );
       }
@@ -71452,14 +74583,27 @@ void main(){
       return patch2;
     });
   }
-  function flowering(item, x2, y2, h, winter) {
+  function flowering2(item, x2, y2, h, winter) {
     if (!item?.beds) return;
+    const spring = winter < 0.5 && item.beds[0].material.uniforms.uSpring?.value.w > 0;
+    if (spring && !item.bulbs && (x2 - item.site.x) ** 2 + (y2 - item.site.y) ** 2 < 235 ** 2)
+      item.bulbs = bulbBeds(item);
+    if (item.bulbs) for (const patch2 of item.bulbs) {
+      patch2.visible = false;
+      if (!spring) continue;
+      const g = patch2.geometry, { center: c3, radius: radius5 } = g.boundingSphere;
+      const { compact, counts } = g.userData;
+      const dx3 = item.site.x + c3.x / 256 - x2, dy3 = item.site.y - c3.z / 256 - y2;
+      const d2 = Math.hypot(dx3, dy3, h - c3.y / 256) - radius5 / 256;
+      patch2.visible = d2 < (compact ? 49 : 101);
+      if (patch2.visible) g.setDrawRange(...counts[!compact && d2 < 7.5 ? 0 : d2 < (compact ? 8 : 21) ? 1 : 2]);
+    }
     for (const patch2 of item.beds) {
       const g = patch2.geometry, { center: c3, radius: radius5 } = g.boundingSphere;
       const dx3 = item.site.x + c3.x / 256 - x2, dy3 = item.site.y - c3.z / 256 - y2;
       const d2 = Math.hypot(dx3, dy3, h - c3.y / 256) - radius5 / 256;
       const { close, far, compact } = g.userData;
-      patch2.visible = winter < 0.5 && d2 < (compact ? 49 : 107);
+      patch2.visible = !spring && winter < 0.5 && d2 < (compact ? 49 : 107);
       if (d2 < (compact ? 9 : 25)) g.setDrawRange(0, close);
       else g.setDrawRange(close, far);
     }
@@ -72545,8 +75689,8 @@ void main(){
     for (let i = 0; i < list2.length; i++) {
       const { site: site3, mesh, p } = list2[i];
       const x2 = p[0] - camC[0], y2 = p[1] - camC[1], z = p[2] - camC[2];
-      const reach3 = reachLimit || (site3.id === 12 ? 2460 : 1540), flag3 = 1 << offset4 + i;
-      mesh.visible = local && !(exclude & flag3) && x2 * x2 + y2 * y2 + z * z < reach3 * reach3;
+      const reach4 = reachLimit || (site3.id === 12 ? 2460 : 1540), flag3 = 1 << offset4 + i;
+      mesh.visible = local && !(exclude & flag3) && x2 * x2 + y2 * y2 + z * z < reach4 * reach4;
       if (mesh.visible) {
         mask3 |= flag3;
         mesh.matrix.setPosition(x2, y2, z);
@@ -72604,28 +75748,28 @@ void main(){
     const N5 = 2048;
     page2.width = page2.height = N5;
     const c3 = page2.getContext("2d", { alpha: false });
-    const board3 = "#23614e", tan = "#faedcb", white12 = "#fcfaf0", navy7 = "#122841", red9 = "#c12c39";
+    const board3 = "#23614e", tan = "#faedcb", white13 = "#fcfaf0", navy7 = "#122841", red9 = "#c12c39";
     c3.fillStyle = board3;
     c3.fillRect(0, 0, N5, N5);
     const box4 = (x2, y2, w, h, col) => {
       c3.fillStyle = col;
       c3.fillRect(x2, y2, w, h);
     };
-    const text3 = (s31, x2, y2, sz, w, col = white12, face4 = "Arial") => {
+    const text3 = (s31, x2, y2, sz, w, col = white13, face4 = "Arial") => {
       c3.fillStyle = col;
       c3.font = "bold " + sz + "px " + face4;
       c3.textAlign = "center";
       c3.textBaseline = "middle";
       c3.fillText(s31, x2, y2, w);
     };
-    const print4 = (id4, paint7) => {
+    const print4 = (id4, paint8) => {
       const [x2, y2, w, h] = parkCards[id4];
       c3.save();
       c3.translate(x2, y2);
       c3.beginPath();
       c3.rect(0, 0, w, h);
       c3.clip();
-      paint7(w, h);
+      paint8(w, h);
       c3.restore();
     };
     function scoreboard(id4, after) {
@@ -72661,7 +75805,7 @@ void main(){
               const line9 = j ? after ? "0120001  480" : "012000   370" : "1000200  361";
               if (line9[i] !== " ") {
                 text3(line9[i], x2 + 1, 100 + 71 * j, 52, 39, "#153e37");
-                text3(line9[i], x2, 98 + 71 * j, 52, 39, i === 9 ? tan : white12);
+                text3(line9[i], x2, 98 + 71 * j, 52, 39, i === 9 ? tan : white13);
               }
             }
           }
@@ -72677,7 +75821,7 @@ void main(){
               if (live && i < 7) {
                 const teams = g ? ["ATL", "NY", "PIT", "CIN", "CHI", "MIL", "LAD", "SD", "PHI", "STL", "SF", "ARI", "MIA", "COL"] : ["DET", "CLE", "BAL", "NY", "OAK", "TEX", "KC", "MIN", "SEA", "HOU", "LAA", "CHI", "TOR", "TB"];
                 text3(teams[i * 2 + j], a2 + 37, y2 + 18 + j * 36, 24, 61, tan);
-                text3(String((7 * i + g * 3 + 2 * j) % 6), a2 + 91, y2 + 18 + j * 36, 26, 19, white12);
+                text3(String((7 * i + g * 3 + 2 * j) % 6), a2 + 91, y2 + 18 + j * 36, 26, 19, white13);
               }
             }
           }
@@ -72723,7 +75867,7 @@ void main(){
         for (let x2 = 6; x2 < w; x2 += 12) box4(x2, y2, 5, 5, tan);
       }
       text3("F E N W A Y    P A R K", w / 2, 34, 24, w * 0.75, tan);
-      for (const [x2, y2, col] of [[5, 9, "#03081a"], [3, 5, red9], [0, 0, white12]])
+      for (const [x2, y2, col] of [[5, 9, "#03081a"], [3, 5, red9], [0, 0, white13]])
         text3("HOME RUN", w / 2 + x2, 104 + y2, 100, w - 39, col, "Georgia");
       text3("B  O  S  T  O  N", w / 2, 161, 23, w * 0.75, tan);
     });
@@ -72731,9 +75875,9 @@ void main(){
       box4(0, 0, w, h, navy7);
       box4(0, 0, 13, h, red9);
       box4(w - 13, 0, 13, h, red9);
-      text3("LOWELL   3", 139, h * 0.55, 44, 221, white12);
+      text3("LOWELL   3", 139, h * 0.55, 44, 221, white13);
       text3("BOSTON   4", 421, h * 0.55, 48, 263, tan);
-      text3("BOTTOM   7", 693, h * 0.55, 41, 201, white12);
+      text3("BOTTOM   7", 693, h * 0.55, 41, 201, white13);
     });
     print4(1, (w, h) => {
       box4(0, 0, w, h, board3);
@@ -72741,11 +75885,11 @@ void main(){
     });
     print4(2, (w, h) => {
       box4(0, 0, w, h, board3);
-      text3("B O S T O N", w / 2, h * 0.55, 113, w * 0.924, white12);
+      text3("B O S T O N", w / 2, h * 0.55, 113, w * 0.924, white13);
     });
     for (const [id4, n6] of [[3, "310"], [8, "420"]]) print4(id4, (w, h) => {
       box4(0, 0, w, h, board3);
-      text3(n6, w / 2, h * 0.56, 134, w * 0.887, white12);
+      text3(n6, w / 2, h * 0.56, 134, w * 0.887, white13);
     });
     for (const id4 of [4, 5, 7]) print4(id4, (w, h) => {
       box4(0, 0, w, h, navy7);
@@ -72761,19 +75905,19 @@ void main(){
       box4(0, h - 14, w, 8, red9);
       if (id4 === 4) {
         text3("B O S T O N", w / 2, 62, 54, w - 72, tan);
-        text3("RED SOX", w / 2, 185, 172, w - 62, white12, "Georgia");
+        text3("RED SOX", w / 2, 185, 172, w - 62, white13, "Georgia");
         text3("F E N W A Y   P A R K", w / 2, h - 45, 35, w - 84, tan);
       } else if (id4 === 5) {
-        text3("F E N W A Y   P A R K", w / 2, 110, 102, w - 74, white12, "Georgia");
+        text3("F E N W A Y   P A R K", w / 2, 110, 102, w - 74, white13, "Georgia");
         text3("B O S T O N    \u2022    M A S S A C H U S E T T S", w / 2, 196, 34, w - 114, tan);
       } else {
-        text3("B O S T O N", w / 2, h * 0.4, 88, w - 62, white12, "Georgia");
+        text3("B O S T O N", w / 2, h * 0.4, 88, w - 62, white13, "Georgia");
         text3("EST.   1 9 1 2", w / 2, h * 0.761, 44, w - 92, tan);
       }
     });
     print4(6, (w, h) => {
       box4(0, 0, w, h, board3);
-      text3("BOSTON  RED  SOX", w / 2, h * 0.55, 86, w * 0.95, white12, "Georgia");
+      text3("BOSTON  RED  SOX", w / 2, h * 0.55, 86, w * 0.95, white13, "Georgia");
     });
     print4(9, (w, h) => {
       box4(0, 0, w, h, "#9d4c38");
@@ -72793,9 +75937,9 @@ void main(){
     });
     for (const i of [15, 16]) print4(i, (w, h) => {
       box4(0, 0, w, h, i === 15 ? red9 : navy7);
-      text3("BOSTON", w / 2, 77, 37, w * 0.9, white12);
-      text3("19", w / 2, h * 0.41, 135, w * 0.85, white12, "Georgia");
-      text3("12", w / 2, h * 0.61, 135, w * 0.85, white12, "Georgia");
+      text3("BOSTON", w / 2, 77, 37, w * 0.9, white13);
+      text3("19", w / 2, h * 0.41, 135, w * 0.85, white13, "Georgia");
+      text3("12", w / 2, h * 0.61, 135, w * 0.85, white13, "Georgia");
       text3("FENWAY", w / 2, h - 82, 39, w * 0.91, tan);
     });
     print4(18, (w, h) => {
@@ -73142,7 +76286,7 @@ void main(){
   var bell = (u, v2 = 0) => Math.exp(-u * u - v2 * v2);
   var clamp6 = (a2) => Math.max(0, Math.min(1, a2));
   var lerp = (a2, b3, k) => a2 + (b3 - a2) * k;
-  var tau12 = Math.PI * 2;
+  var tau16 = Math.PI * 2;
   function section2(y2) {
     let i = 1;
     while (i < skull.length - 1 && skull[i][0] < y2) i++;
@@ -73154,12 +76298,12 @@ void main(){
     const oval2 = c3 + (z - c3) * Math.pow(1 - r * r, 0.413);
     const jaw = (k === 3 ? 4.9 : k === 1 ? -3.5 : 1.5) * bell((u - 43) / 19, (y2 + 55) / 22);
     const cheek = (k === 2 ? 9 : 7.3) * bell((u - 44) / 22, (y2 - 1) / 17);
-    const socket2 = bell((u - 30) / 19, (y2 - 22) / 12);
+    const socket3 = bell((u - 30) / 19, (y2 - 22) / 12);
     const brow = bell((u - 33) / 21, (y2 - 39) / 8);
     const a2 = k === 2 ? 0.83 : k === 1 ? 0.92 : 1;
     const nose2 = a2 * (12 * bell(u / 9, (y2 - 9) / 24) + 18 * bell(u / 10, (y2 + 6) / 8.4) + 10.4 * bell((u - 11) / 6, (y2 + 10) / 5.7) + 6.9 * bell(u / 4, (y2 + 13) / 4) + 1.6 * bell((u - 4) / 2, (y2 + 22) / 8));
     const gum = 3.2 * bell(u / 18, (y2 + 33) / 15) - 1.9 * bell((u - 24) / 5, (y2 + 30) / 14);
-    return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket2 + nose2 + jaw) * clamp6((1 - r) * 6);
+    return oval2 + (cheek + gum + 2.77 * brow - 7.5 * socket3 + nose2 + jaw) * clamp6((1 - r) * 6);
   }
   function patch(t, h, m2, wrap4 = false) {
     let start2 = -1;
@@ -73271,7 +76415,7 @@ void main(){
       ]) {
         const ring = [];
         for (let i = 0; i < 12; i++) {
-          const a2 = i * tau12 / 12, u = Math.cos(a2), z = Math.sin(a2) * w * (1 + 0.23 * u) - 0.178 * u * l;
+          const a2 = i * tau16 / 12, u = Math.cos(a2), z = Math.sin(a2) * w * (1 + 0.23 * u) - 0.178 * u * l;
           ring.push([(d2 + 0.096 * u * l - 0.305 * z) * s31, y2 + l * u, z + 1]);
         }
         ear(ring);
@@ -73300,13 +76444,13 @@ void main(){
     const n6 = t.near ? curl ? 66 : 48 : 16;
     for (const r of t.near ? [0, 0.054, 0.14, 0.25, 0.41, 0.57, 0.73, 0.88, 0.988] : [0, 0.21, 0.62, 0.97]) {
       const ring = [];
-      for (let j = 0; j < n6; j++) ring.push(pos(tau12 * j / n6, r));
+      for (let j = 0; j < n6; j++) ring.push(pos(tau16 * j / n6, r));
       loft(ring);
     }
     if (t.near && (curl || gathered || short)) {
       const N5 = curl ? 44 : 26;
       for (let j = 0; j < N5; j++) {
-        const a2 = (j / N5 - 0.5) * tau12, lock = patch(t, h, M4.hair), drift = gathered ? Math.sign(a2) * 0.36 : curl ? 0.129 : -0.24;
+        const a2 = (j / N5 - 0.5) * tau16, lock = patch(t, h, M4.hair), drift = gathered ? Math.sign(a2) * 0.36 : curl ? 0.129 : -0.24;
         for (const r of [0, 0.18, 0.49, 0.78, 1]) {
           const line9 = [];
           const f3 = (gathered ? 0.089 : 0.033) + 0.761 * r;
@@ -73399,7 +76543,7 @@ void main(){
       ]) {
         const ring = [];
         for (let i = 0; i < 16; i++) {
-          const a2 = i * tau12 / 16, u = shape(Math.cos(a2)) * r, v2 = shape(Math.sin(a2)) * r;
+          const a2 = i * tau16 / 16, u = shape(Math.cos(a2)) * r, v2 = shape(Math.sin(a2)) * r;
           ring.push([s31 * (36 + 28.65 * u + 2.94 * v2), 22 + 17.56 * v2, 105 + d2 - 8 * u + 2 * v2]);
         }
         row(ring);
@@ -73441,7 +76585,7 @@ void main(){
   var grip3 = 0.065;
   var top3 = 0.839;
   var radius3 = 0.529;
-  var tau13 = Math.PI * 2;
+  var tau17 = Math.PI * 2;
   var gores = 8;
   function carries(a2) {
     const r = a2.route;
@@ -73489,7 +76633,7 @@ void main(){
       const finish2 = Math.max(0, j - n6) * 1.51 / end2;
       const r = 0.014 * Math.cos(finish2), extra2 = 0.014 * Math.sin(finish2);
       for (let i = 0; i < sides5; i++) {
-        const theta = tau13 * i / sides5, u = r * Math.cos(theta), v2 = r * Math.sin(theta);
+        const theta = tau17 * i / sides5, u = r * Math.cos(theta), v2 = r * Math.sin(theta);
         const y2 = -0.108 - (0.039 - v2) * s31 - extra2 * c3, z = grip3 + 0.039 - (0.039 - v2) * c3 + extra2 * s31;
         t.vertex(u, y2, z, b3, wood3);
         if (!j) continue;
@@ -73499,7 +76643,7 @@ void main(){
     }
   }
   function gore(i, r, u) {
-    const pitch2 = tau13 / gores, a2 = (i + 0.5) * pitch2, w = (2 * u - 1) * Math.tan(pitch2 * 0.5);
+    const pitch2 = tau17 / gores, a2 = (i + 0.5) * pitch2, w = (2 * u - 1) * Math.tan(pitch2 * 0.5);
     const c3 = Math.cos(a2), s31 = Math.sin(a2), t = r * radius3 * Math.cos(pitch2 * 0.5);
     const bow = 4 * u * (1 - u);
     const span11 = t * (1 + bow * (0.059 - 0.088 * r * r));
@@ -74054,8 +77198,47 @@ void main(){
     return t.finish();
   }
 
+  // src/walk_barriers.js
+  function blockRows(way3, rows7, x2, y2, z, a2, b3, f3, g, stride8, gap3) {
+    if (!way3.lines.length) return;
+    for (let i = 0; i + 15 < rows7.length; i += 16) {
+      const ax3 = x2 + rows7[i], bx2 = x2 + rows7[i + 4];
+      if (Math.min(ax3, bx2) > 96 || Math.max(ax3, bx2) < -96) continue;
+      const ay2 = y2 + rows7[i + 1] * a2 + rows7[i + 2] * b3, by2 = y2 + rows7[i + 5] * a2 + rows7[i + 6] * b3;
+      if (Math.min(ay2, by2) > 96 || Math.max(ay2, by2) < -96) continue;
+      const az2 = z + rows7[i + 1] * f3 + rows7[i + 2] * g, bz = z + rows7[i + 5] * f3 + rows7[i + 6] * g;
+      const ha2 = rows7[i + 3], hb = rows7[i + 7], vx2 = bx2 - ax3, vy2 = by2 - ay2;
+      const lo3 = Math.min(az2, bz), hi3 = Math.max(az2 + ha2, bz + hb);
+      const width4 = rows7[i + 14] >= PICKET ? 0.14 : Math.max(
+        rows7[i + 12] * Math.max(1.08, Math.hypot(rows7[i + 8], rows7[i + 9])),
+        rows7[i + 13] * Math.max(1.08, Math.hypot(rows7[i + 10], rows7[i + 11]))
+      );
+      const r2 = (gap3 + width4) ** 2 + stride8 * stride8 * 0.25, r = Math.sqrt(r2);
+      const scale3 = 1 / Math.max(vx2 * vx2 + vy2 * vy2, 1e-9);
+      for (const l of way3.lines) {
+        if (lo3 > l.z1 + 2.03 || hi3 < l.z0 + 0.05) continue;
+        const { dx: dx3, dy: dy3 } = l, ox2 = ax3 - l.x, oy2 = ay2 - l.y, side4 = ox2 * dy3 - oy2 * dx3, end2 = side4 + vx2 * dy3 - vy2 * dx3;
+        if (Math.min(side4, end2) > r || Math.max(side4, end2) < -r) continue;
+        const u = ox2 * dx3 + oy2 * dy3, v2 = u + vx2 * dx3 + vy2 * dy3;
+        const start2 = Math.max(0, Math.ceil((Math.min(u, v2) - r) / stride8));
+        const last = Math.min(l.last, Math.floor((Math.max(u, v2) + r) / stride8));
+        for (let j = start2; j <= last; j++) {
+          if (l.blocked[j]) continue;
+          const px3 = j * stride8 * dx3 - ox2, py2 = j * stride8 * dy3 - oy2;
+          const t = Math.max(0, Math.min(1, (px3 * vx2 + py2 * vy2) * scale3));
+          if ((px3 - t * vx2) ** 2 + (py2 - t * vy2) ** 2 > r2) continue;
+          const base3 = az2 + t * (bz - az2), h = l.heights[j];
+          if (base3 < h + 2.03 && base3 + ha2 + t * (hb - ha2) > h + 0.05) {
+            l.blocked[j] = 1;
+            way3.changed = true;
+          }
+        }
+      }
+    }
+  }
+
   // src/street_routes.js
-  var collisionKinds = /* @__PURE__ */ new Set(["cars", "signs", "trees", "poles", "houses"]);
+  var collisionKinds = /* @__PURE__ */ new Set(["cars", "signs", "trees", "poles", "houses", "rails"]);
   var gap = 0.43;
   var stride7 = 0.4;
   var Footway = class {
@@ -74081,12 +77264,15 @@ void main(){
       const c3 = this.c;
       for (const t of tiles) {
         if (!collisionKinds.has(t.kind) || this.objects.has(t.mesh)) continue;
+        if (t.kind === "rails" && !t.laid) continue;
         if (Math.abs(t.mid[0] - c3[0]) > 109 + t.rad || Math.hypot(t.mid[1] - c3[1], t.mid[2] - c3[2]) > 116 + t.rad) continue;
         this.objects.add(t.mesh);
         const m2 = t.basis.elements, dy3 = t.center[1] - c3[1], dz = t.center[2] - c3[2];
         const x2 = t.center[0] - c3[0], y2 = dy3 * this.sn - dz * this.co, z = dy3 * this.co + dz * this.sn;
         const a2 = m2[5] * this.sn - m2[6] * this.co, b3 = m2[9] * this.sn - m2[10] * this.co;
         const f3 = m2[5] * this.co + m2[6] * this.sn, g = m2[9] * this.co + m2[10] * this.sn;
+        if (t.laid) blockRows(this, t.laid, x2, y2, z, a2, b3, f3, g, stride7, gap);
+        if (t.kind === "rails") continue;
         if (t.kind === "houses") {
           this.houses(t, x2, y2, z, a2, b3, f3, g);
           continue;
@@ -74407,8 +77593,8 @@ void main(){
     const focus = 1 - 0.69 * check;
     out.yaw = 0.93 * Math.tanh((bias - Math.atan2(x2 - u, y2 - v2)) * 0.97) * focus;
     out.pitch = 0.11 + 0.233 / (1 + 0.37 * Math.hypot(x2 - u, y2 - v2)) + 0.086 * check;
-    const reach3 = Math.sin(t * 0.946 + seed2 * 72.7);
-    out.point = smoothstep(0.733, 0.99, reach3) * focus;
+    const reach4 = Math.sin(t * 0.946 + seed2 * 72.7);
+    out.point = smoothstep(0.733, 0.99, reach4) * focus;
     return out;
   }
   function wharfGuests(g, cast2, seat5) {
@@ -74491,24 +77677,24 @@ void main(){
     }
     const { baseX, baseY, dx: dx3, dy: dy3 } = route2.line;
     const x2 = walk2.mx - wharfX - baseX, y2 = walk2.my - wharfY - baseY;
-    const t = step8.at, along4 = dx3 * x2 + dy3 * y2 - t, cross9 = dx3 * y2 - dy3 * x2;
+    const t = step8.at, along4 = dx3 * x2 + dy3 * y2 - t, cross11 = dx3 * y2 - dy3 * x2;
     const gap3 = Math.abs(along4);
-    if (gap3 > 6.6 || Math.abs(cross9) > 3) {
+    if (gap3 > 6.6 || Math.abs(cross11) > 3) {
       if (!a2.offset && !a2.turn) {
         a2.side = 0;
         return;
       }
     }
     const band8 = a2.band ?? (a2.band = corridor(route2, floor2));
-    if (!a2.side && gap3 < 5.8 && Math.abs(cross9) < 1.19) {
+    if (!a2.side && gap3 < 5.8 && Math.abs(cross11) < 1.19) {
       const meet = clamp2(t + 0.5 * along4, 0, route2.length);
-      const r = width2(band8, meet, 0) + cross9;
-      const l = width2(band8, meet, 1) - cross9;
+      const r = width2(band8, meet, 0) + cross11;
+      const l = width2(band8, meet, 1) - cross11;
       a2.side = r + 0.144 * step8.sign >= l ? -1 : 1;
     }
     const available = width2(band8, t, a2.side > 0 ? 1 : 0);
-    const reach3 = 1 - smoothstep(1.273, step8.sign * along4 > 0 ? 5.8 : 4.41, gap3);
-    const aim2 = a2.side * Math.min(available, reach3 * clamp2(0.923 + cross9 * a2.side, 0, 0.89));
+    const reach4 = 1 - smoothstep(1.273, step8.sign * along4 > 0 ? 5.8 : 4.41, gap3);
+    const aim2 = a2.side * Math.min(available, reach4 * clamp2(0.923 + cross11 * a2.side, 0, 0.89));
     const velocity = Math.min(0.97, track.speed * 0.61) * step8.pace;
     const shift = clamp2((aim2 - a2.offset) * (1 - Math.exp(-dt2 * 5.75)), -dt2 * velocity, dt2 * velocity);
     const offset4 = clamp2(a2.offset + shift, -available, available);
@@ -74534,12 +77720,12 @@ void main(){
     let time = entry[1];
     const n6 = p.stops.length;
     for (let i = 0; i < n6; i++) {
-      const move = i < n6 - 1 ? p.table.getUint16(offset4 + 2 * i, true) / 10 : 0;
-      if (!move && i < n6 - 1) continue;
+      const move3 = i < n6 - 1 ? p.table.getUint16(offset4 + 2 * i, true) / 10 : 0;
+      if (!move3 && i < n6 - 1) continue;
       const wait = hold(p, i, entry);
       if (i) time += wait;
-      if (visit2) visit2(i, time - wait, time, move);
-      time += move;
+      if (visit2) visit2(i, time - wait, time, move3);
+      time += move3;
     }
     return time;
   }
@@ -74670,9 +77856,9 @@ void main(){
   }
   function callsOf(trip) {
     const path2 = roadOf(trip.p), calls = [];
-    readTimes(trip, (i, arrive2, depart2, move) => {
+    readTimes(trip, (i, arrive2, depart2, move3) => {
       const k = path2.ix[i];
-      calls.push({ i, k, s: path2.s[k], arrive: arrive2, depart: depart2, move, door: trip.p.stops[i][2] > 0 });
+      calls.push({ i, k, s: path2.s[k], arrive: arrive2, depart: depart2, move: move3, door: trip.p.stops[i][2] > 0 });
     });
     return calls;
   }
@@ -74691,7 +77877,7 @@ void main(){
     }
     return { v: v2, t };
   }
-  function interpolate(path2, a2, c3, time, o) {
+  function interpolate2(path2, a2, c3, time, o) {
     const { t, v: v2 } = c3, i = segment(t, time);
     const k = i + a2.k, dt2 = t[i + 1] - t[i], q = clamp2((time - t[i]) / dt2, 0, 1);
     const ds2 = path2.s[k + 1] - path2.s[k], u = 1 - q;
@@ -74718,7 +77904,7 @@ void main(){
         run.span = leg(path2, a2, next);
         run.last = a2;
       }
-      interpolate(path2, a2, run.span, time - a2.depart, o);
+      interpolate2(path2, a2, run.span, time - a2.depart, o);
     }
     return o;
   }
@@ -74870,7 +78056,7 @@ void main(){
   }
 
   // src/street_pose.js
-  var tau14 = 2 * Math.PI;
+  var tau18 = 2 * Math.PI;
   var footBase = 0.084;
   var ease3 = (t) => t * t * (3 - 2 * t);
   function travel2(track, time, o = {}) {
@@ -74956,12 +78142,12 @@ void main(){
         this.step.sign = 1;
       } else if (route2.ride) boardStep(track, this.step);
       else travel2(track, time, this.step);
-      const { at: at6 } = this.step;
+      const { at: at8 } = this.step;
       let yaw = this.step.yaw;
       const { co: co3, sn: sn4, c: c3 } = way3;
-      const q = line9.curve ? curveFrame(line9, begin + at6, this.step) : line9;
-      const d2 = line9.curve ? 0 : begin + at6;
-      let x2 = q.x + q.dx * d2, y2 = q.y + q.dy * d2, z = altitude(route2, at6);
+      const q = line9.curve ? curveFrame(line9, begin + at8, this.step) : line9;
+      const d2 = line9.curve ? 0 : begin + at8;
+      let x2 = q.x + q.dx * d2, y2 = q.y + q.dy * d2, z = altitude(route2, at8);
       if (track.passing) {
         passOnWharf(track, time, this.step, game2);
         const { offset: offset4, turn: turn3 } = track.passing;
@@ -75067,15 +78253,15 @@ void main(){
       if (track.route.chair) return this.sit(track, time);
       const { hip, spine, neck: neck2, head: head2 } = JOINT2;
       const { route: route2, height: height2, width: width4, variant, seed: seed2 } = track;
-      const { strength: k, phase, at: at6, sign } = this.step;
+      const { strength: k, phase, at: at8, sign } = this.step;
       const waiting = route2.kind === "stand" && route2.role !== "desk";
       const settle = waiting ? Math.sin(seed2 * 81.83) : 0;
       const shift = waiting ? Math.sin(0.721 * time + 47.8 * seed2) : 0;
-      const p = phase * tau14;
+      const p = phase * tau18;
       const left2 = Math.sin(p - 0.18) * k, swing2 = Math.cos(p - 0.217) * k;
       const sway = 0.032 * settle + 0.012 * shift + 0.029 * left2 + (7e-3 + 9e-3 * (1 - k)) * Math.sin(time * 1.39 + seed2 * 35);
       const swingHip = -0.135 * swing2;
-      const ground = altitude(route2, at6);
+      const ground = altitude(route2, at8);
       const bounce = 0.012 - 0.014 * Math.cos(2 * p);
       let h = 0.928 + k * (bounce - 0.023);
       for (let j = 0; j < 2; j++) {
@@ -75085,18 +78271,18 @@ void main(){
           f3.z += lead3;
           f3.anchor += lead3;
         }
-        const sy3 = altitude(route2, at6 + height2 * f3.anchor * sign);
+        const sy3 = altitude(route2, at8 + height2 * f3.anchor * sign);
         f3.y += (sy3 - ground) / height2;
         f3.across = 0;
         f3.yaw = 0;
         if (route2.line.curve && k > 0) {
-          const q = this.step, b3 = curveFrame(route2.line, route2.begin + at6 + height2 * f3.anchor * sign, this.pivot);
+          const q = this.step, b3 = curveFrame(route2.line, route2.begin + at8 + height2 * f3.anchor * sign, this.pivot);
           const dx3 = (b3.x - q.x) * sign / height2, dy3 = (b3.y - q.y) * sign / height2;
           const c3 = q.dx * b3.dx + q.dy * b3.dy, s31 = q.dx * b3.dy - q.dy * b3.dx;
           const x2 = (j === 0 ? -1 : 1) * 0.093 * width4;
-          const reach3 = f3.z - f3.anchor;
-          f3.across = k * (q.dx * dy3 - q.dy * dx3 + x2 * (c3 - 1) + reach3 * s31);
-          f3.z += k * (q.dx * dx3 + q.dy * dy3 - x2 * s31 + reach3 * c3 - f3.z);
+          const reach4 = f3.z - f3.anchor;
+          f3.across = k * (q.dx * dy3 - q.dy * dx3 + x2 * (c3 - 1) + reach4 * s31);
+          f3.z += k * (q.dx * dx3 + q.dy * dy3 - x2 * s31 + reach4 * c3 - f3.z);
           f3.yaw = k * Math.atan2(s31, c3);
         }
         f3.hipZ = (j === 0 ? 0.099 : -0.099) * Math.sin(swingHip);
@@ -75154,12 +78340,12 @@ void main(){
         const shoulder2 = variant === 1 ? 0.179 : variant === 4 ? 0.227 : office2 ? 0.209 : 0.197;
         if (j && track.cover) {
           const drift = 0.022 * Math.sin(time * 1.71 + 31 * seed2);
-          const reach3 = 0.408 + 0.062 * seed2 + 0.031 * swing2 + drift;
+          const reach4 = 0.408 + 0.062 * seed2 + 0.031 * swing2 + drift;
           const lift = 2.334 + 0.124 * seed2 - 0.037 * left2 + drift;
           const tilt = -0.181 - 0.037 * seed2 + 0.026 * swing2;
           const across2 = 0.081 + 0.022 * left2 + 0.019 * Math.sin(0.64 * time + 29.3 * seed2);
           const hinge = this.hinge;
-          this.joint(b3 + 3, joint[spine], shoulder2, 0.342, 9e-3, -reach3, 0, 0.076);
+          this.joint(b3 + 3, joint[spine], shoulder2, 0.342, 9e-3, -reach4, 0, 0.076);
           hinge.set(0, -LENGTH.arm, 0).applyMatrix4(joint[b3 + 3]);
           this.joint(b3 + 4, root, 0, 0, 0, -lift, -0.492 - 0.08 * seed2, 0, width4, 1, width4);
           joint[b3 + 4].setPosition(hinge);
@@ -75169,18 +78355,18 @@ void main(){
           continue;
         }
         if (clerk) {
-          const reach3 = j ? handover : 0.127 + 0.073 * Math.cos(time * 4.921 + seed2 * 195);
+          const reach4 = j ? handover : 0.127 + 0.073 * Math.cos(time * 4.921 + seed2 * 195);
           this.joint(
             b3 + 3,
             joint[spine],
             side4 * shoulder2,
             0.342,
             9e-3,
-            -0.396 - 0.59 * reach3,
+            -0.396 - 0.59 * reach4,
             side4 * 0.124,
             side4 * 0.184
           );
-          this.joint(b3 + 4, joint[b3 + 3], 0, -LENGTH.arm, 0, -1.08 + 0.613 * reach3, 0, -side4 * 0.391);
+          this.joint(b3 + 4, joint[b3 + 3], 0, -LENGTH.arm, 0, -1.08 + 0.613 * reach4, 0, -side4 * 0.391);
           this.joint(b3 + 5, joint[b3 + 4], 0, -LENGTH.forearm, 0, 0.362, -side4 * 0.221);
           continue;
         }
@@ -75208,8 +78394,8 @@ void main(){
 
   // src/prado_visitors.js
   var plot = axes(pradoAxis);
-  var [east6, north5] = pradoAxis;
-  var origin2 = cyl(east6, north5, 0, []);
+  var [east7, north5] = pradoAxis;
+  var origin2 = cyl(east7, north5, 0, []);
   var way2 = { c: origin2, co: Math.cos(north5 / R), sn: Math.sin(north5 / R) };
   var step5 = 0.1;
   function passage(world2, knots, side4, offset4) {
@@ -75217,15 +78403,15 @@ void main(){
     let previous, station = 0, target2 = 0;
     const point7 = (u, v2) => {
       const pinch = side4 < 0 && v2 < 9 ? 0.624 * Math.exp(-(((u - basin[0]) / 10.2) ** 4)) : 0;
-      const [a2, b3] = plot.world(u, basin[1] + side4 * (v2 + offset4 - pinch)), x2 = a2 - east6, y2 = b3 - north5;
+      const [a2, b3] = plot.world(u, basin[1] + side4 * (v2 + offset4 - pinch)), x2 = a2 - east7, y2 = b3 - north5;
       previous ?? (previous = [x2, y2]);
       const dx3 = x2 - previous[0], dy3 = y2 - previous[1], d2 = Math.hypot(dx3, dy3);
       while (target2 <= station + d2) {
         const t = d2 ? (target2 - station) / d2 : 0;
         const q = previous[0] + t * dx3, r = previous[1] + t * dy3;
         if (strip.length % 8 === 0) {
-          const h = world2.groundH(east6 + q, north5 + r, true);
-          if (!Number.isFinite(h) || h < 2 || h > 13 || world2.g.water || world2.nearestRoad(east6 + q, north5 + r) < 1.1) return false;
+          const h = world2.groundH(east7 + q, north5 + r, true);
+          if (!Number.isFinite(h) || h < 2 || h > 13 || world2.g.water || world2.nearestRoad(east7 + q, north5 + r) < 1.1) return false;
           heights.push(h + r * r / (2 * R));
         }
         strip.push(q, r);
@@ -75243,13 +78429,13 @@ void main(){
         if (!point7(u + len2 * t, y2)) return;
       }
     }
-    const max2 = 4 * (heights.length - 1), curve4 = new Float32Array(4 * (max2 + 1));
+    const max2 = 4 * (heights.length - 1), curve5 = new Float32Array(4 * (max2 + 1));
     for (let i = 0; i <= max2; i++) {
       const lo3 = 2 * Math.max(0, i - 1), hi3 = 2 * Math.min(max2, i + 1);
       const dx3 = strip[hi3] - strip[lo3], dy3 = strip[hi3 + 1] - strip[lo3 + 1], d2 = Math.hypot(dx3, dy3);
-      curve4.set([strip[2 * i], strip[2 * i + 1], dx3 / d2, dy3 / d2], 4 * i);
+      curve5.set([strip[2 * i], strip[2 * i + 1], dx3 / d2, dy3 / d2], 4 * i);
     }
-    return { curve: curve4, heights: new Float32Array(heights), last: max2 * step5 };
+    return { curve: curve5, heights: new Float32Array(heights), last: max2 * step5 };
   }
   function pradoRoutes(world2) {
     const axis2 = [
@@ -75813,7 +78999,7 @@ void main(){
     const { seed: seed2 } = route2;
     let i = 77;
     const rand = () => hash2(Math.floor(seed2 * 1e8), i++);
-    const list2 = season === 4 ? [4, 1, 4, 0, 4, 4, 1] : wet || season === 3 ? [0, 1, 4, 3, 0, 4, 1] : season === 2 ? [3, 0, 4, 1, 1, 0, 2] : [0, 1, 2, 3, 1, 0, 2, 3];
+    const list2 = season === 4 ? [4, 1, 4, 0, 4, 4, 1] : wet || season === 3 || season === 5 ? [0, 1, 4, 3, 0, 4, 1] : season === 2 || season === 6 ? [3, 0, 4, 1, 1, 0, 2] : [0, 1, 2, 3, 1, 0, 2, 3];
     const variant = forced ?? list2[Math.floor(rand() * list2.length)];
     const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width4 = 0.88 + 0.276 * rand();
     const speed = (1.04 + 0.46 * rand()) * (variant === 2 ? 1.154 : 1);
@@ -76043,8 +79229,8 @@ void main(){
       }
       v2[offset4 + 4 * 48 + 3] = actor.cover ? 1 : 0;
       const { x: x2, y: y2, z } = this.pose.anchor, e2 = this.pose.body.elements;
-      const { at: at6, sign } = this.pose.step;
-      const slope = (altitude(actor.route, at6 + 0.35) - altitude(actor.route, at6 - 0.35)) / 0.7 * sign;
+      const { at: at8, sign } = this.pose.step;
+      const slope = (altitude(actor.route, at8 + 0.35) - altitude(actor.route, at8 - 0.35)) / 0.7 * sign;
       v2[p++] = x2;
       v2[p++] = y2 + 0.026 * e2[5];
       v2[p++] = z + 0.026 * e2[6];
@@ -76128,8 +79314,8 @@ void main(){
             opacity *= smoothstep(r + marks[j + 3], r + marks[j + 3] + 0.17, Math.sqrt(gap22));
           }
           if (d2 < 3.7) {
-            const forward = ny2 * c3.y + nz * c3.z, up9 = -nz * c3.y + ny2 * c3.z;
-            const gap3 = Math.hypot(Math.max(0, Math.hypot(c3.x, forward) - r), Math.max(0, Math.abs(up9) - 0.204 * a2.height));
+            const forward = ny2 * c3.y + nz * c3.z, up10 = -nz * c3.y + ny2 * c3.z;
+            const gap3 = Math.hypot(Math.max(0, Math.hypot(c3.x, forward) - r), Math.max(0, Math.abs(up10) - 0.204 * a2.height));
             opacity *= smoothstep(0.038, 0.314, gap3);
             near2 = Math.min(near2, gap3);
           }
@@ -76195,8 +79381,8 @@ void main(){
       const v2 = w.clone().cross(u), start2 = p.length / 3;
       for (const [x2, width4] of [[h, r], [e2, d2]]) for (let j = 0; j < n6; j++) {
         const t = 2 * Math.PI * j / n6;
-        const at6 = x2.clone().addScaledVector(u, Math.cos(t) * width4).addScaledVector(v2, Math.sin(t) * width4);
-        vertex4([at6.x, at6.y, at6.z], cloth3, bone);
+        const at8 = x2.clone().addScaledVector(u, Math.cos(t) * width4).addScaledVector(v2, Math.sin(t) * width4);
+        vertex4([at8.x, at8.y, at8.z], cloth3, bone);
       }
       bridge2(start2, start2 + n6, n6);
       if (mid4) for (let i = 1; i < n6 - 1; i++) tri.push(start2, start2 + i + 1, start2 + i, start2 + n6, start2 + n6 + i, start2 + n6 + i + 1);
@@ -76323,13 +79509,13 @@ void main(){
       const ax3 = -v2 * (drag * dx3 + spin * dy3);
       const ay2 = v2 * (spin * dx3 - drag * dy3) - 9.81;
       const next = x2 + dt * (dx3 + 0.5 * dt * ax3);
-      const up9 = y2 + dt * (dy3 + 0.5 * dt * ay2);
-      if (next >= range || up9 < 0) {
-        if (samples2) samples2.push(hit[0] + next * fx2, up9, hit[2] + next * fz);
-        return next < range ? -1 : y2 + (up9 - y2) * (range - x2) / (next - x2);
+      const up10 = y2 + dt * (dy3 + 0.5 * dt * ay2);
+      if (next >= range || up10 < 0) {
+        if (samples2) samples2.push(hit[0] + next * fx2, up10, hit[2] + next * fz);
+        return next < range ? -1 : y2 + (up10 - y2) * (range - x2) / (next - x2);
       }
       x2 = next;
-      y2 = up9;
+      y2 = up10;
       dx3 += ax3 * dt;
       dy3 += ay2 * dt;
     }
@@ -76464,7 +79650,7 @@ void main(){
   }
   var eye = new C();
   var target = new C();
-  var east7 = -sa3 * fx2 + ca3 * fz;
+  var east8 = -sa3 * fx2 + ca3 * fz;
   var north6 = ca3 * fx2 + sa3 * fz;
   function ready(t, span11) {
     return t <= 0 ? 0 : t < span11 ? 0.5 * t * t / span11 : t - 0.5 * span11;
@@ -76480,8 +79666,8 @@ void main(){
     const turn3 = smoothstep(0.08, 0.879, u);
     const side4 = 1.16 + 3.185 * Math.sin(Math.PI * u) - 0.484 * turn3;
     const trailing = 4.572 - 4.048 * turn3;
-    const x2 = plate2[0] - sa3 * eye.x + ca3 * eye.z - east7 * trailing + north6 * side4;
-    const z = plate2[1] - ca3 * eye.x - sa3 * eye.z + north6 * trailing + east7 * side4;
+    const x2 = plate2[0] - sa3 * eye.x + ca3 * eye.z - east8 * trailing + north6 * side4;
+    const z = plate2[1] - ca3 * eye.x - sa3 * eye.z + north6 * trailing + east8 * side4;
     const h = eye.y + 1.684 - 1.76 * turn3;
     const lead3 = ready(t + 0.103, 0.206);
     ballAt(lead3, target);
@@ -76512,8 +79698,8 @@ void main(){
   }
 
   // src/fenway_rows.js
-  function readSeats(geometry, use) {
-    const { position: p, aStyle: style2, uv: uv2 } = geometry.attributes;
+  function readSeats(geometry2, use) {
+    const { position: p, aStyle: style2, uv: uv2 } = geometry2.attributes;
     const s31 = style2.array, c3 = p.array, t = uv2.array;
     let row = 0, nominal = 0;
     for (let j = 0; j < p.count; j++) {
@@ -76616,22 +79802,22 @@ void main(){
   var skin2 = faces.map(packed);
   var hatsRGB = hats.map(packed);
   var select = (a2, u) => a2[Math.floor(a2.length * u)];
-  function spectators(geometry, cheap = false) {
+  function spectators(geometry2, cheap = false) {
     const groups = /* @__PURE__ */ new Map();
     let count = 0;
-    const cells = /* @__PURE__ */ new Map();
+    const cells2 = /* @__PURE__ */ new Map();
     function admit(x2, y2, z) {
       const f3 = 0.46, g = 0.37;
       const i = Math.floor(x2 / f3), j = Math.floor(y2 / g), k = Math.floor(z / f3);
       const cell7 = (i + 512) * 2097152 + (j + 512) * 1024 + k + 512;
       for (let a2 = -1; a2 <= 1; a2++) for (let b3 = -1; b3 <= 1; b3++) for (let d2 = -1; d2 <= 1; d2++) {
-        const m2 = cells.get(cell7 + a2 * 2097152 + b3 * 1024 + d2);
+        const m2 = cells2.get(cell7 + a2 * 2097152 + b3 * 1024 + d2);
         if (m2 && Math.abs(y2 - m2[1]) < g && (x2 - m2[0]) ** 2 + (z - m2[2]) ** 2 < f3 * f3) return false;
       }
-      cells.set(cell7, [x2, y2, z]);
+      cells2.set(cell7, [x2, y2, z]);
       return true;
     }
-    const result2 = readSeats(geometry, (x2, y2, z, fx3, fz2, row, i, section5, pitch2) => {
+    const result2 = readSeats(geometry2, (x2, y2, z, fx3, fz2, row, i, section5, pitch2) => {
       if (row === bleacher.row && i === bleacher.i) return;
       const h = hash2(62911 + row, Math.floor((i + row % 3) / 3));
       if (h < 0.061 + 0.013 * section5 || hash2(row * 17, i + 37) < (cheap ? 0.206 : 0.081)) return;
@@ -76868,9 +80054,9 @@ void main(){
       c3.textBaseline = "alphabetic";
       c3.lineJoin = "round";
       const size4 = c3.measureText(text3);
-      const up9 = size4.actualBoundingBoxAscent || 109, down = size4.actualBoundingBoxDescent || 0;
-      c3.scale(w / size4.width, h / (up9 + down));
-      c3.translate(0, (up9 - down) / 2);
+      const up10 = size4.actualBoundingBoxAscent || 109, down = size4.actualBoundingBoxDescent || 0;
+      c3.scale(w / size4.width, h / (up10 + down));
+      c3.translate(0, (up10 - down) / 2);
       c3.strokeStyle = "#0000ff";
       c3.lineWidth = 14;
       c3.strokeText(text3, 0, 0);
@@ -77299,10 +80485,10 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           -Math.sin(this.turn) * s31 * 0.956 - Math.cos(this.turn) * 0.456
         );
         if (throwing && j === 0) {
-          const up9 = ease4(-1.401, -0.893, t), whip = ease4(-0.611, -0.357, t);
+          const up10 = ease4(-1.401, -0.893, t), whip = ease4(-0.611, -0.357, t);
           const fall = ease4(-0.398, -0.191, t);
           this.hint.lerp(
-            this.throwAt.set(0.744, -0.489 + 0.71 * up9 - 0.916 * fall, -0.793 + 1.144 * whip),
+            this.throwAt.set(0.744, -0.489 + 0.71 * up10 - 0.916 * fall, -0.793 + 1.144 * whip),
             clock(t, -1.73, -1.318, -0.114, 0.613)
           );
         }
@@ -77329,9 +80515,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       if (lift) {
         this.grip.lerp(this.v.set(1.369, 1.131, 0.138), lift);
         this.grip.lerp(this.v.set(0.438, 1.368, -0.02), restart);
-        const up9 = 0.996 * lift + 0.184 * restart;
+        const up10 = 0.996 * lift + 0.184 * restart;
         const a2 = 1.783 + 0.354 * lift + 0.307 * restart;
-        this.barrel.set(Math.sin(a2) * Math.cos(up9), Math.sin(up9), Math.cos(a2) * Math.cos(up9));
+        this.barrel.set(Math.sin(a2) * Math.cos(up10), Math.sin(up10), Math.cos(a2) * Math.cos(up10));
         if (restart) {
           swing(-3, this.v, this.end);
           this.barrel.lerp(this.end, restart).normalize();
@@ -77363,8 +80549,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         if (transit) {
           const p = (travel3.cycles + 0.5 * j) % 1, hold2 = travel3.back ? 0.483 : contact;
           const flight2 = clamp2((p - hold2) / (1 - hold2), 0, 1);
-          const up9 = Math.sin(flight2 * pi2);
-          const height2 = up9 * (travel3.back ? 0.112 : 0.251 + 0.054 * Math.cos(pi2 * flight2));
+          const up10 = Math.sin(flight2 * pi2);
+          const height2 = up10 * (travel3.back ? 0.112 : 0.251 + 0.054 * Math.cos(pi2 * flight2));
           const phase = (0.5 * hold2 - p + flight2 * flight2 * (3 - 2 * flight2 - 0.366 * (1 - flight2) ** 2)) * strideLength;
           const u = clamp2((travel3.m + running3 * phase) / travel3.distance, 0, 1);
           const q = travel3.path.getPointAt(u, this.stepPoint);
@@ -77378,7 +80564,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           foot2.lerp(q, weight3);
           if (turn3 > 0) foot2.y += 0.118 * Math.sin(turn3 * pi2);
           this.bearing[j] = arc(this.bearing[j], angle5 + side4 * (0.045 + 0.139 * kneel), weight3);
-          this.pitch[j] = blend(pitch2, running3 * up9 * (travel3.back ? 0.456 : 0.737 + 0.486 * Math.cos(flight2 * pi2)), weight3);
+          this.pitch[j] = blend(pitch2, running3 * up10 * (travel3.back ? 0.456 : 0.737 + 0.486 * Math.cos(flight2 * pi2)), weight3);
         }
       }
       const crossed = Math.sin(theta + 0.42) * running3;
@@ -77489,7 +80675,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       for (let j = 0; j < 2; j++) {
         const s31 = j ? 1 : -1;
         const catchPose = role === "catcher" && j === 1;
-        const reach3 = catchPose ? 0.391 : close ? 0.224 : 0.284;
+        const reach4 = catchPose ? 0.391 : close ? 0.224 : 0.284;
         const out = catchPose ? 0.154 : s31 * (0.203 - 0.048 * bend2);
         relative(
           this.hands[j],
@@ -77497,7 +80683,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           angle4,
           out,
           catchPose ? 0.264 : 0.026 + 0.049 * bend2 + 0.063 * idle2,
-          reach3 + 0.077 * bend2 + 0.139 * alert
+          reach4 + 0.077 * bend2 + 0.139 * alert
         );
         this.aim[j] = angle4 - 0.199 * s31;
       }
@@ -77506,7 +80692,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     fan(t) {
       const d2 = t - drive2().end;
       const rise = clock(d2, -1.397, -0.304, 3.218, 4.739);
-      const reach3 = clock(d2, -0.663, -0.06, 0.022, 0.731);
+      const reach4 = clock(d2, -0.663, -0.06, 0.022, 0.731);
       const wave = clock(d2, 0.51, 1.274, 2.946, 3.399);
       const yaw = fanAngle;
       const sway = 0.033 * Math.sin(4 * pi2 * t / duration);
@@ -77523,7 +80709,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         turn3,
         0.133 - 0.171 * rise,
         0.043 * wave,
-        yaw - 0.216 + 0.139 * reach3,
+        yaw - 0.216 + 0.139 * reach4,
         0.059 + sway - 0.535 * clock(d2, -2.49, -1.36, 0.012, 0.612)
       );
       relative(this.hands[0], this.hip, turn3, -0.197, 0.079 + 0.752 * wave, 0.354 - 0.142 * wave);
@@ -77533,7 +80719,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       this.joint(JOINT2.hand + 6, null, this.base.set(0, 0, 0), yaw, -0.163, -0.213, this.scale);
       this.v.set(0, 0.087, 0.079).applyMatrix4(this.m[JOINT2.hand + 6]);
       ballAt(drive2().end, this.end).sub(this.v);
-      this.hands[1].lerp(this.end, reach3);
+      this.hands[1].lerp(this.end, reach4);
       this.finish(t);
     }
     solve(i, t) {
@@ -77569,8 +80755,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   var hair3 = ["#312925", "#2e2523", "#683521", "#1e1a19", "#4b382b", "#211f20", "#99865a"];
   function kit(role, i) {
     const official = role === "plate", home = role === "hitter" || role === "deck";
-    const midnight = "#132438", white12 = "#f5eee1", red9 = "#aa202b", black14 = "#232124";
-    const jersey = role === "fan" ? "#b22137" : official ? "#29333b" : home ? white12 : "#264578";
+    const midnight = "#132438", white13 = "#f5eee1", red9 = "#aa202b", black14 = "#232124";
+    const jersey = role === "fan" ? "#b22137" : official ? "#29333b" : home ? white13 : "#264578";
     const trim4 = official ? "#9ab5c3" : home ? red9 : "#f1e7d6";
     const pants = role === "fan" ? "#405a74" : official ? "#434852" : home ? "#e9e9e5" : "#adb7be";
     const face4 = faces2[i % faces2.length], lock = hair3[i * 3 % hair3.length];
@@ -77579,7 +80765,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       trim4,
       pants,
       home ? "#8e2633" : black14,
-      official ? black14 : white12,
+      official ? black14 : white13,
       midnight,
       face4,
       lock,
@@ -77880,9 +81066,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   // src/boston_blocks.js
   function openBlocks(buffer, url = vurl) {
     const d2 = new DataView(buffer);
-    let at6 = 4 + d2.getUint32(0, true);
-    if (at6 < 6 || at6 > buffer.byteLength || at6 % 2) throw Error("Boston header length");
-    const { version, maps, sections, points: points2 } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, at6 - 4)));
+    let at8 = 4 + d2.getUint32(0, true);
+    if (at8 < 6 || at8 > buffer.byteLength || at8 % 2) throw Error("Boston header length");
+    const { version, maps, sections, points: points2 } = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, at8 - 4)));
     if (version !== 1 || !points2.length || !sections.length) throw Error("Boston packet header");
     for (const file of ["r2/18_10.png", "b3/18_10.png", "landmarks.json", "skyline.png"]) {
       if (!maps[file] || !url("data/" + file).endsWith("?h=" + maps[file])) throw Error("Boston map mismatch");
@@ -77891,10 +81077,10 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     for (const [slot3, record2] of sections.entries()) {
       record2.slot = slot3 & 7;
       const { x: x2, y: y2, vertices, faces: faces3 } = record2;
-      const v2 = new Int16Array(buffer, at6, vertices * 3);
-      at6 += vertices * 6;
-      const index4 = new Uint16Array(buffer, at6, faces3 * 3);
-      at6 += faces3 * 6;
+      const v2 = new Int16Array(buffer, at8, vertices * 3);
+      at8 += vertices * 6;
+      const index4 = new Uint16Array(buffer, at8, faces3 * 3);
+      at8 += faces3 * 6;
       if (record2.agreement < 0.78 || !index4.every((k) => k < vertices)) throw Error("Boston triangle mismatch");
       const i = Math.floor((x2 - 215500) / 1024), j = Math.floor((y2 - 126e3) / 1024);
       const key8 = i + "_" + j;
@@ -77906,7 +81092,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       group.list.push({ record: record2, v: v2, index: index4 });
       group.n += faces3 * 3;
     }
-    if (at6 !== buffer.byteLength) throw Error("Boston packet length");
+    if (at8 !== buffer.byteLength) throw Error("Boston packet length");
     const { bytes: bytes2, n: n6, dropped } = packOrigins(points2);
     if (dropped) throw Error("Overcrowded city cell");
     return { groups: [...groups.values()], points: points2, bytes: bytes2, n: n6 };
@@ -78344,26 +81530,26 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     municipalGroup(m2, site2);
     return m2.geometry();
   }
-  var W2 = 256;
-  var H = 192;
-  var west4 = x - 2 * W2;
-  var south5 = y - 2 * H;
+  var W3 = 256;
+  var H2 = 192;
+  var west4 = x - 2 * W3;
+  var south5 = y - 2 * H2;
   var rgb332 = (c3) => c3 ? c3 >> 8 & 224 | c3 >> 6 & 28 | c3 >> 3 & 3 : 0;
   function localBlocks(world2, r) {
-    const bytes2 = new Uint8Array(W2 * H * 6);
-    for (let j = 0; j < H; j += 4) for (let i = 0; i < W2; i += 4) {
+    const bytes2 = new Uint8Array(W3 * H2 * 6);
+    for (let j = 0; j < H2; j += 4) for (let i = 0; i < W3; i += 4) {
       const a2 = west4 + 4 * i + 8, b3 = south5 + 4 * j + 8;
       const water4 = world2.sdfAt(a2, b3) <= 0;
       const z = Math.max(0, Math.round(water4 ? world2.levelAt(a2, b3) : world2.baseH(a2, b3)));
       for (let t = j; t < j + 4; t++) for (let s31 = i; s31 < i + 4; s31++) {
-        const o = (t * W2 + s31) * 4;
+        const o = (t * W3 + s31) * 4;
         bytes2[o] = z;
         bytes2[o + 1] = water4 ? 0 : 16;
       }
     }
-    function paint7(f3, height2, kind, wall3, roof2) {
+    function paint8(f3, height2, kind, wall3, roof2) {
       const p = f3.pts;
-      let left2 = W2, bottom2 = H, right2 = 0, top5 = 0;
+      let left2 = W3, bottom2 = H2, right2 = 0, top5 = 0;
       for (let i = 0; i < f3.n; i++) {
         const col = Math.floor((p[2 * i] - west4) / 4), row = Math.floor((p[2 * i + 1] - south5) / 4);
         left2 = Math.min(col, left2);
@@ -78372,9 +81558,9 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         top5 = Math.max(row, top5);
       }
       height2 = Math.max(0, Math.min(255, Math.round(height2)));
-      for (let j = Math.max(0, bottom2); j <= Math.min(top5, H - 1); j++)
-        for (let i = Math.max(0, left2); i <= Math.min(right2, W2 - 1); i++) {
-          const o = (j * W2 + i) * 4;
+      for (let j = Math.max(0, bottom2); j <= Math.min(top5, H2 - 1); j++)
+        for (let i = Math.max(0, left2); i <= Math.min(right2, W3 - 1); i++) {
+          const o = (j * W3 + i) * 4;
           if (height2 <= bytes2[o] || !pointInFootprint(f3, west4 + i * 4 + 2, south5 + j * 4 + 2)) continue;
           bytes2[o] = height2;
           bytes2[o + 1] = kind;
@@ -78384,39 +81570,39 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     }
     const inc = RS5 / r.cells;
     for (let j = 0; j < r.cells; j++) {
-      if (r.y0 + (j + 1) * inc < south5 - 150 || r.y0 + j * inc > south5 + 4 * H + 150) continue;
+      if (r.y0 + (j + 1) * inc < south5 - 150 || r.y0 + j * inc > south5 + 4 * H2 + 150) continue;
       for (let i = 0; i < r.cells; i++) {
-        if (r.x0 + (i + 1) * inc < west4 - 150 || r.x0 + i * inc > west4 + 4 * W2 + 150) continue;
+        if (r.x0 + (i + 1) * inc < west4 - 150 || r.x0 + i * inc > west4 + 4 * W3 + 150) continue;
         const b3 = cellBuildings(r, i, j);
         if (!b3) continue;
         for (let k = 0; k < b3.length; k += 16) {
           const q = b3[k + 14], a2 = b3[k], v2 = b3[k + 1];
-          if (q === id3 || b3[k + 5] < 2 || Math.abs(a2 - x) > 2 * W2 + 128 || Math.abs(v2 - y) > 2 * H + 128) continue;
+          if (q === id3 || b3[k + 5] < 2 || Math.abs(a2 - x) > 2 * W3 + 128 || Math.abs(v2 - y) > 2 * H2 + 128) continue;
           const f3 = footprintPolygon(r, b3, k);
           if (!f3) continue;
           if (q === 23981 || q === 23997) {
-            paint7(f3, 42, 32 + (q === 23981 ? 5 : 6), 218, 109);
+            paint8(f3, 42, 32 + (q === 23981 ? 5 : 6), 218, 109);
             continue;
           }
           const kind = b3[k + 12] === 3 ? 5 : b3[k + 12] === 1 ? 3 : 2;
-          paint7(f3, world2.baseH(a2, v2) + b3[k + 5], 16 * kind, rgb332(r.wall?.[q]), rgb332(r.roof?.[q]));
+          paint8(f3, world2.baseH(a2, v2) + b3[k + 5], 16 * kind, rgb332(r.wall?.[q]), rgb332(r.roof?.[q]));
         }
       }
     }
     for (const [ring, h, slot3] of monarchProfiles) {
       const pts = ring.flatMap(([a2, b3]) => [a2 + x, b3 + y]);
-      paint7({ pts, n: ring.length }, site2.base + h, 5 * 16 + slot3, 0, 0);
+      paint8({ pts, n: ring.length }, site2.base + h, 5 * 16 + slot3, 0, 0);
     }
     const dial4 = rectangle(89833.2, 98471.6, 10.9, 10.9, angle3);
-    paint7({ pts: dial4.flat(), n: dial4.length }, 103.83, 32, 218, 109);
+    paint8({ pts: dial4.flat(), n: dial4.length }, 103.83, 32, 218, 109);
     let source = 0;
     for (let d2 = 1; d2 <= 6; d2++) {
-      const start2 = W2 * H + W2 - (W2 >> d2 - 1), w = W2 >> d2, h = H >> d2;
+      const start2 = W3 * H2 + W3 - (W3 >> d2 - 1), w = W3 >> d2, h = H2 >> d2;
       for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-        const o = (source + (j * W2 + i) * 2) * 4;
+        const o = (source + (j * W3 + i) * 2) * 4;
         let best = o;
-        for (const q of [o + 4, o + W2 * 4, o + W2 * 4 + 4]) if (bytes2[q] > bytes2[best]) best = q;
-        const dst = (start2 + j * W2 + i) * 4;
+        for (const q of [o + 4, o + W3 * 4, o + W3 * 4 + 4]) if (bytes2[q] > bytes2[best]) best = q;
+        const dst = (start2 + j * W3 + i) * 4;
         for (let a2 = 0; a2 < 4; a2++) bytes2[dst + a2] = bytes2[best + a2];
       }
       source = start2;
@@ -78428,15 +81614,15 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
     if (!r?.b || r.nBld <= id3) return null;
     const o = id3 * 12, b3 = r.b;
     if (Math.abs(r.x0 + (b3[o] + b3[o + 1] * 256) * 0.2 - coarseX) > 0.03 || Math.abs(r.y0 + (b3[o + 2] + b3[o + 3] * 256) * 0.2 - coarseY) > 0.03 || b3[o + 4] !== 120 || b3[o + 5] !== 181 || b3[o + 6] !== 197) return null;
-    for (const [record2, at6, w, d2] of [[23981, 1, 125, 97], [23997, 3, 121, 97]]) {
-      const [u, v2] = civicOrigins[at6], p = record2 * 12;
+    for (const [record2, at8, w, d2] of [[23981, 1, 125, 97], [23997, 3, 121, 97]]) {
+      const [u, v2] = civicOrigins[at8], p = record2 * 12;
       if (Math.abs(r.x0 + (b3[p] + b3[p + 1] * 256) * 0.2 - u) > 0.03 || Math.abs(r.y0 + (b3[p + 2] + b3[p + 3] * 256) * 0.2 - v2) > 0.03 || b3[p + 4] !== w || b3[p + 5] !== d2) return null;
     }
     return r;
   }
   function makeMonarch(game2, reg) {
     const field2 = game2.clouds?.U;
-    const texture = new an(localBlocks(game2.world, reg), W2, H + H / 2);
+    const texture = new an(localBlocks(game2.world, reg), W3, H2 + H2 / 2);
     texture.needsUpdate = true;
     const material2 = new Rn({
       vertexShader: BOSTON_VS,
@@ -79007,8 +82193,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         }
         U.uHistoric.value = placeHistoric(this.historic, camC, central2) | placeCopley(this.copleyFine, this.copley, camC, central2) | placeNorth(this.north, camC, central2) | updateCourt(this, camC, day);
         const winter = U.uWinter?.value ?? 0;
-        flowering(this.copleyFine[0], x2, y2, g.camMap[2], winter);
-        flowering(this.north[0], x2, y2, g.camMap[2], winter);
+        flowering2(this.copleyFine[0], x2, y2, g.camMap[2], winter);
+        flowering2(this.north[0], x2, y2, g.camMap[2], winter);
         outdoorSeason(this.copleyFine[0], winter, U.uWet?.value ?? 0);
         outdoorSeason(this.copley[0], winter, U.uWet?.value ?? 0);
       }
@@ -79028,8 +82214,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       this.ballgame?.update(playing);
     }
     place(camC, enabled, list2) {
-      for (const { mesh, p, reach: reach3 } of list2) {
-        mesh.visible = enabled && (!reach3 || (p[0] - camC[0]) ** 2 + (p[1] - camC[1]) ** 2 + (p[2] - camC[2]) ** 2 < reach3 * reach3);
+      for (const { mesh, p, reach: reach4 } of list2) {
+        mesh.visible = enabled && (!reach4 || (p[0] - camC[0]) ** 2 + (p[1] - camC[1]) ** 2 + (p[2] - camC[2]) ** 2 < reach4 * reach4);
         if (mesh.visible) {
           mesh.matrix.setPosition(p[0] - camC[0], p[1] - camC[1], p[2] - camC[2]);
           mesh.matrixWorld.copy(mesh.matrix);
@@ -79039,8 +82225,8 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   };
 
   // src/coast.js
-  function seaPieces(world2, W5, i) {
-    const ax3 = W5.X[i], ay2 = W5.Y[i], bx2 = W5.X[i + 1], by2 = W5.Y[i + 1], len2 = Math.hypot(bx2 - ax3, by2 - ay2);
+  function seaPieces(world2, W6, i) {
+    const ax3 = W6.X[i], ay2 = W6.Y[i], bx2 = W6.X[i + 1], by2 = W6.Y[i + 1], len2 = Math.hypot(bx2 - ax3, by2 - ay2);
     const n6 = Math.max(2, Math.ceil(len2 / 1.5)), out = [];
     let k02 = -1;
     for (let k = 0; k <= n6 + 1; k++) {
@@ -79061,7 +82247,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
   // src/square.js
   function squareModel(lm2) {
     const p = [], n6 = [], c3 = [];
-    const stone3 = [0.34, 0.318, 0.281], white12 = [0.53, 0.499, 0.46], edge9 = [0.205, 0.199, 0.183], bronze5 = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron9 = [0.013, 0.017, 0.018], slate3 = [0.032, 0.036, 0.041];
+    const stone3 = [0.34, 0.318, 0.281], white13 = [0.53, 0.499, 0.46], edge9 = [0.205, 0.199, 0.183], bronze5 = [0.048, 0.076, 0.061], patina = [0.086, 0.134, 0.107], iron9 = [0.013, 0.017, 0.018], slate3 = [0.032, 0.036, 0.041];
     function add8(g2, x2, y2, z, col, ry2 = 0, rz = 0) {
       g2.rotateZ(rz);
       g2.rotateY(ry2);
@@ -79115,16 +82301,16 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       for (const [y2, w, h, col] of [
         [-0.19, 4.98, 0.92, edge9],
         [0.39, 4.56, 0.25, stone3],
-        [0.625, 4.09, 0.22, white12],
+        [0.625, 4.09, 0.22, white13],
         [1.42, 3.39, 1.38, stone3],
-        [2.19, 3.56, 0.18, white12],
+        [2.19, 3.56, 0.18, white13],
         [2.38, 2.95, 0.21, edge9],
         [2.92, 2.32, 0.94, stone3],
-        [3.48, 2.48, 0.19, white12],
+        [3.48, 2.48, 0.19, white13],
         [3.68, 2.11, 0.21, edge9],
-        [3.9, 1.94, 0.24, white12],
+        [3.9, 1.94, 0.24, white13],
         [9.57, 1.62, 0.16, stone3],
-        [9.725, 1.84, 0.15, white12],
+        [9.725, 1.84, 0.15, white13],
         [9.86, 1.58, 0.12, edge9],
         [9.96, 1.46, 0.09, stone3]
       ]) box4(0, y2, 0, w, h, w, col, front5);
@@ -79132,7 +82318,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       for (let j = 0; j < 4; j++) {
         const a2 = front5 + j * Math.PI / 2, b3 = a2 + Math.PI / 4, x2 = 2.15 * Math.sin(b3), z = 2.15 * Math.cos(b3);
         box4(x2, 1.52, z, 0.99, 1.84, 0.99, stone3, front5);
-        box4(x2, 2.425, z, 1.13, 0.19, 1.13, white12, front5);
+        box4(x2, 2.425, z, 1.13, 0.19, 1.13, white13, front5);
         statue(x2, 2.52, z, b3, j + 1);
         box4(1.7 * Math.sin(a2), 1.41, 1.7 * Math.cos(a2), 1.65, 1.06, 0.064, bronze5, a2);
         box4(1.74 * Math.sin(a2), 1.82, 1.74 * Math.cos(a2), 1.3, 0.035, 0.017, patina, a2);
@@ -79143,7 +82329,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
           0.136,
           0.39,
           0.2,
-          white12,
+          white13,
           a2
         );
       }
@@ -79159,7 +82345,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       for (let i = 0; i < 32; i++) {
         const a2 = a02 + Math.PI * ((i + 0.5) / 32 - 0.5), x2 = 6.78 * Math.sin(a2), z = 6.78 * Math.cos(a2);
         box4(x2, 0.24, z, 0.675, 1.21, 0.4, edge9, a2);
-        box4(x2, 0.89, z, 0.69, 0.13, 0.48, white12, a2);
+        box4(x2, 0.89, z, 0.69, 0.13, 0.48, white13, a2);
       }
       for (let j = -3; j <= 3; j++) {
         const a2 = a02 + j * 0.423, x2 = 5.11 * Math.sin(a2), z = 5.11 * Math.cos(a2);
@@ -79167,7 +82353,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
         box4(x2, 0.76, z, 1.18, 1.08, 0.35, j === 2 ? slate3 : stone3, a2);
         box4(x2, 0.91, z, 1.01, 0.56, 0.377, bronze5, a2);
         if (!j) {
-          box4(x2, 1.42, z, 1.29, 0.28, 0.76, white12, a2);
+          box4(x2, 1.42, z, 1.29, 0.28, 0.76, white13, a2);
           statue(x2, 1.56, z, a2 + Math.PI, 2);
         }
       }
@@ -79762,13 +82948,13 @@ void main(){
       const s31 = this.cockpit, p = s31.posture;
       const drift = this.direction.distanceToSquared(l);
       if (drift > 4e-4) return true;
-      let move = Math.abs(s31.wheel - this.pose[0]) / tolerance[0];
+      let move3 = Math.abs(s31.wheel - this.pose[0]) / tolerance[0];
       if (s31.driver) {
         for (let i = 1; i < tolerance.length; i++) {
-          move = Math.max(move, Math.abs(p[i] - this.pose[i]) / tolerance[i]);
+          move3 = Math.max(move3, Math.abs(p[i] - this.pose[i]) / tolerance[i]);
         }
-      } else move = Math.max(move, Math.abs(s31.uniforms.uPedals.value.z - this.pose[8]) / tolerance[8]);
-      return move > 9 || (drift > 3e-6 || move > 1) && t - this.last > 0.045;
+      } else move3 = Math.max(move3, Math.abs(s31.uniforms.uPedals.value.z - this.pose[8]) / tolerance[8]);
+      return move3 > 9 || (drift > 3e-6 || move3 > 1) && t - this.last > 0.045;
     }
     draw(g) {
       const s31 = this.cockpit, u = s31.uniforms, pixel = u.uCabPixel.value;
@@ -79876,10 +83062,10 @@ void main(){
     const t = Math.max(0, Math.min(1, (x2 - a2) / (b3 - a2)));
     return t * t * (3 - 2 * t);
   };
-  var plus = (a2, b3, s31 = 1) => [a2[0] + s31 * b3[0], a2[1] + s31 * b3[1], a2[2] + s31 * b3[2]];
+  var plus2 = (a2, b3, s31 = 1) => [a2[0] + s31 * b3[0], a2[1] + s31 * b3[1], a2[2] + s31 * b3[2]];
   var mix7 = (a2, b3, s31) => [lerp2(a2[0], b3[0], s31), lerp2(a2[1], b3[1], s31), lerp2(a2[2], b3[2], s31)];
   var dot4 = (a2, b3) => a2[0] * b3[0] + a2[1] * b3[1] + a2[2] * b3[2];
-  var cross6 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var cross8 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
   var unit5 = (a2) => {
     const l = Math.hypot(...a2) || 1;
     return [a2[0] / l, a2[1] / l, a2[2] / l];
@@ -79887,14 +83073,14 @@ void main(){
   var X = [1, 0, 0];
   var Y2 = [0, 1, 0];
   var Z = [0, 0, 1];
-  var polar3 = (x2, y2, r, a2, z) => [x2 + r * Math.sin(a2), y2 + r * Math.cos(a2), z];
+  var polar4 = (x2, y2, r, a2, z) => [x2 + r * Math.sin(a2), y2 + r * Math.cos(a2), z];
   var rgb2 = (c3) => [(c3 >> 16 & 255) / 255, (c3 >> 8 & 255) / 255, (c3 & 255) / 255];
   var dye3 = (c3, w) => rgb2(c3).map((x2) => w * x2);
-  function transform(p, U = X, V12 = Y2, W5 = Z) {
+  function transform(p, U = X, V14 = Y2, W6 = Z) {
     return (x2, y2, z) => [
-      p[0] + x2 * U[0] + y2 * V12[0] + z * W5[0],
-      p[1] + x2 * U[1] + y2 * V12[1] + z * W5[1],
-      p[2] + x2 * U[2] + y2 * V12[2] + z * W5[2]
+      p[0] + x2 * U[0] + y2 * V14[0] + z * W6[0],
+      p[1] + x2 * U[1] + y2 * V14[1] + z * W6[1],
+      p[2] + x2 * U[2] + y2 * V14[2] + z * W6[2]
     ];
   }
   function rounded(u, w, h, r = 0, k = 3) {
@@ -79940,13 +83126,13 @@ void main(){
       this.control.push(u, v2, this.moving);
     }
     patch(nx3, ny2, point7, color, finish2 = F2.grain, coord = null) {
-      const at6 = this.pos.length / 3;
+      const at8 = this.pos.length / 3;
       for (let y2 = 0; y2 <= ny2; y2++) for (let x2 = 0; x2 <= nx3; x2++) {
         const u = x2 / nx3, v2 = y2 / ny2, p = point7(u, v2), c3 = typeof color === "function" ? color(u, v2, p) : color;
         const uv2 = coord ? coord(u, v2, p) : [u, v2];
         this.vertex(p, c3, finish2, uv2[0], uv2[1]);
         if (x2 && y2) {
-          const i = at6 + y2 * (nx3 + 1) + x2;
+          const i = at8 + y2 * (nx3 + 1) + x2;
           this.indices.push(i - nx3 - 2, i - nx3 - 1, i, i - nx3 - 2, i, i - 1);
         }
       }
@@ -79989,20 +83175,20 @@ void main(){
     // actual arc length so stitches never stretch on the outer corners.
     cord(path2, r, color, finish2 = F2.grain, n6 = 6, guide = null, aspect2 = 1) {
       const side4 = [], lift = [], run = [0], m2 = path2.length - 1;
-      let up9 = guide;
+      let up10 = guide;
       for (let j = 0; j <= m2; j++) {
         const a2 = path2[j === 0 ? 0 : j - 1], b3 = path2[Math.min(m2, j + 1)];
-        const d2 = unit5(plus(b3, a2, -1));
-        if (!up9 || Math.abs(dot4(up9, d2)) > 0.97) up9 = Math.abs(d2[1]) < 0.85 ? Y2 : Z;
-        side4.push(unit5(cross6(up9, d2)));
-        up9 = unit5(cross6(d2, side4[j]));
-        lift.push(up9);
-        if (j) run.push(run[j - 1] + Math.hypot(...plus(path2[j], a2, -1)));
+        const d2 = unit5(plus2(b3, a2, -1));
+        if (!up10 || Math.abs(dot4(up10, d2)) > 0.97) up10 = Math.abs(d2[1]) < 0.85 ? Y2 : Z;
+        side4.push(unit5(cross8(up10, d2)));
+        up10 = unit5(cross8(d2, side4[j]));
+        lift.push(up10);
+        if (j) run.push(run[j - 1] + Math.hypot(...plus2(path2[j], a2, -1)));
       }
       const index4 = (v2) => Math.round(v2 * m2);
       this.patch(n6, m2, (u, v2) => {
         const j = index4(v2), w = Array.isArray(r) ? r[j] : r;
-        return plus(plus(path2[j], side4[j], w * Math.cos(u * TAU8)), lift[j], aspect2 * w * Math.sin(u * TAU8));
+        return plus2(plus2(path2[j], side4[j], w * Math.cos(u * TAU8)), lift[j], aspect2 * w * Math.sin(u * TAU8));
       }, color, finish2, (u, v2) => [run[index4(v2)], u]);
     }
     seam(steps3, path2, c3 = P3.stitch, r = 115e-5) {
@@ -80010,7 +83196,7 @@ void main(){
     }
     // Turned parts with a per-ring radius and depth, on the local Z axis.
     turn(x2, y2, rows7, c3, f3 = F2.alloy, n6 = 24) {
-      this.profile(n6, rows7, (u, r, z) => polar3(x2, y2, r, TAU8 * u, z), c3, f3);
+      this.profile(n6, rows7, (u, r, z) => polar4(x2, y2, r, TAU8 * u, z), c3, f3);
     }
     // Published in one opaque batch. Colours are encoded sRGB bytes.
     geometry() {
@@ -80079,16 +83265,16 @@ void main(){
     }
     return Math.max(0.23, v2);
   }
-  function cabinShade(geometry) {
-    const { position: p, aMark: m2, aStock: s31 } = geometry.attributes;
+  function cabinShade(geometry2) {
+    const { position: p, aMark: m2, aStock: s31 } = geometry2.attributes;
     const values = new Uint8Array(p.count);
     for (let i = 0; i < p.count; i++) {
       const f3 = s31.getW(i);
       const lit3 = f3 === F2.label || f3 === F2.screen || f3 === F2.mirror || f3 === F2.lamp || f3 === F2.red;
       values[i] = lit3 || m2.getZ(i) !== 0 ? 255 : Math.round(255 * visibility(p.getX(i), p.getY(i), p.getZ(i)));
     }
-    geometry.setAttribute("aPocket", new lh(values, 1, true));
-    return geometry;
+    geometry2.setAttribute("aPocket", new lh(values, 1, true));
+    return geometry2;
   }
 
   // src/cabin_driver.js
@@ -80119,18 +83305,18 @@ void main(){
     soft3(b3, [0.023, 6e-3, 0.015], [0.025, 0.042, 0.023], leather3);
     soft3(b3, [0.019, 5e-3, 0.037], [0.034, 0.042, 0.027], glove);
     for (let i = 0; i < 4; i++) {
-      const t = i / 3, at6 = -0.031 + 0.021 * t * 3, r = 0.0113 - 14e-4 * t;
+      const t = i / 3, at8 = -0.031 + 0.021 * t * 3, r = 0.0113 - 14e-4 * t;
       const ring = (u, v2, d2 = 0) => {
         const a2 = TAU8 * u, s31 = lerp2(1.12, -2.524 + 0.166 * t, v2);
         const pad3 = 0.0283 + 6e-3 * bell2((v2 - 0.072) / 0.17);
         const x2 = Math.cos(s31), z = Math.sin(s31);
         const tip = 1 - 0.74 * step7(0.907, 1, v2);
         const f3 = (r * tip + d2) * (1 + 0.094 * bell2((v2 - 0.298) / 0.127) + 0.05 * bell2((v2 - 0.681) / 0.093));
-        return [x2 * (pad3 + f3 * Math.cos(a2)) + 0.012 * step7(0.247, 0, v2), at6 + 5e-3 * step7(0.61, 0, v2) + f3 * Math.sin(a2), z * (pad3 + f3 * Math.cos(a2))];
+        return [x2 * (pad3 + f3 * Math.cos(a2)) + 0.012 * step7(0.247, 0, v2), at8 + 5e-3 * step7(0.61, 0, v2) + f3 * Math.sin(a2), z * (pad3 + f3 * Math.cos(a2))];
       };
       b3.patch(10, 15, ring, (u, v2) => dye3(i === 0 ? leather3 : glove, 1 + 0.112 * Math.cos(TAU8 * u)), F2.hide);
       b3.cord(line3(11, (k) => ring(0.162, k * 0.87, 7e-4)), 76e-5, seam2, F2.hide, 4);
-      soft3(b3, [0.036, at6 + 5e-3, 0.027], [0.014, 0.011, 0.015], leather3, F2.hide, 10);
+      soft3(b3, [0.036, at8 + 5e-3, 0.027], [0.014, 0.011, 0.015], leather3, F2.hide, 10);
       for (const v2 of [0.269, 0.517]) b3.cord(line3(6, (u) => ring((u - 0.5) * 0.43, v2, 8e-4)), 78e-5, 1645083, F2.hide, 4);
     }
     b3.cord([
@@ -80272,7 +83458,7 @@ void main(){
       b3.cord([[-0.026, 0.037, z], [0, 0.052, z + 7e-3], [0.026, 0.036, z + 0.014]], 21e-4, stitch, F2.weave, 5);
     }
   }
-  function webbing(b3, points2, up9) {
+  function webbing(b3, points2, up10) {
     const path2 = [points2[0]], n6 = points2.length - 1;
     for (let i = 1; i < n6; i++) {
       const p = points2[i], a2 = mix7(p, points2[i - 1], 0.34), z = mix7(p, points2[i + 1], 0.34);
@@ -80282,7 +83468,7 @@ void main(){
       }
     }
     path2.push(points2[n6]);
-    b3.cord(path2, 0.0232, P3.belt, F2.belt, 12, up9, 0.063);
+    b3.cord(path2, 0.0232, P3.belt, F2.belt, 12, up10, 0.063);
   }
   function coat(b3) {
     soft3(b3, [-0.353, 0.613, -0.054], [0.188, 0.089, 0.141], denim, F2.weave, 22);
@@ -80393,21 +83579,21 @@ void main(){
   var offset2 = (p, s31) => p.map((x2) => x2 * s31);
   var make2 = (p, x2 = X, y2 = Y2, z = Z) => ({ p, x: x2, y: y2, z });
   function byLimbs(a2, b3, axis2, span11) {
-    const d2 = plus(b3, a2, -1);
-    const x2 = unit5(cross6(d2, axis2)), y2 = unit5(cross6(x2, d2));
+    const d2 = plus2(b3, a2, -1);
+    const x2 = unit5(cross8(d2, axis2)), y2 = unit5(cross8(x2, d2));
     return make2(a2, x2, y2, offset2(d2, 1 / span11));
   }
   function elbow(a2, b3, pole, h = 0.31, l = 0.264) {
-    const delta = plus(b3, a2, -1);
+    const delta = plus2(b3, a2, -1);
     const length5 = Math.max(1e-3, Math.hypot(...delta));
     const d2 = unit5(delta), t = (length5 * length5 + h * h - l * l) / (2 * length5);
     const k = Math.sqrt(Math.max(0, h * h - t * t));
-    return plus(plus(a2, d2, t), unit5(plus(pole, d2, -dot4(pole, d2))), k);
+    return plus2(plus2(a2, d2, t), unit5(plus2(pole, d2, -dot4(pole, d2))), k);
   }
   function column(previous, road5, dt2) {
     const target2 = 1.685 * Math.tanh(12 * road5 / 1.685);
-    const reach3 = Math.min(0.7, Math.max(0, dt2) * 6.67);
-    return previous === void 0 ? target2 : previous + Math.max(-reach3, Math.min(reach3, target2 - previous));
+    const reach4 = Math.min(0.7, Math.max(0, dt2) * 6.67);
+    return previous === void 0 ? target2 : previous + Math.max(-reach4, Math.min(reach4, target2 - previous));
   }
   function grip4(side4, theta) {
     const q = side4 * theta;
@@ -80419,9 +83605,9 @@ void main(){
     const radial2 = [sa5, ca5 * c3, -ca5 * s31];
     const along4 = [side4 * ca5, -side4 * sa5 * c3, side4 * sa5 * s31];
     const into = [0, s31, c3];
-    const centre3 = plus(plus([-0.31, 0.865, -0.522], radial2, r), into, leap);
+    const centre3 = plus2(plus2([-0.31, 0.865, -0.522], radial2, r), into, leap);
     const palm2 = make2(centre3, radial2, along4, into);
-    const wrist = plus(plus(plus(centre3, radial2, 0.039), along4, 0.036), into, 0.092);
+    const wrist = plus2(plus2(plus2(centre3, radial2, 0.039), along4, 0.036), into, 0.092);
     return { a: a2, release: release2, palm: palm2, wrist };
   }
   function soleContact(index4, pressure) {
@@ -80452,14 +83638,14 @@ void main(){
       const inspecting = parked && toRight > 0.344 && toRight < 1.944 && cam.pitch < -0.16;
       this.wait = inspecting ? this.wait + dt2 : 0;
       const gear = this.hold > 0 || car2.braking && Math.abs(car2.v) < 2.76;
-      const reach3 = (gear || this.wait > 0.245) && Math.abs(car2.steer) < 0.12;
+      const reach4 = (gear || this.wait > 0.245) && Math.abs(car2.steer) < 0.12;
       if (reduce) {
         this.reach = 0;
         this.track = to2;
         this.hold = 0;
         return;
       }
-      this.reach = Math.max(0, Math.min(1, this.reach + (reach3 ? dt2 * 3.04 : -dt2 * 3.7)));
+      this.reach = Math.max(0, Math.min(1, this.reach + (reach4 ? dt2 * 3.04 : -dt2 * 3.7)));
       if (this.reach > 0.84 || this.hold < 0.328) {
         this.track += Math.max(-dt2 * 6.1, Math.min(dt2 * 6.1, to2 - this.track));
       }
@@ -80475,27 +83661,27 @@ void main(){
   function shifter(current, t, reverse) {
     const arch3 = Math.sin(PI2 * t);
     const target2 = [-7e-3, 0.691, -0.277 - 0.047 * reverse];
-    const p = plus(mix7(current.palm.p, target2, t), [0.043, 0.073, 0.081], arch3);
+    const p = plus2(mix7(current.palm.p, target2, t), [0.043, 0.073, 0.081], arch3);
     const into = unit5(mix7(current.palm.z, [-0.414, 0.222, 0.883], t));
-    const radial2 = unit5(cross6(into, mix7(current.palm.y, [-0.13, -1, 0.059], t)));
-    const along4 = cross6(radial2, into);
+    const radial2 = unit5(cross8(into, mix7(current.palm.y, [-0.13, -1, 0.059], t)));
+    const along4 = cross8(radial2, into);
     const palm2 = make2(p, radial2, along4, into);
-    const wrist = plus(plus(plus(p, radial2, 0.039), along4, 0.036), into, 0.092);
+    const wrist = plus2(plus2(plus2(p, radial2, 0.039), along4, 0.036), into, 0.092);
     return { palm: palm2, wrist };
   }
   function driverPose(steering = 0, brake = 0, power2 = 0, yaw = 0, eye2 = SEAT, shift = 0, reverse = 0) {
     const m2 = [];
     const top5 = [eye2[0] - 0.211 * Math.sin(yaw), eye2[1] - 0.035, eye2[2] + 0.211 * Math.cos(yaw)];
-    const head2 = plus(top5, [-0.36, 1.198, 0.031], -1);
+    const head2 = plus2(top5, [-0.36, 1.198, 0.031], -1);
     const turn3 = Math.sin(yaw) * (1 - step7(0.21, 0.94, -Math.cos(yaw)));
     const lean = [head2[0] * 0.552 + 0.032 * turn3, head2[1] * 0.37, head2[2] * 0.613];
     for (const s31 of [-1, 1]) {
       const start2 = grip4(s31, steering);
       const reachShift = s31 > 0 ? shift : 0;
       const { palm: palm2, wrist } = reachShift > 0 ? shifter(start2, reachShift, reverse) : start2;
-      let shoulder2 = plus([-0.348 + s31 * 0.201, 0.974, 8e-3 + 0.062 * turn3 * s31], lean, 0.94);
-      const reach3 = plus(wrist, shoulder2, -1);
-      shoulder2 = plus(shoulder2, unit5(reach3), Math.max(0, Math.hypot(...reach3) - 0.573));
+      let shoulder2 = plus2([-0.348 + s31 * 0.201, 0.974, 8e-3 + 0.062 * turn3 * s31], lean, 0.94);
+      const reach4 = plus2(wrist, shoulder2, -1);
+      shoulder2 = plus2(shoulder2, unit5(reach4), Math.max(0, Math.hypot(...reach4) - 0.573));
       const mid4 = elbow(shoulder2, wrist, mix7([0.412 * s31, -1, 0.219], [0.37, -0.73, 0.86], reachShift));
       m2.push(
         palm2,
@@ -80504,17 +83690,17 @@ void main(){
       );
     }
     for (const s31 of [-1, 1]) {
-      const move = s31 > 0 ? step7(0.02, 0.64, brake) : 0;
+      const move3 = s31 > 0 ? step7(0.02, 0.64, brake) : 0;
       const push2 = s31 < 0 ? 0 : Math.max(brake, power2);
       const hip = [-0.353 + 0.098 * s31, 0.601, -0.022];
-      const knee = [-0.353 + 0.129 * s31 - move * 0.048, 0.633 - 0.013 * push2, -0.437 - 0.021 * push2];
-      const ball2 = s31 < 0 ? soleContact(0, 0) : mix7(soleContact(2, power2), soleContact(1, brake), move);
-      const heel = 0.349 + 0.027 * 4 * move * (1 - move);
-      const toe = s31 < 0 ? -0.181 : lerp2(0.157, -0.23, move);
+      const knee = [-0.353 + 0.129 * s31 - move3 * 0.048, 0.633 - 0.013 * push2, -0.437 - 0.021 * push2];
+      const ball2 = s31 < 0 ? soleContact(0, 0) : mix7(soleContact(2, power2), soleContact(1, brake), move3);
+      const heel = 0.349 + 0.027 * 4 * move3 * (1 - move3);
+      const toe = s31 < 0 ? -0.181 : lerp2(0.157, -0.23, move3);
       const pitch2 = Math.asin((ball2[1] - 0.349) / Math.hypot(0.145, 0.049)) + Math.atan2(0.049, 0.145);
       const ca5 = Math.cos(toe), sa5 = Math.sin(toe), cp2 = Math.cos(pitch2), sp = Math.sin(pitch2);
-      const reach3 = 0.145 * cp2 + 0.049 * sp;
-      const ankle = [ball2[0] - sa5 * reach3, heel, ball2[2] + ca5 * reach3 + (heel - 0.349)];
+      const reach4 = 0.145 * cp2 + 0.049 * sp;
+      const ankle = [ball2[0] - sa5 * reach4, heel, ball2[2] + ca5 * reach4 + (heel - 0.349)];
       m2.push(
         byLimbs(hip, knee, Y2, 0.41),
         byLimbs(knee, ankle, X, 0.354),
@@ -80529,11 +83715,11 @@ void main(){
   var line4 = (n6, f3) => Array.from({ length: n6 + 1 }, (_, i) => f3(i / n6));
   var arch2 = (u) => Math.sin(PI2 * u);
   function headrest(b3, x2, y2, z, w, h, depth2, lower2) {
-    const socket2 = z + (w > 0.26 ? 4e-3 : -0.014);
+    const socket3 = z + (w > 0.26 ? 4e-3 : -0.014);
     for (const s31 of [-1, 1]) {
       const dx3 = x2 + s31 * w * 0.25;
-      b3.cord([[dx3, lower2 - 0.024, socket2], [dx3, y2, z]], 78e-4, P3.chrome, F2.alloy, 12);
-      b3.in((u, v2, h2) => [dx3 + u, lower2 + h2, socket2 + v2], () => {
+      b3.cord([[dx3, lower2 - 0.024, socket3], [dx3, y2, z]], 78e-4, P3.chrome, F2.alloy, 12);
+      b3.in((u, v2, h2) => [dx3 + u, lower2 + h2, socket3 + v2], () => {
         b3.turn(0, 0, [
           [0.014, -0.038],
           [0.019, -0.012],
@@ -80564,9 +83750,9 @@ void main(){
       return dye3(P3.saddle, tone2);
     }, F2.hide);
     for (const s31 of [-1, 1]) {
-      const at6 = 0.5 + s31 * seam3;
-      b3.cord(line4(sides5, (u) => ring(u, at6, 18e-4)), 23e-4, P3.piping, F2.hide, 6);
-      b3.seam(sides5, (u) => ring(u, at6 - 0.034 * s31, 18e-4), P3.stitch, 87e-5);
+      const at8 = 0.5 + s31 * seam3;
+      b3.cord(line4(sides5, (u) => ring(u, at8, 18e-4)), 23e-4, P3.piping, F2.hide, 6);
+      b3.seam(sides5, (u) => ring(u, at8 - 0.034 * s31, 18e-4), P3.stitch, 87e-5);
     }
   }
   function front3(b3, s31) {
@@ -80607,9 +83793,9 @@ void main(){
           return [x3, lerp2(y2, 0.392, v2), z + 0.018 * (a2 ? 1 : -1) * arch2(v2)];
         }, P3.saddle, F2.hide);
         for (const r of [12 / 22, 20 / 22]) {
-          const at6 = 0.5 + (a2 - 0.5) * r;
-          b3.cord(line4(28, (v2) => cushion2(at6, v2, 8e-4)), 27e-4, P3.piping, F2.hide, 5);
-          b3.seam(28, (v2) => cushion2(at6 + (a2 - 0.5) * 0.025, v2, 16e-4));
+          const at8 = 0.5 + (a2 - 0.5) * r;
+          b3.cord(line4(28, (v2) => cushion2(at8, v2, 8e-4)), 27e-4, P3.piping, F2.hide, 5);
+          b3.seam(28, (v2) => cushion2(at8 + (a2 - 0.5) * 0.025, v2, 16e-4));
         }
       }
       const back2 = (u, v2, t = 0) => {
@@ -80640,9 +83826,9 @@ void main(){
         b3.patch(48, 10, (u, v2) => turn3(u, a2, v2), P3.saddle, F2.hide);
         b3.cord(line4(38, (u) => turn3(a2, u, 0.48)), 25e-4, P3.piping, F2.hide, 5);
         for (const r of [13 / 24, 22 / 24]) {
-          const at6 = 0.5 + (a2 - 0.5) * r;
-          b3.cord(line4(38, (v2) => back2(at6, v2, -15e-4)), 26e-4, P3.piping, F2.hide, 5);
-          b3.seam(38, (v2) => back2(at6 + 0.017 * dir, v2, -17e-4));
+          const at8 = 0.5 + (a2 - 0.5) * r;
+          b3.cord(line4(38, (v2) => back2(at8, v2, -15e-4)), 26e-4, P3.piping, F2.hide, 5);
+          b3.seam(38, (v2) => back2(at8 + 0.017 * dir, v2, -17e-4));
         }
       }
       b3.patch(48, 38, (u, v2) => turn3(u, v2, 1), P3.bolster, F2.hide);
@@ -81177,14 +84363,14 @@ void main(){
 
   // src/cabin_fascia.js
   function print3(b3, x2, y2, z, w, h, [u, v2, a2, t], live = false) {
-    const W5 = live ? 640 : 1024, H2 = live ? 256 : 512;
+    const W6 = live ? 640 : 1024, H3 = live ? 256 : 512;
     b3.patch(
       1,
       1,
       (s31, r) => [x2 + w * (s31 - 0.5), y2 + h * (r - 0.5), z],
       P3.white,
       live ? F2.screen : F2.label,
-      (s31, r) => [(u + 0.65 + (a2 - 1.3) * s31) / W5, (v2 + 0.65 + (t - 1.3) * (1 - r)) / H2]
+      (s31, r) => [(u + 0.65 + (a2 - 1.3) * s31) / W6, (v2 + 0.65 + (t - 1.3) * (1 - r)) / H3]
     );
   }
   function vent(b3, x2, y2, z, w, h) {
@@ -81223,7 +84409,7 @@ void main(){
       b3.patch(
         13,
         1,
-        (u, v2) => polar3(x2, y2, r * (1.17 + 0.119 * v2), a2 * (0.37 + u * 1.13), z + 4e-3),
+        (u, v2) => polar4(x2, y2, r * (1.17 + 0.119 * v2), a2 * (0.37 + u * 1.13), z + 4e-3),
         a2 < 0 ? 4823773 : P3.red,
         F2.red
       );
@@ -81250,7 +84436,7 @@ void main(){
           b3.patch(
             64,
             1,
-            (u, v2) => polar3(x2, 0, 0.0627 * v2, TAU8 * u, 0.0305),
+            (u, v2) => polar4(x2, 0, 0.0627 * v2, TAU8 * u, 0.0305),
             P3.white,
             F2.label,
             (u, v2, p) => [(x02 + 160 + (p[0] - x2) * 2496) / 1024, (160 - p[1] * 2496) / 512]
@@ -81583,7 +84769,7 @@ void main(){
   // src/cabin_display.js
   var orange = "#ffa161";
   var ink6 = "#11161b";
-  var white7 = "#eeeae1";
+  var white8 = "#eeeae1";
   var grey2 = "#9ba8af";
   function canvas(w, h) {
     const c3 = document.createElement("canvas");
@@ -81606,7 +84792,7 @@ void main(){
     c3.strokeStyle = color;
     c3.stroke();
   }
-  function text2(c3, x2, y2, s31, size4, col = white7, max2 = 200, weight3 = 600, align = "center") {
+  function text2(c3, x2, y2, s31, size4, col = white8, max2 = 200, weight3 = 600, align = "center") {
     c3.font = weight3 + " " + size4 + "px Arial, sans-serif";
     c3.fillStyle = col;
     c3.textAlign = align;
@@ -81621,16 +84807,16 @@ void main(){
     g.addColorStop(1, "#2c2f32");
     box2(c3, x2 - 160, 0, 320, 320, g);
     const marks = speed ? 80 : 40;
-    const at6 = (a2, r) => [x2 + r * Math.sin(a2), y2 - r * Math.cos(a2)];
+    const at8 = (a2, r) => [x2 + r * Math.sin(a2), y2 - r * Math.cos(a2)];
     for (let i = 0; i <= marks; i++) {
       const a2 = (2 * i / marks - 1) * 2.1642, n6 = speed ? i * 2 : i / 5;
       const numbered = i % (speed ? 10 : 5) === 0, mid4 = i % 5 === 0;
-      const col = !speed && n6 >= 6.4 ? "#ff553a" : white7;
-      line7(c3, [...at6(a2, 148), ...at6(a2, numbered ? 126 : mid4 ? 131 : 138)], numbered ? 4 : mid4 ? 3 : 2, col);
-      if (numbered) text2(c3, ...at6(a2, 105), n6, 25, col, 50);
-      if (i < marks && n6 >= 6.4 && !speed) line7(c3, [...at6(a2, 150), ...at6(a2 + 4.3284 / marks, 150)], 6, "#ff3927");
+      const col = !speed && n6 >= 6.4 ? "#ff553a" : white8;
+      line7(c3, [...at8(a2, 148), ...at8(a2, numbered ? 126 : mid4 ? 131 : 138)], numbered ? 4 : mid4 ? 3 : 2, col);
+      if (numbered) text2(c3, ...at8(a2, 105), n6, 25, col, 50);
+      if (i < marks && n6 >= 6.4 && !speed) line7(c3, [...at8(a2, 150), ...at8(a2 + 4.3284 / marks, 150)], 6, "#ff3927");
     }
-    if (!speed) text2(c3, x2, y2 - 54, "RPM", 19, white7);
+    if (!speed) text2(c3, x2, y2 - 54, "RPM", 19, white8);
     if (!speed) text2(c3, x2, y2 - 32, "\xD7 1000", 13, grey2);
     c3.strokeStyle = "#cfaf95";
     c3.lineWidth = 1.7;
@@ -81639,9 +84825,9 @@ void main(){
     c3.stroke();
     if (speed) for (let k = 1; k <= 4; k++) {
       const a2 = -2.1642 + 4.3284 * k * 50 / 257.495;
-      text2(c3, ...at6(a2, 69), k * 50, 13, "#c18e66");
+      text2(c3, ...at8(a2, 69), k * 50, 13, "#c18e66");
     }
-    if (speed) text2(c3, x2, y2 - 35, "MPH", 17, white7);
+    if (speed) text2(c3, x2, y2 - 35, "MPH", 17, white8);
     const b3 = c3.createLinearGradient(x2 - 27, y2 - 126, x2 + 4, y2 + 45);
     b3.addColorStop(0, "rgba(154,185,202,.12)");
     b3.addColorStop(1, "rgba(116,138,147,0)");
@@ -81658,15 +84844,15 @@ void main(){
     for (const [i, label3] of ["\u2212", "+", "FM", "\u2261", "\u2197", "\u21E5"].entries())
       text2(c3, 670 + i * 44, 105, label3, 27);
     for (const [i, label3] of ["AUTO", "SYNC"].entries())
-      text2(c3, 704 + i * 120, 188, label3, 31, white7, 108);
+      text2(c3, 704 + i * 120, 188, label3, 31, white8, 108);
     text2(c3, 711, 277, "AIRBAG", 25, grey2);
     for (const [i, label3] of ["P", "R", "N", "D"].entries())
-      text2(c3, 965, 40 + 70 * i, label3, 41, white7, 47);
+      text2(c3, 965, 40 + 70 * i, label3, 41, white8, 47);
     text2(c3, 70, 378, "70\xB0", 57, orange);
     text2(c3, 190, 378, "70\xB0", 57, orange);
     line7(c3, [127, 354, 127, 404], 2, "#785448");
     for (const [i, label3] of ["A/C", "\u21BA", "\u2212", "+", "OFF"].entries())
-      text2(c3, 308 + i * 70, 365, label3, 28, white7, 61);
+      text2(c3, 308 + i * 70, 365, label3, 28, white8, 61);
     return texture;
   }
   function roadPicture(c3, reg, car2, chart2, g) {
@@ -81726,12 +84912,12 @@ void main(){
     const limit5 = car2.reg?.rMph?.[car2.road];
     if (limit5 >= 5 && limit5 <= 85 && car2.reg.rCls[car2.road] < 14) {
       box2(c3, 10, 142, 43, 51, ink6);
-      box2(c3, 12, 144, 39, 47, white7);
+      box2(c3, 12, 144, 39, 47, white8);
       text2(c3, 31.5, 154, "LIMIT", 11, ink6, 35, 700);
       text2(c3, 31.5, 176, limit5, 29, ink6, 33, 700);
     }
     line7(c3, [149, 110, 165, 148, 149, 143, 133, 148], 5, ink6, true);
-    c3.fillStyle = white7;
+    c3.fillStyle = white8;
     c3.fill();
     c3.translate(30, 69);
     c3.beginPath();
@@ -81784,25 +84970,25 @@ void main(){
       box2(c3, 0, 0, 640, 256, "#0b1115");
       if (reverse) {
         parkingGuides(c3, car2.steer);
-        text2(c3, 27, 24, "R", 34, white7);
+        text2(c3, 27, 24, "R", 34, white8);
       } else {
         roadPicture(c3, reg, car2, this.chart, g);
         text2(c3, 12, 20, "MAP", 22, orange, 76, 700, "left");
         text2(c3, 240, 19, station || "MASSACHUSETTS", 19, grey2, 196, 500);
-        text2(c3, 464, 20, time + (hh < 12 ? " AM" : " PM"), 22, white7, 119, 600, "right");
+        text2(c3, 464, 20, time + (hh < 12 ? " AM" : " PM"), 22, white8, 119, 600, "right");
         line7(c3, [6, 37, 470, 37], 2, "#334047");
         line7(c3, [297, 45, 297, 195], 2, "#3b4549");
         text2(c3, 386, 73, dir, 42, orange);
         text2(c3, 386, 116, "TRIP", 17, grey2);
-        text2(c3, 386, 148, trip + " mi", 30, white7, 157);
+        text2(c3, 386, 148, trip + " mi", 30, white8, 157);
         text2(c3, 386, 184, g.cruise ? "Cruise " + Math.round(g.cruise * 2.23694) : station || "Radio off", 18, grey2, 160);
-        text2(c3, 11, 226, name || town, 27, white7, 278, 600, "left");
+        text2(c3, 11, 226, name || town, 27, white8, 278, 600, "left");
         if (name) text2(c3, 464, 226, town, 23, orange, 161, 600, "right");
       }
-      text2(c3, 560, 51, mph, 87, white7, 135, 600);
+      text2(c3, 560, 51, mph, 87, white8, 135, 600);
       text2(c3, 560, 104, "MPH", 25, grey2);
       line7(c3, [498, 124, 622, 124], 3, "#70472d");
-      box2(c3, 503, 133, 32, 32, reverse ? orange : white7);
+      box2(c3, 503, 133, 32, 32, reverse ? orange : white8);
       text2(c3, 519, 150, reverse ? "R" : "D", 28, ink6);
       text2(c3, 580, 151, car2.braking ? "BRAKE" : dir, 20, car2.braking ? "#ff6949" : grey2, 70);
       this.texture.needsUpdate = true;
@@ -81926,10 +85112,10 @@ void main(){
     { at: [0.985, 1.049, -0.594], size: [0.172, 0.101], target: [0.282, -0.151, 1] }
   ];
   function makeMirrors(b3) {
-    for (const [i, { at: at6, size: [w, h], target: target2 }] of lenses.entries()) {
-      const eye2 = unit5(plus(SEAT, at6, -1));
-      const n6 = unit5(plus(eye2, unit5(target2))), right2 = unit5(cross6(Y2, n6)), up9 = cross6(n6, right2);
-      const wing = i > 0, s31 = Math.sign(at6[0]);
+    for (const [i, { at: at8, size: [w, h], target: target2 }] of lenses.entries()) {
+      const eye2 = unit5(plus2(SEAT, at8, -1));
+      const n6 = unit5(plus2(eye2, unit5(target2))), right2 = unit5(cross8(Y2, n6)), up10 = cross8(n6, right2);
+      const wing = i > 0, s31 = Math.sign(at8[0]);
       if (wing) {
         b3.cord([
           [s31 * 0.812, 0.932, -0.697],
@@ -81964,7 +85150,7 @@ void main(){
         );
         b3.block([0, 1.514, -0.318], [0.113, 0.071, 0.116], P3.coal, F2.grain, 0.023, 0.014, 4);
       }
-      b3.in(transform(at6, right2, up9, n6), () => {
+      b3.in(transform(at8, right2, up10, n6), () => {
         const r = wing ? 0.033 : 0.013;
         if (wing) b3.block([0, 0, -0.054], [w + 0.023, h + 0.018, 0.094], 9512475, F2.piano, 0.052, 0.031, 5);
         b3.block([0, 0, -0.019], [w + 0.018, h + 0.017, 0.047], P3.ebony, F2.grain, r + 7e-3, 0.012, 6);
@@ -82014,8 +85200,8 @@ void main(){
     due(frame5, now2, rate, hr2, season, c3) {
       return frame5.last < 0 || now2 < frame5.last || now2 - frame5.last >= rate || Math.abs(hr2 - frame5.hour) >= 0.035 || Math.hypot(frame5.x - c3.mx, frame5.y - c3.my) >= 3 || Math.abs(frame5.yaw - c3.hdg) >= 0.042 || frame5.season !== season;
     }
-    onScreen(matrix4, at6, radius5) {
-      const p = this.point.fromArray(at6).applyMatrix4(matrix4);
+    onScreen(matrix4, at8, radius5) {
+      const p = this.point.fromArray(at8).applyMatrix4(matrix4);
       for (const plane of this.frustum.planes) if (plane.distanceToPoint(p) < -radius5) return false;
       return true;
     }
@@ -82124,7 +85310,7 @@ void main(){
       this.parts = [];
       const sunlight = daylightInCar(g);
       const defines = g.defs(2, 2);
-      const add8 = (name, geometry, fragmentShader, transparent) => {
+      const add8 = (name, geometry2, fragmentShader, transparent) => {
         const mat = new Rn({
           defines: transparent ? {} : sunlight ? { ...defines, CAB_SUN: 1 } : defines,
           uniforms,
@@ -82135,7 +85321,7 @@ void main(){
           depthWrite: !transparent
         });
         mat.forceSinglePass = true;
-        const m2 = new Ce(geometry, mat);
+        const m2 = new Ce(geometry2, mat);
         m2.name = name;
         m2.userData.cockpit = true;
         m2.matrixAutoUpdate = false;
@@ -82239,12 +85425,12 @@ void main(){
   function cabinGeometry() {
     const pos = [], color = [], wheel4 = [], ids2 = [];
     const rubber5 = [5e-3, 6e-3, 7e-3], pad3 = [0.018, 0.019, 0.021], trim4 = [0.04, 0.042, 0.043];
-    function sheet2(nx3, ny2, point7, paint7, spins = false) {
+    function sheet2(nx3, ny2, point7, paint8, spins = false) {
       const first = pos.length / 3;
       for (let j = 0; j <= ny2; j++) for (let i = 0; i <= nx3; i++) {
         const u = i / nx3, v2 = j / ny2;
         pos.push(...point7(u, v2));
-        color.push(...typeof paint7 === "function" ? paint7(u, v2) : paint7);
+        color.push(...typeof paint8 === "function" ? paint8(u, v2) : paint8);
         wheel4.push(spins ? 1 : 0);
         if (i && j) {
           const k = first + j * (nx3 + 1) + i;
@@ -82252,7 +85438,7 @@ void main(){
         }
       }
     }
-    const tau17 = 2 * Math.PI, bell3 = (x2) => Math.exp(-x2 * x2), scale3 = (c3, t) => c3.map((v2) => v2 * t);
+    const tau21 = 2 * Math.PI, bell3 = (x2) => Math.exp(-x2 * x2), scale3 = (c3, t) => c3.map((v2) => v2 * t);
     const graphite = [0.032, 0.033, 0.036], alloy5 = [0.165, 0.166, 0.163], thread = [0.212, 0.142, 0.078];
     const dark7 = [3e-3, 32e-4, 35e-4], leather4 = [0.012, 0.012, 0.013];
     const enamel3 = (v2, t) => scale3([0.461, 0.047, 0.032], (0.83 + 0.17 * Math.min(v2 * 7, 1)) * t);
@@ -82398,9 +85584,9 @@ void main(){
         rubber5
       );
       for (let j = 0; j < 134; j++) {
-        const at6 = -0.738 + j * 0.011;
+        const at8 = -0.738 + j * 0.011;
         sheet2(3, 2, (u, v2) => {
-          const x2 = at6 + 77e-4 * u;
+          const x2 = at8 + 77e-4 * u;
           return seat5(
             x2,
             arc3(x2) + offset4 + 18e-4 * (v2 - 0.5) + 7e-4 * u,
@@ -82442,11 +85628,11 @@ void main(){
         );
       }
       for (let j = 0; j <= 16; j++) {
-        const at6 = 3e-3 + j * 0.062;
+        const at8 = 3e-3 + j * 0.062;
         rail2(
           6,
           [[-3e-3, 4e-3], [0, 0.012], [3e-3, 4e-3]],
-          (u, b3, z) => jet(at6 + b3, u * 0.081 - 0.0405, z),
+          (u, b3, z) => jet(at8 + b3, u * 0.081 - 0.0405, z),
           (i) => i === 1 ? trim4 : rubber5
         );
       }
@@ -82460,7 +85646,7 @@ void main(){
     rail2(
       24,
       [[0.032, 0], [0.029, 4e-3], [0.023, 7e-3], [0.021, 2e-3], [0.017, 0.013], [9e-3, 0.018], [1e-3, 0.019]],
-      (u, r, h) => seat5(r * Math.cos(u * tau17), 0.835 + r * Math.sin(u * tau17), h),
+      (u, r, h) => seat5(r * Math.cos(u * tau21), 0.835 + r * Math.sin(u * tau21), h),
       (i) => [rubber5, trim4, pad3, dark7, rubber5, graphite, trim4][i]
     );
     sheet2(58, 6, (u, v2) => {
@@ -82472,7 +85658,7 @@ void main(){
       rail2(
         14,
         [[1, -0.25], [1, 0.72], [0.86, 1], [0.52, 1], [0.42, 0.66], [1e-3, 0.66]],
-        (u, t, h) => [x2 + r * t * Math.cos(tau17 * u), y2 + h * depth2, -f3 + r * t * Math.sin(tau17 * u)],
+        (u, t, h) => [x2 + r * t * Math.cos(tau21 * u), y2 + h * depth2, -f3 + r * t * Math.sin(tau21 * u)],
         (i) => i === 2 || i === 3 ? metal5 : i === 1 ? trim4 : dark7
       );
     }
@@ -82534,12 +85720,12 @@ void main(){
       wipers.push({ first, stem, fixed: fixed3, stud, end: pos.length / 3, pivot: x2, start: start2, length: length5 });
     }
     const rim4 = (u, v2, gain = 0) => {
-      const t = u * tau17, a2 = v2 * tau17;
+      const t = u * tau21, a2 = v2 * tau21;
       const swell = 33e-4 * bell3((Math.abs(Math.cos(t)) - 0.35) / 0.22);
       const r = 0.176 + (0.0183 + gain) * Math.cos(a2) - swell * Math.max(-Math.cos(a2), 0);
       return [r * Math.sin(t), r * Math.cos(t), (0.0192 + gain + 0.24 * swell) * Math.sin(a2)];
     };
-    sheet2(192, 20, rim4, (u, v2) => scale3(leather4, (0.83 + 0.29 * Math.sin(tau17 * v2)) * (Math.abs(Math.cos(tau17 * u)) > 0.74 ? 1.32 : 0.81)), true);
+    sheet2(192, 20, rim4, (u, v2) => scale3(leather4, (0.83 + 0.29 * Math.sin(tau21 * v2)) * (Math.abs(Math.cos(tau21 * u)) > 0.74 ? 1.32 : 0.81)), true);
     sheet2(8, 20, (u, v2) => rim4((u - 0.5) * 0.014, v2, 9e-4), [0.119, 0.049, 0.022], true);
     for (const side4 of [-1, 1]) {
       sheet2(
@@ -82583,7 +85769,7 @@ void main(){
         [0.039, 0.019],
         [2e-4, 0.021]
       ],
-      (u, r, h) => [r * Math.sin(tau17 * u), 0.835 * r * Math.cos(tau17 * u), h],
+      (u, r, h) => [r * Math.sin(tau21 * u), 0.835 * r * Math.cos(tau21 * u), h],
       (i) => i === 5 ? trim4 : i === 6 ? rubber5 : pad3,
       true
     );
@@ -82835,12 +86021,12 @@ void main(){
       for (let i = s31; i < e2; i++) f3(i, i + 1 < e2 ? i + 1 : s31);
     }
   }
-  function wallPolygon(world2, W5, i, sw, t02, t1) {
-    const X02 = W5.X[i], Y02 = W5.Y[i], X1 = W5.X[i + 1], Y1 = W5.Y[i + 1], piece = t02 !== void 0;
+  function wallPolygon(world2, W6, i, sw, t02, t1) {
+    const X02 = W6.X[i], Y02 = W6.Y[i], X1 = W6.X[i + 1], Y1 = W6.Y[i + 1], piece = t02 !== void 0;
     const ax3 = piece ? X02 + (X1 - X02) * t02 : X02, ay2 = piece ? Y02 + (Y1 - Y02) * t02 : Y02, bx2 = piece ? X02 + (X1 - X02) * t1 : X1, by2 = piece ? Y02 + (Y1 - Y02) * t1 : Y1;
     const len2 = Math.hypot(bx2 - ax3, by2 - ay2);
     if (len2 < 0.05) return null;
-    if (!piece && !(W5.cut && W5.cut[W5.Wi[i]]) && (world2.nearestRoad(ax3, ay2) < 0.3 || world2.nearestRoad((ax3 + bx2) / 2, (ay2 + by2) / 2) < 0.3 || world2.nearestRoad(bx2, by2) < 0.3)) return null;
+    if (!piece && !(W6.cut && W6.cut[W6.Wi[i]]) && (world2.nearestRoad(ax3, ay2) < 0.3 || world2.nearestRoad((ax3 + bx2) / 2, (ay2 + by2) / 2) < 0.3 || world2.nearestRoad(bx2, by2) < 0.3)) return null;
     const ux2 = (bx2 - ax3) / len2, uy2 = (by2 - ay2) / len2, sg = sw || 1, nx3 = -uy2 * sg, ny2 = ux2 * sg;
     const e02 = sw ? -0.12 : -0.2, e1 = sw ? 0.35 : 0.2;
     const pts = new Float64Array([ax3 + nx3 * e02, ay2 + ny2 * e02, bx2 + nx3 * e02, by2 + ny2 * e02, bx2 + nx3 * e1, by2 + ny2 * e1, ax3 + nx3 * e1, ay2 + ny2 * e1]);
@@ -82870,11 +86056,11 @@ void main(){
   }
   function cameraReach(polys, x2, y2, dx3, dy3, length5, height2) {
     if (!polys) return length5;
-    let reach3 = length5;
+    let reach4 = length5;
     for (const P6 of polys) {
       if (!P6.cameraHeight) continue;
       const ox2 = x2 - P6.cx, oy2 = y2 - P6.cy;
-      if (ox2 * ox2 + oy2 * oy2 > (reach3 + P6.rad + 1.2) ** 2) continue;
+      if (ox2 * ox2 + oy2 * oy2 > (reach4 + P6.rad + 1.2) ** 2) continue;
       const p = P6.pts;
       eachEdge(P6, (i, j) => {
         const ax3 = p[i * 2] - x2, ay2 = p[i * 2 + 1] - y2;
@@ -82882,12 +86068,12 @@ void main(){
         const det = dx3 * ey2 - dy3 * ex2;
         if (Math.abs(det) < 1e-8) return;
         const d2 = (ax3 * ey2 - ay2 * ex2) / det, t = (ax3 * dy3 - ay2 * dx3) / det;
-        if (t < 0 || t > 1 || d2 <= 0.45 || d2 > reach3 + 1.2) return;
+        if (t < 0 || t > 1 || d2 <= 0.45 || d2 > reach4 + 1.2) return;
         if (P6.cameraHeight + 0.5 < 1 + (height2 - 1) * d2 / length5) return;
-        reach3 = Math.min(reach3, Math.max(0.42, d2 - 0.96));
+        reach4 = Math.min(reach4, Math.max(0.42, d2 - 0.96));
       });
     }
-    return reach3;
+    return reach4;
   }
   function circleOutOfPolygon(x2, y2, r, P6, out) {
     const p = P6.pts;
@@ -83235,17 +86421,17 @@ void main(){
       if (c3.water) return "afloat";
       const fx3 = Math.sin(c3.hdg), fy2 = Math.cos(c3.hdg);
       const tries = [[-fy2 * 1.7, fx3 * 1.7], [fy2 * 1.7, -fx3 * 1.7], [-fx3 * 3.6, -fy2 * 3.6], [fx3 * 3.6, fy2 * 3.6]];
-      let at6 = null;
+      let at8 = null;
       for (const [dx3, dy3] of tries) {
         const x2 = clamp2(c3.mx + dx3, 250, L - 250), y2 = wrapY(c3.my + dy3);
         if (this.footClear(x2, y2, c3.h, c3.deck ? "deck" : c3.tun ? "tunnel" : "ground")) {
-          at6 = [x2, y2];
+          at8 = [x2, y2];
           break;
         }
       }
-      if (!at6) at6 = [clamp2(c3.mx + tries[0][0], 250, L - 250), wrapY(c3.my + tries[0][1])];
-      k.mx = at6[0];
-      k.my = at6[1];
+      if (!at8) at8 = [clamp2(c3.mx + tries[0][0], 250, L - 250), wrapY(c3.my + tries[0][1])];
+      k.mx = at8[0];
+      k.my = at8[1];
       k.h = c3.h;
       k.ve = k.vn = 0;
       k.step = 0;
@@ -83560,26 +86746,26 @@ void main(){
           }
         }
       }
-      const W5 = w.walls;
-      if (W5) {
+      const W6 = w.walls;
+      if (W6) {
         const seen = /* @__PURE__ */ new Set();
         for (let gy2 = Math.floor((c3.my - 1.5 * cs4) / WCELL); gy2 <= Math.floor((c3.my + 1.5 * cs4) / WCELL); gy2++)
           for (let gx3 = Math.floor((c3.mx - 1.5 * cs4) / WCELL); gx3 <= Math.floor((c3.mx + 1.5 * cs4) / WCELL); gx3++) {
-            const l = W5.cells.get(gy2 * 65536 + gx3);
+            const l = W6.cells.get(gy2 * 65536 + gx3);
             if (!l) continue;
             for (const i of l) {
               if (seen.has(i)) continue;
               seen.add(i);
-              const wi2 = W5.Wi[i], sw = W5.ws[wi2 * 5 + 2];
-              if (Math.max(W5.T[i], W5.T[i + 1]) - Math.max(W5.F[i], W5.F[i + 1]) < 0.4) continue;
-              if (W5.kind && W5.kind[wi2]) {
-                for (const [t02, t1] of seaPieces(w, W5, i)) {
-                  const poly2 = wallPolygon(w, W5, i, sw, t02, t1);
+              const wi2 = W6.Wi[i], sw = W6.ws[wi2 * 5 + 2];
+              if (Math.max(W6.T[i], W6.T[i + 1]) - Math.max(W6.F[i], W6.F[i + 1]) < 0.4) continue;
+              if (W6.kind && W6.kind[wi2]) {
+                for (const [t02, t1] of seaPieces(w, W6, i)) {
+                  const poly2 = wallPolygon(w, W6, i, sw, t02, t1);
                   if (poly2) polys.push(poly2);
                 }
                 continue;
               }
-              const poly = wallPolygon(w, W5, i, sw);
+              const poly = wallPolygon(w, W6, i, sw);
               if (poly) polys.push(poly);
             }
           }
@@ -83681,7 +86867,7 @@ void main(){
         const hl = w.driveH(c3.mx - sy3 * 0.9, c3.my + sx3 * 0.9, c3.h, from0, keep2), hr2 = w.driveH(c3.mx + sy3 * 0.9, c3.my - sx3 * 0.9, c3.h, from0, keep2);
         const highway = c3.road >= 0 && c3.reg && c3.reg.rCls[c3.road] <= 3;
         const slope = highway ? highwaySlope(ha2, gh, hb, 2.2, 0.185) : (ha2 - hb) / 4.4;
-        const cross9 = highway ? highwaySlope(hl, gh, hr2, 0.9, 0.12) : (hl - hr2) / 1.8;
+        const cross11 = highway ? highwaySlope(hl, gh, hr2, 0.9, 0.12) : (hl - hr2) / 1.8;
         let a3 = 0;
         if (inp.fwd > 0) a3 = c3.v >= -0.2 ? 7.5 * inp.fwd * Math.max(0, 1 - c3.v / vmax) : 13;
         else if (inp.fwd < 0) a3 = c3.v > 0.4 ? -13 : -4.5 * Math.max(0, 1 + c3.v / 9);
@@ -83769,7 +86955,7 @@ void main(){
         }
         const settle = -Math.expm1(-BODY_RATE * dt2);
         c3.pitch += (Math.atan(slope) - c3.pitch) * settle;
-        c3.roll += (Math.atan(cross9) - c3.roll) * settle;
+        c3.roll += (Math.atan(cross11) - c3.roll) * settle;
         const r = R - c3.h, vt = OMEGA * r + c3.v * Math.cos(c3.hdg);
         this.weight = vt * vt / r / G02;
         this.cam.idle += dt2;
@@ -83838,16 +87024,16 @@ void main(){
         cm2[1] = c3.my + Math.cos(c3.hdg) * f4 - Math.sin(c3.hdg) * x2;
         cm2[2] = c3.h + y2 * Math.cos(c3.pitch) + seatF * Math.sin(c3.pitch);
       } else {
-        let D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H2 = this.cam.kind === 2 ? 9 : 2.5;
+        let D = this.cam.dist * (this.cam.kind === 2 ? 3.2 : 1), H3 = this.cam.kind === 2 ? 9 : 2.5;
         if (this.cam.kind === 0) D = chaseDistance(D, this.game.U?.uSunCol?.value.x || 0, camera.aspect || 1);
         yaw = c3.hdg + this.cam.yaw;
         pitch2 = this.cam.pitch - (this.cam.kind === 2 ? 0.16 : 0);
         const lift = pitch2 > 0 ? Math.max(0.35, 1 - pitch2 * 1.3) : 1;
         if (!c3.tun && !c3.deck && !c3.water) {
-          const free = cameraReach(this.buildingsNear(), c3.mx, c3.my, -Math.sin(yaw), -Math.cos(yaw), D, H2 * lift);
+          const free = cameraReach(this.buildingsNear(), c3.mx, c3.my, -Math.sin(yaw), -Math.cos(yaw), D, H3 * lift);
           const dt2 = Math.min(0.1, this.game.dt || 1 / 60);
           this.boom = Math.min(free, (this.boom ?? D) + 19 * dt2);
-          H2 = 1.38 + (H2 - 1.38) * this.boom / D;
+          H3 = 1.38 + (H3 - 1.38) * this.boom / D;
           D = this.boom;
           this.tightCam = D < 3.2;
         } else this.boom = void 0;
@@ -83866,17 +87052,17 @@ void main(){
             k *= 0.6;
           }
           const nt = w.nearestTunnel(cm2[0], cm2[1], c3.h + 3) < 0 && Math.abs(w._nt.z - c3.h) < 4 ? w._nt : null;
-          cm2[2] = nt ? clamp2(c3.h + H2 * lift, nt.z + 0.9, nt.z + TUN_H - 0.6) : Math.max(c3.h + H2 * lift, w.groundH(cm2[0], cm2[1], true) + 0.9);
+          cm2[2] = nt ? clamp2(c3.h + H3 * lift, nt.z + 0.9, nt.z + TUN_H - 0.6) : Math.max(c3.h + H3 * lift, w.groundH(cm2[0], cm2[1], true) + 0.9);
           this.camInTunnel = !!nt;
         } else {
           let gh = w.groundH(cm2[0], cm2[1], true), k = 1;
-          for (let it = 0; it < 4 && gh + 0.9 > c3.h + H2 * lift + 0.6; it++) {
+          for (let it = 0; it < 4 && gh + 0.9 > c3.h + H3 * lift + 0.6; it++) {
             k *= 0.65;
             cm2[0] = clamp2(c3.mx - Math.sin(yaw) * D * k, 100, L - 100);
             cm2[1] = wrapY(c3.my - Math.cos(yaw) * D * k);
             gh = w.groundH(cm2[0], cm2[1], true);
           }
-          cm2[2] = Math.max(c3.h + H2 * lift, gh + 0.9);
+          cm2[2] = Math.max(c3.h + H3 * lift, gh + 0.9);
         }
       }
       cyl(cm2[0], cm2[1], cm2[2], this.camC);
@@ -83942,13 +87128,13 @@ void main(){
   };
 
   // src/river_drive.js
-  var east8 = [87, 199, 253, 1449, 1450, 1425, 1426, 1432, 1433, 1452, 1451, 1434, 1413, 1559, 1448];
+  var east9 = [87, 199, 253, 1449, 1450, 1425, 1426, 1432, 1433, 1452, 1451, 1434, 1413, 1559, 1448];
   var lane3 = 1.55;
   var margin = 7;
   function riverRoute(reg, direction) {
     if (reg?.greatBridge !== 1449 || !reg.rEnd?.[1449] || ![1, -1].includes(direction)) return null;
     const points2 = [];
-    for (const i of east8) {
+    for (const i of east9) {
       const a2 = reg.rStart[i], n6 = reg.rCount[i];
       if (!(n6 >= 2 && reg.rHw[i] >= 3.5) || reg.rFlags[i] & 1) return null;
       for (let j = 0; j < n6; j++) {
@@ -84497,16 +87683,16 @@ void main(){
   var points;
   var length;
   function chart() {
-    const curve4 = new Uo(course.map(([x2, y2]) => new C(x2, y2, 0)), true);
-    curve4.arcLengthDivisions = 3072;
-    length = curve4.getLength();
-    points = curve4.getSpacedPoints(ticks);
+    const curve5 = new Uo(course.map(([x2, y2]) => new C(x2, y2, 0)), true);
+    curve5.arcLengthDivisions = 3072;
+    length = curve5.getLength();
+    points = curve5.getSpacedPoints(ticks);
   }
   function circuitLength() {
     if (!points) chart();
     return length;
   }
-  function at5(d2, out) {
+  function at7(d2, out) {
     const a2 = (d2 % length + length) % length * ticks / length;
     const i = Math.min(ticks - 1, Math.floor(a2));
     const r = a2 - i, A3 = points[i], B3 = points[i + 1];
@@ -84518,9 +87704,9 @@ void main(){
   var b2 = {};
   function swanPose(d2, out = {}) {
     if (!points) chart();
-    at5(d2, out);
-    at5(d2 - 3.72, b2);
-    at5(d2 + 3.72, f2);
+    at7(d2, out);
+    at7(d2 - 3.72, b2);
+    at7(d2 + 3.72, f2);
     const dx3 = f2.x - b2.x, dy3 = f2.y - b2.y, r = 1 / Math.hypot(dx3, dy3);
     out.fx = dx3 * r;
     out.fy = dy3 * r;
@@ -84536,7 +87722,7 @@ void main(){
   }
 
   // src/harbor_model.js
-  var white8 = [0.685, 0.698, 0.693];
+  var white9 = [0.685, 0.698, 0.693];
   var edge6 = [0.823, 0.815, 0.772];
   var grey3 = [0.211, 0.236, 0.253];
   var metal4 = [0.318, 0.341, 0.357];
@@ -84547,10 +87733,10 @@ void main(){
   var red6 = [0.527, 0.018, 0.012];
   var orange2 = [0.873, 0.109, 6e-3];
   var brass4 = [0.353, 0.204, 0.066];
-  var gold = [0.818, 0.418, 0.014];
+  var gold2 = [0.818, 0.418, 0.014];
   var glass3 = [0.011, 0.033, 0.058];
   var wood2 = [0.138, 0.065, 0.028];
-  var paint3 = 0;
+  var paint4 = 0;
   var pane3 = 1;
   var alloy3 = 2;
   var rubber4 = 3;
@@ -84569,7 +87755,7 @@ void main(){
   var add6 = (a2, b3, t = 1) => a2.map((x2, i) => x2 + b3[i] * t);
   var mid2 = (a2, b3, t) => add6(a2, diff2(b3, a2), t);
   var dot5 = (a2, b3) => a2[0] * b3[0] + a2[1] * b3[1] + a2[2] * b3[2];
-  var cross7 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var cross9 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
   var unit6 = (a2) => {
     const d2 = Math.hypot(...a2) || 1;
     return a2.map((x2) => x2 / d2);
@@ -84584,7 +87770,7 @@ void main(){
       this.detail = [];
     }
     tri(a2, b3, c3, colour, kind = 0, na2, nb, nc2) {
-      const cr2 = cross7(diff2(b3, a2), diff2(c3, a2));
+      const cr2 = cross9(diff2(b3, a2), diff2(c3, a2));
       if (dot5(cr2, cr2) < 1e-16) return;
       const N5 = na2 || unit6(cr2);
       this.positions.push(...a2, ...b3, ...c3);
@@ -84609,7 +87795,7 @@ void main(){
       this.quad(d2, j, e2, a2, col, k);
     }
     rod(a2, b3, r, col, k = alloy3, n6 = 5, taper2 = 1, ends = false) {
-      const u = unit6(diff2(b3, a2)), v2 = unit6(cross7(u, Math.abs(u[1]) < 0.84 ? Y3 : X2)), w = cross7(u, v2);
+      const u = unit6(diff2(b3, a2)), v2 = unit6(cross9(u, Math.abs(u[1]) < 0.84 ? Y3 : X2)), w = cross9(u, v2);
       let s31 = v2, p = add6(a2, s31, r), q = add6(b3, s31, r * taper2);
       for (let i = 1; i <= n6; i++) {
         const t = TAU9 * i / n6, normal5 = add6(v2.map((x2) => x2 * Math.cos(t)), w, Math.sin(t));
@@ -84627,21 +87813,21 @@ void main(){
     }
     span(a2, b3, h, steps3, sub3 = true) {
       if (!this.fine) {
-        this.rod(add6(a2, Y3, h), add6(b3, Y3, h), 0.05, white8, paint3, 3);
+        this.rod(add6(a2, Y3, h), add6(b3, Y3, h), 0.05, white9, paint4, 3);
         return;
       }
       for (let j = 0; j <= steps3; j++) {
         const p = mid2(a2, b3, j / steps3);
-        this.rod(p, add6(p, Y3, h), 0.026, white8, paint3, 4);
+        this.rod(p, add6(p, Y3, h), 0.026, white9, paint4, 4);
       }
       const runs = sub3 ? [0.259, 0.512, 0.756, 1] : [0.52, 1];
-      for (const m2 of runs) this.rod(add6(a2, Y3, h * m2), add6(b3, Y3, h * m2), m2 < 1 ? 0.013 : 0.035, m2 < 1 ? metal4 : white8, m2 < 1 ? alloy3 : paint3, 4);
+      for (const m2 of runs) this.rod(add6(a2, Y3, h * m2), add6(b3, Y3, h * m2), m2 < 1 ? 0.013 : 0.035, m2 < 1 ? metal4 : white9, m2 < 1 ? alloy3 : paint4, 4);
     }
     ring(x2, y2, z, s31, r = 0.289) {
       if (!this.fine) return;
       for (let i = 0; i < 24; i++) {
         const p = (t) => [x2, y2 + r * Math.cos(t), z + r * Math.sin(t)];
-        this.rod(p(i * TAU9 / 24), p((i + 1) * TAU9 / 24), 0.059, i % 6 < 1 ? white8 : orange2, paint3, 6);
+        this.rod(p(i * TAU9 / 24), p((i + 1) * TAU9 / 24), 0.059, i % 6 < 1 ? white9 : orange2, paint4, 6);
       }
       this.box(x2 - s31 * 0.045, y2 - 0.037, z, 0.051, 0.069, r * 1.95, metal4, alloy3);
     }
@@ -84661,28 +87847,28 @@ void main(){
       const t = Math.min(1, (z + 13.5) / 8), u = smooth6(t), a2 = s31 * 3.137;
       const blade2 = 0.021 + 0.64 * (1 - (1 - t) ** 2) * (0.986 - 0.121 * smooth6((z - 8) / 5));
       const sheer = 0.158 * (1 - u);
-      const at6 = (w, y2, shift = 0) => [a2 + s31 * blade2 * w, y2 + sheer, Math.min(12.8, z + (1 - u) * shift)];
+      const at8 = (w, y2, shift = 0) => [a2 + s31 * blade2 * w, y2 + sheer, Math.min(12.8, z + (1 - u) * shift)];
       return [
-        at6(-1.1, 1.757),
-        at6(-1.16, 0.913, 0.19),
-        at6(-0.94, 0.262, 0.33),
-        at6(-0.885, -0.55, 0.96),
-        at6(0, -1.06, 1.64),
-        at6(0.88, -0.58, 0.94),
-        at6(0.988, 0.104, 0.46),
-        at6(1.045, 0.227, 0.316),
-        at6(1.237, 1.24, 0.056),
-        at6(1.271, 1.37, 0.037),
-        at6(1.281, 1.431, 0.028),
-        at6(1.361, 1.472),
-        at6(1.38, 1.643),
-        at6(1.291, 1.715),
-        at6(1.276, 1.789),
-        at6(1.27, 1.929),
-        at6(-1.1, 1.929)
+        at8(-1.1, 1.757),
+        at8(-1.16, 0.913, 0.19),
+        at8(-0.94, 0.262, 0.33),
+        at8(-0.885, -0.55, 0.96),
+        at8(0, -1.06, 1.64),
+        at8(0.88, -0.58, 0.94),
+        at8(0.988, 0.104, 0.46),
+        at8(1.045, 0.227, 0.316),
+        at8(1.237, 1.24, 0.056),
+        at8(1.271, 1.37, 0.037),
+        at8(1.281, 1.431, 0.028),
+        at8(1.361, 1.472),
+        at8(1.38, 1.643),
+        at8(1.291, 1.715),
+        at8(1.276, 1.789),
+        at8(1.27, 1.929),
+        at8(-1.1, 1.929)
       ];
     };
-    const colours2 = [navy5, navy5, dark4, dark4, dark4, navy5, blue6, white8, blue6, red6, dark4, black8, dark4, blue6, white8, grey3];
+    const colours2 = [navy5, navy5, dark4, dark4, dark4, navy5, blue6, white9, blue6, red6, dark4, black8, dark4, blue6, white9, grey3];
     for (const s31 of [-1, 1]) {
       let last;
       for (const z of stations3) {
@@ -84697,7 +87883,7 @@ void main(){
         }
         last = ring;
       }
-      m2.box(4.076 * s31, 1.66, 0.79, 0.18, 0.398, 24.16, white8);
+      m2.box(4.076 * s31, 1.66, 0.79, 0.18, 0.398, 24.16, white9);
       m2.box(4.143 * s31, 1.775, 0.79, 0.203, 0.183, 24.18, dark4, rubber4);
       m2.box(4.101 * s31, 1.686, 0.79, 0.172, 0.071, 24.19, blue6);
       m2.box(4.101 * s31, 1.958, 0.79, 0.162, 0.066, 24.19, red6);
@@ -84708,10 +87894,10 @@ void main(){
         m2.rod(add6(a2, Y3, 0.44), [s31 * 3.92, 2.8, z + 0.27], 0.025, grey3, cloth, 4);
       }
     }
-    m2.box(0, 1.46, 0.84, 7.986, 0.596, 24.04, white8, hull);
+    m2.box(0, 1.46, 0.84, 7.986, 0.596, 24.04, white9, hull);
     m2.box(0, 2.049, 0.84, 8.17, 0.049, 24.07, grey3, deck2);
     m2.box(0, 1.613, -11.223, 8.26, 0.35, 0.163, black8, rubber4);
-    m2.box(0, 1.943, -11.224, 8.26, 0.134, 0.17, white8);
+    m2.box(0, 1.943, -11.224, 8.26, 0.134, 0.17, white9);
     m2.span([-3.929, 2.08, -11.069], [3.929, 2.08, -11.069], 0.94, 7);
     m2.span([3.931, 2.069, 12.67], [-3.931, 2.069, 12.67], 0.94, 7);
   }
@@ -84719,8 +87905,8 @@ void main(){
     const base3 = bridge2 ? 5.024 : 2.084, h = bridge2 ? 2.41 : 2.718;
     const w = bridge2 ? 2.271 : 3.512, a2 = bridge2 ? -8.009 : -8.866, b3 = bridge2 ? -3.205 : 9.661;
     const bottom2 = bridge2 ? 0.997 : 1.023, top5 = bridge2 ? 2.228 : 2.426;
-    const sill3 = bridge2 ? gold : white8;
-    const wall3 = bridge2 ? enameled : paint3;
+    const sill3 = bridge2 ? gold2 : white9;
+    const wall3 = bridge2 ? enameled : paint4;
     const outline3 = (y2) => {
       const x2 = w - (bridge2 ? 0.061 : 0.172) * y2 / h;
       const nose2 = bridge2 ? a2 - 0.31 * smooth6((y2 - 0.94) / 1.341) : a2 + 0.662 * y2 / h;
@@ -84741,7 +87927,7 @@ void main(){
     const band8 = (edge9, y02, y1, col, k, widen = 0) => {
       const row = (y2) => {
         const p = outline3(y2), I = edge9, J2 = (edge9 + 1) % 8;
-        const n6 = unit6(cross7(Y3, diff2(p[J2], p[I])));
+        const n6 = unit6(cross9(Y3, diff2(p[J2], p[I])));
         return [add6(p[I], n6, widen), add6(p[J2], n6, widen)];
       };
       const [c3, d2] = row(y02), [f4, g] = row(y1);
@@ -84753,76 +87939,76 @@ void main(){
       band8(i, bottom2, top5, n6 ? dark4 : sill3, n6 ? rubber4 : wall3);
       band8(i, top5, h, sill3, wall3);
       if (!bridge2) {
-        band8(i, 0.204, 0.536, blue6, paint3, 0.012);
-        band8(i, 0.61, 0.698, red6, paint3, 0.016);
-        band8(i, 2.556, 2.673, navy5, paint3, 0.024);
+        band8(i, 0.204, 0.536, blue6, paint4, 0.012);
+        band8(i, 0.61, 0.698, red6, paint4, 0.016);
+        band8(i, 2.556, 2.673, navy5, paint4, 0.024);
       }
       if (!n6) continue;
       const row = (y2) => {
-        const p = outline3(y2), u = p[i], v2 = p[(i + 1) % 8], d2 = unit6(cross7(Y3, diff2(v2, u)));
+        const p = outline3(y2), u = p[i], v2 = p[(i + 1) % 8], d2 = unit6(cross9(Y3, diff2(v2, u)));
         return [u, v2, d2];
       };
-      const at6 = (t, y2, r) => {
+      const at8 = (t, y2, r) => {
         const [u, v2, d2] = row(y2);
         return add6(mid2(u, v2, t), d2, r);
       };
-      const W5 = Math.hypot(...diff2(...row(bottom2)));
+      const W6 = Math.hypot(...diff2(...row(bottom2)));
       for (let j = 0; j < n6; j++) {
-        const gap3 = Math.min(0.135 / n6, (bridge2 ? 0.064 : 0.088) / W5);
+        const gap3 = Math.min(0.135 / n6, (bridge2 ? 0.064 : 0.088) / W6);
         const u = j / n6 + gap3, v2 = (j + 1) / n6 - gap3;
         const y02 = bottom2 + 0.094, y1 = top5 - 0.087;
-        const p = at6(u, y02, 0.023), q = at6(v2, y02, 0.023), r = at6(v2, y1, 0.023), s31 = at6(u, y1, 0.023);
+        const p = at8(u, y02, 0.023), q = at8(v2, y02, 0.023), r = at8(v2, y1, 0.023), s31 = at8(u, y1, 0.023);
         m2.quad(p, q, r, s31, glass3, pane3);
         if (!m2.fine) continue;
         if (j > 0) {
-          const tw = (bridge2 ? 0.05 : 0.034) / W5;
+          const tw = (bridge2 ? 0.05 : 0.034) / W6;
           const t = j / n6;
-          m2.quad(at6(t - tw, bottom2, 0.048), at6(t + tw, bottom2, 0.048), at6(t + tw, top5, 0.048), at6(t - tw, top5, 0.048), bridge2 ? gold : metal4, bridge2 ? enameled : alloy3);
+          m2.quad(at8(t - tw, bottom2, 0.048), at8(t + tw, bottom2, 0.048), at8(t + tw, top5, 0.048), at8(t - tw, top5, 0.048), bridge2 ? gold2 : metal4, bridge2 ? enameled : alloy3);
         }
         if (bridge2 && i < 3) {
           const dx3 = v2 - u;
-          m2.rod(at6(u + 0.21 * dx3, y02, 0.097), at6(u + 0.42 * dx3, y1 - 0.43, 0.105), 0.011, black8, rubber4, 4);
-          m2.rod(at6(u + 0.41 * dx3, y02 + 0.162, 0.106), at6(u + 0.47 * dx3, y1 - 0.09, 0.115), 0.022, dark4, rubber4, 4);
+          m2.rod(at8(u + 0.21 * dx3, y02, 0.097), at8(u + 0.42 * dx3, y1 - 0.43, 0.105), 0.011, black8, rubber4, 4);
+          m2.rod(at8(u + 0.41 * dx3, y02 + 0.162, 0.106), at8(u + 0.47 * dx3, y1 - 0.09, 0.115), 0.022, dark4, rubber4, 4);
         }
       }
       if (m2.fine) {
-        m2.rod(at6(0, bottom2, 0.031), at6(1, bottom2, 0.031), 0.035, grey3, alloy3, 5);
-        m2.rod(at6(0, top5, 0.043), at6(1, top5, 0.043), 0.047, white8, paint3, 5);
+        m2.rod(at8(0, bottom2, 0.031), at8(1, bottom2, 0.031), 0.035, grey3, alloy3, 5);
+        m2.rod(at8(0, top5, 0.043), at8(1, top5, 0.043), 0.047, white9, paint4, 5);
       }
     }
     const f3 = outline3(h);
     for (let i = 2; i < f3.length; i++) m2.tri(f3[0], f3[i - 1], f3[i], grey3, deck2);
     if (bridge2) {
-      m2.box(0, 7.446, -5.756, 4.97, 0.137, 5.783, gold, enameled);
-      m2.box(0, 7.584, -5.739, 4.874, 0.041, 5.662, white8);
+      m2.box(0, 7.446, -5.756, 4.97, 0.137, 5.783, gold2, enameled);
+      m2.box(0, 7.584, -5.739, 4.874, 0.041, 5.662, white9);
     } else {
-      m2.box(0, 4.786, 0.536, 7.764, 0.196, 18.885, white8);
+      m2.box(0, 4.786, 0.536, 7.764, 0.196, 18.885, white9);
       m2.box(0, 4.959, 0.536, 7.59, 0.07, 18.767, [0.228, 0.262, 0.298], deck2);
       m2.box(0, 4.872, -8.958, 7.645, 0.049, 0.114, blue6);
     }
   }
   function capsule(m2, x2, z) {
     const a2 = [x2, 5.483, z - 0.78], b3 = [x2, 5.483, z + 0.78];
-    m2.rod(a2, b3, 0.343, white8, paint3, m2.fine ? 12 : 6, 1, true);
+    m2.rod(a2, b3, 0.343, white9, paint4, m2.fine ? 12 : 6, 1, true);
     if (!m2.fine) return;
     for (const q of [-0.57, 0.57]) {
       m2.box(x2, 5.029, z + q, 0.73, 0.178, 0.109, grey3, alloy3);
       m2.rod([x2, 5.483, z + q - 0.027], [x2, 5.483, z + q + 0.027], 0.358, metal4, alloy3, 14);
     }
     for (const s31 of [-1, 1]) {
-      m2.rod([x2, 5.483, z + 0.761 * s31], [x2, 5.483, z + 0.825 * s31], 0.34, edge6, paint3, 12, 0.89, true);
+      m2.rod([x2, 5.483, z + 0.761 * s31], [x2, 5.483, z + 0.825 * s31], 0.34, edge6, paint4, 12, 0.89, true);
       m2.box(x2 + 0.343 * s31, 5.461, z, 0.013, 0.099, 1.47, orange2, cloth);
     }
   }
   function mast(m2) {
-    m2.rod([0, 7.57, -4.8], [0, 10.876, -4.094], 0.119, white8, paint3, 7, 0.554);
-    m2.rod([0, 7.596, -3.577], [0, 9.581, -4.34], 0.086, white8, paint3);
+    m2.rod([0, 7.57, -4.8], [0, 10.876, -4.094], 0.119, white9, paint4, 7, 0.554);
+    m2.rod([0, 7.596, -3.577], [0, 9.581, -4.34], 0.086, white9, paint4);
     m2.box(0, 9.438, -4.376, 2.61, 0.105, 0.177, metal4, alloy3);
     m2.rod([0, 10.834, -4.11], [0, 11.627, -4.11], 0.028, metal4, alloy3, 5);
     for (const s31 of [-1, 1]) {
       m2.rod([1.18 * s31, 9.49, -4.375], [1.18 * s31, 11.353, -4.375], 0.029, grey3, alloy3, 4, 0.62);
-      m2.rod([s31 * 1.19, 7.605, -3.68], [s31 * 1.19, 7.982, -3.68], 0.216, white8, paint3, 10, 1, true);
-      m2.rod([s31 * 1.19, 7.972, -3.68], [s31 * 1.19, 8.165, -3.68], 0.212, edge6, paint3, 10, 0.4, true);
+      m2.rod([s31 * 1.19, 7.605, -3.68], [s31 * 1.19, 7.982, -3.68], 0.216, white9, paint4, 10, 1, true);
+      m2.rod([s31 * 1.19, 7.972, -3.68], [s31 * 1.19, 8.165, -3.68], 0.212, edge6, paint4, 10, 0.4, true);
       m2.box(s31 * 2.255, 7.676, -7.277, 0.24, 0.18, 0.298, s31 > 0 ? [0.016, 0.236, 0.081] : red6);
       if (m2.fine) for (let j = 0; j < 3; j++) m2.rod(
         [s31 * (1.73 + j * 0.155), 7.605, -4.3 - j * 0.17],
@@ -84834,10 +88020,10 @@ void main(){
         0.38
       );
     }
-    m2.rod([0, 7.561, -6.53], [0, 8.094, -6.53], 0.183, white8, paint3, 9, 1, true);
+    m2.rod([0, 7.561, -6.53], [0, 8.094, -6.53], 0.183, white9, paint4, 9, 1, true);
     m2.box(0, 8.075, -6.53, 1.992, 0.143, 0.179, edge6, radar);
     m2.box(0, 10.675, -4.12, 0.164, 0.275, 0.19, dark4);
-    m2.box(0, 10.747, -4.12, 0.172, 0.133, 0.21, white8);
+    m2.box(0, 10.747, -4.12, 0.172, 0.133, 0.21, white9);
     if (m2.fine) {
       m2.rod([0, 5, 9.741], [0, 7.95, 10.214], 0.037, metal4, alloy3);
       const point7 = (s31, t) => [0.272 * s31, 7.84 - 0.878 * t - 0.083 * s31, 10.193 - 0.184 * t + 1.534 * s31];
@@ -84891,7 +88077,7 @@ void main(){
           m2.rod(elbow2, [foot2, 5.631, z - 0.376], 0.065, k % 3 ? skin3 : shirt, cloth, 6, 0.72, true);
           m2.rod([foot2, 5.542, z], [foot2, 5.552, z - 0.432], 0.096, dark4, cloth, 6, 0.828, true);
           m2.rod([foot2, 5.537, z - 0.416], [foot2, 5.111, z - 0.441], 0.076, navy5, cloth, 6, 0.751);
-          m2.box(foot2, 5.039, z - 0.488, 0.115, 0.108, 0.232, k % 2 ? white8 : dark4, rubber4);
+          m2.box(foot2, 5.039, z - 0.488, 0.115, 0.108, 0.232, k % 2 ? white9 : dark4, rubber4);
         }
       }
     }
@@ -84900,8 +88086,8 @@ void main(){
     for (const s31 of [-1, 1]) {
       m2.span([s31 * 3.635, 4.97, -8.72], [s31 * 3.635, 4.97, 9.715], 1.09, 16);
       m2.span([s31 * 3.635, 5.012, 9.715], [s31 * 1.63, 5.012, 9.715], 1.04, 2);
-      m2.box(s31 * 3.65, 4.965, 0.487, 0.109, 0.226, 18.634, white8);
-      m2.box(s31 * 3.602, 5.013, -6.041, 0.133, 0.851, 5.35, white8);
+      m2.box(s31 * 3.65, 4.965, 0.487, 0.109, 0.226, 18.634, white9);
+      m2.box(s31 * 3.602, 5.013, -6.041, 0.133, 0.851, 5.35, white9);
       m2.box(s31 * 3.677, 5.68, -6.041, 0.032, 0.164, 5.312, blue6);
       m2.box(s31 * 3.673, 5.463, -6.041, 0.031, 0.099, 5.312, red6);
       capsule(m2, s31 * 3.074, -4.008);
@@ -84909,8 +88095,8 @@ void main(){
       m2.ring(s31 * 3.718, 5.598, 7.532, s31);
       m2.ring(s31 * 3.986, 2.77, -9.451, s31);
       m2.ring(s31 * 3.98, 2.775, 10.526, s31);
-      m2.box(s31 * 3.763, 2.077, -8.441, 0.166, 2.77, 0.177, white8);
-      m2.box(s31 * 3.756, 2.077, 9.501, 0.161, 2.77, 0.163, white8);
+      m2.box(s31 * 3.763, 2.077, -8.441, 0.166, 2.77, 0.177, white9);
+      m2.box(s31 * 3.756, 2.077, 9.501, 0.161, 2.77, 0.163, white9);
       if (!m2.fine) continue;
       for (const z of [-10.16, 11.54]) {
         m2.rod([s31 * 3.22, 2.083, z], [s31 * 3.22, 2.378, z], 0.092, metal4, alloy3, 8);
@@ -84918,15 +88104,15 @@ void main(){
       }
       for (const z of [-6.43, 7.809]) {
         const x2 = 3.578 * s31;
-        m2.box(x2, 2.116, z, 0.074, 2.601, 1.142, white8);
+        m2.box(x2, 2.116, z, 0.074, 2.601, 1.142, white9);
         m2.box(x2 + 0.04 * s31, 3.163, z, 0.064, 1.305, 0.913, glass3, pane3);
         m2.box(x2 + 0.066 * s31, 2.833, z - 0.295, 0.07, 0.056, 0.32, metal4, alloy3);
       }
-      m2.rod([s31 * 1.168, 2.052, 12.502], [s31 * 1.168, 5.09, 9.78], 0.071, white8, paint3);
+      m2.rod([s31 * 1.168, 2.052, 12.502], [s31 * 1.168, 5.09, 9.78], 0.071, white9, paint4);
       m2.rod([s31 * 1.168, 3.066, 12.502], [s31 * 1.168, 6.085, 9.78], 0.04, metal4);
       for (let i = 0; i < 5; i++) {
         const a2 = [s31 * 1.17, 2.074 + 0.745 * i, 12.493 - 0.677 * i];
-        m2.rod(a2, add6(a2, Y3, 1), 0.04, white8, paint3);
+        m2.rod(a2, add6(a2, Y3, 1), 0.04, white9, paint4);
       }
     }
     m2.span([-3.626, 5.014, -8.724], [3.626, 5.014, -8.724], 1.072, 7);
@@ -84936,7 +88122,7 @@ void main(){
     }
     m2.box(0, 2.117, -9.247, 1.57, 0.334, 0.932, grey3);
     if (m2.fine) {
-      m2.box(0, 2.423, -9.35, 0.532, 0.27, 0.53, white8);
+      m2.box(0, 2.423, -9.35, 0.532, 0.27, 0.53, white9);
       m2.rod([-0.303, 2.732, -9.34], [0.302, 2.732, -9.34], 0.178, metal4, alloy3, 9, 1, true);
     }
   }
@@ -87608,6 +90794,7 @@ void main(){
     /* glsl */
     `
 uniform sampler2D uWillow;
+uniform vec4 uSpring;
 uniform float uWinter;
 varying vec3 vUV;
 flat varying float vKind;
@@ -87617,6 +90804,8 @@ vec2 coverage(){
   vec2 a=texture2D(uWillow,vUV.xy).rg;
   float mm=length(fwidth(vUV.xy));
   float clip=mix(.398,.261,smoothstep(.004,.112,mm));
+  // A light, open early crown. The cutout is shared with the shadow.
+  clip+=.18*uSpring.w*(1.-smoothstep(117.,152.,uSpring.x+uSpring.z));
   if(a.y<clip) discard;
   return vec2(a.r/a.g,smoothstep(clip,clip+.117,a.y));
 }
@@ -87650,6 +90839,8 @@ void main(){
     // Narrow lance-shaped leaves, silvery underneath. Willows hold
     // their green through early autumn, then turn a warm yellow.
     vec3 leaf=mix(vec3(.034,.108,.026),vec3(.108,.186,.041),hue);
+    float firstGreen=1.-.58*smoothstep(122.,153.,uSpring.x+uSpring.z);
+    leaf=mix(leaf,leaf*vec3(1.61,1.32,.87),uSpring.w*firstGreen);
     float gold=smoothstep(.285,1.045,uAutumn+.11*(vPhase-.5));
     alb=mix(leaf,mix(vec3(.176,.102,.016),vec3(.389,.287,.046),hue),gold);
     alb=mix(alb,vec3(.134,.169,.116),.244*max(.0,dot(-V,up)));
@@ -87741,9 +90932,9 @@ void main(){
     if (!(data instanceof ArrayBuffer) || data.byteLength < 8 || data.byteLength > 8e6) return;
     const head2 = new DataView(data);
     if (head2.getUint32(0, true) !== gardenID || head2.getUint32(4, true) !== gardenShapes.length) return;
-    const geometry = readModels(data, gardenShapes, 8);
-    if (!geometry) return;
-    const { models: models4, offset: offset4 } = geometry;
+    const geometry2 = readModels(data, gardenShapes, 8);
+    if (!geometry2) return;
+    const { models: models4, offset: offset4 } = geometry2;
     if (offset4 + 8 > data.byteLength) return;
     const [width4, height2] = new Uint32Array(data, offset4, 2);
     if (!width4 || !height2 || width4 > 1024 || height2 > 1024 || offset4 + 8 + width4 * height2 * 2 !== data.byteLength) return;
@@ -87763,12 +90954,12 @@ void main(){
 
   // src/public_garden.js
   var n5 = [];
-  var up5 = [];
+  var up6 = [];
   var origin3 = [];
   var matrix2 = new Ht();
   function gardenMatrix(x2, y2, h, angle4, eye2) {
     const c3 = Math.cos(angle4), s31 = Math.sin(angle4);
-    frame(y2, null, n5, up5);
+    frame(y2, null, n5, up6);
     cyl(x2, y2, h, origin3);
     return matrix2.set(
       c3,
@@ -87776,11 +90967,11 @@ void main(){
       s31,
       origin3[0] - eye2[0],
       n5[1] * s31,
-      up5[1],
+      up6[1],
       -n5[1] * c3,
       origin3[1] - eye2[1],
       n5[2] * s31,
-      up5[2],
+      up6[2],
       -n5[2] * c3,
       origin3[2] - eye2[2],
       0,
@@ -87809,7 +91000,8 @@ void main(){
     return m2.finish();
   }
   function boatsOpen(g) {
-    return g.season === 0 && g.sky.hours >= 10 && g.sky.hours < 17 && g.U.uSunCol.value.x > 0.06 && g.U.uWet.value < 0.62;
+    const spring = g.season === 5 || g.season === 6;
+    return (g.season === 0 || spring) && g.sky.hours >= 10 && g.sky.hours < (spring ? 16 : 17) && g.U.uSunCol.value.x > 0.06 && g.U.uWet.value < 0.62;
   }
   var now = {};
   var then = {};
@@ -88318,20 +91510,20 @@ vec4 screenPixel(){
       this.anchor.set(x2, y2 + Number(y2 < 0) * d2 * period);
     }
     fill(w) {
-      const { base: b3, bw: W5, bh: H2, bScale: scale3, hOff, bg: d2, cover: c3, cw, ch, sdf: s31, sw, sh } = w;
+      const { base: b3, bw: W6, bh: H3, bScale: scale3, hOff, bg: d2, cover: c3, cw, ch, sdf: s31, sw, sh } = w;
       const data = this.bytes, i0 = this.ix - half3, j02 = this.iy - half3;
-      const dx3 = cw / (W5 - 1), sx3 = sw / (W5 - 1);
+      const dx3 = cw / (W6 - 1), sx3 = sw / (W6 - 1);
       const span11 = Math.max(3, Math.round(390 / d2));
       const inv = 1 / (4 * 61);
       let k = 0;
       for (let v2 = 0; v2 < side3; v2++) {
-        const j = wrap(j02 + v2, H2);
-        const row = j * W5, lo3 = wrap(j - span11, H2) * W5, hi3 = wrap(j + span11, H2) * W5;
-        const a2 = Math.floor(j * ch / H2) * cw, sl2 = Math.floor(j * sh / H2) * sw;
+        const j = wrap(j02 + v2, H3);
+        const row = j * W6, lo3 = wrap(j - span11, H3) * W6, hi3 = wrap(j + span11, H3) * W6;
+        const a2 = Math.floor(j * ch / H3) * cw, sl2 = Math.floor(j * sh / H3) * sw;
         for (let u = 0; u < side3; u++) {
-          const i = clamp7(i0 + u, 0, W5 - 1), p = i + row;
+          const i = clamp7(i0 + u, 0, W6 - 1), p = i + row;
           const height2 = b3[p] * scale3 - hOff;
-          const bowl = (b3[row + Math.max(i - span11, 0)] + b3[row + Math.min(i + span11, W5 - 1)] + b3[lo3 + i] + b3[hi3 + i] - 4 * b3[p]) * scale3 * inv;
+          const bowl = (b3[row + Math.max(i - span11, 0)] + b3[row + Math.min(i + span11, W6 - 1)] + b3[lo3 + i] + b3[hi3 + i] - 4 * b3[p]) * scale3 * inv;
           const cell7 = 4 * (a2 + Math.min(cw - 1, Math.floor(i * dx3)));
           const wet = s31[sl2 + Math.min(sw - 1, Math.floor(i * sx3))];
           const creek = clamp7(1 - (wet - 122) * (w.sdfRange / (127.5 * 244)), 0, 1);
@@ -89117,11 +92309,11 @@ float obscurance(vec3 p,vec3 n,out vec3 bounced) {
     return t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
   }
   var Wipers = class {
-    constructor(geometry) {
-      const { position: position3, normal: normal5 } = geometry.attributes;
+    constructor(geometry2) {
+      const { position: position3, normal: normal5 } = geometry2.attributes;
       this.pos = position3;
       this.norm = normal5;
-      this.parts = geometry.userData.wipers;
+      this.parts = geometry2.userData.wipers;
       this.first = this.parts[0].first;
       this.last = this.parts[1].end;
       this.rest = position3.array.slice(this.first * 3, this.last * 3);
@@ -89627,7 +92819,7 @@ void main(){
 }`;
   function frameHistory(U, detail = false) {
     const oldEye = new C(), inverse = new Wt(), sun = new C();
-    let read2, write, ready2 = false, oldWet, oldExposure, lastStrength;
+    let read3, write, ready2 = false, oldWet, oldExposure, lastStrength;
     let extra2, spare, still = 0, phase = -1, leaving = false;
     const gaze = new ke(), grids = [0, 1, 2, 3].map(() => ({ value: null }));
     const frame5 = new et();
@@ -89655,11 +92847,11 @@ void main(){
     };
     const dispose = () => {
       reset();
-      read2?.dispose();
+      read3?.dispose();
       write?.dispose();
       extra2?.dispose();
       spare?.dispose();
-      read2 = write = extra2 = spare = null;
+      read3 = write = extra2 = spare = null;
       U.previous.value = U.resolved.value = null;
     };
     return {
@@ -89669,9 +92861,9 @@ void main(){
         dispose();
         const target2 = () => new je(w, h, { type: Pn, depthBuffer: false });
         const gl2 = renderer.getContext();
-        read2 = target2();
+        read3 = target2();
         write = target2();
-        for (const t of [read2, write]) {
+        for (const t of [read3, write]) {
           renderer.setRenderTarget(t);
           if (gl2.checkFramebufferStatus(gl2.FRAMEBUFFER) !== gl2.FRAMEBUFFER_COMPLETE) {
             renderer.setRenderTarget(null);
@@ -89712,7 +92904,7 @@ void main(){
         U.pixels.value = Math.min(4, U.pixels.value + 1);
         const d2 = U.texel.value;
         U.sensor.value.set(phase % 2 ? 0.25 * d2.x : -0.25 * d2.x, phase === 1 || phase === 2 ? 0.25 * d2.y : -0.25 * d2.y);
-        if (U.pixels.value === 1) grids[3].value = read2.texture;
+        if (U.pixels.value === 1) grids[3].value = read3.texture;
         grids[phase].value = write.texture;
       },
       prepare(cam) {
@@ -89721,7 +92913,7 @@ void main(){
         const continuous = ready2 && delta.lengthSq() < 64 && rot.elements[8] > 0.94 && Math.abs(oldWet - U.wet.value) < 0.18 && Math.abs(lastStrength - U.strength.value) < 0.25 && Math.abs(oldExposure - U.exposure.value) < 0.15 * U.exposure.value && sun.distanceToSquared(U.sunTint.value) < 0.05;
         U.reuse.value = continuous && phase < 0 && !leaving ? U.strength.value : 0;
         U.endOfRange.value = cam.far;
-        U.previous.value = read2.texture;
+        U.previous.value = read3.texture;
         U.resolved.value = write.texture;
         return write;
       },
@@ -89733,8 +92925,8 @@ void main(){
         oldWet = U.wet.value;
         oldExposure = U.exposure.value;
         lastStrength = U.strength.value;
-        const tmp2 = read2;
-        read2 = write;
+        const tmp2 = read3;
+        read3 = write;
         if (phase >= 0) {
           write = extra2;
           extra2 = spare;
@@ -90742,9 +93934,9 @@ void main(){
       this.mesh.geometry.instanceCount = 0;
       this.mesh.visible = false;
     }
-    vehicle(id4, m2, at6, speed, gain, eye2) {
+    vehicle(id4, m2, at8, speed, gain, eye2) {
       if (Math.abs(speed) < 1 || gain < 1e-3) return;
-      const d2 = m2[at6 + 12] ** 2 + m2[at6 + 13] ** 2 + m2[at6 + 14] ** 2;
+      const d2 = m2[at8 + 12] ** 2 + m2[at8 + 13] ** 2 + m2[at8 + 14] ** 2;
       if (d2 >= range2 * range2) return;
       let j = this.n;
       while (j > 0 && this.now[j - 1].d > d2) j--;
@@ -90756,10 +93948,10 @@ void main(){
       spot.d = d2;
       const a2 = spot.pose;
       for (let k = 0; k < 3; k++) {
-        a2[k] = eye2[k] + m2[at6 + k + 12];
-        a2[4 + k] = m2[at6 + k];
-        a2[8 + k] = m2[at6 + k + 8];
-        a2[12 + k] = m2[at6 + k + 4];
+        a2[k] = eye2[k] + m2[at8 + k + 12];
+        a2[4 + k] = m2[at8 + k];
+        a2[8 + k] = m2[at8 + k + 8];
+        a2[12 + k] = m2[at8 + k + 4];
       }
       a2[7] = speed;
       a2[15] = gain * Math.min(1, (range2 - Math.sqrt(d2)) * 0.096);
@@ -91160,17 +94352,17 @@ void main(){
       { name: "Facing the Atlantic", eye: [308536, 72334, 1.73, 65, -16] }
     ] }
   ].map((s31) => ({ ...s31, scenic: true, eye: s31.angles[0].eye }));
-  function statePins(W5, H2, stops2 = stateViews) {
-    const r = Math.max(6, Math.min(10.5, W5 / 48)), gap3 = r + 2;
+  function statePins(W6, H3, stops2 = stateViews) {
+    const r = Math.max(6, Math.min(10.5, W6 / 48)), gap3 = r + 2;
     const pins = [];
     for (const [i, site3] of stops2.entries()) {
-      const a2 = W5 * site3.eye[0] / L, b3 = H2 * (1 - site3.eye[1] / C2);
-      let x2 = clamp2(a2, gap3, W5 - gap3), y2 = clamp2(b3, gap3, H2 - gap3);
+      const a2 = W6 * site3.eye[0] / L, b3 = H3 * (1 - site3.eye[1] / C2);
+      let x2 = clamp2(a2, gap3, W6 - gap3), y2 = clamp2(b3, gap3, H3 - gap3);
       for (let step8 = 0; step8 < 48; step8++) {
         if (pins.every((p) => Math.hypot(x2 - p.x, y2 - p.y) >= 2 * r + 2)) break;
         const d2 = (1 + (step8 >> 3)) * (r + 0.35), dir = step8 * Math.PI / 4;
-        x2 = clamp2(a2 + d2 * Math.cos(dir), gap3, W5 - gap3);
-        y2 = clamp2(b3 + d2 * Math.sin(dir), gap3, H2 - gap3);
+        x2 = clamp2(a2 + d2 * Math.cos(dir), gap3, W6 - gap3);
+        y2 = clamp2(b3 + d2 * Math.sin(dir), gap3, H3 - gap3);
       }
       pins.push({ site: site3, x: x2, y: y2, a: a2, b: b3, r, index: i + 1 });
     }
@@ -91188,7 +94380,7 @@ void main(){
     }
     return near2;
   }
-  function drawStatePins(ctx, pins, W5, H2, over) {
+  function drawStatePins(ctx, pins, W6, H3, over) {
     ctx.save();
     const busy = pins.map(({ x: x2, y: y2, r }) => [x2 - r - 3, y2 - r - 3, x2 + r + 3, y2 + r + 3]);
     ctx.lineJoin = "round";
@@ -91219,12 +94411,12 @@ void main(){
       ctx.fillStyle = "#fff2d4";
       ctx.fillText(index4, x2, y2 + 0.5);
       p.box = null;
-      if (W5 < 510 && !focus) continue;
+      if (W6 < 510 && !focus) continue;
       ctx.font = "bold 13px Georgia,serif";
       const w = ctx.measureText(site3.label).width;
       for (const [l, t] of [[x2 + r + 6, y2], [x2 - r - w - 6, y2], [x2 - w * 0.5, y2 - r - 13], [x2 - w * 0.5, y2 + r + 13]]) {
         const b4 = [l - 2, t - 8, l + w + 2, t + 8];
-        if (b4[0] < 2 || b4[2] > W5 - 2 || b4[1] < 1 || b4[3] > H2 - 1) continue;
+        if (b4[0] < 2 || b4[2] > W6 - 2 || b4[1] < 1 || b4[3] > H3 - 1) continue;
         if (busy.some((a3) => a3[0] < b4[2] && b4[0] < a3[2] && a3[1] < b4[3] && b4[1] < a3[3])) continue;
         ctx.textAlign = "left";
         ctx.strokeStyle = "#fff4dd";
@@ -91756,6 +94948,268 @@ void main(){
         { name: "Autumn on the Cape", eye: [257847.916, 40371.504, 1.77, 111.206, 7] },
         { name: "Looking up from Prince Henry Drive", eye: [257853.916, 40368.564, 1.78, 106, 27] },
         { name: "Across the treetops in Falmouth", eye: [257830.916, 40385.624, 19.4, 123.69, -12] }
+      ]
+    }
+  ].map((s31) => ({ ...s31, scenic: true, eye: s31.angles[0].eye }));
+
+  // src/spring_views.js
+  var springViews = [
+    {
+      id: "aprilbowl",
+      name: "Stockbridge Bowl",
+      label: "Stockbridge",
+      road: [29214.5, 124853.71, 14.56],
+      drive: "Interlaken Road",
+      hours: 9.34,
+      season: 5,
+      angles: [
+        { name: "April at the water\u2019s edge", eye: [29795, 124705, 1.77, 129, -16] },
+        { name: "The first lily pads", eye: [29793.51, 124703.7, 1.71, 311, -55] },
+        { name: "From the lake to the hills", eye: [29783, 124644, 161, 19, -15] }
+      ]
+    },
+    {
+      id: "trillium",
+      name: "Mohawk Trail",
+      label: "Florida",
+      road: [58001.6, 158738.4, 129.3],
+      drive: "Route 2",
+      hours: 12.03,
+      season: 6,
+      angles: [
+        { name: "Route 2 through the pass", eye: [58020.326, 158720.23, 2.1, 127.3, 5] },
+        { name: "Wildflowers on the slope", eye: [57824.15, 158807.65, 1.71, 290, -22] },
+        { name: "A close look at the trillium", eye: [57823.12, 158809.39, 1.71, 168, -47] },
+        { name: "Leaf-out in the hills", eye: [57840.763, 158769.247, 65, 108.3, -12] }
+      ]
+    },
+    {
+      id: "colrain",
+      name: "Colrain",
+      label: "Colrain",
+      road: [83517.162, 159807.636, 349.884],
+      drive: "Greenfield Road",
+      hours: 13.75,
+      season: 6,
+      angles: [
+        { name: "Apple trees in Colrain", eye: [83382, 159854, 1.83, 355, -1] },
+        { name: "From the shoulder of Greenfield Road", eye: [83517.303, 159835.088, 1.8, 23.084, 2] },
+        { name: "Among the apple branches", eye: [83838, 159882, 1.85, 325, 9] },
+        { name: "The rows over the hill", eye: [83381, 159854, 5, 23, -10] }
+      ]
+    },
+    {
+      id: "oxbowspring",
+      name: "The Oxbow",
+      label: "Northampton",
+      road: [86862.58, 120428.2, 6.4],
+      drive: "I-91",
+      hours: 8.15,
+      season: 6,
+      angles: [
+        { name: "Sunlight between the seedlings", eye: [86989, 120476, 2.25, 80, -12] },
+        { name: "New rows on the floodplain", eye: [86996, 120471, 1.76, 340, -11] },
+        { name: "Looking over the seedbed", eye: [87e3, 120469, 9.45, 326, -4] },
+        { name: "A bend in the Connecticut", eye: [87128.48, 120403.16, 168.9, 272, -14] }
+      ]
+    },
+    {
+      id: "sabin",
+      name: "Belchertown",
+      label: "Belchertown",
+      road: [109061.867, 115338.223, 174.207],
+      drive: "Sabin Street",
+      hours: 9.74,
+      season: 6,
+      angles: [
+        { name: "The farm on Sabin Street", eye: [109061.707, 115311.069, 1.8, 207.407, 2] },
+        { name: "The farm beyond the trees", eye: [109056.577, 115321.203, 1.81, 227.207, 6] },
+        { name: "The road and the orchard", eye: [109078.376, 115343.919, 18.5, 238.101, -13] }
+      ]
+    },
+    {
+      id: "springbrook",
+      name: "Quaboag Pond",
+      label: "Brookfield",
+      road: [132571.99, 109783.66, 326.13],
+      drive: "Quaboag Street",
+      hours: 16.18,
+      season: 5,
+      angles: [
+        { name: "A quiet shore in Brookfield", eye: [131995, 109385, 1.8, 160, -11] },
+        { name: "The shallows in April", eye: [131992, 109380, 1.72, 221, -30] },
+        { name: "Spring light over Quaboag", eye: [132079, 109282, 151, 139, -10] }
+      ]
+    },
+    {
+      id: "springlake",
+      name: "Lake Quinsigamond",
+      label: "Shrewsbury",
+      road: [159320.34, 120144.86, 341.36],
+      drive: "Holden Street",
+      hours: 9.5,
+      season: 6,
+      angles: [
+        { name: "New growth at the shore", eye: [159105, 120185, 1.78, 280, -16] },
+        { name: "Young lily pads in May", eye: [159107.14, 120185.12, 1.71, 273, -54] },
+        { name: "Between the towns", eye: [159115, 120221, 142, 194, -15] }
+      ]
+    },
+    {
+      id: "slough",
+      name: "Harvard",
+      label: "Harvard",
+      road: [174385.251, 141903.572, 196.836],
+      drive: "Slough Road",
+      hours: 9.74,
+      season: 6,
+      angles: [
+        { name: "Orchard rows at Slough Road", eye: [174402.681, 141902.477, 18.5, 268.336, -13] },
+        { name: "The stone wall", eye: [174374.364, 141878.657, 1.8, 230.036, 2] },
+        { name: "A walk by the orchard", eye: [174372.316, 141890.352, 1.81, 249.836, 6] },
+        { name: "Looking along Oak Hill Road", eye: [174306.411, 141978.993, 1.8, 129.567, 2] }
+      ]
+    },
+    {
+      id: "springpear",
+      name: "Arlington",
+      label: "Arlington",
+      road: [208600.161, 131537.96, 344.399],
+      drive: "Cabot Road",
+      hours: 15.3,
+      season: 5,
+      angles: [
+        { name: "A white crown along Cabot Road", eye: [208585.425, 131578.49, 1.78, 180.399, 27] },
+        { name: "Across the street in Arlington", eye: [208586.214, 131584.94, 1.77, 183.356, 7] },
+        { name: "Canopy above the junction", eye: [208595.67, 131605.231, 19.4, 198.089, -12] }
+      ]
+    },
+    {
+      id: "springcam",
+      name: "Cambridge",
+      label: "Cambridge",
+      road: [212073.612, 127160.498, 353.029],
+      drive: "Howard Street",
+      hours: 14.14,
+      season: 5,
+      angles: [
+        { name: "Pear blossoms in Cambridge", eye: [212072.154, 127161.327, 1.77, 9.142, 11.009] },
+        { name: "Looking up on Howard Street", eye: [212073.156, 127178.881, 1.85, 150.067, 35.751] },
+        { name: "Along the block", eye: [212068.923, 127190.612, 2.62, 163.695, 4.523] }
+      ]
+    },
+    {
+      id: "tulips",
+      name: "Copley Square",
+      label: "Copley",
+      road: [214937.396, 125683.575, 69.589],
+      drive: "Boylston Street",
+      hours: 13.6,
+      season: 5,
+      angles: [
+        { name: "Yellow tulips at Trinity Church", eye: [214932.596, 125662.681, 1.73, 67, 1.3] },
+        { name: "A row of cups in the shade", eye: [214905.448, 125647.072, 1.73, 67, 1.3] },
+        { name: "The edge of the square", eye: [214922.722, 125653.743, 1.73, 67, 1.3] },
+        { name: "The long planter", eye: [214884.509, 125586.402, 1.73, 84, -19] }
+      ]
+    },
+    {
+      id: "gardencherry",
+      name: "Public Garden",
+      label: "Public Garden",
+      road: [215557.33, 126120.38, 337.39],
+      drive: "Charles Street",
+      hours: 14.45,
+      season: 5,
+      angles: [
+        { name: "Under the cherry blossoms", eye: [215524.76, 126087.42, 3, 265, 34] },
+        { name: "The path in bloom", eye: [215513.1, 126082.2, 1.68, 54, 19] },
+        { name: "Afternoon on the lagoon", eye: [215450, 126050, 2.04, 344, 1.7] },
+        { name: "Deep pink buds", eye: [215494.2, 125941.5, 3.4, 129, 23] }
+      ]
+    },
+    {
+      id: "springswan",
+      name: "Lagoon in May",
+      label: "Lagoon",
+      road: [215557.33, 126120.38, 337.39],
+      drive: "Charles Street",
+      hours: 10.62,
+      season: 6,
+      angles: [
+        { name: "Swan boats in spring", eye: [215450, 126050, 2.04, 344, 1.7] },
+        { name: "Inside the flowering canopy", eye: [215415.3, 126071.3, 2.44, 356, 34] },
+        { name: "Boston beyond the trees", eye: [215427, 126022, 34, 83, -12] }
+      ]
+    },
+    {
+      id: "springprado",
+      name: "Paul Revere Mall",
+      label: "North End",
+      road: [216724.96, 127384.859, 131.051],
+      drive: "Tileston Street",
+      hours: 10.07,
+      season: 5,
+      angles: [
+        { name: "Daffodils under the lindens", eye: [216753.766, 127420.998, 1.65, 173.01, -20] },
+        { name: "In the fountain court", eye: [216763.781, 127400.739, 1.7, 308.816, 8.44] },
+        { name: "The curved granite seats", eye: [216753.756, 127397.448, 1.65, 51.23, -4] }
+      ]
+    },
+    {
+      id: "marketbloom",
+      name: "Amesbury",
+      label: "Amesbury",
+      road: [226572.429, 184558.526, 353.749],
+      drive: "Market Street",
+      hours: 14.61,
+      season: 6,
+      angles: [
+        { name: "Where the orchard meets Market Street", eye: [226573.923, 184585.851, 1.8, 26.949, 2] },
+        { name: "A rise in the orchard", eye: [226580.42, 184575.9, 1.81, 46.749, 6] },
+        { name: "Orchard slopes in Amesbury", eye: [226555.966, 184552.699, 18.5, 64.804, -13] }
+      ]
+    },
+    {
+      id: "springcapeann",
+      name: "Gloucester",
+      label: "Gloucester",
+      road: [249165.021, 154234.234, 335.555],
+      drive: "Rocky Neck Avenue",
+      hours: 15.95,
+      season: 6,
+      angles: [
+        { name: "Spring fitting out on Rocky Neck", eye: [249363.527, 154248.878, 2.851, 25.363, -6.82], portrait: [249360.996, 154243.539, 4.231, 25.363, -8.526] },
+        { name: "By the launch rail", eye: [249377.156, 154259.28, 3.453, 274.93, -13.108] },
+        { name: "From the yard toward the harbor", eye: [249328.195, 154278.336, 14.825, 279, -8.37] }
+      ]
+    },
+    {
+      id: "bog",
+      name: "Rochester",
+      label: "Rochester",
+      road: [237779.479, 55779.53, 116.137],
+      drive: "Parlowtown Road",
+      hours: 14.6,
+      season: 5,
+      angles: [
+        { name: "Cranberry beds in late April", eye: [238062, 56410, 32, 118, -18] },
+        { name: "The bog at ground level", eye: [238062, 56410, 1.75, 105, -2] },
+        { name: "Channels in the beds", eye: [238062, 56410, 85, 90, -69] }
+      ]
+    },
+    {
+      id: "brewstermay",
+      name: "Cliff Pond",
+      label: "Brewster",
+      road: [302526.22, 60145.82, 128.6],
+      drive: "Nook Road",
+      hours: 14.4,
+      season: 6,
+      angles: [
+        { name: "Spring on the Cape", eye: [302655, 60225, 1.76, 172, -11] },
+        { name: "The water through the trees", eye: [302655, 60225, 1.88, 307, -22] },
+        { name: "Above the kettle pond", eye: [302626, 60160, 106, 35, -12] }
       ]
     }
   ].map((s31) => ({ ...s31, scenic: true, eye: s31.angles[0].eye }));
@@ -92300,7 +95754,8 @@ void main(){
     ["ponds", { name: "Lakes and ponds", views: pondViews }],
     ["sports", { name: "Parks and fields", views: sportsViews }],
     ["harbors", { name: "Harbors", views: harborViews }],
-    ["october", { name: "October drives", views: octoberViews }]
+    ["october", { name: "October drives", views: octoberViews }],
+    ["spring", { name: "Spring drives", views: springViews }]
   ]);
   var webster = [148480, 92275.5, 57.65625];
   var beacon = [215754.3, 126413.3, 250];
@@ -92371,13 +95826,21 @@ void main(){
     { id: "night", name: "North Shore lights", road: beacon, eye: [214500, 124500, 420, 55, 6], hours: 21 },
     ...Array.from(scenicTours.values(), (tour) => tour.views).flat()
   ];
+  function linkedVisit(id4, angle4) {
+    const s31 = visits.find((v2) => v2.id === id4);
+    if (!s31?.scenic || !/^\d+$/.test(angle4)) return s31;
+    const i = Number(angle4) - 1;
+    if (i <= 0 || i >= s31.angles.length) return s31;
+    const a2 = s31.angles[i];
+    return { ...s31, initialAngle: i, eye: a2.eye };
+  }
   function visitCamera(s31, aspect2 = 16 / 9) {
     const [mx2, my2, hdg] = s31.road;
     if (!s31.eye) {
       const [camYaw, pitch3] = s31.look || [0, 0];
       return { drive: true, cam: s31.cam ?? 1, camYaw, pitch: pitch3, snap: true, mx: mx2, my: my2, hdg, hours: s31.hours, run: false };
     }
-    let [x2, y2, agl, yaw, pitch2] = aspect2 < 0.8 && s31.scenic && s31.angles[0].portrait || s31.eye;
+    let [x2, y2, agl, yaw, pitch2] = aspect2 < 0.8 && s31.scenic && s31.angles[s31.initialAngle || 0].portrait || s31.eye;
     if (s31.id === "stars") {
       if (aspect2 < 1) {
         yaw = 171;
@@ -92437,9 +95900,9 @@ void main(){
     if (scene.spin !== void 0) g.sky.spin = scene.spin;
     g.sailingTime = scene.sailing;
     const angles = scene.scenic && g.camera?.aspect < 0.8 ? scene.angles.map((a2) => a2.portrait ? { ...a2, eye: a2.portrait } : a2) : scene.angles;
-    g.northVisit = angles ? { angles, index: 0, berth: scene.berth, wharf: scene.wharf, id: scene.id } : null;
+    g.northVisit = angles ? { angles, index: scene.initialAngle || 0, berth: scene.berth, wharf: scene.wharf, id: scene.id } : null;
     if (scene.coastal && g.northVisit) g.northVisit.coastal = true;
-    if (scene.drive && g.northVisit) g.northVisit.drive = scene.drive;
+    if (scene.drive && g.northVisit && !scene.coastal) g.northVisit.drive = scene.drive;
     g.ballgame = scene.id === "ballgame" ? g.northVisit : null;
     g.gardenTrip = scene.garden ? { ride: !!scene.ride, start: scene.sailing } : null;
     if (scene.id === "greenline" && g.trains) g.trains.tau = null;
@@ -92673,7 +96136,7 @@ void main(){
         for (const s31 of pool) if (s31.el.style.display !== "none") s31.el.style.display = "none";
         return;
       }
-      const cam = g.camera, camC = g.player.camC, W5 = g.vw, H2 = g.vh, v2 = this.v;
+      const cam = g.camera, camC = g.player.camC, W6 = g.vw, H3 = g.vh, v2 = this.v;
       cam.updateMatrixWorld();
       cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
       const cand = [];
@@ -92684,7 +96147,7 @@ void main(){
         if (v2.z > -1) continue;
         v2.applyMatrix4(cam.projectionMatrix);
         if (v2.x < -0.98 || v2.x > 0.98 || v2.y < -0.95 || v2.y > 0.95) continue;
-        cand.push({ it, sx: (v2.x * 0.5 + 0.5) * W5, sy: (-v2.y * 0.5 + 0.5) * H2, d: d2, score: it.pr - d2 / it.max });
+        cand.push({ it, sx: (v2.x * 0.5 + 0.5) * W6, sy: (-v2.y * 0.5 + 0.5) * H3, d: d2, score: it.pr - d2 / it.max });
       }
       cand.sort((a2, b3) => b3.score - a2.score);
       const used = [];
@@ -92693,7 +96156,7 @@ void main(){
       const agl = g.camMap[2] - g.groundUnderCam, G = agl < 150 ? this.blockedGrid() : null, fr2 = this.lblTick;
       for (const c3 of cand) {
         if (k >= pool.length) break;
-        if (agl < 25 && g.player.mode !== "fly" && (c3.sy > H2 * 0.29 || c3.it.cls !== "mark" && (k >= 2 || c3.it.pr < 4.8))) continue;
+        if (agl < 25 && g.player.mode !== "fly" && (c3.sy > H3 * 0.29 || c3.it.cls !== "mark" && (k >= 2 || c3.it.pr < 4.8))) continue;
         if (G) {
           const it = c3.it;
           if (it.occF === void 0 || fr2 - it.occF > 6) {
@@ -92704,7 +96167,7 @@ void main(){
         }
         const wpx = c3.it.n.length * (c3.it.cls === "big" ? 13 : 8.2) + 16, hpx = 22;
         const x02 = c3.sx - wpx / 2, y02 = c3.sy - hpx / 2;
-        let hit2 = x02 < 2 || x02 + wpx > W5 - 2 || y02 < 2 || y02 + hpx > H2 - 2;
+        let hit2 = x02 < 2 || x02 + wpx > W6 - 2 || y02 < 2 || y02 + hpx > H3 - 2;
         for (const u of used) if (x02 < u[2] && x02 + wpx > u[0] && y02 < u[3] && y02 + hpx > u[1]) {
           hit2 = true;
           break;
@@ -92744,16 +96207,16 @@ void main(){
         const bytes2 = texture.image.data;
         G.base = Math.floor(cm2[2]) - 36;
         for (let i = 0; i < G.top.length; i++) {
-          const k = i * 4, j = k + 4 * G.top.length, leaf2 = G.tree[i] !== 0;
+          const k = i * 4, j = k + 4 * G.top.length, leaf3 = G.tree[i] !== 0;
           bytes2[k] = clamp2(Math.round((G.top[i] - G.base) * 2), 0, 255);
           bytes2[k + 1] = G.tree[i];
           bytes2[k + 2] = clamp2(Math.round((G.bottom[i] - G.base) * 2), 0, 255);
           bytes2[k + 3] = G.pitch[i];
           const c3 = G.walls[i];
-          bytes2[j] = leaf2 ? 83 : (c3 >> 11) * 255 / 31;
-          bytes2[j + 1] = leaf2 ? 108 : (c3 >> 5 & 63) * 255 / 63;
-          bytes2[j + 2] = leaf2 ? 53 : (c3 & 31) * 255 / 31;
-          bytes2[j + 3] = c3 || leaf2 ? 255 : 0;
+          bytes2[j] = leaf3 ? 83 : (c3 >> 11) * 255 / 31;
+          bytes2[j + 1] = leaf3 ? 108 : (c3 >> 5 & 63) * 255 / 63;
+          bytes2[j + 2] = leaf3 ? 53 : (c3 & 31) * 255 / 31;
+          bytes2[j + 3] = c3 || leaf3 ? 255 : 0;
         }
         texture.needsUpdate = true;
         this.mirrorVersion = G.version;
@@ -93500,8 +96963,16 @@ void main(){
         this.toast(["Broken clouds", "Wet streets after rain", rain][mode]);
       };
       $("b-season").onclick = () => {
-        g.setSeason(((g.season || 0) + 1) % 5);
-        this.toast(["Summer", "Early October: the red maples turning", "Mid-October: the maples and birches at their colour", "Late October: the oaks russet, the maples thinning", "January, after a snowfall: the roads plowed"][g.season]);
+        g.setSeason(((g.season || 0) + 1) % 7);
+        this.toast([
+          "Summer",
+          "Red maples in early October",
+          "Maples and birches in mid-October",
+          "Russet oaks in late October",
+          "January after a snowfall",
+          "Late April \xB7 First leaves and cherry blossoms",
+          "Mid-May \xB7 Apple blossom and new leaves"
+        ][g.season]);
       };
       $("b-labels").onclick = () => this.toggleLabels();
       $("b-lines").onclick = () => this.toggleLines();
@@ -93579,12 +97050,12 @@ void main(){
           this[prop] = true;
           e2.preventDefault();
         });
-        const up9 = () => {
+        const up10 = () => {
           this[prop] = false;
         };
-        b3.addEventListener("pointerup", up9);
-        b3.addEventListener("pointercancel", up9);
-        b3.addEventListener("pointerleave", up9);
+        b3.addEventListener("pointerup", up10);
+        b3.addEventListener("pointercancel", up10);
+        b3.addEventListener("pointerleave", up10);
       };
       hold2("t-up", "tUp");
       hold2("t-down", "tDown");
@@ -93768,28 +97239,28 @@ void main(){
     }
     drawMap() {
       const g = this.g, cv2 = $("mapcv"), r = cv2.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const W5 = Math.round(r.width * dpr), H2 = Math.round(r.height * dpr);
-      if (cv2.width !== W5 || cv2.height !== H2) {
-        cv2.width = W5;
-        cv2.height = H2;
+      const W6 = Math.round(r.width * dpr), H3 = Math.round(r.height * dpr);
+      if (cv2.width !== W6 || cv2.height !== H3) {
+        cv2.width = W6;
+        cv2.height = H3;
       }
       const c3 = cv2.getContext("2d");
-      c3.clearRect(0, 0, W5, H2);
-      if (this.mapReady) c3.drawImage(this.mapImg, 0, 0, W5, H2);
-      const X6 = (mx3) => mx3 / L * W5, Y6 = (my3) => (1 - my3 / C2) * H2;
+      c3.clearRect(0, 0, W6, H3);
+      if (this.mapReady) c3.drawImage(this.mapImg, 0, 0, W6, H3);
+      const X6 = (mx3) => mx3 / L * W6, Y6 = (my3) => (1 - my3 / C2) * H3;
       const sx3 = X6(g.sky.sunX + L / 2);
       c3.strokeStyle = g.sky.isNight ? "rgba(40,60,110,.8)" : "rgba(190,120,20,.85)";
       c3.lineWidth = 2 * dpr;
       c3.setLineDash([6 * dpr, 5 * dpr]);
       c3.beginPath();
       c3.moveTo(sx3, 0);
-      c3.lineTo(sx3, H2);
+      c3.lineTo(sx3, H3);
       c3.stroke();
       c3.setLineDash([]);
       c3.fillStyle = c3.strokeStyle;
       c3.font = 12 * dpr + "px Georgia, serif";
       c3.textAlign = "center";
-      c3.fillText(g.sky.isNight ? "moon overhead" : "sun overhead", clamp2(sx3, 50 * dpr, W5 - 50 * dpr), 14 * dpr);
+      c3.fillText(g.sky.isNight ? "moon overhead" : "sun overhead", clamp2(sx3, 50 * dpr, W6 - 50 * dpr), 14 * dpr);
       const boxes2 = [];
       c3.save();
       c3.textAlign = "left";
@@ -93798,7 +97269,7 @@ void main(){
         const x2 = X6(o.x), y2 = Y6(o.y);
         c3.font = font;
         const w = c3.measureText(n6).width + 10 * dpr;
-        if (x2 + w > W5 || boxes2.some((b3) => b3[0] < x2 + w && x2 < b3[1] && Math.abs(b3[2] - y2) < 15 * dpr)) return;
+        if (x2 + w > W6 || boxes2.some((b3) => b3[0] < x2 + w && x2 < b3[1] && Math.abs(b3[2] - y2) < 15 * dpr)) return;
         boxes2.push([x2, x2 + w, y2]);
         c3.lineWidth = 3 * dpr;
         c3.strokeStyle = "rgba(250,245,226,.82)";
@@ -93813,15 +97284,15 @@ void main(){
         c3.fillText(n6, x2 + 5 * dpr, y2 + 4 * dpr);
       };
       if (this.pinButtons) {
-        if (!this.pins || this.pinW !== W5 || this.pinH !== H2 || this.pinScale !== dpr) {
-          this.pins = statePins(W5 / dpr, H2 / dpr, scenicTours.get(this.visiting).views);
-          this.pinW = W5;
-          this.pinH = H2;
+        if (!this.pins || this.pinW !== W6 || this.pinH !== H3 || this.pinScale !== dpr) {
+          this.pins = statePins(W6 / dpr, H3 / dpr, scenicTours.get(this.visiting).views);
+          this.pinW = W6;
+          this.pinH = H3;
           this.pinScale = dpr;
         }
         c3.save();
         c3.scale(dpr, dpr);
-        drawStatePins(c3, this.pins, W5 / dpr, H2 / dpr, this.overPin);
+        drawStatePins(c3, this.pins, W6 / dpr, H3 / dpr, this.overPin);
         c3.restore();
       } else for (const t of this.cities) label3(this.atlas?.centers[t.i] || t, t.n, "#152724", (t.p > 3e5 ? 15 : 12) * dpr + "px Georgia, serif", true);
       if (!this.pinButtons) for (const p2 of g.meta.peaks.slice(0, 8)) label3(p2, "\u25B2 " + p2.n, "#1f5a7a", "italic " + 11 * dpr + "px Georgia, serif", false);
@@ -93878,11 +97349,11 @@ void main(){
   };
 
   // src/guide_print.js
-  var white9 = "#fcfcf1";
+  var white10 = "#fcfcf1";
   var black9 = "#111922";
   var blue7 = "#124596";
   var red7 = "#c31830";
-  var green2 = "#006444";
+  var green3 = "#006444";
   function signRectangles(row) {
     const [, , , type3, w, h, , legs2, info] = row;
     if (type3 === "route") {
@@ -93913,7 +97384,7 @@ void main(){
     c3.roundRect(t, t, w - 2 * t, h - 2 * t, Math.max(0.4, r * Math.min(w, h) - t));
     c3.stroke();
   }
-  function type2(c3, title, x2, y2, pixels, max2, color = white9, bold = 620) {
+  function type2(c3, title, x2, y2, pixels, max2, color = white10, bold = 620) {
     if (!title) return;
     c3.save();
     c3.textAlign = "center";
@@ -93958,10 +97429,10 @@ void main(){
     c3.translate(x2, y2);
     c3.scale(w / 128, h / 128);
     if (name.startsWith("SR")) {
-      box3(c3, 128, 128, white9, black9, 0.067, 0.03);
+      box3(c3, 128, 128, white10, black9, 0.067, 0.03);
       type2(c3, num, 64, 65, num.length > 2 ? 100 : 108, 104, black9, 650);
     } else if (name.startsWith("I")) {
-      if (road5) box3(c3, 128, 128, white9, black9, 0.024, 0.01);
+      if (road5) box3(c3, 128, 128, white10, black9, 0.024, 0.01);
       c3.save();
       c3.beginPath();
       c3.moveTo(7, 20);
@@ -93975,21 +97446,21 @@ void main(){
       c3.fillStyle = blue7;
       c3.fill();
       c3.lineWidth = 5;
-      c3.strokeStyle = white9;
+      c3.strokeStyle = white10;
       c3.stroke();
       c3.clip();
       c3.fillStyle = red7;
       c3.fillRect(0, 0, 128, 39);
-      c3.fillStyle = white9;
+      c3.fillStyle = white10;
       c3.fillRect(0, 38, 128, 3.3);
       type2(c3, "INTERSTATE", 64, 24, 19, 99);
-      type2(c3, num, 64, 74, 72, 103, white9, 630);
+      type2(c3, num, 64, 74, 72, 103, white10, 630);
       c3.restore();
     } else {
       if (road5) box3(c3, 128, 128, black9, null, 0.048);
       c3.strokeStyle = black9;
       c3.lineWidth = 2.7;
-      c3.fillStyle = white9;
+      c3.fillStyle = white10;
       c3.beginPath();
       c3.moveTo(9, 17);
       c3.lineTo(24, 6);
@@ -94012,8 +97483,8 @@ void main(){
       shield(c3, key8, 0, 0, w, h, true);
       return;
     }
-    const ink7 = onInterstate ? white9 : black9;
-    box3(c3, w, h, onInterstate ? blue7 : white9, ink7, 0.082, 0.041);
+    const ink7 = onInterstate ? white10 : black9;
+    box3(c3, w, h, onInterstate ? blue7 : white10, ink7, 0.082, 0.041);
     if (/^[A-Z]/.test(key8)) {
       type2(c3, key8, w * 0.5, h * 0.5, h * 0.869, w * 0.848, ink7, 690);
       return;
@@ -94033,7 +97504,7 @@ void main(){
   }
   function freeway(c3, w, h, info) {
     const [, turn3, distance, refs, names3] = info;
-    box3(c3, w, h, green2, white9, 0.057, 0.018);
+    box3(c3, w, h, green3, white10, 0.057, 0.018);
     const column2 = turn3 ? w * 0.813 : w, mid4 = column2 * 0.5;
     if (turn3 < 0) c3.translate(w - column2, 0);
     const header = refs.length > 0, unit9 = Math.min(column2 / Math.max(1, refs.length), h * 0.785);
@@ -94053,9 +97524,9 @@ void main(){
     const y02 = h * (header ? 0.405 : 0.079), y1 = h * (distance ? 0.737 : 0.922);
     const step8 = (y1 - y02) / names3.length;
     for (const [i, name] of names3.entries())
-      type2(c3, name, mid4, y02 + step8 * (i + 0.5), Math.min(h * 0.342, step8 * 0.983), column2 * 0.882, white9, 590);
+      type2(c3, name, mid4, y02 + step8 * (i + 0.5), Math.min(h * 0.342, step8 * 0.983), column2 * 0.882, white10, 590);
     if (distance) type2(c3, distance, mid4, 0.84 * h, 0.146 * h, 0.806 * column2);
-    if (turn3) arrow(c3, turn3 < 0 ? -0.074 * w : 0.077 * w + column2, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn3 * Math.PI / 4, white9);
+    if (turn3) arrow(c3, turn3 < 0 ? -0.074 * w : 0.077 * w + column2, h * 0.641, Math.min(0.178 * w, 0.51 * h), turn3 * Math.PI / 4, white10);
   }
   function face3(c3, boxData, onInterstate) {
     const { pw: w, ph: h, kind, label: label3 } = boxData;
@@ -94064,7 +97535,7 @@ void main(){
         route(c3, w, h, label3, onInterstate);
         break;
       case "mile": {
-        box3(c3, w, h, green2, white9, 0.092, 0.038);
+        box3(c3, w, h, green3, white10, 0.092, 0.038);
         type2(c3, "MILE", w * 0.5, h * 0.184, Math.min(0.224 * h, 0.346 * w), 0.814 * w);
         const [whole, part] = label3.split(".");
         if (whole.length === 2 && h / w > 2.79) {
@@ -94074,13 +97545,13 @@ void main(){
         break;
       }
       case "tab":
-        box3(c3, w, h, green2, white9, 0.089, 0.043);
+        box3(c3, w, h, green3, white10, 0.089, 0.043);
         type2(c3, (label3.includes("-") ? "EXITS " : "EXIT ") + label3, w * 0.5, h * 0.505, Math.min(h * 0.837, w * 0.202), w * 0.882);
         break;
       case "exit":
-        box3(c3, w, h, green2, white9, 0.081, 0.028);
+        box3(c3, w, h, green3, white10, 0.081, 0.028);
         type2(c3, "EXIT " + label3[0], w * 0.5, h * 0.278, h * 0.424, w * 0.865);
-        arrow(c3, w * 0.5, h * 0.693, Math.min(w * 0.42, 0.412 * h), label3[1] * Math.PI / 4, white9);
+        arrow(c3, w * 0.5, h * 0.693, Math.min(w * 0.42, 0.412 * h), label3[1] * Math.PI / 4, white10);
         break;
       default:
         freeway(c3, w, h, label3);
@@ -94107,7 +97578,7 @@ void main(){
     sheet2.height = h;
     const c3 = sheet2.getContext("2d", { alpha: false });
     const interstate = rects.some((r) => r.kind === "route" && /^I\d/.test(r.label));
-    c3.fillStyle = large2 ? green2 : "#596062";
+    c3.fillStyle = large2 ? green3 : "#596062";
     c3.fillRect(0, 0, w, h);
     for (const r of rects) {
       c3.save();
@@ -94129,7 +97600,7 @@ void main(){
   var edge7 = 13225676;
   var iron7 = 5660258;
   var channel = 7438209;
-  var paint4 = 2;
+  var paint5 = 2;
   var back = 3;
   var unit7 = [[0, 0], [1, 0], [1, 1], [0, 1]];
   function outline2(w, h, shield2) {
@@ -94187,11 +97658,11 @@ void main(){
         const uv0 = [(uv2[0][0] + uv2[1][0]) * 0.5, (uv2[0][1] + uv2[2][1]) * 0.5];
         for (let i = 0; i < ring.length; i++) {
           const j = (i + 1) % ring.length;
-          m2.face([centre3, points2[i], points2[j]], paint4, 16777215, [uv0, st[i], st[j]]);
+          m2.face([centre3, points2[i], points2[j]], paint5, 16777215, [uv0, st[i], st[j]]);
           m2.face([other, rear3[j], rear3[i]], 1, zinc4);
         }
       } else {
-        m2.face(points2, paint4, 16777215, st);
+        m2.face(points2, paint5, 16777215, st);
         m2.face(rear3, back, zinc4, ring.map(([u, v2]) => [u * rw, v2 * rh]), rw, rh);
       }
       for (let i = 0; i < ring.length; i++) {
@@ -94348,7 +97819,7 @@ void main(){
   );
   var cell3 = (x2, y2) => x2 + 2048 * y2;
   var large = (r) => r[3] === "span" || r[3] === "guide";
-  var reach = (r) => large(r) ? 701 : r[3] === "exit" ? 409 : r[3] === "route" ? 262 : 185;
+  var reach2 = (r) => large(r) ? 701 : r[3] === "exit" ? 409 : r[3] === "route" ? 262 : 185;
   var hashOK = (k, h, url) => /^[a-f0-9]{10}$/.test(h) && url("data/" + k).endsWith("?h=" + h);
   function guideIndex(data, url = vurl) {
     if (data.format !== 1 || !Array.isArray(data.chunks) || !["world.json", "lanes.json", "shoulders.json", "sides.json", "xs.json"].every(
@@ -94372,7 +97843,7 @@ void main(){
         const group = bins2.get(cell3(i, j));
         if (group) for (const r of group) {
           const d2 = (x2 - r[0]) ** 2 + (y2 - r[1]) ** 2;
-          if (d2 < (reach(r) + 49) ** 2) all2.push([r, d2]);
+          if (d2 < (reach2(r) + 49) ** 2) all2.push([r, d2]);
         }
       }
     }
@@ -94481,7 +97952,7 @@ void main(){
       const tex = new vh(guidePrint(r, rects));
       tex.colorSpace = sn;
       tex.anisotropy = 4;
-      const mat = this.material(tex, reach(r));
+      const mat = this.material(tex, reach2(r));
       const mesh = new Ce(guideGeometry(r, rects), mat);
       mesh.name = "MassDOT " + r[3];
       mesh.matrixAutoUpdate = false;
@@ -94524,7 +97995,7 @@ void main(){
           const next = guideCandidates(this.bins, x2, y2);
           const keep2 = /* @__PURE__ */ new Set();
           for (const [r, d2] of next) {
-            if (d2 + (r[6] - z) ** 2 > (reach(r) + 44) ** 2) continue;
+            if (d2 + (r[6] - z) ** 2 > (reach2(r) + 44) ** 2) continue;
             if (keep2.size >= 58) break;
             keep2.add(r);
             if (!this.active.has(r)) this.queue.push(r);
@@ -94607,11 +98078,11 @@ void main(){
     const stage = new xo();
     const { fixed: fixed3, instanced, bare: plain, bareInstanced } = streetMaterials(game2);
     const vertex4 = new me(new Float32Array(0), 3);
-    const geometry = new Yt().setAttribute("position", vertex4).setAttribute("normal", vertex4);
+    const geometry2 = new Yt().setAttribute("position", vertex4).setAttribute("normal", vertex4);
     const bare = new Yt().setAttribute("position", vertex4);
     stage.add(
-      new Ce(geometry, fixed3),
-      new bo(geometry, instanced, 0),
+      new Ce(geometry2, fixed3),
+      new bo(geometry2, instanced, 0),
       new Ce(bare, plain),
       new bo(bare, bareInstanced, 0)
     );
@@ -95837,11 +99308,11 @@ void main(){
       const buses = this.game.buses?.runs;
       if (buses?.length) this.resolve(pc2, buses, 6.25, 1.3, 10);
     }
-    resolve(pc2, vehicles, half4, width4, reach3) {
+    resolve(pc2, vehicles, half4, width4, reach4) {
       const HL = 2.3, HW2 = 0.95;
       for (const c3 of vehicles) {
         const dx3 = pc2.mx - c3.mx, dy3 = wrapD(pc2.my - c3.my);
-        if (Math.abs(dx3) > reach3 || Math.abs(dy3) > reach3 || c3.fade < 0.9 || Math.abs(pc2.h - c3.h) > 2.5) continue;
+        if (Math.abs(dx3) > reach4 || Math.abs(dy3) > reach4 || c3.fade < 0.9 || Math.abs(pc2.h - c3.h) > 2.5) continue;
         const af2 = [Math.sin(pc2.hdg), Math.cos(pc2.hdg)], bf = [Math.sin(c3.hdg), Math.cos(c3.hdg)];
         const axes3 = [af2, [af2[1], -af2[0]], bf, [bf[1], -bf[0]]];
         let best = 1e9, bx2 = 0, by2 = 0;
@@ -96367,13 +99838,13 @@ void main(){
     { name: "Daysailer", length: 7.65, beam: 2.48, bow: 0.47, stern: -0.413, high: 0.836, low: 0.593, spring: 0.232, free: 0.544 },
     { name: "Cape catboat", length: 7.65, beam: 2.48, bow: 0.451, stern: -0.286, high: 0.813, low: 0.558, spring: 0.211, free: 0.594 }
   ];
-  var atDock = [0.936, 0.898, 0.795, 0.49, 0.108];
-  var onBall = [0.714, 0.673, 0.521, 0.207, 0.019];
+  var atDock = [0.936, 0.898, 0.795, 0.49, 0.108, 0.426, 0.736];
+  var onBall = [0.714, 0.673, 0.521, 0.207, 0.019, 0.136, 0.384];
   function occupied2(q, season = 0) {
     const seasonRate = (q.side ? atDock : onBall)[season];
     const fleet = hash2(q.site, 8125) - 0.5;
     const working = q.kind === LOBSTER;
-    const chance = working ? [0.961, 0.954, 0.936, 0.822, 0.59][season] : seasonRate * (q.side ? 1 + 0.12 * fleet : 1 + 0.47 * fleet);
+    const chance = working ? [0.961, 0.954, 0.936, 0.822, 0.59, 0.822, 0.904][season] : seasonRate * (q.side ? 1 + 0.12 * fleet : 1 + 0.47 * fleet);
     return hash2(q.x * 100, q.y * 121) < chance;
   }
   function modelKind(q) {
@@ -96430,7 +99901,7 @@ void main(){
 
   // src/mooring_form.js
   var gel = 15657693;
-  var paint5 = 32830189;
+  var paint6 = 32830189;
   var stripe = 49345260;
   var canvas2 = 65332974;
   var teak = 79463252;
@@ -96447,16 +99918,16 @@ void main(){
   var black10 = 1514269;
   var amber = 16422933;
   var sides3 = [-1, 1];
-  var tau15 = Math.PI * 2;
-  var plus2 = (p, q, k = 1) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];
+  var tau19 = Math.PI * 2;
+  var plus3 = (p, q, k = 1) => [p[0] + q[0] * k, p[1] + q[1] * k, p[2] + q[2] * k];
   var sub2 = (p, q) => [p[0] - q[0], p[1] - q[1], p[2] - q[2]];
   var unit8 = (p) => {
     const a2 = 1 / (Math.hypot(...p) || 1);
     return [p[0] * a2, p[1] * a2, p[2] * a2];
   };
-  var cross8 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
-  var point5 = (a2, b3, k) => plus2(a2, sub2(b3, a2), k);
-  var up6 = [0, 1, 0];
+  var cross10 = (a2, b3) => [a2[1] * b3[2] - a2[2] * b3[1], a2[2] * b3[0] - a2[0] * b3[2], a2[0] * b3[1] - a2[1] * b3[0]];
+  var point5 = (a2, b3, k) => plus3(a2, sub2(b3, a2), k);
+  var up7 = [0, 1, 0];
   var front4 = [0, 0, -1];
   var Form = class {
     constructor(level3) {
@@ -96475,7 +99946,7 @@ void main(){
     }
     face(color, pts, normal5) {
       const [a2, b3, c3] = pts;
-      normal5 ?? (normal5 = unit8(cross8(sub2(b3, a2), sub2(c3, a2))));
+      normal5 ?? (normal5 = unit8(cross10(sub2(b3, a2), sub2(c3, a2))));
       const index4 = this.v.length / 3;
       for (const p of pts) this.at(p, normal5, color);
       for (let j = 2; j < pts.length; j++) this.i.push(index4, index4 + j - 1, index4 + j);
@@ -96491,8 +99962,8 @@ void main(){
       for (let j = 0; j < a2.length; j++) {
         const i = Math.max(0, j - 1), k = Math.min(a2.length - 1, j + 1);
         const width4 = sub2(b3[j], a2[j]);
-        this.at(a2[j], unit8(cross8(sub2(a2[k], a2[i]), width4)), color);
-        this.at(b3[j], unit8(cross8(sub2(b3[k], b3[i]), width4)), color);
+        this.at(a2[j], unit8(cross10(sub2(a2[k], a2[i]), width4)), color);
+        this.at(b3[j], unit8(cross10(sub2(b3[k], b3[i]), width4)), color);
         if (j) {
           const z = index4 + j * 2;
           this.i.push(z - 2, z, z + 1, z - 2, z + 1, z - 1);
@@ -96504,7 +99975,7 @@ void main(){
     block(col, x2, y2, z, w, h, d2, top5 = w, inset2 = 0) {
       const a2 = rectangle2(x2, y2 - h * 0.5, z, w, d2), b3 = rectangle2(x2, y2 + h * 0.5, z + inset2, top5, d2);
       this.between(col, a2, b3);
-      this.face(col, b3, up6);
+      this.face(col, b3, up7);
       this.face(col, [...a2].reverse(), [0, -1, 0]);
     }
     between(col, a2, b3) {
@@ -96516,12 +99987,12 @@ void main(){
     tube(color, a2, b3, r, n6 = 5, end2 = r, lids = 0) {
       const q = sub2(b3, a2), len2 = Math.hypot(...q);
       if (len2 < 1e-6) return;
-      const d2 = unit8(q), u = unit8(cross8(d2, Math.abs(d2[1]) < 0.94 ? up6 : front4)), v2 = cross8(d2, u);
+      const d2 = unit8(q), u = unit8(cross10(d2, Math.abs(d2[1]) < 0.94 ? up7 : front4)), v2 = cross10(d2, u);
       const index4 = this.v.length / 3, A3 = [], B3 = [];
       for (let j = 0; j < n6; j++) {
-        const w = tau15 * j / n6, c3 = Math.cos(w), s31 = Math.sin(w), o = u.map((a3, i) => a3 * c3 + v2[i] * s31);
-        const N5 = r === end2 ? o : unit8(plus2(o, d2, (r - end2) / len2));
-        const p = plus2(a2, o, r), t = plus2(b3, o, end2);
+        const w = tau19 * j / n6, c3 = Math.cos(w), s31 = Math.sin(w), o = u.map((a3, i) => a3 * c3 + v2[i] * s31);
+        const N5 = r === end2 ? o : unit8(plus3(o, d2, (r - end2) / len2));
+        const p = plus3(a2, o, r), t = plus3(b3, o, end2);
         this.at(p, N5, color);
         this.at(t, N5, color);
         if (lids) {
@@ -96547,7 +100018,7 @@ void main(){
       for (const [h, r, c3] of bands) {
         const row = [];
         for (let j = 0; j <= n6; j++) {
-          const a2 = tau15 * j / n6;
+          const a2 = tau19 * j / n6;
           row.push([x2 + r * Math.cos(a2), y2 + h, z + r * Math.sin(a2)]);
         }
         if (ring) this.strip(c3, ring, row);
@@ -96614,7 +100085,7 @@ void main(){
     const h = hulls[k], level3 = g.level, hi3 = level3 === 3;
     const wood3 = k === CAT || k === DAYS, boxy = k === LOBSTER || k === OPEN;
     const [a2, b3] = h.ends;
-    const bowMark2 = level3 >= 2 && k >= OPEN && k <= CRUISER ? 11 + k << 24 | paint5 & 16777215 : paint5;
+    const bowMark2 = level3 >= 2 && k >= OPEN && k <= CRUISER ? 11 + k << 24 | paint6 & 16777215 : paint6;
     const ts2 = stations2(h, level3);
     for (const s31 of sides3) {
       const paths = [];
@@ -96628,7 +100099,7 @@ void main(){
       });
       if (level3 === 0) {
         band8(null, row(0.846, -0.157, 0.24));
-        band8(paint5, row(1, h.top));
+        band8(paint6, row(1, h.top));
       } else {
         const water4 = boxy ? 0.908 : 0.843;
         band8(null, row(water4 - 0.176, -0.263, 0.275));
@@ -96652,7 +100123,7 @@ void main(){
           const below = paths[j - 1], above = paths[j];
           for (const i of [0, ts2.length - 1]) {
             const A3 = below[i], B3 = above[i];
-            g.face(i ? stripe : j === 1 && level3 ? burgundy : paint5, [A3, [-A3[0], A3[1], A3[2]], [-B3[0], B3[1], B3[2]], B3]);
+            g.face(i ? stripe : j === 1 && level3 ? burgundy : paint6, [A3, [-A3[0], A3[1], A3[2]], [-B3[0], B3[1], B3[2]], B3]);
           }
         }
       }
@@ -97042,7 +100513,7 @@ void main(){
         if (lower2) mid4.push(point5(a2, b3, 0.47));
         if (j === n6 && to2 === 1 && s31 < 0) continue;
         if (j % 2 === 0 || j === n6) g.tube(chrome, a2, b3, r, 5);
-        if (fine2 && j % 2 === 0) g.rod(alloy4, a2, plus2(a2, up6, 0.037), 0.039, 7);
+        if (fine2 && j % 2 === 0) g.rod(alloy4, a2, plus3(a2, up7, 0.037), 0.039, 7);
       }
       g.sweep(chrome, top5, r, 5);
       if (lower2) g.sweep(alloy4, mid4, fine2 ? 6e-3 : 0.014, 4);
@@ -97081,7 +100552,7 @@ void main(){
     const upper3 = row(roof2 + crown3, 1, 0.021, canopy2 * 0.98);
     g.between(frame5, B3, D);
     g.between(top5, D, upper3);
-    g.face(top5, upper3, up6);
+    g.face(top5, upper3, up7);
     if (!g.level) {
       g.between(glass4, A3, B3);
       return;
@@ -97122,7 +100593,7 @@ void main(){
     const p = (a2, d2 = r) => [x2 + d2 * Math.cos(a2), y2 + d2 * Math.sin(a2), z];
     const n6 = g.level === 3 ? 24 : 12;
     for (let j = 0; j < n6; j++) {
-      const a2 = tau15 * j / n6, b3 = tau15 * (j + 1) / n6;
+      const a2 = tau19 * j / n6, b3 = tau19 * (j + 1) / n6;
       g.tube(j % (n6 / 4) < n6 / 15 ? gel : 16078354, p(a2), p(b3), r * 0.171, g.level === 3 ? 8 : 5);
       if (g.level === 3) {
         const d2 = r * (1.18 + 0.16 * Math.abs(Math.sin(2 * a2)));
@@ -97145,8 +100616,8 @@ void main(){
   function wheel3(g, x2, y2, z, r) {
     const p = (a2) => [x2 + r * Math.cos(a2), y2 + r * Math.sin(a2), z];
     const n6 = g.level === 3 ? 20 : 12;
-    for (let j = 0; j < n6; j++) g.tube(dark5, p(j * tau15 / n6), p((j + 1) * tau15 / n6), 0.014, 5);
-    for (let j = 0; j < 6; j++) g.tube(chrome, [x2, y2, z - 0.05], p(j * tau15 / 6), 9e-3, 4);
+    for (let j = 0; j < n6; j++) g.tube(dark5, p(j * tau19 / n6), p((j + 1) * tau19 / n6), 0.014, 5);
+    for (let j = 0; j < 6; j++) g.tube(chrome, [x2, y2, z - 0.05], p(j * tau19 / 6), 9e-3, 4);
     g.rod(chrome, [x2, y2, z - 0.19], [x2, y2, z + 0.026], r * 0.142, 8);
   }
   function fender(g, x2, y2, z, s31, r = 0.101) {
@@ -97164,13 +100635,13 @@ void main(){
   }
 
   // src/mooring_sail.js
-  function cloth2(g, H2, p, r02, r1, z02, z1, cat) {
+  function cloth2(g, H3, p, r02, r1, z02, z1, cat) {
     const n6 = g.level === 3 ? 21 : g.level === 2 ? 8 : 3;
     const w = (i) => {
       const t = i / n6;
       const r = (r02 * (1 - t) + r1 * t) * (1 + 0.06 * Math.sin(23 * t) + 0.041 * Math.cos(67 * t));
       const z = z02 + t * (z1 - z02);
-      return { y: H2 + 0.075 + (cat ? 0.091 : 0.036) * t, z, r };
+      return { y: H3 + 0.075 + (cat ? 0.091 : 0.036) * t, z, r };
     };
     const row = (x2, h) => Array.from({ length: n6 + 1 }, (_, i) => {
       const { z, y: y2, r } = w(i);
@@ -97258,25 +100729,25 @@ void main(){
     deck3(g, h, cruise, cat);
     const { z, top: top5 } = h;
     const step8 = cat ? 0.906 : cruise ? 0.618 : 0.564;
-    const Z2 = z(step8), foot2 = top5(step8), H2 = cruise ? 13.61 : cat ? 7.213 : 8.94;
+    const Z2 = z(step8), foot2 = top5(step8), H3 = cruise ? 13.61 : cat ? 7.213 : 8.94;
     const end2 = Z2 + (cat ? 0.194 : 0.123);
     const boom = cruise ? 2.33 : cat ? 1.862 : 1.691;
     const after = cat ? z(0) + 1.384 : cruise ? z(0.09) : z(0.068);
     const spar = cat ? teak : alloy4;
     const r = cruise ? 0.087 : cat ? 0.105 : 0.061;
-    g.tube(spar, [0, foot2 - 0.079, Z2], [0, H2, end2], l ? r : r * 1.32, l === 3 ? 10 : l === 2 ? 7 : 4, r * (l ? 0.61 : 0.929), 2);
+    g.tube(spar, [0, foot2 - 0.079, Z2], [0, H3, end2], l ? r : r * 1.32, l === 3 ? 10 : l === 2 ? 7 : 4, r * (l ? 0.61 : 0.929), 2);
     if (!l) {
       g.tube(canvas2, [0, boom + 0.137, Z2], [0, boom + 0.115, after], 0.165, 4, 0.104);
       return;
     }
     g.tube(spar, [0, boom, Z2], [0, boom, after], 0.064, l === 3 ? 8 : 5, 0.049, 2);
     cloth2(g, boom, cruise ? 6 : 4, cruise ? 0.168 : cat ? 0.146 : 0.112, cruise ? 0.083 : 0.071, Z2 + 0.048, after - 0.094, cat);
-    const cap5 = [0, H2 - 0.056, end2];
+    const cap5 = [0, H3 - 0.056, end2];
     if (!cat) {
       const stem = [0, top5(0.985) + 0.041, z(0.985)], tack = point5(stem, cap5, 0.026), head2 = point5(stem, cap5, 0.925);
       g.tube(black10, stem, cap5, l === 1 ? 0.016 : 8e-3, 4);
       g.tube(canvas2, tack, head2, cruise ? 0.051 : 0.037, l === 3 ? 7 : 4, 0.023, 3);
-      const Y6 = H2 * 0.592, z1 = Z2 + (end2 - Z2) * (Y6 - foot2) / (H2 - foot2);
+      const Y6 = H3 * 0.592, z1 = Z2 + (end2 - Z2) * (Y6 - foot2) / (H3 - foot2);
       const width4 = h.beam * 0.374;
       g.tube(spar, [-width4, Y6, z1], [width4, Y6, z1], l === 1 ? 0.041 : 0.024, 4);
       if (l >= 2) for (const s31 of sides3) {
@@ -97286,9 +100757,9 @@ void main(){
           g.tube(chain, toe, point5(toe, tip2, 0.075), 0.015, 6);
           g.tube(cord, [0, Y6, z1], h.edge(step8 - 0.128, s31, 0.079, 0.074), 6e-3, 4);
           if (cruise) {
-            const out = [s31 * 0.844, H2 * 0.79, Z2 + 0.103];
-            g.tube(spar, [0, H2 * 0.79, Z2 + 0.103], out, 0.021, 5);
-            g.tube(chain, out, [0, H2 - 0.821, end2], 6e-3, 4);
+            const out = [s31 * 0.844, H3 * 0.79, Z2 + 0.103];
+            g.tube(spar, [0, H3 * 0.79, Z2 + 0.103], out, 0.021, 5);
+            g.tube(chain, out, [0, H3 - 0.821, end2], 6e-3, 4);
           }
         }
       }
@@ -97296,19 +100767,19 @@ void main(){
       if (l === 3) {
         g.tube(gel, tack, point5(stem, cap5, 0.858), 0.027, 6, 0.024);
         g.tube(chrome, stem, tack, 0.056, 8, 0.041, 3);
-        g.tube(chrome, [0, H2, end2], [0, H2 + 0.48, end2], 8e-3, 4);
-        g.rod(gel, [0, H2, end2], [0, H2 + 0.073, end2], 0.043, 7);
+        g.tube(chrome, [0, H3, end2], [0, H3 + 0.48, end2], 8e-3, 4);
+        g.rod(gel, [0, H3, end2], [0, H3 + 0.073, end2], 0.043, 7);
       }
     } else {
       g.tube(teak, [0, boom + 0.363, Z2 + 0.088], [0, boom + 0.322, Z2 + 3.367], 0.047, 6, 0.035, 3);
       if (l >= 2) {
         g.tube(line8, cap5, [0, boom + 0.322, Z2 + 3.101], 9e-3, 4);
-        g.tube(line8, [0.042, boom + 0.386, Z2 + 0.183], [0.046, H2 - 0.617, end2 + 0.03], 7e-3, 4);
+        g.tube(line8, [0.042, boom + 0.386, Z2 + 0.183], [0.046, H3 - 0.617, end2 + 0.03], 7e-3, 4);
         g.tube(line8, cap5, [0, boom, after], 9e-3, 4);
         for (let i = 0; i < 5; i++) {
           const y2 = boom + 0.487 + i * 0.096;
-          const v2 = point5([0, foot2, Z2], cap5, (y2 - foot2) / (H2 - foot2));
-          g.tube(teak, v2, plus2(v2, up6, 0.028), 0.132, 8);
+          const v2 = point5([0, foot2, Z2], cap5, (y2 - foot2) / (H3 - foot2));
+          g.tube(teak, v2, plus3(v2, up7, 0.028), 0.132, 8);
         }
       }
     }
@@ -97318,11 +100789,11 @@ void main(){
     const sheet2 = [0, boom - 0.048, z(cruise ? 0.272 : 0.211)];
     const footBlock = [0, h.floor + 0.11, sheet2[2] + 0.176];
     for (const s31 of sides3) {
-      const a2 = plus2(sheet2, [s31 * 0.028, 0, 0]), b3 = plus2(footBlock, [s31 * 0.031, 0, 0]);
+      const a2 = plus3(sheet2, [s31 * 0.028, 0, 0]), b3 = plus3(footBlock, [s31 * 0.031, 0, 0]);
       g.tube(line8, a2, b3, 8e-3, 4);
     }
-    g.rod(black10, plus2(sheet2, up6, -0.077), sheet2, 0.043, 6);
-    g.rod(black10, plus2(footBlock, up6, -0.123), footBlock, 0.044, 6);
+    g.rod(black10, plus3(sheet2, up7, -0.077), sheet2, 0.043, 6);
+    g.rod(black10, plus3(footBlock, up7, -0.123), footBlock, 0.044, 6);
     if (cruise) {
       cage(g, h, 0.014, 0.241, 0.565, 4, true);
       cage(g, h, 0.24, 1, 0.566, l === 3 ? 14 : 8, true);
@@ -97339,10 +100810,10 @@ void main(){
       const mast2 = [s31 * r * 0.893, boom - 0.396, Z2];
       g.tube(line8, mast2, [s31 * 0.551, top5(0.422) + 0.261, z(0.422)], 9e-3, 4);
     }
-    g.rod(alloy4, [0, H2 - 0.026, end2], [0, H2 + 0.369, end2], 0.012, 5);
-    const pennant = [0, H2 + 0.329, end2];
-    const tip = [0.031, H2 + 0.207, end2 + 0.542];
-    g.face(banner, [pennant, plus2(pennant, up6, -0.2), tip]);
+    g.rod(alloy4, [0, H3 - 0.026, end2], [0, H3 + 0.369, end2], 0.012, 5);
+    const pennant = [0, H3 + 0.329, end2];
+    const tip = [0.031, H3 + 0.207, end2 + 0.542];
+    g.face(banner, [pennant, plus3(pennant, up7, -0.2), tip]);
   }
 
   // src/mooring_finish.js
@@ -97359,7 +100830,7 @@ void main(){
       for (let i = 0; i < 4; i++) {
         const sx3 = i === 0 || i === 3 ? 1 : -1, sz = i < 2 ? 1 : -1;
         for (let j = 0; j <= 2; j++) {
-          const a2 = (i + 0.5 * j) * tau15 / 4;
+          const a2 = (i + 0.5 * j) * tau19 / 4;
           p.push([x2 + (w * 0.5 - r) * sx3 + k * r * Math.cos(a2), y2 + Y6, z + (d2 * 0.5 - r) * sz + k * r * Math.sin(a2)]);
         }
       }
@@ -97373,7 +100844,7 @@ void main(){
     g.strip(c3, B3, C3);
     g.strip(c3, C3, D);
     g.strip(c3, D, E2);
-    g.face(c3, E2.slice(0, -1).reverse(), up6);
+    g.face(c3, E2.slice(0, -1).reverse(), up7);
     g.face(c3, A3.slice(0, -1), [0, -1, 0]);
   }
   function trunk2(g, h) {
@@ -97417,7 +100888,7 @@ void main(){
       for (const [c3, R2, shift] of [[alloy4, 1, 9e-3], [glass4, 0.809, 0.017]]) {
         const pts = [];
         for (let j = 0; j < 10; j++) {
-          const ang = tau15 * j / 10;
+          const ang = tau19 * j / 10;
           const q = 0.5 + R2 * 0.325 * Math.cos(ang), k = 0.589 + 0.218 * r * R2 * Math.sin(ang);
           const v2 = point5(point5(A3[i], A3[i + 1], q), point5(B3[i], B3[i + 1], q), k);
           v2[0] += s31 * shift;
@@ -97477,7 +100948,7 @@ void main(){
   // src/mooring_motor.js
   var pad2 = 14276297;
   var orange3 = 14897173;
-  var green3 = 2188885;
+  var green4 = 2188885;
   function sounder(g, x2, y2, z, w) {
     g.block(dark5, x2, y2, z, w, 0.198, 0.077);
     g.block(3695733, x2 - 0.019, y2, z + 0.041, w - 0.087, 0.152, 0.012);
@@ -97533,7 +101004,7 @@ void main(){
       if (last) g.between(c3, last, next);
       last = next;
     }
-    g.face(dark5, last, up6);
+    g.face(dark5, last, up7);
     g.block(alloy4, 0, 0.122, z + 0.117, 0.346, 0.038, 0.484);
     for (const s31 of sides3) {
       g.rod(chrome, [s31 * 0.14, 0.43, z - 0.195], [s31 * 0.179, 0.235, z - 0.416], 0.043, 5);
@@ -97595,8 +101066,8 @@ void main(){
       sounder(g, -0.052, 1.302, mid4 + 0.21, 0.359);
       for (const s31 of sides3) for (const t of [0.097, 0.184, 0.607]) {
         const a2 = h.edge(t, s31, 0.04, 0.081);
-        g.rod(chrome, a2, plus2(a2, up6, 0.019), 0.044, 8);
-        g.rod(black10, plus2(a2, up6, 0.019), plus2(a2, up6, 0.02), 0.034, 8);
+        g.rod(chrome, a2, plus3(a2, up7, 0.019), 0.044, 8);
+        g.rod(black10, plus3(a2, up7, 0.019), plus3(a2, up7, 0.02), 0.034, 8);
       }
     }
   }
@@ -97604,29 +101075,29 @@ void main(){
     const hi3 = g.level === 3;
     const A3 = rectangle2(x2, y2 + 0.045, z, 0.54, 0.871), B3 = rectangle2(x2, y2 + 0.419, z, 0.51, 0.859);
     if (!hi3) {
-      g.block(green3, x2, y2 + 0.221, z, 0.539, 0.394, 0.863, 0.5);
+      g.block(green4, x2, y2 + 0.221, z, 0.539, 0.394, 0.863, 0.5);
       g.block(11711640, x2, y2 + 0.422, z, 0.437, 0.031, 0.597);
       return;
     }
     for (let i = 0; i < 4; i++) {
       const j = (i + 1) % 4;
-      g.tube(green3, A3[i], B3[i], 0.016, 4);
-      g.tube(green3, A3[i], A3[j], 0.016, 4);
-      g.tube(green3, B3[i], B3[j], 0.016, 4);
+      g.tube(green4, A3[i], B3[i], 0.016, 4);
+      g.tube(green4, A3[i], A3[j], 0.016, 4);
+      g.tube(green4, B3[i], B3[j], 0.016, 4);
       const v2 = point5(A3[i], B3[i], 0.47), w = point5(A3[j], B3[j], 0.47);
-      g.tube(green3, v2, w, 8e-3, 3);
+      g.tube(green4, v2, w, 8e-3, 3);
       for (let t = 0.15; t < 1; t += 0.18) {
-        g.tube(green3, point5(A3[i], A3[j], t), point5(B3[i], B3[j], t), 7e-3, 3);
+        g.tube(green4, point5(A3[i], A3[j], t), point5(B3[i], B3[j], t), 7e-3, 3);
       }
     }
     for (let j = 1; j < 5; j++) {
       const t = j * 0.2;
-      g.tube(green3, point5(B3[0], B3[1], t), point5(B3[3], B3[2], t), 9e-3, 3);
+      g.tube(green4, point5(B3[0], B3[1], t), point5(B3[3], B3[2], t), 9e-3, 3);
     }
     for (const s31 of sides3) {
       g.block(teak, x2 + s31 * 0.19, y2 + 0.031, z, 0.076, 0.06, 0.887);
       g.tube(11318429, [x2 + s31 * 0.248, y2 + 0.224, z + 0.141], [x2 + s31 * 0.101, y2 + 0.224, z + 0.14], 0.139, 8, 0.066);
-      g.tube(green3, [x2 - 0.248, y2 + 0.42, z + s31 * 0.31], [x2 + 0.248, y2 + 0.42, z + s31 * 0.31], 0.014, 4);
+      g.tube(green4, [x2 - 0.248, y2 + 0.42, z + s31 * 0.31], [x2 + 0.248, y2 + 0.42, z + s31 * 0.31], 0.014, 4);
     }
     g.block(orange3, x2, y2 + 0.136, z - 0.243, 0.169, 0.123, 0.208);
   }
@@ -97634,7 +101105,7 @@ void main(){
     const n6 = g.level === 3 ? 76 : 18;
     const points2 = [];
     for (let j = 0; j <= n6; j++) {
-      const t = j / n6, a2 = t * tau15 * (n6 === 76 ? 5.25 : 2);
+      const t = j / n6, a2 = t * tau19 * (n6 === 76 ? 5.25 : 2);
       points2.push([x2 + (0.174 + 0.134 * t) * Math.cos(a2), y2 + 0.021 + 0.054 * t, z + (0.183 + 0.162 * t) * Math.sin(a2)]);
     }
     g.sweep(line8, points2, 0.021, 4);
@@ -97646,11 +101117,11 @@ void main(){
     g.tube(alloy4, A3, B3, l < 2 ? 0.064 : 0.037, 6);
     g.tube(chrome, B3, C3, 0.041, 5);
     g.tube(alloy4, [x2 - 0.214, 1.746, Z2], C3, 0.023, 5);
-    const Q2 = plus2(C3, up6, -0.222);
+    const Q2 = plus3(C3, up7, -0.222);
     g.rod(chain, [Q2[0], Q2[1], Z2 - 0.076], [Q2[0], Q2[1], Z2 + 0.076], 0.119, 8);
     if (l < 2) return;
     g.tube(black10, C3, Q2, 0.014, 5);
-    g.rod(chrome, plus2(Q2, [0, 0, 0.079]), plus2(Q2, [0, 0, 0.086]), 0.076, 7);
+    g.rod(chrome, plus3(Q2, [0, 0, 0.079]), plus3(Q2, [0, 0, 0.086]), 0.076, 7);
     g.tube(cord, Q2, [x2 + 0.077, 1.139, Z2 + 0.084], 0.012, 5);
     g.rod(gel, [x2 - 0.179, 1.029, Z2 - 0.436], [x2 - 0.179, 1.029, Z2 + 0.46], 0.13, 7);
     g.block(alloy4, x2 - 0.269, 1.101, Z2 + 0.067, 0.409, 0.052, 1.121);
@@ -97659,7 +101130,7 @@ void main(){
       for (let i = 0; i < 3; i++) {
         const a2 = [x2 - 0.192, 1.181, Z2 + 0.034 * i], b3 = [x2 - 0.271, 1.323, Z2 + 0.056 * i];
         g.tube(alloy4, a2, b3, 9e-3, 4);
-        g.rod(black10, b3, plus2(b3, up6, 0.044), 0.021, 5);
+        g.rod(black10, b3, plus3(b3, up7, 0.044), 0.021, 5);
       }
     }
   }
@@ -97686,13 +101157,13 @@ void main(){
     g.block(gel, 0, roof2 - 0.048, a2 + 0.338, 2.831, 0.084, 0.528, 2.777);
     g.tube(alloy4, [-0.394, roof2 - 0.012, z(0.685)], [-0.379, roof2 + 0.715, z(0.69)], l ? 0.049 : 0.083, 5);
     if (!l) {
-      g.block(green3, -0.713, floor2 + 0.441, z(0.184), 1.09, 0.891, 1.117);
+      g.block(green4, -0.713, floor2 + 0.441, z(0.184), 1.09, 0.891, 1.117);
       return;
     }
     g.block(canvas2, -0.62, roof2 + 0.086, z(0.597), 0.44, 0.174, 0.65);
     davit(g, h);
     const wx2 = -h.well(0.138) + 0.378, wz = z(0.155);
-    if (l === 1) g.block(green3, wx2 + 0.316, floor2 + 0.418, wz, 1.139, 0.856, 0.91);
+    if (l === 1) g.block(green4, wx2 + 0.316, floor2 + 0.418, wz, 1.139, 0.856, 0.91);
     if (l < 2) return;
     scanner(g, 0.453, roof2, z(0.677));
     vent2(g, 0, 1.617, z(0.844), 0.414, 0.434);
@@ -97839,7 +101310,7 @@ void main(){
     if (g.level < 2) return;
     g.rod(chain, [0, 0.27, 0], [0, 0.302, 0], 0.065, 8);
     const loop = (a2) => [0, 0.349 + 0.061 * Math.cos(a2), 0.059 * Math.sin(a2)];
-    for (let i = 0; i < 8; i++) g.tube(alloy4, loop(i * tau15 / 8), loop((i + 1) * tau15 / 8), 0.012, 5);
+    for (let i = 0; i < 8; i++) g.tube(alloy4, loop(i * tau19 / 8), loop((i + 1) * tau19 / 8), 0.012, 5);
     if (g.level === 3) {
       g.rod(chrome, [-0.068, 0.341, 0], [0.068, 0.341, 0], 0.012, 6);
       g.rod(dark5, [0, 0.24, 0], [0, 0.307, 0], 0.018, 7);
@@ -97998,7 +101469,7 @@ void main(){
     g.rod(alloy4, [x2, y2 + 0.287, z - 0.839], hub, 0.024, 6);
     g.tube(bronze4, [x2, y2, z - 0.07], [x2, y2, z + 0.094], 0.063, 8, 0.032, 3);
     for (let j = 0; j < 3; j++) {
-      const a2 = j * tau15 / 3;
+      const a2 = j * tau19 / 3;
       const p = (b3, t, d2) => [x2 + r * t * Math.cos(a2 + b3), y2 + r * t * Math.sin(a2 + b3), z + d2];
       g.face(bronze4, [p(-0.2, 0.145, -0.013), p(-0.27, 0.729, -0.04), p(0.014, 1, 0.01), p(0.391, 0.94, 0.034), p(0.682, 0.624, 0.056), p(0.679, 0.146, 0.01)]);
     }
@@ -98036,7 +101507,7 @@ void main(){
     const n6 = fine2 ? 32 : g.level === 2 ? 16 : 8;
     const low = (t) => h.top(t) - 0.317;
     const crown3 = (t) => 1.512 + 0.708 * Math.sin(t * Math.PI) + 0.34 * Math.exp(-((t - 0.347) ** 2) / 0.023);
-    const at6 = (t, s31, w, u) => {
+    const at8 = (t, s31, w, u) => {
       const fold2 = 0.015 * Math.sin(59 * t) + 0.019 * Math.sin(93 * t + 0.7);
       const x2 = Math.max(0.069, (h.width(t) + 0.079 + fold2) * w);
       const f3 = Math.pow(Math.abs(2 * t - 1), 5);
@@ -98050,7 +101521,7 @@ void main(){
     const strips3 = [];
     for (const s31 of sides3) {
       let last;
-      const row = (w, u) => Array.from({ length: n6 + 1 }, (_, i) => at6(i / n6, s31, w, u));
+      const row = (w, u) => Array.from({ length: n6 + 1 }, (_, i) => at8(i / n6, s31, w, u));
       const ends = [[], []];
       for (const [w, u] of rings) {
         const r = row(w, u);
@@ -98063,18 +101534,18 @@ void main(){
       if (g.level < 2) continue;
       g.sweep(line8, row(1.004, 0.058), 0.015, 4);
       for (const t of [0.146, 0.36, 0.633, 0.831]) {
-        const root = at6(t, s31, 0.99, 0.032);
+        const root = at8(t, s31, 0.99, 0.032);
         const x2 = h.width(t);
         const under = [s31 * 0.081, -0.767, h.z(t) + 0.117 * t];
         g.sweep(cord, [root, [s31 * 1.014 * x2, 0.022, h.z(t)], [s31 * x2 * 0.587, -0.456, h.z(t) + 0.084], under], 0.016, 4);
         if (fine2) {
-          g.sweep(edge8, rings.map(([w, u]) => plus2(at6(t, s31, w, u), [s31 * 0.018, 0.019, 0])), 0.019, 5);
+          g.sweep(edge8, rings.map(([w, u]) => plus3(at8(t, s31, w, u), [s31 * 0.018, 0.019, 0])), 0.019, 5);
           g.block(dark5, root[0] - 0.011 * s31, root[1] - 0.082, root[2], 0.057, 0.119, 0.07);
         }
       }
       for (const t of [0.31, 0.53, 0.71]) {
-        const p = at6(t, s31, 0.824, 0.744);
-        const q = plus2(p, [s31 * 0.061, 0.024, 0]);
+        const p = at8(t, s31, 0.824, 0.744);
+        const q = plus3(p, [s31 * 0.061, 0.024, 0]);
         g.tube(gel, p, q, 0.088, 7, 0.107, 2);
         g.block(dark5, q[0] + s31 * 0.022, q[1] - 0.047, q[2], 0.062, 0.043, 0.123);
       }
@@ -98084,7 +101555,7 @@ void main(){
     for (const j of [0, 1]) g.strip(film, a2.ends[j], b3.ends[j]);
     if (g.level >= 2) for (const t of [0.146, 0.36, 0.633, 0.831]) {
       if (fine2) {
-        const ends = sides3.map((s31) => plus2(at6(t, s31, 0.061, 1), [s31 * 0.018, 0.019, 0]));
+        const ends = sides3.map((s31) => plus3(at8(t, s31, 0.061, 1), [s31 * 0.018, 0.019, 0]));
         g.tube(edge8, ...ends, 0.019, 5);
       }
       const z = h.z(t) + 0.117 * t;
@@ -98094,7 +101565,7 @@ void main(){
       const rear3 = a2.ends[0], star = b3.ends[0];
       for (const s31 of sides3) {
         const left2 = s31 < 0 ? rear3 : star;
-        const tab = left2.map((p, i) => plus2(point5(p, point5(rear3[i], star[i], 0.5), 0.252), [0, 0, 0.018]));
+        const tab = left2.map((p, i) => plus3(point5(p, point5(rear3[i], star[i], 0.5), 0.252), [0, 0, 0.018]));
         g.sweep(edge8, tab, 0.022, 4);
       }
     }
@@ -98309,9 +101780,9 @@ void main(){
       if (w.sdfAt(x2, y2) < 0.92) return null;
       const hit2 = groundPoint(g, bins2, x2, y2, tile2, 0.28);
       if (!hit2) return { h: w.groundH(x2, y2) };
-      const { normal: n6, up: up9 } = hit2;
-      const h = R - Math.hypot(hit2.pos.y, hit2.pos.z), d2 = n6.dot(up9);
-      return { h, sx: -n6.x / d2, sy: (n6.z * up9.y - n6.y * up9.z) / d2 };
+      const { normal: n6, up: up10 } = hit2;
+      const h = R - Math.hypot(hit2.pos.y, hit2.pos.z), d2 = n6.dot(up10);
+      return { h, sx: -n6.x / d2, sy: (n6.z * up10.y - n6.y * up10.z) / d2 };
     };
     for (const q of state.items) q.fit = levelBoat(q, sample2);
     return true;
@@ -98327,8 +101798,8 @@ void main(){
   function stored(q, season) {
     if (q.sail) return YACHT;
     const f3 = hash2(3883, q.id * 23);
-    if (f3 > ([0.756, 0.756, 0.829, 0.913, 1][season] ?? 0.756)) return -1;
-    return hash2(5523, q.id * 459) < ([0.247, 0.219, 0.32, 0.595, 0.969][season] ?? 0.247) ? SHEET : POWER;
+    if (f3 > ([0.756, 0.756, 0.829, 0.913, 1, 0.937, 0.84][season] ?? 0.756)) return -1;
+    return hash2(5523, q.id * 459) < ([0.247, 0.219, 0.32, 0.595, 0.969, 0.661, 0.395][season] ?? 0.247) ? SHEET : POWER;
   }
   function nearYard(g, x2, y2, z) {
     const radius5 = g.qualityName === "low" ? 286 : 524;
@@ -98473,7 +101944,7 @@ void main(){
       g.block(chain, -0.03, 0.578, -0.252, 0.17, 0.041, 0.271);
       const cable = [];
       for (let j = 0; j <= 36; j++) {
-        const a2 = tau15 * j / 12;
+        const a2 = tau19 * j / 12;
         cable.push([-0.012 + 0.116 * Math.sin(a2), 0.361 + 0.219 * Math.cos(a2), -0.241 - 0.124 * j / 36]);
       }
       g.sweep(1993048, cable, 0.026, 4);
@@ -98498,7 +101969,7 @@ void main(){
     if (g.level) lifeRing(g, 0, 0.791, 0.113, 0.331);
     else {
       const ring = (a2) => [0.331 * Math.cos(a2), 0.791 + 0.331 * Math.sin(a2), 0.113];
-      for (let i = 0; i < 12; i++) g.tube(i % 3 ? orange4 : gel, ring(i * tau15 / 12), ring((i + 1) * tau15 / 12), 0.061, 3);
+      for (let i = 0; i < 12; i++) g.tube(i % 3 ? orange4 : gel, ring(i * tau19 / 12), ring((i + 1) * tau19 / 12), 0.061, 3);
     }
     for (let i = start2; i < g.v.length; i += 3) {
       for (const a2 of [g.v, g.n]) {
@@ -98579,7 +102050,7 @@ void main(){
   var M3 = new Ht();
   var rotation = new ke();
   var sc2 = new C();
-  var V11 = new C();
+  var V13 = new C();
   var A = new C();
   var B2 = new C();
   var P5 = new C();
@@ -98596,10 +102067,10 @@ void main(){
         Q.lerpVectors(a2, b3, t);
         Q.y -= cs4 * w;
         Q.z -= sn4 * w;
-        V11.subVectors(Q, P5);
-        const length5 = V11.length();
+        V13.subVectors(Q, P5);
+        const length5 = V13.length();
         if (length5 > 1e-3) {
-          rotation.setFromUnitVectors(axis, V11.multiplyScalar(1 / length5));
+          rotation.setFromUnitVectors(axis, V13.multiplyScalar(1 / length5));
           M3.compose(P5, rotation, sc2.set(r, length5 + 2e-3, r));
           rope2.put(M3, seed2, alpha, d2);
         }
@@ -98911,8 +102382,8 @@ void main(){
       }
       const k = key8 >> 2, l = key8 & 3, part = key8 >= ROPE;
       const cap5 = part ? key8 === ROPE ? 768 : 100 : k === BALL2 ? ballCaps[l] : tiers.high.cap[l];
-      const geometry = part ? hardware2(key8, compact) : model(k, l);
-      const b3 = new HarborBatch(g.scene, geometry, mat, cap5, l >= 2 || part);
+      const geometry2 = part ? hardware2(key8, compact) : model(k, l);
+      const b3 = new HarborBatch(g.scene, geometry2, mat, cap5, l >= 2 || part);
       this.groups.set(key8, b3);
       return b3;
     }
@@ -99044,13 +102515,13 @@ void main(){
   var snow = [0.86, 0.867, 0.839];
   var mantle = [0.254, 0.301, 0.368];
   var silver2 = [0.435, 0.465, 0.521];
-  var white10 = [0.763, 0.787, 0.778];
+  var white11 = [0.763, 0.787, 0.778];
   var shadow3 = [0.621, 0.654, 0.661];
   var lead = [0.218, 0.26, 0.307];
   var black11 = [0.019, 0.023, 0.027];
   var soot = [0.041, 0.047, 0.058];
-  var gold2 = [0.973, 0.55, 0.042];
-  var rose = [0.518, 0.209, 0.168];
+  var gold3 = [0.973, 0.55, 0.042];
+  var rose2 = [0.518, 0.209, 0.168];
   function gullShape(near2 = true) {
     const vertices = [], normal5 = [], tint = [], index4 = [], span11 = [];
     const vertex4 = (p, n6, c3, j = 0) => {
@@ -99096,14 +102567,14 @@ void main(){
     loft(
       near2 ? body3 : body3.filter((_, i) => ![1, 4, 8].includes(i)),
       near2 ? 12 : 6,
-      (z, u) => z > -0.095 && u > 0.17 ? mantle : u < -0.65 ? white10 : snow
+      (z, u) => z > -0.095 && u > 0.17 ? mantle : u < -0.65 ? white11 : snow
     );
     loft([
       [-0.313, 0.049, 2e-3, 2e-3],
       [-0.301, 0.058, 9e-3, 0.013],
       [-0.281, 0.061, 0.011, 0.012],
       [-0.232, 0.063, 0.018, 0.016]
-    ], near2 ? 8 : 4, () => gold2);
+    ], near2 ? 8 : 4, () => gold3);
     for (const s31 of [-1, 1]) {
       const eye2 = (x2, y2, z, r2, c3) => {
         const i = vertex4([s31 * x2, y2, z], [s31, 0, 0], c3), ring = [];
@@ -99118,10 +102589,10 @@ void main(){
         eye2(0.0494, 0.075, -0.209, 66e-4, [0.97, 0.816, 0.38]);
         eye2(0.0499, 0.075, -0.21, 36e-4, black11);
         eye2(0.0107, 0.052, -0.295, 42e-4, [0.91, 0.062, 0.014]);
-        const a2 = vertex4([s31 * 0.016, -0.061, 0.082], [0, -1, 0], rose);
-        const b3 = vertex4([s31 * 0.025, -0.038, 0.219], [0, -1, 0], rose);
-        const c3 = vertex4([s31 * 0.038, -0.036, 0.218], [0, -1, 0], rose);
-        const d2 = vertex4([s31 * 0.022, -0.063, 0.082], [0, -1, 0], rose);
+        const a2 = vertex4([s31 * 0.016, -0.061, 0.082], [0, -1, 0], rose2);
+        const b3 = vertex4([s31 * 0.025, -0.038, 0.219], [0, -1, 0], rose2);
+        const c3 = vertex4([s31 * 0.038, -0.036, 0.218], [0, -1, 0], rose2);
+        const d2 = vertex4([s31 * 0.022, -0.063, 0.082], [0, -1, 0], rose2);
         quad(a2, b3, c3, d2);
       }
       const panel2 = (x2, a2, b3, h, c3, w = 0) => {
@@ -99132,7 +102603,7 @@ void main(){
           v2(a2, 0, -0.39, w ? shadow3 : lead),
           v2(a2 + d2 * 0.29, w ? -7e-3 : 0.015, -0.074, c3),
           v2(a2 + d2 * 0.786, w ? -5e-3 : 5e-3, 0.122, c3),
-          v2(b3, 0, 0.21, w ? white10 : snow)
+          v2(b3, 0, 0.21, w ? white11 : snow)
         ];
       };
       const stations3 = [
@@ -99148,7 +102619,7 @@ void main(){
       for (const lower2 of near2 ? [0, 1] : [0]) {
         let prev = null;
         for (let i = 0; i < stations3.length; i++) {
-          const p = panel2(...stations3[i], i >= 6 ? lower2 ? soot : black11 : lower2 ? white10 : i > 3 ? silver2 : mantle, lower2);
+          const p = panel2(...stations3[i], i >= 6 ? lower2 ? soot : black11 : lower2 ? white11 : i > 3 ? silver2 : mantle, lower2);
           if (prev) for (let k = 0; k < 3; k++) quad(prev[k], prev[k + 1], p[k + 1], p[k]);
           prev = p;
         }
@@ -99179,7 +102650,7 @@ void main(){
         quad(
           p(-0.016, -0.068, 5e-3, lead),
           p(0.026, -0.068, 5e-3, mantle),
-          p(0.047, -3e-3, -1e-3, white10),
+          p(0.047, -3e-3, -1e-3, white11),
           p(0.019, 0, 0, snow)
         );
       }
@@ -99191,9 +102662,9 @@ void main(){
       const z = 0.306 - 0.019 * u * u, y2 = -2e-3 - 8e-3 * u * u;
       quad(
         p(0.038 * u - a2 * 0.46, 8e-3, 0.126, shadow3),
-        p(0.038 * u + a2 * 0.46, 8e-3, 0.126, white10),
+        p(0.038 * u + a2 * 0.46, 8e-3, 0.126, white11),
         p(0.078 * u + a2 * 0.65, y2, z - 3e-3, snow),
-        p(0.078 * u - a2 * 0.55, y2, z, white10)
+        p(0.078 * u - a2 * 0.55, y2, z, white11)
       );
     }
     return {
@@ -99256,20 +102727,20 @@ void main(){
   var right = new Float32Array(7);
   var e = [];
   var north7 = [];
-  var up7 = [];
+  var up8 = [];
   var origin4 = [];
   var A2 = new Float32Array(9);
   function poseGull(p, shape, cam, position3, normal5, start2 = 0) {
     const { x: x2, y: y2, z, h, pitch: pitch2, bank } = p;
     cyl(x2, y2, z, origin4);
-    frame(y2, e, north7, up7);
+    frame(y2, e, north7, up8);
     const sx3 = sin5(h), cx2 = cos5(h), sp = sin5(pitch2), cp2 = cos5(pitch2), sb = sin5(bank), cb = cos5(bank);
     for (let k = 0; k < 3; k++) {
       const forward = e[k] * sx3 + north7[k] * cx2, across2 = e[k] * cx2 - north7[k] * sx3;
-      const vertical = up7[k] * cp2 - forward * sp;
+      const vertical = up8[k] * cp2 - forward * sp;
       A2[k] = across2 * cb - vertical * sb;
       A2[k + 3] = vertical * cb + across2 * sb;
-      A2[k + 6] = -forward * cp2 - up7[k] * sp;
+      A2[k + 6] = -forward * cp2 - up8[k] * sp;
     }
     const ox2 = origin4[0] - cam[0], oy2 = origin4[1] - cam[1], oz = origin4[2] - cam[2];
     bones(p, 1, right);
@@ -99864,13 +103335,13 @@ void main(){
       const shape = legs.find((r) => Math.abs(r[0] + X4 - x2) < 0.01 && Math.abs(r[1] + Y5 - y2) < 0.01);
       if (!shape) continue;
       const knots = shape[3].map(([u, v2]) => [X4 + u, Y5 + v2]);
-      const at6 = (i) => end2 ? p.length - 1 - i : i;
-      const along4 = (i) => end2 ? f3.len - f3.cum[at6(i)] : f3.cum[i];
+      const at8 = (i) => end2 ? p.length - 1 - i : i;
+      const along4 = (i) => end2 ? f3.len - f3.cum[at8(i)] : f3.cum[i];
       let k = 1;
       while (k < p.length - 1 && along4(k) < 318) k++;
       const join3 = 318;
       const t = (join3 - along4(k - 1)) / Math.max(1e-6, along4(k) - along4(k - 1));
-      const a2 = p[at6(k - 1)], b3 = p[at6(k)];
+      const a2 = p[at8(k - 1)], b3 = p[at8(k)];
       knots.push([mix8(a2[0], b3[0], t), mix8(a2[1], b3[1], t)]);
       const path2 = [knots[0]], dist = [0];
       let span11 = 0;
@@ -100020,7 +103491,7 @@ void main(){
   var wrapD2 = (d2) => d2 > C2 / 2 ? d2 - C2 : d2 < -C2 / 2 ? d2 + C2 : d2;
   var PAINT4 = [-1, 0, 0];
   var LAMP = [-2, 0, 0];
-  var RED = [-3, 0, 0];
+  var RED2 = [-3, 0, 0];
   var WIN = [-4, 0, 0];
   var WHITE = [0.72, 0.72, 0.7];
   var DECK3 = [0.34, 0.31, 0.27];
@@ -100148,7 +103619,7 @@ void main(){
       b3.box(-1.6, 1.6, d2 + 5.9, d2 + 11, 4, 9, RUST, DARK3);
       b3.box(-0.1, 0.1, d2 + 8.3, d2 + 13, -17.6, -17.4, GREY);
       b3.flat([[-0.25, d2 + 13, -17.5], [0.25, d2 + 13, -17.5], [0, d2 + 13.6, -17.5]], [0, 0, -1], LAMP);
-      b3.flat([[-7.5, d2 + 6.2, -20], [-7.5, d2 + 6.7, -20], [-7.5, d2 + 6.7, -19.4], [-7.5, d2 + 6.2, -19.4]], [-1, 0, 0], RED);
+      b3.flat([[-7.5, d2 + 6.2, -20], [-7.5, d2 + 6.7, -20], [-7.5, d2 + 6.7, -19.4], [-7.5, d2 + 6.2, -19.4]], [-1, 0, 0], RED2);
       out.ferry = [b3.geometry(), 72, 8.2];
     }
     {
@@ -100259,8 +103730,8 @@ void main(){
     ferryAt(f3, t, out) {
       const v2 = f3.r.v || this.kinds[f3.kind].v, len2 = f3.len, half4 = len2 / 2, E2 = 140, vmin = 0.12;
       const x02 = vmin * E2;
-      const up9 = (x2) => x2 <= x02 ? x2 / (vmin * v2) : x2 <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x2 / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x2 - E2) / v2;
-      const Th = up9(half4), trip = 2 * Th, lapT = 2 * (trip + 45);
+      const up10 = (x2) => x2 <= x02 ? x2 / (vmin * v2) : x2 <= E2 ? x02 / (vmin * v2) + E2 / v2 * Math.log(x2 / x02) : x02 / (vmin * v2) + E2 / v2 * Math.log(E2 / x02) + (x2 - E2) / v2;
+      const Th = up10(half4), trip = 2 * Th, lapT = 2 * (trip + 45);
       let tt = ((t + f3.phase * lapT) % lapT + lapT) % lapT, back2 = false;
       if (tt > lapT / 2) {
         tt = lapT - tt;
@@ -100269,7 +103740,7 @@ void main(){
       const clock2 = f3.berth && portClock(f3.berth, t, f3.phase, trip);
       if (clock2) back2 = clock2.back;
       const tm2 = clock2 ? clock2.tm : tt - 22.5, moving = tm2 > 0 && tm2 < trip;
-      const T = (s32) => s32 <= half4 ? up9(s32) : trip - up9(len2 - s32);
+      const T = (s32) => s32 <= half4 ? up10(s32) : trip - up10(len2 - s32);
       let lo0 = 0, hi0 = len2;
       const want = clamp2(tm2, 0, trip);
       for (let i = 0; i < 26; i++) {
@@ -100459,14 +103930,14 @@ void main(){
       for (const k in this.kinds) this.kinds[k].n = 0;
       this.nWake = 0;
       this.harbor.garden.update(sailing, camMap, camC, false, this);
-      const reach3 = 3400 + Math.min(agl, 4e3);
+      const reach4 = 3400 + Math.min(agl, 4e3);
       if (dt2 > 0) {
         for (let i = list2.length - 1; i >= 0; i--) {
           const b3 = list2[i];
           this.step(b3, dt2);
           const far = Math.hypot(b3.mx - camMap[0], wrapD2(b3.my - camMap[1]));
-          if (far > reach3 + 400) b3.dying = true;
-          if (b3.dying && b3.fade <= 0 || far > reach3 + 1500) list2.splice(i, 1);
+          if (far > reach4 + 400) b3.dying = true;
+          if (b3.dying && b3.fade <= 0 || far > reach4 + 1500) list2.splice(i, 1);
         }
         if (agl < 6e3) for (let k = 0; k < 4 && list2.length < this.max; k++) this.spawn(camMap[0], camMap[1]);
       }
@@ -101441,12 +104912,12 @@ void main(){
       this.total = p.cars.length;
     }
     place(K, j, M4, lo3, hi3, x2, y2, h, dx3, dy3, grade) {
-      const a2 = M4.elements, at6 = 8 * this.trip + j;
-      const range3 = this.limit + (this.last[at6] ? 16 : 0);
+      const a2 = M4.elements, at8 = 8 * this.trip + j;
+      const range3 = this.limit + (this.last[at8] ? 16 : 0);
       if (a2[12] * a2[12] + a2[13] * a2[13] + a2[14] * a2[14] > range3 * range3) return;
       const d2 = K.detail || this.group(K);
       if (d2.n >= d2.cap) return;
-      this.used[at6] = 1;
+      this.used[at8] = 1;
       const sp = STOCK2[K.key];
       const mask3 = this.open > 0 && lo3 < -1e3 && hi3 > 1e3 ? openMask(this.edges, sp.doors, x2, y2, h, dx3, dy3, grade, sp.w) : 0;
       d2.body.setMatrixAt(d2.n, M4);
@@ -101483,7 +104954,7 @@ void main(){
   var TRUCK = [0.025, 0.025, 0.025];
   var BLACK2 = [0.018, 0.018, 0.02];
   var LENS = [0.55, 0.55, 0.5];
-  var RED2 = [0.46, 0.02, 0.014];
+  var RED3 = [0.46, 0.02, 0.014];
   var ORANGE = [0.66, 0.2, 0.01];
   var BLUE = [0.01, 0.045, 0.3];
   var GREEN2 = [0, 0.16, 0.05];
@@ -101618,7 +105089,7 @@ void main(){
       coupledEnd(b3, o, 1);
       out[name] = [b3.geometry(), len2, bz, w];
     };
-    rapid2("red", 21.2, 3.05, 3.72, 1.24, 4, RED2);
+    rapid2("red", 21.2, 3.05, 3.72, 1.24, 4, RED3);
     rapid2("orange", 19.8, 2.82, 3.66, 1.14, 3, ORANGE);
     rapid2("blue", 14.8, 2.82, 3.56, 1.1, 3, BLUE);
     const LRV = 22.6, SEC = LRV / 3;
@@ -101899,21 +105370,21 @@ void main(){
       this.solid.length = 0;
       this.pts.length = 0;
       this.cam = camMap;
-      const reach3 = REACH5 + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
+      const reach4 = REACH5 + Math.min(agl, 3e3), cx2 = camMap[0], cy2 = camMap[1];
       let near2 = 1e9;
-      const tau17 = this.tau, nT = this.t0.length;
+      const tau21 = this.tau, nT = this.t0.length;
       for (let i = 0; i < nT; i++) {
-        let t = tau17;
+        let t = tau21;
         if (t < this.t0[i] - 90) t += DAY3;
         if (t < this.t0[i] - 90 || t > this.t1[i] + this.after[i]) continue;
         const p = this.runPattern(i), P6 = p.path, B3 = P6.box;
-        if (cx2 < B3[0] - reach3 || cx2 > B3[1] + reach3) continue;
+        if (cx2 < B3[0] - reach4 || cx2 > B3[1] + reach4) continue;
         const dyb = Math.max(B3[2] - cy2, 0, cy2 - B3[3]);
-        if (Math.min(dyb, C2 - dyb) > reach3) continue;
+        if (Math.min(dyb, C2 - dyb) > reach4) continue;
         const sf2 = this.front(p, t - this.t0[i]);
         const o = this.at(P6, sf2 - p.len / 2), dc2 = Math.hypot(o.x - cx2, wrapD3(o.y - cy2));
         if (dc2 - p.len / 2 < 1500) near2 = Math.min(near2, dc2);
-        if (dc2 > reach3 + p.len) continue;
+        if (dc2 > reach4 + p.len) continue;
         const close = this.fleet?.active && dc2 - p.len / 2 < this.fleet.limit + 32;
         if (close) this.fleet.run(i, p, t - this.t0[i]);
         this.train(p, sf2, camC, dc2 > 1200 + p.len / 2, close);
@@ -101940,7 +105411,7 @@ void main(){
     // the cars of one train whose front is sf metres along its path (far: at the track's own heights, which are within
     // a metre or so of the ground's)
     train(p, sf2, camC, far, close) {
-      const P6 = p.path, H2 = P6.hid;
+      const P6 = p.path, H3 = P6.hid;
       let s31 = sf2, car2 = -1;
       for (const [m2, rev, gap3] of p.cars) {
         car2++;
@@ -101949,8 +105420,8 @@ void main(){
         s31 -= len2;
         if (K.n >= K.cap) continue;
         let lo3 = -1e4, hi3 = 1e4, gone = false;
-        for (let h = 0; h < H2.length; h += 2) {
-          const h02 = H2[h], h1 = H2[h + 1];
+        for (let h = 0; h < H3.length; h += 2) {
+          const h02 = H3[h], h1 = H3[h + 1];
           if (h1 <= sB || h02 >= sF) continue;
           if (h02 <= sB && h1 >= sF) {
             gone = true;
@@ -102042,9 +105513,9 @@ void main(){
   var MODEL_LEN = { red: 21.2, orange: 19.8, blue: 14.8, lrvCab: 22.6 / 3, lrvMid: 22.6 / 3, pcc: 14.2, coach: 25.9, cab: 25.9, loco: 21.6 };
 
   // src/bus_print.js
-  var white11 = "#fdfdf8";
+  var white12 = "#fdfdf8";
   var black12 = "#111717";
-  function caption(g, str, x2, y2, w, size4, ink7 = white11, weight3 = 800) {
+  function caption(g, str, x2, y2, w, size4, ink7 = white12, weight3 = 800) {
     g.fillStyle = ink7;
     g.font = weight3 + " " + size4 + "px Helvetica, Arial, sans-serif";
     g.fillText(str, x2, y2, w);
@@ -102075,7 +105546,7 @@ void main(){
       g.save();
       g.translate(i ? 165 : 877, 99);
       if (i) g.scale(-0.69, 0.69);
-      g.fillStyle = white11;
+      g.fillStyle = white12;
       g.beginPath();
       g.moveTo(26, -17);
       g.bezierCurveTo(32, -37, 15, -47, 17, -60);
@@ -102184,10 +105655,10 @@ void main(){
     caption(g, "CAUTION", 128, 1318, 221, 42, black12);
     caption(g, "FREQUENT STOPS", 128, 1370, 230, 28, black12);
     field(g, 272, 1280, 128, 128, "#164c95");
-    disc(g, 327, 1304, 12, white11);
+    disc(g, 327, 1304, 12, white12);
     g.beginPath();
     g.lineWidth = 9;
-    g.strokeStyle = white11;
+    g.strokeStyle = white12;
     g.arc(324, 1357, 30, 0.23, 5.61);
     g.moveTo(328, 1322);
     g.lineTo(333, 1345);
@@ -102204,7 +105675,7 @@ void main(){
     field(g, 912, 1280, 112, 128, "#123664");
     for (let j = 0; j < 4; j++) {
       g.beginPath();
-      g.strokeStyle = white11;
+      g.strokeStyle = white12;
       g.lineWidth = 4;
       g.arc(949, 1328, 11 + 10 * j, -0.79, 0.79);
       g.stroke();
@@ -102216,7 +105687,7 @@ void main(){
       disc(g, x2, 928, 27, black12);
       for (let k = 0; k <= 20; k++) {
         const a2 = -2.3 + k * 0.23;
-        disc(g, x2 + 21 * Math.sin(a2), 928 - 21 * Math.cos(a2), k % 5 === 0 ? 2 : 1, k > 17 ? "#e16b51" : white11);
+        disc(g, x2 + 21 * Math.sin(a2), 928 - 21 * Math.cos(a2), k % 5 === 0 ? 2 : 1, k > 17 ? "#e16b51" : white12);
       }
       g.beginPath();
       g.strokeStyle = "#e35848";
@@ -102302,10 +105773,10 @@ void main(){
       }
       if (seat5) {
         const call = seat5.clock <= seat5.at.depart || !seat5.next ? seat5.at : seat5.next;
-        const at6 = call === seat5.at;
-        if (call !== this.call || at6 !== this.at) {
+        const at8 = call === seat5.at;
+        if (call !== this.call || at8 !== this.at) {
           this.call = call;
-          this.at = at6;
+          this.at = at8;
           writeCall(this.g, callCaption(seat5));
           this.atlas.needsUpdate = true;
         }
@@ -102555,9 +106026,9 @@ void main(){
   );
 
   // src/bus_fleet.js
-  var east9 = [];
+  var east10 = [];
   var north9 = [];
-  var up8 = [];
+  var up9 = [];
   var centre2 = [];
   function busModels(buffer) {
     const { parts, unpack, complete } = meshReader(buffer, "BUS-1");
@@ -102576,15 +106047,15 @@ void main(){
   }
   function place2(bus, M4, eye2) {
     cyl(bus.mx, bus.my, bus.h, centre2);
-    frame(bus.my, east9, north9, up8);
+    frame(bus.my, east10, north9, up9);
     const { fx: x2, fy: y2, grade } = bus;
     const inv = 1 / Math.sqrt(1 + grade * grade);
     const m2 = M4.elements;
     for (let j = 0; j < 3; j++) {
-      const horizontal = x2 * east9[j] + y2 * north9[j];
-      m2[j] = y2 * east9[j] - x2 * north9[j];
-      m2[4 + j] = (up8[j] - grade * horizontal) * inv;
-      m2[8 + j] = -(horizontal + grade * up8[j]) * inv;
+      const horizontal = x2 * east10[j] + y2 * north9[j];
+      m2[j] = y2 * east10[j] - x2 * north9[j];
+      m2[4 + j] = (up9[j] - grade * horizontal) * inv;
+      m2[8 + j] = -(horizontal + grade * up9[j]) * inv;
       m2[12 + j] = centre2[j] - eye2[j];
     }
   }
@@ -102602,7 +106073,7 @@ void main(){
         uniforms: { ...g.U, uBusInk: { value: this.letters.atlas }, uSeatBus: this.inside },
         side: Bn
       };
-      const paint7 = new Rn(material2);
+      const paint8 = new Rn(material2);
       const pane5 = new Rn({ ...material2, transparent: true, depthWrite: false, forceSinglePass: true });
       this.depth = new Rn({
         vertexShader: BUS_DEPTH,
@@ -102625,9 +106096,9 @@ void main(){
         g.scene.add(mesh);
         return mesh;
       };
-      this.body = batch5("body", models4.body, paint7);
+      this.body = batch5("body", models4.body, paint8);
       this.glass = batch5("windows", models4.glass, pane5, this.body);
-      this.far = batch5("distant", models4.far, paint7);
+      this.far = batch5("distant", models4.far, paint8);
       this.glass.renderOrder = 103;
       this.batches = [this.body, this.far];
       if (g.traffic) g.traffic.contactBatches = [...g.traffic.batches, this.body];
@@ -102714,11 +106185,11 @@ void main(){
     return out.sort((a2, b3) => a2[1] - b3[1]);
   }
   var interp = (p, q, t) => p.map((c3, i) => c3 + (q[i] - c3) * t);
-  var plus3 = (p, z) => [p[0], p[1], p[2] + z];
+  var plus4 = (p, z) => [p[0], p[1], p[2] + z];
   var grey4 = 7635070;
   var zinc5 = 10527646;
   var dark6 = 3422778;
-  var green4 = 4018512;
+  var green5 = 4018512;
   var ceramic = 5851197;
   var base2 = 9670794;
   var band7 = 13213521;
@@ -102727,14 +106198,14 @@ void main(){
     const h = hang[kind], heavy = kind === 2;
     const a2 = [q[0] + foot2[0] * 0.01, q[1] + foot2[1] * 0.01, q[2] - power[kind] + foot2[2] * 0.01];
     const level3 = (d2) => [a2[0], a2[1], q[2] + d2];
-    const across2 = (t, z) => interp(level3(z), plus3(q, z), t);
+    const across2 = (t, z) => interp(level3(z), plus4(q, z), t);
     const r = heavy ? 0.139 : 0.104;
-    rod(plus3(a2, -0.274), plus3(a2, 0.196), r + 0.079, base2);
-    rod(plus3(a2, 0.164), plus3(a2, 0.306), r + 0.042, dark6);
-    rod(plus3(a2, 0.274), level3(h + 0.443), r, heavy ? grey4 : green4, r * 0.704);
+    rod(plus4(a2, -0.274), plus4(a2, 0.196), r + 0.079, base2);
+    rod(plus4(a2, 0.164), plus4(a2, 0.306), r + 0.042, dark6);
+    rod(plus4(a2, 0.274), level3(h + 0.443), r, heavy ? grey4 : green5, r * 0.704);
     rod(level3(h + 0.395), level3(h + 0.462), r * 0.912, dark6);
     rod(level3(h + 0.457), level3(h + 0.504), r * 0.9, zinc5, r * 0.487);
-    for (const z of [0.61, 1.69]) rod(plus3(a2, z), plus3(a2, z + 0.058), r + 5e-3, z === 0.61 ? grey4 : band7);
+    for (const z of [0.61, 1.69]) rod(plus4(a2, z), plus4(a2, z + 0.058), r + 5e-3, z === 0.61 ? grey4 : band7);
     for (const z of [h, -0.376]) rod(level3(z - 0.076), level3(z + 0.081), r + 0.013, grey4);
     const outer2 = across2(1.073, h + 0.072);
     rod(level3(h + 0.048), outer2, heavy ? 0.049 : 0.037, zinc5);
@@ -102742,41 +106213,41 @@ void main(){
     wire3(level3(h + 0.404), outer2, 0.017, 0.022);
     rod(across2(0.484, 0.287), across2(0.484, h + 0.036), 0.022, grey4);
     rod(across2(0.477, 0.271), q, 0.022, grey4);
-    rod(plus3(q, -2e-3), plus3(q, 0.042), 0.038, copper3);
-    rod(plus3(q, h - 0.038), plus3(q, h + 0.071), 0.055, dark6);
+    rod(plus4(q, -2e-3), plus4(q, 0.042), 0.038, copper3);
+    rod(plus4(q, h - 0.038), plus4(q, h + 0.071), 0.055, dark6);
     for (const [p, b3] of [[level3(h + 0.048), outer2], [level3(-0.351), across2(0.773, h + 0.045)]]) {
       const f3 = 0.182 / Math.max(0.01, Math.hypot(b3[0] - p[0], b3[1] - p[1]));
       for (let j = 0; j < (heavy ? 6 : 4); j++) {
-        const at6 = (1.46 + j * 0.31) * f3;
-        rod(interp(p, b3, at6), interp(p, b3, at6 + 0.152 * f3), 0.08, ceramic, 0.053);
+        const at8 = (1.46 + j * 0.31) * f3;
+        rod(interp(p, b3, at8), interp(p, b3, at8 + 0.152 * f3), 0.08, ceramic, 0.053);
       }
     }
   }
   function transverse(rod, wire3, q, feet, kind) {
     const z = hang[kind];
-    const center2 = plus3(q, z + 0.031);
+    const center2 = plus4(q, z + 0.031);
     for (const j of [0, 3]) {
       const x2 = q[0] + 0.01 * feet[j], y2 = q[1] + 0.01 * feet[j + 1];
       const baseZ = q[2] - power[kind] + 0.01 * feet[j + 2];
       const low = (h) => [x2, y2, baseZ + h], high = (h) => [x2, y2, center2[2] + h];
       rod(low(-0.22), low(0.21), 0.199, base2);
       rod(low(0.187), low(0.327), 0.162, dark6);
-      rod(low(0.289), high(0.619), 0.123, green4, 0.084);
+      rod(low(0.289), high(0.619), 0.123, green5, 0.084);
       rod(high(0.583), high(0.709), 0.132, grey4, 0.091);
       for (const h of [0.4, 1.63]) rod(low(h), low(h + 0.074), 0.129, h < 1 ? grey4 : band7);
       const top5 = high(0.438);
       rod(high(0.363), high(0.489), 0.113, zinc5);
       const span11 = Math.hypot(x2 - q[0], y2 - q[1]);
       wire3(top5, center2, 0.065, 0.026);
-      wire3(high(0.18), plus3(q, 0.176), 0.045, 0.018);
+      wire3(high(0.18), plus4(q, 0.176), 0.045, 0.018);
       for (let k = 0; k < 4; k++) {
         const u = (0.328 + 0.067 * k) / span11;
         rod(interp(top5, center2, u), interp(top5, center2, u + 0.027 / span11), 0.077, ceramic, 0.041);
       }
     }
-    rod(plus3(q, 0.018), center2, 0.015, grey4);
-    rod(q, plus3(q, 0.05), 0.039, copper3);
-    rod(plus3(center2, -0.06), plus3(center2, 0.038), 0.062, dark6);
+    rod(plus4(q, 0.018), center2, 0.015, grey4);
+    rod(q, plus4(q, 0.05), 0.039, copper3);
+    rod(plus4(center2, -0.06), plus4(center2, 0.038), 0.062, dark6);
   }
   function lineGeometry(records, cx2, cy2) {
     const world2 = cyl(cx2, cy2, 0, []);
@@ -102805,7 +106276,7 @@ void main(){
       const lift = (t) => gap3 - 4 * sag * t * (1 - t);
       for (let j = 1; j < points2.length; j++) {
         const a2 = points2[j - 1], b3 = points2[j], u = dist[j - 1] / length5, v2 = dist[j] / length5;
-        const topA = plus3(a2, lift(u)), topB = plus3(b3, lift(v2));
+        const topA = plus4(a2, lift(u)), topB = plus4(b3, lift(v2));
         wire3(a2, b3, 0, -0.023);
         wire3(topA, topB, sag * (v2 - u) ** 2, 0.019);
         const n6 = Math.max(2, Math.round(length5 / 6.6));
@@ -102813,7 +106284,7 @@ void main(){
           const f3 = t / n6;
           if (f3 < u || f3 >= v2) continue;
           const p = interp(a2, b3, (f3 - u) / (v2 - u));
-          wire3(p, plus3(p, lift(f3)), 0, 0.011);
+          wire3(p, plus4(p, lift(f3)), 0, 0.011);
         }
       }
       for (const j of [1, 2]) if (r[j]) {
@@ -103182,15 +106653,15 @@ void main() {
       const rx2 = rk % RNX, ry2 = Math.floor(rk / RNX);
       this.tileLoads.set(rk, fetchRetry(vurl("data/radio/" + rx2 + "_" + ry2 + ".png")).then((r) => r.ok ? r.arrayBuffer() : null).then((b3) => b3 ? decodePNG(b3) : null).then((img) => {
         if (!img) return;
-        const u8 = img.data, W5 = img.w, dv2 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
-        if (W5 !== NC || u8[0] !== 82 || u8[1] !== 68 || u8[2] !== 79 || u8[3] !== 51) return;
+        const u8 = img.data, W6 = img.w, dv2 = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+        if (W6 !== NC || u8[0] !== 82 || u8[1] !== 68 || u8[2] !== 79 || u8[3] !== 51) return;
         const n40 = dv2.getUint16(4, true), n20 = dv2.getUint16(6, true), na2 = dv2.getUint16(8, true), fm = /* @__PURE__ */ new Map(), am2 = /* @__PURE__ */ new Map();
-        const H2 = Math.ceil((10 + 2 * (n40 + n20 + na2)) / W5), id4 = (k) => dv2.getUint16(10 + k * 2, true);
-        for (let i = 0; i < n40; i++) fm.set(id4(i), 2 * W5 * (H2 + NC * i));
-        const c02 = H2 + NC * n40;
-        for (let i = 0; i < n20; i++) fm.set(id4(n40 + i), 2 * (W5 * (c02 + 20 * (i >> 1)) + 20 * (i & 1)) + 1);
+        const H3 = Math.ceil((10 + 2 * (n40 + n20 + na2)) / W6), id4 = (k) => dv2.getUint16(10 + k * 2, true);
+        for (let i = 0; i < n40; i++) fm.set(id4(i), 2 * W6 * (H3 + NC * i));
+        const c02 = H3 + NC * n40;
+        for (let i = 0; i < n20; i++) fm.set(id4(n40 + i), 2 * (W6 * (c02 + 20 * (i >> 1)) + 20 * (i & 1)) + 1);
         const a02 = c02 + 20 * (n20 + 1 >> 1);
-        for (let i = 0; i < na2; i++) am2.set(id4(n40 + n20 + i), W5 * (a02 + NA * i));
+        for (let i = 0; i < na2; i++) am2.set(id4(n40 + n20 + i), W6 * (a02 + NA * i));
         this.tiles.set(rk, { u8, fm, am: am2, used: this.t });
         if (this.tiles.size > 30) {
           let old = -1, ot = Infinity;
@@ -103778,9 +107249,9 @@ void main() {
         for (const r of this.regions.values()) if (r.pts) r.pts.visible = false;
         return;
       }
-      const H2 = g.scenePixels?.height || g.renderer.domElement.height;
-      this.U.uScale.value = H2 / (2 * Math.tan(g.camera.fov * Math.PI / 360));
-      this.U.uMinPx.value = Math.max(1.6, H2 * 16e-4);
+      const H3 = g.scenePixels?.height || g.renderer.domElement.height;
+      this.U.uScale.value = H3 / (2 * Math.tan(g.camera.fov * Math.PI / 360));
+      this.U.uMinPx.value = Math.max(1.6, H3 * 16e-4);
       g.U.uGlowK.value = GLOW_CAL * 0.55 * 0.193 * Math.PI * this.U.uMinPx.value * this.U.uMinPx.value / 4;
       this.U.uSkyFar.value = g.skyline && g.skyline.ready ? g.quality.skyFar : 0;
       const cm2 = g.camMap;
@@ -104091,7 +107562,7 @@ void main() {
   };
 
   // src/littoral_armour.js
-  var W3 = 32;
+  var W4 = 32;
   function armourPatches(t) {
     const g = t.mesh.geometry;
     const [x2, y2] = uncyl(t.center, []), idx = g.index.array;
@@ -104103,11 +107574,11 @@ void main() {
       const a2 = v2 * 3, b3 = idx[i + 1] * 3, c3 = idx[i + 2] * 3;
       if (Math.max(p[a2 + 1], p[b3 + 1], p[c3 + 1]) < -0.51) continue;
       if (Math.abs((p[b3] - p[a2]) * (p[c3 + 2] - p[a2 + 2]) - (p[b3 + 2] - p[a2 + 2]) * (p[c3] - p[a2])) < 3e-3) continue;
-      const u = Math.floor((p[a2] + p[b3] + p[c3]) / (3 * W3)), d2 = Math.floor(-(p[a2 + 2] + p[b3 + 2] + p[c3 + 2]) / (3 * W3));
+      const u = Math.floor((p[a2] + p[b3] + p[c3]) / (3 * W4)), d2 = Math.floor(-(p[a2 + 2] + p[b3 + 2] + p[c3 + 2]) / (3 * W4));
       const key8 = u + 2048 * d2;
       let patch2 = patches3.get(key8);
       if (!patch2) {
-        const cx2 = x2 + W3 * (u + 0.5), cy2 = y2 + W3 * (d2 + 0.5);
+        const cx2 = x2 + W4 * (u + 0.5), cy2 = y2 + W4 * (d2 + 0.5);
         patch2 = { parent: t, idx: [], x: cx2, y: cy2, pos: cyl(cx2, cy2, 0, []), cx: x2, cy: y2, detail: false, armour: true };
         patches3.set(key8, patch2);
       }
@@ -104133,16 +107604,16 @@ void main() {
       for (let j = 0; j < n6; j++) {
         const f3 = Math.sqrt((j + start2) / n6), h = (skew + j * 0.61803399) % 1;
         const l = f3 * h, k = f3 - l;
-        const X6 = cx2 + p[a2] + u * l + r * k, up9 = R - p[a2 + 1] - v2 * l - q * k, z = p[a2 + 2] + s31 * l + t * k;
-        const H2 = R - Math.hypot(up9, z);
-        if (H2 < -0.48) continue;
-        const Y6 = cy2 + R * Math.atan2(-z, up9), rnd = stream(seed2 + Math.imul(j, 193883));
+        const X6 = cx2 + p[a2] + u * l + r * k, up10 = R - p[a2 + 1] - v2 * l - q * k, z = p[a2 + 2] + s31 * l + t * k;
+        const H3 = R - Math.hypot(up10, z);
+        if (H3 < -0.48) continue;
+        const Y6 = cy2 + R * Math.atan2(-z, up10), rnd = stream(seed2 + Math.imul(j, 193883));
         const rx2 = (0.374 + 0.431 * rnd()) * size4, ry2 = rx2 * (0.529 + 0.399 * rnd()), rz = rx2 * (0.476 + 0.388 * rnd());
         if (close.some((site3) => (X6 - site3.x) ** 2 + (Y6 - site3.y) ** 2 < (site3.r0 + rx2 + 0.13) ** 2)) continue;
         const ground = world2.groundH(X6, Y6), info = world2.g;
-        if (ground > H2 + rz || info.glass || info.edge < 1.33 + 1.27 * rx2 || info.deck > -100) continue;
+        if (ground > H3 + rz || info.glass || info.edge < 1.33 + 1.27 * rx2 || info.deck > -100) continue;
         const turn3 = rnd() * Math.PI * 2, slope = (rnd() - 0.5) * 0.74;
-        const height2 = H2 + (0.129 - 0.435 * rnd()) * rz;
+        const height2 = H3 + (0.129 - 0.435 * rnd()) * rz;
         batch5.add(seed2 + id4++, X6, Y6, height2, turn3, rx2, ry2, rz, slope, 0.025 + 0.77 * rnd(), 0.09 + 0.47 * rnd());
         if (batch5.count >= 630) return batch5.geometry();
       }
@@ -104305,8 +107776,8 @@ void main(){
   );
 
   // src/littoral_reefs.js
-  var W4 = 96;
-  var cell5 = (x2, y2) => Math.floor(x2 / W4) + Math.floor(y2 / W4) * 4096;
+  var W5 = 96;
+  var cell5 = (x2, y2) => Math.floor(x2 / W5) + Math.floor(y2 / W5) * 4096;
   function axes2(world2, x2, y2, tx2, ty2) {
     const d2 = world2.sdfAt(x2, y2);
     if (d2 > 22) return null;
@@ -104320,7 +107791,7 @@ void main(){
     return [x2 - r * u, y2 - r * v2, u, v2, false];
   }
   function buildRocks(shore, world2, key8, detail) {
-    const x02 = key8 % 4096 * W4, y02 = Math.floor(key8 / 4096) * W4, x2 = x02 + W4 / 2, y2 = y02 + W4 / 2;
+    const x02 = key8 % 4096 * W5, y02 = Math.floor(key8 / 4096) * W5, x2 = x02 + W5 / 2, y2 = y02 + W5 / 2;
     const group = new StoneBatch(x2, y2), close = lightStations.filter((p) => Math.abs(p.x - x2) < 102 && Math.abs(p.y - y2) < 102);
     const limit5 = detail ? 820 : 513;
     const { next, kind, xy: xy3 } = shore;
@@ -104478,8 +107949,8 @@ void main(){
         if ((t.x - x2) ** 2 + (t.y - y2) ** 2 + h * h > max2 * max2 || !t.region && this.game.world.regionAt(t.x, t.y)?.ground) this.retire(t);
       }
       if (!active || h > r) return;
-      for (let i = Math.floor((x2 - r) / W4); i <= Math.floor((x2 + r) / W4); i++) for (let j = Math.floor((y2 - r) / W4); j <= Math.floor((y2 + r) / W4); j++) {
-        const cx2 = (i + 0.5) * W4, cy2 = (j + 0.5) * W4, key8 = cell5(cx2, cy2);
+      for (let i = Math.floor((x2 - r) / W5); i <= Math.floor((x2 + r) / W5); i++) for (let j = Math.floor((y2 - r) / W5); j <= Math.floor((y2 + r) / W5); j++) {
+        const cx2 = (i + 0.5) * W5, cy2 = (j + 0.5) * W5, key8 = cell5(cx2, cy2);
         const distance = Math.hypot(cx2 - x2, cy2 - y2, h);
         if (distance > r || !this.shore.heads.has(key8)) continue;
         let major = false, chips = false;
@@ -104572,7 +108043,7 @@ void main(){
 
   // src/littoral.js
   var cell6 = 96;
-  var reach2 = 34;
+  var reach3 = 34;
   var cellKey = (x2, y2) => x2 + y2 * 4096;
   var malformed2 = () => {
     throw new Error("Invalid ESI1 shore data");
@@ -104586,7 +108057,7 @@ void main(){
     const xy3 = new Float32Array(4 * count), kind = new Uint8Array(count), next = new Int32Array(count);
     const heads = /* @__PURE__ */ new Map();
     let i = 12, idx = 0, x2 = 0, y2 = 0;
-    const read2 = () => {
+    const read3 = () => {
       let v2 = 0;
       for (let s31 = 0; s31 <= 21; s31 += 7) {
         if (i >= data.length) malformed2();
@@ -104597,11 +108068,11 @@ void main(){
       malformed2();
     };
     const delta = () => {
-      const v2 = read2();
+      const v2 = read3();
       return v2 >>> 1 ^ -(v2 & 1);
     };
     for (let l = 0; l < lines2; l++) {
-      const n6 = read2(), edges = n6 >>> 3, k = n6 & 7;
+      const n6 = read3(), edges = n6 >>> 3, k = n6 & 7;
       if (!edges || k > 4 || idx + edges > count) malformed2();
       x2 += delta();
       y2 += delta();
@@ -104651,7 +108122,7 @@ void main(){
       if (x02 + size4 < 187400 || x02 > 310800 || y02 + size4 < 3100 || y02 > 183900) return null;
       const stride8 = N5 + 1, n6 = stride8 * stride8, step8 = size4 / N5;
       let ds2 = null, nonzero = false;
-      const pad3 = reach2 + 2 * step8;
+      const pad3 = reach3 + 2 * step8;
       this.each(x02 - pad3, y02 - pad3, x02 + size4 + pad3, y02 + size4 + pad3, (id4, k, x2, y2, dx3, dy3) => {
         x2 -= x02;
         y2 -= y02;
@@ -104660,7 +108131,7 @@ void main(){
         const ya2 = Math.max(0, Math.ceil((y2 + Math.min(0, dy3) - pad3) / step8));
         const yb = Math.min(N5, Math.floor((y2 + Math.max(0, dy3) + pad3) / step8));
         const inv = 1 / (dx3 * dx3 + dy3 * dy3);
-        if (!ds2) ds2 = new Float32Array(n6 * 5).fill(reach2 * reach2);
+        if (!ds2) ds2 = new Float32Array(n6 * 5).fill(reach3 * reach3);
         for (let j = ya2; j <= yb; j++) {
           const stop2 = j * stride8 + xb;
           for (let i = j * stride8 + xa2; i <= stop2; i++) {
@@ -104679,14 +108150,14 @@ void main(){
       for (let i = 0; i < n6; i++) {
         const j = i * 5;
         const nearest2 = Math.sqrt(Math.min(ds2[j], ds2[j + 1], ds2[j + 2], ds2[j + 3], ds2[j + 4]));
-        if (nearest2 >= reach2) continue;
+        if (nearest2 >= reach3) continue;
         const edge9 = nearest2 + 6;
         let sum = 0;
         for (let k = 0; k < 5; k++) sum += Math.max(0, edge9 - Math.sqrt(ds2[j + k]));
         for (let k = 1; k <= 4; k++) {
           const d2 = Math.sqrt(ds2[j + k]);
           const weight3 = Math.max(0, edge9 - d2) / sum;
-          out[i * 4 + k - 1] = Math.round(255 * weight3 * (1 - smoothstep(k === 4 ? 14 : 9, k === 2 ? 22 : reach2, d2)));
+          out[i * 4 + k - 1] = Math.round(255 * weight3 * (1 - smoothstep(k === 4 ? 14 : 9, k === 2 ? 22 : reach3, d2)));
         }
       }
       const copy2 = (a2, b3) => out.copyWithin(a2 * 4, b3 * 4, b3 * 4 + 4);
@@ -104835,13 +108306,13 @@ void main(){
 
   // src/beacon_model.js
   var pi3 = Math.PI;
-  var tau16 = 2 * pi3;
+  var tau20 = 2 * pi3;
   var deg4 = pi3 / 180;
   var iron8 = 2632493;
   var black13 = 1580064;
   var grey5 = 5527126;
   var lead2 = 5659741;
-  var paint6 = 15526365;
+  var paint7 = 15526365;
   var cream4 = 16315622;
   var blue8 = 3560293;
   var red8 = 11348002;
@@ -104865,12 +108336,12 @@ void main(){
   var SLAT = 12;
   var SLATE = 13;
   var materials2 = {
-    masonry: [JOINT3, paint6],
+    masonry: [JOINT3, paint7],
     granite: [STONE4, stone2],
-    white: [PAINT5, paint6],
+    white: [PAINT5, paint7],
     brick: [BRICK2, brick],
-    boards: [WOOD2, paint6],
-    iron: [PLATE3, paint6],
+    boards: [WOOD2, paint7],
+    iron: [PLATE3, paint7],
     red: [PLATE3, red8]
   };
   var point6 = (a2, r, z, t = 0) => [r * Math.cos(a2) - t * Math.sin(a2), r * Math.sin(a2) + t * Math.cos(a2), z];
@@ -104881,7 +108352,7 @@ void main(){
     return p;
   }
   function drum(m2, n6, a2, z02, r02, z1, r1, tint, kind = METAL2, shade3 = 1, smooth8 = n6 > 16) {
-    const step8 = tau16 / n6, r = Math.max(1e-3, r02, r1), span11 = step8 * r;
+    const step8 = tau20 / n6, r = Math.max(1e-3, r02, r1), span11 = step8 * r;
     const slope = Math.atan2(r02 - r1, z1 - z02), s31 = Math.sin(slope), c3 = Math.cos(slope);
     for (let i = 0; i < n6; i++) {
       const u = a2 + (i - 0.5) * step8, v2 = u + step8, start2 = m2.normal.length;
@@ -104918,16 +108389,16 @@ void main(){
     drum(m2, n6, a2, z, r, z + h, r, tint);
   }
   function rail(m2, z, r, n6, a2, colour = iron8, height2 = 0.94, rows7 = 3) {
-    const at6 = (i, h) => point6(a2 + tau16 * i / n6, r, z + h);
+    const at8 = (i, h) => point6(a2 + tau20 * i / n6, r, z + h);
     for (let i = 0; i < n6; i++) {
-      m2.beam(at6(i, -0.012), at6(i, height2 + 0.038), 0.027, colour, METAL2, 5, 0.021);
-      m2.beam(at6(i, 4e-3), at6(i, 0.114), 0.046, black13, METAL2, 5, 0.038);
-      for (let k = 1; k <= rows7; k++) m2.beam(at6(i, height2 * k / rows7), at6(i + 1, height2 * k / rows7), k === rows7 ? 0.028 : 0.016, colour, METAL2, 5);
+      m2.beam(at8(i, -0.012), at8(i, height2 + 0.038), 0.027, colour, METAL2, 5, 0.021);
+      m2.beam(at8(i, 4e-3), at8(i, 0.114), 0.046, black13, METAL2, 5, 0.038);
+      for (let k = 1; k <= rows7; k++) m2.beam(at8(i, height2 * k / rows7), at8(i + 1, height2 * k / rows7), k === rows7 ? 0.028 : 0.016, colour, METAL2, 5);
     }
   }
   function brackets(m2, a2, z, n6, ri2, ro2, tone2, massive) {
     for (let i = 0; i < n6; i++) {
-      const w = tangent(a2 + i * tau16 / n6, ri2), t = ro2 - ri2;
+      const w = tangent(a2 + i * tau20 / n6, ri2), t = ro2 - ri2;
       if (massive) {
         const outline3 = [[-0.2, -1.02], [0.14, -1.02], [t * 0.45, -0.62], [t * 0.59, -0.4], [t - 0.08, -0.27], [t - 0.08, 0], [-0.2, 0]];
         const side4 = (x2) => outline3.map(([d2, h]) => w.p(x2, z + h, d2));
@@ -104947,15 +108418,15 @@ void main(){
     const ring = (t, d2) => w.p(Math.cos(t) * r, z + Math.sin(t) * r, d2);
     const n6 = 14;
     for (let i = 0; i < n6; i++) {
-      const a2 = tau16 * i / n6, b3 = tau16 * (i + 1) / n6;
+      const a2 = tau20 * i / n6, b3 = tau20 * (i + 1) / n6;
       m2.face([ring(a2, -0.043), ring(b3, -0.043), ring(b3, 0.095), ring(a2, 0.095)], METAL2, frame5);
       m2.beam(ring(a2, 0.095), ring(b3, 0.095), 0.029, frame5, METAL2, 4);
     }
-    m2.face(Array.from({ length: n6 }, (_, i) => ring(i * tau16 / n6, 0.069)), PANE, blue8);
+    m2.face(Array.from({ length: n6 }, (_, i) => ring(i * tau20 / n6, 0.069)), PANE, blue8);
     m2.beam(w.p(0, z - r, 0.087), w.p(0, z + r, 0.087), 0.012, frame5, METAL2, 4);
   }
-  function sash(m2, w, x2, z, W5, H2, trim4 = cream4, slim = false) {
-    const l = x2 - W5 * 0.5, r = x2 + W5 * 0.5, t = z + H2, reveal = slim ? 0.066 : 0.135, k = slim ? 0.052 : 0.083;
+  function sash(m2, w, x2, z, W6, H3, trim4 = cream4, slim = false) {
+    const l = x2 - W6 * 0.5, r = x2 + W6 * 0.5, t = z + H3, reveal = slim ? 0.066 : 0.135, k = slim ? 0.052 : 0.083;
     const block2 = (a2, b3, c3, d2, front5, tint = trim4, back2 = -0.09) => m2.block(w, a2, b3, c3, d2, back2, front5, tint, METAL2);
     m2.panel(w, l - k, r + k, z - k, t + k, 0.027, METAL2, black13);
     m2.panel(w, l + 0.02, r - 0.02, z + 0.02, t - 0.02, 0.04, PANE, blue8);
@@ -104964,12 +108435,12 @@ void main(){
     block2(l - k, r + k, t - 0.018, t + k, reveal);
     block2(l - k - 0.042, r + k + 0.042, t + k, t + k + 0.053, reveal + 0.047);
     block2(l - k - 0.027, r + k + 0.027, z - k - 0.024, z + 0.028, reveal + 0.067);
-    block2(l, r, z + H2 * 0.48, z + H2 * 0.525, 0.083, trim4, 0.035);
+    block2(l, r, z + H3 * 0.48, z + H3 * 0.525, 0.083, trim4, 0.035);
     for (let j = 1; j < (slim ? 3 : 2); j++) {
-      const u = l + j * W5 / (slim ? 3 : 2);
+      const u = l + j * W6 / (slim ? 3 : 2);
       block2(u - 0.011, u + 0.011, z, t, 0.068, trim4, 0.034);
     }
-    if (slim || H2 > 1.3) for (const j of [0.25, 0.75]) block2(l, r, z + j * H2 - 0.01, z + j * H2 + 0.01, 0.066, trim4, 0.034);
+    if (slim || H3 > 1.3) for (const j of [0.25, 0.75]) block2(l, r, z + j * H3 - 0.01, z + j * H3 + 0.01, 0.066, trim4, 0.034);
   }
   function doorway2(m2, w, x2, z, door2 = iron8, trim4 = cream4) {
     const t = z + 2.02;
@@ -104986,8 +108457,8 @@ void main(){
     m2.block(w, x2 - 0.6, x2 + 0.6, z - 0.154, z + 0.034, -0.14, 0.248, stone2, STONE4);
     m2.oval(w.p(0.376, z + 0.97, 0.173), [0.052, 0.046, 0.052], 11570776, METAL2, 8, 4);
   }
-  function gable(m2, w, W5, z, bottom2, pitch2, back2, front5, wallColour, kind, roof2, trim4 = cream4) {
-    const half4 = W5 * 0.5, peak2 = z + pitch2;
+  function gable(m2, w, W6, z, bottom2, pitch2, back2, front5, wallColour, kind, roof2, trim4 = cream4) {
+    const half4 = W6 * 0.5, peak2 = z + pitch2;
     m2.block(w, -half4, half4, bottom2, z, back2, front5, wallColour, kind);
     for (const d2 of [front5, back2]) {
       m2.face(
@@ -105022,13 +108493,13 @@ void main(){
     };
     const w = face4(0, 0, a2), left2 = -3.54, right2 = 4.32, back2 = -5.01, front5 = 1.96, top5 = 3.94;
     m2.block(w, left2, right2, -3, 1.15, back2, front5, 9077623, STONE4);
-    m2.block(w, left2, right2, 0.82, top5, back2, front5, paint6, PAINT5);
+    m2.block(w, left2, right2, 0.82, top5, back2, front5, paint7, PAINT5);
     m2.block(w, left2 - 0.09, right2 + 0.09, top5 - 0.19, top5, back2 - 0.09, front5 + 0.09, cream4, METAL2);
     const ridge = -1.52, h = 6.64;
     m2.face(
       [w.p(right2, top5, back2), w.p(right2, h, ridge), w.p(right2, top5, front5)],
       PAINT5,
-      paint6,
+      paint7,
       [[back2, top5], [ridge, h], [front5, top5]]
     );
     const lo3 = w.p(-0.16, h, ridge), hi3 = w.p(4.61, h, ridge);
@@ -105036,7 +108507,7 @@ void main(){
     for (const D of [back2 - 0.29, front5 + 0.29]) {
       const l = w.p(-3.89, top5 - 0.08, D), r = w.p(4.61, top5 - 0.08, D);
       m2.face([l, lo3, hi3, r], SLATE, slate2, [[0, 0], [3.73, 4.65], [8.5, 4.65], [8.5, 0]]);
-      m2.beam(l, r, 0.095, paint6, METAL2, 4);
+      m2.beam(l, r, 0.095, paint7, METAL2, 4);
       m2.beam(r, hi3, 0.084, cream4, METAL2, 4);
       m2.beam(l, lo3, 0.057, lead2, METAL2, 6);
     }
@@ -105070,14 +108541,14 @@ void main(){
     const length5 = s31.gay ? 3.63 : s31.capeann ? 4.15 : s31.boston ? 4.12 : s31.nauset ? 1.8 : s31.sister ? 1.42 : 1.86;
     const width4 = s31.capeann ? 3.25 : s31.boston ? 4.63 : s31.gay ? 2.14 : s31.sister ? 2.21 : 2.06;
     const door2 = s31.nauset || s31.capeann ? red8 : s31.gay ? 6501162 : iron8;
-    gable(m2, w, width4, s31.boston ? 2.96 : 2.61, -1.24, s31.boston ? 1.84 : 0.83, -0.94, length5, s31.capeann || s31.gay ? brick : paint6, s31.boston ? PAINT5 : s31.capeann || s31.gay ? BRICK2 : WOOD2, s31.nauset || s31.skin === "iron" ? 9977911 : slate2);
+    gable(m2, w, width4, s31.boston ? 2.96 : 2.61, -1.24, s31.boston ? 1.84 : 0.83, -0.94, length5, s31.capeann || s31.gay ? brick : paint7, s31.boston ? PAINT5 : s31.capeann || s31.gay ? BRICK2 : WOOD2, s31.nauset || s31.skin === "iron" ? 9977911 : slate2);
     const outer2 = tangent(a2, r + length5);
     doorway2(m2, outer2, 0, s31.boston ? 0.66 : 0.18, door2);
     if (s31.boston) {
       littleBrewster(m2);
       for (let j = 0; j < 4; j++) m2.block(outer2, -0.8, 0.8, -0.5, 0.64 - j * 0.16, 0.08 + j * 0.29, 0.37 + j * 0.29, stone2, STONE4);
       m2.panel(outer2, -0.24, 0.24, 3.07, 3.61, 0.045, METAL2, black13);
-      for (let k = 0; k < 6; k++) m2.block(outer2, -0.267, 0.267, 3.08 + k * 0.09, 3.11 + k * 0.09, 0.04, 0.105, paint6, METAL2);
+      for (let k = 0; k < 6; k++) m2.block(outer2, -0.267, 0.267, 3.08 + k * 0.09, 3.11 + k * 0.09, 0.04, 0.105, paint7, METAL2);
     }
     m2.block(w, -0.8, 0.8, -0.65, 0.102, length5 + 0.02, length5 + 0.46, stone2, STONE4);
     if (s31.gay) {
@@ -105115,7 +108586,7 @@ void main(){
     drum(m2, n6, a2, z, r * 1.006, sill3, r * 1.006, c3, PLATE3);
     flange(m2, sill3 - 0.11, r * 1.044, 0.12, black13, n6, a2, r * 0.96);
     for (let i = 0; i < n6; i++) {
-      const f3 = a2 + tau16 * i / n6, w = tangent(f3, r * Math.cos(pi3 / n6)), half4 = r * Math.sin(pi3 / n6);
+      const f3 = a2 + tau20 * i / n6, w = tangent(f3, r * Math.cos(pi3 / n6)), half4 = r * Math.sin(pi3 / n6);
       m2.beam(w.p(-half4, sill3 - 0.12, 0), w.p(-half4, head2 + 0.065, 0), 0.037, c3, METAL2, 5);
       m2.face(
         [w.p(-half4, sill3, 0), w.p(half4, sill3, 0), w.p(half4, head2, 0), w.p(-half4, head2, 0)],
@@ -105145,8 +108616,8 @@ void main(){
       const [b3, x2] = sections[j - 1], [d2, y2] = sections[j];
       drum(m2, n6 * 2, a2, eave + b3 * h, x2 * r, eave + d2 * h, y2 * r, tints, ROOF3);
       for (let i = 0; i < n6; i++) {
-        const at6 = a2 + (i + 0.5) * tau16 / n6;
-        m2.beam(point6(at6, x2 * r, eave + b3 * h + 0.014), point6(at6, y2 * r, eave + d2 * h + 0.014), 0.013, lead2, METAL2, 4);
+        const at8 = a2 + (i + 0.5) * tau20 / n6;
+        m2.beam(point6(at8, x2 * r, eave + b3 * h + 0.014), point6(at8, y2 * r, eave + d2 * h + 0.014), 0.013, lead2, METAL2, 4);
       }
     }
     flange(m2, crest - 0.02, r * 0.18, 0.125, iron8, 16, a2);
@@ -105166,16 +108637,16 @@ void main(){
     const { h, r1: r } = s31, shaft3 = r * (s31.square ? Math.SQRT2 : s31.octagon ? 1.082 : 1);
     const wide = s31.twin ? 1.05 : 0.72, R2 = shaft3 + wide;
     const corners2 = s31.square ? 4 : s31.octagon ? 8 : 32;
-    const white12 = s31.skin === "white" || s31.skin === "masonry", colour = white12 ? paint6 : iron8;
+    const white13 = s31.skin === "white" || s31.skin === "masonry", colour = white13 ? paint7 : iron8;
     if (s31.dark) {
       flange(m2, h - 0.16, shaft3 + 0.19, 0.16, iron8, corners2, a2);
       drum(m2, n6, a2, h, shaft3 + 0.14, h + 0.15, shaft3 + 0.11, black13);
       drum(m2, n6, a2, h + 0.15, shaft3 + 0.11, h + 0.16, 0.02, black13, ROOF3);
       return;
     }
-    if (s31.twin || white12 || s31.gay) {
+    if (s31.twin || white13 || s31.gay) {
       const k = s31.skin === "granite" ? STONE4 : s31.gay ? BRICK2 : PAINT5;
-      const tint = s31.skin === "granite" ? stone2 : s31.gay ? brick : paint6;
+      const tint = s31.skin === "granite" ? stone2 : s31.gay ? brick : paint7;
       drum(m2, n6, a2, h - 0.51, shaft3 + 0.024, h - 0.18, R2 - 0.13, tint, k);
       drum(m2, n6, a2, h - 0.18, R2 - 0.13, h, R2 - 0.12, tint, k);
       drum(m2, n6, a2, h - 0.145, R2 - 0.071, h - 0.052, R2 - 0.071, colour);
@@ -105187,7 +108658,7 @@ void main(){
     if (s31.twin) {
       const dh = s31.capeann ? 1.95 : s31.highland ? 1.79 : 1.72;
       const rr2 = Math.min(r - 0.059, s31.lantern + 0.49);
-      const tint = s31.highland ? paint6 : s31.capeann ? stone2 : iron8;
+      const tint = s31.highland ? paint7 : s31.capeann ? stone2 : iron8;
       drum(m2, 32, a2, z, rr2 + 0.044, z + dh, rr2, tint, s31.capeann ? STONE4 : PLATE3);
       for (let i = 0; i < 8; i++) {
         const w = tangent(a2 + i * pi3 / 4, rr2 + 0.031);
@@ -105207,8 +108678,8 @@ void main(){
   }
   function highlandHouse(m2, a2) {
     const w = tangent(a2, 0);
-    const local = (east10, north10, yaw = 0) => {
-      const o = w.p(-east10, 0, north10), wall3 = tangent(a2 + yaw, 0), p = wall3.p;
+    const local = (east11, north10, yaw = 0) => {
+      const o = w.p(-east11, 0, north10), wall3 = tangent(a2 + yaw, 0), p = wall3.p;
       wall3.p = (x2, z, d2 = 0) => {
         const q = p(x2, z, d2);
         return [q[0] + o[0], q[1] + o[1], z];
@@ -105217,7 +108688,7 @@ void main(){
     };
     const side4 = (x2, d2, sgn) => local(-x2, d2, sgn * pi3 / 2);
     gable(m2, local(-0.28, 0), 5.56, 3.04, -2.9, 1.07, 1.51, 7.88, 13748152, SHAKE, 6840923);
-    gable(m2, local(-0.19, 0), 2.97, 2.69, -2.9, 0.79, 7.25, 12.5, paint6, WOOD2, slate2);
+    gable(m2, local(-0.19, 0), 2.97, 2.69, -2.9, 0.79, 7.25, 12.5, paint7, WOOD2, slate2);
     gable(m2, local(0.11, 0), 8, 5.16, -3.1, 3.04, 11.97, 20.98, 12366241, SHAKE, 5459787);
     gable(m2, local(-1.02, 0), 6.07, 3.21, -3.1, 2.48, 20.6, 26.14, 12366241, SHAKE, 5656652);
     for (const s31 of [-1, 1]) {
@@ -105244,7 +108715,7 @@ void main(){
   }
   function marblehead(m2, s31, a2) {
     const steel6 = 5849656, n6 = 7;
-    const pt = (i, j) => point6(a2 + tau16 * i / 4, s31.r0 + (s31.r1 - s31.r0) * j / n6, 0.39 + (s31.h - 0.39) * j / n6);
+    const pt = (i, j) => point6(a2 + tau20 * i / 4, s31.r0 + (s31.r1 - s31.r0) * j / n6, 0.39 + (s31.h - 0.39) * j / n6);
     drum(m2, 20, a2, -0.68, 1.01, s31.h, 0.91, steel6, PLATE3);
     for (let i = 0; i < 4; i++) {
       const f3 = pt(i, 0);
@@ -105257,7 +108728,7 @@ void main(){
         m2.beam(pt(i, j + 1), pt(i + 1, j), 0.035, steel6, METAL2, 5);
         m2.oval(pt(i, j + 1), [0.19, 0.19, 0.17], steel6, METAL2, 6, 4);
       }
-      m2.beam(pt(i, n6 - 0.66), point6(a2 + tau16 * i / 4, s31.r1 + 0.6, s31.h), 0.082, iron8, METAL2, 5);
+      m2.beam(pt(i, n6 - 0.66), point6(a2 + tau20 * i / 4, s31.r1 + 0.6, s31.h), 0.082, iron8, METAL2, 5);
     }
     doorway2(m2, tangent(a2, 1.02), 0, 0.23, iron8, grey5);
     for (let j = 1; j < n6; j++) port2(m2, tangent(a2 + pi3 * (j % 2), 0.98), j * s31.h / n6, 0.164, lead2);
@@ -105280,7 +108751,7 @@ void main(){
     if (s31.brant) {
       const w = tangent(a2, 0);
       for (let i = 0; i < 10; i++) {
-        const p = point6(i * tau16 / 10, 2.55, 0.92);
+        const p = point6(i * tau20 / 10, 2.55, 0.92);
         m2.beam([p[0], p[1], -2], p, 0.164, oak, WOOD2, 8);
       }
       m2.block(w, -3.13, 3.13, 0.73, 0.98, -3.12, 3.14, oak, WOOD2);
@@ -105304,15 +108775,15 @@ void main(){
       lo3 = hi3;
     };
     if (s31.nauset) {
-      belt(5.42, paint6);
+      belt(5.42, paint7);
       belt(h, red8);
     } else if (s31.sankaty) {
-      belt(5.61, paint6);
+      belt(5.61, paint7);
       belt(11.12, 12071459);
-      belt(h, paint6);
+      belt(h, paint7);
     } else if (s31.scituate) {
-      belt(7.27, paint6);
-      belt(h, paint6, PAINT5);
+      belt(7.27, paint7);
+      belt(h, paint7, PAINT5);
       flange(m2, 7.24, radius5(7.28) * factor + 0.087, 0.123, cream4, n6, a2, radius5(7.28) - 0.17);
     } else belt(h, s31.gammon ? stone2 : tint);
     const plated = kind === PLATE3;
@@ -105340,7 +108811,7 @@ void main(){
     } else if (s31.highland) highlandHouse(m2, a2);
     else if (s31.scituate) {
       const w = tangent(a2, 0);
-      gable(m2, w, 2.38, 2.49, -2, 0.66, 1.41, 8.4, paint6, WOOD2, slate2);
+      gable(m2, w, 2.38, 2.49, -2, 0.66, 1.41, 8.4, paint7, WOOD2, slate2);
       for (const side4 of [-1, 1]) {
         const r = w.p(1.19 * side4, 0, 4.41);
         const f3 = tangent(a2 + side4 * pi3 / 2, 0), p = f3.p;
@@ -105366,7 +108837,7 @@ void main(){
     }
     if (s31.portholes) {
       const number = s31.nauset || s31.chatham ? 3 : 4;
-      for (let i = 0; i < number; i++) port2(m2, tangent(a2 + tau16 * i / number, radius5), z + (h - z) * 0.816, 0.176, s31.nauset ? red8 : cream4);
+      for (let i = 0; i < number; i++) port2(m2, tangent(a2 + tau20 * i / number, radius5), z + (h - z) * 0.816, 0.176, s31.nauset ? red8 : cream4);
     }
   }
   function beaconGeometry(site3) {
@@ -105594,9 +109065,9 @@ void main(){
     }
     const idx = geo.index.array;
     let j = 0, from = 0;
-    for (const { at: at6, n: n6 } of parts.sort((a2, b3) => a2.at - b3.at)) {
-      for (let k = from; k < at6 / 3; k++) idx[j++] = k;
-      from = (at6 + n6) / 3;
+    for (const { at: at8, n: n6 } of parts.sort((a2, b3) => a2.at - b3.at)) {
+      for (let k = from; k < at8 / 3; k++) idx[j++] = k;
+      from = (at8 + n6) / 3;
     }
     for (let k = from; k < vertices; k++) idx[j++] = k;
     geo.setDrawRange(0, j);
@@ -105865,16 +109336,16 @@ void main() {
         };
       });
       const T = [], Gl2 = [];
-      const paint7 = d2.paint || {};
+      const paint8 = d2.paint || {};
       for (const t of d2.towers) {
         const L02 = t.light >= 0 ? lights[t.light] : null;
         const gh = w.groundH(t.x, t.y, false), wet = w.g.water, lev = w.levelAt(t.x, t.y);
         const base3 = wet ? lev - 0.5 : gh - 0.3;
         let top5 = t.h ? base3 + 0.5 + t.h : L02 ? L02.fz + 1.9 : base3 + 12;
         top5 = Math.max(top5, base3 + 5);
-        const H2 = top5 - base3, frameLook = t.taper < 0.5;
-        const glassH = Math.min(2.2, H2 * 0.12), roofH = glassH * 0.55, gallery2 = top5 - glassH - roofH;
-        const r02 = frameLook ? Math.min(Math.max(0.07 * H2, 0.9), 2.6) : Math.min(Math.max(0.13 * H2, 1.5), 4.6);
+        const H3 = top5 - base3, frameLook = t.taper < 0.5;
+        const glassH = Math.min(2.2, H3 * 0.12), roofH = glassH * 0.55, gallery2 = top5 - glassH - roofH;
+        const r02 = frameLook ? Math.min(Math.max(0.07 * H3, 0.9), 2.6) : Math.min(Math.max(0.13 * H3, 1.5), 4.6);
         const r1 = r02 * t.taper;
         let z02 = base3;
         frame(t.y, e2, n6, u);
@@ -105908,9 +109379,9 @@ void main() {
           }
         };
         const body3 = { pos: [], nor: [], col: [] }, glass5 = { pos: [], nor: [], col: [] };
-        const pc2 = (k) => paint7[k] || [0.88, 0.88, 0.85];
+        const pc2 = (k) => paint8[k] || [0.88, 0.88, 0.85];
         if (t.pier) {
-          const ph2 = Math.max(3, 0.3 * H2);
+          const ph2 = Math.max(3, 0.3 * H3);
           frustum(body3, 20, base3 - 3, r02 * 1.7, base3 + ph2, r02 * 1.6, pc2(t.pier), 0);
           frustum(body3, 20, base3 + ph2, r02 * 1.6, base3 + ph2 + 0.4, r02 * 1.6, pc2(t.pier), 0.01);
           z02 = base3 + ph2;
@@ -106084,9 +109555,9 @@ void main() {
       const g = this.game, sky = g.sky, t = g.time, cam = g.camera, col = this.colArr;
       const now2 = performance.now() / 1e3, dt2 = Math.min(0.5, now2 - (this.onT || now2));
       this.onT = now2;
-      const H2 = g.scenePixels?.height || g.renderer.domElement.height;
-      this.PU.uScale.value = H2 / (2 * Math.tan(cam.fov * Math.PI / 360));
-      this.PU.uMinPx.value = Math.max(3, H2 * 6e-3);
+      const H3 = g.scenePixels?.height || g.renderer.domElement.height;
+      this.PU.uScale.value = H3 / (2 * Math.tan(cam.fov * Math.PI / 360));
+      this.PU.uMinPx.value = Math.max(3, H3 * 6e-3);
       const anyNight = sky.isNight || sky.dayness < 0.5;
       let nb = 0;
       const B3 = this.beams;
@@ -106101,8 +109572,8 @@ void main() {
         }
         let s31 = t + L2.phase;
         if (L2.rot) {
-          const at6 = L2.dayPos || L2.pos;
-          const dx3 = camC[0] - at6[0], dy3 = camC[1] - at6[1], dz = camC[2] - at6[2];
+          const at8 = L2.dayPos || L2.pos;
+          const dx3 = camC[0] - at8[0], dy3 = camC[1] - at8[1], dz = camC[2] - at8[2];
           const az2 = Math.atan2(dx3 * L2.n[0] + dy3 * L2.n[1] + dz * L2.n[2], dx3 * L2.e[0] + dy3 * L2.e[1] + dz * L2.e[2]);
           s31 -= az2 / (2 * Math.PI) * L2.P;
         }
@@ -106116,8 +109587,8 @@ void main() {
       for (const b3 of B3) {
         const L2 = this.list[b3.li];
         if (L2.on <= 0.01) continue;
-        const at6 = L2.dayPos || L2.pos;
-        const dx3 = at6[0] - camC[0], dy3 = at6[1] - camC[1], dz = at6[2] - camC[2];
+        const at8 = L2.dayPos || L2.pos;
+        const dx3 = at8[0] - camC[0], dy3 = at8[1] - camC[1], dz = at8[2] - camC[2];
         if (dx3 * dx3 + dy3 * dy3 + dz * dz > 22e3 * 22e3) continue;
         const th = 2 * Math.PI * ((t + L2.phase - b3.t0 - b3.d / 2) / L2.P);
         const len2 = L2.rng >= 20 ? 1900 : 1500;
@@ -106216,7 +109687,7 @@ void main() {
       }
     }
     // Tight loop. No temporary typed arrays per house.
-    add(i, m2, C3, I, R2, W5, F3, x2, y2, z, c3, s31) {
+    add(i, m2, C3, I, R2, W6, F3, x2, y2, z, c3, s31) {
       if (this.n === this.capacity) this.grow();
       const a2 = this.data, k = this.n++ * STRIDE2, j = i * 16, b3 = i * 4;
       a2[k] = m2[j];
@@ -106241,7 +109712,7 @@ void main() {
         a2[k + 18 + t] = C3[b3 + t];
         a2[k + 22 + t] = I[b3 + t];
         a2[k + 26 + t] = R2[b3 + t];
-        a2[k + 30 + t] = W5[b3 + t];
+        a2[k + 30 + t] = W6[b3 + t];
       }
     }
     finish() {
@@ -106319,7 +109790,7 @@ void main() {
         if (outside2(plane, x2 + o.x, y2 + o.y, z + o.z, slack + ch.d * TURN2)) continue;
         const list2 = this.sets.get(mesh.material) ?? this.group(mesh.material);
         const m2 = mesh.instanceMatrix.array, g = mesh.geometry.attributes;
-        const C3 = g.aCen.array, I = g.aInst.array, R2 = g.aRoof.array, W5 = g.aWall.array, F3 = g.aFar.array;
+        const C3 = g.aCen.array, I = g.aInst.array, R2 = g.aRoof.array, W6 = g.aWall.array, F3 = g.aFar.array;
         const c3 = ch.basis.elements[5], s31 = ch.basis.elements[6];
         for (let i = 0; i < mesh.count; i++) {
           const k = i * 4;
@@ -106331,8 +109802,8 @@ void main() {
           const pad3 = ch.radii[i] + TRAVEL2 + 1 + TURN2 * dist;
           if (depth2 < -pad3 || outside2(plane, dx3, dy3, dz, pad3)) continue;
           const j = I[k + 1] > 0.3 ? 1 : 0;
-          if (depth2 + pad3 >= lo3) list2[j].add(i, m2, C3, I, R2, W5, F3, x2, y2, z, c3, s31);
-          if (depth2 - pad3 <= hi3) list2[2 + j].add(i, m2, C3, I, R2, W5, F3, x2, y2, z, c3, s31);
+          if (depth2 + pad3 >= lo3) list2[j].add(i, m2, C3, I, R2, W6, F3, x2, y2, z, c3, s31);
+          if (depth2 - pad3 <= hi3) list2[2 + j].add(i, m2, C3, I, R2, W6, F3, x2, y2, z, c3, s31);
         }
       }
       for (const d2 of this.draws) d2.finish();
@@ -106412,7 +109883,7 @@ void main() {
       this.matH1 = q.skyNear ? mat(1, true) : null;
       this.matH2 = mat(2, true);
       const Cc2 = new Float64Array(3), P6 = new Float64Array(3);
-      const M4 = new Ht(), V12 = new C(), Q2 = new ke(), Qx2 = new ke(), S2 = new C();
+      const M4 = new Ht(), V14 = new C(), Q2 = new ke(), Qx2 = new ke(), S2 = new C();
       const Y6 = new C(0, 1, 0), X6 = new C(1, 0, 0);
       const groups = /* @__PURE__ */ new Map();
       const group = (band8, rx2, ry2, sub3, hid) => {
@@ -106461,26 +109932,26 @@ void main() {
         for (const [ob, x02, use, rx2, ry2] of G.idx) {
           const rcx = (rx2 + 0.5) * RS5, rcy = (ry2 + 0.5) * RS5;
           const bx2 = rcx + dv2.getInt16(ob, true) / 4, by2 = rcy + dv2.getInt16(ob + 2, true) / 4, bz = dv2.getInt16(ob + 4, true) / 10;
-          const seed2 = dv2.getUint8(ob + 6), cls = dv2.getUint8(ob + 7), clad = dv2.getUint8(ob + 8), reach3 = dv2.getUint8(ob + 9) / 255;
+          const seed2 = dv2.getUint8(ob + 6), cls = dv2.getUint8(ob + 7), clad = dv2.getUint8(ob + 8), reach4 = dv2.getUint8(ob + 9) / 255;
           const rc2 = dv2.getUint16(ob + 10, true), far = dv2.getUint16(ob + 12, true) * 4, wc2 = BS2 === 18 ? dv2.getUint16(ob + 16, true) : 0;
           cyl(bx2, by2, bz, P6);
-          V12.set(P6[0] - Cc2[0], P6[1] - Cc2[1], P6[2] - Cc2[2]).applyMatrix4(inv);
-          const cenX = V12.x, cenY = V12.y, cenZ = V12.z;
+          V14.set(P6[0] - Cc2[0], P6[1] - Cc2[1], P6[2] - Cc2[2]).applyMatrix4(inv);
+          const cenX = V14.x, cenY = V14.y, cenZ = V14.z;
           const historic = G.hid ? historicCentre(bx2, by2) : -1;
-          const scaleReach = historic >= 0 ? -2 - historic : (G.hid ? 1 : reach3) * (towerOrigin(bx2, by2) ? -1 : 1);
+          const scaleReach = historic >= 0 ? -2 - historic : (G.hid ? 1 : reach4) * (towerOrigin(bx2, by2) ? -1 : 1);
           Qx2.setFromAxisAngle(X6, by2 / R - thc);
           for (let j = 0; j < use; j++) {
             const ox2 = oX + (x02 + j) * 16;
             const mx2 = rcx + dv2.getInt16(ox2, true) / 4, my2 = rcy + dv2.getInt16(ox2 + 2, true) / 4, mz = dv2.getInt16(ox2 + 4, true) / 10;
             const yaw = dv2.getUint16(ox2 + 6, true) / 65535 * 2 * Math.PI;
-            const W5 = dv2.getUint16(ox2 + 8, true) / 20, D = dv2.getUint16(ox2 + 10, true) / 20, H2 = dv2.getUint16(ox2 + 12, true) / 20, rise = dv2.getUint8(ox2 + 14) / 4;
+            const W6 = dv2.getUint16(ox2 + 8, true) / 20, D = dv2.getUint16(ox2 + 10, true) / 20, H3 = dv2.getUint16(ox2 + 12, true) / 20, rise = dv2.getUint8(ox2 + 14) / 4;
             cyl(mx2, my2, mz, P6);
-            V12.set(P6[0] - Cc2[0], P6[1] - Cc2[1], P6[2] - Cc2[2]).applyMatrix4(inv);
+            V14.set(P6[0] - Cc2[0], P6[1] - Cc2[1], P6[2] - Cc2[2]).applyMatrix4(inv);
             Q2.setFromAxisAngle(Y6, yaw).premultiply(Qx2);
-            S2.set(W5, Math.max(H2, 0.3), D);
-            M4.compose(V12, Q2, S2);
+            S2.set(W6, Math.max(H3, 0.3), D);
+            M4.compose(V14, Q2, S2);
             mesh.setMatrixAt(k, M4);
-            radii[k] = bounds.add(V12.x, V12.y, V12.z, cenX - V12.x, cenY - V12.y, cenZ - V12.z, W5, D, S2.y + rise);
+            radii[k] = bounds.add(V14.x, V14.y, V14.z, cenX - V14.x, cenY - V14.y, cenZ - V14.z, W6, D, S2.y + rise);
             inst[k * 4] = seed2;
             inst[k * 4 + 1] = rise;
             inst[k * 4 + 2] = clad;
@@ -106724,12 +110195,12 @@ void main() {
         return P6((pts[a2] + pts[b22]) / 2, (pts[a2 + 1] + pts[b22 + 1]) / 2, (pts[a2 + 2] + pts[b22 + 2]) / 2);
       };
       for (let r = 0; r < runs.length; r++) {
-        const [first, n6, seed2, flags, L2, Rt, PH, depth2] = runs[r], W5 = L2 + Rt;
+        const [first, n6, seed2, flags, L2, Rt, PH, depth2] = runs[r], W6 = L2 + Rt;
         const topC = flags & 1 ? BALLAST : ASPHALT;
         for (let j = 0; j < n6 - 1; j++) {
           const a2 = (first + j) * 5, b22 = a2 + 5;
           C02 = segCen(r, j);
-          K02 = [seed2 / 255, 0, W5];
+          K02 = [seed2 / 255, 0, W6];
           const e2 = (k, o, h) => P6(pts[k] + pts[k + 3] * o, pts[k + 1] + pts[k + 4] * o, pts[k + 2] + h);
           const lA = -(L2 + 0.15), rA = Rt + 0.15;
           const ym = (pts[a2 + 1] + pts[b22 + 1]) / 2;
@@ -107029,7 +110500,7 @@ void main() {
       this.at = [cm2[0], cm2[1]];
       cyl(cm2[0], cm2[1], 0, this.O);
       const O = this.O, P6 = new Float64Array(3);
-      const M4 = new Ht(), V12 = new C(), Q2 = new ke(), Qx2 = new ke(), S2 = new C(), H2 = new C();
+      const M4 = new Ht(), V14 = new C(), Q2 = new ke(), Qx2 = new ke(), S2 = new C(), H3 = new C();
       const X6 = new C(1, 0, 0), Y6 = new C(0, 1, 0);
       const fill3 = {};
       for (const p in this.meshes) fill3[p] = 0;
@@ -107045,23 +110516,23 @@ void main() {
         const m2 = this.meshes[part];
         if (!m2) continue;
         cyl(r.x, r.y, r.z, P6);
-        V12.set(P6[0] - O[0], P6[1] - O[1], P6[2] - O[2]);
+        V14.set(P6[0] - O[0], P6[1] - O[1], P6[2] - O[2]);
         Qx2.setFromAxisAngle(X6, r.y / R);
         Q2.setFromAxisAngle(Y6, turbine ? WIND : r.seed / 255 * 2 * Math.PI).premultiply(Qx2);
         const k = r.hub / BUILT[r.kind];
         if (r.kind === K_GUYED) S2.set(Math.pow(k, 0.3), k, Math.pow(k, 0.3));
         else if (r.rad) S2.set(r.rad, k, r.rad);
         else S2.set(k, k, k);
-        M4.compose(V12, Q2, S2);
+        M4.compose(V14, Q2, S2);
         const i = fill3[part]++;
         m2.setMatrixAt(i, M4);
         m2.geometry.attributes.aInst.array[i * 4] = r.seed / 255;
         for (let q = 0; q < 3; q++) m2.geometry.attributes.aInst.array[i * 4 + 1 + q] = r.rgb ? r.rgb[q] : 0;
         if (turbine && this.rotor) {
-          H2.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q2).add(V12);
+          H3.set(5.6 * k, 81.8 * k, 0).applyQuaternion(Q2).add(V14);
           const rr2 = Math.max(r.rotor / 2, 2);
           S2.set(rr2, rr2, rr2);
-          M4.compose(H2, Q2, S2);
+          M4.compose(H3, Q2, S2);
           this.rotor.setMatrixAt(nr2, M4);
           const a2 = this.rotor.geometry.attributes.aInst.array;
           a2[nr2 * 4] = r.seed / 255;
@@ -107521,7 +110992,7 @@ void main() {
     }
     rebuild() {
       for (const m2 of this.all) m2.count = 0;
-      const paint7 = this.paints, b3 = paint7.geometry.attributes.position.data, present2 = /* @__PURE__ */ new Set();
+      const paint8 = this.paints, b3 = paint8.geometry.attributes.position.data, present2 = /* @__PURE__ */ new Set();
       let count = 0;
       const cars = [];
       for (const q of this.spaces) {
@@ -107534,8 +111005,8 @@ void main() {
         }
         if (q.vehicle) cars.push(q.vehicle);
       }
-      paint7.visible = count > 0;
-      paint7.geometry.setDrawRange(0, count * 6 * steps2);
+      paint8.visible = count > 0;
+      paint8.geometry.setDrawRange(0, count * 6 * steps2);
       if (count) upload3(b3, count * 6 * steps2);
       const p = this.origin, list2 = this.occupants;
       list2.length = 0;
@@ -108289,8 +111760,8 @@ void main() {
       if (s31.car) this.teleport(s31.car.x, s31.car.y, s31.car.hdg, false, s31.car.h);
       else {
         const st = CHAPTERS[Math.min(s31.ch, CHAPTERS.length - 1)].start || CHAPTERS[0].start;
-        const at6 = opts.ch ? this.firstAt(CHAPTERS[opts.ch]) || st.at : st.at;
-        this.teleport(at6[0], at6[1], st.hdg || 0, true);
+        const at8 = opts.ch ? this.firstAt(CHAPTERS[opts.ch]) || st.at : st.at;
+        this.teleport(at8[0], at8[1], st.hdg || 0, true);
       }
       this.fade(1, 0);
       setTimeout(() => this.fade(0), 1200);
@@ -108438,13 +111909,13 @@ void main() {
     updateObj() {
       const el = $2("s-obj");
       if (el.classList.contains("hidden")) return;
-      const p = this.g.player, c3 = p.here(), at6 = this.navAt;
+      const p = this.g.player, c3 = p.here(), at8 = this.navAt;
       const nav = el.querySelector(".s-nav");
       let line9 = "";
       if (this.step && this.step.k === "timed") line9 = Math.floor(this.timer / 60) + ":" + String(Math.floor(this.timer % 60)).padStart(2, "0") + " left";
       if (this.step && this.step.k === "order") line9 = this.s.opened.length + " of 4 valves open";
-      if (at6) {
-        const dx3 = at6[0] - c3.mx, dy3 = dyw(c3.my, at6[1]), d2 = Math.hypot(dx3, dy3), b3 = Math.atan2(dx3, dy3);
+      if (at8) {
+        const dx3 = at8[0] - c3.mx, dy3 = dyw(c3.my, at8[1]), d2 = Math.hypot(dx3, dy3), b3 = Math.atan2(dx3, dy3);
         const mi2 = d2 / MILE, ds2 = mi2 < 0.1 ? "here" : (mi2 < 10 ? mi2.toFixed(1) : Math.round(mi2)) + " mi " + COMPASS[Math.round((b3 / DEG % 360 + 360) % 360 / 45) % 8];
         el.querySelector(".s-arrow").style.transform = "rotate(" + (b3 - c3.hdg).toFixed(3) + "rad)";
         el.querySelector(".s-arrow").style.visibility = mi2 < 0.1 ? "hidden" : "visible";
@@ -108453,13 +111924,13 @@ void main() {
       nav.querySelector(".s-dist").textContent = line9;
       nav.style.display = line9 ? "" : "none";
     }
-    near(at6, r) {
+    near(at8, r) {
       const c3 = this.g.player.here();
-      return Math.hypot(at6[0] - c3.mx, dyw(c3.my, at6[1])) < r;
+      return Math.hypot(at8[0] - c3.mx, dyw(c3.my, at8[1])) < r;
     }
-    nearCar(at6, r) {
+    nearCar(at8, r) {
       const c3 = this.g.player.car;
-      return Math.hypot(at6[0] - c3.mx, dyw(c3.my, at6[1])) < r;
+      return Math.hypot(at8[0] - c3.mx, dyw(c3.my, at8[1])) < r;
     }
     // ---- each frame
     update(dt2, paused) {
@@ -108548,8 +112019,8 @@ void main() {
     }
     test(k) {
       const g = this.g, p = g.player, sky = g.sky;
-      const yaw = (p.viewYaw / DEG % 360 + 360) % 360, east10 = Math.abs(yaw - 90) < 32;
-      if (k === "axisEast") return east10 && p.viewPitch > 0.2;
+      const yaw = (p.viewYaw / DEG % 360 + 360) % 360, east11 = Math.abs(yaw - 90) < 32;
+      if (k === "axisEast") return east11 && p.viewPitch > 0.2;
       if (k === "up") return p.viewPitch > 1.05;
       if (k === "sunrise") return sky.hours > 5.9 && sky.hours < 7.25 && Math.abs(yaw - 90) < 45;
       if (k === "overhead") {
@@ -108560,8 +112031,8 @@ void main() {
         const c3 = p.here();
         if (g.world.zoneAt(c3.mx, c3.my) <= -70) return false;
         const sp = g.U.uSpin.value, d2 = [DEST[0], DEST[1] * Math.cos(sp), -DEST[1] * Math.sin(sp)];
-        const cc2 = p.camC, rr2 = Math.hypot(cc2[1], cc2[2]) || 1, up9 = [0, -cc2[1] / rr2, -cc2[2] / rr2];
-        const f3 = p.fwd, cosA = f3[0] * d2[0] + f3[1] * d2[1] + f3[2] * d2[2], below = d2[1] * up9[1] + d2[2] * up9[2];
+        const cc2 = p.camC, rr2 = Math.hypot(cc2[1], cc2[2]) || 1, up10 = [0, -cc2[1] / rr2, -cc2[2] / rr2];
+        const f3 = p.fwd, cosA = f3[0] * d2[0] + f3[1] * d2[1] + f3[2] * d2[2], below = d2[1] * up10[1] + d2[2] * up10[2];
         return cosA > Math.cos(16 * DEG) && below < -4e-3;
       }
       return false;
@@ -108934,22 +112405,22 @@ void main() {
       const done = Object.keys(STATION).slice(0, this.s.landed ? 99 : this.s.ch);
       c3.fillStyle = "#1f5a7a";
       for (const id4 of done) {
-        const at7 = STATION[id4];
+        const at9 = STATION[id4];
         c3.beginPath();
-        c3.arc(X6(at7[0]), Y6(at7[1]), 3.5 * dpr, 0, 6.3);
+        c3.arc(X6(at9[0]), Y6(at9[1]), 3.5 * dpr, 0, 6.3);
         c3.fill();
       }
-      const at6 = this.navAt;
-      if (at6 && !this.s.landed) {
+      const at8 = this.navAt;
+      if (at8 && !this.s.landed) {
         c3.strokeStyle = "#b3261e";
         c3.lineWidth = 2.5 * dpr;
         c3.beginPath();
-        c3.arc(X6(at6[0]), Y6(at6[1]), 9 * dpr, 0, 6.3);
+        c3.arc(X6(at8[0]), Y6(at8[1]), 9 * dpr, 0, 6.3);
         c3.stroke();
         c3.fillStyle = "#7a1610";
         c3.font = "italic " + 13 * dpr + "px Georgia, serif";
         c3.textAlign = "left";
-        c3.fillText(this.step && this.step.name ? this.step.name : "the next station", X6(at6[0]) + 13 * dpr, Y6(at6[1]) + 4 * dpr);
+        c3.fillText(this.step && this.step.name ? this.step.name : "the next station", X6(at8[0]) + 13 * dpr, Y6(at8[1]) + 4 * dpr);
       }
     }
     mapClick() {
@@ -109086,9 +112557,9 @@ void main() {
         this.marks.matrixAutoUpdate = false;
         g.scene.add(this.marks);
       }
-      const at6 = P.oldNorth, gh = g.world.groundH(at6[0], at6[1], false), cc2 = g.player.camC, a2 = new Float64Array(3), b3 = new Float64Array(3);
-      cyl(at6[0] - 0.8, at6[1], gh + 50, a2);
-      cyl(at6[0] + 0.8, at6[1], gh + 50, b3);
+      const at8 = P.oldNorth, gh = g.world.groundH(at8[0], at8[1], false), cc2 = g.player.camC, a2 = new Float64Array(3), b3 = new Float64Array(3);
+      cyl(at8[0] - 0.8, at8[1], gh + 50, a2);
+      cyl(at8[0] + 0.8, at8[1], gh + 50, b3);
       const pos = this.marks.geometry.attributes.position;
       pos.array.set([a2[0] - cc2[0], a2[1] - cc2[1], a2[2] - cc2[2], b3[0] - cc2[0], b3[1] - cc2[1], b3[2] - cc2[2]]);
       pos.needsUpdate = true;
@@ -109097,12 +112568,12 @@ void main() {
     }
     // ---------------------------------------------------------------- landfall
     startFinale() {
-      const g = this.g, p = g.player, at6 = P.monument;
+      const g = this.g, p = g.player, at8 = P.monument;
       this.hideAct();
       $2("s-obj").classList.add("hidden");
       this.cine = true;
-      const gh = g.world.groundH(at6[0], at6[1], false);
-      this.fin = { t: 0, line: -1, gh, x0: at6[0], y0: at6[1], alt0: gh + 92, allow: /* @__PURE__ */ new Set(), lit: 1, woke: false, beamK: 0, flashes: [] };
+      const gh = g.world.groundH(at8[0], at8[1], false);
+      this.fin = { t: 0, line: -1, gh, x0: at8[0], y0: at8[1], alt0: gh + 92, allow: /* @__PURE__ */ new Set(), lit: 1, woke: false, beamK: 0, flashes: [] };
       for (const t of [80, 86, 87.6, 89.2, 90.8, 96, 97.6, 99.2]) this.fin.flashes.push(t);
       g.sky.running = false;
       g.sky.hours = 4.6;
@@ -109256,7 +112727,7 @@ void main() {
         }
       }
       const cam = g.camera, sp = U.uSpin.value, cs4 = Math.cos(sp), sn4 = Math.sin(sp), cc2 = g.player.camC, v2 = new C();
-      const far = (1 - ease6(k)) * 3e6, W5 = g.vw || window.innerWidth, H2 = g.vh || window.innerHeight;
+      const far = (1 - ease6(k)) * 3e6, W6 = g.vw || window.innerWidth, H3 = g.vh || window.innerHeight;
       NEIGHBOURS.forEach((n6, i) => {
         const el = this.labels[i];
         if (k < 0.02 || $2("hud").classList.contains("hidden") && !this.cine) {
@@ -109280,7 +112751,7 @@ void main() {
           return;
         }
         el.style.display = "";
-        el.style.transform = "translate(" + ((v2.x * 0.5 + 0.5) * W5 - el.offsetWidth / 2).toFixed(1) + "px," + ((-v2.y * 0.5 + 0.5) * H2 + 14).toFixed(1) + "px)";
+        el.style.transform = "translate(" + ((v2.x * 0.5 + 0.5) * W6 - el.offsetWidth / 2).toFixed(1) + "px," + ((-v2.y * 0.5 + 0.5) * H3 + 14).toFixed(1) + "px)";
       });
     }
     skipFinale() {
@@ -109715,6 +113186,7 @@ void main() {
       }
       setVersions(versions);
       const treeTicket = beginTreeSurvey(versions, params.get("measured") !== "0" && params.get("treeSurvey") !== "0");
+      const may = beginSpring(versions, params.get("measured") !== "0" && params.get("phenology") !== "0");
       if (params.get("measured") !== "0") {
         for (const [id4, path2, hash6] of [
           ["surv-webster", "data/b3/12_7.png", "c0eb7eafec"],
@@ -109832,7 +113304,7 @@ void main() {
       const cm2 = (params.get("cam") || "").split(",");
       if (named && cm2.length === 3 && cm2.every(num)) this.reportCam = { kind: clamp2(Math.round(+cm2[0]), 0, 2), yaw: +cm2[1] * Math.PI / 180, pitch: +cm2[2] * Math.PI / 180 };
       if (!named && params.has("view") && !params.has("story")) {
-        const spot = visits.find((s31) => s31.id === params.get("view"));
+        const spot = linkedVisit(params.get("view"), params.get("angle"));
         if (spot) {
           const [x2, y2, hdg] = spot.road;
           start2 = { n: spot.name, x: x2, y: y2, hdg };
@@ -109882,7 +113354,10 @@ void main() {
       const skylineGrid = new an(new Uint8Array(128 * 256 * 4), 128, 256, on);
       skylineGrid.magFilter = skylineGrid.minFilter = ye;
       skylineGrid.needsUpdate = true;
+      this.springCalendar = await takeTreeSurvey(may, 185);
+      const seasonZone = png.zone && packSpringZone(png.zone, this.springCalendar);
       this.U = {
+        ...springUniforms(this.springCalendar),
         uBoston: { value: 0 },
         uFenway: { value: 0 },
         uHistoric: { value: 0 },
@@ -109949,7 +113424,7 @@ void main() {
         uWaterDepth: { value: png.cover2 && F3.cover2 && F3.cover2.alpha === "depth2s" ? 1 : 0 },
         uRealRoads: { value: meta.tiles && meta.tiles.streets ? 1 : 0 },
         // where the hull is glass, and how far the habitat has turned (what is outside wheels past once a rotation)
-        uZone: { value: png.zone ? tex(png.zone.data, png.zone.w, png.zone.h, Rl, true, false) : tex(new Uint8Array([0]), 1, 1, Rl, true, false) },
+        uZone: { value: png.zone ? tex(seasonZone || png.zone.data, png.zone.w, png.zone.h, seasonZone ? bi : Rl, true, false) : tex(new Uint8Array([0]), 1, 1, Rl, true, false) },
         uZoneRange: { value: png.zone ? F3.zone.range : 1 },
         uSpin: { value: 0 },
         uStarK: { value: 1 },
@@ -110038,6 +113513,7 @@ void main() {
         this.workers.push(w);
       })));
       this.terrain = new Terrain(this);
+      if (!this.software && params.get("measured") !== "0" && params.get("orchards") !== "0") this.orchards = new Orchards(this);
       if (this.ortho && !this.software && this.terrain.carMat && this.terrain.decalMat && params.get("lotSurvey") !== "0") this.terrain.lots = new LotSurvey(this.terrain);
       this.sky = new Sky(this);
       if (params.get("clouds") !== "0") this.clouds = new Clouds(qn2);
@@ -110119,8 +113595,8 @@ void main() {
       this.title = true;
       if (params.get("auto")) this.autoPlay = true;
       if (this.autoPlay && !this.openView && !params.has("story") && params.get("backstage") !== "0") {
-        const up9 = saved && saved.fly ? saved : this.reportFly;
-        if (up9) Object.assign(f3, { mx: up9.fx, my: up9.fy, alt: up9.alt, yaw: up9.yaw, pitch: up9.pitch });
+        const up10 = saved && saved.fly ? saved : this.reportFly;
+        if (up10) Object.assign(f3, { mx: up10.fx, my: up10.fy, alt: up10.alt, yaw: up10.yaw, pitch: up10.pitch });
         else this.player.mode = "drive";
       }
       if (this.autoPlay && this.openView) {
@@ -110225,11 +113701,12 @@ void main() {
       this.depthMat.trains = new Rn({ vertexShader: DEPTH_SCATTER_VS, fragmentShader: DEPTH_FS, defines: { TRAIN: 1 }, side: Bn, colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1.2, polygonOffsetUnits: 2 });
       this.shadowGrids = [{}, {}, {}];
       const uTreeGrid = this.treeGrid = { value: new de() };
+      const buds = { uSpring: this.U.uSpring, uBudDates: this.U.uBudDates };
       const mkLeaves = (lod) => new Rn({
         vertexShader: DEPTH_TREE_VS,
         fragmentShader: DEPTH_TREE_FS,
         defines: { [lod]: 1 },
-        uniforms: { uTreeGrid, uLeafTex: this.U.uLeafTex, uSunCol: this.U.uSunCol, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
+        uniforms: { ...buds, uCam: this.U.uCam, uTreeGrid, uLeafTex: this.U.uLeafTex, uSunCol: this.U.uSunCol, uTime: this.U.uTime, uLod: this.U.uLod, uWinter: this.U.uWinter, uWind: this.U.uWind },
         side: Bn,
         colorWrite: false,
         polygonOffset: true,
@@ -110246,9 +113723,9 @@ void main() {
       const buildings = { uSunCol: this.U.uSunCol, uBoston: this.U.uBoston, uFenway: this.U.uFenway, uHistoric: this.U.uHistoric, uBeaconSites: this.U.uBeaconSites, uCityKeys: this.U.uCityKeys, uCam: this.U.uCam };
       this.depthMat.houses.uniforms = buildings;
       this.depthMat.boxes.uniforms = buildings;
-      this.depthMat.crowns.uniforms = { uTreeGrid, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
+      this.depthMat.crowns.uniforms = { ...buds, uTreeGrid, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
       this.depthMat.proxies = mkD({ FOLIAGE: 1, SPLIT: 1, THIN: 1 });
-      this.depthMat.proxies.uniforms = { uTreeGrid, uLod: this.U.uLod, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
+      this.depthMat.proxies.uniforms = { ...buds, uTreeGrid, uLod: this.U.uLod, uVegBand: this.U.uVegBand, uWinter: this.U.uWinter, uCam: this.U.uCam, uSunPos: this.U.uSunPos };
       this.shadowSwap = [];
       this.renderer.setRenderTarget(this.shadowRT);
       this.renderer.clear();
@@ -110325,7 +113802,7 @@ void main() {
       shown.length = 0;
       const geos = this.shadowGeos || (this.shadowGeos = []);
       geos.length = 0;
-      const reach3 = Rs2 * 1.45, split = this.shadowSplit !== false;
+      const reach4 = Rs2 * 1.45, split = this.shadowSplit !== false;
       for (const t of this.terrain.visScatter) {
         const m2 = t.mesh;
         const kind = t.kind;
@@ -110333,7 +113810,7 @@ void main() {
         if (casts) {
           const dx3 = t.mid[0] - c3[0] - v2.F.x, dy3 = t.mid[1] - c3[1] - v2.F.y, dz = t.mid[2] - c3[2] - v2.F.z;
           const r2 = Rs2 + t.rad;
-          casts = grid3.z ? Math.abs(dx3 * v2.X.x + dy3 * v2.X.y + dz * v2.X.z) <= r2 && Math.abs(dx3 * v2.Y.x + dy3 * v2.Y.y + dz * v2.Y.z) <= r2 && Math.abs(dx3 * v2.Z.x + dy3 * v2.Z.y + dz * v2.Z.z) <= D + t.rad : dx3 * dx3 + dy3 * dy3 + dz * dz <= (reach3 + t.rad) ** 2;
+          casts = grid3.z ? Math.abs(dx3 * v2.X.x + dy3 * v2.X.y + dz * v2.X.z) <= r2 && Math.abs(dx3 * v2.Y.x + dy3 * v2.Y.y + dz * v2.Y.z) <= r2 && Math.abs(dx3 * v2.Z.x + dy3 * v2.Z.y + dz * v2.Z.z) <= D + t.rad : dx3 * dx3 + dy3 * dy3 + dz * dz <= (reach4 + t.rad) ** 2;
         }
         if (t.near && t.nm) {
           for (const nm2 of t.nm) {
@@ -110399,6 +113876,7 @@ void main() {
       this.terrain.porches?.cast(k, sw);
       this.terrain.lots?.cast(k, sw);
       this.terrain.drystone?.cast(map3 === 2, sw);
+      this.orchards?.cast(k, sw);
       if (this.boston) for (const list3 of [
         this.boston.towers,
         this.boston.blocks,
@@ -110444,9 +113922,9 @@ void main() {
           m2.material = this.depthMat.trains;
         } else m2.layers.disable(1);
       }
-      const r = this.renderer, rt = to2 ? to2.target : this.shadowRT, at6 = to2 ? to2.at : k * S2;
-      rt.viewport.set(at6, 0, S2, S2);
-      rt.scissor.set(at6, 0, S2, S2);
+      const r = this.renderer, rt = to2 ? to2.target : this.shadowRT, at8 = to2 ? to2.at : k * S2;
+      rt.viewport.set(at8, 0, S2, S2);
+      rt.scissor.set(at8, 0, S2, S2);
       rt.scissorTest = true;
       const list2 = this.scene.children, size4 = list2.length;
       try {
@@ -110534,6 +114012,8 @@ void main() {
       this.U.uLeafLightOn = { value: 0 };
       this.U.uTwigTex = { value: one };
       this.U.uTwigLight = { value: one };
+      this.U.uSprays = { value: one };
+      this.U.uSpraysOn = { value: 0 };
       this.U.uBark = { value: one };
       this.U.uBarkOn = { value: 0 };
       const gmean = [[0.055, 0.106, 0.018], [0.19, 0.11, 0.038], [0.178, 0.14, 0.073]];
@@ -110744,14 +114224,17 @@ void main() {
         this.regionLoads.delete(key8);
       }
     }
-    // test hook: park a free camera somewhere (map metres, altitude above sea level, degrees)
     // the season (items 125, 126; the Season button): 0 summer, then the first week, the middle and the end of October,
-    // which the trees and the woods' canopy take as uAutumn (shaders.js AUTUMN), and 4 January after a snowfall (uWinter)
+    // which the trees and the woods' canopy take as uAutumn (shaders.js AUTUMN), and 4 January after a snowfall (uWinter).
+    // Late April and mid-May share the daylight calendar in spring_growth.js.
     setSeason(i) {
-      this.season = Math.max(0, Math.min(4, i | 0));
-      this.U.uAutumn.value = [0, 0.4, 0.7, 1, 0][this.season];
+      this.season = Math.max(0, Math.min(6, i | 0));
+      this.U.uAutumn.value = [0, 0.4, 0.7, 1, 0, 0, 0][this.season];
       this.U.uWinter.value = this.season === 4 ? 1 : 0;
+      this.U.uSpring.value.x = this.season === 5 ? aprilDay : this.season === 6 ? mayDay : 0;
+      this.U.uSpring.value.w = 0;
     }
+    // Park a free camera at a map point, altitude above sea level and angle in degrees.
     debugView(o, behindCover = false) {
       this.riverDrive = this.gardenTrip = this.northVisit = this.ballgame = null;
       if (this.terrain) this.terrain.staging = false;
@@ -110843,9 +114326,9 @@ void main() {
       const p = this.player, f3 = p.fly, T = this.terrain, U = this.U, r = this.renderer;
       if (T.staging === void 0) T.staging = !this.software && !this.story.active && !this.preparedView && !this.openView && !navigator.connection?.saveData && params.get("backstage") !== "0";
       if (!T.staging || (this.stageT = (this.stageT || 0) - dt2) > 0) return;
-      const up9 = this.resume?.fly ? this.resume : this.reportFly, was = { mode: p.mode, mx: f3.mx, my: f3.my, alt: f3.alt, yaw: f3.yaw, pitch: f3.pitch };
-      if (up9) Object.assign(f3, { mx: up9.fx, my: up9.fy, alt: up9.alt, yaw: up9.yaw, pitch: up9.pitch });
-      p.mode = up9 ? "fly" : "drive";
+      const up10 = this.resume?.fly ? this.resume : this.reportFly, was = { mode: p.mode, mx: f3.mx, my: f3.my, alt: f3.alt, yaw: f3.yaw, pitch: f3.pitch };
+      if (up10) Object.assign(f3, { mx: up10.fx, my: up10.fy, alt: up10.alt, yaw: up10.yaw, pitch: up10.pitch });
+      p.mode = up10 ? "fly" : "drive";
       try {
         p.placeCamera(this.camera);
         const camC = p.camC, cm2 = this.camMap = p.camMap;
@@ -111053,16 +114536,16 @@ void main() {
         if (lm2.model && !lm2.far) continue;
         const gh = this.world.groundH(lm2.x, lm2.y, false);
         let geo, kind = 0, beacon2 = null;
-        const H2 = lm2.h;
+        const H3 = lm2.h;
         if (lm2.square) geo = squareModel(lm2);
         else if (lm2.k === "tower") {
-          geo = new qi(lm2.w, H2, lm2.d);
-          geo.translate(0, H2 / 2, 0);
+          geo = new qi(lm2.w, H3, lm2.d);
+          geo.translate(0, H3 / 2, 0);
           geo.rotateY(lm2.rot || 0);
           colored(geo, lm2.style === "glass" ? [0.1, 0.16, 0.22] : lm2.style === "stone" ? [0.42, 0.4, 0.36] : [0.22, 0.21, 0.2]);
         } else if (lm2.k === "obelisk" || lm2.k === "monument" || lm2.k === "beacon") {
-          geo = new Rr(lm2.k === "obelisk" ? 1.2 : 3.2, lm2.k === "obelisk" ? 4.5 : 5.2, H2, lm2.k === "obelisk" ? 4 : 10);
-          geo.translate(0, H2 / 2, 0);
+          geo = new Rr(lm2.k === "obelisk" ? 1.2 : 3.2, lm2.k === "obelisk" ? 4.5 : 5.2, H3, lm2.k === "obelisk" ? 4 : 10);
+          geo.translate(0, H3 / 2, 0);
           colored(geo, [0.5, 0.48, 0.44]);
           beacon2 = lm2.k === "beacon" ? [1, 0.95, 0.8] : null;
         } else if (lm2.k === "dome") {
@@ -111072,12 +114555,12 @@ void main() {
           base3.translate(0, 13, 0);
           geo = mergeSimple([colored(geo, [0.85, 0.6, 0.12]), colored(base3, [0.45, 0.2, 0.14])]);
         } else if (lm2.k === "firetower") {
-          geo = new qi(5, H2, 5);
-          geo.translate(0, H2 / 2, 0);
+          geo = new qi(5, H3, 5);
+          geo.translate(0, H3 / 2, 0);
           colored(geo, [0.36, 0.35, 0.33]);
         } else if (lm2.k === "light") {
-          geo = new Rr(1.6, 2.8, H2, 10);
-          geo.translate(0, H2 / 2, 0);
+          geo = new Rr(1.6, 2.8, H3, 10);
+          geo.translate(0, H3 / 2, 0);
           colored(geo, [0.78, 0.76, 0.72]);
           beacon2 = [1, 0.92, 0.7];
         } else continue;
@@ -111085,9 +114568,9 @@ void main() {
         cyl(lm2.x, lm2.y, gh - 0.5, p);
         frame(lm2.y, e2, n6, u);
         const basis = new Ht().set(e2[0], u[0], -n6[0], 0, e2[1], u[1], -n6[1], 0, e2[2], u[2], -n6[2], 0, 0, 0, 0, 1);
-        const item = { lm: lm2, mesh, basis, pos: [p[0], p[1], p[2]], top: gh + H2, beacon: null, gh, fine: this.world.g.fine };
+        const item = { lm: lm2, mesh, basis, pos: [p[0], p[1], p[2]], top: gh + H3, beacon: null, gh, fine: this.world.g.fine };
         if (beacon2) {
-          item.lampY = place3 && place3.lamp ? place3.lamp[0] : H2 + 1.2;
+          item.lampY = place3 && place3.lamp ? place3.lamp[0] : H3 + 1.2;
           const bg2 = colored(new zr(place3 && place3.lamp ? place3.lamp[1] : lm2.k === "light" ? 1.6 : 2.2, 10, 8), beacon2);
           bg2.translate(0, item.lampY, 0);
           item.beacon = mk(bg2, 4);
@@ -111129,10 +114612,10 @@ void main() {
           if (it.beacon.visible) {
             const sc3 = (1 + 0.25 * flash) * Math.max(1, d2 / 900);
             it.beacon.matrix.copy(it.basis).scale(new C(sc3, sc3, sc3));
-            const el = it.beacon.matrix.elements, H2 = it.lampY, b3 = it.basis.elements;
-            el[12] = dx3 + b3[4] * H2 * (1 - sc3);
-            el[13] = dy3 + b3[5] * H2 * (1 - sc3);
-            el[14] = dz + b3[6] * H2 * (1 - sc3);
+            const el = it.beacon.matrix.elements, H3 = it.lampY, b3 = it.basis.elements;
+            el[12] = dx3 + b3[4] * H3 * (1 - sc3);
+            el[13] = dy3 + b3[5] * H3 * (1 - sc3);
+            el[14] = dz + b3[6] * H3 * (1 - sc3);
             it.beacon.matrixWorld.copy(it.beacon.matrix);
           }
         }
@@ -111333,6 +114816,11 @@ void main() {
       }
       const holdSky = this.title ? this.preparedView?.spin !== void 0 : this.paused;
       const lum = this.sky.update(holdSky ? 0 : dt2, camC);
+      if (U.uSpring.value.x > 0) {
+        U.uSpring.value.z = springBias(this.springCalendar, p.camMap[0], p.camMap[1]);
+        U.uSpring.value.w = smoothstep(0.06, 0.22, U.uSunCol.value.x);
+        if (U.uSpring.value.w > 0 && !this.spraysRequested) requestSprays(this);
+      }
       if (this.leaves) {
         const day = U.uSunCol.value.x > 0.12;
         if (day && this.loadDayLeaves) this.loadDayLeaves();
@@ -111365,6 +114853,7 @@ void main() {
       this.lights?.beacons?.update(camC);
       this.coast?.update(camC);
       this.terrain.update(camC);
+      this.orchards?.update(p.camMap, camC);
       this.arriving = 0;
       p.placeCar();
       this.ui.reflectStreet(above);
@@ -111472,13 +114961,13 @@ void main() {
         b3.disabled = false;
         b3.textContent = "Play";
         this.story.ready();
-        const rs2 = this.resume, at6 = rs2 ? this.world.townAt(rs2.fly ? rs2.fx : rs2.cx, rs2.fly ? rs2.fy : rs2.cy) : 0;
+        const rs2 = this.resume, at8 = rs2 ? this.world.townAt(rs2.fly ? rs2.fx : rs2.cx, rs2.fly ? rs2.fy : rs2.cy) : 0;
         let below = this.startName;
         if (!rs2 && !below) {
           const ti2 = this.world.townAt(this.player.car.mx, this.player.car.my);
           below = ti2 ? this.meta.towns[ti2 - 1].n : "";
         }
-        $3("loadline").textContent = rs2 ? "Ready. You left off " + (at6 ? "in " + this.meta.towns[at6 - 1].n : "over open water") + "." : below ? "Ready. " + below + " is below you." : "Ready.";
+        $3("loadline").textContent = rs2 ? "Ready. You left off " + (at8 ? "in " + this.meta.towns[at8 - 1].n : "over open water") + "." : below ? "Ready. " + below + " is below you." : "Ready.";
         $3("bar").firstElementChild.style.width = "100%";
         if (params.get("story")) this.story.start({ fresh: params.get("story") === "new", ch: params.get("sch") ? +params.get("sch") : void 0, st: params.get("sst") ? +params.get("sst") : 0 });
         else if (this.autoPlay) this.play();
