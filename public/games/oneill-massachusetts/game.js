@@ -19157,27 +19157,27 @@ const vec3 SP_TINT[${TINT.length}] = vec3[${TINT.length}](${TINT.map(v3).join(",
     }
     const ch = ct === 0 ? 1 : ct === 2 ? 3 : ct === 4 ? 2 : ct === 6 ? 4 : 0;
     if (!ch || bits !== 8 && bits !== 16) throw new Error("unsupported PNG layout");
-    const bpp = ch * bits / 8, stride8 = w * bpp;
+    const bpp = ch * bits / 8, stride9 = w * bpp;
     const stream2 = new Blob(idat).stream().pipeThrough(new DecompressionStream("deflate"));
     const raw = new Uint8Array(await new Response(stream2).arrayBuffer());
-    if (raw.length < (stride8 + 1) * h) throw new Error("truncated PNG data");
-    const out = new Uint8Array(stride8 * h);
+    if (raw.length < (stride9 + 1) * h) throw new Error("truncated PNG data");
+    const out = new Uint8Array(stride9 * h);
     for (let y2 = 0; y2 < h; y2++) {
-      const f3 = raw[y2 * (stride8 + 1)], ri2 = y2 * (stride8 + 1) + 1, oi2 = y2 * stride8, pi4 = oi2 - stride8;
-      if (f3 === 0) out.set(raw.subarray(ri2, ri2 + stride8), oi2);
+      const f3 = raw[y2 * (stride9 + 1)], ri2 = y2 * (stride9 + 1) + 1, oi2 = y2 * stride9, pi4 = oi2 - stride9;
+      if (f3 === 0) out.set(raw.subarray(ri2, ri2 + stride9), oi2);
       else if (f3 === 1) {
         for (let x3 = 0; x3 < bpp; x3++) out[oi2 + x3] = raw[ri2 + x3];
-        for (let x3 = bpp; x3 < stride8; x3++) out[oi2 + x3] = raw[ri2 + x3] + out[oi2 + x3 - bpp] & 255;
+        for (let x3 = bpp; x3 < stride9; x3++) out[oi2 + x3] = raw[ri2 + x3] + out[oi2 + x3 - bpp] & 255;
       } else if (f3 === 2) {
-        if (y2 === 0) out.set(raw.subarray(ri2, ri2 + stride8), oi2);
-        else for (let x3 = 0; x3 < stride8; x3++) out[oi2 + x3] = raw[ri2 + x3] + out[pi4 + x3] & 255;
+        if (y2 === 0) out.set(raw.subarray(ri2, ri2 + stride9), oi2);
+        else for (let x3 = 0; x3 < stride9; x3++) out[oi2 + x3] = raw[ri2 + x3] + out[pi4 + x3] & 255;
       } else if (f3 === 3) {
-        for (let x3 = 0; x3 < stride8; x3++) {
+        for (let x3 = 0; x3 < stride9; x3++) {
           const a2 = x3 >= bpp ? out[oi2 + x3 - bpp] : 0, b3 = y2 > 0 ? out[pi4 + x3] : 0;
           out[oi2 + x3] = raw[ri2 + x3] + (a2 + b3 >> 1) & 255;
         }
       } else if (f3 === 4) {
-        for (let x3 = 0; x3 < stride8; x3++) {
+        for (let x3 = 0; x3 < stride9; x3++) {
           const a2 = x3 >= bpp ? out[oi2 + x3 - bpp] : 0, b3 = y2 > 0 ? out[pi4 + x3] : 0, c5 = x3 >= bpp && y2 > 0 ? out[pi4 + x3 - bpp] : 0;
           const pp2 = a2 + b3 - c5, pa = Math.abs(pp2 - a2), pb = Math.abs(pp2 - b3), pc2 = Math.abs(pp2 - c5);
           out[oi2 + x3] = raw[ri2 + x3] + (pa <= pb && pa <= pc2 ? a2 : pb <= pc2 ? b3 : c5) & 255;
@@ -23589,7 +23589,8 @@ float leafGrain(vec2 q, float seed, float many) {
         if(vCol2.y<.5){
           vec2 limb=textureGrad(uForks,vTuv,dxB,dyB).rg;
           float light=.527+1.32*limb.g+3.02*smoothstep(.57,.98,limb.g);
-          bough=vec4(vec3(light),limb.r);
+          float frost=smoothstep(.515,.911,limb.g)*uStorm.w;
+          bough=vec4(vec3(light)+vec3(1.5,1.8,2.12)*frost,limb.r);
         }else bough=textureGrad(uTwigTex,vTuv,dxB,dyB);
       #else
         #if defined(COMPACT_BOUGHS) || defined(FARTREE)
@@ -23618,7 +23619,7 @@ float leafGrain(vec2 q, float seed, float many) {
         #ifdef WINTER_CROWN
           if(vCol2.y<.5){
             float profile=smoothstep(.023,.164,faceOn);
-            leafK=smoothstep(.073,.827,bough.a)*profile;
+            leafK=smoothstep(.063,.724,bough.a)*profile;
             detail=0.;
           }
         #endif
@@ -23630,6 +23631,15 @@ float leafGrain(vec2 q, float seed, float many) {
         if (leafK < .02) discard;
         cln = clamp(.18 + 3.1 * dot(bough.rgb, vec3(.2126, .7152, .0722)) + .8 * grain, 0., 1.);
         alb *= bough.rgb * (1. + 1.15 * grain);
+        #ifdef WINTER_CROWN
+          if(vCol2.y>.5 && uSunCol.r>.06){
+            float pocket=smoothstep(.012,.246,bough.g);
+            float shelf=smoothstep(.09,.81,dot(N,up));
+            float cover=(.29+.71*pocket)*shelf*(.48+.2*uStorm.w);
+            vec3 dust=mix(vec3(.225,.286,.31),vec3(.62,.64,.68),pocket);
+            alb=mix(alb,dust,cover);
+          }
+        #endif
       }
       #if defined(COMPACT_BOUGHS) || defined(WINTER_CROWN)
         else {
@@ -25216,6 +25226,359 @@ vec2 mapUnder(vec3 P) {
   float y = ${R.toFixed(1)} * atan(-P.z, -P.y);
   return vec2(P.x + ${(L / 2).toFixed(3)}, y < 0.0 ? y + ${C2.toFixed(3)} : y);
 }
+`
+  );
+
+  // src/snow_road.js
+  var LANE_SNOW = (
+    /* glsl */
+    `
+          if(uStorm.w>.001){
+            float breakUp=sin(6.2831853*phs+.24*ts);
+            float trail=fl-wp+.091*(brk-.5)+.023*breakUp;
+            float fit=wkL*(1.-smoothstep(1.6,2.1,fl));
+            float tread=1.-smoothstep(.064,.178+min(.11,aa*.39),abs(trail));
+            float rake=smoothstep(.104,.17,abs(trail))*(1.-smoothstep(.24,.31,abs(trail)));
+            rut=vec3(tread,rake,travelled)*fit;
+          }
+`
+  );
+  var LOOSE_SNOW = (
+    /* glsl */
+    `
+  vec2 cutSnow=vec2(0.);
+  float slushLeft=0.;
+  if(uSnowTrack.z>0. && uWinter>.5 && uSunCol.r>.06 && water<.99)
+    cutSnow=imprint(vRel,h,fp)*(1.-water)*smoothstep(.06,.22,uSunCol.r);
+  if(uStorm.w>.001 && uWinter>.5 && uSunCol.r>.06 && water<.99) {
+    float coat=uStorm.w*(1.-water);
+    float nearSalt=1.-smoothstep(.055,.19,fp);
+    float roadBed=paved*(1.-walk);
+    float loose=0.,fineS=0.;
+    if(max(max(roadBed,walk),shoulder)>.001) {
+      float mottled=vnoise(m*.63+45.1);
+      float high=.35*nC+.65*mottled;
+      float lumps=nearSalt*(fineNoise(ml,54.,38)-.5);
+      if(nearSalt>.01) {
+        vec2 rot=mat2(.8,-.6,.6,.8)*ml;
+        fineS=nearSalt*((fineNoise(rot,311.,64)-.5)*.59+
+                         (fineNoise(ml,750.,19)-.5)*.41);
+      }
+      float chunks=clamp(.22+high*.62+1.18*lumps+.65*fineS,0.,1.);
+      // On the plowed side, a narrow run of wet grit before the bank.
+      // On the outer side the piled-up snow is more opaque and dirty.
+      float edge=streetEdge+.46*(mottled-.5)+.38*lumps+.21*fineS;
+      float ridge=smoothstep(-.7,-.14,edge)*(1.-smoothstep(.03,1.61,edge));
+      float gutter=smoothstep(-1.65,-.36,edge)*(1.-smoothstep(-.35,.01,edge));
+      float packed=clamp(.91*wheelPath+.63*rut.x-.17*rut.y,0.,1.);
+      float rime=.27+.28*high+.38*chunks+.13*nearSalt;
+      float coverage=rime*(.93-.35*rut.z)*(1.-.91*packed);
+      coverage+=.13*rut.y*chunks+.27*gutter*chunks;
+      float breaks=smoothstep(.26,.88,coverage+.37*lumps+.28*fineS-.11);
+      loose=clamp(.23*coverage+.68*breaks+.035*chunks,0.,.82)*roadBed;
+      loose*=1.-.58*clamp(mark,0.,1.);
+      loose=max(loose,ridge*mix(.37,.94,chunks)*max(roadBed,shoulder));
+      loose=max(loose,walk*mix(.17,.64,chunks));
+      slushLeft=loose*coat;
+      float saltCrust=clamp(.62+.17*chunks+.22*lumps+.35*fineS,0.,.91);
+      loose=slushLeft*(1.-saltCrust*cutSnow.x);
+      vec3 clean=vec3(.63,.68,.73);
+      vec3 grit=vec3(.32,.302,.28);
+      vec3 powder=mix(clean,grit,clamp(.16+.37*(1.-chunks)+.32*ridge+.17*gutter,0.,1.));
+      powder*=.82+.25*high+.22*lumps+.19*fineS;
+      land=mix(land,powder,loose);
+      col=land*(E+headlamp(vRel,N))*(1.55*carContact(vRel));
+      relief+=loose*(.0042+.011*lumps+.007*fineS+.0035*ridge);
+      surfaceRoughness=mix(surfaceRoughness,.76,loose);
+    }
+    // The layer interrupts broad puddles. Keep a thin reflection
+    // where vehicles have worn through to wet asphalt.
+    wetHard*=1.-coat*clamp(.79-.29*rut.x+.47*loose,0.,1.);
+    puddle*=1.-coat*.967;
+  }
+  if(max(cutSnow.x,cutSnow.y)>.002){
+    float roadBed=paved*(1.-walk);
+    float strength=mix(1.,.045+uStorm.w*.22+.67*smoothstep(.075,.66,slushLeft),roadBed);
+    vec2 s=cutSnow*strength;
+    float fleck=fineNoise(ml,341.,18)-.5;
+    float crumb=fineNoise(ml,716.,81)-.5;
+    float ridge=s.y*clamp(.74+.61*fleck+.73*crumb,0.,1.);
+    float channel=s.x*clamp(1.+.25*fleck+.24*crumb,.72,1.13);
+    // Compacted ice in deep snow, a dark broken path to the paving
+    // in slush. A little dirty loose snow pushed to either side.
+    land*=mix(vec3(1.),vec3(.46,.529,.656),channel*(1.-.73*roadBed));
+    land=mix(land,vec3(.466,.482,.515),ridge*(.056+.19*roadBed));
+    land*=1.+.20*ridge;
+    relief+=.008*ridge-(.013-.008*roadBed)*channel;
+    wetHard=clamp(wetHard+.23*channel*roadBed*uStorm.w,0.,1.);
+    surfaceRoughness=mix(surfaceRoughness,.39,min(channel,1.));
+    col=land*(E+headlamp(vRel,N))*(1.55*carContact(vRel));
+  }
+`
+  );
+  var PRINT_LOOKUP = (
+    /* glsl */
+    `
+uniform vec4 uSnowTrack; // eye minus patch centre, inverse span, base height
+vec2 imprint(vec3 rel,float h,float px){
+  if(uSnowTrack.z<=0.||px>=.24||dot(rel,rel)>1240.)return vec2(0.);
+  vec2 upAtEye=-normalize(uCam.yz);
+  vec2 northAtEye=vec2(upAtEye.y,-upAtEye.x);
+  float dy=dot(rel.yz,northAtEye)*30000./max(100.,30000.-h);
+  vec2 d=(vec2(rel.x,dy)+uSnowTrack.xy)*uSnowTrack.z;
+  float edge=max(abs(d.x),abs(d.y));
+  if(edge>=.5)return vec2(0.);
+  vec4 stamp=textureLod(uWebMask,vec2(.25+.5*d.x,.5+d.y),0.);
+  if(edge<.123){
+    vec4 nearStamp=textureLod(uWebMask,vec2(.75+2.*d.x,.5+4.*d.y),0.);
+    stamp=mix(nearStamp,stamp,smoothstep(.0875,.123,edge));
+  }
+  float z=(stamp.a/max(.001,stamp.b)-.5)*32.+uSnowTrack.w;
+  float same=smoothstep(.035,.21,stamp.b)*(1.-smoothstep(.41,1.16,abs(z-h)));
+  float fade=(1.-smoothstep(.32,.5,edge))*(1.-smoothstep(.081,.24,px));
+  return vec2(stamp.r,stamp.g*(1.-stamp.r))*same*fade;
+}`
+  );
+  var WALK_SNOW = (
+    /* glsl */
+    `
+    if(uWinter>.5&&sunlit>.001&&dot(N,up)>.64&&length(vRel)<157.){
+      float outdoors=uStorm.w;
+      float daySnow=sunlit*(1.-smoothstep(94.,157.,length(vRel)));
+      float dusting=.093*outdoors,edgeWalk=0.;
+      float grainK=1.-smoothstep(.025,.129,pixel);
+      vec2 grid=gridAt(vRel);
+      float patch1=fineNoise(grid,32.,187)-.5;
+      float patch2=grainK*(fineNoise(grid,238.,42)-.5);
+      float chips=grainK*(fineNoise(grid,797.,79)-.5);
+      float bits=patch1*.52+patch2*.45+chips*.29;
+      #ifdef KERBS
+        float kind=floor(vWalk.w+.5);
+        if(kind==1.)dusting=.68+.21*outdoors;
+        else if(kind==0.)dusting=.31+.32*outdoors;
+        else if(kind==2.||kind==5.||kind==6.||kind==-2.){
+          float fromEdge=min(vWalk.y,max(.01,vWalk.z)-vWalk.y);
+          edgeWalk=vWalk.x<-9000.||vWalk.z<.61?0.:1.-smoothstep(-.02,.36,fromEdge+.12*bits);
+          dusting=.083+.24*outdoors+.36*edgeWalk;
+        }else if(kind!=-1.)dusting=0.;
+      #endif
+      if(dusting>.001){
+        vec2 tr=imprint(vRel,30000.-length(P.yz),pixel);
+        float cover=clamp(dusting+min(1.,dusting*4.)*bits,0.,1.);
+        cover=daySnow*(.21*cover+.79*smoothstep(.039,.826,cover));
+        float grain=1.+.23*patch2+.14*chips;
+        vec3 white=mix(vec3(.55,.604,.675),vec3(.32,.303,.284),.34*edgeWalk)*grain;
+        alb=mix(alb,white,cover*(1.-.85*tr.x));
+        alb*=1.-(.115+.19*dusting)*daySnow*tr.x;
+        alb+=white*min(1.,cover+.11)*(.29*daySnow*tr.y);
+        if(cover>.193)surfaceTag=1.;
+      }
+    }
+`
+  );
+
+  // src/snow_ice.js
+  var LAKE_ICE = (
+    /* glsl */
+    `
+      float winterSun=surfaceDaylight()*(1.-smoothstep(650.,1690.,dist));
+      if(winterSun>.001){
+        float px=max(.001,length(fwm));
+        float nearIce=1.-smoothstep(.28,1.15,px);
+        float grain=1.-smoothstep(.027,.134,px);
+        // The two ice colours have different diffuse reflectance.
+        // Across the water, irregular strips of snow catch downwind
+        // from rough patches. Integer wind axes wrap at tile edges.
+        vec2 wind=vec2(ml.x+ml.y,3.*(ml.y-ml.x));
+        float sweep=fineNoise(wind,9.,58)-.5;
+        wind.y+=1.34*sweep+.67*(nB-.5);
+        float frost=fineNoise(ml,23.,33)-.5;
+        float fleck=0.,sugar=0.,ripple=0.,gleam=0.;
+        if(nearIce>.001){
+          fleck=nearIce*(fineNoise(wind,54.,29)-.5);
+          // The short wind lips have a steeper lee side. Sample both
+          // faces in metres so they stay fixed when the camera turns.
+          float ridge=fineNoise(wind,37.,16);
+          float back=fineNoise(wind+vec2(0.,.23),37.,16);
+          float raking=dot(Ld,north-east);
+          ripple=nearIce*(smoothstep(.29,.68,ridge)-smoothstep(.29,.68,back))
+            *(.38+1.34*abs(raking))*sign(raking);
+          if(grain>.01){
+            sugar=grain*(fineNoise(ml,473.,38)-.5);
+            float spark=fineNoise(ml,1147.,139);
+            gleam=smoothstep(.888,.976,spark+.071*sugar)
+              *(1.-smoothstep(.009,.061,px))*grain;
+          }
+        }
+        float crust=smoothstep(-.36,.29,frost+.26*sweep+.33*fleck+.4*(nB-.5));
+        float rim=1.-smoothstep(.2,3.5,-sdf);
+        // Snow also blows off narrow streaks inside the larger drifts.
+        // Keep scoured ice broken up by strips of rougher white ice.
+        float shift=.58*sweep+.31*frost+.36*fleck+.15*sugar;
+        float amountIce=.52*scour+.19+.36*(nB-.5)+shift-uStorm.w*.19-rim*(.135+.134*crust);
+        float bare=smoothstep(.274,.562,amountIce);
+        float shear=smoothstep(.18,.39,amountIce)*(1.-smoothstep(.49,.64,amountIce));
+        vec3 driftC=vec3(.483,.566,.664)*(.884+.21*nC+.156*sweep+.23*fleck+.32*sugar);
+        driftC*=clamp(1.+.331*ripple,.61,1.31);
+        driftC+=gleam*vec3(.53,.65,.81);
+        vec3 dark=vec3(.039,.092,.142)*(.82+.33*nB+.39*fleck);
+        vec3 white=vec3(.231,.351,.426)*(.86+.28*nC+.36*sugar+.22*fleck);
+        vec3 plate=mix(dark,white,.07+.91*crust*crust);
+        driftC*=1.+shear*(.277*sweep-.21);
+        // Fractures have a pale scattering face, a darker opposite
+        // edge and a ragged dusting of snow. Widen by the projected
+        // pixel, conserving coverage on the approach to the horizon.
+        if(nearIce>.001 && bare>.002){
+          vec2 plane=vec2(dot(ml,vec2(-1.,3.)),dot(ml,vec2(4.,1.)))/48.;
+          plane+=vec2(vnoise(m*.038+49.),vnoise(m*.044-32.))*.53;
+          plane+=.021*frost+.0071*fleck+.0022*sugar;
+          vec2 cuts=(fract(plane)-.5)*vec2(15.18,11.64);
+          float spread=max(.005,px*.62);
+          vec2 width=vec2(.016,.0072)*(.91+.74*frost+.36*sugar);
+          vec2 cover=width/(width+spread);
+          vec2 face=(1.-smoothstep(vec2(0.),width+spread,abs(cuts)))*cover;
+          vec2 lip=(1.-smoothstep(vec2(0.),width+spread,abs(cuts+.019)))*cover;
+          float joint=dot(face,vec2(1.,.73))*(.68+.32*crust);
+          float branch=abs(cuts.x+.069+.208*cuts.y+.08*fleck);
+          float fork=(1.-smoothstep(.004,.016+spread,branch))*cover.x
+            *smoothstep(-.33,.048,cuts.y)*(1.-smoothstep(.13,1.86,cuts.y));
+          float powder=1.-smoothstep(.005,.11+spread,abs(cuts.x));
+          joint+=.49*fork+powder*min(1.,.072/spread)*(.093+.15*fleck);
+          plate*=1.-nearIce*.51*min(1.,lip.x+lip.y);
+          plate+=nearIce*vec3(.53,.59,.61)*joint;
+          // A shallow layer of trapped air below the glossy surface.
+          // The deeper pockets shift farther than the surface frost
+          // as the observer changes direction.
+          if(px<.039){
+            vec2 ray=vec2(dot(V,east),dot(V,north));
+            float haze=smoothstep(.577,.894,fineNoise(ml-.037*ray,93.,137));
+            float pores=0.;
+            // Lens-shaped air pockets, with a brighter rim. Give the
+            // two layers a different orientation, size and burial depth.
+            for(int layer=0;layer<2;layer++){
+              float size=layer==0?368.:847.;
+              vec2 a=ml-(layer==0?.036:.011)*ray;
+              vec2 q=(layer==0?a:vec2(a.x-a.y,a.x+a.y))*(size/48.);
+              vec2 cell=floor(q);
+              ivec2 j=ivec2(mod(cell,size))+37*layer;
+              vec2 rand=vec2(hash2(j),hash2(j+29));
+              vec2 p=fract(q)-.5-(rand-.5)*.47;
+              float radius=.046+.172*hash2(j+462);
+              float d=length(p*vec2(.91,1.09));
+              float blur=max(.016,px*size*(layer==0?.009:.015));
+              float disk=1.-smoothstep(radius-blur,radius+blur,d);
+              float ring=smoothstep(.43*radius,.94*radius,d);
+              pores+=disk*(.37+.72*ring)*smoothstep(.14,.66,rand.x)
+                *min(1.,radius/blur);
+            }
+            float fade=1.-smoothstep(.009,.039,px);
+            plate+=vec3(.22,.251,.264)*(.123*haze+pores*(.27+.73*haze))*fade*(.37+.63*crust);
+          }
+        }
+        land=mix(land,mix(driftC,plate,bare),iceW*winterSun);
+        icePolish=vec3(winterSun*bare*(1.-.63*crust),
+          winterSun*vec2(.008*frost+.004*fleck,.012*sweep+.006*sugar));
+      }
+`
+  );
+  var ICE_NORMAL = (
+    /* glsl */
+    `
+    float solid=iceW*daySurface;
+    if(solid>.001){
+      vec3 still=normalize(up+icePolish.y*east+icePolish.z*north);
+      Nw=normalize(mix(Nw,still,solid));
+      var=mix(var,mix(.033,.0028,icePolish.x),solid);
+    }
+`
+  );
+  var ICE_REFLECTION = (
+    /* glsl */
+    `
+    if(icePolish.x>.001 && iceW>.001){
+      float window=iceW*icePolish.x;
+      float shineIce=window*(.039+.918*fres);
+      col=mix(col,refl,shineIce)+sunE*sh*window*spec/(1.+1.7*spec);
+      if(shineIce>.028)surfaceTag=3.+shineIce;
+    }
+`
+  );
+
+  // src/snow_air.js
+  var SNOW_AIR = (
+    /* glsl */
+    `
+    if(uStorm.x>.001){
+      vec3 view=ray/max(range,.1);
+      float elev=dot(view.yz,-uCam.yz/max(1.,length(uCam.yz)));
+      float gust=uStorm.z;
+      // Hold some contrast between the near and far sides of a
+      // square. Only the strongest gusts close in across a valley.
+      float rate=mix(.00156,.00483,gust*gust);
+      float depth=min(3900.,range)*rate;
+      float shell=1.-.36*smoothstep(.24,.88,elev);
+      float shelter=mix(smoothstep(28.,144.,range),1.,step(.001,uStorm.w));
+      float opacity=(1.-exp(-depth))*uStorm.x*shell*shelter;
+      // Bright, soft scattering towards the light. A little of the
+      // cylinder remains visible through gaps toward the zenith.
+      vec3 haze=uAmbIrr*vec3(1.49,1.545,1.67)+uSunCol*(.026+.053*mu*mu);
+      S=mix(S,haze,opacity);
+      T*=1.-opacity;
+    }
+`
+  );
+
+  // src/snow_woods.js
+  var NEEDLE_COAT = (
+    /* glsl */
+    `
+    #if !defined(GRASS) && !defined(CORN)
+    if(uWinter>.5 && !bareW && uSunCol.r>.06){
+      float angle=dot(N,up);
+      float daySnow=smoothstep(.06,.22,uSunCol.r);
+      float oldCoat=.45*smoothstep(.2,.8,angle);
+      float sunSide=.5+.5*dot(N,vec3(.91,.413*up.z,-.413*up.y));
+      float cluster=sin(4.96*vStemHeight+vAux*23.)*.5+.5;
+      float cover=smoothstep(-.1,.778,angle+.206*(cluster-.5)-.15*sunSide);
+      float tip=smoothstep(.034,.177,t.g);
+      // Keep the deep green between clumps, even in the shorter
+      // silhouette used for a whole bough in the middle distance.
+      float rim=(.46+.49*tip)*(.65+.35*cluster);
+      float pineSnow=cover*(.21+.67*rim)+.034*(1.-sunSide);
+      float powder=smoothstep(.03,.61,t.a)*(.19+.81*tip);
+      pineSnow+=uStorm.w*(.135*powder+.045*rim);
+      vec3 crystals=mix(vec3(.311,.393,.485),SNOW,.244+.64*rim);
+      vec3 snowLeaf=mix(alb*vec3(.713,.84,.901),crystals,min(.83,pineSnow));
+      alb=mix(mix(alb,SNOW,oldCoat),snowLeaf,daySnow);
+    }else
+    #endif
+`
+  );
+  var TIMBER_COAT = (
+    /* glsl */
+    `
+    #if !defined(GRASS) && !defined(CORN)
+    if(uWinter>.5 && uSunCol.r>.06 && dist<94.){
+      // Exposed tops catch snow. Wind drives a finer coat against
+      // the stem. Keep lichens and furrows in the gaps between it.
+      float nearWood=1.-smoothstep(41.,94.,dist);
+      float gravity=dot(N,up);
+      float crown=smoothstep(.37,.91,gravity);
+      float windward=smoothstep(.13,.93,dot(N,vec3(-.91,.413*up.z,-.413*up.y)));
+      float d=-vUV.x-1.;
+      vec2 cyl=vec2(cos(6.283185*d),sin(6.283185*d));
+      vec2 patchUV=cyl*3.241+vec2(vAux*9.14,vUV.y*.774);
+      float shag=vnoise(patchUV)-.5;
+      float snowFoot=1.-smoothstep(.035,.38,vStemHeight+shag*.156);
+      float patchy=shag*.381+.49*(wood.g-.5);
+      float dust=uStorm.w*windward*(.23+.55*smoothstep(.06,.344,patchy));
+      float rim=max(.84*crown+.28*patchy,.26*snowFoot+.32*windward*snowFoot);
+      float coat=clamp(max(rim,dust),0.,.86);
+      coat*=nearWood*smoothstep(.06,.22,uSunCol.r);
+      vec3 top=mix(vec3(.294,.352,.406),SNOW,.26+.55*crown+.16*shag);
+      alb=mix(alb,top,coat);
+    }
+    #endif
 `
   );
 
@@ -31406,7 +31769,6 @@ vec2 gridAt(vec3 rel) {
     `
 #if defined(DECAL_FADE) && !defined(BARRIERS)
 #ifndef KERBS
-uniform highp sampler2DArray uMatTex;
 uniform vec3 uWalkEye;
 uniform vec2 uWalkOrigin;
 ${GROUND_PLATES}
@@ -31880,12 +32242,39 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
   var WOODLINE_FS = (
     /* glsl */
     `
-      vec4 foliage=texture2D(uWoodline,vCol2.xy);
+      vec2 dx=dFdx(vCol2.xy),dy=dFdy(vCol2.xy);
+      bool snowDay=uWinter>.5 && uSunCol.r>.06;
       bool bare=uWinter>.5 && vCol2.z<.5;
+      vec2 tap=vCol2.xy;
+      float spread=1.;
+      if(snowDay){
+        // Each silhouette has its own lean, branch lengths and
+        // spacing between whorls. Keep the surveyed top and root
+        // where they are, and stay in the same species cell.
+        float cell=floor(tap.x*4.);
+        float lateral=fract(tap.x*4.)-.5;
+        float r=fract(vAux*15.335);
+        float side=sin(9.23*vStyle+6.28*r);
+        float waist=4.*vStyle*(1.-vStyle);
+        float lift=smoothstep(.09,.49,vStyle);
+        float lean=(r-.5)*.206+side*.048;
+        lateral-=lean*lift;
+        lateral*=mix(1.,.87+.31*fract(vAux*7.32)+.113*side,waist);
+        float h=vStyle+.13*waist*(vAux-.5)+.038*side*lateral;
+        spread=1.-smoothstep(.437,.497,abs(lateral));
+        tap=vec2((cell+clamp(.5+lateral,.009,.991))*.25,.5+.5*clamp(h,.008,.992));
+      }
+      vec4 foliage=textureGrad(uWoodline,tap,dx,dy);
       float footprint=abs(dot(normalize(cross(dFdx(vRel),dFdy(vRel))),V));
       float detail=bare ? .03 : 1.-.71*uWinter;
       float cln=clamp(.15+1.32*foliage.r,.0,1.);
       float area=bare?smoothstep(.032,.354,foliage.a):smoothstep(.099,.692,foliage.a);
+      if(snowDay){
+        float split=fract(13.77*vAux);
+        float cut=(bare?.012:.054)*(split-.5);
+        float open=smoothstep(bare?.045:.12,bare?.445:.756,foliage.a+cut);
+        area=open*spread;
+      }
       leafK=area*smoothstep(.017,.18,footprint);
       if(leafK<.017)discard;
       float branch=smoothstep(.135,.247,vStyle);
@@ -31898,7 +32287,19 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
       alb=mix(vec3(.041,.034,.029),alb,branch);
       if(uWinter>.5){
         float snow=clamp(foliage.b*(bare?.69:.626),0.,1.);
-        alb=mix(alb,vec3(.48,.59,.71),snow*depthK);
+        if(snowDay){
+          // Snow is held on the upper face of a limb. The undercut
+          // and the tree behind it both stay in cooler shade.
+          float shelter=clamp(2.5*(vCol2.z-step(.5,vCol2.z)),0.,1.);
+          float gap=.69+.42*fract(vAux*16.821);
+          float crown=smoothstep(.11,.91,vStyle);
+          float sideLight=clamp(.5+.5*dot(N,up),0.,1.);
+          float caught=clamp(snow*gap*(.51+.47*sideLight+.27*crown),0.,.72);
+          vec3 coat=mix(vec3(.183,.245,.319),vec3(.61,.677,.732),sideLight);
+          alb=mix(alb,coat,caught*depthK);
+          alb*=mix(vec3(1.),vec3(.488,.541,.647),shelter);
+          alb*=.811+.218*crown+.148*fract(vAux*9.806);
+        }else alb=mix(alb,vec3(.48,.59,.71),snow*depthK);
       }
 `
   );
@@ -31923,23 +32324,32 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     for (const i of src.index.array) if (i < bark) idx.push(i);
     const point7 = (i) => vector().fromBufferAttribute(P6, i);
     const top5 = vector().set(0, 1, 0), ends = [];
+    const shrub = sp === SHRUB;
     for (const chain2 of chains) {
       if (chain2.length < 2) continue;
-      const a2 = chain2.at(-2), b3 = chain2.at(-1), root2 = point7(b3);
-      if (root2.y < H3 * 0.21) continue;
-      const h = root2.y / H3, axis3 = vector().subVectors(root2, point7(a2)).normalize();
-      const radial2 = vector().set(root2.x, 1e-4, root2.z).normalize();
-      const seed2 = b3 * 3.17 + sp * 1.13;
-      const count = wide ? 4 : 1;
+      if (point7(chain2.at(-1)).y < H3 * (shrub ? 0.13 : 0.21)) continue;
+      const seed2 = chain2.at(-1) * 3.17 + sp * 1.13;
+      const count = wide || shrub ? 4 : chain2.length > 2 ? 3 : 2;
       for (let n6 = 0; n6 < count; n6++) {
-        const angle4 = wide ? (n6 - 1.5) * 0.68 : 0.17 * Math.sin(seed2 * 17);
-        const dir = axis3.clone().multiplyScalar(0.55).addScaledVector(radial2, 0.33);
-        dir.applyAxisAngle(top5, angle4).addScaledVector(top5, 0.29 + 0.28 * Math.sin(seed2 + n6));
-        if (h > 0.79) dir.y += 0.56;
+        const inner = !wide && n6 === 2 && chain2.length > 2;
+        if (!wide && !shrub && n6 === 1 && Math.sin(seed2 * 4.54) < 0.47) continue;
+        if (wide && n6 === 3 && chains.length > 8 && Math.sin(seed2) < 0.28) continue;
+        const index4 = chain2.length - (inner ? 2 : 1);
+        const b3 = chain2[index4], root2 = point7(b3);
+        if (root2.y < H3 * 0.094) continue;
+        const axis3 = vector().subVectors(root2, point7(chain2[index4 - 1])).normalize();
+        const radial2 = vector().set(root2.x, 0, root2.z);
+        if (radial2.lengthSq() < 1e-3) radial2.set(Math.cos(seed2), 0, Math.sin(seed2));
+        radial2.normalize();
+        const phase = seed2 + 2.28 * n6;
+        const angle4 = (wide || shrub ? (n6 - 1.5) * 0.68 : inner ? 1.21 : n6 === 1 ? -0.76 : 0.137) + 0.16 * Math.sin(phase * 7);
+        const dir = axis3.clone().multiplyScalar(0.57).addScaledVector(radial2, 0.35);
+        dir.applyAxisAngle(top5, angle4).addScaledVector(top5, (sp === 2 ? 0.42 : sp === 1 ? 0.135 : 0.27) + 0.29 * Math.sin(phase));
+        if (root2.y > H3 * 0.85) dir.y = Math.min(dir.y, 0.32);
         dir.normalize();
         const side4 = vector().crossVectors(dir, top5).normalize();
-        side4.applyAxisAngle(dir, 1.316 * Math.sin(seed2 + 2.28 * n6));
-        const len2 = (wide ? 2.83 : 1.84) * (0.97 + 0.236 * Math.cos(n6 * 2.36 + seed2));
+        side4.applyAxisAngle(dir, (n6 % 2 ? 1 : -1) * (0.82 + 0.65 * Math.sin(phase)));
+        const len2 = (shrub ? 0.715 : wide ? 2.68 : inner ? 1.37 : n6 === 1 ? 1.59 : 1.96) * (0.97 + 0.22 * Math.cos(n6 * 2.36 + seed2));
         const end2 = root2.clone().addScaledVector(dir, len2);
         const limit6 = (p, width6) => {
           const d2 = Math.hypot(p.x, p.z);
@@ -31953,7 +32363,14 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
           const maxWidth = k > 1e-5 ? (Math.sqrt(m2 * m2 + k * space) - m2) / k : width6;
           return Math.min(width6, maxWidth, (H3 - p.y) / Math.max(1e-3, Math.abs(side4.y)));
         };
-        const width5 = len2 * (wide ? 0.473 : 0.425);
+        const width5 = len2 * (wide ? 0.47 : shrub ? 0.383 : 0.437);
+        const room = 0.57 * width5;
+        const r = Math.hypot(end2.x, end2.z);
+        if (r > R2 - room) {
+          end2.x *= (R2 - room) / r;
+          end2.z *= (R2 - room) / r;
+        }
+        end2.y = Math.min(end2.y, H3 - room * Math.abs(side4.y));
         const topWidth = limit6(end2, width5), bottomWidth = limit6(root2.clone(), width5);
         const id4 = attributes.aTuv.length / 2;
         for (let k = 0; k < 4; k++) {
@@ -32104,14 +32521,50 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
     `
     // Keep the light of the bark between the joints and through the
     // twigs, including the exposed upper edge where snow settles.
-    vec2 twig=texture2D(uLeafTex,vUV).rg;
+    vec2 twig=texture2D(uLeafTex,vUV,-0.38).rg;
     float face=abs(dot(normalize(cross(dpX,dpY)),V));
-    cov=smoothstep(.082,.828,twig.r)*smoothstep(.04,.203,face);
-    if(cov<.018)discard;
+    float twigPx=length(dFdx(vUV)*vec2(1280.,768.))+length(dFdy(vUV)*vec2(1280.,768.));
+    float fine=smoothstep(2.,26.,twigPx);
+    // The coarser levels already broaden the finest twig tips.
+    // Correct for that spread before overlapping branches accumulate.
+    float tip=smoothstep(.18,.53,fract(vUV.y*2.));
+    float maples=1.-step(.5,abs(vSp));
+    float area=twig.r/(1.+.64*fine+(.28+.19*maples)*tip);
+    float solid=smoothstep(.091,.984,area);
+    cov=mix(solid,area,.36)*smoothstep(.073,.31,face);
+    // Centre line of each of the eight terminal leaders, sampled
+    // at 16 percent steps along the fork in bake/winter_forks.mjs.
+    // Keep the main twig continuous when filtering dissolves the
+    // much finer peripheral shoots. Its taper is in the drawing's
+    // coordinates, with the lower bound set by pixel width.
+    const vec4 stem[8]=vec4[8](
+      vec4(0.51319,0.52251,0.48074,0.42324),
+      vec4(0.51349,0.54156,0.61518,0.73297),
+      vec4(0.50915,0.5216,0.53832,0.55839),
+      vec4(0.50278,0.49202,0.45941,0.43202),
+      vec4(0.50997,0.52211,0.51757,0.49568),
+      vec4(0.52187,0.5661,0.61137,0.67755),
+      vec4(0.49093,0.49151,0.51843,0.54997),
+      vec4(0.49456,0.49689,0.51822,0.5569));
+    vec2 treeCell=vUV*vec2(4.,2.);
+    vec4 path=stem[clamp(int(treeCell.x)+4*int(treeCell.y),0,7)];
+    vec2 local=fract(treeCell);
+    vec4 bend=clamp(vec4(local.y*6.25)-vec4(0.,1.,2.,3.),0.,1.);
+    float axis=.5+dot(bend,path-vec4(.5,path.xyz));
+    float px=max(.0001,fwidth(local.x-axis));
+    float wd=.0185-.016*local.y;
+    float radius=max(wd,0.448*px);
+    float pencil=1.-smoothstep(radius-.55*px,radius+.55*px,abs(local.x-axis));
+    float taper=1.-smoothstep(.34,.65,local.y);
+    float stemCover=0.921*taper*pencil*smoothstep(.007,.038,px)*(1.-smoothstep(.12,.29,px));
+    cov=max(cov,stemCover*smoothstep(.063,.24,face));
+    if(cov<.086)discard;
     float birch=1.-step(.499,abs(vSp-2.));
-    vec3 barkTint=mix(vec3(.078,.067,.058),vec3(.244,.223,.191),birch);
+    vec3 barkTint=mix(vec3(.118,.101,.089),vec3(.293,.269,.242),birch);
     alb=barkTint*(.51+1.17*twig.g)*(.89+.22*vAux);
-    alb=mix(alb,vec3(.55,.56,.57),.71*smoothstep(.636,1.,twig.g));
+    N=normalize(mix(N,up,.37));
+    float snow=smoothstep(.553-.091*uStorm.w,.879,twig.g);
+    alb=mix(alb,vec3(.537,.565,.63),.77*snow);
     leaf=false;
 `
   );
@@ -32148,6 +32601,10 @@ vec3 dayWalk(vec3 alb, vec2 q, vec2 g, float wd, float kind, bool noJ, inout vec
         terrain.bare.limbs = {};
         const leaves2 = g.depthMat?.leaves;
         if (leaves2) g.depthMat.limbs = {};
+        if (terrain.underMat && terrain.leafGeos.hi?.[SHRUB]) {
+          terrain.bare.shrub = bareLimbs(terrain.leafGeos.hi[SHRUB], SHRUB, false);
+          terrain.bare.under = branchMaterial(terrain.underMat, mat.uniforms.uForks);
+        }
         for (const l of ["hi", "mid"]) {
           terrain.bare.limbs[l] = terrain.leafGeos[l].slice(0, 4).map((src, s33) => bareLimbs(src, s33, l === "mid"));
           terrain.bare[l] = branchMaterial(terrain.leafMat[l], mat.uniforms.uForks);
@@ -32721,7 +33178,6 @@ vec3 novemberTint(vec3 base,float k,float seed){
     /* glsl */
     `
 uniform sampler2D uWalkRoots;
-uniform highp sampler2DArray uMatTex;
 uniform vec3 uWalkEye;
 uniform vec2 uFloor,uWalkOrigin;
 uniform float uAutumn;
@@ -34673,7 +35129,7 @@ const vec3 W_ACCENT[16] = vec3[16](
     return v2 === 0 ? clamped : v2 === 3 ? -1 : v2 - 1;
   }
   function copy(into, from, dx3, dy3) {
-    const { data } = from.lcTex.image, stride8 = data.length / (n3 * n3);
+    const { data } = from.lcTex.image, stride9 = data.length / (n3 * n3);
     const rim5 = into.lawnRim;
     let changed = false;
     const x02 = dx3 < 0 ? -1 : dx3 * n3, y02 = dy3 < 0 ? -1 : dy3 * n3;
@@ -34681,7 +35137,7 @@ const vec3 W_ACCENT[16] = vec3[16](
     for (let y2 = y02; y2 < y1; y2++) {
       for (let x3 = x02; x3 < x1; x3++) {
         const k = slot(x3, y2), p = k >> 4, b3 = 2 * (k & 15);
-        const v2 = lawnPart(data[((y2 - dy3 * n3) * n3 + (x3 - dx3 * n3)) * stride8]);
+        const v2 = lawnPart(data[((y2 - dy3 * n3) * n3 + (x3 - dx3 * n3)) * stride9]);
         const word2 = rim5[p] & ~(3 << b3) | (v2 < 0 ? 3 : v2 + 1) << b3;
         if (word2 !== rim5[p]) {
           rim5[p] = word2;
@@ -35583,6 +36039,7 @@ vec3 railTrack(vec2 xy,vec2 st,vec2 sight,vec2 px,float distanceToEye,
     /* glsl */
     `
 uniform vec3 uCam;        // camera, cylinder space (m)
+uniform vec4 uStorm;      // winter precipitation, seconds, gust, outdoors
 uniform vec3 uSunPos;     // the light on the axis
 uniform vec3 uSunCol;     // its colour x strength (sun by day, moon by night)
 uniform vec3 uAmbRad;     // ambient sky radiance (multiple scattering, light off the far wall)
@@ -35740,7 +36197,7 @@ void atmosphere(vec3 p, out vec3 T, out vec3 S) {
     veil*=1.-smoothstep(2650.,13500.,range);
     S=mix(S,airLight,veil);
     T*=1.-veil;
-  }
+${SNOW_AIR}  }
 }
 
 // Direct + ambient irradiance at p for a surface with normal N (cylinder space).
@@ -36788,7 +37245,8 @@ uniform float uWaterDepth;   // 1 when its alpha is 2 x the water's depth in met
 ${APRON_HEAD}
 uniform sampler2D uLc;       // NOAA C-CAP 2016 land cover, one ground kind per square metre (bake/c11_landcover.py)
 uniform float uRealRoads;    // 1 when every street is in the road data (no invented street pattern on distant towns)
-uniform sampler2D uWebMask; // Overview cutout or daylight pier reflection, mutually exclusive.
+uniform sampler2D uWebMask; // Overview, pier reflection or snow contacts. Exclusive.
+${PRINT_LOOKUP}
 ${NAVY_WATER}
 #ifdef TERRAIN_COARSE
 // These tiles carry none of the local maps. Compile their lookups out entirely.
@@ -37099,6 +37557,7 @@ void main() {
   float manyLanes = 0.0;                           // 1 on a one-way carriageway of two lanes or more
   float roadTone = 1.0, toneKnown = 0.0;           // the road's own brightness over its neighbourhood's roads (measured)
   float wheelPath=0., binder=0.;
+  vec3 rut=vec3(0.);
   float wearMul = 1.0, wearSeal = 0.0;              // the asphalt's patches and sealed cracks (estimated: items 36, 37)
   int surf = 0; vec2 surfQ = vec2(0.0), surfSpan = vec2(12.192, 1e6);    // a street's own surface (roadSurface), and where on it
   float streetEdge = 1e3;                           // metres outside the streets' paving (in reach of the road texture)
@@ -37411,6 +37870,7 @@ ${ASPHALT_BITES}      // a shoulder MassDOT's inventory says is not paved (compa
           float lwear = (1.0 - wheel * mix(0.06, 0.11, age2) * mix(0.55, 1.0, brk) - travelled * 0.03) * (1.0 - drip * 0.14) * (1.0 + 0.05 * marg) * (1.0 - gut * 0.10 * mix(0.5, 1.0, brk));
           wearMul *= mix(1.0, lwear, wkL);
           wheelPath = wkL*wheel*(.72+.28*brk);
+${LANE_SNOW}
           binder = wkL*(.38*travelled+.62*drip);
         }
 ${RUMBLE}      } else if (style == 3) {
@@ -38239,6 +38699,7 @@ ${WHARF_PAVING}
   // along the paving's edge; the woods take theirs in their floor and canopy (above), the water stays open.  The
   // paving, the water and the woods' dark keep the place's shape readable under it
   float iceW = 0.0;
+  vec3 icePolish=vec3(0.);
   if (uWinter > 0.0) {
     float slopeK = smoothstep(0.62, 0.86, dot(N, up)), drift = 0.88 + 0.24 * vnoise(m * 0.35 + 9.1);
     float bank = streetEdge > 0.0 ? (1.0 - smoothstep(0.4, 1.8, streetEdge)) * smoothstep(0.0, 0.25, streetEdge) : 0.0;
@@ -38258,6 +38719,7 @@ ${WOODLAND_SNOW}
     if (iceW > 0.0) {
       float scour = smoothstep(0.42, 0.62, vnoise(m * 0.013 + 4.1) * 0.7 + vnoise(m * 0.06 + 1.7) * 0.3);
       land = mix(land, mix(SNOW * (0.94 + 0.12 * nC), vec3(0.26, 0.29, 0.31) * (0.9 + 0.2 * nB), scour * 0.8), iceW);
+${LAKE_ICE}
     }
   }
   // late in October the leaves drift against the kerbs of streets under trees, in heaps along the gutter
@@ -38301,7 +38763,7 @@ ${LOT_JOINT}  }
     surfaceRoughness = mix(surfaceRoughness, mix(.22,.37-.16*wheelPath-.10*puddle,rainDay), wetHard);
   }
   vec3 col = land * (E + headlamp(vRel, N)) * (1.55 * carContact(vRel));      // palette lifted a little from measured reflectance
-  float daySurface = surfaceDaylight();
+${LOOSE_SNOW}  float daySurface = surfaceDaylight();
   float reliefK = kT * (1.0 - smoothstep(0.055, 0.22, fp)) * (1.0 - mark) * (1.0 - water);
   vec3 detailN = surfaceNormal(N, dFdx(vRel), dFdy(vRel), relief, reliefK);
   detailN = normalize(detailN - (east * plateTilt.x + north * plateTilt.y) * kT * (1. - .8 * mark) * (1. - water));
@@ -38533,6 +38995,7 @@ ${BOG_LIGHT}
       wcol=mix(wcol,vec3(.012,.108,.121),stir*(.23+.46*smoothstep(-.28,.36,swell)));
     }
     vec3 Nw = normalize(up - east * sl.x - north * sl.y);
+${ICE_NORMAL}
     float cv = max(dot(V, Nw), 0.02);
     float fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0);
     if(daySurface>.001){
@@ -38615,6 +39078,7 @@ ${BOG_LIGHT}
     float shine=(.086+.74*fres)*water*(1.-iceW)*(1.-froth);
     shine*=1.-.894*shipImage;
     if (shine>.02) surfaceTag=3.+shine;
+${ICE_REFLECTION}
   }
 
   // ---- the window: where a neighbouring state would be the hull is glass, behind a quay at the edge of the border sea
@@ -39053,6 +39517,14 @@ vec3 fBump(vec3 pos, vec3 N, float h) {
 #endif
 #ifdef GROOVED
 varying vec3 vLine;
+#endif
+// The kerbs and the paint above a roadway use the same plate set.
+#if defined(KERBS) || (defined(DECAL_FADE) && !defined(BARRIERS))
+uniform highp sampler2DArray uMatTex;
+#endif
+#if defined(DECAL_FADE) && !defined(BARRIERS)
+uniform sampler2D uWebMask;
+${PRINT_LOOKUP}
 #endif
 #ifdef DECAL_FADE
 uniform vec2 uCoverR;        // where it fades out (terrain.js decalMat), in a share of its coverage
@@ -39544,6 +40016,7 @@ ${ROAD_FINISH_DECAL}
         surfaceTag=2.+grip*uWet*damp;
       }
     }
+${WALK_SNOW}
   #endif
 ${IRON_FS}
   vec3 emis = vec3(0.0);
@@ -43002,7 +43475,7 @@ ${SHOOT_LIGHT}
       alb*=mix(vec3(1.),pigment,daylightLeaf*(1.-aut.x));
     #endif
     alb = mix(alb, vec3(0.060, 0.052, 0.046), aut.y * 0.35);
-    if (uWinter > 0.0) alb = mix(alb, SNOW, uWinter * 0.45 * smoothstep(0.2, 0.8, dot(N, up)));     // snow on the boughs
+${NEEDLE_COAT}    if (uWinter > 0.0) alb = mix(alb, SNOW, uWinter * 0.45 * smoothstep(0.2, 0.8, dot(N, up)));     // snow on the boughs
     if (bareW) alb = vec3(0.060, 0.052, 0.046) * (0.85 + 0.3 * vAux);
     #if defined(GRASS) && !defined(CORN)
       if (uWinter > 0.0) { float gl = dot(alb, vec3(0.2126, 0.7152, 0.0722)); alb = mix(alb, gl * vec3(1.5, 1.0, 0.55), uWinter * 0.9); }    // (dormant, straw)
@@ -43045,7 +43518,7 @@ ${SHOOT_LIGHT}
 ${STREET_BARK}
 ${ROOT_BARK}
     }
-  }
+${TIMBER_COAT}  }
   vec3 Ld = normalize(vLd), sunE = vSunE;
   #ifdef LOD_BOUGH
   float sh = leaf ? crownShadow(vRel, N, Ld) : sunShadow(vRel, N, Ld);
@@ -44367,14 +44840,14 @@ void main(){
   }
   function springSites(calendar, m2) {
     if (!calendar || m2.center[0] + L / 2 < 206600 || m2.center[0] + L / 2 > 217900) return;
-    const { data, center: c5, my: my2, stride: stride8, axes: axes3 } = m2;
-    const i = stride8 === 10 ? 1 : 0;
+    const { data, center: c5, my: my2, stride: stride9, axes: axes3 } = m2;
+    const i = stride9 === 10 ? 1 : 0;
     const table3 = calendar.cellsBySize[i];
     const refs = table3.get(cells(c5[0] + L / 2, my2, cellSizes[i]));
     if (!refs) return;
     let found;
     let ai2 = 0;
-    for (let p = 0, j = 0; p < data.length && data[p + 8] < 16; p += stride8, j++) {
+    for (let p = 0, j = 0; p < data.length && data[p + 8] < 16; p += stride9, j++) {
       if (data[p + 5] > 0.5) continue;
       while (axes3 && ai2 < axes3.length && axes3[ai2] < j) ai2 += 4;
       const x3 = c5[0] + data[p] + L / 2;
@@ -46223,7 +46696,7 @@ void main(){
   }
 
   // src/walk_barriers.js
-  function blockRows(way3, rows7, x3, y2, z, a2, b3, f3, g, stride8, gap3) {
+  function blockRows(way3, rows7, x3, y2, z, a2, b3, f3, g, stride9, gap3) {
     if (!way3.lines.length) return;
     for (let i = 0; i + 15 < rows7.length; i += 16) {
       const ax3 = x3 + rows7[i], bx2 = x3 + rows7[i + 4];
@@ -46237,18 +46710,18 @@ void main(){
         rows7[i + 12] * Math.max(1.08, Math.hypot(rows7[i + 8], rows7[i + 9])),
         rows7[i + 13] * Math.max(1.08, Math.hypot(rows7[i + 10], rows7[i + 11]))
       );
-      const r2 = (gap3 + width5) ** 2 + stride8 * stride8 * 0.25, r = Math.sqrt(r2);
+      const r2 = (gap3 + width5) ** 2 + stride9 * stride9 * 0.25, r = Math.sqrt(r2);
       const scale3 = 1 / Math.max(vx2 * vx2 + vy2 * vy2, 1e-9);
       for (const l of way3.lines) {
         if (lo3 > l.z1 + 2.03 || hi3 < l.z0 + 0.05) continue;
         const { dx: dx3, dy: dy3 } = l, ox2 = ax3 - l.x, oy2 = ay2 - l.y, side4 = ox2 * dy3 - oy2 * dx3, end2 = side4 + vx2 * dy3 - vy2 * dx3;
         if (Math.min(side4, end2) > r || Math.max(side4, end2) < -r) continue;
         const u = ox2 * dx3 + oy2 * dy3, v2 = u + vx2 * dx3 + vy2 * dy3;
-        const start2 = Math.max(0, Math.ceil((Math.min(u, v2) - r) / stride8));
-        const last = Math.min(l.last, Math.floor((Math.max(u, v2) + r) / stride8));
+        const start2 = Math.max(0, Math.ceil((Math.min(u, v2) - r) / stride9));
+        const last = Math.min(l.last, Math.floor((Math.max(u, v2) + r) / stride9));
         for (let j = start2; j <= last; j++) {
           if (l.blocked[j]) continue;
-          const px3 = j * stride8 * dx3 - ox2, py2 = j * stride8 * dy3 - oy2;
+          const px3 = j * stride9 * dx3 - ox2, py2 = j * stride9 * dy3 - oy2;
           const t = Math.max(0, Math.min(1, (px3 * vx2 + py2 * vy2) * scale3));
           if ((px3 - t * vx2) ** 2 + (py2 - t * vy2) ** 2 > r2) continue;
           const base3 = az2 + t * (bz - az2), h = l.heights[j];
@@ -46791,10 +47264,10 @@ void main(){
   function decodeBuses(buffer, asset = vurl) {
     const table3 = new DataView(buffer);
     const end2 = table3.getUint32(0, true) + 4;
-    const { version, day, sources: sources2, patterns } = JSON.parse(
+    const { version, day, sources: sources2, patterns: patterns2 } = JSON.parse(
       new TextDecoder().decode(new Uint8Array(buffer, 4, end2 - 4))
     );
-    if (version !== 1 || !patterns?.length) return;
+    if (version !== 1 || !patterns2?.length) return;
     const changed = /* @__PURE__ */ new Set();
     for (const [file, hash5] of Object.entries(sources2)) {
       if (asset(file) === file + "?h=" + hash5 || file === "data/world.json") continue;
@@ -46804,7 +47277,7 @@ void main(){
     }
     const bins2 = Array.from({ length: DAY / BUCKET }, () => []);
     let cursor = end2;
-    for (const p of patterns) {
+    for (const p of patterns2) {
       if (p.n < 2 || p.stops.length < 2 || !p.line) throw Error("Invalid bus pattern");
       p.data = new Uint8Array(buffer, cursor, p.n * 9);
       p.table = table3;
@@ -46824,7 +47297,7 @@ void main(){
       p.trips = trips;
     }
     if (cursor !== buffer.byteLength) throw Error("Bus table length");
-    return { day, patterns, bins: bins2, bucket: BUCKET };
+    return { day, patterns: patterns2, bins: bins2, bucket: BUCKET };
   }
   async function loadBuses() {
     if (typeof DecompressionStream === "undefined") return;
@@ -47611,9 +48084,9 @@ void main(){
       }
     }
   }
-  function westGate({ kind, center: center2, my: my2, stride: stride8, data, railBase, railStart, laid }) {
-    if (kind !== "rails" || stride8 !== 9 || Math.abs(center2[0] + L * 0.5 - 215308) > 201 || Math.abs(my2 - 126045) > 207) return;
-    const n6 = data.length / stride8, start2 = railStart || 0, end2 = railBase || n6;
+  function westGate({ kind, center: center2, my: my2, stride: stride9, data, railBase, railStart, laid }) {
+    if (kind !== "rails" || stride9 !== 9 || Math.abs(center2[0] + L * 0.5 - 215308) > 201 || Math.abs(my2 - 126045) > 207) return;
+    const n6 = data.length / stride9, start2 = railStart || 0, end2 = railBase || n6;
     const cut3 = [], keep2 = [], mid4 = [0, 0, 0], map3 = [0, 0, 0];
     for (let j = start2; j < end2; j += 3) {
       const i = j * 9, tint = data[i + 6];
@@ -47734,8 +48207,8 @@ void main(){
     }
     tile2.parking.pier = { matrix: matrix4, inst, count: keep2.length };
   }
-  function pierPaint({ kind, center: center2, my: my2, data, stride: stride8 }) {
-    if (kind !== "gpaint" || stride8 !== 9 || Math.abs(center2[0] + L * 0.5 - 217124) > 224 || Math.abs(my2 - 126769) > 218 || data.length % 54) return;
+  function pierPaint({ kind, center: center2, my: my2, data, stride: stride9 }) {
+    if (kind !== "gpaint" || stride9 !== 9 || Math.abs(center2[0] + L * 0.5 - 217124) > 224 || Math.abs(my2 - 126769) > 218 || data.length % 54) return;
     const point7 = center2.slice(), visible2 = [], covered = [];
     function hits(i) {
       for (let k = 0; k < 3; k++) point7[k] = center2[k] + data[i + k];
@@ -48129,11 +48602,11 @@ void main(){
     [348, 340, 399, 353]
   ];
   function copleyPaths(world2) {
-    const [x3, y2] = parkXY(517, 297), data = [], stride8 = 0.4;
+    const [x3, y2] = parkXY(517, 297), data = [], stride9 = 0.4;
     for (const [x02, y02, x1, y1] of crosses) {
       const [u, v2] = parkXY(x02, y02), [a2, b3] = parkXY(x1, y1);
-      const d2 = Math.hypot(a2 - u, b3 - v2), n6 = Math.floor(d2 / stride8);
-      const row = [u - x3, v2 - y2, (a2 - u) * stride8 / d2, (b3 - v2) * stride8 / d2, n6, 6];
+      const d2 = Math.hypot(a2 - u, b3 - v2), n6 = Math.floor(d2 / stride9);
+      const row = [u - x3, v2 - y2, (a2 - u) * stride9 / d2, (b3 - v2) * stride9 / d2, n6, 6];
       for (let k = 0; k <= n6; k++) {
         const cx2 = u + row[2] * k, cy2 = v2 + row[3] * k;
         const h = world2.groundH(cx2, cy2, true);
@@ -48596,7 +49069,7 @@ void main(){
     const height2 = (variant === 1 ? 0.897 : 0.937) + 0.11 * rand(), width5 = 0.88 + 0.276 * rand();
     const speed = (1.04 + 0.46 * rand()) * (variant === 2 ? 1.154 : 1);
     const wait = 1.884 + rand() * 2.958;
-    const stride8 = Math.min(1.49, 1.027 + 0.276 * speed) * height2;
+    const stride9 = Math.min(1.49, 1.027 + 0.276 * speed) * height2;
     const palette2 = colours(variant, rand);
     return {
       route: route2,
@@ -48606,7 +49079,7 @@ void main(){
       width: width5,
       speed,
       wait,
-      stride: stride8,
+      stride: stride9,
       offset: (0.04 + 0.83 * rand()) * (route2.length / speed + wait) * 2,
       start: rand(),
       palette: palette2,
@@ -48931,6 +49404,8 @@ void main(){
           a2.work ? a2.work.clothes(type3, !lod) : outfit(type3, !lod, sitting2, a2.cover),
           this.facing
         ));
+        if (game2.snowTracks?.visible && d2 < 28 && opacity > 0.57)
+          game2.snowTracks.trails.plant(a2, this.pose.step, matrices, cam);
         this.write(a2, row, opacity, clock2, matrices);
         const g = m2.geometry;
         g.attributes.aRow.setX(g.instanceCount++, row);
@@ -49182,8 +49657,8 @@ void main(){
   ];
   function harvestCrew(site3) {
     const vectors2 = () => [new de(), new de(), new de()];
-    const wakes = vectors2(), contacts = vectors2(), boots = vectors2();
-    for (const v2 of contacts) v2.set(0, 0, 0, 0);
+    const wakes = vectors2(), contacts2 = vectors2(), boots = vectors2();
+    for (const v2 of contacts2) v2.set(0, 0, 0, 0);
     const walkers = teams[site3.town].map(([x3, y2, tx2, ty2, id4, depth2], i) => {
       const [a2, b3] = intoBed(site3, x3, y2);
       const heading = Math.atan2(ty2 - y2, tx2 - x3) - 0.36;
@@ -49205,14 +49680,14 @@ void main(){
         depth: depth2,
         wake: wakes[i],
         boots: boots[i],
-        contact: contacts[i].set(x3, y2, 0, 0),
+        contact: contacts2[i].set(x3, y2, 0, 0),
         immersion: 0,
         pose: rakeStroke,
         clothes: waders
       };
       return actor;
     });
-    return { walkers, contacts, wakes, boots };
+    return { walkers, contacts: contacts2, wakes, boots };
   }
 
   // src/bog_truck.js
@@ -51867,10 +52342,10 @@ void main(){
     const { count, a: a2, b: b3, c: c5, u, v: v2 } = grid3;
     const src = attr.array, dims = attr.itemSize;
     const part = attr.isInterleavedBufferAttribute;
-    const stride8 = part ? attr.data.stride : dims, off = part ? attr.offset : 0;
+    const stride9 = part ? attr.data.stride : dims, off = part ? attr.offset : 0;
     const data = new src.constructor(count * dims);
     for (let k = 0; k < count; k++) {
-      const i = off + a2[k] * stride8, j = off + b3[k] * stride8, h = off + c5[k] * stride8;
+      const i = off + a2[k] * stride9, j = off + b3[k] * stride9, h = off + c5[k] * stride9;
       const s33 = u[k], t = v2[k];
       for (let d2 = 0; d2 < dims; d2++) {
         const x3 = src[i + d2];
@@ -51893,9 +52368,9 @@ void main(){
   }
   function gradeAccess(c5, x3, y2, size4 = tileSide(c5)) {
     const { width: n6, data } = c5.lcTex.image;
-    const stride8 = data.length / (n6 * n6);
+    const stride9 = data.length / (n6 * n6);
     const i = Math.min(n6 - 1, Math.floor(n6 * x3 / size4)), j = Math.min(n6 - 1, Math.floor(n6 * y2 / size4));
-    if (!openCell(data[(i + j * n6) * stride8])) return 0;
+    if (!openCell(data[(i + j * n6) * stride9])) return 0;
     const k = 1 - smoothstep(0.08, 0.37, pavedShare(c5, x3, y2, size4));
     if (k <= 0) return 0;
     return k * smoothstep(0.72, 2.37, roadGap(c5.roadTex, x3, y2, size4, c5.roadKTex));
@@ -51930,6 +52405,71 @@ void main(){
     }
     return grade;
   }
+  function patterns(grid3) {
+    const { w, mul: r } = grid3;
+    const shapes = [];
+    for (let mask3 = 0; mask3 <= 16; mask3++) {
+      let corner3 = function(o, x3, y2, across4, up10) {
+        const b3 = o + x3 * r, c5 = o + y2 * r;
+        if (!across4 && !up10) {
+          a2.push(o, b3, c5);
+          return;
+        }
+        for (let i = 0; i < r; i++) {
+          const p = o + x3 * i, q2 = o + y2 * i;
+          if (across4 && up10) {
+            a2.push(p, p + x3, q2 + y2);
+            if (i) a2.push(p, q2 + y2, q2);
+          } else if (across4) a2.push(p, p + x3, c5);
+          else a2.push(q2, b3, q2 + y2);
+        }
+      };
+      const a2 = [];
+      if (mask3 === 16) {
+        for (let j = 0; j < r; j++) for (let i = 0; i < r; i++) {
+          const p = i + j * w;
+          a2.push(p, p + 1, p + w, p + 1, p + w + 1, p + w);
+        }
+      } else {
+        corner3(0, 1, w, mask3 & 1, mask3 & 2);
+        corner3(r * (1 + w), -1, -w, mask3 & 4, mask3 & 8);
+      }
+      shapes.push(a2);
+    }
+    return shapes;
+  }
+  function bankIndex(grid3, h, full2) {
+    const { n: n6, m: m2, w, mul: r } = grid3;
+    const variants = grid3.patterns ?? (grid3.patterns = patterns(grid3));
+    const stride9 = n6 + 2;
+    const raised2 = grid3.raised ?? (grid3.raised = new Uint8Array(stride9 * stride9).fill(1));
+    let occupied3 = 0;
+    for (let j = 0; j < n6; j++) for (let i = 0; i < n6; i++) {
+      const start2 = (i + j * w) * r;
+      let keep2 = 0;
+      check: for (let y2 = 0; y2 <= r; y2++) {
+        let k = (start2 + y2 * w) * 3;
+        for (let x3 = 0; x3 <= r; x3++, k += 3) if (h[k] || h[k + 1] || h[k + 2]) {
+          keep2 = 1;
+          break check;
+        }
+      }
+      raised2[(j + 1) * stride9 + i + 1] = keep2;
+      occupied3 += keep2;
+    }
+    if (occupied3 === n6 * n6) return full2;
+    const temp = grid3.scratch ?? (grid3.scratch = new Uint16Array(full2.count));
+    let len2 = 0;
+    for (let j = 0; j < n6; j++) for (let i = 0; i < n6; i++) {
+      const k = (j + 1) * stride9 + i + 1, base3 = (i + j * w) * r;
+      const mask3 = raised2[k] ? 16 : raised2[k - stride9] + 2 * raised2[k - 1] + 4 * raised2[k + stride9] + 8 * raised2[k + 1];
+      const patch2 = variants[mask3];
+      for (let t = 0; t < patch2.length; t++) temp[len2++] = base3 + patch2[t];
+    }
+    const end2 = m2 * m2 * 6;
+    temp.set(full2.array.subarray(end2), len2);
+    return new me(temp.slice(0, len2 + full2.count - end2), 1);
+  }
   function bankMesh(terrain, c5, grid3) {
     const src = c5.mesh.geometry, loc = interpolateGrid(src.attributes.aLoc, grid3);
     const h = elevations(c5, grid3, loc.array);
@@ -51938,7 +52478,10 @@ void main(){
     for (const [name, a2] of Object.entries(src.attributes))
       g.setAttribute(name, name === "aLoc" ? loc : interpolateGrid(a2, grid3));
     g.setAttribute("aBogGrade", new me(h, 3));
-    g.setIndex(terrain.index(grid3.m));
+    const full2 = terrain.index(grid3.m);
+    const index4 = bankIndex(grid3, h, full2);
+    g.setIndex(index4);
+    g.userData.sharedBankIndex = index4 === full2;
     g.boundingSphere = src.boundingSphere.clone();
     g.boundingSphere.radius += 0.55;
     const m2 = new Ce(g, c5.mesh.material);
@@ -51962,7 +52505,7 @@ void main(){
       if (p.mesh) {
         p.mesh.visible = false;
         this.t.scene.remove(p.mesh);
-        p.mesh.geometry.setIndex(null);
+        if (p.mesh.geometry.userData.sharedBankIndex) p.mesh.geometry.setIndex(null);
         p.mesh.geometry.dispose();
       }
       this.patches.delete(c5);
@@ -52561,7 +53104,7 @@ void main(){
     const { position: position3, aLoc } = c5.mesh.geometry.attributes;
     const fine2 = grade.mesh?.geometry.attributes;
     const m2 = fine2 ? grade.gridSize : 0;
-    const { width: w, data } = c5.lcTex.image, stride8 = data.length / (w * w);
+    const { width: w, data } = c5.lcTex.image, stride9 = data.length / (w * w);
     const out = [], ground = new Float64Array(6);
     const values = new Float32Array(4), delta = new Float32Array(3);
     for (let row = 0; row < steps3; row++) for (let col = 0; col < steps3; col++) {
@@ -52571,7 +53114,7 @@ void main(){
       bogSample(c5.bogTex.image, x3 / span11, y2 / span11, values);
       const [bed, lane4, cut3, tone2] = values;
       if (cut3 > -0.13 || lane4 > 0.38 || Math.max(bed, lane4, cut3) < -2.37) continue;
-      const code2 = data[(Math.floor(y2 * w / span11) * w + Math.floor(x3 * w / span11)) * stride8];
+      const code2 = data[(Math.floor(y2 * w / span11) * w + Math.floor(x3 * w / span11)) * stride9];
       const seed2 = hash2(a2 + 421, b3 - 89);
       const mx2 = c5.ix * span11 + x3, my2 = c5.iy * span11 + y2;
       if (flood && inBed(flood, mx2, my2)) continue;
@@ -53471,16 +54014,28 @@ void main(){
   var SHELTER_VS = (
     /* glsl */
     `
-  #if defined(FARTREE) && !defined(WOODLINE)
+  #ifdef FARTREE
+    #ifdef WOODLINE
+    if(aInst.w>0. && uWinter>.5 && uSunCol.r>.06){
+    #else
     if(aInst.w>0. && vCol2.z>.0 && uWinter<1.){
+    #endif
       vec3 root=uCam+wc.xyz;
       float along=uSunPos.x-root.x;
       float grade=length(root.yz)/max(1.,abs(along));
       float pair=along>0.?mod(aInst.w,4096.):floor(aInst.w/4096.);
       vec2 cut=vec2(mod(pair,64.),floor(pair/64.));
       float border=.25+mix(cut.x,cut.y,clamp((grade-.135)/.535,0.,1.))/63.;
+      #ifdef WOODLINE
+      // Keep the existing fold height. Store occlusion in the unused
+      // interval between deciduous and evergreen, never crossing .5.
+      float occluded=(1.-smoothstep(.68,1.68,grade))*
+        (1.-smoothstep(-.45,.31,vStyle-border))*smoothstep(.25,.73,border);
+      vCol2.z+=.4*occluded;
+      #else
       vStyle=(1.-uWinter)*(1.-smoothstep(.68,1.68,grade))*
              (1.-smoothstep(-.29,.19,vCol2.x-border))*smoothstep(.28,.66,border);
+      #endif
     }
   #endif
 `
@@ -53917,19 +54472,19 @@ void main(){
   };
 
   // src/tile_bounds.js
-  function streetSphere(data, stride8) {
+  function streetSphere(data, stride9) {
     let x3 = 0, y2 = 0, z = 0;
-    for (let i = 0; i < data.length; i += stride8) {
+    for (let i = 0; i < data.length; i += stride9) {
       x3 += data[i];
       y2 += data[i + 1];
       z += data[i + 2];
     }
-    const scale3 = stride8 / data.length;
+    const scale3 = stride9 / data.length;
     x3 *= scale3;
     y2 *= scale3;
     z *= scale3;
     let r2 = 0;
-    for (let i = 0; i < data.length; i += stride8) {
+    for (let i = 0; i < data.length; i += stride9) {
       r2 = Math.max(r2, (data[i] - x3) ** 2 + (data[i + 1] - y2) ** 2 + (data[i + 2] - z) ** 2);
     }
     return [x3, y2, z, Math.sqrt(r2)];
@@ -65067,9 +65622,9 @@ void main(){
   var supported4 = (v2) => v2 >= 112 && v2 < 128 || v2 >= 208 && v2 < 224 || v2 >= 240;
   function rowCodes(image, maize = false) {
     const { data, width: w } = image;
-    const stride8 = data.length / (w * w);
+    const stride9 = data.length / (w * w);
     let codes2 = null;
-    for (let i = 0; i < data.length; i += stride8) {
+    for (let i = 0; i < data.length; i += stride9) {
       const c5 = data[i];
       if (!supported4(c5) && !(maize && c5 >= 96 && c5 < 112)) continue;
       if (!codes2) codes2 = /* @__PURE__ */ new Set();
@@ -68845,8 +69400,8 @@ void main(){
   var flag = 1 << historicSites.length + copleySites.findIndex(([id4]) => id4 === 23);
   var [west3, north4] = copleyPlan(470, 177);
   var [east6, south4] = copleyPlan(574, 196);
-  function oldFountain({ kind, center: center2, my: my2, data, stride: stride8 }) {
-    if (kind !== "rails" || stride8 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
+  function oldFountain({ kind, center: center2, my: my2, data, stride: stride9 }) {
+    if (kind !== "rails" || stride9 !== 9 || Math.abs(center2[0] + L * 0.5 - 214916) > 231 || Math.abs(my2 - 125652) > 228) return;
     const keep2 = [], well = [], origin5 = center2.slice();
     for (let i = 0; i < data.length; i += 27) {
       const tint = data[i + 6];
@@ -69078,9 +69633,9 @@ void main(){
         for (const fan of this.fans) this.drawFan(fan);
       } else {
         const fans = fine2.fans, budget = [88, 78, 64, 82, 98, 83, 64][this.sp];
-        const count = Math.min(budget, fans.length), stride8 = fans.length / count;
-        const scale3 = Math.max(1, 0.9 * Math.sqrt(stride8));
-        for (let i = 0; i < count; i++) this.drawFan(fans[Math.floor((i + 0.5) * stride8)], scale3);
+        const count = Math.min(budget, fans.length), stride9 = fans.length / count;
+        const scale3 = Math.max(1, 0.9 * Math.sqrt(stride9));
+        for (let i = 0; i < count; i++) this.drawFan(fans[Math.floor((i + 0.5) * stride9)], scale3);
       }
       const { H: H3, R: R2, leaf: leaf3 } = this.S, k = [1, 1];
       let n6 = this.p.length / 3;
@@ -71612,11 +72167,11 @@ void main() {
   var lattice = ROOT / 16;
   var hullRows = Array.from({ length: NY * 16 + 1 }, (_, i) => cyl(0, i * lattice, 0, new Float64Array(3)));
   function coarseDistance(level3, ix2, iy2, eye3) {
-    const stride8 = 4 >> level3;
+    const stride9 = 4 >> level3;
     let dx3 = Infinity, rho2 = Infinity;
     for (let k = 0; k < 5; k++) {
-      const x3 = (ix2 * 4 + k) * stride8 * lattice - L / 2;
-      const row = hullRows[(iy2 * 4 + k) * stride8];
+      const x3 = (ix2 * 4 + k) * stride9 * lattice - L / 2;
+      const row = hullRows[(iy2 * 4 + k) * stride9];
       const y2 = row[1] - eye3[1], z = row[2] - eye3[2];
       dx3 = Math.min(dx3, Math.abs(x3 - eye3[0]));
       rho2 = Math.min(rho2, y2 * y2 + z * z);
@@ -74331,7 +74886,10 @@ void main() {
           if (t.parts) for (const pm of t.parts) pm.visible = t.show;
           if (t.show) {
             t.d = Math.hypot(t.mid[0] - camC[0], t.mid[1] - camC[1], t.mid[2] - camC[2]);
-            if (t.kind === "under" && !t.twig && this.game.twigsReady) this.hangShrubs(t);
+            if (t.kind === "under" && this.game.twigsReady) {
+              const sticks = snowy && !!this.bare?.shrub;
+              if (!t.twig || sticks !== !!t.sticks) this.hangShrubs(t, sticks);
+            }
             if (t.feet) streetDay(t, this.U.uSunCol.value.x > 0.06);
             if (t.fixtures) placeFixtures(
               t,
@@ -74451,8 +75009,8 @@ void main() {
     }
     // A tile of shrubs made before the pictures of small twigs were in (the first ones round the start) takes them up when they are.
     // It had kept its coarse sprays, a dark smear with a dotted edge, for as long as it stood.
-    hangShrubs(t) {
-      const old = t.mesh.geometry, from = this.leafGeos.shrub, g = new Yt();
+    hangShrubs(t, sticks = false) {
+      const old = t.mesh.geometry, from = sticks ? this.bare.shrub : this.leafGeos.shrub, g = new Yt();
       if (!from) return;
       g.setIndex(from.index);
       for (const name in from.attributes) g.setAttribute(name, from.attributes[name]);
@@ -74462,8 +75020,9 @@ void main() {
       old.setIndex(null);
       old.dispose();
       t.mesh.geometry = g;
-      t.mesh.material = this.shrubMat;
+      t.mesh.material = sticks ? this.bare.under : this.shrubMat;
       t.twig = true;
+      t.sticks = sticks;
       t.shared = Object.keys(from.attributes);
     }
     // A tile of signs or towers is one instanced mesh over a geometry holding every part, and each instance's vertex
@@ -84694,7 +85253,7 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       const travel3 = runBases(t, this.run);
       const scale3 = this.scale, twist = ease4(-0.264, 0.134, t);
       const wait = 1 - ease4(-0.83, -0.51, t), load = clock(t, -0.88, -0.266, -0.222, 0.052);
-      const stride8 = ease4(-0.386, -0.097, t);
+      const stride9 = ease4(-0.386, -0.097, t);
       const pickup = t - retrieve;
       const crouch = clock(pickup, -0.308, 0.49, 0.584, 1.375);
       const kneel = ease4(-0.631, 4e-3, pickup);
@@ -84733,12 +85292,12 @@ vec3 embroidery(vec3 dye,vec2 uv,float slot,bool home){
       for (let j = 0; j < 2; j++) {
         const side4 = j ? 1 : -1;
         const foot2 = this.feet[j];
-        const z02 = j ? 0.413 + 0.215 * stride8 * reset : -0.181;
+        const z02 = j ? 0.413 + 0.215 * stride9 * reset : -0.181;
         const offset4 = j ? 0.099 * clock(t, -0.626, -0.374, -0.347, -0.154) : 0;
         const pitch2 = j ? 0 : 0.676 * clock(t, -0.151, 0.084, 0.648, 1.22);
         const ankle = 0.084 * scale3 + 0.015;
         foot2.set(0.833 + (j ? 0.043 : -0.023) - pitch2 * 0.057, ankle + offset4 + pitch2 * 0.103, z02);
-        this.bearing[j] = j ? -1.287 + 0.388 * stride8 * reset : -1.638 + twist * reset * 1.238;
+        this.bearing[j] = j ? -1.287 + 0.388 * stride9 * reset : -1.638 + twist * reset * 1.238;
         this.pitch[j] = pitch2;
         if (transit) {
           const p = (travel3.cycles + 0.5 * j) % 1, hold2 = travel3.back ? 0.483 : contact;
@@ -85630,8 +86189,8 @@ void main(){
     for (const [key8, data] of Object.entries(template2.g.attributes)) g.setAttribute(key8, data);
     g.setIndex(template2.g.index);
     const layout = layouts[type3] || layouts.flowers;
-    const stride8 = layout.reduce((n6, row) => n6 + row[1], 0);
-    const b3 = new Zh(new Float32Array(size4), stride8);
+    const stride9 = layout.reduce((n6, row) => n6 + row[1], 0);
+    const b3 = new Zh(new Float32Array(size4), stride9);
     b3.setUsage(Zm);
     let offset4 = 0;
     for (const [name, n6] of layout) {
@@ -85643,7 +86202,7 @@ void main(){
     g.setDrawRange(...template2.counts[lod]);
     return g;
   }
-  function shade3(game2, type3, values, stride8) {
+  function shade3(game2, type3, values, stride9) {
     if (!game2.depthMat?.plain || type3 === "clipped") return null;
     const bulb2 = type3 === "tulip", rose4 = type3 === "rose";
     const w = bulb2 ? 0.081 : rose4 ? 0.203 : 0.172, h = bulb2 ? 0.299 : rose4 ? 0.417 : 0.321;
@@ -85670,13 +86229,13 @@ void main(){
       0
     ], 3));
     g.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1, 5, 2, 1, 5, 3, 2, 5, 4, 3, 5, 1, 4]);
-    const mesh = new bo(g, game2.depthMat.plain, values.length / stride8);
+    const mesh = new bo(g, game2.depthMat.plain, values.length / stride9);
     const m2 = new Ht();
-    for (let i = 0; i < values.length; i += stride8) {
+    for (let i = 0; i < values.length; i += stride9) {
       const size4 = values[i + 3] * 256;
       m2.makeScale(size4, size4, size4);
       m2.setPosition(values[i] * 256, values[i + 1] * 256, values[i + 2] * 256);
-      mesh.setMatrixAt(i / stride8, m2);
+      mesh.setMatrixAt(i / stride9, m2);
     }
     mesh.layers.set(1);
     mesh.visible = false;
@@ -85725,10 +86284,10 @@ void main(){
         item.borders.push(patch2);
         levels.push({ patch: patch2, data, limit: d2 * d2, used: 0, box: new Be() });
       }
-      const stride8 = levels[0].data.stride;
-      const shadow5 = compact ? null : shade3(game2, type3, values, stride8);
+      const stride9 = levels[0].data.stride;
+      const shadow5 = compact ? null : shade3(game2, type3, values, stride9);
       if (shadow5) item.mesh.add(shadow5);
-      return { type: type3, levels, stride: stride8, shadow: shadow5, values: new Float32Array(values) };
+      return { type: type3, levels, stride: stride9, shadow: shadow5, values: new Float32Array(values) };
     });
   }
   function tendWest(item, eye3, winter) {
@@ -85742,7 +86301,7 @@ void main(){
     item.plantEye = { x: x3, y: y2, z, spring: spring2, snow: snow2 };
     const point7 = new C();
     const inRange = x3 * x3 + y2 * y2 + z * z < 190 ** 2;
-    for (const { type: type3, levels, stride: stride8, shadow: shadow5, values } of item.rows) {
+    for (const { type: type3, levels, stride: stride9, shadow: shadow5, values } of item.rows) {
       const crown3 = type3 === "clipped";
       const active = inRange && (crown3 || !snow2 && (type3 === "rose" || type3 === "tulip" === spring2));
       const top5 = crown3 ? 1.47 : type3 === "tulip" ? 0.36 : 0.5;
@@ -85751,13 +86310,13 @@ void main(){
         level3.box.makeEmpty();
       }
       let casting = false;
-      if (active) for (let i = 0; i < values.length; i += stride8) {
+      if (active) for (let i = 0; i < values.length; i += stride9) {
         const d2 = (values[i] - x3) ** 2 + (values[i + 1] + top5 - y2) ** 2 + (values[i + 2] - z) ** 2;
         if (d2 < 49 ** 2) casting = true;
         for (const level3 of levels) if (d2 < level3.limit) {
           level3.box.expandByPoint(point7.fromArray(values, i));
           const out = level3.data.array;
-          for (let j = 0; j < stride8; j++) out[level3.used++] = values[i + j];
+          for (let j = 0; j < stride9; j++) out[level3.used++] = values[i + j];
           break;
         }
       }
@@ -85765,7 +86324,7 @@ void main(){
       for (const { patch: patch2, data, used, box: box5 } of levels) {
         const g = patch2.geometry;
         patch2.visible = !!used;
-        g.instanceCount = used / stride8;
+        g.instanceCount = used / stride9;
         if (!used) continue;
         data.clearUpdateRanges();
         data.addUpdateRange(0, used);
@@ -97665,7 +98224,7 @@ void main(){
       sample(cam, world2, exposure) {
         if (!extra2) return;
         const p = cam.projectionMatrix.elements;
-        const match = ready2 && !world2.uShower?.value.x && U.strength.value > 0.95 && Math.abs(lastStrength - U.strength.value) < 0.01 && Math.abs(world2.uWet.value - oldWet) < 0.02 && Math.abs(exposure - oldExposure) < 0.035 * exposure && sun.distanceToSquared(world2.uSunCol.value) < 1e-3 && world2.uCam.value.distanceToSquared(oldEye) < 25e-10 && 1 - Math.abs(gaze.dot(cam.quaternion)) < 1e-13 && Math.abs(p[0] - frame6.x) < 1e-8 && Math.abs(p[5] - frame6.y) < 1e-8;
+        const match = ready2 && !world2.uShower?.value.x && !world2.uStorm?.value.x && U.strength.value > 0.95 && Math.abs(lastStrength - U.strength.value) < 0.01 && Math.abs(world2.uWet.value - oldWet) < 0.02 && Math.abs(exposure - oldExposure) < 0.035 * exposure && sun.distanceToSquared(world2.uSunCol.value) < 1e-3 && world2.uCam.value.distanceToSquared(oldEye) < 25e-10 && 1 - Math.abs(gaze.dot(cam.quaternion)) < 1e-13 && Math.abs(p[0] - frame6.x) < 1e-8 && Math.abs(p[5] - frame6.y) < 1e-8;
         gaze.copy(cam.quaternion);
         frame6.set(p[0], p[5]);
         still = match ? Math.min(8, still + 1) : 0;
@@ -98658,9 +99217,10 @@ void main(){
   var range2 = 44;
   var duration2 = 0.63;
   var Spray = class {
-    constructor(g, uniforms, coarse2) {
+    constructor(g, uniforms, coarse2, powder = null) {
+      this.powder = powder;
       this.limit = coarse2 ? 3 : 6;
-      this.rate = coarse2 ? 46 : 78;
+      this.rate = powder ? coarse2 ? 34 : 56 : coarse2 ? 46 : 78;
       this.capacity = this.limit * Math.ceil(duration2 * this.rate);
       this.now = Array.from({ length: this.limit }, sample);
       this.last = Array.from({ length: this.limit }, sample);
@@ -98668,7 +99228,8 @@ void main(){
       this.buffer = new Zh(new Float32Array(this.capacity * 16), 16, 1);
       this.buffer.setUsage(Zm);
       const vertices = [], wheels = [], tri = [];
-      for (const side4 of [-1, 1]) for (const z of [-1.4, 1.36]) for (let i = 0; i < (coarse2 ? 5 : 10); i++) {
+      const pieces3 = powder ? coarse2 ? 5 : 8 : coarse2 ? 5 : 10;
+      for (const side4 of [-1, 1]) for (const z of [-1.4, 1.36]) for (let i = 0; i < pieces3; i++) {
         const k = vertices.length / 3;
         vertices.push(-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0);
         for (let j = 0; j < 4; j++) wheels.push(side4, z, i);
@@ -98683,8 +99244,8 @@ void main(){
       });
       const mat = new Rn({
         uniforms,
-        vertexShader: SPRAY_VS,
-        fragmentShader: SPRAY_FS,
+        vertexShader: powder?.vertex || SPRAY_VS,
+        fragmentShader: powder?.fragment || SPRAY_FS,
         depthTest: true,
         transparent: true,
         depthWrite: false,
@@ -98697,7 +99258,7 @@ void main(){
       });
       mat.forceSinglePass = true;
       const m2 = this.mesh = new Ce(geo, mat);
-      m2.name = "Tyre spray";
+      m2.name = powder?.name || "Tyre spray";
       m2.renderOrder = 131;
       m2.matrixAutoUpdate = false;
       m2.frustumCulled = false;
@@ -98744,7 +99305,7 @@ void main(){
       this.now = old;
       const nLast = this.n;
       this.n = 0;
-      if (p.mode === "drive" && !c5.water && !c5.tun && c5.road >= 0)
+      if (p.mode === "drive" && !c5.water && !c5.tun && (c5.road >= 0 || this.powder && !c5.deck))
         this.vehicle(-1, p.mesh.matrixWorld.elements, 0, c5.v, 1, eye3);
       for (const batch6 of g.traffic?.batches || []) {
         const m2 = batch6.instanceMatrix.array, attrs = batch6.geometry.attributes.aInst.array;
@@ -98877,7 +99438,7 @@ void main(){
     return t * t * (3 - 2 * t);
   };
   function rainHere(g) {
-    if (!g.shower || !g.U.uWet.value) return 0;
+    if (!g.shower || g.season === 4 || !g.U.uWet.value) return 0;
     const p = g.player;
     if (p.mode === "drive" && p.car.tun || p.mode === "walk" && p.walk.tun) return 0;
     const [x3, y2, h] = p.camMap;
@@ -99060,6 +99621,741 @@ void main(){
       } else if (this.beads) this.beads.visible = false;
       this.spray.update(g, time);
       this.mesh.visible = true;
+    }
+  };
+
+  // src/snow_plume.js
+  var PLUME_VS = (
+    /* glsl */
+    `
+attribute vec4 aBase,aRight,aBack,aNormal;
+attribute vec3 aWheel;
+uniform vec3 uMotion;
+uniform float uPxK;
+uniform vec2 uAngle;
+uniform vec4 uStorm,uFront;
+varying vec2 vLocal;
+varying vec4 vPowder;
+vec3 grainSeed(vec3 p){
+  p=fract(p*vec3(.1099,.1031,.0987));
+  p+=dot(p,p.yzx+19.19);
+  return fract((p.xxy+p.yzz)*p.zyx);
+}
+void main(){
+  float t=aBase.w;
+  float speed=aRight.w;
+  float lift=smoothstep(1.,22.,abs(speed));
+  float side=aWheel.x;
+  vec3 r=grainSeed(vec3(aBack.w,aWheel.y*17.+side,aWheel.z+1.));
+  vec3 u=grainSeed(r.yzx*73.54);
+  // The trailing pair has less loose material in a straight line.
+  float wheel=smoothstep(-.5,.5,speed*aWheel.y);
+  float gain=aNormal.w*uStorm.w*smoothstep(1.15,8.7,abs(speed));
+  bool dust=aWheel.z<2.;
+  float rise=.43+(.49+1.73*lift)*(.08+.92*r.y);
+  if(dust)rise=.66+(.34+1.22*lift)*(.23+.77*r.y);
+  float gravity=dust?6.97:9.81;
+  float end=2.*rise/gravity;
+  if(gain<.001||t>end){
+    gl_Position=vec4(0.,0.,2.,1.);
+    return;
+  }
+  float age=t/end;
+  vec3 up=normalize(aNormal.xyz);
+  vec3 arm=aRight.xyz*side;
+  vec3 base=aBase.xyz+arm*(.775+.17*(r.x-.5))+aBack.xyz*aWheel.y;
+  // Air passing under the body carries the spray out beyond the
+  // shoulder of the tyre. Even after braking, flakes already in the
+  // air follow the gust at the launch site.
+  float outSpeed=(.14+(.63+2.94*lift)*r.z)*mix(.86,1.09,wheel);
+  vec3 v=arm*outSpeed+aBack.xyz*speed*(.205*u.x-.071);
+  vec3 north=vec3(0.,uAngle.y,-uAngle.x);
+  vec3 air=vec3(uFront.z,0.,0.)+uFront.w*north;
+  float drag=dust?4.7:1.31;
+  float decay=exp(-drag*t),tau=(1.-decay)/drag;
+  vec3 xyz=base+v*tau+air*(t-tau)+up*(.018+t*(rise-.5*gravity*t));
+  mat3 eye=mat3(viewMatrix);
+  vec3 p=eye*xyz;
+  if(p.z>-.36||abs(p.x*projectionMatrix[0][0])>-1.06*p.z+.48||
+                 abs(p.y*projectionMatrix[1][1])>-1.06*p.z+.48){
+    gl_Position=vec4(0.,0.,2.,1.);
+    return;
+  }
+  float px=max(.0001,-p.z*uPxK);
+  float opacity=gain*smoothstep(.01,.115,age)*(1.-smoothstep(.42,1.,age));
+  vLocal=position.xy;
+  if(dust){
+    float radius=.066+.081*u.y+t*(.24+.45*lift);
+    p.xy+=position.xy*vec2(1.14,.86)*radius;
+    vPowder=vec4(opacity*(.064+.132*lift)*mix(.87,1.,wheel),.29+.19*r.x,u.z,1.);
+  }else{
+    vec3 observer=vec3(uMotion.x,0.,0.)+uMotion.y*north+vec3(0.,uAngle)*uMotion.z;
+    vec3 vel=eye*(v*decay+air*(1.-decay)+up*(rise-gravity*t)-observer);
+    vec2 delta=(vel.xy-p.xy*(vel.z/p.z))*.00185;
+    float travel=length(delta);
+    vec2 d=travel>.00001?delta/travel:vec2(.8,.6);
+    float size=.004+.014*u.z*u.z;
+    float radius=max(.81*px,size);
+    float stretch=min(travel,3.2*radius);
+    p.xy+=vec2(d.y,-d.x)*position.x*radius+d*position.y*(radius+stretch);
+    float density=(.39+.49*u.y)*(size/radius)/(1.+.47*stretch/radius);
+    vPowder=vec4(opacity*density*mix(1.,.69,wheel),.26+.34*r.x,r.y,0.);
+  }
+  gl_Position=projectionMatrix*vec4(p,1.);
+}`
+  );
+  var PLUME_FS = (
+    /* glsl */
+    `
+varying vec2 vLocal;
+varying vec4 vPowder;
+void main(){
+  vec2 v=vLocal;
+  float d=dot(v,v);
+  if(d>=1.)discard;
+  float edge=1.-d;
+  float a=vPowder.x;
+  if(vPowder.w>.5){
+    // A couple of soft lobes on the plume, with no screen noise.
+    vec2 q=v-vec2(.33-vPowder.z*.64,.19);
+    a*=edge*edge*(.44+.67*max(0.,1.-2.3*dot(q,q)));
+  }else{
+    float broken=abs(v.x+.24*v.y)+.18*vPowder.z;
+    a*=(1.-smoothstep(.44,.96,broken))*sqrt(edge);
+  }
+  vec3 tint=mix(vec3(1.,.89,.79),vec3(.84,.913,1.),.36+.57*vPowder.z);
+  gl_FragColor=vec4(tint*vPowder.y,a);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  var POWDER = { vertex: PLUME_VS, fragment: PLUME_FS, name: "Wheel-thrown snow" };
+
+  // src/snow_flakes.js
+  var FLAKES_VS = (
+    /* glsl */
+    `
+attribute vec4 aFlake;
+attribute vec4 aFall;
+uniform vec3 uCell,uMotion;
+uniform vec4 uFront,uStorm;
+uniform vec2 uAngle;
+uniform float uInside,uPxK,uPower;
+varying vec4 vTrace,vTone;
+void main(){
+  float band=floor(aFlake.w);
+  float size=fract(aFlake.w);
+  float width=band<.5?9.:(band<1.5?27.:81.);
+  float phase=aFall.x;
+  float spin=phase*11.1+uStorm.y*aFall.y;
+  float c=cos(spin),s=sin(spin);
+  vec2 axis=vec2(cos(phase),sin(phase));
+  float arc=aFall.z;
+  vec2 flutter=vec2(c*arc,s*arc*.64);
+  vec2 drift=uFront.xy+axis*flutter.x+vec2(axis.y,-axis.x)*flutter.y;
+  // Use periodic eddies in the falling sheet, so a neighbour follows
+  // the gust without every flake moving on the same path.
+  float seconds=uStorm.y;
+  float eddy=6.283185*(aFlake.z*2.+aFlake.x)-seconds*.79;
+  drift+=vec2(.22,.47)*sin(eddy);
+  vec3 fall=vec3(drift,-seconds*aFall.w+.11*sin(phase+seconds*1.7));
+  vec3 local=mod(aFlake.xyz*width+fall-uCell,width)-.5*width;
+  float d=length(local),e=d/width;
+  float fade=1.-smoothstep(.36,.495,e);
+  if(band>.5)fade*=smoothstep(.075,.159,e);
+  else fade*=smoothstep(.15+.89*uInside,.42+1.29*uInside,d);
+  vec3 north=vec3(0.,uAngle.y,-uAngle.x),up=vec3(0.,uAngle);
+  mat3 eye=mat3(viewMatrix)*mat3(vec3(1.,0.,0.),north,up);
+  vec3 p=eye*local;
+  // Discard outside the current camera, including a small margin for
+  // out-of-focus flecks, before projecting the path of a moving flake.
+  if(fade<.001 || p.z>-.14 || abs(p.x*projectionMatrix[0][0]) > -1.03*p.z+.21 ||
+      abs(p.y*projectionMatrix[1][1]) > -1.02*p.z+.21){
+    gl_Position=vec4(0.,0.,2.,1.);
+    return;
+  }
+  vec2 velocity=uFront.zw-vec2(.22,.47)*(.79*cos(eddy))+
+    (-axis*s+vec2(axis.y,-axis.x)*(.64*c))*(arc*aFall.y);
+  vec3 streak=eye*(vec3(velocity,-aFall.w+.187*cos(phase+seconds*1.7))-uMotion);
+  // Estimate the projected travel during a short shutter interval.
+  // Cap it close to the eye, especially when flying at high speed.
+  vec2 delta=(streak.xy-p.xy*(streak.z/p.z))*.0046;
+  float lengthOnFilm=max(.00001,length(delta));
+  vec2 along=lengthOnFilm>.000011?delta/lengthOnFilm:axis;
+  float px=max(.0001,-p.z*uPxK);
+  float extent=mix(.00135,.0086,size*size);
+  float tilt=.72+.28*abs(c);
+  float radius=max(extent*tilt,(.89+.58*size)*px);
+  float blur=1.-smoothstep(.38,1.44,d);
+  radius+=blur*.0048;
+  float trail=min(lengthOnFilm*.5,min(10.*px,5.5*radius));
+  vec2 v=vec2(position.x*radius,position.y*(radius+trail));
+  p.xy+=v.x*vec2(-along.y,along.x)+v.y*along;
+  float energy=clamp(extent/radius,.26,1.);
+  float opacity=(.34+.61*energy)*(.43+.57*size)*uPower;
+  opacity*=mix(.72,1.,uStorm.z)*fade*(1.-blur*.66)/(1.+.38*trail/radius);
+  float diffuse=(.86+.21*abs(c))*(.97-.18*band);
+  // A round and a broken lobe tumble about the centre of mass.
+  vTrace=vec4(v.xy/radius,trail/radius,opacity);
+  vTone=vec4(c,s,diffuse,smoothstep(1.25,4.,radius/px)*(1.-blur));
+  gl_Position=projectionMatrix*vec4(p,1.);
+}`
+  );
+  var FLAKES_FS = (
+    /* glsl */
+    `
+varying vec4 vTrace,vTone;
+void main(){
+  vec2 p=vTrace.xy;
+  p.y-=clamp(p.y,-vTrace.z,vTrace.z);
+  float rr=dot(p,p);
+  if(rr>=1.)discard;
+  float a=1.-smoothstep(.035,.94,rr);
+  if(vTone.w>.002){
+    vec2 q=mat2(vTone.x,-vTone.y,vTone.y,vTone.x)*p;
+    vec2 offset=q-vec2(.48,.14);
+    float mass=max(1.-smoothstep(.02,.87,dot(q*vec2(.96,1.37),q*vec2(.96,1.37))),
+                   1.-smoothstep(.01,.24,dot(offset,offset)));
+    float arms=.5+.5*cos(6.*atan(q.y,q.x+.0001));
+    a=mix(a,mass*(.71+.29*arms),vTone.w);
+  }
+  vec3 light=vec3(.66,.72,.82)*vTone.z;
+  gl_FragColor=vec4(light,vTrace.w*a);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`
+  );
+  function flakes(coarse2 = false) {
+    const g = new gl();
+    g.setAttribute("position", new At([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0], 3));
+    g.setIndex([0, 1, 2, 1, 3, 2]);
+    let seed2 = 337477;
+    const next = () => ((seed2 = Math.imul(1664525, seed2) + 1013904223 >>> 0) >>> 8) / 16777216;
+    const points2 = [], fall = [];
+    for (const [band8, n6] of [5420, 8640, 11900].entries()) {
+      seed2 = 337477 + band8 * 41377;
+      const want = coarse2 ? Math.round(n6 * 0.41) : n6;
+      for (let i = 0; i < want; i++) {
+        const x3 = next(), y2 = next(), z = next(), k = next();
+        const size4 = Math.min(0.9999, k * k * 0.75 + k * 0.248);
+        points2.push(x3, y2, z, band8 + size4);
+        fall.push(
+          next() * 6.2831853,
+          3.1 + 5.8 * next(),
+          0.013 + 0.048 * size4 + 0.014 * next(),
+          0.43 + 0.45 * next() + 0.85 * size4
+        );
+      }
+    }
+    g.instanceCount = points2.length / 4;
+    g.setAttribute("aFlake", new vi(new Float32Array(points2), 4));
+    g.setAttribute("aFall", new vi(new Float32Array(fall), 4));
+    return g;
+  }
+  function winterStorm(g) {
+    if (!g.shower || g.season !== 4 || !g.U.uWet.value) return 0;
+    const h = g.player.camMap[2];
+    return smoothstep(0.07, 0.16, g.U.uSunCol.value.x) * (1 - smoothstep(1100, 1750, h));
+  }
+  function snowWind(seconds, v2) {
+    const a2 = seconds * 0.67, b3 = seconds * 0.29, c5 = seconds * 0.117;
+    return v2.set(
+      1.36 * seconds + 0.74 * Math.sin(a2) + 1.33 * Math.cos(b3),
+      -0.62 * seconds + 0.42 * Math.cos(a2) + 2.4 * Math.sin(c5),
+      1.36 + 0.74 * 0.67 * Math.cos(a2) - 1.33 * 0.29 * Math.sin(b3),
+      -0.62 - 0.42 * 0.67 * Math.sin(a2) + 2.4 * 0.117 * Math.cos(c5)
+    );
+  }
+  var Snowfall = class {
+    constructor(g) {
+      this.game = g;
+      this.held = new C();
+      this.previous = new C();
+      this.motion = new C();
+      this.lastTime = null;
+      this.time = 0;
+    }
+    prepare() {
+      const g = this.game;
+      const coarse2 = g.touch || g.software || !g.dayPass;
+      const uniforms = this.uniforms = {
+        uStorm: g.U.uStorm,
+        uPower: { value: 0 },
+        uInside: { value: 0 },
+        uPxK: g.U.uPxK,
+        uCell: { value: new C() },
+        uMotion: { value: this.motion },
+        uAngle: { value: new et() },
+        uFront: { value: new de() }
+      };
+      const material2 = new Rn({
+        vertexShader: FLAKES_VS,
+        fragmentShader: FLAKES_FS,
+        uniforms,
+        side: Bn,
+        transparent: true,
+        depthTest: true,
+        depthWrite: false,
+        // Preserve material tags for glass and wet road reflections.
+        blending: Ff,
+        blendSrc: bu,
+        blendDst: Tu,
+        blendSrcAlpha: Gf,
+        blendDstAlpha: Vf
+      });
+      material2.forceSinglePass = true;
+      const mesh = this.mesh = new Ce(flakes(coarse2), material2);
+      mesh.frustumCulled = false;
+      mesh.renderOrder = 132;
+      mesh.matrixAutoUpdate = false;
+      mesh.visible = false;
+      mesh.name = "Falling snow";
+      g.scene.add(mesh);
+    }
+    update() {
+      const g = this.game, p = g.player, storm = g.U.uStorm.value;
+      const now2 = g.U.uTime.value;
+      const dt2 = this.lastTime === null ? 0 : now2 - this.lastTime;
+      this.lastTime = now2;
+      const [x3, y2, h] = p.camMap;
+      const q2 = this.held.set(x3, y2, h);
+      const strength = winterStorm(g);
+      if (!strength) {
+        if (this.mesh) this.mesh.visible = false;
+        this.plume?.reset();
+        storm.set(0, 0, 0, 0);
+        this.previous.copy(q2);
+        this.motion.set(0, 0, 0);
+        this.time = 0;
+        return;
+      }
+      if (!this.mesh) this.prepare();
+      const u = this.uniforms;
+      if (dt2 > 1e-5 && dt2 < 0.24 && q2.distanceToSquared(this.previous) < (80 * dt2) ** 2) {
+        const speed = u.uCell.value.subVectors(q2, this.previous).multiplyScalar(1 / dt2).clampLength(0, 46);
+        this.motion.lerp(speed, 1 - Math.exp(-21 * dt2));
+      } else if (dt2 !== 0 || q2.distanceToSquared(this.previous) > 16) this.motion.set(0, 0, 0);
+      this.previous.copy(q2);
+      this.time += Math.max(0, dt2);
+      const t = this.time;
+      const gust = 0.57 + 0.26 * Math.sin(0.37 * t + 0.013 * x3 - 5e-3 * y2) + 0.17 * Math.sin(0.16 * t + 13e-4 * x3 + 6e-3 * y2);
+      const covered = p.mode === "drive" && p.car.tun || p.mode === "walk" && p.walk.tun || g.world.nearestDeck(x3, y2) < 0.12 && g.world._nd.z > h + 0.21;
+      storm.set(strength, t, gust, covered ? 0 : strength);
+      snowWind(t, u.uFront.value);
+      u.uCell.value.set(x3 % 81, y2 % 81, h % 81);
+      u.uAngle.value.set(Math.cos(y2 / 3e4), Math.sin(y2 / 3e4));
+      u.uPower.value = covered ? 0 : strength * (g.touch || g.software || !g.dayPass ? 1.29 : 1);
+      u.uInside.value = +!!p.cabin.visible;
+      this.mesh.visible = !covered;
+      if (covered || !p.camC || !p.mesh || h - g.groundUnderCam > 55 || g.software) this.plume?.reset();
+      else {
+        const coarse2 = g.touch || !g.dayPass;
+        (this.plume ?? (this.plume = new Spray(g, u, coarse2, POWDER))).update(g, t);
+      }
+    }
+  };
+
+  // src/snow_imprint.js
+  var stride8 = 9;
+  var PRINT_SPAN = 40;
+  var PRINT_PERIOD = 0.142;
+  var Trail = class {
+    constructor(capacity6) {
+      this.capacity = capacity6;
+      this.data = new Float64Array(capacity6 * stride8);
+      this.reset();
+    }
+    reset() {
+      this.next = this.count = 0;
+    }
+    push(x3, y2, z, u, v2, w, r, age, phase) {
+      const a2 = this.data;
+      let i = this.next * stride8;
+      a2[i++] = x3;
+      a2[i++] = y2;
+      a2[i++] = z;
+      a2[i++] = u;
+      a2[i++] = v2;
+      a2[i++] = w;
+      a2[i++] = r;
+      a2[i++] = age;
+      a2[i] = phase;
+      this.next = (this.next + 1) % this.capacity;
+      this.count = Math.min(this.count + 1, this.capacity);
+    }
+    // Positions stay in double precision until the final subtraction.
+    // Quantise the centre in whole texels on both target sizes.
+    collect(out, n6, centre3, now2) {
+      const { x: x3, y: y2, z } = centre3;
+      const a2 = this.data;
+      const reach6 = PRINT_SPAN * 0.5 + 0.35;
+      for (let j = 0; j < this.count; j++) {
+        const k = (this.next + this.capacity - 1 - j) % this.capacity * stride8;
+        const age = now2 - a2[k + 7];
+        if (age >= 90) {
+          this.count = j;
+          break;
+        }
+        const px3 = a2[k] - x3, py2 = a2[k + 1] - y2, pz = a2[k + 2] - z;
+        const qx2 = a2[k + 3] - x3, qy2 = a2[k + 4] - y2, qz = a2[k + 5] - z;
+        if (Math.min(px3, qx2) > reach6 || Math.max(px3, qx2) < -reach6 || Math.min(py2, qy2) > reach6 || Math.max(py2, qy2) < -reach6 || Math.max(Math.abs(pz), Math.abs(qz)) > 15.5) continue;
+        const f3 = Math.max(0, (age - 12) / 78);
+        let i = 9 * n6++;
+        out[i++] = px3;
+        out[i++] = py2;
+        out[i++] = pz;
+        out[i++] = a2[k + 6];
+        out[i++] = qx2;
+        out[i++] = qy2;
+        out[i++] = qz;
+        out[i++] = 1 - f3 * f3 * (3 - 2 * f3);
+        out[i] = a2[k + 8];
+      }
+      return n6;
+    }
+  };
+  function contacts(c5, points2) {
+    const s33 = Math.sin(c5.hdg), b3 = Math.cos(c5.hdg), u = Math.sin(c5.pitch), v2 = Math.cos(c5.pitch);
+    const a2 = Math.sin(c5.roll || 0), d2 = Math.cos(c5.roll || 0);
+    const north10 = R / (R - c5.h), side4 = (c5.variant ? 0.8 : 0.775) * (c5.sx || 1);
+    const sz = c5.sz || 1;
+    for (let i = 0; i < 4; i++) {
+      const x3 = i & 1 ? side4 : -side4, f3 = (i < 2 ? c5.variant ? 1.38 : 1.4 : -1.36) * sz;
+      const F3 = f3 * v2 + x3 * a2 * u, D = x3 * d2;
+      const k = 3 * i;
+      points2[k] = c5.mx + F3 * s33 + D * b3;
+      points2[k + 1] = c5.my + north10 * (F3 * b3 - D * s33);
+      points2[k + 2] = c5.h + f3 * u - x3 * a2 * v2;
+    }
+  }
+  function recentPose() {
+    return { wheels: new Float64Array(12), phase: new Float64Array(4), seen: 0 };
+  }
+  var Imprints = class {
+    constructor(coarse2 = false) {
+      this.home = new Trail(coarse2 ? 960 : 1984);
+      this.others = new Trail(coarse2 ? 1728 : 4096);
+      this.pavement = new Trail(coarse2 ? 192 : 448);
+      this.limit = this.home.capacity + this.others.capacity + this.pavement.capacity;
+      this.poses = /* @__PURE__ */ new Map();
+      this.temp = new Float64Array(12);
+      this.reset();
+    }
+    reset() {
+      this.foot = null;
+      this.poses.clear();
+      this.home.reset();
+      this.others.reset();
+      this.pavement.reset();
+      this.lastShoe = /* @__PURE__ */ new WeakMap();
+      this.receiving = false;
+      this.clock = 0;
+      this.seconds = null;
+      this.frame = 0;
+      this.revision = 0;
+    }
+    car(c5, own, dt2) {
+      if (c5.tun || c5.deck || c5.water || c5.fade < 0.56 || !own && c5.reg?.rFlags?.[c5.ri] & 6) return;
+      let last = this.poses.get(c5);
+      if (!last) this.poses.set(c5, last = recentPose());
+      const first2 = last.seen !== this.frame - 1 || !last.seen;
+      last.seen = this.frame;
+      const d2 = (last.x - c5.mx) ** 2 + (last.y - c5.my) ** 2;
+      const reach6 = 0.72 + Math.abs(c5.v || 0) * Math.min(0.21, dt2) * 1.68;
+      const cut3 = first2 || !(dt2 > 0 && dt2 < 0.36) || d2 > reach6 * reach6 || Math.cos(c5.hdg - last.yaw) < 0.73 || Math.abs(c5.h - last.h) > 1.75;
+      if (!cut3 && d2 < (own ? 0.22 : 0.41) ** 2 && Math.cos(c5.hdg - last.yaw) > 0.99956) return;
+      const p = last.wheels, q2 = this.temp;
+      contacts(c5, q2);
+      if (!cut3) {
+        const trail2 = own ? this.home : this.others;
+        for (let i = 0; i < 4; i++) {
+          const j = i * 3;
+          const len2 = Math.hypot(p[j] - q2[j], p[j + 1] - q2[j + 1]);
+          if (len2 < 8e-3) continue;
+          const r = (c5.variant ? 0.119 : 0.108) * (c5.sx || 1);
+          trail2.push(p[j], p[j + 1], p[j + 2], q2[j], q2[j + 1], q2[j + 2], r, this.clock, last.phase[i]);
+          last.phase[i] = (last.phase[i] + len2) % PRINT_PERIOD;
+          this.revision++;
+        }
+      } else last.phase.fill(0);
+      p.set(q2);
+      last.x = c5.mx;
+      last.y = c5.my;
+      last.h = c5.h;
+      last.yaw = c5.hdg;
+    }
+    walk(k, dt2) {
+      if (k.tun || k.deck || k.water) {
+        this.foot = null;
+        return;
+      }
+      const old = this.foot || {};
+      const step8 = k.step + 0.5;
+      const distance = Math.hypot(k.mx - old.x, k.my - old.y);
+      if (step8 > old.step && step8 - old.step < 3 && distance < 2.35 && dt2 > 0 && dt2 < 0.36) {
+        const speed = Math.hypot(k.ve, k.vn);
+        if (speed > 0.08) for (let i = Math.floor(old.step) + 1; i <= step8; i++) {
+          const t = (i - old.step) / (step8 - old.step);
+          const cx2 = old.x + (k.mx - old.x) * t, cy2 = old.y + (k.my - old.y) * t;
+          const z = old.h + (k.h - old.h) * t;
+          if ((cx2 - old.px) ** 2 + (cy2 - old.py) ** 2 < 0.2 ** 2) continue;
+          const side4 = i % 2 ? 1 : -1, e2 = k.ve / speed, n6 = k.vn / speed, f3 = R / (R - z);
+          const x3 = cx2 + side4 * 0.105 * n6, y2 = cy2 - side4 * 0.105 * e2 * f3;
+          const u = (e2 + side4 * 0.095 * n6) * 0.084, v2 = (n6 - side4 * 0.095 * e2) * 0.084 * f3;
+          this.home.push(x3 - u, y2 - v2, z, x3 + u, y2 + v2, z, -0.059, this.clock, side4);
+          this.revision++;
+          old.px = cx2;
+          old.py = cy2;
+        }
+      }
+      old.step = step8;
+      old.x = k.mx;
+      old.y = k.my;
+      old.h = k.h;
+      this.foot = old;
+    }
+    // Read the two sole centres in the same camera-relative bone
+    // transforms used for the visible shoe. During the flat part of
+    // stance the ankle is planted even as the body moves past it.
+    // A distinct short history keeps traffic from erasing the path.
+    plant(a2, step8, matrices, cam) {
+      const { route: route2 } = a2;
+      if (!this.receiving || step8.strength !== 1 || route2.chair || route2.ride || route2.kind === "stand" || a2.passing || a2.work) return;
+      const foot2 = step8.phase >= 0.5 ? 1 : 0, phase = step8.phase - 0.5 * foot2;
+      if (!(phase >= 0.113 && phase <= 0.391)) return;
+      const done = step8.sign > 0 ? step8.at : route2.length - step8.at;
+      const beat = step8.sign * (1 + Math.floor((done / a2.stride + a2.start) * 2));
+      if (this.lastShoe.get(a2) === beat) return;
+      this.lastShoe.set(a2, beat);
+      const e2 = matrices[JOINT2.shoe + 6 * foot2].elements;
+      const q2 = this.temp;
+      for (let i = 0; i < 2; i++) {
+        const z = i ? 0.129 : -0.013;
+        for (let k = 0; k < 3; k++) q2[k] = cam[k] + e2[12 + k] - 0.084 * e2[4 + k] + z * e2[8 + k];
+        uncyl(q2, q2);
+        if (!i) {
+          q2[3] = q2[0];
+          q2[4] = q2[1];
+          q2[5] = q2[2];
+        }
+      }
+      this.pavement.push(q2[3], q2[4], q2[5], q2[0], q2[1], q2[2], -0.055 * a2.height, this.clock, foot2 ? -1 : 1);
+      this.revision++;
+    }
+    update(p, traffic, seconds, storm, covered) {
+      const dt2 = this.seconds === null ? 0 : seconds - this.seconds;
+      if (dt2 < 0) this.reset();
+      this.seconds = seconds;
+      this.receiving = !covered && dt2 > 0 && dt2 < 0.36;
+      if (dt2 === 0 && this.frame > 0) return;
+      this.frame++;
+      this.clock += Math.max(0, dt2) * (0.55 + storm * 1.03);
+      if (!covered) {
+        if (p.mode === "drive") this.car(p.car, true, dt2);
+        if (p.mode === "walk") this.walk(p.walk, dt2);
+        else this.foot = null;
+        if (traffic) {
+          const [x3, y2] = p.camMap;
+          for (const c5 of traffic.cars) {
+            if (Math.abs(x3 - c5.mx) > 29 || Math.abs(y2 - c5.my) > 29) continue;
+            this.car(c5, false, dt2);
+          }
+        }
+      } else this.foot = null;
+      for (const [c5, state2] of this.poses) if (state2.seen !== this.frame) this.poses.delete(c5);
+    }
+    collect(out, centre3) {
+      const n6 = this.home.collect(out, 0, centre3, this.clock);
+      const m2 = this.others.collect(out, n6, centre3, this.clock);
+      return this.pavement.collect(out, m2, centre3, this.clock);
+    }
+  };
+
+  // src/snow_tracks.js
+  var PRINT_VS = (
+    /* glsl */
+    `
+attribute vec4 aP,aQ;
+attribute float aPhase;
+varying vec4 vLocal,vPrint;
+void main(){
+  vec2 d=aQ.xy-aP.xy;
+  float len=max(.0001,length(d)),w=abs(aP.w);
+  vec2 along=d/len;
+  float rim=w+.092;
+  vec2 p=vec2(position.x*rim,position.y*(len+2.*rim)-rim);
+  vec2 xy=aP.xy+along*p.y+vec2(along.y,-along.x)*p.x;
+  // Two squares side by side in a single draw. The closer patch
+  // gives each shoe tread four times the linear resolution.
+  float close=position.z;
+  vec2 clip=xy*((1.+3.*close)*(2./${PRINT_SPAN.toFixed(1)}));
+  gl_Position=vec4(.5*clip.x+close-.5,clip.y,0.,1.);
+  vLocal=vec4(p,len,aP.w);
+  vPrint=vec4(aPhase,aQ.w,mix(aP.z,aQ.z,p.y/len),close);
+}`
+  );
+  var PRINT_FS = (
+    /* glsl */
+    `
+varying vec4 vLocal,vPrint;
+uniform float uTexel,uWidth;
+void main(){
+  vec2 p=vLocal.xy;
+  float len=vLocal.z,w=abs(vLocal.w);
+  if((gl_FragCoord.x>=uWidth)!=(vPrint.w>.5))discard;
+  float a=uTexel*mix(.69,.1725,vPrint.w);
+  float t=p.y-clamp(p.y,0.,len);
+  float x=abs(p.x),depth,edge;
+  if(vLocal.w<0.){
+    // Narrower heel, an instep on the inside and the broader ball
+    // of the foot. The lateral sign alternates with the stride.
+    float l=p.y/len;
+    float inside=smoothstep(-.031,.012,-vPrint.x*p.x);
+    float waist=(1.-smoothstep(.05,.36,abs(l-.335)))*inside;
+    float dist=length(vec2(p.x,t))-w*(.82+.19*smoothstep(.24,.71,l)-.43*waist);
+    float block=.5+.5*cos((p.y+.35*x)*167.);
+    float heel=1.-smoothstep(.008,.020,abs(p.y-.043));
+    float notch=1.-smoothstep(.003,.010,abs(x-.024));
+    float grip=.95-.254*smoothstep(.43,.81,block)-.27*heel-.12*notch;
+    depth=(1.-smoothstep(-a,a,dist))*grip;
+    edge=smoothstep(-.012,.007,dist)*(1.-smoothstep(.008,.029,dist))*.83;
+  }else{
+    float dist=length(vec2(x,t))-w;
+    float span=(vPrint.x+p.y+.59*x)/${PRINT_PERIOD.toFixed(3)};
+    float lug=smoothstep(.48,.98,cos(span*6.283185));
+    float grooves=1.-smoothstep(.007,.026,abs(x-.34*w));
+    depth=(1.-smoothstep(-a,a,dist))*(1.-.24*grooves-.15*lug);
+    edge=smoothstep(-.023,.024,dist)*(1.-smoothstep(.03,.078,dist));
+  }
+  // Max blending keeps the darkest compression through a crossing.
+  // Store the relative height times coverage for linear filtering.
+  float k=max(depth,edge);
+  gl_FragColor=vPrint.y*vec4(depth,edge,k,k*clamp(.5+vPrint.z/32.,0.,1.));
+}`
+  );
+  var SnowTracks = class {
+    constructor(g) {
+      this.g = g;
+      this.coarse = !!(g.touch || !g.dayPass);
+      this.trails = new Imprints(this.coarse);
+      this.centre = { x: 0, y: 0, z: 0 };
+      this.buffer = new Zh(new Float32Array(9 * this.trails.limit), 9, 1);
+      this.buffer.setUsage(Zm);
+      this.clear = new bt();
+      this.calls = this.tris = 0;
+      this.painted = false;
+    }
+    prepare() {
+      const size4 = this.coarse ? 512 : 1024;
+      const target3 = this.target = new je(size4 * 2, size4, {
+        depthBuffer: false,
+        stencilBuffer: false,
+        generateMipmaps: false,
+        magFilter: ye,
+        minFilter: ye
+      });
+      target3.texture.name = "Snow impressions";
+      const geo = new gl();
+      const square2 = (z) => [-1, 0, z, 1, 0, z, -1, 1, z, 1, 1, z];
+      geo.setAttribute("position", new At([...square2(0), ...square2(1)], 3));
+      geo.setIndex([0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6]);
+      geo.setAttribute("aP", new Wi(this.buffer, 4, 0));
+      geo.setAttribute("aQ", new Wi(this.buffer, 4, 4));
+      geo.setAttribute("aPhase", new Wi(this.buffer, 1, 8));
+      const material2 = new Rn({
+        uniforms: { uTexel: { value: PRINT_SPAN / size4 }, uWidth: { value: size4 } },
+        vertexShader: PRINT_VS,
+        fragmentShader: PRINT_FS,
+        blending: Ff,
+        blendSrc: Vf,
+        blendDst: Vf,
+        blendEquation: kf,
+        depthWrite: false,
+        depthTest: false,
+        toneMapped: false,
+        side: Bn
+      });
+      this.mesh = new Ce(geo, material2);
+      this.mesh.frustumCulled = false;
+      this.scene = new xo();
+      this.scene.add(this.mesh);
+      this.camera = new Gs(-1, 1, 1, -1, 0, 2);
+    }
+    update(agl) {
+      const g = this.g, p = g.player, U = g.U;
+      this.visible = false;
+      if (!U.uWinter.value || U.uSunCol.value.x <= 0.06 || g.title || g.software) {
+        if (this.trails.frame) this.trails.reset();
+        this.painted = false;
+        return;
+      }
+      const [x3, y2, h] = p.camMap;
+      const covered = agl > 23 || p.mode === "drive" && p.car.tun || p.mode === "walk" && p.walk.tun || g.world.nearestDeck(x3, y2) < 0.12 && g.world._nd.z > h + 0.21;
+      this.trails.update(p, g.traffic, U.uTime.value, U.uStorm.value.x, covered);
+      this.visible = !covered;
+    }
+    draw(r) {
+      this.calls = this.tris = 0;
+      this.active = false;
+      const { g, trails: t, centre: c5 } = this, U = g.U;
+      if (!this.visible || U.uWebRect.value.w || U.uBerth?.value.x || !(t.home.count || t.others.count || t.pavement.count)) return;
+      const [x3, y2, h] = g.player.camMap;
+      const snap = (k) => 2.5 * Math.round(k / 2.5);
+      const cx2 = snap(x3), cy2 = snap(y2), cz = Math.round(g.groundUnderCam);
+      const tick = Math.floor(t.clock * 4);
+      if (this.painted && cx2 === c5.x && cy2 === c5.y && cz === c5.z && this.rev === t.revision && this.tick === tick) {
+        this.active = true;
+        return;
+      }
+      this.painted = false;
+      c5.x = cx2;
+      c5.y = cy2;
+      c5.z = cz;
+      const n6 = t.collect(this.buffer.array, c5);
+      if (!n6) return;
+      if (!this.target) this.prepare();
+      this.buffer.clearUpdateRanges();
+      this.buffer.addUpdateRange(0, n6 * 9);
+      this.buffer.needsUpdate = true;
+      this.mesh.geometry.instanceCount = n6;
+      const before = r.getRenderTarget(), alpha = r.getClearAlpha();
+      r.getClearColor(this.clear);
+      try {
+        r.setRenderTarget(this.target);
+        r.setClearColor(0, 0);
+        r.clear(true, false, false);
+        r.render(this.scene, this.camera);
+        this.calls = 1;
+        this.tris = 4 * n6;
+        this.painted = this.active = true;
+        this.tick = tick;
+        this.rev = t.revision;
+      } finally {
+        r.setClearColor(this.clear, alpha);
+        r.setRenderTarget(before);
+      }
+    }
+    begin() {
+      if (!this.active) return;
+      const g = this.g, U = g.U, [x3, y2] = g.player.camMap, c5 = this.centre;
+      this.saved = U.uWebMask.value;
+      U.uWebMask.value = this.target.texture;
+      U.uSnowTrack.value.set(x3 - c5.x, y2 - c5.y, 1 / PRINT_SPAN, c5.z);
+    }
+    end() {
+      if (!this.active) return;
+      const U = this.g.U;
+      U.uWebMask.value = this.saved;
+      U.uSnowTrack.value.z = 0;
+      this.saved = null;
+    }
+    dispose() {
+      this.target?.dispose();
+      this.mesh?.geometry.dispose();
+      this.mesh?.material.dispose();
+      this.target = this.scene = this.mesh = this.camera = null;
+      this.trails.reset();
+      this.visible = this.active = this.painted = false;
     }
   };
 
@@ -99947,6 +101243,285 @@ void main(){
     }
   ].map((s33) => ({ ...s33, scenic: true, regional: true, cranberry: true, eye: s33.angles[0].eye }));
 
+  // src/snow_views.js
+  var snowViews = [
+    {
+      id: "onotasnow",
+      name: "Onota Lake",
+      label: "Pittsfield",
+      road: [33644.92, 142078.73, 94.99],
+      drive: "Dan Casey Memorial Drive",
+      hours: 8.52,
+      angles: [
+        { name: "First light on the marsh", eye: [33635.4, 141964.8, 1.86, 290, -5], portrait: [33639, 141957, 1.86, 287, -6] },
+        { name: "Low sunlight over the ice", eye: [33636, 141963, 2, 49, -20], portrait: [33647, 141949, 1.87, 66, -6] },
+        { name: "Across the lake to the Berkshire hills", eye: [33642, 141976, 96, 181, -9] }
+      ]
+    },
+    {
+      id: "snowtrail",
+      name: "Mohawk Trail",
+      label: "Florida",
+      road: [58001.6, 158738.4, 129.3],
+      drive: "Route 2",
+      hours: 13.9,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Snow squall on Route 2", eye: [58020.326, 158720.23, 1.86, 127.8, -2] },
+        { name: "Back up the grade", eye: [58028.93, 158724.43, 2.05, 294, -1] },
+        { name: "Inside the bend on Route 2", eye: [57853.92, 158908.19, 1.64, 164, -4] },
+        { name: "The pass in falling snow", eye: [57930.36, 158795.58, 25, 140, -18] }
+      ]
+    },
+    {
+      id: "oxbowfrost",
+      name: "The Oxbow",
+      label: "Northampton",
+      road: [86862.58, 120428.2, 6.4],
+      drive: "I-91",
+      hours: 12.81,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Northbound through the valley", eye: [86865, 120452, 5.6, 4, -7] },
+        { name: "Beside the northbound lanes", eye: [86881.57, 120508.48, 1.86, 221, -4], portrait: [86881.57, 120508.48, 2.15, 203, -5] },
+        { name: "Snow over the floodplain", eye: [86861, 120663, 86, 179, -11] }
+      ]
+    },
+    {
+      id: "courtsnow",
+      name: "Court Square",
+      label: "Springfield",
+      road: [89862.68, 98445.89, 41.09],
+      drive: "Court Street",
+      hours: 9.62,
+      wet: true,
+      angles: [
+        { name: "Sun on City Hall", eye: [89889, 98468, 1.8, 311, 15] },
+        { name: "The winter skyline of Springfield", eye: [90112, 98236, 108, 317, -9] },
+        { name: "From Court Street to the clock tower", eye: [89907, 98405, 31, 310, 3] }
+      ]
+    },
+    {
+      id: "quabbinroad",
+      name: "Quabbin Hill",
+      label: "Ware",
+      road: [110960.35, 120266.79, 19.34],
+      drive: "Administration Road",
+      hours: 10.28,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Climbing toward Quabbin Hill", eye: [110960, 120271, 4.68, 44, -7] },
+        { name: "The tower at Quabbin Hill", eye: [111163, 120170, 2.4, 34, 14] },
+        { name: "The hilltop in the snow", eye: [111196, 120129, 42, 5, -18] }
+      ]
+    },
+    {
+      id: "derbyfrost",
+      name: "Gardner",
+      label: "Gardner",
+      road: [139525.016, 150319.88, 256.285],
+      drive: "Derby Drive",
+      hours: 14.04,
+      angles: [
+        { name: "Winter branches on Derby Drive", eye: [139503.97, 150319.244, 1.65, 265, -2] },
+        { name: "Looking through a bare crown", eye: [139501.49, 150319.29, 1.8, 266, 35] },
+        { name: "Gardner in the afternoon", eye: [139524, 150308, 36, 287, -22] }
+      ]
+    },
+    {
+      id: "webstersnow",
+      name: "Webster",
+      label: "Webster",
+      road: [148480, 92275.5, 57.65625],
+      drive: "Main Street",
+      hours: 11.4,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "A snow shower on Main Street", eye: [148495.4, 92283.7, 2.65, 58, -6] },
+        { name: "By the library in Webster", eye: [148535, 92294, 1.86, 118, 6] },
+        { name: "Along the roofs of Main Street", eye: [148482, 92276, 18.5, 57, -19] }
+      ]
+    },
+    {
+      id: "academysnow",
+      name: "Fitchburg",
+      label: "Fitchburg",
+      road: [155053.146, 151803.621, 64.304],
+      drive: "Academy Street",
+      hours: 13.6,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Snow settling on Academy Street", eye: [155069.37, 151809.11, 1.84, 82, 1] },
+        { name: "Up the hill in Fitchburg", eye: [155076.05, 151809.06, 2, 55, 13] },
+        { name: "Through the snowy rooftops", eye: [155048, 151814, 27, 95, -16] }
+      ]
+    },
+    {
+      id: "holdensnow",
+      name: "Lake Quinsigamond",
+      label: "Shrewsbury",
+      road: [159320.34, 120144.86, 341.36],
+      drive: "Holden Street",
+      hours: 14.45,
+      angles: [
+        { name: "The winter shore at Quinsigamond", eye: [159105, 120185, 1.83, 280, -5] },
+        { name: "Toward Worcester in the afternoon", eye: [159133, 120214, 39, 249, -9] },
+        { name: "The lake between the hills", eye: [159115, 120221, 148, 193, -13] }
+      ]
+    },
+    {
+      id: "waldenfrost",
+      name: "Walden Pond",
+      label: "Concord",
+      road: [193007.54, 136017.83, 89.68],
+      drive: "Route 2 / Route 2A",
+      hours: 10.25,
+      angles: [
+        { name: "The woods along Walden Pond", eye: [192995, 135705, 1.78, 78, -4], portrait: [192990, 135663, 1.77, 75, -5] },
+        { name: "The far shore in January", eye: [192997, 135677, 1.73, 167, -2], portrait: [192986, 135655, 1.78, 174, -4] },
+        { name: "A bowl of forest around the pond", eye: [192985, 135731, 89, 181, -22] },
+        { name: "A seam in the ice", eye: [192852.8, 135473.37, 1.7, 238, -17] }
+      ]
+    },
+    {
+      id: "wildersnow",
+      name: "Lowell",
+      label: "Lowell",
+      road: [193660.236, 158018.55, 166.119],
+      drive: "Wilder Street",
+      hours: 11.75,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Wilder Street in a flurry", eye: [193660.37, 158001.07, 1.74, 182, -3] },
+        { name: "Beneath the winter elm", eye: [193658.955, 157994.542, 1.91, 179, 39] },
+        { name: "Above the crossing in Lowell", eye: [193670, 158021, 24, 203, -21] }
+      ]
+    },
+    {
+      id: "millsnow",
+      name: "Ayer Mill",
+      label: "Lawrence",
+      road: [208295.14, 164738.04, 80.94],
+      drive: "Merrimack Street",
+      hours: 14.18,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "The clock through the flurries", eye: [208362.57, 164687.68, 31.26, 334, 3] },
+        { name: "Sidewalks on Merrimack Street", eye: [208336, 164738, 1.8, 337, 8] },
+        { name: "Looking across the river in Lawrence", eye: [208308, 164966, 44, 183, -6] }
+      ]
+    },
+    {
+      id: "beaconsnow",
+      name: "Beacon Street",
+      label: "Boston",
+      road: [215754.3, 126413.3, 250],
+      drive: "Beacon Street",
+      hours: 14.15,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "The snowy side of Beacon Hill", eye: [215742.36, 126409.64, 1.81, 245, -4], portrait: [215742.36, 126409.64, 1.81, 253.5, 1.2] },
+        { name: "The iron railings in January", eye: [215752.47, 126412.95, 1.8, 327, 9], portrait: [215752.76, 126412.26, 1.92, 339.5, 8.5] },
+        { name: "Above Beacon Street and the Common", eye: [215767, 126423.5, 26.4, 218, -17] },
+        { name: "The Public Garden in a flurry", eye: [215513.1, 126082.2, 1.71, 53, 8] }
+      ]
+    },
+    {
+      id: "fortfrost",
+      name: "Fairhaven",
+      label: "Fairhaven",
+      road: [229829.147, 45776.006, 168.025],
+      drive: "Fort Street",
+      hours: 8.37,
+      wet: true,
+      harbor: true,
+      angles: [
+        { name: "Morning in the New Bedford harbor", eye: [229648.99, 45661.56, 2.25, 315, -3] },
+        { name: "The waterfront on Fort Street", eye: [229560.7, 45648.35, 24.2, 76, -9] },
+        { name: "Light on the Fairhaven shore", eye: [229651, 45604, 74, 320, -21] }
+      ]
+    },
+    {
+      id: "meadowsnow",
+      name: "Carver",
+      label: "Carver",
+      road: [239539.344, 69933.502, 349.318],
+      drive: "Meadow Street",
+      hours: 10.88,
+      wet: true,
+      shower: true,
+      cranberry: true,
+      angles: [
+        { name: "Down Meadow Street in a flurry", eye: [239537.35, 69950.16, 1.82, 349, -4.3] },
+        { name: "Across the quiet cranberry beds", eye: [239673.72, 69993.51, 3.6, 179, -11] },
+        { name: "A pattern of snow on the dikes", eye: [239631.64, 69973.8, 32, 69, -29] }
+      ]
+    },
+    {
+      id: "rockyfrost",
+      name: "Rocky Neck",
+      label: "Gloucester",
+      road: [249165.021, 154234.234, 335.555],
+      drive: "Rocky Neck Avenue",
+      hours: 15.21,
+      wet: true,
+      angles: [
+        { name: "January in a Gloucester boatyard", eye: [249363.53, 154248.88, 2.54, 24, -2] },
+        { name: "The last sun on Rocky Neck", eye: [249377.16, 154259.28, 3.74, 275, -8] },
+        { name: "Winter afternoon on Cape Ann", eye: [249337, 154276, 28, 280, -11] }
+      ]
+    },
+    {
+      id: "edgartownfrost",
+      name: "Edgartown",
+      label: "Edgartown",
+      road: [263132.18, 19716.43, 318.07],
+      drive: "Starbuck Neck Road",
+      hours: 9.13,
+      angles: [
+        { name: "The harbor light on Martha\u2019s Vineyard", eye: [263355.89, 19492.06, 4.2, 71, 2.7] },
+        { name: "A low pass by the lantern", eye: [263397.12, 19511.87, 13.7, 232.4, -16.8] },
+        { name: "Edgartown in the morning", eye: [263481, 19545, 44, 242, -14.8] }
+      ]
+    },
+    {
+      id: "trurosnow",
+      name: "Highland Light",
+      label: "Truro",
+      road: [298861.32, 91933.43, 254],
+      drive: "Highland Light Road",
+      hours: 13.74,
+      wet: true,
+      shower: true,
+      angles: [
+        { name: "Snow blowing across Truro", eye: [299021.64, 92000.69, 7.5, 62, 3.5] },
+        { name: "The keeper\u2019s house in a flurry", eye: [299026.69, 92041.76, 8, 130, 2] },
+        { name: "Above the Outer Cape in snow", eye: [299095, 91981, 26, 310, -18] }
+      ]
+    },
+    {
+      id: "sankatyfrost",
+      name: "Sankaty Head",
+      label: "Nantucket",
+      road: [308595.61, 8202.97, 154.61],
+      drive: "Baxter Road",
+      hours: 14.62,
+      angles: [
+        { name: "Bands of red on a winter afternoon", eye: [308467.21, 8327.14, 5.2, 55, 9.9] },
+        { name: "The lighthouse on the bluff", eye: [308521, 8317, 22, 328, -17.5], portrait: [308521, 8317, 22, 311.49, -17.5] },
+        { name: "From the Atlantic toward Nantucket", eye: [308622, 8436, 69, 240, -19] }
+      ]
+    }
+  ].map((s33) => ({ ...s33, season: 4, scenic: true, eye: s33.angles[0].eye }));
+
   // src/spring_views.js
   var springViews = [
     {
@@ -100751,7 +102326,8 @@ void main(){
     ["harbors", { name: "Harbors", views: harborViews }],
     ["october", { name: "October drives", views: octoberViews }],
     ["spring", { name: "Spring drives", views: springViews }],
-    ["bogs", { name: "Cranberry country", views: bogViews }]
+    ["bogs", { name: "Cranberry country", views: bogViews }],
+    ["winter", { name: "Winter drives", views: snowViews }]
   ]);
   var webster = [148480, 92275.5, 57.65625];
   var beacon = [215754.3, 126413.3, 250];
@@ -100822,7 +102398,17 @@ void main(){
     { id: "night", name: "North Shore lights", road: beacon, eye: [214500, 124500, 420, 55, 6], hours: 21 },
     ...Array.from(scenicTours.values(), (tour) => tour.views).flat()
   ];
-  function linkedVisit(id4, angle4) {
+  function roadStart(s33) {
+    if (!s33?.scenic || !s33.drive) return s33;
+    const a2 = s33.angles[s33.initialAngle || 0];
+    const { id: id4, name, hours, season, wet, shower } = s33;
+    return { id: id4, name, hours, season, wet, shower, cam: 0, road: a2.road || s33.road };
+  }
+  function linkedVisit(id4, angle4, drive3 = false) {
+    const stop2 = angleVisit(id4, angle4);
+    return drive3 ? roadStart(stop2) : stop2;
+  }
+  function angleVisit(id4, angle4) {
     const s33 = visits.find((v2) => v2.id === id4);
     if (!(s33?.scenic || s33?.westGate) || !/^\d+$/.test(angle4)) return s33;
     const i = Number(angle4) - 1;
@@ -101971,7 +103557,8 @@ void main(){
         g.shower = mode === 2;
         wet.value = mode ? 1 : 0;
         const rain = g.sky.dayness <= 0.1 ? "The shower starts in daylight" : this.inSeat() ? "Rain shower" : g.touch ? "Rain shower \xB7 Tap Camera for the driver\u2019s seat" : "Rain shower \xB7 C for the driver\u2019s seat";
-        this.toast(["Broken clouds", "Wet streets after rain", rain][mode]);
+        const snow2 = g.sky.dayness <= 0.1 ? "The snow starts in daylight" : "Snowfall";
+        this.toast((g.season === 4 ? ["Broken clouds", "Wet streets after plowing", snow2] : ["Broken clouds", "Wet streets after rain", rain])[mode]);
       };
       $("b-season").onclick = () => {
         g.setSeason(((g.season || 0) + 1) % 7);
@@ -101980,7 +103567,7 @@ void main(){
           "Red maples in early October",
           "Maples and birches in mid-October",
           "Russet oaks in late October",
-          "January after a snowfall",
+          g.shower ? "January snowstorm" : "January after a snowfall",
           "Late April \xB7 First leaves and cherry blossoms",
           "Mid-May \xB7 Apple blossom and new leaves"
         ][g.season]);
@@ -102136,6 +103723,7 @@ void main(){
       const locked = g.story?.active && !g.story.s.landed;
       search.classList.toggle("hidden", !!locked);
       this.visiting = false;
+      this.driveFirst = false;
       search.value = "";
       if (!locked && !this.atlas && !this.loadingAtlas) {
         this.loadingAtlas = true;
@@ -102157,6 +103745,8 @@ void main(){
       host.scrollTop = 0;
       this.pins = this.pinButtons = this.overPin = null;
       $("map-title").textContent = "Massachusetts, unrolled";
+      $("map-action").classList.add("hidden");
+      $("map-search").placeholder = "Town or street and town";
       host.dataset.across = "";
       $("mapcv").style.cursor = "";
       this.hits = q2 && this.atlas ? this.atlas.search(q2) : [];
@@ -102189,7 +103779,24 @@ void main(){
           if (across4) {
             this.pinButtons = /* @__PURE__ */ new Map();
             host.dataset.across = "state";
-            if (across4.views[0]?.regional) $("map-title").textContent = across4.name;
+            $("map-title").textContent = across4.name;
+            if (across4.views.every((s33) => s33.drive)) {
+              $("map-action").classList.remove("hidden");
+              $("map-search").placeholder = "Search";
+              const select2 = (drive3) => {
+                this.visitToken = null;
+                this.driveFirst = drive3;
+                $("map-views").setAttribute("aria-pressed", String(!drive3));
+                $("map-drive").setAttribute("aria-pressed", String(drive3));
+                for (const s33 of across4.views) {
+                  const b3 = this.pinButtons.get(s33.id);
+                  if (b3) b3.title = drive3 ? s33.drive : s33.angles.map((a2) => a2.name).join(" \xB7 ");
+                }
+              };
+              $("map-views").onclick = () => select2(false);
+              $("map-drive").onclick = () => select2(true);
+              select2(!!this.driveFirst);
+            }
           }
           const choices = across4?.views || visits.filter((s33) => !s33.scenic);
           for (const [i, s33] of choices.entries()) {
@@ -102199,7 +103806,7 @@ void main(){
             b3.dataset.view = s33.id;
             if (across4) {
               this.pinButtons.set(s33.id, b3);
-              b3.title = s33.angles.map((a2) => a2.name).join(" \xB7 ");
+              b3.title = this.driveFirst && s33.drive ? s33.drive : s33.angles.map((a2) => a2.name).join(" \xB7 ");
               b3.onpointerenter = b3.onfocus = () => {
                 this.overPin = s33.id;
               };
@@ -102212,7 +103819,8 @@ void main(){
               const current = () => this.modal === "map" && this.visitToken === token;
               b3.textContent = "Loading " + s33.name + "\u2026";
               try {
-                if (await visit(g, s33, current)) {
+                const start2 = across4 && this.driveFirst ? roadStart(s33) : s33;
+                if (await visit(g, start2, current)) {
                   this.modeButtons();
                   if (s33.scenic) await revealScenery(g, current);
                   if (current()) {
@@ -112824,8 +114432,8 @@ void main(){
       const ax3 = xy3[id4 * 4], ay2 = xy3[id4 * 4 + 1], dx3 = xy3[id4 * 4 + 2], dy3 = xy3[id4 * 4 + 3];
       const len2 = Math.hypot(dx3, dy3), tx2 = dx3 / len2, ty2 = dy3 / len2;
       const rnd = stream(Math.imul(5358647, id4 + 1) + (detail ? 137 : 0));
-      const stride8 = k === 1 ? detail ? 0.85 : 2.69 : k === 2 ? detail ? 0.81 : 1.13 : 1.06;
-      const n6 = Math.floor(len2 / stride8 + rnd());
+      const stride9 = k === 1 ? detail ? 0.85 : 2.69 : k === 2 ? detail ? 0.81 : 1.13 : 1.06;
+      const n6 = Math.floor(len2 / stride9 + rnd());
       const centre3 = axes2(world2, ax3 + dx3 * 0.5, ay2 + dy3 * 0.5, tx2, ty2);
       if (!centre3 && len2 < 10) continue;
       for (let j = 0; j < n6; j++) {
@@ -113143,7 +114751,7 @@ void main(){
     // Matching vertices, including skirts, see exactly the same segments.
     weights(x02, y02, size4, N5, loc) {
       if (x02 + size4 < 187400 || x02 > 310800 || y02 + size4 < 3100 || y02 > 183900) return null;
-      const stride8 = N5 + 1, n6 = stride8 * stride8, step8 = size4 / N5;
+      const stride9 = N5 + 1, n6 = stride9 * stride9, step8 = size4 / N5;
       let ds2 = null, nonzero = false;
       const pad3 = reach5 + 2 * step8;
       this.each(x02 - pad3, y02 - pad3, x02 + size4 + pad3, y02 + size4 + pad3, (id4, k, x3, y2, dx3, dy3) => {
@@ -113156,8 +114764,8 @@ void main(){
         const inv = 1 / (dx3 * dx3 + dy3 * dy3);
         if (!ds2) ds2 = new Float32Array(n6 * 5).fill(reach5 * reach5);
         for (let j = ya2; j <= yb; j++) {
-          const stop2 = j * stride8 + xb;
-          for (let i = j * stride8 + xa2; i <= stop2; i++) {
+          const stop2 = j * stride9 + xb;
+          for (let i = j * stride9 + xa2; i <= stop2; i++) {
             const u = loc[i * 2] - x3, v2 = loc[i * 2 + 1] - y2;
             const t = Math.max(0, Math.min(1, (u * dx3 + v2 * dy3) * inv));
             const a2 = u - t * dx3, b3 = v2 - t * dy3, d2 = a2 * a2 + b3 * b3;
@@ -113186,9 +114794,9 @@ void main(){
       const copy2 = (a2, b3) => out.copyWithin(a2 * 4, b3 * 4, b3 * 4 + 4);
       for (let q2 = 0; q2 <= N5; q2++) {
         copy2(n6 + q2, q2);
-        copy2(n6 + stride8 + q2, N5 * stride8 + q2);
-        copy2(n6 + 2 * stride8 + q2, q2 * stride8);
-        copy2(n6 + 3 * stride8 + q2, q2 * stride8 + N5);
+        copy2(n6 + stride9 + q2, N5 * stride9 + q2);
+        copy2(n6 + 2 * stride9 + q2, q2 * stride9);
+        copy2(n6 + 3 * stride9 + q2, q2 * stride9 + N5);
       }
       return out;
     }
@@ -118327,7 +119935,7 @@ void main() {
       const cm2 = (params.get("cam") || "").split(",");
       if (named && cm2.length === 3 && cm2.every(num)) this.reportCam = { kind: clamp2(Math.round(+cm2[0]), 0, 2), yaw: +cm2[1] * Math.PI / 180, pitch: +cm2[2] * Math.PI / 180 };
       if (!named && params.has("view") && !params.has("story")) {
-        const spot = linkedVisit(params.get("view"), params.get("angle"));
+        const spot = linkedVisit(params.get("view"), params.get("angle"), params.get("drive") === "1");
         if (spot) {
           const [x3, y2, hdg] = spot.road;
           start2 = { n: spot.name, x: x3, y: y2, hdg };
@@ -118412,6 +120020,7 @@ void main() {
         uParked: { value: 1 },
         uWet: { value: 0 },
         uShower: { value: new de(0, 0, 0, 0) },
+        uStorm: { value: new de(0, 0, 0, 0) },
         uWind: { value: 1 },
         uAmbRad: { value: new C() },
         uAmbIrr: { value: new C() },
@@ -118430,6 +120039,7 @@ void main() {
         uCover: { value: tex(png.cover.data, png.cover.w, png.cover.h, on) },
         uAux: { value: tex(aux2, png.aux.w, png.aux.h, bi) },
         ...berthUniforms(),
+        uSnowTrack: { value: new de(0, 0, 0, 0) },
         uWebMask: { value: tex(web.webFoot, wb.n, wb.n, Rl, false, false) },
         uWebRect: { value: new de(wb.mx0 - 0.5 * wb.g, wb.my0 - 0.5 * wb.g, 1 / (wb.n * wb.g), 0) },
         uBorders: { value: 0 },
@@ -118871,7 +120481,7 @@ void main() {
           m2.material = t.bareOn ? this.depthMat.forks : this.depthMat.boughs;
           continue;
         }
-        m2.material = kind === "trees" ? k ? this.depthMat.crowns : split ? this.depthMat.proxies : this.depthMat.trees : k && kind === "buildings" ? this.depthMat.boxes : kind === "under" && t.twig ? this.depthMat.twigs : this.depthMat[kind];
+        m2.material = kind === "trees" ? k ? this.depthMat.crowns : split ? this.depthMat.proxies : this.depthMat.trees : k && kind === "buildings" ? this.depthMat.boxes : kind === "under" && t.twig ? t.sticks ? this.depthMat.limbs.hi : this.depthMat.twigs : this.depthMat[kind];
         if (kind === "houses" && t.fuelShadow) {
           geos.push(m2, m2.geometry);
           m2.geometry = t.fuelShadow;
@@ -119887,7 +121497,14 @@ void main() {
       this.ui.reflectStreet(above);
       this.buses?.update(this.title || this.paused ? 0 : dt2, p.camMap, camC, p.camMap[2] - this.groundUnderCam);
       if (this.traffic) this.traffic.update(this.title || this.paused ? 0 : dt2, p.camMap, p.viewYaw, camC, p.camMap[2] - this.groundUnderCam);
-      if (this.shower || this.rainField) (this.rainField ?? (this.rainField = new Shower(this))).update();
+      if (this.shower && this.season !== 4 || this.rainField) (this.rainField ?? (this.rainField = new Shower(this))).update();
+      if (this.shower && this.season === 4 || this.snowField) (this.snowField ?? (this.snowField = new Snowfall(this))).update();
+      if (this.season === 4 && !this.software && U.uSunCol.value.x > 0.06)
+        (this.snowTracks ?? (this.snowTracks = new SnowTracks(this))).update(above);
+      else if (this.snowTracks) {
+        this.snowTracks.dispose();
+        this.snowTracks = null;
+      }
       this.roadContacts?.fill(this.traffic, smoothstep(0.06, 0.22, U.uSunCol.value.x));
       if (this.boats) this.boats.update(this.title || this.paused ? 0 : dt2, p.camMap, camC, p.camMap[2] - this.groundUnderCam, this.time);
       else this.harbor?.garden.update(this.time, p.camMap, camC, true);
@@ -119949,6 +121566,8 @@ void main() {
         interiorSun?.draw(this);
         const cabins = agl < 68 && U.uSunCol.value.x > 0.12 && this.terrain.closeGeo?.length && params.get("motors") !== "0" ? this.roadCabins ?? (this.roadCabins = new RoadCabins(this)) : null;
         if (rear3) rear3.draw(this, cabins);
+        const prints = this.snowTracks;
+        prints?.draw(r);
         const post3 = this.dayPass && this.dayPass.begin(day * (1 - smoothstep(820, 2350, agl)), this.scenePixels);
         r.clear();
         const angle4 = this.northVisit?.angles?.[this.northVisit.index];
@@ -119956,10 +121575,16 @@ void main() {
         const near2 = parkedNearPlane(p, cam, monumentClip(p.camMap, U.uHistoric.value, close));
         let saved;
         try {
+          prints?.begin();
           cabins?.begin(this);
           saved = drawRanges(this, near2, nearFar, split, post3, this.sharedDepth);
         } finally {
+          prints?.end();
           cabins?.end();
+        }
+        if (prints) {
+          this.drawCalls += prints.calls;
+          this.drawTris += prints.tris;
         }
         this.drawCalls += (this.districtSun?.calls || 0) + (interiorSun?.calls || 0);
         this.drawTris += (this.districtSun?.tris || 0) + (interiorSun?.tris || 0);
